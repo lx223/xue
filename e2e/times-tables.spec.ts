@@ -18,6 +18,7 @@ test("a child learns times tables facts, and they are remembered", async ({ page
   await page.getByRole("button", { name: "back" }).click();
   await expect(page.getByRole("button", { name: "Times tables, 3 of 45 learnt" })).toBeVisible();
   await page.getByRole("button", { name: "back" }).click();
+  await page.getByRole("button", { name: "back" }).click();
   await openGrownUps(page);
   await expect(page.getByText("3 of 45 facts learnt.")).toBeVisible();
 });

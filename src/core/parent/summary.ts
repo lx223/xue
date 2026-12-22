@@ -9,6 +9,7 @@ import { DAY } from "../util/clock";
 
 export interface UnitReport {
   unit: UnitId;
+  subject: string;
   title: string;
   goal: string;
   state: MasteryState;
@@ -54,6 +55,7 @@ export function parentReport(
     const m = mastery.get(u.id) as Mastery;
     return {
       unit: u.id,
+      subject: u.subject,
       title: u.title,
       goal: u.goal,
       state: m.state,

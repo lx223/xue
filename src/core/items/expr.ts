@@ -9,6 +9,7 @@ import { WRITTEN_METHODS, writtenExchanges, writtenLayout, writtenProblems, writ
 
 const writtenAnswerOf = (m: string, a: number, b: number) => (writtenProblems(m, a, b).length ? null : writtenLayout(m as WrittenMethod, a, b).answer);
 import { MATHS_FUNCS } from "./maths";
+import { countBlocks, runProgram, type CodeBlock, type World } from "../code/program";
 
 export type Value = number | string | boolean | null | Value[] | { [k: string]: Value };
 export type Env = Record<string, Value>;
@@ -90,6 +91,18 @@ export const FUNCS: Record<string, (...a: Value[]) => Value> = {
   exchanges: (m, a, b) => (writtenProblems(String(m), asNum(a), asNum(b)).length ? null : writtenExchanges(String(m) as WrittenMethod, asNum(a), asNum(b))),
   coinsFor: (p) => fewestCoins(asNum(p)) ?? [], // the fewest UK coins (1p–£2) that make p pence, largest first
   money: (p, style) => formatPence(asNum(p), style === "and" ? "and" : "decimal"), // money(345) → £3.45; money(345, 'and') → £3 and 45p
+  // block programs: what one does when it runs, so answers about programs are worked out, not typed
+  /** codeRun(program, world, inputs, answers) → {x, y, dir, vars, out, bumped, stars}. World may be null. */
+  codeRun: (code, world = null, inputs = null, answers = []) => {
+    const r = runProgram(code as unknown as CodeBlock[], { world: (world ?? undefined) as unknown as World | undefined, inputs: (inputs ?? {}) as Env, answers: asList(answers) as (number | string)[] });
+    return { x: r.x, y: r.y, dir: r.dir, vars: r.vars, out: r.out, bumped: r.bumped, stars: r.stars.length };
+  },
+  /** The square a robot stops on, as code-read's tap answer. */
+  codeEnd: (code, world) => {
+    const { x, y } = runProgram(code as unknown as CodeBlock[], { world: world as unknown as World });
+    return { x, y };
+  },
+  codeCount: (code) => countBlocks(code as unknown as CodeBlock[]),
   pad2: (n) => String(asNum(n)).padStart(2, "0"),
   // time as text; each takes (h, m) or a time object {h, m}
   /** "quarter past seven", "twenty-five to eight", "thirteen minutes past seven" (UK school phrasing). */

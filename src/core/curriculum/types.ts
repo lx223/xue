@@ -10,7 +10,7 @@ export type UnitId = string; // a knowledge-point id, e.g. "MA.Y2.NPV.2.k1"
 
 export interface Objective {
   id: ObjectiveId;
-  subject: string; // "MA" | "EN" | "SC"
+  subject: string; // "MA" | "EN" | "SC" | "CO"
   year: string; // "R", "Y1" … "Y13"
   strand: string; // e.g. "NPV"
   statement: string; // statutory text (verbatim where the map has it) or paraphrase

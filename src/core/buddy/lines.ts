@@ -35,11 +35,11 @@ export type LineBank = Record<LineKey, string[]>;
 
 export const BUDDY = {
   name: "Pip",
-  description: "A small, round, curious creature who loves counting things and sometimes gets muddled.",
+  description: "A small, round, curious creature who loves finding things out and sometimes gets muddled.",
 };
 
 export const LINES: LineBank = {
-  greet_first: ["Hi {name}! I'm Pip. I love counting things. Want to learn some maths with me?"],
+  greet_first: ["Hi {name}! I'm Pip. I love finding things out. Want to learn something with me?"],
   greet_back: ["Hi {name}! Last time you learnt {lastWin}. Ready for more?", "You're back, {name}! Yay! Remember {lastWin}? You were brilliant."],
   review_intro: ["First, let's see what you remember from before.", "Let's see what your brain kept safe, {name}! These are all things you've learnt."],
   review_all: ["You still remembered! Brilliant, {name}!", "It's all still in your brain. Well remembered, {name}!"],

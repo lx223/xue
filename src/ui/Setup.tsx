@@ -12,10 +12,12 @@ import {
 import { Radio, RadioGroup, RadioIndicator } from "@ui-sdk/react/radio";
 import { Switch, SwitchThumb } from "@ui-sdk/react/switch";
 import { useState } from "react";
+import { CAN_SHARE } from "../analytics";
 import type { ThemeId } from "../core/content/types";
 import { THEMES } from "../content/themes";
-import type { Profile } from "./services";
-import { YEARS } from "../core/curriculum/ids";
+import { type Profile, subjectsFor } from "./services";
+import { SUBJECTS, YEARS } from "../core/curriculum/ids";
+import { SharingSwitch } from "./Sharing";
 import { DEFAULT_YEAR } from "../core/planner/scope";
 
 export const yearLabel = (y: string) => (y === "R" ? "Reception" : `Year ${y.slice(1)}`);
@@ -33,25 +35,28 @@ export function YearSelect({ value, onChange }: { value: string; onChange: (y: s
   );
 }
 
-/** Child's name, school year, one interest, optional real-world reward (and, in Settings, extra subjects). */
+/** Child's name, school year, one interest, optional real-world reward (and, in Settings, which subjects). */
 export function ProfileForm({
   initial,
   onSave,
   saveLabel = "Start",
   showSubjects = false,
+  askSharing = false,
 }: {
   initial?: Profile;
   onSave: (p: Profile) => void;
   saveLabel?: string;
   showSubjects?: boolean;
+  askSharing?: boolean;
 }) {
   const [name, setName] = useState(initial?.name ?? "");
   const [year, setYear] = useState(initial?.year ?? DEFAULT_YEAR);
-  const [extra, setExtra] = useState(!!initial?.extraSubjects?.length);
+  const [subjects, setSubjects] = useState(() => subjectsFor(initial ?? null));
   const [theme, setTheme] = useState<ThemeId>(initial?.theme ?? "dinosaurs");
   const [rewardOn, setRewardOn] = useState(!!initial?.reward);
   const [goal, setGoal] = useState<number | null>(initial?.reward?.goal ?? 3);
   const [text, setText] = useState(initial?.reward?.text ?? "a trip to the park");
+  const [sharing, setSharing] = useState(true);
 
   return (
     <form
@@ -63,9 +68,10 @@ export function ProfileForm({
           ...initial,
           name: name.trim(),
           year,
-          extraSubjects: extra ? ["EN", "SC"] : undefined,
+          subjects: subjects.length < Object.keys(SUBJECTS).length ? subjects : undefined,
           theme,
           reward: rewardOn ? { goal: goal ?? 3, text: text.trim() || "a treat" } : undefined,
+          ...(askSharing ? { sharing } : {}),
         });
       }}
     >
@@ -78,19 +84,29 @@ export function ProfileForm({
       <Field>
         <FieldLabel>School year</FieldLabel>
         <YearSelect value={year} onChange={setYear} />
-        <FieldDescription>Pip starts with this year's maths, after a short warm-up to spot gaps from earlier years. You can skip the warm-up.</FieldDescription>
+        <FieldDescription>Pip starts with this year's lessons, after a short maths warm-up to spot gaps from earlier years. You can skip the warm-up.</FieldDescription>
       </Field>
 
       {showSubjects && (
-        <Field className="gu-switch-row">
-          <div>
-            <FieldLabel>Show English and science (preview)</FieldLabel>
-            <FieldDescription>Maths comes first. Turn this on to let Pip offer English and science units too.</FieldDescription>
-          </div>
-          <Switch checked={extra} onCheckedChange={setExtra}>
-            <SwitchThumb />
-          </Switch>
-        </Field>
+        <FieldSet className="gu-fieldset">
+          <FieldLegend>Subjects</FieldLegend>
+          {Object.entries(SUBJECTS).map(([code, title]) => {
+            const on = subjects.includes(code);
+            return (
+              <Field key={code} className="gu-switch-row">
+                <FieldLabel>{title}</FieldLabel>
+                <Switch
+                  checked={on}
+                  disabled={on && subjects.length === 1} // there must be something to learn
+                  onCheckedChange={(v) => setSubjects(Object.keys(SUBJECTS).filter((s) => (s === code ? v : subjects.includes(s))))}
+                >
+                  <SwitchThumb />
+                </Switch>
+              </Field>
+            );
+          })}
+          <p className="gu-fine">Pip takes turns between the subjects that are on.</p>
+        </FieldSet>
       )}
 
       <Field>
@@ -139,10 +155,14 @@ export function ProfileForm({
         )}
       </FieldSet>
 
+      {askSharing && <SharingSwitch checked={sharing} onChange={setSharing} />}
+
       <Button type="submit" className="gu-button gu-primary" disabled={!name.trim()}>
         {saveLabel}
       </Button>
-      <p className="gu-fine">Everything stays on this device. No account, no ads, nothing sold to your child.</p>
+      <p className="gu-fine">
+        {CAN_SHARE ? "Your child's name and answers stay on this device." : "Everything stays on this device."} No account, no ads, nothing sold to your child.
+      </p>
     </form>
   );
 }
@@ -153,7 +173,7 @@ export function Setup({ onDone }: { onDone: (p: Profile) => void }) {
       <h1>Set up Pip</h1>
       <p className="gu-lead">For a grown-up. Takes a minute. Then hand the device to your child.</p>
       <div className="gu-card">
-        <ProfileForm onSave={onDone} />
+        <ProfileForm onSave={onDone} askSharing={CAN_SHARE} />
       </div>
     </div>
   );

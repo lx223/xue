@@ -1,7 +1,8 @@
 // ID scheme (SPEC "IDs"): objective <SUBJ>.<YEAR>.<STRAND>.<n>, knowledge point <objective>.k<n>.
 // A teachable unit IS a knowledge point, so unit ids are knowledge-point ids, e.g. "MA.Y2.NPV.2.k1".
 
-export const SUBJECTS: Record<string, string> = { MA: "Maths", EN: "English", SC: "Science" };
+/** Every subject, in teaching order. */
+export const SUBJECTS: Record<string, string> = { MA: "Maths", EN: "English", SC: "Science", CO: "Computing" };
 export const YEARS = ["R", "Y1", "Y2", "Y3", "Y4", "Y5", "Y6", "Y7", "Y8", "Y9", "Y10", "Y11", "Y12", "Y13"] as const;
 export type YearCode = (typeof YEARS)[number];
 

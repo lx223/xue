@@ -1,6 +1,7 @@
 import { Button } from "@ui-sdk/react/button";
 import { Toast, ToastClose, ToastDescription, ToastRegion, ToastTitle } from "@ui-sdk/react/toast";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { configureSharing, reportGrownUps, reportProblem, reportSetup, watchForCrashes } from "../analytics";
 import type { UnitId } from "../core/curriculum/types";
 import type { SessionSummary } from "../core/session/session";
 import { wardrobe } from "../core/pip/wardrobe";
@@ -8,7 +9,7 @@ import { Buddy } from "./Buddy";
 import { Home } from "./Home";
 import { Setup } from "./Setup";
 import { canDressUp, loadStage } from "./pip-look";
-import { loadProfile, loadServices, type Profile, saveProfile, services, subjectsFor } from "./services";
+import { lessonsKey, loadProfile, loadServices, type Profile, saveProfile, scopeFor, services } from "./services";
 
 // Downloaded after the home screen is showing, so a phone gets something to look at first.
 const importSession = () => import("./SessionScreen");
@@ -21,6 +22,8 @@ const ParentPage = lazy(() => importParent().then((m) => ({ default: m.ParentPag
 const ChooseScreen = lazy(() => importChoose().then((m) => ({ default: m.ChooseScreen })));
 const DressScreen = lazy(() => importDress().then((m) => ({ default: m.DressScreen })));
 const TablesScreen = lazy(() => importTables().then((m) => ({ default: m.TablesScreen })));
+
+const shareAs = (p: Profile | null) => configureSharing(p && { sharing: p.sharing, year: scopeFor(p).year });
 
 type Screen = "home" | "choose" | "session" | "tables" | "dress" | "parent";
 
@@ -46,10 +49,15 @@ export function App() {
 }
 
 function Screens() {
-  const [profile, setProfile] = useState<Profile | null>(loadProfile);
+  const [profile, setProfile] = useState<Profile | null>(() => {
+    const p = loadProfile();
+    shareAs(p);
+    return p;
+  });
+  useEffect(watchForCrashes, []);
   const [screen, setScreen] = useState<Screen>("home");
 
-  const [topic, setTopic] = useState<string | null>(null); // open in the chooser
+  const [place, setPlace] = useState<string | null>(null); // open in the chooser: a subject ("EN") or a topic ("EN.WR")
   const [chosen, setChosen] = useState<UnitId | undefined>(); // the lesson picked there; none = Pip picks
 
   const [dressing, setDressing] = useState<{ earned: boolean; back: Screen }>({ earned: false, back: "home" });
@@ -57,27 +65,28 @@ function Screens() {
 
   const [loaded, setLoaded] = useState<string | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
-  const subjects = subjectsFor(profile).join(",");
+  const lessons = lessonsKey(profile);
 
   useEffect(() => void loadStage(), []); // Pip is flat until this is ready
 
-  // Curriculum + packs load lazily per subject, behind the setup and home screens; reload when the Grown-ups subject toggle changes.
+  // Curriculum + packs load behind the setup and home screens; load again when the child's year or subjects change.
   const failed = (e: unknown) => {
     console.error("Could not load lessons", e);
     setLoadFailed(true);
+    reportProblem("lessons_not_loaded");
   };
   useEffect(() => {
     let live = true;
     setLoadFailed(false);
     Promise.all([loadServices(profile), importSession()]).then(
-      () => live && setLoaded(subjects),
+      () => live && setLoaded(lessons),
       (e: unknown) => live && failed(e),
     );
     return () => {
       live = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [subjects]);
+  }, [lessons]);
 
   const startSession = (unit?: UnitId) => {
     choicesBefore.current = choicesNow();
@@ -91,10 +100,19 @@ function Screens() {
 
   const updateProfile = (p: Profile) => {
     saveProfile(p);
+    shareAs(p);
     setProfile(p);
   };
 
-  if (!profile) return <Setup onDone={updateProfile} />;
+  if (!profile)
+    return (
+      <Setup
+        onDone={(p) => {
+          updateProfile(p);
+          reportSetup({ year: scopeFor(p).year, reward: p.reward });
+        }}
+      />
+    );
   if (loadFailed) return <LoadFailed />;
   if (screen === "home")
     return (
@@ -103,19 +121,22 @@ function Screens() {
         onStart={() => startSession()}
         onDress={() => dressUp(false, "home")}
         onChoose={() => {
-          setTopic(null);
+          setPlace(null);
           void importChoose().then(() => setScreen("choose"), failed);
         }}
-        onGrownUps={() => void importParent().then(() => setScreen("parent"), failed)}
+        onGrownUps={() => void importParent().then(() => {
+          setScreen("parent");
+          reportGrownUps();
+        }, failed)}
       />
     );
   if (screen === "choose")
     return (
       <ChooseScreen
         profile={profile}
-        ready={loaded === subjects}
-        topic={topic}
-        onTopic={setTopic}
+        ready={loaded === lessons}
+        place={place}
+        onPlace={setPlace}
         onLesson={startSession}
         onTables={() => void importTables().then(() => setScreen("tables"), failed)}
         onExit={() => setScreen("home")}
@@ -123,7 +144,7 @@ function Screens() {
     );
   if (screen === "tables") return <TablesScreen profile={profile} onDress={() => dressUp(true, "tables")} onExit={() => setScreen("choose")} />; // needs no lessons
   if (screen === "dress") return <DressScreen earned={dressing.earned} onExit={() => setScreen(dressing.back)} />;
-  if (loaded !== subjects) return <Loading />;
+  if (loaded !== lessons) return <Loading />;
 
   if (screen === "session")
     return (
@@ -131,7 +152,7 @@ function Screens() {
         profile={profile}
         chosen={chosen}
         onExit={(summary?: SessionSummary) => {
-          if (!summary) services.log.append({ type: "session_ended" }, services.clock.now()); // stopped early
+          if (!summary) services.log.append({ type: "session_ended", stopped: true }, services.clock.now());
           const back = chosen ? "choose" : "home";
           setScreen(back);
           if (summary && canDressUp() && choicesNow() > choicesBefore.current) dressUp(true, back);

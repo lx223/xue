@@ -22,6 +22,7 @@ const EXTRA: Visual[] = [
   { kind: "stem_leaf", values: [12, 15, 23, 27, 31] },
   { kind: "carroll", cols: ["even", "not even"], rows: ["> 10", "≤ 10"], cells: [[[12], [13]], [[4], [7]]] },
   { kind: "picture", src: "/icon.svg", alt: "Pip" },
+  { kind: "icon", icon: "hedgehog", label: "hedgehog" },
   { kind: "audio", say: "cat" },
   { kind: "bar_chart", categories: ["a", "b"], values: [3, 5] },
   { kind: "venn", sets: ["even", "> 5"], regions: { "0": [2, 4], "1": [7], "01": [6, 8] } },
@@ -37,6 +38,9 @@ const EXTRA: Visual[] = [
   { kind: "written", method: "long-div", a: 432, b: 15 },
   { kind: "written", method: "add", a: 347, b: 285, show: "question" },
   { kind: "number_line", min: 0, max: 2, denominator: 4, marks: ["3/4", "1 1/2"], mixed: true },
+  // Computing: block programs and pretend screens
+  { kind: "code", code: [{ do: "repeat", times: 2, body: [{ do: "move" }] }], world: { cols: 4, rows: 2, start: [0, 0] }, ran: true },
+  { kind: "screen", app: "chat", rows: [{ t: "Hello!", as: "them", from: "Mei" }] },
   // Round 6 (secondary maths)
   { kind: "tree", branches: [{ label: "H", p: "1/2", children: [{ label: "H", p: "1/2" }, { label: "T", p: null }] }, { label: "T", p: "1/2" }] },
   { kind: "box_plot", min: 0, max: 20, rows: [{ min: 2, q1: 5, med: 8, q3: 12, max: 18 }] },

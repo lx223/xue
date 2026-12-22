@@ -4,10 +4,13 @@ import { UnitMeasureSVG } from "./measure-units";
 import type { DiagramElement, MoreVisual, Visual } from "../core/content/types";
 import { speak } from "../ui/speech";
 import { Pic } from "./pictures";
+import type { IconName } from "../core/content/icon-names";
 import type { PictureName } from "../core/content/picture-names";
 import { BarModelView } from "./barmodel";
 import { BarChartSVG, BlockDiagramSVG, DotPlotSVG, LineGraphSVG, PictogramView, PieChartSVG, StemLeafView, TallyChartView } from "./charts";
 import { ClockView } from "./clock";
+import { CodeView } from "./code";
+import { ScreenView } from "./screen";
 import { CoinsView } from "./coins";
 import { BalanceView, FingersView, FlashView, PictureSceneView, PicturesView } from "./early";
 import { FigureSVG } from "./figure";
@@ -175,7 +178,10 @@ export function PassageView({ text, title }: { text: string; title?: string }) {
   );
 }
 
-function DiagramEl({ e }: { e: DiagramElement }) {
+/** Icon files sit beside the page (public/icons), at whatever address the site is hosted. */
+export const iconUrl = (icon: IconName) => `${import.meta.env.BASE_URL}icons/${icon}.svg`;
+
+export function DiagramEl({ e }: { e: DiagramElement }) {
   const fill = (f?: string) => f ?? "none";
   const stroke = (s?: string) => s ?? C.ink;
   switch (e.el) {
@@ -193,13 +199,18 @@ function DiagramEl({ e }: { e: DiagramElement }) {
           x2={e.x2}
           y2={e.y2}
           stroke={stroke(e.stroke)}
-          strokeWidth={3}
+          strokeWidth={e.width ?? 3}
+          strokeLinecap={e.width ? "round" : undefined}
           strokeDasharray={e.dashed ? "8 6" : undefined}
           markerEnd={e.arrow ? "url(#v-arrow)" : undefined}
         />
       );
     case "path":
-      return <path d={e.d} fill={fill(e.fill)} stroke={stroke(e.stroke)} strokeWidth={3} />;
+      return <path d={e.d} fill={fill(e.fill)} stroke={stroke(e.stroke)} strokeWidth={e.width ?? 3} strokeLinecap="round" strokeLinejoin="round" />;
+    case "icon": {
+      const turn = `translate(${e.x} ${e.y})${e.rotate ? ` rotate(${e.rotate})` : ""}${e.flip ? " scale(-1 1)" : ""}`;
+      return <image href={iconUrl(e.icon)} x={-e.size / 2} y={-e.size / 2} width={e.size} height={e.size} transform={turn} />;
+    }
     case "polygon":
       return <polygon points={e.points.map((p) => p.join(",")).join(" ")} fill={fill(e.fill)} stroke={stroke(e.stroke)} strokeWidth={3} />;
     case "text":
@@ -211,15 +222,20 @@ function DiagramEl({ e }: { e: DiagramElement }) {
   }
 }
 
+/** The arrowhead diagram lines use. Put once inside each <svg> that draws DiagramEl. */
+export const ArrowDefs = () => (
+  <defs>
+    <marker id="v-arrow" viewBox="0 0 10 10" refX={9} refY={5} markerWidth={7} markerHeight={7} orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill={C.ink} />
+    </marker>
+  </defs>
+);
+
 /** Simple diagrams drawn from data (circuits, cells, apparatus) — no image files needed. */
 export function DiagramSVG({ w, h, elements, label }: { w: number; h: number; elements: DiagramElement[]; label?: string }) {
   return (
     <svg viewBox={`0 0 ${w} ${h}`} width="100%" height="100%" role="img" aria-label={label ?? "diagram"}>
-      <defs>
-        <marker id="v-arrow" viewBox="0 0 10 10" refX={9} refY={5} markerWidth={7} markerHeight={7} orient="auto-start-reverse">
-          <path d="M 0 0 L 10 5 L 0 10 z" fill={C.ink} />
-        </marker>
-      </defs>
+      <ArrowDefs />
       {elements.map((e, i) => (
         <DiagramEl key={i} e={e} />
       ))}
@@ -375,6 +391,13 @@ export function MoreVisualView({ visual, render }: { visual: MoreVisual; render:
           <img src={v.src} alt={v.alt} />
         </div>
       );
+    case "icon":
+      return (
+        <figure className="visual v-icon">
+          <img src={iconUrl(v.icon)} alt={v.alt ?? v.label ?? v.icon.replace(/-/g, " ")} draggable={false} />
+          {v.label && <figcaption>{v.label}</figcaption>}
+        </figure>
+      );
     case "audio":
       return <AudioButton say={v.say} label={v.label} big />;
     case "row":
@@ -385,6 +408,10 @@ export function MoreVisualView({ visual, render }: { visual: MoreVisual; render:
       return <PictureSceneView v={v} />;
     case "balance":
       return <BalanceView v={v} />;
+    case "code":
+      return <CodeView v={v} />;
+    case "screen":
+      return <ScreenView v={v} />;
     case "fingers":
       return <FingersView v={v} />;
     case "unit_measure":

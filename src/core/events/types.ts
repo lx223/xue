@@ -1,4 +1,6 @@
 import type { Rep, UnitId } from "../curriculum/types";
+import type { FlowName } from "../planner/planner";
+import type { FlowResult } from "../session/flows";
 import type { FactForm } from "../tables/facts";
 
 export type StageName = "check" | "teach" | "practise" | "quiz" | "reflect" | "revisit";
@@ -12,8 +14,13 @@ interface Base {
 
 // The event log is the single source of truth. Mastery, parent views and analytics are all derived from it.
 export type TutorEventBody =
-  | { type: "session_started" }
-  | { type: "session_ended" }
+  /** `chosen`: the child picked the lesson, rather than Pip. */
+  | { type: "session_started"; chosen?: true }
+  /** `stopped`: the child stopped it part-way. */
+  | { type: "session_ended"; stopped?: true }
+  /** The session's one lesson. Stopping the session part-way leaves no `lesson_ended`. */
+  | { type: "lesson_started"; unit: UnitId; flow: FlowName }
+  | { type: "lesson_ended"; unit: UnitId; result: FlowResult }
   | {
       type: "item_answered";
       unit: UnitId;
@@ -46,6 +53,8 @@ export type TutorEventBody =
   | { type: "flagged_for_parent"; unit: UnitId; reason: string }
   /** Times tables: one try at one fact, `a × b`. Attempt 2 is after a hint. Not tied to a unit, so mastery ignores it. */
   | { type: "fact_answered"; a: number; b: number; form: FactForm; attempt: 1 | 2; correct: boolean; ms: number; response: number }
+  | { type: "tables_started"; table: number | "mix" }
+  | { type: "tables_ended"; stopped?: true }
   /** A decoration for Pip that the child chose to keep (an id from src/core/pip/decorations.ts). */
   | { type: "decoration_chosen"; decoration: string }
   | { type: "reflect"; unit: UnitId; confidence: 1 | 2 | 3 };

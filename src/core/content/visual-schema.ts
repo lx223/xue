@@ -2,7 +2,9 @@
 // A visual is valid here exactly when VisualView can draw it.
 import { LENGTH_OBJECTS, MEASURE_UNITS } from "./measure-units";
 import { MathError, parseExpression } from "../grader/algebra";
+import { INPUTS_SCHEMA, PROGRAM_SCHEMA, WORLD_SCHEMA } from "../code/schema";
 import { check, s, type Schema } from "../schema";
+import { ICON_NAMES } from "./icon-names";
 import { COLOUR_NAMES, PICTURE_NAMES } from "./picture-names";
 import { lineValue } from "./line-values";
 import { WRITTEN_METHODS, writtenProblems } from "../items/written";
@@ -107,16 +109,19 @@ export const SHAPE_NAMES = [
 const colour = s.opt(s.custom("a colour (#rgb, #rrggbb or a CSS name)", (v, p) =>
   typeof v === "string" && /^(#[0-9a-f]{3}|#[0-9a-f]{6}|[a-z]{3,20}|none)$/i.test(v) ? [] : [`${p}: not a colour: ${JSON.stringify(v)}`],
 ));
-const DIAGRAM_ELEMENT = s.tagged("el", {
+const iconName = s.str(ICON_NAMES);
+export const DIAGRAM_ELEMENT = s.tagged("el", {
   rect: s.obj({ el: s.lit("rect"), x: s.num(), y: s.num(), w: s.num(), h: s.num(), r: s.opt(s.num()), fill: colour, stroke: colour }),
   circle: s.obj({ el: s.lit("circle"), x: s.num(), y: s.num(), r: s.num({ min: 0 }), fill: colour, stroke: colour }),
   ellipse: s.obj({ el: s.lit("ellipse"), x: s.num(), y: s.num(), rx: s.num({ min: 0 }), ry: s.num({ min: 0 }), fill: colour, stroke: colour }),
-  line: s.obj({ el: s.lit("line"), x1: s.num(), y1: s.num(), x2: s.num(), y2: s.num(), stroke: colour, arrow: s.opt(s.bool()), dashed: s.opt(s.bool()) }),
+  line: s.obj({ el: s.lit("line"), x1: s.num(), y1: s.num(), x2: s.num(), y2: s.num(), stroke: colour, arrow: s.opt(s.bool()), dashed: s.opt(s.bool()), width: s.opt(s.num({ min: 0.5, max: 60 })) }),
+  icon: s.obj({ el: s.lit("icon"), icon: iconName, x: s.num(), y: s.num(), size: s.num({ min: 1 }), flip: s.opt(s.bool()), rotate: s.opt(s.num()) }),
   path: s.obj({
     el: s.lit("path"),
     d: s.custom("SVG path data", (v, p) => (typeof v === "string" && /^[MmLlHhVvCcSsQqTtAaZz0-9.,\s-]+$/.test(v) ? [] : [`${p}: not SVG path data`])),
     fill: colour,
     stroke: colour,
+    width: s.opt(s.num({ min: 0.5, max: 60 })),
   }),
   polygon: s.obj({ el: s.lit("polygon"), points: s.arr(s.tuple(s.num(), s.num()), 3), fill: colour, stroke: colour }),
   text: s.obj({ el: s.lit("text"), x: s.num(), y: s.num(), text: s.text(), size: s.opt(s.num({ min: 6, max: 120 })), anchor: s.opt(s.str(["start", "middle", "end"])) }),
@@ -432,6 +437,7 @@ export const VISUAL_SCHEMA: Schema = s.tagged("kind", {
   passage: s.obj({ kind: s.lit("passage"), text: s.text(), title: optText() }),
   diagram: s.obj({ kind: s.lit("diagram"), w: s.num({ min: 10, max: 2000 }), h: s.num({ min: 10, max: 2000 }), elements: s.arr(DIAGRAM_ELEMENT, 1, 200), label: optText() }),
   picture: s.obj({ kind: s.lit("picture"), src: pictureSrc, alt: s.text() }),
+  icon: s.obj({ kind: s.lit("icon"), icon: iconName, label: optText(), alt: optText() }),
   figure: FIGURE_SCHEMA,
   tree: TREE_SCHEMA,
   box_plot: BOX_PLOT_SCHEMA,
@@ -453,6 +459,26 @@ export const VISUAL_SCHEMA: Schema = s.tagged("kind", {
     right: s.arr(pictureSet, 0, 3),
     down: s.opt(s.str(["left", "right", "level"])),
     label: optText(),
+  }),
+  code: s.custom("a program, a robot's grid, or both", (v, p) => {
+    const out = check(
+      s.obj({ kind: s.lit("code"), code: s.opt(PROGRAM_SCHEMA), world: s.opt(WORLD_SCHEMA), ran: s.opt(s.bool()), inputs: s.opt(INPUTS_SCHEMA), highlight: optText(), label: optText() }),
+      v,
+      p,
+    );
+    const c = v as { code?: unknown; world?: unknown };
+    return out.length || c.code || c.world ? out : [`${p}: needs code, a world, or both`];
+  }),
+  screen: s.obj({
+    kind: s.lit("screen"),
+    app: s.opt(s.str(["web", "chat", "popup", "plain"])),
+    title: optText(),
+    address: optText(),
+    rows: s.arr(
+      s.obj({ t: s.text(), as: s.opt(s.str(["heading", "text", "small", "button", "link", "input", "result", "ad", "me", "them", "image"])), from: optText(), sub: optText() }),
+      1,
+      10,
+    ),
   }),
   fingers: s.obj({ kind: s.lit("fingers"), n: s.int(0, 10) }),
   written: s.custom("written method", (v, p) => {

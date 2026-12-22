@@ -30,7 +30,7 @@ Design principles that decide most questions:
 - × and ÷: the 2, 5 and 10 tables in symbol-only items, products ≤ 100; counting in 3s is fine; 3 and 4 only with objects or arrays
 - fractions 1/2, 1/3, 1/4, 2/4, 3/4 of a shape, set, length or quantity; no comparing other fractions
 - time to 5 minutes; money in one unit (pence or whole pounds, no £2.50); no decimals
-**A range card for every year (required).** No batch starts until its year has a card, written from the statutory text by the year coordinator. Cards in force: Y2 (above), Y1 (below), Reception in `ledger/R.md`, Y3 in `ledger/Y3.md`. Wave B coordinators write the Y4, Y5 and Y6 cards in the same form before their first batch, and copy them here. A card must:
+**A range card for every year (required).** No batch starts until its year has a card, written from the statutory text by the year coordinator. Cards in force: Y2 (above), Y1, Y4, Y5 and Y6 (below), Reception in `ledger/R.md`, Y3 in `ledger/Y3.md`. A card must:
 - say which limits are for **recall** and which for **calculation** ("products ≤ 96 for table facts in symbol-only items; 2-digit × 1-digit to 999");
 - state measure and money exceptions explicitly (Y3: g and ml to 2999 only when converting from kg or l). Check each year's statutory text for km, decimals, negative numbers and £.p notation; don't assume;
 - say what "met" means: taught in the episode only, with no item spec;
@@ -46,6 +46,39 @@ Year 1 (from `ledger/Y1.md`, with review additions):
 - money: totals ≤ 20p in bands 1–2 (band 3 ≤ 50p); never £ and p mixed; no change
 - shapes: sides and corners (not vertices); "clockwise" is Y2; no coordinates
 - language: prompts ≤ 8 words (max 10), spoken sentences ≤ 10 words (max 12)
+
+Year 4
+- whole numbers to 10,000, written without a separator up to 9999 and as "10,000"; negative whole numbers in counting and temperature only
+- + and −: columns to 4 digits. × and ÷: recall to 12 × 12; written × to 3 digits × 1 digit; ÷ beyond the tables is an extension (`EXT.5`)
+- fractions: denominators to 12, plus 100 for hundredths; + and − only with the same denominator; mixed numbers met as totals; no fraction × or ÷ beyond "a fraction of an amount" with a whole-number answer
+- decimals: tenths and hundredths; compare only with the same number of places; rounding only from one place to a whole number
+- measures: km/m, m/cm, cm/mm, kg/g, l/ml, whole numbers or one simple half ("1 1/2 km"); £.p notation is used; perimeter of rectilinear shapes with "2 × (length + width)" said in words; area by counting squares, no formula and no cm²
+- time: 12- and 24-hour clocks, hours/minutes/seconds, years/months, weeks/days
+- shapes: acute and obtuse by eye against a right angle, no degrees; coordinates in the first quadrant; translations in words ("3 right and 2 up")
+- data: bar charts, pictograms, tables, time graphs; scales in 2s, 5s, 10s, 20s, 25s, 50s, 100s
+
+Year 5
+- whole numbers to 1,000,000, with commas from 10,000 on screen ("45,000"; 4500 has none); negative whole numbers in context and through zero; Roman numerals to M
+- × and ÷: written × to 4 digits × 2 digits, short ÷ to 4 digits ÷ 1 digit; squares, cubes and primes to 100
+- fractions: related denominators only (one a multiple of the other); fraction × whole number; no fraction × fraction, no ÷
+- decimals: to 3 places; + and − to 3 places; × and ÷ only by 10, 100 and 1000. Percentages: as hundredths, and of the listed fractions; "a percentage of an amount" only through 1/2, 1/4, 1/5 and 1/10 equivalents
+- measures: metric conversions to 3 places; imperial only as rough equivalents, always given in the question; area of rectangles in cm² and m² with "length × width"; volume by counting cm³ cubes
+- angles in degrees, protractor to the nearest 5° (1° in band 3); angles at a point, on a line and in rectangles only, not in triangles (`EXT.6` excepted)
+- reflection in lines parallel to the axes, translation in words; first quadrant only
+- data: line graphs, tables, timetables
+
+Year 6
+- whole numbers to 10,000,000 with commas; negatives in context, difference across zero, and in the four quadrants
+- × and ÷: 4 digits × 2 digits and ÷ 2 digits (long and short), remainders as whole numbers, fractions or decimals; order of operations with brackets, no powers in mixed calculations
+- fractions: + and − with any denominators; proper fraction × proper fraction; proper fraction ÷ whole number; no ÷ by a fraction
+- decimals: to 3 places; decimal × whole number and ÷ whole number with answers to 2 places; percentages of amounts; fraction, decimal and percentage equivalents
+- ratio in words and as a : b; scale factors, whole numbers and simple halves
+- algebra: letters for formulae, sequences and unknowns; "3n" is met with "3 × n" beside it; no negative solutions, no collecting terms beyond the KP
+- measures: conversions to 3 places; miles and km as 5 miles ≈ 8 km; area of parallelograms and triangles; volume of cuboids in cm³ and m³
+- geometry: angles in triangles, quadrilaterals and regular polygons, vertically opposite angles, parts of circles (no π); reflection in the axes
+- data: pie charts, line graphs, the mean. Probability and the other averages only in `EXT`
+
+In Years 4 to 6, "met" means shown in an episode only, with no item.
 
 Time budget once you know the format: 10–15 minutes per KP. Don't polish one pack past the checklist while others have none.
 
@@ -298,7 +331,7 @@ Entry: `{ "id", "description", "reaction", "hint" }`.
 | `reaction` | the child, straight after the error | 1–2 short sentences: name what happened kindly, then the right answer with `{answer}` |
 | `hint` | the child, on the second try | a question or a nudge that points at the step, **never the answer** |
 
-Shared ids: reuse these exact ids and meanings across packs so reports can group them. **`research/content/misconceptions.md` is the registry** (round 5): every id a pack uses must be listed there, once, with one meaning, or `content:check` fails (`misconception-id` lint). Check it before inventing an id; reuse an id only when the meaning matches (not its mirror image: `added_ones_to_tens` 43 + 5 → 93 and `added_tens_to_ones` 34 + 20 → 36 are different ids). Year coordinators add new ids under their `## <YEAR>` section as `| \`id\` | meaning |` rows.
+Shared ids: reuse these exact ids and meanings across packs so reports can group them. **`research/content/misconceptions.md` is the registry** (round 5; other subjects add theirs to `misconceptions-EN.md`, `-SC.md` or `-CO.md`, which are read together with it): every id a pack uses must be listed there, once, with one meaning, or `content:check` fails (`misconception-id` lint). Check it before inventing an id; reuse an id only when the meaning matches (not its mirror image: `added_ones_to_tens` 43 + 5 → 93 and `added_tens_to_ones` 34 + 20 → 36 are different ids). Year coordinators add new ids under their `## <YEAR>` section as `| \`id\` | meaning |` rows.
 
 Three ids are narrower than their registry rows say (registry update pending; follow these meanings now):
 - `off_by_one` is only the one-way fencepost: counted the start when counting on. Not for counting a picture, a ten-frame total or a recalled fact.
@@ -756,3 +789,84 @@ The library arrow's tip is now 70° (it was 81.8°). A test checks that no libra
 ### Still not possible
 - Objects in a `picture_scene` can't be named by colour (`named` is `pictures` only).
 - `unit_measure` measures length only (no capacity in cups or mass in cubes on a balance beyond `balance`).
+
+## 15. Science and other fact-based subjects: banks, icons, moving diagrams
+
+`template` (§4) is for numbers that vary. For facts and ideas, write rows of plain JSON and let code pick, mix and shuffle them. All three banks work in any subject and need no expressions.
+
+### `question-bank`
+`{"generator": "question-bank", "params": {"rep": "picture", "questions": [ … ]}}`. Each question:
+
+| Key | Meaning |
+|---|---|
+| `band` | 1 meeting the idea, 2 using it, 3 the tricky cases. Left out: any band. Every band needs at least 2 questions; 3 or more keeps practice fresh |
+| `rep` | overrides the bank's `rep` for this question |
+| `prompt`, `say?`, `show?`, `explain`, `answerText?`, `check?` | as in a template (`say` defaults to the prompt, `answerText` to the right option) |
+| `options` + `answer` | tap one; if `answer` is a list, tap all that fit |
+| `statement` + `answer: true/false` | true or false |
+| `order` (+ `ends?`) | cards to put in order, written in the right order; no `answer` |
+| `widget` + `answer` | any other widget written in full: `label-diagram`, `fill-blanks`, `text-entry`, `word-build`, `sentence-build`, `highlight-text`, `audio-choice`, `measure-read`, … |
+| `wrong` | `[{"answer": …, "id": "<misconception>"}]`: predicted wrong answers |
+| `shuffle: false` | keep options in the order written |
+
+Give exactly one of `options`, `statement`, `order` or `widget`. An option or card is text (`"wood"`), or `{label?, value?, icon?, visual?, say?, alt?}`; `value` defaults to the label. Reception and Year 1 options are read aloud unless `readOptions: false`.
+
+### `sort-bank`
+`{rep, prompt, buckets: ["fish", …], cards: [{label, icon?, bucket, band?, why?, wrong?: {"<group>": "<misconception>"}}], counts?: [4, 5, 6]}`. Each item deals a fresh handful with something in every group (when they fit). Mark the cards children often misplace `"band": 3` (at least 2): they fill half of a band 3 item. `why` is said after a miss.
+
+### `match-bank`
+`{rep, prompt, pairs: [{left, right, band?, say?}], counts?: [3, 4, 5]}`. Two lefts may share a right; they are never dealt together.
+
+### Icons
+`{"kind": "icon", "icon": "hedgehog", "label"?, "alt"?}` draws one of the flat pictures in `public/icons` (names: `src/core/content/icon-names.ts`). In a diagram: `{"el": "icon", "icon": "sun", "x", "y", "size"}`, with x and y the centre.
+
+### Moving diagrams
+The `Animate` scene takes a diagram (`w`, `h`, `elements`) whose elements may also have `at` / `until` (when they appear and go, 0–1 of the beat), `move: {x, y, from?, to?}`, `orbit: {x, y, turns?, tilt?}` and `shake`. Use it when the movement is the idea (water climbing a stem, the Moon going round the Earth). The storyboard shows the last frame.
+
+### Science rules
+- **True now and true later.** Don't teach a simplification that must be unlearned: not "heavy things sink", "plants eat soil", "the Sun moves round us", "all metals are magnetic", "electricity gets used up". Say "most", "many" or "usually" when there are exceptions, and never key an exception as wrong.
+- **Classify by the feature, not the place**: a whale is a mammal because it breathes air and feeds its young milk.
+- **Anything to try away from the screen must be safe for a young child**: no tasting unknown things, no looking at the Sun, no mains electricity, no flames or hot water, no wild fungi or berries, nothing small enough to choke on for Reception. Say "with a grown-up" for water, scissors, kitchens and going outside, and "wash your hands" after soil and animals.
+- **Bodies, growing up and health**: factual and kind. No comparing bodies, no "good" and "bad" foods, no blame. Puberty and reproduction stay at the level of the statutory text.
+- Real names of species are common British ones first (oak, robin, hedgehog); numbers and records are given only when the lesson needs them, and rounded.
+
+## 16. Computing: block programs and pretend screens
+
+Gallery demos under "Computing" (`?gallery`; key in brackets). Programs really run (`src/core/code/program.ts`), so answers are worked out or checked by running them, never typed in on trust.
+
+### Programs
+A program is a list of blocks, `{"do": …}`:
+
+| Block | Reads as |
+|---|---|
+| `{do: "when", event: "green flag tapped"}` | when green flag tapped (first block only) |
+| `move`, `back` (+ `steps?`, default 1), `left`, `right` | move 2, back 1, turn left, turn right (quarter turns) |
+| `{do: "go", dir: "up", steps?}` | one arrow step, whichever way the robot faces (Reception, Year 1) |
+| `{do: "say", text}`, `{do: "act", text}` | say "Hi", or any action ("turn the heater on"). `{score}` in the text is filled from a variable |
+| `{do: "set", var, to}`, `{do: "change", var, by}` | set score to 0, change score by 1 |
+| `{do: "ask", text, var}` | ask "How old are you?" and keep the answer in `age` |
+| `{do: "repeat", times, body: []}`, `{do: "until", cond, body: []}` | repeat 4 times, repeat until |
+| `{do: "if", cond, then: [], else?: []}` | if, if … else |
+
+`steps`, `to`, `by`, `times` and `cond` can be expressions over variables and inputs (`"score > 3"`, `"temperature < 18"`). Two conditions look at the robot's grid: `wall_ahead` and `at_goal`. A program that runs over 500 blocks counts as never stopping.
+
+A **world** is the robot's grid: `{cols, rows, start: [x, y], dir?, goal?, walls?, stars?, pen?}`. Squares count from 0 at the top left. `pen: true` draws the robot's path.
+
+### Widgets
+| Widget | Params | Answer |
+|---|---|---|
+| `code-read` | `code`, `world?`, `inputs?`, `tap?` | `tap: "cell"`: the square the robot stops on, `{x, y}`. `tap: "block"`: the block's path, `"1"` for the second block, `"1.0"` for the first block inside it, `"1.e0"` inside its else [`code-debug`]. No `tap`: `options` or a number, as in `measure-read` [`code-variables`] |
+| `code-build` | `palette` (1–8 blocks), `start?` (a program to fix), `world?`, `cases?` (`[{inputs?, answers?}]`), `uses?` (blocks that must appear), `maxBlocks?`, `facing?` (the last direction matters) | one right program [`code-loop`, `code-if`] |
+
+`code-build` marks what a program **does**, so any program that works is right. It is right when the robot reaches the goal with every star and no bump; with `pen`, when the drawing is the same; without a world, when it says and does the same as the answer in every case. Give an `if` at least one case each side of the condition, and one on the boundary. Children can press Run as often as they like before Check.
+
+Content check refuses a `code-read` answer that isn't where the robot stops, a `code-build` answer that doesn't work or bumps, and a `start` that already works.
+
+In templates: `codeEnd(code, world)` gives the last square, `codeRun(code, world?, inputs?, answers?)` gives `{x, y, dir, vars, out, bumped, stars}`, and `codeCount(code)` the number of blocks.
+
+### Pictures and scenes
+- `{"kind": "code", "code"?, "world"?, "ran"?, "inputs"?, "highlight"?}` draws a program, a grid or both; `ran: true` shows the robot where it stops.
+- `{"kind": "screen", "app": "web" | "chat" | "popup" | "plain", "title"?, "address"?, "rows": [{"t", "as"?, "from"?, "sub"?}]}` is a pretend web page, chat or pop-up [`screen-search`]. Always invented: no real sites, brands, usernames or addresses. Web addresses end in `.example`.
+- The `CodeRun` scene runs a program one block at a time: `{code, world?, inputs?, answers?, caption?}`. Give it about a second for each block that runs.
+- `pictures` also has: tablet, laptop, phone, desktop, keyboard, mouse, camera, printer, robot, headphones, microphone, speaker, television, washer, microwave, remote, trafficlight, till, torch, padlock, envelope, folder, router, server.
+- Representation tags: `code-blocks` and `screen`.

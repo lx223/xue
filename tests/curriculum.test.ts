@@ -159,14 +159,23 @@ describe("knowledge-point loader", () => {
 });
 
 describe("lazy loading per subject", () => {
-  it("maths alone loads only maths files; English packs aren't checked or rejected", async () => {
+  it("maths alone loads only maths files; packs of other subjects aren't downloaded", async () => {
     const ma = await loadCatalog(["MA"]);
     expect(ma.report.curriculumFiles.every((f) => f.includes("/maths/"))).toBe(true);
     expect(ma.curriculum.units.every((u) => u.subject === "MA")).toBe(true);
+    expect(ma.report.packs.every((p) => p.unit.startsWith("MA."))).toBe(true);
     expect(ma.report.rejected).toEqual([]);
-    const all = await loadCatalog(["MA", "EN", "SC"]);
+    const all = await loadCatalog(["MA", "EN", "SC", "CO"]);
     expect(all.report.curriculumFiles.length).toBeGreaterThan(ma.report.curriculumFiles.length);
     expect(all.report.curriculumProblems).toEqual([]);
+  });
+
+  it("stops at a school year when asked, with no problems from renames or prerequisites left out", async () => {
+    const r = await loadCatalog(["MA"], 0, { upToYear: "Y1" });
+    expect(new Set(r.curriculum.units.map((u) => u.year))).toEqual(new Set(["R", "Y1"]));
+    expect(new Set(r.report.taught.map((u) => u.split(".")[1]))).toEqual(new Set(["R", "Y1"]));
+    expect(r.report.curriculumProblems).toEqual([]);
+    expect(r.report.rejected).toEqual([]);
   });
 });
 

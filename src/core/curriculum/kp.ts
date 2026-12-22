@@ -54,7 +54,7 @@ const subjectRank = (s: string) => {
 };
 
 /**
- * Build the curriculum graph. Order: year (R → Y13), then subject (MA, EN, SC), then file order
+ * Build the curriculum graph. Order: year (R → Y13), then subject (MA, EN, SC, CO), then file order
  * of objectives and knowledge points. Prerequisites that point outside the loaded files are kept
  * as `externalPrereqs` (warning, not error), so loading one year on its own works.
  */

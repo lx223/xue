@@ -19,7 +19,7 @@ export interface LoadReport {
   packs: PackReport[];
   /** Pack files dropped because of problems (their units count as "no content"). */
   rejected: PackReport[];
-  /** Pack files for subjects that weren't loaded (not checked, not used). */
+  /** Pack files whose unit belongs to a subject that wasn't loaded: the file is in the wrong folder (not checked, not used). */
   skipped: string[];
   /** Units (knowledge points) with a valid pack. */
   taught: UnitId[];
@@ -44,17 +44,19 @@ export function applyPackMeta(c: Curriculum, packs: Record<UnitId, ContentPack>)
   };
 }
 
-/**
- * Validate pack files against a curriculum. Packs for subjects outside `subjects` are skipped (not rejected),
- * so loading maths alone doesn't report English packs as broken.
- */
-/** Extra checks for content:check (lints are off at app start-up). */
+/** Loading and checking options. The extra checks are for content:check (lints are off at app start-up). */
 export interface CheckOptions {
   lint?: boolean;
   blockedPhrases?: string[];
   misconceptionIds?: ReadonlySet<string>;
+  /** Load years up to and including this one only (default: every year). */
+  upToYear?: string;
 }
 
+/**
+ * Validate pack files against a curriculum. Packs for subjects outside `subjects` are skipped (not rejected),
+ * so loading maths alone doesn't report English packs as broken.
+ */
 export function buildCatalog(files: Record<string, ContentPack>, base: Curriculum, samples?: number, subjects?: string[], check: CheckOptions = {}) {
   const reports: PackReport[] = [];
   const skipped: string[] = [];
@@ -83,17 +85,18 @@ export function buildCatalog(files: Record<string, ContentPack>, base: Curriculu
 const cache = new Map<string, Promise<Catalog>>();
 
 /**
- * Load the catalog for some subjects (default: maths only). Curriculum files load lazily per subject.
+ * Load the catalog for some subjects (default: maths only). Curriculum and pack files load lazily per
+ * subject and year.
  * `samples` = items generated per item spec and band while validating packs. The app uses 0: a cheap structural
  * check (schemas, generators, params, scenes, widget specs), so it never drops a pack that content:check passed —
  * sampling (items grade their own answers, rules fire on their examples) is content:check's job.
  */
 export function loadCatalog(subjects: string[] = ["MA"], samples = 0, check: CheckOptions = {}): Promise<Catalog> {
-  const key = `${[...subjects].sort().join(",")}|${samples}|${check.lint ? "lint" : ""}`;
+  const key = `${[...subjects].sort().join(",")}|${samples}|${check.lint ? "lint" : ""}|${check.upToYear ?? ""}`;
   let p = cache.get(key);
   if (!p) {
     p = (async () => {
-      const [load, packFiles] = await Promise.all([loadCurriculum(subjects), loadPackFiles()]);
+      const [load, packFiles] = await Promise.all([loadCurriculum(subjects, check.upToYear), loadPackFiles(subjects, check.upToYear)]);
       const built = buildCatalog(packFiles, load.curriculum, samples, subjects, check);
       const report: LoadReport = {
         subjects,

@@ -2,9 +2,11 @@
 import { LINES } from "../core/buddy/lines";
 import type { ContentPack, ThemeId } from "../core/content/types";
 import type { Curriculum, UnitId } from "../core/curriculum/types";
-import { LocalStorageEventLog } from "../core/events/store";
+import { onLogEvent } from "../analytics";
+import { LocalStorageEventLog, observe } from "../core/events/store";
 import { rulesPicker } from "../core/planner/picker";
-import { DEFAULT_YEAR, type LearnerScope } from "../core/planner/scope";
+import { SUBJECTS } from "../core/curriculum/ids";
+import { DEFAULT_YEAR, nextYear, type LearnerScope } from "../core/planner/scope";
 import type { Reward } from "../core/session/session";
 import { OffsetClock } from "../core/util/clock";
 import type { LoadReport } from "../catalog";
@@ -16,14 +18,16 @@ export interface Profile {
   reward?: Reward;
   /** School year ("R", "Y1" … "Y13"). Missing on profiles made before 2026-11-28: treated as Y2 until set. */
   year?: string;
-  /** Extra subjects shown in the child flow (maths is always on). Grown-ups toggle, off by default. */
-  extraSubjects?: string[];
+  /** Subjects the child learns, chosen in Grown-ups. Missing = every subject. */
+  subjects?: string[];
+  /** Whether a grown-up lets Pip share how lessons go. Missing until they have been told about it: nothing is sent. */
+  sharing?: boolean;
 }
 
 const PROFILE_KEY = "tutor.profile.v1";
 
-/** Subjects in the child flow: maths first; English/science only when the Grown-ups toggle is on. */
-export const subjectsFor = (p: Profile | null) => ["MA", ...(p?.extraSubjects ?? [])];
+/** Subjects in the child flow, in teaching order. */
+export const subjectsFor = (p: Profile | null) => Object.keys(SUBJECTS).filter((s) => !p?.subjects?.length || p.subjects.includes(s));
 export const scopeFor = (p: Profile): LearnerScope => ({ year: p.year ?? DEFAULT_YEAR, subjects: subjectsFor(p) });
 
 const fresh = () => ({
@@ -31,7 +35,7 @@ const fresh = () => ({
   packs: {} as Record<UnitId, ContentPack>,
   report: undefined as unknown as LoadReport,
   // Migrates stored progress (old unit ids such as "NPV.2-u1") through the curriculum's aliases on load.
-  log: new LocalStorageEventLog(ALIASES),
+  log: observe(new LocalStorageEventLog(ALIASES), onLogEvent),
   clock: new OffsetClock(),
   picker: rulesPicker,
   lines: LINES,
@@ -41,11 +45,22 @@ const fresh = () => ({
 const g = globalThis as { __pipServices?: ReturnType<typeof fresh> };
 export const services = (g.__pipServices ??= fresh());
 
-/** Load the curriculum and packs for the profile's subjects (lazy per subject) into `services`. */
+/** What to load for this child. Lessons are loaded again when it changes. */
+export const lessonsKey = (p: Profile | null) => (p ? [p.year ?? DEFAULT_YEAR, ...subjectsFor(p)].join(",") : "none");
+
+let latestLoad = 0;
+
+/**
+ * Load the curriculum and packs for the profile's subjects into `services`: every year up to the one after the child's,
+ * where a child who finishes their own year goes next.
+ */
 export async function loadServices(p: Profile | null): Promise<void> {
+  const mine = ++latestLoad;
   // Imported here, not at the top: the catalog pulls in every scene and generator, which the home screen doesn't need.
   const { loadCatalog } = await import("../catalog");
-  const cat = await loadCatalog(subjectsFor(p));
+  if (!p) return; // not set up yet: which lessons to download depends on the child's year
+  const cat = await loadCatalog(subjectsFor(p), 0, { upToYear: nextYear(p.year ?? DEFAULT_YEAR) });
+  if (mine !== latestLoad) return; // the year or subjects changed meanwhile
   services.curriculum = cat.curriculum;
   services.packs = cat.packs;
   services.report = cat.report;

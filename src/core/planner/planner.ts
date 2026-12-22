@@ -1,4 +1,6 @@
 import type { Curriculum, UnitId } from "../curriculum/types";
+import type { TutorEvent } from "../events/types";
+import { SUBJECTS } from "../curriculum/ids";
 import { effectivePrereqs, findUnit, unitsInOrder } from "../curriculum/graph";
 import { assumedKnown, unitRankFor, yearCeilings, type LearnerScope } from "./scope";
 import type { Mastery } from "../learner/mastery";
@@ -39,6 +41,24 @@ export interface EligibleOptions {
 export function chosenCandidate(unit: UnitId, m: Mastery | undefined): Candidate {
   const flow = isSecureOrBetter(m) ? "again" : m?.state === "needs_review" ? "relearn" : "learn";
   return { unit, flow, reason: "chosen by the child" };
+}
+
+/**
+ * Subjects take turns: new lessons come from the subject taught longest ago (ties: subject order). Lessons to teach again
+ * after a failed re-check still go first. Within a subject the order doesn't change.
+ */
+export function takeTurns(learn: Candidate[], c: Curriculum, events: TutorEvent[]): Candidate[] {
+  const lastTaught = new Map<string, number>();
+  for (const e of events) {
+    if (e.type !== "stage_result" || e.stage === "revisit") continue;
+    const subject = findUnit(c, e.unit)?.subject;
+    if (subject) lastTaught.set(subject, Math.max(lastTaught.get(subject) ?? 0, e.at));
+  }
+  const turn = (x: Candidate) => (x.flow === "relearn" ? -1 : (lastTaught.get(findUnit(c, x.unit)!.subject) ?? 0));
+  return learn
+    .map((x, i) => ({ x, i, t: turn(x), s: Object.keys(SUBJECTS).indexOf(findUnit(c, x.unit)!.subject) }))
+    .sort((a, b) => a.t - b.t || (a.t < 0 ? 0 : a.s - b.s) || a.i - b.i)
+    .map(({ x }) => x);
 }
 
 /**
