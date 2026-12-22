@@ -1,0 +1,38 @@
+import { expect, history, openAs, openGrownUps, SAM, test } from "./pip";
+
+test("a quick tap doesn't open the grown-ups area", async ({ page }) => {
+  await openAs(page, SAM);
+  await page.getByRole("button", { name: "Grown-ups" }).click();
+  await page.waitForTimeout(2500); // longer than the hold
+  await expect(page.getByRole("heading", { name: "Hi Sam!" })).toBeVisible();
+  await openGrownUps(page);
+});
+
+test("settings are saved and progress can be reset", async ({ page }) => {
+  await openAs(page, SAM);
+  await openGrownUps(page);
+  await page.getByRole("tab", { name: "Settings" }).click();
+  await page.getByLabel("Child's first name").fill("Samira");
+  await page.getByRole("button", { name: "Save" }).click();
+  await expect(page.getByText("Pip will call them Samira.")).toBeVisible();
+
+  expect((await history(page)).length).toBeGreaterThan(0);
+  await page.getByRole("button", { name: "Reset progress" }).click();
+  await page.getByRole("button", { name: "Cancel" }).click();
+  expect((await history(page)).length).toBeGreaterThan(0);
+  await page.getByRole("button", { name: "Reset progress" }).click();
+  await page.getByRole("button", { name: "Delete progress" }).click();
+  await expect(page.getByText("Progress deleted")).toBeVisible();
+  expect(await history(page)).toEqual([]);
+
+  await page.getByRole("button", { name: "Back to Pip" }).click();
+  await expect(page.getByRole("heading", { name: "Hi Samira!" })).toBeVisible();
+});
+
+test("every lesson pack loads in the browser", async ({ page }) => {
+  await openAs(page, SAM);
+  await openGrownUps(page);
+  await page.getByRole("tab", { name: "Content" }).click();
+  await expect(page.getByText(/Taught: [1-9]\d*\./)).toBeVisible();
+  await expect(page.getByText("Pack not loaded")).toHaveCount(0);
+});

@@ -10,6 +10,7 @@ import { OffsetClock } from "../core/util/clock";
 import { makeRng } from "../core/util/rng";
 import { canRender } from "../widgets/registry";
 import { THEMES } from "../content";
+import { sessionSeed } from "./checks";
 import { loadCatalog, type LoadReport } from "../catalog";
 import { ALIASES } from "../curriculum";
 
@@ -72,7 +73,7 @@ export function saveProfile(p: Profile) {
 export function sessionDeps(p: Profile): SessionDeps {
   return {
     ...services,
-    rng: makeRng(Date.now() & 0xffffffff),
+    rng: makeRng(sessionSeed()),
     child: { name: p.name, theme: THEMES[p.theme] },
     reward: p.reward,
     canRender,
