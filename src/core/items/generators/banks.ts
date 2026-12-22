@@ -190,6 +190,7 @@ function questionBank(i: GeneratorInput): Item {
   const wrong = (q.wrong ?? []).map((w) => (typeof w.answer === "boolean" ? { ...w, answer: String(w.answer) } : w));
   return {
     id: `${i.unit}:question-bank:${i.seq}`,
+    key: JSON.stringify([q.prompt, q.say, q.show, q.statement, q.answer ?? q.order, q.widget]),
     unit: i.unit,
     kind: "question-bank",
     rep: q.rep ?? p.rep,
@@ -278,6 +279,7 @@ function sortBank(i: GeneratorInput): Item {
   const text = grouped(p.buckets, cards);
   return {
     id: `${i.unit}:sort-bank:${i.seq}`,
+    key: JSON.stringify([p.prompt, cards.map(valueOf).sort()]),
     unit: i.unit,
     kind: "sort-bank",
     rep: p.rep,
@@ -349,6 +351,7 @@ function matchBank(i: GeneratorInput): Item {
   const text = words.map((w) => w.replace(/\.$/, "")).join(". ");
   return {
     id: `${i.unit}:match-bank:${i.seq}`,
+    key: JSON.stringify([p.prompt, pairs.map((x) => valueOf(x.left)).sort()]),
     unit: i.unit,
     kind: "match-bank",
     rep: p.rep,

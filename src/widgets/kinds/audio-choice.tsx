@@ -1,21 +1,15 @@
 // Listen, then answer: the browser reads `say` aloud (speech synthesis, en-GB voice; replay any time).
 // Answer by tapping an option (options may have their own speaker), typing, or the number pad.
 import { Button } from "@ui-sdk/react/button";
-import { useEffect } from "react";
-import { speak } from "../../ui/speech";
 import { AudioButton } from "../../visuals/more";
 import { VisualView } from "../../visuals/views";
 import { optionName, RespondArea } from "../parts";
 import { defineWidget } from "../types";
 
-export const widget = defineWidget("audio-choice", ({ spec, onAnswer }) => {
-  useEffect(() => {
-    if (spec.autoplay !== false) void speak(spec.say);
-  }, [spec.say, spec.autoplay]);
-  return (
+export const widget = defineWidget("audio-choice", ({ spec, onAnswer }) => (
     <div className="widget-choice">
       {spec.show && <VisualView visual={spec.show} />}
-      <AudioButton say={spec.say} label="Listen again" big />
+      <AudioButton say={spec.say} label="Listen again" auto={spec.autoplay !== false} big />
       {spec.options ? (
         <div className="choices">
           {spec.options.map((o) => (
@@ -36,5 +30,4 @@ export const widget = defineWidget("audio-choice", ({ spec, onAnswer }) => {
         <RespondArea spec={spec} onAnswer={onAnswer} />
       )}
     </div>
-  );
-});
+));

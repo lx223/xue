@@ -434,7 +434,8 @@ export const VISUAL_SCHEMA: Schema = s.tagged("kind", {
     tone: s.opt(s.str(["a", "b", "c", "none"])),
     marks: s.opt(s.bool()),
   }),
-  passage: s.obj({ kind: s.lit("passage"), text: s.text(), title: optText() }),
+  passage: s.obj({ kind: s.lit("passage"), text: s.text(), title: optText(), read: s.opt(s.bool()) }),
+  marked: s.obj({ kind: s.lit("marked"), text: s.text(), label: optText() }),
   diagram: s.obj({ kind: s.lit("diagram"), w: s.num({ min: 10, max: 2000 }), h: s.num({ min: 10, max: 2000 }), elements: s.arr(DIAGRAM_ELEMENT, 1, 200), label: optText() }),
   picture: s.obj({ kind: s.lit("picture"), src: pictureSrc, alt: s.text() }),
   icon: s.obj({ kind: s.lit("icon"), icon: iconName, label: optText(), alt: optText() }),
@@ -442,7 +443,7 @@ export const VISUAL_SCHEMA: Schema = s.tagged("kind", {
   tree: TREE_SCHEMA,
   box_plot: BOX_PLOT_SCHEMA,
   histogram: HISTOGRAM_SCHEMA,
-  audio: s.obj({ kind: s.lit("audio"), say: s.text(), label: optText() }),
+  audio: s.obj({ kind: s.lit("audio"), say: s.text(), label: optText(), auto: s.opt(s.bool()) }),
   row: s.obj({ kind: s.lit("row"), items: s.arr(visualRef, 1, 6) }),
   pictures: PICTURES_SCHEMA,
   picture_scene: s.obj({

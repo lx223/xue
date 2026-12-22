@@ -890,3 +890,27 @@ Online safety, every year:
 - Childline (0800 1111) is free and for any worry, from Year 5. Children under 18 can report sexual abuse or grooming to the CEOP Safety Centre; say "a grown-up can help you report it", and nothing more about what it's for.
 - Passwords: three random words, a different one for each account, never shared with friends.
 - AI: it can make mistakes and it doesn't think or feel.
+
+## 17. English
+
+### Pictures for words
+- **`{"kind": "marked", "text": "un[happy]", "label"?}`** draws words with parts marked: `[…]` underlined, `<…>` dashed (a second kind), `/` starts a new line. `"<The dog> [ran] home"` marks who and what they did. Use it for spelling patterns, prefixes, word classes, clauses and punctuation.
+- **`passage` with `"read": true`** has a "Read it to me" button. Pip reads a sentence at a time and highlights it. In a question Pip reads it straight after the prompt. Give it in Reception and Year 1, and later only when reading the words isn't the skill. Short passages (under about 90 words by Year 2, 150 by Year 4, 220 by Year 6) keep the question on the same screen.
+- **`{"kind": "audio", "say": "ship"}`** plays a hidden word: in a question it is spoken after the prompt.
+
+### Sounds and spelling
+- **Whole words only.** The device's voice can't say a sound on its own ("sh" comes out as letters or "shuh"). Never write a sound as speech: not "What does /ʃ/ say?". Compare whole words instead: "Which word starts like ship?", with pictures or spoken words.
+- **What Pip says is also written in the speech bubble.** A word to be spelt goes in an `audio` visual or in `audio-choice`, never in `prompt`, `say` or an option.
+- Letter tiles in `word-build` aren't spoken. A tile is one spelling of one sound (`sh`, `igh`), not always one letter.
+- When reading the word is the skill, set `"readOptions": false` on the bank.
+- Rhymes and "same sound" sets must hold in most accents of England. Leave out *bath/grass*, *cup/put* and *poor/paw*.
+
+### Answers
+- `text-entry` and `fill-blanks` ignore capitals and punctuation. When those are the skill, add `"check": {"kind": "text", "caseSensitive": true, "keepPunctuation": true, "accept": […]}`.
+- If a sentence can be built in more than one right order, list the others in `accept`, or pick another sentence.
+- Writing, speaking and drama can't be marked by the app. Teach the part that can be: choosing the better sentence, ordering a plan, finding what to improve. Put the speaking or writing itself in `parentTip`.
+
+### Texts
+- Write passages yourself, or use texts that are out of copyright in the UK and US and name the source. Never quote or retell a living author's book. Myths, fables and folk tales are fine in your own words.
+- Every answer must be in the passage, or follow from words you can point to. `explain` points to them.
+- Standard English is "what we use in formal writing", never "correct" against a child's own dialect or accent.

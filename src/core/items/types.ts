@@ -21,6 +21,8 @@ export interface Item {
   examples?: Record<string, Answer>;
   /** Rule ids marked `overlapOk`: their wrong answer is meant to equal a shown number or the answer ± 1. */
   lintOk?: string[];
+  /** Names the question when its cards can come in any order, so one round doesn't ask it twice. */
+  key?: string;
   /** For content:check (round 9): the template's variables for this item (band-3 trap `when`, option `isRight`). */
   vars?: Record<string, unknown>;
   /** For content:check (round 9): how many options the template listed, before equal ones were merged. */

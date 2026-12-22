@@ -29,7 +29,7 @@ export function* runMixedReview(units: StageContext[]): Generator<Step, UnitId[]
 }
 
 function* remembers(ctx: StageContext, progress: [number, number]): Generator<Step, boolean, StepResponse> {
-  const items = selectItems(ctx.pack, QUESTIONS_PER_UNIT, ctx.rng, new Set(), { bandFor: () => REVIEW_BAND, canRender: ctx.canRender });
+  const items = selectItems(ctx.pack, QUESTIONS_PER_UNIT, ctx.rng, new Set(), { bandFor: () => REVIEW_BAND, canRender: ctx.canRender, asked: ctx.asked });
   let asked = 0;
   let right = false;
   for (const item of items) {
