@@ -2,14 +2,15 @@
 // starts at that year's entry points and, on a wrong answer, steps back into earlier years' prerequisites to
 // find gaps. Gaps are logged (placement_result "gap") and the planner then offers them before year content.
 // Right answers change nothing: at-year units still get their own check stage, earlier years stay assumed known.
-import { effectivePrereqs, findUnit, unitsInOrder } from "../curriculum/graph";
+// It can be skipped at any step. Gaps found by then are kept, and it isn't offered again for that year.
+import { effectivePrereqs, findUnit } from "../curriculum/graph";
 import { yearRank } from "../curriculum/ids";
 import type { Curriculum, Unit, UnitId } from "../curriculum/types";
 import type { ContentPack } from "../content/types";
 import { selectItems } from "../items/select";
 import { line } from "../buddy/lines";
 import type { TutorEvent } from "../events/types";
-import { unitRankFor, type LearnerScope } from "../planner/scope";
+import { unitRankFor, yearUnits, type LearnerScope } from "../planner/scope";
 import { askItem } from "../stages/ask";
 import type { StageContext, Step, StepResponse } from "../stages/types";
 
@@ -23,17 +24,9 @@ export function placementDone(events: TutorEvent[], scope: LearnerScope): boolea
   );
 }
 
-/**
- * Where to start probing: taught units at the child's year with no taught prerequisite at that year. If their
- * year has no content yet, the nearest earlier year that has some.
- */
+/** Where to start probing: taught units at the child's year (see yearUnits) with no taught prerequisite at that year. */
 export function entryUnits(c: Curriculum, scope: LearnerScope, teachable: (id: UnitId) => boolean): Unit[] {
-  const childRank = yearRank(scope.year);
-  const taught = unitsInOrder(c).filter((u) => scope.subjects.includes(u.subject) && teachable(u.id));
-  const ranks = [...new Set(taught.map((u) => unitRankFor(c, u, scope.year)).filter((r) => r <= childRank))];
-  if (!ranks.length) return [];
-  const rank = Math.max(...ranks);
-  const atRank = taught.filter((u) => unitRankFor(c, u, scope.year) === rank);
+  const atRank = yearUnits(c, scope, teachable);
   const ids = new Set(atRank.map((u) => u.id));
   return atRank.filter((u) => !effectivePrereqs(c, u, teachable).some((p) => ids.has(p))).slice(0, PLACEMENT_MAX_ENTRY);
 }
@@ -52,22 +45,37 @@ export function* runPlacement(d: PlacementDeps): Generator<Step, UnitId[], StepR
   const gaps: UnitId[] = [];
   const childRank = yearRank(d.scope.year);
   let asked = 0;
+  let skipped = false;
   if (queue.length) {
-    yield { kind: "say", mood: "thinking", cta: "OK!", line: line(d.ctx.lines, "placement_intro", d.ctx.rng, { name: d.ctx.child.name }) };
+    const res = yield {
+      kind: "say",
+      mood: "thinking",
+      cta: "OK!",
+      canSkip: true,
+      line: line(d.ctx.lines, "placement_intro", d.ctx.rng, { name: d.ctx.child.name }),
+    };
+    skipped = res.type === "skip_warmup";
   }
-  while (queue.length && asked < PLACEMENT_MAX_ITEMS) {
+  while (!skipped && queue.length && asked < PLACEMENT_MAX_ITEMS) {
     const unit = queue.shift()!;
     const pack = d.packs[unit.id];
     const ctx: StageContext = { ...d.ctx, unit, pack };
     const [item] = selectItems(pack, 1, d.ctx.rng, new Set(), { band: 1, canRender: d.ctx.canRender });
     if (!item) continue;
-    asked++;
-    const right = yield* askItem(ctx, item, {
-      stage: "placement",
-      attempts: 1,
-      progress: [asked, Math.min(PLACEMENT_MAX_ITEMS, asked + queue.length)],
-      revealOnMiss: false,
-    });
+    const n = asked + 1;
+    const right = yield* skippable(
+      askItem(ctx, item, {
+        stage: "placement",
+        attempts: 1,
+        progress: [n, Math.min(PLACEMENT_MAX_ITEMS, n + queue.length)],
+        revealOnMiss: false,
+      }),
+    );
+    if (right === "skipped") {
+      skipped = true;
+      break;
+    }
+    asked = n;
     if (right) {
       d.ctx.log({ type: "placement_result", unit: unit.id, outcome: "known" });
       continue;
@@ -85,7 +93,28 @@ export function* runPlacement(d: PlacementDeps): Generator<Step, UnitId[], StepR
       }
     }
   }
-  d.ctx.log({ type: "placement_done", year: d.scope.year, subjects: d.scope.subjects, probed: asked, gaps });
-  if (asked) yield { kind: "say", mood: "happy", cta: "OK!", line: line(d.ctx.lines, "placement_done", d.ctx.rng, { name: d.ctx.child.name }) };
+  d.ctx.log({
+    type: "placement_done",
+    year: d.scope.year,
+    subjects: d.scope.subjects,
+    probed: asked,
+    gaps,
+    ...(skipped ? { skipped } : {}),
+  });
+  if (asked || skipped) {
+    const say = skipped ? "placement_skipped" : "placement_done";
+    yield { kind: "say", mood: "happy", cta: "OK!", line: line(d.ctx.lines, say, d.ctx.rng, { name: d.ctx.child.name }) };
+  }
   return gaps;
+}
+
+/** Run some steps with a way out: every step can be skipped, which abandons the rest. */
+function* skippable<R>(steps: Generator<Step, R, StepResponse>): Generator<Step, R | "skipped", StepResponse> {
+  let s = steps.next();
+  while (!s.done) {
+    const res = yield { ...s.value, canSkip: true };
+    if (res.type === "skip_warmup") return "skipped";
+    s = steps.next(res);
+  }
+  return s.value;
 }

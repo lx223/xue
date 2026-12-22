@@ -5,11 +5,11 @@ import { Buddy } from "./Buddy";
 interface HomeProps {
   name: string;
   onStart: () => void;
-  onTables: () => void;
+  onChoose: () => void;
   onGrownUps: () => void;
 }
 
-export function Home({ name, onStart, onTables, onGrownUps }: HomeProps) {
+export function Home({ name, onStart, onChoose, onGrownUps }: HomeProps) {
   return (
     <div className="home">
       <div className="home-buddy">
@@ -19,8 +19,8 @@ export function Home({ name, onStart, onTables, onGrownUps }: HomeProps) {
       <Button className="btn btn-go btn-huge" onClick={onStart}>
         Let's learn! ▶
       </Button>
-      <Button className="btn btn-choice" onClick={onTables}>
-        Times tables
+      <Button className="btn btn-choice" onClick={onChoose}>
+        Choose what to learn
       </Button>
       <HoldButton label="Grown-ups" onDone={onGrownUps} />
     </div>
