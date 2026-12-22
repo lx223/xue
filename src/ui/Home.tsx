@@ -2,7 +2,14 @@ import { Button } from "@ui-sdk/react/button";
 import { useEffect, useRef, useState } from "react";
 import { Buddy } from "./Buddy";
 
-export function Home({ name, onStart, onGrownUps }: { name: string; onStart: () => void; onGrownUps: () => void }) {
+interface HomeProps {
+  name: string;
+  onStart: () => void;
+  onTables: () => void;
+  onGrownUps: () => void;
+}
+
+export function Home({ name, onStart, onTables, onGrownUps }: HomeProps) {
   return (
     <div className="home">
       <div className="home-buddy">
@@ -11,6 +18,9 @@ export function Home({ name, onStart, onGrownUps }: { name: string; onStart: () 
       <h1>Hi {name}!</h1>
       <Button className="btn btn-go btn-huge" onClick={onStart}>
         Let's learn! ▶
+      </Button>
+      <Button className="btn btn-choice" onClick={onTables}>
+        Times tables
       </Button>
       <HoldButton label="Grown-ups" onDone={onGrownUps} />
     </div>

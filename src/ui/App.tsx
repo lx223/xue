@@ -6,9 +6,10 @@ import { Home } from "./Home";
 import { ParentPage } from "./ParentPage";
 import { SessionScreen } from "./SessionScreen";
 import { Setup } from "./Setup";
+import { TablesScreen } from "./tables/TablesScreen";
 import { loadProfile, loadServices, type Profile, saveProfile, services, subjectsFor } from "./services";
 
-type Screen = "home" | "session" | "parent";
+type Screen = "home" | "session" | "tables" | "parent";
 
 export function App() {
   return (
@@ -72,9 +73,18 @@ function Screens() {
       />
     );
 
+  if (screen === "tables") return <TablesScreen profile={profile} onExit={() => setScreen("home")} />;
+
   if (screen === "parent") return <ParentPage profile={profile} onProfile={updateProfile} onClose={() => setScreen("home")} />;
 
-  return <Home name={profile.name} onStart={() => setScreen("session")} onGrownUps={() => setScreen("parent")} />;
+  return (
+    <Home
+      name={profile.name}
+      onStart={() => setScreen("session")}
+      onTables={() => setScreen("tables")}
+      onGrownUps={() => setScreen("parent")}
+    />
+  );
 }
 
 /** Lessons didn't download (offline, or the site was updated while open). Browsers remember a failed import, so reload the page. */

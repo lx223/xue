@@ -22,6 +22,7 @@ if (typeof speechSynthesis !== "undefined") {
 export function speakable(text: string): string {
   return text
     .replace(/(\d)\s*\+\s*(\d)/g, "$1 plus $2")
+    .replace(/\s*×\s*/g, " times ")
     .replace(/\s=\s/g, " equals ")
     .replace(/…/g, ", ")
     .replace(/—/g, ", ");

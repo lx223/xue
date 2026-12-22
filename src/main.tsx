@@ -4,6 +4,7 @@ import { Gallery } from "./widgets/Gallery";
 import { StoryboardPage } from "./ui/Storyboard";
 import "./ui/styles.css";
 import "./ui/grownups.css";
+import "./ui/tables/tables.css";
 
 // No StrictMode: the session generator must run exactly once per session.
 // ?gallery opens the widget gallery (try every widget with a demo item).

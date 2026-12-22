@@ -23,6 +23,7 @@ import { EpisodePlayer } from "./EpisodePlayer";
 import { ProfileForm, YearSelect, yearLabel } from "./Setup";
 import { DEFAULT_YEAR } from "../core/planner/scope";
 import { type Profile, services } from "./services";
+import { TablesReport } from "./tables/TablesReport";
 
 const STATE: Record<MasteryState, { label: string; tone: string }> = {
   unknown: { label: "Not started", tone: "muted" },
@@ -91,6 +92,8 @@ export function ParentPage({ profile, onProfile, onClose }: { profile: Profile; 
               </Meter>
             )}
           </section>
+
+          <TablesReport events={services.log.all()} />
 
           <section className="gu-card">
             <h2>Tens and ones (Year 2 place value)</h2>
