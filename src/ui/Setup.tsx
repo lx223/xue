@@ -78,7 +78,7 @@ export function ProfileForm({
       <Field>
         <FieldLabel>School year</FieldLabel>
         <YearSelect value={year} onChange={setYear} />
-        <FieldDescription>Pip starts with this year's maths, after a short warm-up to spot gaps from earlier years.</FieldDescription>
+        <FieldDescription>Pip starts with this year's maths, after a short warm-up to spot gaps from earlier years. You can skip the warm-up.</FieldDescription>
       </Field>
 
       {showSubjects && (

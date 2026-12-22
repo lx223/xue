@@ -26,7 +26,9 @@ export type LineKey =
   | "goodbye"
   | "all_done"
   | "placement_intro"
-  | "placement_done";
+  | "placement_done"
+  | "placement_skipped"
+  | "again_done";
 
 export type LineBank = Record<LineKey, string[]>;
 
@@ -60,6 +62,8 @@ export const LINES: LineBank = {
   goodbye: ["Bye {name}! See you next time.", "That's all for today. See you soon, {name}!"],
   placement_intro: ["First, a quick warm-up so I know where to start, {name}. Just have a go — it's fine to get some wrong!"],
   placement_done: ["Thanks, {name}! Now I know what to teach you."],
+  placement_skipped: ["No problem, {name}! Let's start learning."],
+  again_done: ["Good practising, {name}! That keeps {unitTitle} fresh in your brain."],
   all_done: ["You've learnt everything I have so far, {name}! More is coming soon."],
 };
 

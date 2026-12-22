@@ -11,6 +11,7 @@ import {
 import { Button } from "@ui-sdk/react/button";
 import { useEffect, useRef, useState } from "react";
 import type { Answer } from "../core/content/types";
+import type { UnitId } from "../core/curriculum/types";
 import { runSession, type SessionSummary } from "../core/session/session";
 import type { Step, StepResponse } from "../core/stages/types";
 import { THEMES } from "../content/themes";
@@ -38,7 +39,14 @@ const FACES = [
   { value: 1, face: "😕", label: "Tricky" },
 ] as const;
 
-export function SessionScreen({ profile, onExit }: { profile: Profile; onExit: (s?: SessionSummary) => void }) {
+interface SessionProps {
+  profile: Profile;
+  /** The lesson the child picked. Without it, Pip picks. */
+  chosen?: UnitId;
+  onExit: (s?: SessionSummary) => void;
+}
+
+export function SessionScreen({ profile, chosen, onExit }: SessionProps) {
   const gen = useRef<Generator<Step, SessionSummary, StepResponse> | null>(null);
   const [step, setStep] = useState<Step | null>(null);
   const [n, setN] = useState(0); // forces remount of step UI
@@ -57,7 +65,7 @@ export function SessionScreen({ profile, onExit }: { profile: Profile; onExit: (
   };
 
   useEffect(() => {
-    gen.current = runSession(sessionDeps(profile));
+    gen.current = runSession(sessionDeps(profile, chosen));
     advance({ type: "continue" });
     return () => {
       stopSpeaking();
@@ -161,6 +169,12 @@ export function SessionScreen({ profile, onExit }: { profile: Profile; onExit: (
             Yay! ▶
           </Button>
         </div>
+      )}
+
+      {step.canSkip && step.kind !== "feedback" && (
+        <Button className="btn btn-soft btn-skip" onClick={() => advance({ type: "skip_warmup" })}>
+          Skip warm-up
+        </Button>
       )}
     </div>
   );

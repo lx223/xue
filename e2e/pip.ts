@@ -50,6 +50,15 @@ export async function openAs(page: Page, profile: Profile, events?: TutorEventBo
   await expect(page.getByRole("heading", { name: `Hi ${profile.name}!` })).toBeVisible();
 }
 
+/** Nothing on this screen may spill off the side: a child won't think to scroll sideways. */
+export async function expectFits(page: Page, screen: string) {
+  const { content, width } = await page.evaluate(() => ({
+    content: document.documentElement.scrollWidth,
+    width: document.documentElement.clientWidth,
+  }));
+  expect(content, `${screen}: content width`).toBeLessThanOrEqual(width);
+}
+
 /** Everything the app has recorded about the child. */
 export const history = (page: Page) =>
   page.evaluate(() => JSON.parse(localStorage.getItem("tutor.events.v2") ?? "[]") as TutorEvent[]);

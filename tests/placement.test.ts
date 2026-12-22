@@ -44,8 +44,8 @@ const ev = (body: Record<string, unknown>) => ({ id: `e${n++}`, at: n, ...body }
 const known = (unit: string) => ev({ type: "stage_result", unit, stage: "check", outcome: "known" });
 const placed = (scope: LearnerScope, gaps: string[] = []) => ev({ type: "placement_done", year: scope.year, subjects: scope.subjects, probed: 1, gaps });
 
-function session(scope: LearnerScope, policy = alwaysRight, log = new MemoryEventLog(), seed = 1) {
-  const deps = {
+function depsFor(scope: LearnerScope, log: MemoryEventLog, seed = 1) {
+  return {
     curriculum: C,
     packs: PACKS,
     log,
@@ -56,7 +56,10 @@ function session(scope: LearnerScope, policy = alwaysRight, log = new MemoryEven
     child: { name: "Sam", theme: THEMES.space },
     scope,
   };
-  return { ...drive(runSession(deps), policy), log };
+}
+
+function session(scope: LearnerScope, policy = alwaysRight, log = new MemoryEventLog(), seed = 1) {
+  return { ...drive(runSession(depsFor(scope, log, seed)), policy), log };
 }
 
 describe("year-qualified scheduling", () => {
@@ -111,6 +114,30 @@ describe("placement quick check", () => {
     expect(probed.length).toBeLessThanOrEqual(PLACEMENT_MAX_ITEMS);
     expect(log.all().find((e) => e.type === "placement_done")).toMatchObject({ gaps: [Y1_PREREQ] });
     expect(result.learnt).toBe(Y1_PREREQ);
+  });
+
+  it.each([
+    ["at the start", 0],
+    ["part-way", 1],
+  ])("can be skipped %s: goes on to a lesson, and isn't offered again", (_, answered) => {
+    const log = new MemoryEventLog();
+    const gen = runSession(depsFor(Y2_MATHS, log));
+    let res = gen.next();
+    let asked = 0;
+    let offered = 0;
+    while (!res.done) {
+      const s = res.value;
+      if (s.canSkip) offered++;
+      if (s.canSkip && (s.kind === "say" ? answered === 0 : s.kind === "item" && asked === answered)) res = gen.next({ type: "skip_warmup" });
+      else if (s.kind === "item") {
+        if (s.stage === "placement") asked++;
+        res = gen.next({ type: "answer", value: (s.stage === "placement" ? alwaysWrong : alwaysRight)(s.item, s.attempt), ms: 1 });
+      } else res = gen.next(s.kind === "episode" ? { type: "episode_done", yourTurns: [] } : { type: "continue" });
+    }
+    expect(offered).toBe(answered === 0 ? 1 : 4); // the hello, a question, what Pip says to the answer, the next question
+    expect(log.all().find((e) => e.type === "placement_done")).toMatchObject({ probed: answered, skipped: true });
+    expect(res.value.learnt).toBe(K1);
+    expect(session(Y2_MATHS, alwaysRight, log, 2).steps.some((s) => s.canSkip)).toBe(false);
   });
 
   it("runs once per school year, and again if the year changes", () => {
