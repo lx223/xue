@@ -1,8 +1,8 @@
 // Draws a scene at 1280×720, scaled to the width it is given: playing (ScenePlayer) or stopped at one frame (SceneStill).
 import { animate } from "motion";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Component, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ThemeShape } from "../core/content/types";
-import { SCENE_H, SCENE_W } from "./common";
+import { MissingScene, SCENE_H, SCENE_W } from "./common";
 import { sceneComponent } from "./registry";
 import { FPS, TimelineContext } from "./timeline";
 
@@ -13,6 +13,15 @@ interface SceneProps {
   shape: ThemeShape;
   /** Length of the beat, in frames. */
   frames: number;
+}
+
+/** A scene that throws shows the placeholder instead, so the child's session carries on. */
+class SceneGuard extends Component<{ children: React.ReactNode; fallback: React.ReactNode }> {
+  state = { failed: false };
+  static getDerivedStateFromError = () => ({ failed: true });
+  render() {
+    return this.state.failed ? this.props.fallback : this.props.children;
+  }
 }
 
 export function SceneStill({ scene, props, shape, frames, frame }: SceneProps & { frame: number }) {
@@ -31,7 +40,9 @@ export function SceneStill({ scene, props, shape, frames, frame }: SceneProps & 
     <div ref={box} style={{ position: "relative", width: "100%", aspectRatio: `${SCENE_W} / ${SCENE_H}`, overflow: "hidden" }}>
       <div style={{ position: "absolute", top: 0, left: 0, width: SCENE_W, height: SCENE_H, transform: `scale(${scale})`, transformOrigin: "0 0" }}>
         <TimelineContext value={{ frame, frames }}>
-          <Scene props={props} shape={shape} />
+          <SceneGuard fallback={<MissingScene props={props} shape={shape} />}>
+            <Scene props={props} shape={shape} />
+          </SceneGuard>
         </TimelineContext>
       </div>
     </div>
