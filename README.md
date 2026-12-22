@@ -147,6 +147,7 @@ In the app (and in `npm test`) a pack with problems is dropped and reported in G
   - `bands` overrides ranges per difficulty band, and `check` sets how answers are compared.
   - Option and card lists can be plain values (`"{[a, b, c]}"`). They are shuffled.
   - Full example covering every widget type: `tests/fixtures/demo-pack.json`. Functions you can use in expressions: `FUNCS` in `src/core/items/expr.ts`.
+- **Banks** (`question-bank`, `sort-bank`, `match-bank`) are for facts and ideas: rows of plain JSON that code picks from and shuffles. See `AUTHORING.md` §15.
 - **Code generators** are for anything a template can't express. Add `src/core/items/generators/<topic>.ts` exporting `generators: GeneratorDef[]`, each with `generate`, a `params` schema and `emits(params)` (its misconception ids).
 - **Episodes** use scenes by name. Generic templates work for any unit:
   - `Show { visual, caption? }` draws any visual.
@@ -154,6 +155,8 @@ In the app (and in `npm test`) a pack with problems is dropped and reported in G
   - `NumberLineJump { min, max, start, jumps }`
   - The place-value scenes are `Spill`, `BundleTens`, `PlaceValueChart` (pass `hundreds` for H/T/O), `DigitValue`, `PartWhole`, `Exchange` and `ZeroPlaceholder`.
   - To add a scene, add a file to `src/scenes/library/` that exports `scenes = [defineScene({ name, params, component })]`.
+  - `Animate { w, h, elements }` draws a diagram whose parts appear, slide, circle or jiggle.
+- **Icons:** `{ "kind": "icon", "icon": "hedgehog" }` draws a flat picture from `public/icons`, copied from Microsoft's [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT, `public/icons/LICENSE`).
 - **Widgets** are keyed by the SPEC interaction vocabulary, and every SPEC interaction is built (39). Try them all at `?gallery` or in Grown-ups → Widgets. Params, answer shapes and limits: `research/platform/CHANGES.md` → "Widgets". Unknown `other:` types show a placeholder, and items that need it are skipped. Year 7+ items get the calmer "secondary" styling. To add a widget:
   1. Add its schema and default answer check to `MORE_WIDGET_SPECS` in `src/core/content/widget-specs.ts`.
   2. Add its type to the `WidgetSpec` union.

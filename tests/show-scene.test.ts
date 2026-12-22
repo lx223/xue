@@ -22,6 +22,7 @@ const EXTRA: Visual[] = [
   { kind: "stem_leaf", values: [12, 15, 23, 27, 31] },
   { kind: "carroll", cols: ["even", "not even"], rows: ["> 10", "≤ 10"], cells: [[[12], [13]], [[4], [7]]] },
   { kind: "picture", src: "/icon.svg", alt: "Pip" },
+  { kind: "icon", icon: "hedgehog", label: "hedgehog" },
   { kind: "audio", say: "cat" },
   { kind: "bar_chart", categories: ["a", "b"], values: [3, 5] },
   { kind: "venn", sets: ["even", "> 5"], regions: { "0": [2, 4], "1": [7], "01": [6, 8] } },
