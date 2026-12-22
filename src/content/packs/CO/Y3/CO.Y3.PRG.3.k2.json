@@ -1,0 +1,523 @@
+{
+  "unit": "CO.Y3.PRG.3.k2",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22, computing",
+  "sources": [
+    "NC computing statutory text (OGL): use logical reasoning to explain how some simple algorithms work and to detect and correct errors in algorithms and programs",
+    "KP description CO.Y3.PRG.3.k2"
+  ],
+  "intro": "Today: loop bugs. They're sneaky!",
+  "win": "You fixed a loop bug, {name}!",
+  "parentTip": "write a dance as a loop with one mistake in it. Can your grown-up spot the bug?",
+  "episode": {
+    "id": "prg3-k2-main",
+    "title": "Debug a program with a loop",
+    "beats": [
+      {
+        "scene": "CodeRun",
+        "props": {
+          "code": [
+            {
+              "do": "repeat",
+              "times": 4,
+              "body": [
+                {
+                  "do": "move",
+                  "steps": 2
+                }
+              ]
+            },
+            {
+              "do": "right"
+            }
+          ],
+          "world": {
+            "cols": 9,
+            "rows": 3,
+            "start": [
+              0,
+              1
+            ],
+            "dir": "right",
+            "pen": true
+          }
+        },
+        "seconds": 6,
+        "say": "I wanted a square. I got this!"
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "repeat",
+                "times": 4,
+                "body": [
+                  {
+                    "do": "move",
+                    "steps": 2
+                  }
+                ]
+              },
+              {
+                "do": "right"
+              }
+            ],
+            "highlight": "1"
+          }
+        },
+        "seconds": 6,
+        "say": "The turn is outside the loop. It only happens once, at the end."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "header": [
+              "Loop bugs"
+            ],
+            "rows": [
+              [
+                "wrong number of times"
+              ],
+              [
+                "a block left outside"
+              ],
+              [
+                "an extra block inside"
+              ]
+            ]
+          }
+        },
+        "seconds": 7,
+        "say": "Three loop bugs to look for: wrong number, block left out, extra block in."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "repeat",
+                "times": 3,
+                "body": [
+                  {
+                    "do": "move",
+                    "steps": 1
+                  },
+                  {
+                    "do": "say",
+                    "text": "Hooray!"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "seconds": 9,
+        "say": "I wanted Hooray! only at the end. It said it 3 times! Which block should come out of the loop?",
+        "yourTurn": {
+          "widget": {
+            "type": "code-read",
+            "code": [
+              {
+                "do": "repeat",
+                "times": 3,
+                "body": [
+                  {
+                    "do": "move",
+                    "steps": 1
+                  },
+                  {
+                    "do": "say",
+                    "text": "Hooray!"
+                  }
+                ]
+              }
+            ],
+            "tap": "block"
+          },
+          "answer": "0.1",
+          "react": {
+            "correct": "Yes! Move it below the loop.",
+            "other": "Say Hooray! is inside, so it repeats. Take it out and put it below."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "repeat",
+                "times": 3,
+                "body": [
+                  {
+                    "do": "move",
+                    "steps": 2
+                  },
+                  {
+                    "do": "right"
+                  }
+                ]
+              }
+            ],
+            "world": {
+              "cols": 5,
+              "rows": 5,
+              "start": [
+                1,
+                3
+              ],
+              "dir": "up",
+              "pen": true
+            },
+            "ran": true
+          }
+        },
+        "seconds": 5,
+        "say": "Your turn. It should draw a square. Fix it.",
+        "yourTurn": {
+          "widget": {
+            "type": "code-build",
+            "palette": [
+              {
+                "do": "repeat",
+                "times": 2,
+                "body": []
+              },
+              {
+                "do": "move",
+                "steps": 1
+              },
+              {
+                "do": "right"
+              }
+            ],
+            "world": {
+              "cols": 5,
+              "rows": 5,
+              "start": [
+                1,
+                3
+              ],
+              "dir": "up",
+              "pen": true
+            },
+            "start": [
+              {
+                "do": "repeat",
+                "times": 3,
+                "body": [
+                  {
+                    "do": "move",
+                    "steps": 2
+                  },
+                  {
+                    "do": "right"
+                  }
+                ]
+              }
+            ]
+          },
+          "answer": [
+            {
+              "do": "repeat",
+              "times": 4,
+              "body": [
+                {
+                  "do": "move",
+                  "steps": 2
+                },
+                {
+                  "do": "right"
+                }
+              ]
+            }
+          ],
+          "react": {
+            "correct": "Yes! 4 sides now.",
+            "other": "Tap the repeat. Make it 4 times."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "prg3-k2-reteach",
+    "title": "Another way to see it",
+    "beats": [
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "every time?",
+          "sub": "inside the loop"
+        },
+        "seconds": 5,
+        "say": "Ask: what should happen every time? That goes inside."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "just once?",
+          "sub": "outside the loop"
+        },
+        "seconds": 5,
+        "say": "Ask: what should happen just once? That goes outside."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              2,
+              4
+            ]
+          },
+          "k": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "w": "k == 0 ? {cols: 6, rows: 1, start: [0, 0], dir: 'right', goal: [n, 0]} : {cols: 5, rows: 5, start: [0, 0], dir: 'right', goal: [n, n]}",
+          "ans": "k == 0 ? [{do: 'repeat', times: n, body: [{do: 'move'}]}] : [{do: 'repeat', times: n, body: [{do: 'move', steps: 1}, {do: 'right'}, {do: 'move', steps: 1}, {do: 'left'}]}]",
+          "s": "k == 0 ? [{do: 'repeat', times: n - 1, body: [{do: 'move'}]}] : [{do: 'repeat', times: n, body: [{do: 'move'}, {do: 'right'}, {do: 'move'}]}, {do: 'left'}]"
+        },
+        "bands": {
+          "1": {
+            "k": 0,
+            "n": {
+              "int": [
+                3,
+                5
+              ]
+            }
+          },
+          "3": {
+            "k": 1
+          }
+        },
+        "where": [
+          "k == 1 || n > 2"
+        ],
+        "rep": "code-blocks",
+        "prompt": "Fix it so the robot gets to the flag.",
+        "widget": {
+          "type": "code-build",
+          "palette": "{[{do: 'repeat', times: 2, body: []}, {do: 'move', steps: 1}, {do: 'left'}, {do: 'right'}]}",
+          "start": "{s}",
+          "world": "{w}",
+          "uses": [
+            "repeat"
+          ]
+        },
+        "answer": "ans",
+        "answerText": "{k == 0 ? 'repeat ' + n + ' times' : 'turn left inside the loop'}",
+        "explain": "{k == 0 ? 'The flag is ' + n + ' squares away, so repeat ' + n + ' times.' : 'The turn left belongs inside the loop, so the robot faces along again each time.'}",
+        "band3Trap": {
+          "reason": "a block left outside the loop",
+          "when": "k == 1"
+        }
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "It should say Hi 5 times. Which block is wrong?",
+            "widget": {
+              "type": "code-read",
+              "code": [
+                {
+                  "do": "repeat",
+                  "times": 4,
+                  "body": [
+                    {
+                      "do": "say",
+                      "text": "Hi"
+                    }
+                  ]
+                }
+              ],
+              "tap": "block"
+            },
+            "answer": "0",
+            "explain": "The repeat says 4. It should say 5.",
+            "answerText": "repeat 4 times"
+          },
+          {
+            "band": 1,
+            "prompt": "It should beep 3 times, then say Done once. Which block is in the wrong place?",
+            "widget": {
+              "type": "code-read",
+              "code": [
+                {
+                  "do": "repeat",
+                  "times": 3,
+                  "body": [
+                    {
+                      "do": "act",
+                      "text": "beep"
+                    },
+                    {
+                      "do": "say",
+                      "text": "Done"
+                    }
+                  ]
+                }
+              ],
+              "tap": "block"
+            },
+            "answer": "0.1",
+            "explain": "Say Done is inside the loop, so it repeats. It belongs below.",
+            "answerText": "say Done"
+          },
+          {
+            "band": 2,
+            "prompt": "It should draw a square. Which block is wrong?",
+            "widget": {
+              "type": "code-read",
+              "code": [
+                {
+                  "do": "repeat",
+                  "times": 3,
+                  "body": [
+                    {
+                      "do": "move",
+                      "steps": 2
+                    },
+                    {
+                      "do": "right"
+                    }
+                  ]
+                }
+              ],
+              "tap": "block"
+            },
+            "answer": "0",
+            "explain": "A square has 4 sides, so repeat 4 times.",
+            "answerText": "repeat 3 times",
+            "wrong": [
+              {
+                "answer": "0.1",
+                "id": "square_needs_three_turns"
+              }
+            ]
+          },
+          {
+            "band": 2,
+            "prompt": "It should hop, turn, hop, turn. Which block should go inside the loop?",
+            "widget": {
+              "type": "code-read",
+              "code": [
+                {
+                  "do": "repeat",
+                  "times": 2,
+                  "body": [
+                    {
+                      "do": "act",
+                      "text": "hop"
+                    }
+                  ]
+                },
+                {
+                  "do": "right"
+                }
+              ],
+              "tap": "block"
+            },
+            "answer": "1",
+            "explain": "The turn must happen each time, so it goes inside.",
+            "answerText": "turn right"
+          },
+          {
+            "band": 3,
+            "prompt": "My loop says Go! 4 times. I want it just once, at the start. What do I do?",
+            "options": [
+              "move it above the loop",
+              "change the loop to 1",
+              "put it at the end of the loop"
+            ],
+            "answer": "move it above the loop",
+            "explain": "Above the loop, it runs once, before the repeating starts.",
+            "show": {
+              "kind": "code",
+              "code": [
+                {
+                  "do": "repeat",
+                  "times": 4,
+                  "body": [
+                    {
+                      "do": "say",
+                      "text": "Go!"
+                    },
+                    {
+                      "do": "move",
+                      "steps": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "band": 3,
+            "prompt": "It should draw a rectangle, 3 by 1. Which block is wrong?",
+            "widget": {
+              "type": "code-read",
+              "code": [
+                {
+                  "do": "repeat",
+                  "times": 2,
+                  "body": [
+                    {
+                      "do": "move",
+                      "steps": 3
+                    },
+                    {
+                      "do": "right"
+                    },
+                    {
+                      "do": "move",
+                      "steps": 3
+                    },
+                    {
+                      "do": "right"
+                    }
+                  ]
+                }
+              ],
+              "tap": "block"
+            },
+            "answer": "0.2",
+            "explain": "The short side should be move 1.",
+            "answerText": "the second move 3"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "square_needs_three_turns",
+      "description": "Repeats 3 times and leaves the square open",
+      "reaction": "That leaves the shape open.",
+      "hint": "How many sides does the shape have?"
+    }
+  ]
+}

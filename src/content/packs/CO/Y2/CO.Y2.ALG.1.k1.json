@@ -1,0 +1,427 @@
+{
+  "unit": "CO.Y2.ALG.1.k1",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22, computing",
+  "sources": [
+    "NC computing statutory text (OGL): understand what algorithms are, how they are implemented as programs on digital devices, and that programs execute by following precise and unambiguous instructions",
+    "KP description CO.Y2.ALG.1.k1"
+  ],
+  "intro": "Today: same steps, new order. What happens?",
+  "win": "You know that order matters, {name}!",
+  "parentTip": "get dressed in a silly order: shoes, then socks. Which orders work and which don't?",
+  "episode": {
+    "id": "alg1-k1-main",
+    "title": "Changing the order changes the result",
+    "beats": [
+      {
+        "scene": "CodeRun",
+        "props": {
+          "code": [
+            {
+              "do": "move",
+              "steps": 2
+            },
+            {
+              "do": "right"
+            },
+            {
+              "do": "move",
+              "steps": 1
+            }
+          ],
+          "world": {
+            "cols": 5,
+            "rows": 3,
+            "start": [
+              0,
+              2
+            ],
+            "dir": "up"
+          }
+        },
+        "seconds": 6,
+        "say": "Move 2, then turn right, then move 1. It stops here."
+      },
+      {
+        "scene": "CodeRun",
+        "props": {
+          "code": [
+            {
+              "do": "move",
+              "steps": 1
+            },
+            {
+              "do": "right"
+            },
+            {
+              "do": "move",
+              "steps": 2
+            }
+          ],
+          "world": {
+            "cols": 5,
+            "rows": 3,
+            "start": [
+              0,
+              2
+            ],
+            "dir": "up"
+          }
+        },
+        "seconds": 6,
+        "say": "Now the same steps in a new order. It stops somewhere else!"
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "order matters"
+        },
+        "seconds": 4,
+        "say": "Same steps, different order, different result."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "world": {
+              "cols": 4,
+              "rows": 3,
+              "start": [
+                0,
+                2
+              ],
+              "dir": "up",
+              "goal": [
+                2,
+                2
+              ]
+            }
+          }
+        },
+        "seconds": 9,
+        "say": "I swapped turn right and move 2. I thought it wouldn't matter! Which one stops at the flag?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "options": [
+              {
+                "visual": {
+                  "kind": "code",
+                  "code": [
+                    {
+                      "do": "right"
+                    },
+                    {
+                      "do": "move",
+                      "steps": 2
+                    }
+                  ]
+                },
+                "alt": "turn right, then move 2",
+                "value": "a"
+              },
+              {
+                "visual": {
+                  "kind": "code",
+                  "code": [
+                    {
+                      "do": "move",
+                      "steps": 2
+                    },
+                    {
+                      "do": "right"
+                    }
+                  ]
+                },
+                "alt": "move 2, then turn right",
+                "value": "b"
+              }
+            ],
+            "readOptions": true
+          },
+          "answer": "a",
+          "diagnose": [
+            {
+              "response": "b",
+              "key": "order_never_matters"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Turn to face the flag, then move.",
+            "other": "Turn right first. Then it moves to the flag.",
+            "order_never_matters": "I thought so too! But it goes up, not along."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "icon",
+                "icon": "bread"
+              },
+              {
+                "kind": "icon",
+                "icon": "butter"
+              }
+            ]
+          }
+        },
+        "seconds": 5,
+        "say": "Your turn. Which two steps could swap and still work?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "options": [
+              {
+                "label": "Get the bread. Get the butter.",
+                "value": "Get the bread. Get the butter."
+              },
+              {
+                "label": "Toast the bread. Eat the toast.",
+                "value": "Toast the bread. Eat the toast."
+              }
+            ],
+            "readOptions": true
+          },
+          "answer": "Get the bread. Get the butter.",
+          "react": {
+            "correct": "Yes! You can get those in any order.",
+            "other": "You can get bread or butter first. But you can't eat toast before you make it."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "alg1-k1-reteach",
+    "title": "Another way to see it",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "icon",
+                "icon": "socks"
+              },
+              {
+                "kind": "icon",
+                "icon": "running-shoe"
+              }
+            ]
+          }
+        },
+        "seconds": 5,
+        "say": "Socks then shoes works. Shoes then socks looks silly!"
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "icon",
+                "icon": "billed-cap"
+              },
+              {
+                "kind": "icon",
+                "icon": "scarf"
+              }
+            ]
+          }
+        },
+        "seconds": 5,
+        "say": "Hat then scarf, or scarf then hat? Both work."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "a": {
+            "int": [
+              1,
+              2
+            ]
+          },
+          "b": {
+            "int": [
+              1,
+              2
+            ]
+          },
+          "same": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "p": "[{do: 'move', steps: a}, {do: 'right'}, {do: 'move', steps: b}]",
+          "q0": "same == 1 ? [{do: 'right'}, {do: 'move', steps: b}, {do: 'left'}, {do: 'move', steps: a}] : [{do: 'move', steps: a}, {do: 'move', steps: b}, {do: 'right'}]",
+          "w": "{cols: 4, rows: 4, start: [0, 3], dir: 'up'}"
+        },
+        "bands": {
+          "1": {
+            "same": 0,
+            "a": 1
+          },
+          "3": {
+            "a": 2,
+            "b": {
+              "int": [
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "where": [
+          "same == 1 || a + b < 4"
+        ],
+        "rep": "code-blocks",
+        "prompt": "Do both programs stop on the same square?",
+        "widget": {
+          "type": "true-false",
+          "show": "{{kind: 'row', items: [{kind: 'code', code: p}, {kind: 'code', code: q0}, {kind: 'code', world: w}]}}",
+          "statement": "They stop on the same square."
+        },
+        "answer": "same == 1 ? 'true' : 'false'",
+        "answerText": "{same == 1 ? 'yes, the same square' : 'no, different squares'}",
+        "explain": "{same == 1 ? 'Both go up ' + a + ' and along ' + b + ', in a different order.' : 'The first one ends along the grid. The second one only goes up.'}",
+        "band3Trap": {
+          "reason": "the longer move comes first, and either answer",
+          "when": "a == 2"
+        }
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Put the steps in order.",
+            "order": [
+              "Open the door",
+              "Walk through",
+              "Close the door"
+            ],
+            "explain": "Open it, walk through, close it.",
+            "ends": [
+              "first",
+              "last"
+            ]
+          },
+          {
+            "band": 1,
+            "prompt": "Which order works?",
+            "options": [
+              "Wash up, then dry up",
+              "Dry up, then wash up"
+            ],
+            "answer": "Wash up, then dry up",
+            "explain": "The plates need washing before you dry them.",
+            "wrong": [
+              {
+                "answer": "Dry up, then wash up",
+                "id": "order_never_matters"
+              }
+            ]
+          },
+          {
+            "band": 2,
+            "prompt": "Which two steps could swap places?",
+            "options": [
+              "Put in the pencils. Put in the books.",
+              "Unzip the bag. Put in the books.",
+              "Zip up the bag. Carry it."
+            ],
+            "answer": "Put in the pencils. Put in the books.",
+            "explain": "Pencils or books can go in first. The bag must be open though."
+          },
+          {
+            "band": 2,
+            "prompt": "True or false?",
+            "statement": "Swapping two steps always changes the result.",
+            "answer": false,
+            "explain": "Not always. You can put on a hat or a scarf first.",
+            "answerText": "that's false"
+          },
+          {
+            "band": 3,
+            "prompt": "True or false?",
+            "statement": "Swapping two steps never changes the result.",
+            "answer": false,
+            "explain": "Often it does. Shoes before socks doesn't work.",
+            "answerText": "that's false",
+            "wrong": [
+              {
+                "answer": true,
+                "id": "order_never_matters"
+              }
+            ]
+          },
+          {
+            "band": 3,
+            "prompt": "Put the algorithm for posting a parcel in order.",
+            "order": [
+              "Find a box",
+              "Put the present in",
+              "Tape the box shut",
+              "Write the address",
+              "Take it to the post office"
+            ],
+            "explain": "The present goes in before you tape it shut.",
+            "ends": [
+              "first",
+              "last"
+            ]
+          },
+          {
+            "band": 3,
+            "prompt": "Which swap would spoil the cake?",
+            "options": [
+              "Bake it before you mix it",
+              "Add sugar before flour",
+              "Get a bowl before a spoon"
+            ],
+            "answer": "Bake it before you mix it",
+            "explain": "You must mix it before it is baked.",
+            "wrong": [
+              {
+                "answer": "Add sugar before flour",
+                "id": "picks_similar_program"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "order_never_matters",
+      "description": "Swaps 'turn right' and 'move 2' and expects the same place",
+      "reaction": "The same steps in a new order can end somewhere else.",
+      "hint": "Try both orders with your finger. Do they match?"
+    },
+    {
+      "id": "picks_similar_program",
+      "description": "Chooses 'move 2, turn right' for 'turn right, move 2'",
+      "reaction": "That one has the same blocks, but not the same order.",
+      "hint": "Check the first step, then the next, one by one."
+    }
+  ]
+}

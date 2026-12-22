@@ -1,0 +1,603 @@
+{
+  "unit": "CO.Y3.PRG.2.k1",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22, computing",
+  "sources": [
+    "NC computing statutory text (OGL): design, write and debug programs that accomplish specific goals, including controlling or simulating physical systems; solve problems by decomposing them into smaller parts",
+    "KP description CO.Y3.PRG.2.k1"
+  ],
+  "intro": "Today: the robot has a pen!",
+  "win": "You drew a shape with a loop, {name}!",
+  "parentTip": "walk a square: 3 steps, turn right, 4 times. Then try it with your eyes shut.",
+  "episode": {
+    "id": "prg2-k1-main",
+    "title": "Draw a square with a loop",
+    "beats": [
+      {
+        "scene": "CodeRun",
+        "props": {
+          "code": [
+            {
+              "do": "move",
+              "steps": 2
+            },
+            {
+              "do": "right"
+            },
+            {
+              "do": "move",
+              "steps": 2
+            }
+          ],
+          "world": {
+            "cols": 5,
+            "rows": 5,
+            "start": [
+              1,
+              3
+            ],
+            "dir": "up",
+            "pen": true
+          }
+        },
+        "seconds": 6,
+        "say": "Pen down! Move and turn, and the robot draws."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "repeat",
+                "times": 4,
+                "body": [
+                  {
+                    "do": "move",
+                    "steps": 2
+                  },
+                  {
+                    "do": "right"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "seconds": 7,
+        "say": "A square has 4 equal sides. So: a side and a turn, 4 times."
+      },
+      {
+        "scene": "CodeRun",
+        "props": {
+          "code": [
+            {
+              "do": "repeat",
+              "times": 4,
+              "body": [
+                {
+                  "do": "move",
+                  "steps": 2
+                },
+                {
+                  "do": "right"
+                }
+              ]
+            }
+          ],
+          "world": {
+            "cols": 5,
+            "rows": 5,
+            "start": [
+              1,
+              3
+            ],
+            "dir": "up",
+            "pen": true
+          }
+        },
+        "seconds": 6,
+        "say": "Repeat 4 times: move 2, turn right. A square!"
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "repeat",
+                "times": 3,
+                "body": [
+                  {
+                    "do": "move",
+                    "steps": 2
+                  },
+                  {
+                    "do": "right"
+                  }
+                ]
+              }
+            ],
+            "world": {
+              "cols": 5,
+              "rows": 5,
+              "start": [
+                1,
+                3
+              ],
+              "dir": "up",
+              "pen": true
+            },
+            "ran": true
+          }
+        },
+        "seconds": 7,
+        "say": "I repeated 3 times. My square has a gap! How many times should it repeat?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "code",
+              "code": [
+                {
+                  "do": "repeat",
+                  "times": 3,
+                  "body": [
+                    {
+                      "do": "move",
+                      "steps": 2
+                    },
+                    {
+                      "do": "right"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "answer": 4,
+          "diagnose": [
+            {
+              "response": 3,
+              "key": "square_needs_three_turns"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 4 sides, so 4 times.",
+            "other": "A square has 4 sides. Repeat 4 times.",
+            "square_needs_three_turns": "That's what I did! It leaves a gap."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "a square",
+          "sub": "sides of 3"
+        },
+        "seconds": 5,
+        "say": "Your turn. Draw a square with sides of 3.",
+        "yourTurn": {
+          "widget": {
+            "type": "code-build",
+            "palette": [
+              {
+                "do": "repeat",
+                "times": 2,
+                "body": []
+              },
+              {
+                "do": "move",
+                "steps": 1
+              },
+              {
+                "do": "right"
+              }
+            ],
+            "world": {
+              "cols": 5,
+              "rows": 5,
+              "start": [
+                1,
+                4
+              ],
+              "dir": "up",
+              "pen": true
+            },
+            "uses": [
+              "repeat"
+            ]
+          },
+          "answer": [
+            {
+              "do": "repeat",
+              "times": 4,
+              "body": [
+                {
+                  "do": "move",
+                  "steps": 3
+                },
+                {
+                  "do": "right"
+                }
+              ]
+            }
+          ],
+          "react": {
+            "correct": "Yes! That's a square with sides of 3.",
+            "other": "Repeat 4 times: move 3, turn right."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "prg2-k1-reteach",
+    "title": "Another way to see it",
+    "beats": [
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "side, turn",
+          "sub": "4 times"
+        },
+        "seconds": 9,
+        "say": "Draw a square on paper. Say it as you go: side, turn, side, turn, side, turn, side, turn."
+      },
+      {
+        "scene": "CodeRun",
+        "props": {
+          "code": [
+            {
+              "do": "repeat",
+              "times": 4,
+              "body": [
+                {
+                  "do": "move",
+                  "steps": 1
+                },
+                {
+                  "do": "right"
+                }
+              ]
+            }
+          ],
+          "world": {
+            "cols": 3,
+            "rows": 3,
+            "start": [
+              0,
+              2
+            ],
+            "dir": "up",
+            "pen": true
+          }
+        },
+        "seconds": 6,
+        "say": "One side and one turn is the pattern. The loop does the rest."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "a": {
+            "int": [
+              2,
+              4
+            ]
+          },
+          "b": {
+            "int": [
+              2,
+              4
+            ]
+          },
+          "z": 0,
+          "ans": "[{do: 'repeat', times: 4, body: [{do: 'move', steps: a}, {do: 'right'}]}]"
+        },
+        "bands": {
+          "1": {
+            "a": {
+              "int": [
+                2,
+                3
+              ]
+            }
+          },
+          "3": {
+            "z": 1,
+            "ans": "[{do: 'repeat', times: 2, body: [{do: 'move', steps: a}, {do: 'right'}, {do: 'move', steps: b}, {do: 'right'}]}]"
+          }
+        },
+        "where": [
+          "z == 0 || a != b"
+        ],
+        "rep": "code-blocks",
+        "prompt": "{z == 1 ? 'Draw a rectangle: ' + a + ' up and ' + b + ' along.' : 'Draw a square with sides of ' + a + '.'} Use a repeat.",
+        "widget": {
+          "type": "code-build",
+          "palette": "{[{do: 'repeat', times: 2, body: []}, {do: 'move', steps: 1}, {do: 'right'}]}",
+          "world": {
+            "cols": 5,
+            "rows": 5,
+            "start": [
+              0,
+              4
+            ],
+            "dir": "up",
+            "pen": true
+          },
+          "uses": [
+            "repeat"
+          ]
+        },
+        "answer": "ans",
+        "answerText": "{z == 1 ? 'repeat 2 times: move ' + a + ', turn right, move ' + b + ', turn right' : 'repeat 4 times: move ' + a + ', turn right'}",
+        "explain": "{z == 1 ? 'Repeat 2 times: move ' + a + ', turn right, move ' + b + ', turn right.' : 'Repeat 4 times: move ' + a + ', turn right.'}",
+        "band3Trap": {
+          "reason": "a rectangle has two different sides in its pattern",
+          "when": "z == 1"
+        }
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "shape-2d",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "What shape does the robot draw?",
+            "widget": {
+              "type": "code-read",
+              "code": [
+                {
+                  "do": "repeat",
+                  "times": 4,
+                  "body": [
+                    {
+                      "do": "move",
+                      "steps": 2
+                    },
+                    {
+                      "do": "right"
+                    }
+                  ]
+                }
+              ],
+              "options": [
+                {
+                  "label": "a square",
+                  "value": "a square"
+                },
+                {
+                  "label": "a straight line",
+                  "value": "a straight line"
+                }
+              ]
+            },
+            "answer": "a square",
+            "explain": "4 equal sides and 4 turns make a square."
+          },
+          {
+            "band": 1,
+            "prompt": "What shape does the robot draw?",
+            "widget": {
+              "type": "code-read",
+              "code": [
+                {
+                  "do": "repeat",
+                  "times": 4,
+                  "body": [
+                    {
+                      "do": "move",
+                      "steps": 2
+                    }
+                  ]
+                }
+              ],
+              "options": [
+                {
+                  "label": "a straight line",
+                  "value": "a straight line"
+                },
+                {
+                  "label": "a square",
+                  "value": "a square"
+                }
+              ]
+            },
+            "answer": "a straight line",
+            "explain": "There are no turns, so it only goes straight."
+          },
+          {
+            "band": 2,
+            "prompt": "What shape does the robot draw?",
+            "widget": {
+              "type": "code-read",
+              "code": [
+                {
+                  "do": "repeat",
+                  "times": 4,
+                  "body": [
+                    {
+                      "do": "move",
+                      "steps": 3
+                    },
+                    {
+                      "do": "left"
+                    }
+                  ]
+                }
+              ],
+              "options": [
+                {
+                  "label": "a square",
+                  "value": "a square"
+                },
+                {
+                  "label": "a rectangle that isn't a square",
+                  "value": "a rectangle that isn't a square"
+                },
+                {
+                  "label": "a line",
+                  "value": "a line"
+                }
+              ]
+            },
+            "answer": "a square",
+            "explain": "Turning left still makes 4 equal sides."
+          },
+          {
+            "band": 2,
+            "prompt": "What shape does the robot draw?",
+            "widget": {
+              "type": "code-read",
+              "code": [
+                {
+                  "do": "repeat",
+                  "times": 2,
+                  "body": [
+                    {
+                      "do": "move",
+                      "steps": 4
+                    },
+                    {
+                      "do": "right"
+                    },
+                    {
+                      "do": "move",
+                      "steps": 2
+                    },
+                    {
+                      "do": "right"
+                    }
+                  ]
+                }
+              ],
+              "options": [
+                {
+                  "label": "a rectangle that isn't a square",
+                  "value": "a rectangle that isn't a square"
+                },
+                {
+                  "label": "a square",
+                  "value": "a square"
+                },
+                {
+                  "label": "a line",
+                  "value": "a line"
+                }
+              ]
+            },
+            "answer": "a rectangle that isn't a square",
+            "explain": "Two sides of 4 and two sides of 2."
+          },
+          {
+            "band": 3,
+            "prompt": "What shape does the robot draw?",
+            "widget": {
+              "type": "code-read",
+              "code": [
+                {
+                  "do": "repeat",
+                  "times": 3,
+                  "body": [
+                    {
+                      "do": "move",
+                      "steps": 2
+                    },
+                    {
+                      "do": "right"
+                    }
+                  ]
+                }
+              ],
+              "options": [
+                {
+                  "label": "three sides of a square",
+                  "value": "three sides of a square"
+                },
+                {
+                  "label": "a triangle",
+                  "value": "a triangle"
+                },
+                {
+                  "label": "a whole square",
+                  "value": "a whole square"
+                }
+              ]
+            },
+            "answer": "three sides of a square",
+            "explain": "The turns are square corners. 3 sides leave the square open.",
+            "wrong": [
+              {
+                "answer": "a whole square",
+                "id": "square_needs_three_turns"
+              }
+            ]
+          },
+          {
+            "band": 3,
+            "prompt": "What shape does the robot draw?",
+            "widget": {
+              "type": "code-read",
+              "code": [
+                {
+                  "do": "repeat",
+                  "times": 2,
+                  "body": [
+                    {
+                      "do": "move",
+                      "steps": 2
+                    },
+                    {
+                      "do": "right"
+                    },
+                    {
+                      "do": "move",
+                      "steps": 2
+                    },
+                    {
+                      "do": "right"
+                    }
+                  ]
+                }
+              ],
+              "options": [
+                {
+                  "label": "a square",
+                  "value": "a square"
+                },
+                {
+                  "label": "a rectangle that isn't a square",
+                  "value": "a rectangle that isn't a square"
+                },
+                {
+                  "label": "two squares",
+                  "value": "two squares"
+                }
+              ]
+            },
+            "answer": "a square",
+            "explain": "All 4 sides are 2, so it's a square."
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "square_needs_three_turns",
+      "description": "Repeats 3 times and leaves the square open",
+      "reaction": "That leaves the shape open.",
+      "hint": "How many sides does the shape have?"
+    }
+  ]
+}
