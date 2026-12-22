@@ -1,4 +1,4 @@
-import { expect, expectFits, openAs, openGrownUps, openPip, play, SAM, startSession, test } from "./pip";
+import { expect, expectFits, openAs, openGrownUps, openPip, openTimesTables, play, SAM, startSession, test } from "./pip";
 
 test("the setup screen fits the width", async ({ page }) => {
   await openPip(page);
@@ -15,8 +15,7 @@ test("the child's screens fit the width", async ({ page }) => {
 
 test("the times tables screens fit the width", async ({ page }) => {
   await openAs(page, SAM);
-  await page.getByRole("button", { name: "Times tables" }).click();
-  await expect(page.getByRole("heading", { name: "Times tables" })).toBeVisible();
+  await openTimesTables(page);
   await expectFits(page, "times tables");
   await page.getByRole("button", { name: /^9 times table/ }).click();
   for (const button of ["Let's go!", "I'm ready"]) {

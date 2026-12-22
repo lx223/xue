@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { expect, history, openAs, openGrownUps, SAM, test } from "./pip";
+import { expect, history, openAs, openGrownUps, openTimesTables, SAM, test } from "./pip";
 
 /** Answer times-table questions from what is on screen until the round ends. `slipOn` gets one "added instead" answer. */
 async function playRound(page: Page, slipOn?: string) {
@@ -28,8 +28,7 @@ async function playRound(page: Page, slipOn?: string) {
 
 test("a child learns times tables facts, and they are remembered", async ({ page }) => {
   await openAs(page, SAM);
-  await page.getByRole("button", { name: "Times tables" }).click();
-  await expect(page.getByRole("heading", { name: "Times tables" })).toBeVisible();
+  await openTimesTables(page);
   await page.getByRole("button", { name: "9 times table, 0 of 9 learnt" }).click();
   await playRound(page, "3 × 9");
   await expect(page.locator(".tt-won li")).toHaveText(["1 × 9 = 9", "2 × 9 = 18", "3 × 9 = 27"]);
@@ -37,11 +36,13 @@ test("a child learns times tables facts, and they are remembered", async ({ page
 
   // Learnt either way round, and still there after a reload.
   await page.reload();
-  await page.getByRole("button", { name: "Times tables" }).click();
+  await openTimesTables(page);
   await expect(page.getByRole("button", { name: "9 times table, 3 of 9 learnt" })).toBeVisible();
   await expect(page.getByRole("button", { name: "9 × 3 = 27: Learnt" })).toBeVisible();
   expect((await history(page)).filter((e) => e.type === "fact_answered" && !e.correct)).toMatchObject([{ a: 3, b: 9, response: 12 }]);
 
+  await page.getByRole("button", { name: "back" }).click();
+  await expect(page.getByRole("button", { name: "Times tables, 3 of 45 learnt" })).toBeVisible();
   await page.getByRole("button", { name: "back" }).click();
   await openGrownUps(page);
   await expect(page.getByText("3 of 45 facts learnt.")).toBeVisible();
@@ -49,7 +50,7 @@ test("a child learns times tables facts, and they are remembered", async ({ page
 
 test("tapping a square shows it as rows", async ({ page }) => {
   await openAs(page, SAM);
-  await page.getByRole("button", { name: "Times tables" }).click();
+  await openTimesTables(page);
   await page.getByRole("button", { name: /^7 × 8:/ }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByRole("heading", { name: "7 × 8 = 56" })).toBeVisible();
