@@ -175,6 +175,7 @@ npm run test:e2e -- --project=chrome --headed           # watch it happen
 
 - Content needs review by a person. White Rose step names are approximate.
 - Browser speech voices vary by device. An iPad needs a tap before it will speak (the Start button provides it).
+- Pip only uses voices that run on the device, because online ones send the text (and the child's name) to a company. A device with no English voice of its own shows the words without sound.
 - A session stopped half-way restarts that unit's flow next time.
 - The tap-cubes bundling widget is custom SVG, not a UI SDK part (there's no ready-made equivalent).
 - Remotion licence: free for individuals and small companies, paid above that. Check the terms before a company uses it.
