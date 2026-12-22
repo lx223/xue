@@ -19,12 +19,43 @@ export const TOPIC_LABELS: Record<string, { title: string; icon: string }> = {
   "MA.GP": { title: "Position and patterns", icon: "🧭" },
   "MA.S": { title: "Charts and tables", icon: "📊" },
   "MA.EXT": { title: "Extra adventures", icon: "🚀" },
+  "EN.SPK": { title: "Listening and talking", icon: "👂" },
+  "EN.WR": { title: "Reading words", icon: "abc" },
+  "EN.RC": { title: "Stories and reading", icon: "📖" },
+  "EN.TR": { title: "Spelling", icon: "✏️" },
+  "EN.CMP": { title: "Writing", icon: "📝" },
+  "EN.GRM": { title: "Sentences and punctuation", icon: "!?" },
+  "EN.EXT": { title: "Extra adventures", icon: "🚀" },
+  "SC.WS": { title: "Being a scientist", icon: "🔎" },
+  "SC.PLT": { title: "Plants", icon: "🌱" },
+  "SC.ANM": { title: "Animals and us", icon: "🦊" },
+  "SC.LIV": { title: "Living things", icon: "🐞" },
+  "SC.MAT": { title: "Materials", icon: "🧱" },
+  "SC.SEA": { title: "Seasons and weather", icon: "⛅" },
+  "SC.RCK": { title: "Rocks and fossils", icon: "🪨" },
+  "SC.LGT": { title: "Light", icon: "💡" },
+  "SC.FRC": { title: "Forces and magnets", icon: "🧲" },
+  "SC.SND": { title: "Sound", icon: "🔔" },
+  "SC.ELC": { title: "Electricity", icon: "🔌" },
+  "SC.ESP": { title: "Earth and space", icon: "🌍" },
+  "SC.EVO": { title: "Evolution", icon: "🦕" },
+  "SC.EXT": { title: "Extra adventures", icon: "🚀" },
+  "CO.ALG": { title: "Step by step", icon: "👣" },
+  "CO.PRG": { title: "Making programs", icon: "🧩" },
+  "CO.DAT": { title: "Information", icon: "📊" },
+  "CO.SYS": { title: "Computers and networks", icon: "🖥️" },
+  "CO.CRE": { title: "Making things on a computer", icon: "🎨" },
+  "CO.SAF": { title: "Staying safe online", icon: "🔒" },
 };
+
+/** Child-facing picture for each subject; its name is in SUBJECTS. */
+export const SUBJECT_ICONS: Record<string, string> = { MA: "123", EN: "Aa", SC: "🔬", CO: "💻" };
 
 export interface Topic {
   id: string; // "<subject>.<strand>"
   title: string;
   icon: string;
+  subject: string;
   units: Unit[];
   learnt: number;
   /** What Pip would teach next in this topic. Missing once everything in it is learnt. */
@@ -49,6 +80,7 @@ export function topicsFor(
     return {
       id,
       ...(TOPIC_LABELS[id] ?? { title: units[0].strand, icon: "⭐" }),
+      subject: units[0].subject,
       units,
       learnt: units.length - todo.length,
       next: todo.find((u) => ready.has(u.id)) ?? todo[0],

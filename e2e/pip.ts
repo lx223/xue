@@ -1,7 +1,8 @@
 // Shared by every spec: a page that fails the test on any browser error, and helpers that use Pip by tapping
 // what a child would tap. The expected answer comes from the app (window.__step, see src/ui/checks.ts); it is
 // always entered through the real widget and marked by the app.
-import { expect, type Page, test as base } from "@playwright/test";
+import { gunzipSync } from "node:zlib";
+import { expect, type Page, type Request, test as base } from "@playwright/test";
 import type { Answer, WidgetSpec } from "../src/core/content/types";
 import type { TutorEvent, TutorEventBody } from "../src/core/events/types";
 import type { Step } from "../src/core/stages/types";
@@ -18,12 +19,30 @@ type PipWindow = Window & {
 
 export const SAM: Profile = { name: "Sam", theme: "dinosaurs", year: "Y2" };
 
+/** What each page has sent to PostHog. The e2e build sends it to /posthog on the test server (.env.e2e), answered here. */
+const requests = new WeakMap<Page, Request[]>();
+
+export interface Sent {
+  event: string;
+  properties: Record<string, unknown>;
+}
+export const sent = (page: Page): Sent[] =>
+  requests.get(page)!.flatMap((r) => {
+    const body = r.postDataBuffer()!;
+    return (JSON.parse((body[0] === 0x1f ? gunzipSync(body) : body).toString()) as { batch: Sent[] }).batch;
+  });
+
 export const test = base.extend<{ page: Page }>({
   page: async ({ page }, runTest) => {
     const problems: string[] = [];
     page.on("pageerror", (e) => problems.push(`page error: ${e.message}`));
     page.on("console", (m) => m.type() === "error" && problems.push(`console error: ${m.text()}`));
     page.on("response", (r) => r.status() >= 400 && problems.push(`${r.status()} ${r.url()}`));
+    requests.set(page, []);
+    await page.route("**/posthog/**", (route) => {
+      requests.get(page)!.push(route.request());
+      return route.fulfill({ json: { status: 1 } });
+    });
     await runTest(page);
     expect(problems, "browser errors during the test").toEqual([]);
   },
@@ -70,6 +89,7 @@ export async function startSession(page: Page) {
 
 export async function openTimesTables(page: Page) {
   await page.getByRole("button", { name: "Choose what to learn" }).click();
+  await page.getByRole("button", { name: /^Maths/ }).click();
   await page.getByRole("button", { name: /^Times tables/ }).click();
   await expect(page.getByRole("heading", { name: "Times tables", exact: true })).toBeVisible();
 }

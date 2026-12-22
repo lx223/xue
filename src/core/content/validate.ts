@@ -30,7 +30,7 @@ export interface ValidateContext {
   lint?: boolean;
   /** Publisher small-step titles that must not be copied (research/content/blocked-phrases.txt). */
   blockedPhrases?: string[];
-  /** Registered misconception ids (research/content/misconceptions.md); with lint, a pack's unknown id is a warning. */
+  /** Registered misconception ids (research/content/misconceptions*.md); with lint, a pack's unknown id is a warning. */
   misconceptionIds?: ReadonlySet<string>;
 }
 
@@ -119,7 +119,7 @@ export function validatePack(pack: ContentPack, ctx: ValidateContext, file?: str
     if (misIds.has(m.id)) P(`misconception ${m.id} defined twice`);
     misIds.add(m.id);
     if (ctx.lint && ctx.misconceptionIds && m.id && !ctx.misconceptionIds.has(m.id))
-      r.warnings.push(lintMsg("misconception-id", `misconception "${m.id}" isn't in the registry (research/content/misconceptions.md). Reuse a registered id with the same meaning, or add it under your year's section`));
+      r.warnings.push(lintMsg("misconception-id", `misconception "${m.id}" isn't in the registry (research/content/misconceptions*.md). Reuse a registered id with the same meaning, or add it to your subject's file, under your year's section`));
   }
 
   // ---- items: generator + params, then sample and check every item -----------------------

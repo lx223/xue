@@ -1,5 +1,7 @@
 // Text-to-speech via the browser (free, offline on iPad/Mac). Swap for pre-generated audio later; same interface.
 
+import { reportProblem } from "../analytics";
+
 let voice: SpeechSynthesisVoice | undefined;
 // ?mute=1 turns speech off (for silent testing / automated checks).
 let muted = typeof location !== "undefined" && new URLSearchParams(location.search).get("mute") === "1";
@@ -103,14 +105,20 @@ async function speakNow(text: string): Promise<void> {
   const mine = generation;
   const estimate = Math.min(9000, 600 + text.split(/\s+/).length * 330);
   const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
-  if (muted || typeof speechSynthesis === "undefined") return wait(muted ? 300 : estimate);
+  if (muted || typeof speechSynthesis === "undefined") {
+    if (!muted) reportProblem("no_voice");
+    return wait(muted ? 300 : estimate);
+  }
   speechSynthesis.cancel();
   // Only wait when there is no voice yet: iOS needs the first speak() to happen inside the tap.
   if (!voice) await voicesListed();
   if (generation !== mine || stoppedAt === mine) return; // spoken over or stopped while we waited
   // Never speak without a voice: the browser would choose one itself, and it may be an online one.
   const chosen = voice;
-  if (!chosen || muted) return wait(muted ? 300 : estimate);
+  if (!chosen || muted) {
+    if (!muted) reportProblem("no_voice");
+    return wait(muted ? 300 : estimate);
+  }
   return new Promise((resolve) => {
     const u = new SpeechSynthesisUtterance(speakable(text));
     u.voice = chosen;

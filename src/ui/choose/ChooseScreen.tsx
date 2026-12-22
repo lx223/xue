@@ -1,85 +1,102 @@
-// The child picks what to learn: times tables, or a topic from their year and then a lesson in it.
+// The child picks what to learn: a subject, then a topic from their year (or times tables), then a lesson in it.
 import { Button } from "@ui-sdk/react/button";
 import { useState } from "react";
 import { computeMastery, isSecureOrBetter, type Mastery } from "../../core/learner/mastery";
-import { type Topic, topicsFor } from "../../core/planner/topics";
+import { SUBJECT_ICONS, type Topic, topicsFor } from "../../core/planner/topics";
+import { SUBJECTS } from "../../core/curriculum/ids";
 import type { UnitId } from "../../core/curriculum/types";
 import { computeFacts, factReport } from "../../core/tables/memory";
 import { BuddySays } from "../SpeechBubble";
-import { type Profile, scopeFor, services } from "../services";
+import { type Profile, scopeFor, services, subjectsFor } from "../services";
 
 interface ChooseProps {
   profile: Profile;
   /** Whether the lessons have downloaded. Times tables needs none, so it is offered straight away. */
   ready: boolean;
-  /** The topic that is open, kept by the app so that a child comes back to it after a lesson. */
-  topic: string | null;
-  onTopic: (id: string | null) => void;
+  /** The subject ("EN") or topic ("EN.WR") that is open, kept by the app so that a child comes back to it after a lesson. */
+  place: string | null;
+  onPlace: (id: string | null) => void;
   onLesson: (unit: UnitId) => void;
   onTables: () => void;
   onExit: () => void;
 }
 
-export function ChooseScreen({ profile, ready, topic, onTopic, onLesson, onTables, onExit }: ChooseProps) {
-  if (!ready) return <TopicGrid topics={null} onTopic={onTopic} onTables={onTables} onExit={onExit} />;
-  return <Topics profile={profile} topic={topic} onTopic={onTopic} onLesson={onLesson} onTables={onTables} onExit={onExit} />;
+export function ChooseScreen({ profile, ready, ...rest }: ChooseProps) {
+  const enabled = subjectsFor(profile);
+  if (!ready) return <Places subjects={enabled} only={enabled.length === 1} topics={null} {...rest} />;
+  return <Loaded profile={profile} {...rest} />;
 }
 
-function Topics({ profile, topic, onTopic, onLesson, onTables, onExit }: Omit<ChooseProps, "ready">) {
+function Loaded({ profile, onLesson, ...rest }: Omit<ChooseProps, "ready">) {
   const [mastery] = useState(() => computeMastery(services.log.all(), services.curriculum));
   const [topics] = useState(() =>
     topicsFor(services.curriculum, mastery, scopeFor(profile), (u) => services.packs[u] !== undefined, services.clock.now()),
   );
-  const open = topics.find((t) => t.id === topic);
-  if (open) return <Lessons key={open.id} topic={open} mastery={mastery} onLesson={onLesson} onBack={() => onTopic(null)} />;
-  return <TopicGrid topics={topics} onTopic={onTopic} onTables={onTables} onExit={onExit} />;
+  const open = topics.find((t) => t.id === rest.place);
+  if (open) return <Lessons key={open.id} topic={open} mastery={mastery} onLesson={onLesson} onBack={() => rest.onPlace(open.subject)} />;
+  // A subject with nothing for this year yet isn't offered. Maths always has times tables.
+  const enabled = subjectsFor(profile);
+  const subjects = enabled.filter((s) => s === "MA" || topics.some((t) => t.subject === s));
+  return <Places subjects={subjects} only={enabled.length === 1} topics={topics} {...rest} />;
 }
 
-interface TopicGridProps {
+interface PlacesProps extends Pick<ChooseProps, "place" | "onPlace" | "onTables" | "onExit"> {
+  subjects: string[];
+  /** The child has one subject, so there is no subject to choose. */
+  only: boolean;
+  /** Null while the lessons are downloading. */
   topics: Topic[] | null;
-  onTopic: (id: string) => void;
-  onTables: () => void;
-  onExit: () => void;
 }
 
-function TopicGrid({ topics, onTopic, onTables, onExit }: TopicGridProps) {
+/** The subjects, or the topics of the open one. */
+function Places({ subjects, only, topics, place, onPlace, onTables, onExit }: PlacesProps) {
+  const subject = only ? subjects[0] : subjects.find((s) => s === place);
   const [tables] = useState(() => factReport(computeFacts(services.log.all())));
   return (
     <div className="ch-page">
-      <Button className="btn-exit" aria-label="back" onClick={onExit}>
+      <Button className="btn-exit" aria-label="back" onClick={() => (subject && !only ? onPlace(null) : onExit())}>
         ✕
       </Button>
-      <h1>What shall we learn?</h1>
+      <h1>{subject && !only ? SUBJECTS[subject] : "What shall we learn?"}</h1>
       <div className="ch-grid">
-        <TopicCard title="Times tables" icon="3 × 4" learnt={tables.learnt} total={tables.total} onPick={onTables} />
-        {topics?.map((t) => (
-          <TopicCard key={t.id} title={t.title} icon={t.icon} learnt={t.learnt} total={t.units.length} onPick={() => onTopic(t.id)} />
-        ))}
+        {!subject && subjects.map((s) => <SubjectCard key={s} subject={s} topics={topics?.filter((t) => t.subject === s)} onPick={() => onPlace(s)} />)}
+        {subject === "MA" && <Card title="Times tables" icon="3 × 4" progress={tables} onPick={onTables} />}
+        {topics
+          ?.filter((t) => t.subject === subject)
+          .map((t) => (
+            <Card key={t.id} title={t.title} icon={t.icon} progress={{ learnt: t.learnt, total: t.units.length }} onPick={() => onPlace(t.id)} />
+          ))}
       </div>
-      {!topics && (
+      {!topics && subject && (
         <p className="ch-wait" role="status">
-          Getting your other topics ready…
+          Getting your lessons ready…
         </p>
       )}
     </div>
   );
 }
 
-interface TopicCardProps {
+function SubjectCard({ subject, topics, onPick }: { subject: string; topics?: Topic[]; onPick: () => void }) {
+  const sum = (n: (t: Topic) => number) => topics?.reduce((total, t) => total + n(t), 0) ?? 0;
+  const progress = topics?.length ? { learnt: sum((t) => t.learnt), total: sum((t) => t.units.length) } : undefined;
+  return <Card title={SUBJECTS[subject]} icon={SUBJECT_ICONS[subject]} progress={progress} onPick={onPick} />;
+}
+
+interface CardProps {
   title: string;
   icon: string;
-  learnt: number;
-  total: number;
+  /** Left out until the lessons have downloaded. */
+  progress?: { learnt: number; total: number };
   onPick: () => void;
 }
 
-function TopicCard({ title, icon, learnt, total, onPick }: TopicCardProps) {
+function Card({ title, icon, progress, onPick }: CardProps) {
   return (
-    <Button className="ch-card" aria-label={`${title}, ${learnt} of ${total} learnt`} onClick={onPick}>
+    <Button className="ch-card" aria-label={progress ? `${title}, ${progress.learnt} of ${progress.total} learnt` : title} onClick={onPick}>
       <span className="ch-icon">{icon}</span>
       <span className="ch-title">{title}</span>
       <span className="ch-bar">
-        <span style={{ width: `${(learnt / total) * 100}%` }} />
+        <span style={{ width: `${progress ? (progress.learnt / progress.total) * 100 : 0}%` }} />
       </span>
     </Button>
   );

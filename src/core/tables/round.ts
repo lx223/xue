@@ -88,6 +88,7 @@ function spread(facts: Fact[], previous?: Fact): Fact[] {
 export function* runTableRound(plan: RoundPlan, d: RoundDeps): Generator<TableStep, void, TableReply> {
   const before = computeFacts(d.log.all());
   const { teach, ask } = planRound(plan, before, d.clock.now(), d.rng);
+  d.log.append({ type: "tables_started", table: plan.kind === "mix" ? "mix" : plan.table }, d.clock.now());
   const queue = [...ask];
   const progress = { done: 0, total: teach.length + ask.length };
   const cameBack = new Set<string>();
@@ -100,6 +101,7 @@ export function* runTableRound(plan: RoundPlan, d: RoundDeps): Generator<TableSt
   for (let q = queue.shift(); q; q = queue.shift()) yield* askOne(q);
 
   const result = compareFacts(before, computeFacts(d.log.all()));
+  d.log.append({ type: "tables_ended" }, d.clock.now());
   yield { kind: "end", result, line: endLine(result, d.childName) };
 
   /** Ask, then ask again with a hint, then show the answer. A miss brings the fact back later in the round. */

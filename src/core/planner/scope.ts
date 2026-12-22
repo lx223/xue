@@ -1,14 +1,14 @@
 // Who the plan is for: the child's school year and the subjects switched on in the child flow.
 // Year-qualified scheduling: a Year 2 child is offered Year 2 content; earlier years only where a gap was found
 // (placement or a step back); later years only once everything taught up to that year is secure.
-import { yearRank } from "../curriculum/ids";
+import { YEARS, yearRank } from "../curriculum/ids";
 import { unitsInOrder } from "../curriculum/graph";
 import type { Curriculum, Unit, UnitId } from "../curriculum/types";
 import { isSecureOrBetter, type Mastery } from "../learner/mastery";
 
 export interface LearnerScope {
   year: string; // "R", "Y1" … "Y13"
-  subjects: string[]; // e.g. ["MA"]
+  subjects: string[]; // e.g. ["MA", "EN"]
 }
 
 export const DEFAULT_YEAR = "Y2";
@@ -19,11 +19,24 @@ export function unitRankFor(c: Curriculum, u: Unit, childYear: string): number {
   return ref ? yearRank(childYear) : yearRank(u.year);
 }
 
-/** Taught units of the child's year, in teaching order. If that year has no content yet, the nearest earlier year that has some. */
+/** The school year after this one, or the last. */
+export const nextYear = (year: string): string => YEARS[Math.min(yearRank(year) + 1, YEARS.length - 1)];
+
+/**
+ * Taught units of the child's year, in teaching order. Past primary school, a subject with nothing for that year yet
+ * gives its nearest earlier year instead. In primary school it gives nothing: a Year 5 child shouldn't be handed
+ * Reception reading because Year 5 isn't written yet.
+ */
 export function yearUnits(c: Curriculum, scope: LearnerScope, teachable: (id: UnitId) => boolean): Unit[] {
   const taught = unitsInOrder(c).filter((u) => scope.subjects.includes(u.subject) && teachable(u.id));
-  const rank = Math.max(...taught.map((u) => unitRankFor(c, u, scope.year)).filter((r) => r <= yearRank(scope.year)));
-  return taught.filter((u) => unitRankFor(c, u, scope.year) === rank);
+  const childRank = yearRank(scope.year);
+  const rankOf = new Map<string, number>(scope.subjects.map((s) => [s, childRank]));
+  if (childRank > yearRank("Y6"))
+    for (const s of scope.subjects) {
+      const ranks = taught.filter((u) => u.subject === s).map((u) => unitRankFor(c, u, scope.year));
+      rankOf.set(s, Math.max(...ranks.filter((r) => r <= childRank)));
+    }
+  return taught.filter((u) => unitRankFor(c, u, scope.year) === rankOf.get(u.subject));
 }
 
 /**

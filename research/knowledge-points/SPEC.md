@@ -15,7 +15,7 @@ A curriculum graph: objectives (one per National Curriculum statement or equival
 
 ## IDs
 
-- Subject: `MA` maths, `EN` English, `SC` science.
+- Subject: `MA` maths, `EN` English, `SC` science, `CO` computing.
 - Year: `R`, `Y1` … `Y13`.
 - Objective: `<SUBJ>.<YEAR>.<STRAND>.<n>` e.g. `MA.Y2.NPV.2`. Strand codes are short uppercase (2–4 letters), consistent within a subject across years (list them in your README).
 - Maths Year 2 must reuse the existing strands/numbers in `../coverage/app-baseline.json` (`Y2.NPV.2` → `MA.Y2.NPV.2`; put the old id in `legacy_id`).
@@ -65,11 +65,11 @@ A curriculum graph: objectives (one per National Curriculum statement or equival
 
 ## Interaction vocabulary (use these names; add `other:<name>` only if none fits and list it in your README)
 
-number-entry, text-entry, single-choice, multi-choice, true-false, drag-order, drag-sort, match-pairs, fill-blanks, number-line-place, number-line-read, clock-read, clock-set, coin-select, money-entry, shade-fraction, array-build, base-10-build, bar-model, shape-pick, shape-draw, measure-read, plot-point, graph-read, graph-draw, table-fill, chart-read, chart-build, tally, label-diagram, highlight-text, sentence-build, word-build, audio-choice, equation-entry, algebra-entry, place-objects, bundle-tens, tens-ones, exact-entry, touch-count, written-method
+number-entry, text-entry, single-choice, multi-choice, true-false, drag-order, drag-sort, match-pairs, fill-blanks, number-line-place, number-line-read, clock-read, clock-set, coin-select, money-entry, shade-fraction, array-build, base-10-build, bar-model, shape-pick, shape-draw, measure-read, plot-point, graph-read, graph-draw, table-fill, chart-read, chart-build, tally, label-diagram, highlight-text, sentence-build, word-build, audio-choice, equation-entry, algebra-entry, place-objects, bundle-tens, tens-ones, exact-entry, touch-count, written-method, code-read, code-build
 
 ## Representations vocabulary (same rule)
 
-objects, base-10, place-value-chart, ten-frame, number-line, part-whole, bar-model, array, clock, coins, fraction-shape, fraction-wall, pictogram, tally-chart, block-diagram, bar-chart, line-graph, pie-chart, table, venn, carroll, grid, coordinates, shape-2d, shape-3d, ruler, scale, thermometer, jug, symbols, text-passage, picture, diagram, audio, dot-plot, stem-and-leaf, sentence, word-card, dictionary-entry, box-plot, normal-curve
+objects, base-10, place-value-chart, ten-frame, number-line, part-whole, bar-model, array, clock, coins, fraction-shape, fraction-wall, pictogram, tally-chart, block-diagram, bar-chart, line-graph, pie-chart, table, venn, carroll, grid, coordinates, shape-2d, shape-3d, ruler, scale, thermometer, jug, symbols, text-passage, picture, diagram, audio, dot-plot, stem-and-leaf, sentence, word-card, dictionary-entry, box-plot, normal-curve, code-blocks, screen
 
 ## Deliverables per mapping agent
 

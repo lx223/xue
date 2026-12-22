@@ -3,6 +3,7 @@
 // Open from Grown-ups → Content → Storyboard, or directly: ?storyboard=MA.Y2.M.3.k1 (several: comma-separated).
 import { useEffect, useState } from "react";
 import type { ContentPack, Episode, Theme } from "../core/content/types";
+import { SUBJECTS } from "../core/curriculum/ids";
 import { fill } from "../core/buddy/lines";
 import { playProps } from "../core/content/flash-beat";
 import { SceneStill } from "../scenes/ScenePlayer";
@@ -58,7 +59,7 @@ export function StoryboardPage({ units }: { units: string[] }) {
   const [packs, setPacks] = useState<ContentPack[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
-    loadCatalog(["MA", "EN", "SC"]).then(
+    loadCatalog(Object.keys(SUBJECTS)).then(
       (c) => setPacks(units.map((u) => c.packs[u]).filter(Boolean)),
       (e: unknown) => setError(String(e)),
     );

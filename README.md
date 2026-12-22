@@ -2,9 +2,9 @@
 
 A web app a 6–7 year old opens on their own. Pip, the buddy, finds something they haven't learnt yet, teaches it in a short animated episode with "your turn" moments, practises it, checks it, and re-checks it days later to prove it stuck.
 
-The app loads the full knowledge-point map (Maths, English and Science, Reception to Year 13: 4,946 knowledge points). It is lazy-loaded per subject, and units without content are skipped. Content today is maths: Reception to Year 3 have a pack for every knowledge point, and Years 4–6 are about a third written. Packs are drafts (`meta.reviewed: false`): no teacher has reviewed them yet.
+It teaches Maths, English, Science and Computing (see "Subjects"). The curriculum is a map of knowledge points, Reception to Year 13. Knowledge points without content are skipped. To see how much of a year is written, run `npm run content:coverage -- --subject EN --year Y1`. CI keeps the finished years complete (`.github/workflows/ci.yml`). Packs are drafts (`meta.reviewed: false`): no teacher has reviewed them yet.
 
-The parent picks the child's school year at setup. On the first session for that year, a short adaptive quick check (at most 10 items) looks for gaps in earlier years. The quick check can be skipped at any point with **Skip warm-up**, and isn't offered again for that year. After that the child is taught their own year. Earlier years are offered only where a gap was found, and later years only once everything taught up to them is secure. The child flow is maths-only for now: English and science load only when "Show English and science" is switched on in Grown-ups → Settings (it is off by default).
+The parent picks the child's school year at setup. On the first session for that year, a short adaptive quick check of maths (at most 10 items) looks for gaps in earlier years. The quick check can be skipped at any point with **Skip warm-up**, and isn't offered again for that year. After that the child is taught their own year. Earlier years are offered only where a gap was found, and later years only once everything taught up to them is secure. All subjects are on by default. A grown-up can turn some off in Grown-ups → Settings.
 
 Platform changes and open decisions: `research/platform/CHANGES.md`. Curriculum statements quoted in the map come from the National Curriculum, the EYFS framework and DfE subject content: contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
 
@@ -40,8 +40,8 @@ Modules pass data to each other and don't reach into each other's internals. The
 ```
 src/curriculum/data/<subject>/<year>.json   knowledge-point map (SPEC format), imported from research/knowledge-points
 src/curriculum/aliases.json                 old unit ids → knowledge-point ids (migrates stored progress)
-src/curriculum/index.ts                     finds the data files; loadCurriculum(subjects) loads them lazily (one chunk per file)
-src/catalog.ts                              loadCatalog(subjects): curriculum + validated packs + load report (the one wiring point)
+src/curriculum/index.ts                     finds the data files; loadCurriculum(subjects, upToYear) loads them lazily (one chunk per file)
+src/catalog.ts                              loadCatalog(subjects, …): curriculum + validated packs + load report (the one wiring point)
 
 src/core/curriculum   kp.ts loader (SPEC → graph), ids, vocabularies, graph (index, order, effective prereqs)
 src/core/events       append-only event log (the source of truth) + migrate.ts (id/rep renames)
@@ -65,12 +65,13 @@ src/visuals           shared SVG views used by scenes AND widgets: blocks (H/T/O
 src/scenes            registry.ts + library/*.tsx: each scene = component + param schema; timeline.ts (the clock scenes draw from),
                       ScenePlayer.tsx (plays a scene, or shows it stopped at one frame)
 src/widgets           registry.ts + kinds/<interaction>.tsx: one widget per SPEC interaction type, Placeholder fallback
+src/analytics         what may be shared with us, and the switch for it (see "Analytics")
 src/ui                screens: home, choose (topics and lessons), session, episode player, grown-ups, setup
 ```
 
 **IDs.** A teachable unit is a knowledge point, so its id is the knowledge point's id, for example `MA.Y2.NPV.2.k1`. Old ids (`NPV.2-u1`…) are listed in `src/curriculum/aliases.json`. On load, the browser log (`tutor.events.v1`) is copied to `tutor.events.v2` with the ids rewritten. v1 is kept as a backup. Aliases are applied again on every load, so later renames in the map carry a child's progress forward.
 
-**Order and prerequisites.** Units are ordered by year, then subject (MA, EN, SC), then file order. If a prerequisite has no content, the planner looks through it to that unit's own prerequisites, so a gap in content never blocks a child. Prerequisites that point into files that aren't loaded are kept as `externalPrereqs` and give a warning, not an error. A unit with no pack is never offered. The planner reports it in `eligible().noContent`.
+**Order and prerequisites.** Units are ordered by year, then subject (MA, EN, SC, CO), then file order. If a prerequisite has no content, the planner looks through it to that unit's own prerequisites, so a gap in content never blocks a child. Prerequisites that point into files that aren't loaded are kept as `externalPrereqs` and give a warning, not an error. A unit with no pack is never offered. The planner reports it in `eligible().noContent`.
 
 **UI components:** [UI SDK](https://github.com/vercel-labs/ui) (`@ui-sdk/react`, Vercel Labs, beta `0.1.0-beta.26`). It provides unstyled, accessible parts that are styled through `data-slot` and state attributes. `src/ui/styles.css` gives the child screens Pip's look, and `src/ui/grownups.css` (scoped to `.gu-*`) gives the grown-up pages theirs. The bundled docs are in `node_modules/@ui-sdk/react/docs`. Versions are pinned.
 
@@ -89,6 +90,20 @@ A lesson the child has learnt is re-checked after 2 days, then 7, 21 and 60 days
 - A lesson the child chose themselves also starts with the mixed review.
 
 Times tables keep their own review schedule for each fact (`src/core/tables/memory.ts`).
+
+## Analytics
+
+When a build has a PostHog key, Pip sends a few summaries of how lessons go, so we can find the ones that don't work. It is on by default. A grown-up is told at setup and can switch it off there or in Grown-ups → Settings. Families who set Pip up before this existed are told in the grown-ups area, and nothing is sent until they press OK.
+
+- `src/analytics/events.ts` lists every event, detail and allowed value. Anything else is dropped just before the network (`onlyListed` in `posthog.ts`). If you change the list, change `public/privacy.html` too.
+- `src/analytics/tracker.ts` works the events out from the child's event log, so the engine doesn't know about PostHog.
+- PostHog runs in cookieless mode: it stores nothing on the device and can't link one day to the next. Everything it can collect by itself is off, and it downloads only when there is something to send.
+- Nothing is sent in development, in a build without a key, or while the test clock is moved. The Playwright build sends to a stand-in on the test server (`.env.e2e`).
+
+To switch it on for the live site:
+1. Create a PostHog project for Pip alone, in the EU region, and turn on **Cookieless tracking** (Settings → Web analytics). Without that, PostHog discards every event.
+2. In this repository's Settings → Secrets and variables → Actions → **Variables**, add `VITE_POSTHOG_KEY` with the project's key. The key is public, so it isn't a secret.
+3. Run the CI workflow on `main` to rebuild and deploy.
 
 ## Importing the knowledge-point map
 
@@ -119,7 +134,7 @@ Run `npm run content:check` to check every pack. To check just some packs, add a
 - widget specs and answers match their schema
 - every misconception an item can raise is explained in the pack
 
-- every misconception id is in the registry, `research/content/misconceptions.md` (one id, one meaning)
+- every misconception id is in the registry, `research/content/misconceptions.md` for maths and `misconceptions-<SUBJECT>.md` for the others (one id, one meaning, across all of them)
 - the content lints (`src/core/content/lint.ts`, rules in `research/content/AUTHORING.md` §6a); `--lint-report <file>` writes a summary
 
 It fails on warnings too: a rule without an `example`, an unbuilt widget, an old unit id, or a lint finding.
@@ -132,14 +147,18 @@ In the app (and in `npm test`) a pack with problems is dropped and reported in G
   - `bands` overrides ranges per difficulty band, and `check` sets how answers are compared.
   - Option and card lists can be plain values (`"{[a, b, c]}"`). They are shuffled.
   - Full example covering every widget type: `tests/fixtures/demo-pack.json`. Functions you can use in expressions: `FUNCS` in `src/core/items/expr.ts`.
+- **Banks** (`question-bank`, `sort-bank`, `match-bank`) are for facts and ideas: rows of plain JSON that code picks from and shuffles. See `AUTHORING.md` §15.
 - **Code generators** are for anything a template can't express. Add `src/core/items/generators/<topic>.ts` exporting `generators: GeneratorDef[]`, each with `generate`, a `params` schema and `emits(params)` (its misconception ids).
 - **Episodes** use scenes by name. Generic templates work for any unit:
   - `Show { visual, caption? }` draws any visual.
   - `Caption { text, sub? }`
   - `NumberLineJump { min, max, start, jumps }`
   - The place-value scenes are `Spill`, `BundleTens`, `PlaceValueChart` (pass `hundreds` for H/T/O), `DigitValue`, `PartWhole`, `Exchange` and `ZeroPlaceholder`.
+  - `CodeRun { code, world?, inputs? }` runs a block program one block at a time. Block programs are data that really runs (`src/core/code`): see `AUTHORING.md` §16.
   - To add a scene, add a file to `src/scenes/library/` that exports `scenes = [defineScene({ name, params, component })]`.
-- **Widgets** are keyed by the SPEC interaction vocabulary, and every SPEC interaction is built (39). Try them all at `?gallery` or in Grown-ups → Widgets. Params, answer shapes and limits: `research/platform/CHANGES.md` → "Widgets". Unknown `other:` types show a placeholder, and items that need it are skipped. Year 7+ items get the calmer "secondary" styling. To add a widget:
+  - `Animate { w, h, elements }` draws a diagram whose parts appear, slide, circle or jiggle.
+- **Icons:** `{ "kind": "icon", "icon": "hedgehog" }` draws a flat picture from `public/icons`, copied from Microsoft's [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT, `public/icons/LICENSE`).
+- **Widgets** are keyed by the SPEC interaction vocabulary, and every SPEC interaction is built (41). Try them all at `?gallery` or in Grown-ups → Widgets. Params, answer shapes and limits: `research/platform/CHANGES.md` → "Widgets". Unknown `other:` types show a placeholder, and items that need it are skipped. Year 7+ items get the calmer "secondary" styling. To add a widget:
   1. Add its schema and default answer check to `MORE_WIDGET_SPECS` in `src/core/content/widget-specs.ts`.
   2. Add its type to the `WidgetSpec` union.
   3. Add `src/widgets/kinds/<type>.tsx` and a demo in `src/widgets/gallery-demos.ts`.
@@ -150,9 +169,17 @@ In the app (and in `npm test`) a pack with problems is dropped and reported in G
   - `meta.mastery` (overrides the mastery rule)
   - `parentTip` ("Try together: …" in the weekly note)
 
+## Subjects
+
+A subject is a two-letter code: `MA`, `EN`, `SC` or `CO`. To add one, put its name in `SUBJECTS` (`src/core/curriculum/ids.ts`), its data folder in `SUBJECT_DIRS` (`src/curriculum/index.ts`) and `SUBJECT_DIR` (`scripts/content-coverage.mjs`), its picture in `SUBJECT_ICONS` and its topics in `TOPIC_LABELS` (`src/core/planner/topics.ts`), and a line in the Content job of `ci.yml`.
+
+- **Taking turns.** When Pip picks, the next new lesson comes from the subject taught longest ago (`takeTurns` in `src/core/planner/planner.ts`). A lesson that was forgotten at a re-check goes first, whatever its subject.
+- **Downloads.** The app loads only the child's subjects, up to the school year after theirs. Grown-ups → Content loads one subject at a time, every year.
+- **A year with nothing written yet** in a subject: a primary child isn't offered that subject. After Year 6 they get the nearest earlier year.
+
 ## Choosing what to learn
 
-**Let's learn!** lets Pip pick the lesson. **Choose what to learn** opens times tables and every topic with lessons in the child's year (`src/core/planner/topics.ts`, `src/ui/choose`). A topic is a curriculum strand. Give a new strand its child-facing name in `TOPIC_LABELS`.
+**Let's learn!** lets Pip pick the lesson. **Choose what to learn** opens the subjects, then a subject's topics. Maths also has times tables. A topic is offered if it has lessons in the child's year (`src/core/planner/topics.ts`, `src/ui/choose`). A topic is a curriculum strand. Give a new strand its child-facing name in `TOPIC_LABELS`.
 
 A chosen lesson (`SessionDeps.chosen`) differs from one Pip picks:
 - There is no quick check first. It is still offered the next time Pip picks.
@@ -162,7 +189,7 @@ A chosen lesson (`SessionDeps.chosen`) differs from one Pip picks:
 
 ## Times tables
 
-**Times tables**, under **Choose what to learn**, opens practice that any child can use, whatever their year. A round shows up to three new facts as rows of things, asks each one, then asks again mixed in with facts already known. A wrong answer gets a hint and the picture, then the worked answer, and the fact comes back later in the round. Nothing is timed.
+**Times tables**, under **Choose what to learn** → **Maths**, opens practice that any child can use, whatever their year. A round shows up to three new facts as rows of things, asks each one, then asks again mixed in with facts already known. A wrong answer gets a hint and the picture, then the worked answer, and the fact comes back later in the round. Nothing is timed.
 
 - **Facts, not questions.** 3 × 4 and 4 × 3 share one memory, so the 81 questions are 45 facts.
 - **Memory** is folded from `fact_answered` events (`src/core/tables/memory.ts`). Two right answers make a fact learnt. It then comes back after 2, 7, 21 and 60 days, and only an answer on or after that day moves it up a step. These events have no `unit`, so they don't affect lesson mastery or the reward.
