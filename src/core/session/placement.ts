@@ -17,6 +17,13 @@ import type { StageContext, Step, StepResponse } from "../stages/types";
 export const PLACEMENT_MAX_ITEMS = 10;
 export const PLACEMENT_MAX_ENTRY = 4;
 
+/**
+ * Subjects the quick check covers. Only maths: with every subject it would be long, or too thin to find anything. In
+ * the others, a gap shows when a child gets nothing right before a lesson (the check stage steps back).
+ */
+const PLACEMENT_SUBJECTS = ["MA"];
+export const placementScope = (s: LearnerScope): LearnerScope => ({ ...s, subjects: s.subjects.filter((x) => PLACEMENT_SUBJECTS.includes(x)) });
+
 /** Has placement run for this year and these subjects? (Changing the year in Grown-ups runs it again.) */
 export function placementDone(events: TutorEvent[], scope: LearnerScope): boolean {
   return events.some(

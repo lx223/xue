@@ -13,17 +13,20 @@ import { Button } from "@ui-sdk/react/button";
 import { Meter, MeterIndicator, MeterLabel, MeterTrack } from "@ui-sdk/react/meter";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
 import { toast } from "@ui-sdk/react/toast";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CAN_SHARE } from "../analytics";
 import type { MasteryState } from "../core/learner/mastery";
-import { parentReport } from "../core/parent/summary";
+import type { Curriculum } from "../core/curriculum/types";
+import { SUBJECTS } from "../core/curriculum/ids";
+import { parentReport, type UnitReport } from "../core/parent/summary";
+import { type Catalog, loadCatalog, type LoadReport } from "../catalog";
 import { DAY } from "../core/util/clock";
 import { THEMES } from "../content/themes";
 import { Gallery } from "../widgets/Gallery";
 import { EpisodePlayer } from "./EpisodePlayer";
 import { ProfileForm, YearSelect, yearLabel } from "./Setup";
 import { DEFAULT_YEAR } from "../core/planner/scope";
-import { type Profile, services } from "./services";
+import { type Profile, services, subjectsFor } from "./services";
 import { SharingNotice, SharingSwitch } from "./Sharing";
 import { TablesReport } from "./tables/TablesReport";
 
@@ -99,41 +102,9 @@ export function ParentPage({ profile, onProfile, onClose }: { profile: Profile; 
 
           <TablesReport events={services.log.all()} />
 
-          <section className="gu-card">
-            <h2>Tens and ones (Year 2 place value)</h2>
-            <div className="gu-table-wrap">
-              <table className="gu-table">
-                <thead>
-                  <tr>
-                    <th>Step</th>
-                    <th>Status</th>
-                    <th>Learnt</th>
-                    <th>Re-checked</th>
-                    <th>Next re-check</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {report.units.map((u) => (
-                    <tr key={u.unit}>
-                      <td>
-                        <strong>{u.title}</strong>
-                        <div className="gu-fine">{u.goal}</div>
-                      </td>
-                      <td>
-                        <span className="gu-badge" data-tone={STATE[u.state].tone}>
-                          {STATE[u.state].label}
-                        </span>
-                        {u.flagged && <div className="gu-fine gu-warn">Found this hard twice — worth doing together.</div>}
-                      </td>
-                      <td data-label="Learnt">{fmt(u.securedAt)}</td>
-                      <td data-label="Re-checked">{u.lastRevisitAt ? `${fmt(u.lastRevisitAt)} ${u.stillKnew ? "✓ still knew it" : "✗ forgot"}` : "—"}</td>
-                      <td data-label="Next re-check">{fmt(u.nextReview)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
+          {subjectsFor(profile).map((s) => (
+            <SubjectProgress key={s} title={SUBJECTS[s]} units={report.units.filter((u) => u.subject === s && u.state !== "unknown")} />
+          ))}
 
           <section className="gu-card">
             <h2>Tricky bits</h2>
@@ -229,10 +200,72 @@ export function ParentPage({ profile, onProfile, onClose }: { profile: Profile; 
   );
 }
 
+/** What the child has started in one subject. */
+function SubjectProgress({ title, units }: { title: string; units: UnitReport[] }) {
+  return (
+    <section className="gu-card">
+      <h2>{title}</h2>
+      {units.length === 0 ? (
+        <p className="gu-fine">Nothing started yet.</p>
+      ) : (
+        <div className="gu-table-wrap">
+          <table className="gu-table">
+            <thead>
+              <tr>
+                <th>Step</th>
+                <th>Status</th>
+                <th>Learnt</th>
+                <th>Re-checked</th>
+                <th>Next re-check</th>
+              </tr>
+            </thead>
+            <tbody>
+              {units.map((u) => (
+                <tr key={u.unit}>
+                  <td>
+                    <strong>{u.title}</strong>
+                    <div className="gu-fine">{u.goal}</div>
+                  </td>
+                  <td>
+                    <span className="gu-badge" data-tone={STATE[u.state].tone}>
+                      {STATE[u.state].label}
+                    </span>
+                    {u.flagged && <div className="gu-fine gu-warn">Found this hard twice — worth doing together.</div>}
+                  </td>
+                  <td data-label="Learnt">{fmt(u.securedAt)}</td>
+                  <td data-label="Re-checked">{u.lastRevisitAt ? `${fmt(u.lastRevisitAt)} ${u.stillKnew ? "✓ still knew it" : "✗ forgot"}` : "—"}</td>
+                  <td data-label="Next re-check">{fmt(u.nextReview)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
+  );
+}
+
+/** Every lesson of a subject, whatever year the child is in and whichever subjects are on. */
 function ContentReview({ profile }: { profile: Profile }) {
+  const [subject, setSubject] = useState("MA");
+  const [year, setYear] = useState(profile.year ?? DEFAULT_YEAR);
+  const [catalog, setCatalog] = useState<Catalog | null>(null);
+  const [failed, setFailed] = useState(false);
   const [preview, setPreview] = useState<{ unit: string; reteach: boolean } | null>(null);
-  if (preview) {
-    const pack = services.packs[preview.unit];
+  useEffect(() => {
+    let live = true;
+    setCatalog(null);
+    setFailed(false);
+    loadCatalog([subject]).then(
+      (c) => live && setCatalog(c),
+      () => live && setFailed(true),
+    );
+    return () => {
+      live = false;
+    };
+  }, [subject]);
+  if (preview && catalog) {
+    const pack = catalog.packs[preview.unit];
     return (
       <section className="gu-preview">
         <Button className="gu-button" onClick={() => setPreview(null)}>
@@ -250,12 +283,24 @@ function ContentReview({ profile }: { profile: Profile }) {
   return (
     <section>
       <p className="gu-lead">Drafted by the content agent. Each pack needs a person to review it before children use it.</p>
-      <ContentStatus />
+      <div className="gu-row">
+        <select className="gu-select" value={subject} onChange={(e) => setSubject(e.target.value)} aria-label="Subject">
+          {Object.entries(SUBJECTS).map(([code, title]) => (
+            <option key={code} value={code}>
+              {title}
+            </option>
+          ))}
+        </select>
+        <YearSelect value={year} onChange={setYear} />
+      </div>
+      {failed && <p role="alert">Could not load the lessons. Check the connection and try again.</p>}
+      {!catalog && !failed && <p className="gu-fine">Loading…</p>}
+      {catalog && <ContentStatus report={catalog.report} curriculum={catalog.curriculum} />}
       <Accordion multiple className="gu-accordion">
-        {services.curriculum.units
-          .filter((u) => services.packs[u.id])
+        {catalog?.curriculum.units
+          .filter((u) => u.year === year && catalog.packs[u.id])
           .map((u) => {
-          const p = services.packs[u.id];
+          const p = catalog.packs[u.id];
           return (
             <AccordionItem key={u.id} value={u.id}>
               <AccordionHeader>
@@ -313,13 +358,12 @@ function ContentReview({ profile }: { profile: Profile }) {
 }
 
 /** What the app loaded: curriculum size, packs, and anything rejected or not yet buildable. */
-function ContentStatus() {
-  const r = services.report;
+function ContentStatus({ report: r, curriculum }: { report: LoadReport; curriculum: Curriculum }) {
   const warnings = r.packs.flatMap((p) => p.warnings.map((w) => `${p.unit}: ${w}`));
   return (
     <div className="gu-panel-body">
       <p className="gu-fine">
-        Curriculum: {services.curriculum.objectives.length} objectives, {services.curriculum.units.length} knowledge points from{" "}
+        Curriculum: {curriculum.objectives.length} objectives, {curriculum.units.length} knowledge points from{" "}
         {r.curriculumFiles.length} file(s). Taught: {r.taught.length}. Not yet taught (no content): {r.untaughtCount}.
       </p>
       {r.rejected.length > 0 && (
@@ -346,7 +390,7 @@ function AskYear({ profile, onProfile }: { profile: Profile; onProfile: (p: Prof
   return (
     <section className="gu-card gu-ask-year">
       <h2>Which school year is {profile.name} in?</h2>
-      <p className="gu-fine">Pip teaches that year's maths, after a short warm-up to spot gaps. Until you choose, Pip uses Year 2.</p>
+      <p className="gu-fine">Pip teaches that year's lessons, after a short maths warm-up to spot gaps. Until you choose, Pip uses Year 2.</p>
       <div className="gu-row">
         <YearSelect value={year} onChange={setYear} />
         <Button

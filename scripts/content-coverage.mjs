@@ -26,11 +26,11 @@ const opt = (name) => {
 };
 const flag = (name) => args.includes(`--${name}`);
 
-const SUBJECT_DIR = { MA: "maths", EN: "english", SC: "science" };
+const SUBJECT_DIR = { MA: "maths", EN: "english", SC: "science", CO: "computing" };
 const subject = (opt("subject") ?? "MA").toUpperCase();
 const yearArg = opt("year");
 if (!yearArg || !SUBJECT_DIR[subject]) {
-  console.error("usage: npm run content:coverage -- --year <R|Y1…Y13> [--subject MA|EN|SC] [--kps <file>] [--json]");
+  console.error("usage: npm run content:coverage -- --year <R|Y1…Y13> [--subject MA|EN|SC|CO] [--kps <file>] [--json]");
   process.exit(2);
 }
 if (yearArg.toLowerCase() === "all") {

@@ -61,9 +61,22 @@ jobs:
           node-version: 26
           cache: npm
       - run: npm ci
-      - name: Reception to Year 3 have a pack for every knowledge point
+      # Add a year to its subject's line once every knowledge point in it has a pack.
+      - name: Finished years have a pack for every knowledge point
         run: |
-          for year in R Y1 Y2 Y3; do npm run --silent content:coverage -- --year "$year"; done
+          finished() { subject=$1; shift; for year in "$@"; do npm run --silent content:coverage -- --subject "$subject" --year "$year"; done; }
+
+          # Maths
+          finished MA R Y1 Y2 Y3
+
+          # English
+          finished EN
+
+          # Science
+          finished SC
+
+          # Computing
+          finished CO
       # Only the packs the pull request touches: some older Year 4 to 6 drafts don't pass the strict check yet.
       - name: Changed packs pass the strict check
         if: github.event_name == 'pull_request'
