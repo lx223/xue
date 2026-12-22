@@ -808,6 +808,7 @@ The library arrow's tip is now 70° (it was 81.8°). A test checks that no libra
 | `widget` + `answer` | any other widget written in full: `label-diagram`, `fill-blanks`, `text-entry`, `word-build`, `sentence-build`, `highlight-text`, `audio-choice`, `measure-read`, … |
 | `wrong` | `[{"answer": …, "id": "<misconception>"}]`: predicted wrong answers |
 | `shuffle: false` | keep options in the order written |
+| `readOptions` | overrides the bank's `readOptions` for this question |
 
 Give exactly one of `options`, `statement`, `order` or `widget`. An option or card is text (`"wood"`), or `{label?, value?, icon?, visual?, say?, alt?}`; `value` defaults to the label. Reception and Year 1 options are read aloud unless `readOptions: false`.
 
@@ -882,7 +883,7 @@ In templates: `codeEnd(code, world)` gives the last square, `codeRun(code, world
 - **Whole words only.** The device's voice can't say a sound on its own ("sh" comes out as letters or "shuh"). Never write a sound as speech: not "What does /ʃ/ say?". Compare whole words instead: "Which word starts like ship?", with pictures or spoken words.
 - **What Pip says is also written in the speech bubble.** A word to be spelt goes in an `audio` visual or in `audio-choice`, never in `prompt`, `say` or an option.
 - Letter tiles in `word-build` aren't spoken. A tile is one spelling of one sound (`sh`, `igh`), not always one letter.
-- When reading the word is the skill, set `"readOptions": false` on the bank.
+- When reading the word is the skill, set `"readOptions": false` on the bank or the question.
 - Rhymes and "same sound" sets must hold in most accents of England. Leave out *bath/grass*, *cup/put* and *poor/paw*.
 
 ### Answers
