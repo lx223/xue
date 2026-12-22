@@ -1,0 +1,65 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  // A short list on purpose: each rule stops a mistake that type-checks and looks finished but isn't.
+  // No style rules. Before adding one, check that tsc or a test doesn't already catch the problem.
+  "plugins": ["typescript", "react", "vitest", "unicorn"],
+  "categories": { "correctness": "off" },
+  "options": { "typeAware": true, "reportUnusedDisableDirectives": "error" },
+  "rules": {
+    // Failures that would go unnoticed
+    "typescript/no-floating-promises": "error",
+    "typescript/no-misused-promises": "error",
+    "no-empty": "error",
+    "typescript/switch-exhaustiveness-check": ["error", { "considerDefaultExhaustiveForUnions": true }],
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
+
+    // Switching a check off instead of fixing the code
+    "typescript/no-explicit-any": "error",
+    "typescript/ban-ts-comment": "error",
+    "unicorn/no-abusive-eslint-disable": "error",
+    "vitest/no-focused-tests": "error",
+    "vitest/no-disabled-tests": "error"
+  },
+  "overrides": [
+    {
+      // The engine runs without a browser or React (see README, Architecture).
+      "files": ["src/core/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["react", "react-dom", "remotion", "@remotion/*", "@ui-sdk/*", "**/ui/**", "**/scenes/**", "**/widgets/**", "**/visuals/**"],
+                "message": "src/core has no React or UI. Put the logic here and pass what it needs in as data; render it from src/ui, src/scenes or src/widgets."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      // Sessions must replay the same way in tests, and episodes must draw the same frame every time.
+      "files": ["src/core/**", "src/scenes/**", "src/visuals/**"],
+      "rules": {
+        "no-restricted-properties": [
+          "error",
+          { "object": "Math", "property": "random", "message": "Use the seeded Rng (src/core/util/rng.ts), passed in by the caller." },
+          { "object": "Date", "property": "now", "message": "In src/core take the time from a Clock (src/core/util/clock.ts). In scenes use Remotion's useCurrentFrame()." }
+        ]
+      }
+    },
+    {
+      // Where the real clock and unique event ids come from.
+      "files": ["src/core/util/clock.ts", "src/core/events/store.ts"],
+      "rules": { "no-restricted-properties": "off" }
+    },
+    {
+      // tsc doesn't check these, so catch made-up names here.
+      "files": ["scripts/**/*.mjs"],
+      "env": { "node": true },
+      "rules": { "no-undef": "error", "no-unused-vars": "error" }
+    }
+  ]
+}

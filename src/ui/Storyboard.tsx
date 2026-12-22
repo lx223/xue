@@ -65,9 +65,14 @@ export function Storyboard({ pack, theme = THEMES.dinosaurs }: { pack: ContentPa
 /** ?storyboard=<unit>[,<unit>…] */
 export function StoryboardPage({ units }: { units: string[] }) {
   const [packs, setPacks] = useState<ContentPack[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
   useEffect(() => {
-    loadCatalog(["MA", "EN", "SC"]).then((c) => setPacks(units.map((u) => c.packs[u]).filter(Boolean)));
+    loadCatalog(["MA", "EN", "SC"]).then(
+      (c) => setPacks(units.map((u) => c.packs[u]).filter(Boolean)),
+      (e: unknown) => setError(String(e)),
+    );
   }, [units]);
+  if (error) return <p role="alert">Could not load the packs: {error}</p>;
   if (!packs) return <p>Loading…</p>;
   if (!packs.length) return <p>No pack for {units.join(", ")}.</p>;
   return (

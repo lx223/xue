@@ -66,6 +66,7 @@ const BOX = { w: 1060, h: 560 };
 function FitBox({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const [k, setK] = useState(1);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- re-measures after every render on purpose; the 0.01 check stops the loop
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el || !el.offsetWidth || !el.offsetHeight) return;
