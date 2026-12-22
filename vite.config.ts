@@ -6,6 +6,8 @@ export default defineConfig({
   // Relative URLs, so the build works at any address: github.io/xue/, a custom domain or a local preview.
   base: "./",
   plugins: [react()],
+  // Says which release a problem was reported from (src/analytics). GitHub Actions sets the commit.
+  define: { __APP_VERSION__: JSON.stringify(process.env.GITHUB_SHA?.slice(0, 7) ?? "local") },
   // phonon-tts loads its own worker and WebAssembly files, by their place in the package.
   worker: { format: "es" },
   optimizeDeps: { exclude: ["phonon-tts"] },

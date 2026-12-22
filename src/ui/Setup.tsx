@@ -12,9 +12,11 @@ import {
 import { Radio, RadioGroup, RadioIndicator } from "@ui-sdk/react/radio";
 import { Switch, SwitchThumb } from "@ui-sdk/react/switch";
 import { useState } from "react";
+import { CAN_SHARE } from "../analytics";
 import type { ThemeId } from "../core/content/types";
 import { THEMES } from "../content/themes";
 import type { Profile } from "./services";
+import { SharingSwitch } from "./Sharing";
 import { YEARS } from "../core/curriculum/ids";
 import { DEFAULT_YEAR } from "../core/planner/scope";
 
@@ -39,11 +41,13 @@ export function ProfileForm({
   onSave,
   saveLabel = "Start",
   showSubjects = false,
+  askSharing = false,
 }: {
   initial?: Profile;
   onSave: (p: Profile) => void;
   saveLabel?: string;
   showSubjects?: boolean;
+  askSharing?: boolean;
 }) {
   const [name, setName] = useState(initial?.name ?? "");
   const [year, setYear] = useState(initial?.year ?? DEFAULT_YEAR);
@@ -52,6 +56,7 @@ export function ProfileForm({
   const [rewardOn, setRewardOn] = useState(!!initial?.reward);
   const [goal, setGoal] = useState<number | null>(initial?.reward?.goal ?? 3);
   const [text, setText] = useState(initial?.reward?.text ?? "a trip to the park");
+  const [sharing, setSharing] = useState(true);
 
   return (
     <form
@@ -66,6 +71,7 @@ export function ProfileForm({
           extraSubjects: extra ? ["EN", "SC"] : undefined,
           theme,
           reward: rewardOn ? { goal: goal ?? 3, text: text.trim() || "a treat" } : undefined,
+          ...(askSharing ? { sharing } : {}),
         });
       }}
     >
@@ -139,10 +145,14 @@ export function ProfileForm({
         )}
       </FieldSet>
 
+      {askSharing && <SharingSwitch checked={sharing} onChange={setSharing} />}
+
       <Button type="submit" className="gu-button gu-primary" disabled={!name.trim()}>
         {saveLabel}
       </Button>
-      <p className="gu-fine">Everything stays on this device. No account, no ads, nothing sold to your child.</p>
+      <p className="gu-fine">
+        {CAN_SHARE ? "Your child's name and answers stay on this device." : "Everything stays on this device."} No account, no ads, nothing sold to your child.
+      </p>
     </form>
   );
 }
@@ -153,7 +163,7 @@ export function Setup({ onDone }: { onDone: (p: Profile) => void }) {
       <h1>Set up Pip</h1>
       <p className="gu-lead">For a grown-up. Takes a minute. Then hand the device to your child.</p>
       <div className="gu-card">
-        <ProfileForm onSave={onDone} />
+        <ProfileForm onSave={onDone} askSharing={CAN_SHARE} />
       </div>
     </div>
   );

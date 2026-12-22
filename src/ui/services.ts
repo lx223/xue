@@ -2,7 +2,8 @@
 import { LINES } from "../core/buddy/lines";
 import type { ContentPack, ThemeId } from "../core/content/types";
 import type { Curriculum, UnitId } from "../core/curriculum/types";
-import { LocalStorageEventLog } from "../core/events/store";
+import { onLogEvent } from "../analytics";
+import { LocalStorageEventLog, observe } from "../core/events/store";
 import { rulesPicker } from "../core/planner/picker";
 import { DEFAULT_YEAR, type LearnerScope } from "../core/planner/scope";
 import type { Reward } from "../core/session/session";
@@ -18,6 +19,8 @@ export interface Profile {
   year?: string;
   /** Extra subjects shown in the child flow (maths is always on). Grown-ups toggle, off by default. */
   extraSubjects?: string[];
+  /** Whether a grown-up lets Pip share how lessons go. Missing until they have been told about it: nothing is sent. */
+  sharing?: boolean;
 }
 
 const PROFILE_KEY = "tutor.profile.v1";
@@ -31,7 +34,7 @@ const fresh = () => ({
   packs: {} as Record<UnitId, ContentPack>,
   report: undefined as unknown as LoadReport,
   // Migrates stored progress (old unit ids such as "NPV.2-u1") through the curriculum's aliases on load.
-  log: new LocalStorageEventLog(ALIASES),
+  log: observe(new LocalStorageEventLog(ALIASES), onLogEvent),
   clock: new OffsetClock(),
   picker: rulesPicker,
   lines: LINES,

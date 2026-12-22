@@ -65,6 +65,7 @@ src/visuals           shared SVG views used by scenes AND widgets: blocks (H/T/O
 src/scenes            registry.ts + library/*.tsx: each scene = component + param schema; timeline.ts (the clock scenes draw from),
                       ScenePlayer.tsx (plays a scene, or shows it stopped at one frame)
 src/widgets           registry.ts + kinds/<interaction>.tsx: one widget per SPEC interaction type, Placeholder fallback
+src/analytics         what may be shared with us, and the switch for it (see "Analytics")
 src/ui                screens: home, choose (topics and lessons), session, episode player, grown-ups, setup
 ```
 
@@ -89,6 +90,20 @@ A lesson the child has learnt is re-checked after 2 days, then 7, 21 and 60 days
 - A lesson the child chose themselves also starts with the mixed review.
 
 Times tables keep their own review schedule for each fact (`src/core/tables/memory.ts`).
+
+## Analytics
+
+When a build has a PostHog key, Pip sends a few summaries of how lessons go, so we can find the ones that don't work. It is on by default. A grown-up is told at setup and can switch it off there or in Grown-ups → Settings. Families who set Pip up before this existed are told in the grown-ups area, and nothing is sent until they press OK.
+
+- `src/analytics/events.ts` lists every event, detail and allowed value. Anything else is dropped just before the network (`onlyListed` in `posthog.ts`). If you change the list, change `public/privacy.html` too.
+- `src/analytics/tracker.ts` works the events out from the child's event log, so the engine doesn't know about PostHog.
+- PostHog runs in cookieless mode: it stores nothing on the device and can't link one day to the next. Everything it can collect by itself is off, and it downloads only when there is something to send.
+- Nothing is sent in development, in a build without a key, or while the test clock is moved. The Playwright build sends to a stand-in on the test server (`.env.e2e`).
+
+To switch it on for the live site:
+1. Create a PostHog project for Pip alone, in the EU region, and turn on **Cookieless tracking** (Settings → Web analytics). Without that, PostHog discards every event.
+2. In this repository's Settings → Secrets and variables → Actions → **Variables**, add `VITE_POSTHOG_KEY` with the project's key. The key is public, so it isn't a secret.
+3. Run the CI workflow on `main` to rebuild and deploy.
 
 ## Importing the knowledge-point map
 

@@ -33,10 +33,14 @@ export function TableRound({ plan, profile, onExit, onAgain }: { plan: RoundPlan
   };
   const next = () => send({ type: "next" });
   const shape = THEMES[profile.theme].shape;
+  const stop = () => {
+    if (step.kind !== "end") services.log.append({ type: "tables_ended", stopped: true }, services.clock.now());
+    onExit();
+  };
 
   return (
     <div className="session tt-round">
-      <Button className="btn-exit" aria-label="stop" onClick={onExit}>
+      <Button className="btn-exit" aria-label="stop" onClick={stop}>
         ✕
       </Button>
 
