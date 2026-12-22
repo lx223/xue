@@ -361,6 +361,8 @@ Added by the Y5 coordinator (wave B) from authors' proposals; each checked again
 | `zero_skipped` | Leaves 0 out when counting through zero, so lands one step too far (counting back 5 from 2 → −4 instead of −3) | MA.Y5.NPV.3.k2 |
 | `subtracted_across_zero` | Takes the smaller number from the larger when two temperatures are either side of zero, instead of adding the parts to and from 0 (from −4 °C to 7 °C → 3 degrees, not 11) | MA.Y5.NPV.3.k4 |
 | `added_same_side` | Adds the two distances from zero when both temperatures are below zero, as if the change went through 0 (from −9 °C to −3 °C → 12 degrees, not 6) | MA.Y5.NPV.3.k4 |
+| `known_fact_unchanged` | Gives the known fact's answer without changing it (knows 8 × 6 = 48, answers 48 for 8 × 12) | MA.Y5.MD.5.k3 |
+| `divisor_split_by_adding` | Splits the divisor into two numbers that add to it, not multiply (96 ÷ 6 as 96 ÷ 2 ÷ 4) | MA.Y5.MD.5.k4 |
 
 ## Y6
 

@@ -1,6 +1,7 @@
 // Content layer: what a content pack looks like. Packs are data (drafted by an agent, reviewed by a person).
 // Runtime shapes are checked by ./schemas.ts when packs load; these types are for TS authors.
 import type { LengthObject, UnitMeasureProps } from "./measure-units";
+import type { IconName } from "./icon-names";
 import type { ColourName, PictureName } from "./picture-names";
 import type { MasteryRule, Rep, UnitId } from "../curriculum/types";
 import type { WrittenMethod } from "../items/written";
@@ -170,8 +171,9 @@ export type DiagramElement =
   | { el: "rect"; x: number; y: number; w: number; h: number; r?: number; fill?: string; stroke?: string }
   | { el: "circle"; x: number; y: number; r: number; fill?: string; stroke?: string }
   | { el: "ellipse"; x: number; y: number; rx: number; ry: number; fill?: string; stroke?: string }
-  | { el: "line"; x1: number; y1: number; x2: number; y2: number; stroke?: string; arrow?: boolean; dashed?: boolean }
-  | { el: "path"; d: string; fill?: string; stroke?: string }
+  | { el: "line"; x1: number; y1: number; x2: number; y2: number; stroke?: string; arrow?: boolean; dashed?: boolean; width?: number }
+  | { el: "path"; d: string; fill?: string; stroke?: string; width?: number }
+  | { el: "icon"; icon: IconName; x: number; y: number; size: number; flip?: boolean; rotate?: number } // x, y: the centre
   | { el: "polygon"; points: [number, number][]; fill?: string; stroke?: string }
   | { el: "text"; x: number; y: number; text: string; size?: number; anchor?: "start" | "middle" | "end" };
 
@@ -203,6 +205,8 @@ export type MoreVisual =
   | { kind: "box_plot"; rows: { label?: string; min: number; q1: number; med: number; q3: number; max: number; outliers?: number[] }[]; min: number; max: number; step?: number; label?: string }
   | { kind: "histogram"; bins: { from: number; to: number; f: number }[]; density?: boolean; xLabel?: string; yLabel?: string; yMax?: number; yStep?: number }
   | { kind: "picture"; src: string; alt: string }
+  /** One flat picture from public/icons (see icon-names.ts). `label` is written under it; `alt` is its accessible name. */
+  | { kind: "icon"; icon: IconName; label?: string; alt?: string }
   | { kind: "audio"; say: string; label?: string }
   | { kind: "row"; items: Visual[] } // several visuals side by side
   // ---- Round 7: early-years pictures (src/visuals/pictures.tsx, early.tsx) ----
