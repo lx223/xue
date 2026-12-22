@@ -30,7 +30,7 @@ Design principles that decide most questions:
 - × and ÷: the 2, 5 and 10 tables in symbol-only items, products ≤ 100; counting in 3s is fine; 3 and 4 only with objects or arrays
 - fractions 1/2, 1/3, 1/4, 2/4, 3/4 of a shape, set, length or quantity; no comparing other fractions
 - time to 5 minutes; money in one unit (pence or whole pounds, no £2.50); no decimals
-**A range card for every year (required).** No batch starts until its year has a card, written from the statutory text by the year coordinator. Cards in force: Y2 (above), Y1 (below), Reception in `ledger/R.md`, Y3 in `ledger/Y3.md`. Wave B coordinators write the Y4, Y5 and Y6 cards in the same form before their first batch, and copy them here. A card must:
+**A range card for every year (required).** No batch starts until its year has a card, written from the statutory text by the year coordinator. Cards in force: Y2 (above), Y1, Y4, Y5 and Y6 (below), Reception in `ledger/R.md`, Y3 in `ledger/Y3.md`. A card must:
 - say which limits are for **recall** and which for **calculation** ("products ≤ 96 for table facts in symbol-only items; 2-digit × 1-digit to 999");
 - state measure and money exceptions explicitly (Y3: g and ml to 2999 only when converting from kg or l). Check each year's statutory text for km, decimals, negative numbers and £.p notation; don't assume;
 - say what "met" means: taught in the episode only, with no item spec;
@@ -46,6 +46,39 @@ Year 1 (from `ledger/Y1.md`, with review additions):
 - money: totals ≤ 20p in bands 1–2 (band 3 ≤ 50p); never £ and p mixed; no change
 - shapes: sides and corners (not vertices); "clockwise" is Y2; no coordinates
 - language: prompts ≤ 8 words (max 10), spoken sentences ≤ 10 words (max 12)
+
+Year 4
+- whole numbers to 10,000, written without a separator up to 9999 and as "10,000"; negative whole numbers in counting and temperature only
+- + and −: columns to 4 digits. × and ÷: recall to 12 × 12; written × to 3 digits × 1 digit; ÷ beyond the tables is an extension (`EXT.5`)
+- fractions: denominators to 12, plus 100 for hundredths; + and − only with the same denominator; mixed numbers met as totals; no fraction × or ÷ beyond "a fraction of an amount" with a whole-number answer
+- decimals: tenths and hundredths; compare only with the same number of places; rounding only from one place to a whole number
+- measures: km/m, m/cm, cm/mm, kg/g, l/ml, whole numbers or one simple half ("1 1/2 km"); £.p notation is used; perimeter of rectilinear shapes with "2 × (length + width)" said in words; area by counting squares, no formula and no cm²
+- time: 12- and 24-hour clocks, hours/minutes/seconds, years/months, weeks/days
+- shapes: acute and obtuse by eye against a right angle, no degrees; coordinates in the first quadrant; translations in words ("3 right and 2 up")
+- data: bar charts, pictograms, tables, time graphs; scales in 2s, 5s, 10s, 20s, 25s, 50s, 100s
+
+Year 5
+- whole numbers to 1,000,000, with commas from 10,000 on screen ("45,000"; 4500 has none); negative whole numbers in context and through zero; Roman numerals to M
+- × and ÷: written × to 4 digits × 2 digits, short ÷ to 4 digits ÷ 1 digit; squares, cubes and primes to 100
+- fractions: related denominators only (one a multiple of the other); fraction × whole number; no fraction × fraction, no ÷
+- decimals: to 3 places; + and − to 3 places; × and ÷ only by 10, 100 and 1000. Percentages: as hundredths, and of the listed fractions; "a percentage of an amount" only through 1/2, 1/4, 1/5 and 1/10 equivalents
+- measures: metric conversions to 3 places; imperial only as rough equivalents, always given in the question; area of rectangles in cm² and m² with "length × width"; volume by counting cm³ cubes
+- angles in degrees, protractor to the nearest 5° (1° in band 3); angles at a point, on a line and in rectangles only, not in triangles (`EXT.6` excepted)
+- reflection in lines parallel to the axes, translation in words; first quadrant only
+- data: line graphs, tables, timetables
+
+Year 6
+- whole numbers to 10,000,000 with commas; negatives in context, difference across zero, and in the four quadrants
+- × and ÷: 4 digits × 2 digits and ÷ 2 digits (long and short), remainders as whole numbers, fractions or decimals; order of operations with brackets, no powers in mixed calculations
+- fractions: + and − with any denominators; proper fraction × proper fraction; proper fraction ÷ whole number; no ÷ by a fraction
+- decimals: to 3 places; decimal × whole number and ÷ whole number with answers to 2 places; percentages of amounts; fraction, decimal and percentage equivalents
+- ratio in words and as a : b; scale factors, whole numbers and simple halves
+- algebra: letters for formulae, sequences and unknowns; "3n" is met with "3 × n" beside it; no negative solutions, no collecting terms beyond the KP
+- measures: conversions to 3 places; miles and km as 5 miles ≈ 8 km; area of parallelograms and triangles; volume of cuboids in cm³ and m³
+- geometry: angles in triangles, quadrilaterals and regular polygons, vertically opposite angles, parts of circles (no π); reflection in the axes
+- data: pie charts, line graphs, the mean. Probability and the other averages only in `EXT`
+
+In Years 4 to 6, "met" means shown in an episode only, with no item.
 
 Time budget once you know the format: 10–15 minutes per KP. Don't polish one pack past the checklist while others have none.
 
