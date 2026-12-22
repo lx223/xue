@@ -99,6 +99,9 @@ export function computeMastery(events: TutorEvent[], curriculum: Curriculum): Ma
           m.nextReview = undefined; // relearned via the planner, not re-checked
         }
         break;
+      case "practise":
+      case "reflect":
+        break; // neither is evidence of mastery
     }
   }
   return out;

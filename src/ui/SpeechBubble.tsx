@@ -24,7 +24,7 @@ export function BuddySays({
   const say = () => {
     const mine = ++token.current;
     setTalking(true);
-    speak(line).then(() => {
+    void speak(line).then(() => {
       if (mine !== token.current) return;
       setTalking(false);
       cb.current?.();
@@ -34,6 +34,7 @@ export function BuddySays({
   useEffect(() => {
     if (line) say();
     return () => {
+      // eslint-disable-next-line react-hooks/exhaustive-deps -- a counter, not a DOM node: the latest value is the one to bump
       token.current++;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps

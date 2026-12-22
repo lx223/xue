@@ -72,7 +72,7 @@ function Screens() {
       <Home
         name={profile.name}
         onStart={() => setScreen("session")}
-        onGrownUps={() => importParent().then(() => setScreen("parent"), failed)}
+        onGrownUps={() => void importParent().then(() => setScreen("parent"), failed)}
       />
     );
   if (loaded !== subjects) return <Loading />;

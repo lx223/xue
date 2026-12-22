@@ -15,6 +15,7 @@ npm install
 npm run dev                 # http://localhost:5173. On an iPad on the same Wi-Fi, use the Network URL
 npm test                    # engine, content, curriculum, migration, widget and simulated-session tests
 npm run typecheck
+npm run lint                # a few rules for mistakes that type-check but don't work (.oxlintrc.json)
 npm run build               # static build in dist/ (relative URLs: host at any address, such as GitHub Pages)
 npm run curriculum:import   # copy the knowledge-point map into the app (see below)
 npm run content:check       # validate every pack strictly, lints included (for content authors)
