@@ -756,3 +756,43 @@ The library arrow's tip is now 70° (it was 81.8°). A test checks that no libra
 ### Still not possible
 - Objects in a `picture_scene` can't be named by colour (`named` is `pictures` only).
 - `unit_measure` measures length only (no capacity in cups or mass in cubes on a balance beyond `balance`).
+
+## 15. Science and other fact-based subjects: banks, icons, moving diagrams
+
+`template` (§4) is for numbers that vary. For facts and ideas, write rows of plain JSON and let code pick, mix and shuffle them. All three banks work in any subject and need no expressions.
+
+### `question-bank`
+`{"generator": "question-bank", "params": {"rep": "picture", "questions": [ … ]}}`. Each question:
+
+| Key | Meaning |
+|---|---|
+| `band` | 1 meeting the idea, 2 using it, 3 the tricky cases. Left out: any band. Every band needs at least 2 questions; 3 or more keeps practice fresh |
+| `rep` | overrides the bank's `rep` for this question |
+| `prompt`, `say?`, `show?`, `explain`, `answerText?`, `check?` | as in a template (`say` defaults to the prompt, `answerText` to the right option) |
+| `options` + `answer` | tap one; if `answer` is a list, tap all that fit |
+| `statement` + `answer: true/false` | true or false |
+| `order` (+ `ends?`) | cards to put in order, written in the right order; no `answer` |
+| `widget` + `answer` | any other widget written in full: `label-diagram`, `fill-blanks`, `text-entry`, `word-build`, `sentence-build`, `highlight-text`, `audio-choice`, `measure-read`, … |
+| `wrong` | `[{"answer": …, "id": "<misconception>"}]`: predicted wrong answers |
+| `shuffle: false` | keep options in the order written |
+
+Give exactly one of `options`, `statement`, `order` or `widget`. An option or card is text (`"wood"`), or `{label?, value?, icon?, visual?, say?, alt?}`; `value` defaults to the label. Reception and Year 1 options are read aloud unless `readOptions: false`.
+
+### `sort-bank`
+`{rep, prompt, buckets: ["fish", …], cards: [{label, icon?, bucket, band?, why?, wrong?: {"<group>": "<misconception>"}}], counts?: [4, 5, 6]}`. Each item deals a fresh handful with something in every group (when they fit). Mark the cards children often misplace `"band": 3` (at least 2): they fill half of a band 3 item. `why` is said after a miss.
+
+### `match-bank`
+`{rep, prompt, pairs: [{left, right, band?, say?}], counts?: [3, 4, 5]}`. Two lefts may share a right; they are never dealt together.
+
+### Icons
+`{"kind": "icon", "icon": "hedgehog", "label"?, "alt"?}` draws one of the flat pictures in `public/icons` (names: `src/core/content/icon-names.ts`). In a diagram: `{"el": "icon", "icon": "sun", "x", "y", "size"}`, with x and y the centre.
+
+### Moving diagrams
+The `Animate` scene takes a diagram (`w`, `h`, `elements`) whose elements may also have `at` / `until` (when they appear and go, 0–1 of the beat), `move: {x, y, from?, to?}`, `orbit: {x, y, turns?, tilt?}` and `shake`. Use it when the movement is the idea (water climbing a stem, the Moon going round the Earth). The storyboard shows the last frame.
+
+### Science rules
+- **True now and true later.** Don't teach a simplification that must be unlearned: not "heavy things sink", "plants eat soil", "the Sun moves round us", "all metals are magnetic", "electricity gets used up". Say "most", "many" or "usually" when there are exceptions, and never key an exception as wrong.
+- **Classify by the feature, not the place**: a whale is a mammal because it breathes air and feeds its young milk.
+- **Anything to try away from the screen must be safe for a young child**: no tasting unknown things, no looking at the Sun, no mains electricity, no flames or hot water, no wild fungi or berries, nothing small enough to choke on for Reception. Say "with a grown-up" for water, scissors, kitchens and going outside, and "wash your hands" after soil and animals.
+- **Bodies, growing up and health**: factual and kind. No comparing bodies, no "good" and "bad" foods, no blame. Puberty and reproduction stay at the level of the statutory text.
+- Real names of species are common British ones first (oak, robin, hedgehog); numbers and records are given only when the lesson needs them, and rounded.
