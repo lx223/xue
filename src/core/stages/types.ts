@@ -8,7 +8,12 @@ import type { Rng } from "../util/rng";
 export type Mood = "happy" | "thinking" | "wow" | "oops" | "wave";
 
 /** What the UI is asked to show next. The UI never decides flow; it renders steps and sends responses. */
-export type Step =
+export type Step = StepBody & {
+  /** Part of the placement warm-up, which can be skipped: the UI offers it, and answers `skip_warmup`. */
+  canSkip?: true;
+};
+
+type StepBody =
   | { kind: "say"; line: string; mood: Mood; cta?: string }
   | { kind: "episode"; episode: Episode; unit: Unit; reteach: boolean }
   | { kind: "item"; item: Item; stage: AskStage; attempt: number; hint?: string; progress: [number, number] }
@@ -20,6 +25,7 @@ export type StepResponse =
   | { type: "continue" }
   | { type: "answer"; value: Answer; ms: number }
   | { type: "skip"; reason: string } // the UI couldn't show this item (e.g. widget not built yet)
+  | { type: "skip_warmup" } // only in reply to a step with `canSkip`
   | { type: "confidence"; value: 1 | 2 | 3 }
   | { type: "episode_done"; yourTurns: { correct: boolean; reaction: string }[] };
 

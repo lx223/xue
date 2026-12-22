@@ -4,7 +4,7 @@ import { assumedKnown, unitRankFor, yearCeilings, type LearnerScope } from "./sc
 import type { Mastery } from "../learner/mastery";
 import { isSecureOrBetter } from "../learner/mastery";
 
-export type FlowName = "learn" | "review" | "relearn";
+export type FlowName = "learn" | "review" | "relearn" | "again";
 
 export interface Candidate {
   unit: UnitId;
@@ -24,6 +24,15 @@ export interface EligibleOptions {
   teachable?: (unit: UnitId) => boolean;
   /** The child's year and enabled subjects. Without it, every year and subject is in play (tests, tools). */
   scope?: LearnerScope;
+}
+
+/**
+ * The flow for a unit the child picked. Any unit with content may be picked, ready or not. One they have already
+ * learnt is taught and practised again without a quiz, so picking it can't undo its mastery or move its re-check.
+ */
+export function chosenCandidate(unit: UnitId, m: Mastery | undefined): Candidate {
+  const flow = isSecureOrBetter(m) ? "again" : m?.state === "needs_review" ? "relearn" : "learn";
+  return { unit, flow, reason: "chosen by the child" };
 }
 
 /**

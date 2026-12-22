@@ -1,14 +1,4 @@
-import type { Page } from "@playwright/test";
-import { expect, openAs, openGrownUps, openPip, play, SAM, startSession, test } from "./pip";
-
-/** Nothing on this screen may spill off the side: a child won't think to scroll sideways. */
-async function expectFits(page: Page, screen: string) {
-  const { content, width } = await page.evaluate(() => ({
-    content: document.documentElement.scrollWidth,
-    width: document.documentElement.clientWidth,
-  }));
-  expect(content, `${screen}: content width`).toBeLessThanOrEqual(width);
-}
+import { expect, expectFits, openAs, openGrownUps, openPip, play, SAM, startSession, test } from "./pip";
 
 test("the setup screen fits the width", async ({ page }) => {
   await openPip(page);

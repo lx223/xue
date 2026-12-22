@@ -1,6 +1,7 @@
 import { Button } from "@ui-sdk/react/button";
 import { Toast, ToastClose, ToastDescription, ToastRegion, ToastTitle } from "@ui-sdk/react/toast";
 import { lazy, Suspense, useEffect, useState } from "react";
+import type { UnitId } from "../core/curriculum/types";
 import type { SessionSummary } from "../core/session/session";
 import { Buddy } from "./Buddy";
 import { Home } from "./Home";
@@ -10,12 +11,14 @@ import { loadProfile, loadServices, type Profile, saveProfile, services, subject
 // Downloaded after the home screen is showing, so a phone gets something to look at first.
 const importSession = () => import("./SessionScreen");
 const importParent = () => import("./ParentPage");
+const importChoose = () => import("./choose/ChooseScreen");
 const importTables = () => import("./tables/TablesScreen");
 const SessionScreen = lazy(() => importSession().then((m) => ({ default: m.SessionScreen })));
 const ParentPage = lazy(() => importParent().then((m) => ({ default: m.ParentPage })));
+const ChooseScreen = lazy(() => importChoose().then((m) => ({ default: m.ChooseScreen })));
 const TablesScreen = lazy(() => importTables().then((m) => ({ default: m.TablesScreen })));
 
-type Screen = "home" | "session" | "tables" | "parent";
+type Screen = "home" | "choose" | "session" | "tables" | "parent";
 
 export function App() {
   return (
@@ -39,6 +42,9 @@ export function App() {
 function Screens() {
   const [profile, setProfile] = useState<Profile | null>(loadProfile);
   const [screen, setScreen] = useState<Screen>("home");
+
+  const [topic, setTopic] = useState<string | null>(null); // open in the chooser
+  const [chosen, setChosen] = useState<UnitId | undefined>(); // the lesson picked there; none = Pip picks
 
   const [loaded, setLoaded] = useState<string | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
@@ -73,21 +79,43 @@ function Screens() {
     return (
       <Home
         name={profile.name}
-        onStart={() => setScreen("session")}
-        onTables={() => void importTables().then(() => setScreen("tables"), failed)}
+        onStart={() => {
+          setChosen(undefined);
+          setScreen("session");
+        }}
+        onChoose={() => {
+          setTopic(null);
+          void importChoose().then(() => setScreen("choose"), failed);
+        }}
         onGrownUps={() => void importParent().then(() => setScreen("parent"), failed)}
       />
     );
-  if (screen === "tables") return <TablesScreen profile={profile} onExit={() => setScreen("home")} />; // needs no lessons
+  if (screen === "choose")
+    return (
+      <ChooseScreen
+        profile={profile}
+        ready={loaded === subjects}
+        topic={topic}
+        onTopic={setTopic}
+        onLesson={(unit) => {
+          setChosen(unit);
+          setScreen("session");
+        }}
+        onTables={() => void importTables().then(() => setScreen("tables"), failed)}
+        onExit={() => setScreen("home")}
+      />
+    );
+  if (screen === "tables") return <TablesScreen profile={profile} onExit={() => setScreen("choose")} />; // needs no lessons
   if (loaded !== subjects) return <Loading />;
 
   if (screen === "session")
     return (
       <SessionScreen
         profile={profile}
+        chosen={chosen}
         onExit={(summary?: SessionSummary) => {
           if (!summary) services.log.append({ type: "session_ended" }, services.clock.now()); // stopped early
-          setScreen("home");
+          setScreen(chosen ? "choose" : "home");
         }}
       />
     );

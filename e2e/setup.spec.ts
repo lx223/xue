@@ -30,6 +30,21 @@ test("the first session starts with a quick check of what the child knows", asyn
   expect(done).toMatchObject({ year: "Y2", probed: asked, gaps: [] });
 });
 
+test("the quick check can be skipped part-way, and isn't offered again", async ({ page }) => {
+  await openAs(page, SAM, []);
+  await startSession(page);
+  await play(page, {}, (s) => s.kind === "item" && s.stage === "placement");
+  await page.getByRole("button", { name: "Skip warm-up" }).click();
+  await expect(page.getByText("No problem, Sam!")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Skip warm-up" })).toHaveCount(0);
+  expect((await history(page)).find((e) => e.type === "placement_done")).toMatchObject({ probed: 0, skipped: true });
+
+  await page.reload();
+  await startSession(page);
+  const lesson = await play(page, {}, (s) => s.kind === "item");
+  expect(lesson).toMatchObject({ stage: "check" });
+});
+
 test("a child can stop part-way, but not by accident", async ({ page }) => {
   await openAs(page, SAM);
   await startSession(page);

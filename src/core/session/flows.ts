@@ -9,6 +9,7 @@ export const FLOWS: Record<FlowName, StageName[]> = {
   learn: ["check", "teach", "practise", "quiz", "reflect"],
   relearn: ["teach", "practise", "quiz", "reflect"],
   review: ["revisit"],
+  again: ["teach", "practise"],
 };
 
 type BranchAction =
