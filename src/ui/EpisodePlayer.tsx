@@ -11,6 +11,7 @@ import type { Mood } from "../core/stages/types";
 import { ScenePlayer } from "../scenes/ScenePlayer";
 import { FPS } from "../scenes/timeline";
 import { Widget } from "../widgets/Widget";
+import { UI_CHECKS } from "./checks";
 import { BuddySays } from "./SpeechBubble";
 import { StepDots } from "./StepDots";
 
@@ -48,7 +49,7 @@ export function EpisodePlayer({
   const vars = { name: childName, item: theme.item, items: theme.items, setting: theme.setting };
   const line = fill(beat.say, vars);
   const frames = Math.max(1, Math.round((beat.seconds ?? 5) * FPS));
-  if (import.meta.env.DEV) Object.assign(window, { __beat: beat, __phase: phase }); // for automated UI checks
+  if (UI_CHECKS) Object.assign(window, { __beat: beat, __phase: phase }); // for automated UI checks
 
   const next = () => {
     setReaction(null);

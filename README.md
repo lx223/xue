@@ -14,6 +14,7 @@ Platform changes and open decisions: `research/platform/CHANGES.md`. Curriculum 
 npm install
 npm run dev                 # http://localhost:5173. On an iPad on the same Wi-Fi, use the Network URL
 npm test                    # engine, content, curriculum, migration, widget and simulated-session tests
+npm run test:e2e            # the built app in real browsers (see "End-to-end tests")
 npm run typecheck
 npm run lint                # a few rules for mistakes that type-check but don't work (.oxlintrc.json)
 npm run build               # static build in dist/ (relative URLs: host at any address, such as GitHub Pages)
@@ -54,6 +55,8 @@ src/core/stages       check, teach, practise, quiz, reflect, revisit (one interf
 src/core/session      flows (stage lists + branch rules), the session runner, placement.ts (quick check)
 src/core/buddy        scripted lines with slots
 src/core/parent       parent report and weekly note
+src/core/tables       times tables, 1 × 1 to 9 × 9: facts.ts (facts, tricks, hints), memory.ts (how well each fact is known),
+                      round.ts (one round, as a generator of steps); screens in src/ui/tables
 src/content/packs     content packs, JSON only: packs/<SUBJECT>/<YEAR>/<knowledge-point id>.json (npv2/ = the original six)
 src/visuals           shared SVG views used by scenes AND widgets: blocks (H/T/O), place-value chart (H/T/O),
                       part-whole, number line, ten frame, objects, array, equation, number, words, text
@@ -135,6 +138,14 @@ In the app (and in `npm test`) a pack with problems is dropped and reported in G
   - `meta.mastery` (overrides the mastery rule)
   - `parentTip` ("Try together: …" in the weekly note)
 
+## Times tables
+
+The **Times tables** button on the home screen opens practice that any child can use, whatever their year. A round shows up to three new facts as rows of things, asks each one, then asks again mixed in with facts already known. A wrong answer gets a hint and the picture, then the worked answer, and the fact comes back later in the round. Nothing is timed.
+
+- **Facts, not questions.** 3 × 4 and 4 × 3 share one memory, so the 81 questions are 45 facts.
+- **Memory** is folded from `fact_answered` events (`src/core/tables/memory.ts`). Two right answers make a fact learnt. It then comes back after 2, 7, 21 and 60 days, and only an answer on or after that day moves it up a step. These events have no `unit`, so they don't affect lesson mastery or the reward.
+- **To go to 12 × 12,** raise `MAX_FACTOR` in `src/core/tables/facts.ts`, add the new tables to `LEARN_ORDER`, `TRICKS` and `hintText`, and allow 3-digit answers in `src/ui/tables/TableRound.tsx`.
+
 To change the flow, edit `src/core/session/flows.ts`.
 
 ## Checks and deploys
@@ -146,6 +157,22 @@ To change the flow, edit `src/core/session/flows.ts`.
 - **Dependencies** (pull requests only): no new package with a known serious vulnerability
 
 A push to `main` that passes Test, Build and Content is deployed to https://lx223.github.io/xue/.
+
+## End-to-end tests
+
+`npm run test:e2e` builds the app, serves it and uses it in real browsers, the way a child or a grown-up would. The tests are in `e2e/`, and run on every pull request.
+
+```bash
+npx playwright install                                  # once, to download the browsers
+npm run test:e2e                                        # everything
+npm run test:e2e -- --project=ipad lesson               # one device, one file
+npm run test:e2e -- --project=chrome --headed           # watch it happen
+```
+
+- Projects (`playwright.config.ts`): `chrome`, `safari`, `firefox`, `android-phone`, `iphone`, `ipad`.
+- Any browser error, or a file that fails to load, fails the test.
+- `play()` in `e2e/pip.ts` works through a session step by step. It reads the expected answer from `window.__step`, then enters it by tapping the widget. That hook and `?seed=` (the same questions every run) exist only in dev and in the tests' own build (`src/ui/checks.ts`), not in the real one.
+- If a test meets a widget it can't answer yet, it says so: add the widget to `enterAnswer()`.
 
 ## Known gaps
 

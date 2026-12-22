@@ -1,0 +1,170 @@
+// Shared by every spec: a page that fails the test on any browser error, and helpers that use Pip by tapping
+// what a child would tap. The expected answer comes from the app (window.__step, see src/ui/checks.ts); it is
+// always entered through the real widget and marked by the app.
+import { expect, type Page, test as base } from "@playwright/test";
+import type { Answer, WidgetSpec } from "../src/core/content/types";
+import type { TutorEvent, TutorEventBody } from "../src/core/events/types";
+import type { Step } from "../src/core/stages/types";
+import type { Profile } from "../src/ui/services";
+
+export { expect };
+
+type PipWindow = Window & {
+  __step?: Step | null;
+  __seen?: Step | null;
+  __beat?: { yourTurn?: { widget: WidgetSpec; answer: Answer } };
+  __phase?: "play" | "turn" | "react";
+};
+
+export const SAM: Profile = { name: "Sam", theme: "dinosaurs", year: "Y2" };
+
+export const test = base.extend<{ page: Page }>({
+  page: async ({ page }, runTest) => {
+    const problems: string[] = [];
+    page.on("pageerror", (e) => problems.push(`page error: ${e.message}`));
+    page.on("console", (m) => m.type() === "error" && problems.push(`console error: ${m.text()}`));
+    page.on("response", (r) => r.status() >= 400 && problems.push(`${r.status()} ${r.url()}`));
+    await runTest(page);
+    expect(problems, "browser errors during the test").toEqual([]);
+  },
+});
+
+/** Open Pip silently, with the same questions every run. */
+export async function openPip(page: Page, seed = 1) {
+  await page.goto(`./?mute=1&seed=${seed}`);
+}
+
+/** Open Pip as a child who is already set up, with this history. The quick check counts as done unless `events` is given. */
+export async function openAs(page: Page, profile: Profile, events?: TutorEventBody[], seed = 1) {
+  const history = events ?? [{ type: "placement_done", year: profile.year!, subjects: ["MA"], probed: 0, gaps: [] }];
+  const log = history.map((e, i) => ({ ...e, id: `seed-${i}`, at: Date.now() - 60_000 + i }));
+  await page.addInitScript(
+    ([p, l]) => {
+      if (localStorage.getItem("tutor.profile.v1")) return; // keep what the test has done since, e.g. after a reload
+      localStorage.setItem("tutor.profile.v1", p);
+      localStorage.setItem("tutor.events.v2", l);
+    },
+    [JSON.stringify(profile), JSON.stringify(log)],
+  );
+  await openPip(page, seed);
+  await expect(page.getByRole("heading", { name: `Hi ${profile.name}!` })).toBeVisible();
+}
+
+/** Everything the app has recorded about the child. */
+export const history = (page: Page) =>
+  page.evaluate(() => JSON.parse(localStorage.getItem("tutor.events.v2") ?? "[]") as TutorEvent[]);
+
+export async function startSession(page: Page) {
+  await page.getByRole("button", { name: "Let's learn!" }).click();
+  await expect(page.locator(".session")).toBeVisible({ timeout: 30_000 }); // the lessons may still be downloading
+}
+
+export async function openGrownUps(page: Page) {
+  const button = page.getByRole("button", { name: /Grown-ups|Keep holding/ });
+  await expect(page.locator(".gu-toast")).toHaveCount(0); // a notice can cover the button for its 5 seconds
+  await button.hover();
+  await page.mouse.down();
+  await expect(page.getByRole("heading", { name: "Grown-ups" })).toBeVisible();
+  await page.mouse.up();
+}
+
+/** Give an answer through the widget on screen. Throws for a widget no test has needed yet: add it here. */
+export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer) {
+  const root = page.locator(".wroot");
+  const check = root.getByRole("button", { name: "Check" });
+  const type = async (n: number) => {
+    for (const d of String(n)) await root.locator(".key", { hasText: d }).click();
+  };
+  switch (widget.type) {
+    case "number-entry":
+      await type(answer as number);
+      return check.click();
+    case "fill-blanks":
+      for (const [i, v] of (answer as (string | number)[]).entries()) await root.getByLabel(`blank ${i + 1}`).fill(String(v));
+      return check.click();
+    case "tens-ones": {
+      const { tens, ones } = answer as { tens: number; ones: number };
+      await root.locator(".answer-box.tens").click();
+      await type(tens);
+      await root.locator(".answer-box.ones").click();
+      await type(ones);
+      return check.click();
+    }
+    default:
+      throw new Error(`e2e/pip.ts can't answer a "${widget.type}" widget yet: add it to enterAnswer`);
+  }
+}
+
+/** A wrong answer of the right shape. */
+export function wrongAnswer(a: Answer): Answer {
+  if (typeof a === "number") return a + 1;
+  if (Array.isArray(a) && a.every((x) => typeof x === "number")) return a.map((x) => x + 1);
+  throw new Error(`e2e/pip.ts can't make a wrong answer from ${JSON.stringify(a)} yet`);
+}
+
+/** What the session is showing now; undefined once it has ended. */
+const currentStep = (page: Page) => page.evaluate(() => (window as PipWindow).__step ?? undefined);
+
+/** Do something, then wait for the session to move on to its next step (or end). */
+async function andMoveOn(page: Page, act: () => Promise<void>) {
+  await page.evaluate(() => {
+    const w = window as PipWindow;
+    w.__seen = w.__step;
+  });
+  await act();
+  await page.waitForFunction(() => (window as PipWindow).__step !== (window as PipWindow).__seen);
+}
+
+/** Watch the lesson to the end, in real time, getting each "your turn" right. */
+async function watchEpisode(page: Page) {
+  const beats = await page.evaluate(() => {
+    const s = (window as PipWindow).__step;
+    return s?.kind === "episode" ? s.episode.beats.length : 0;
+  });
+  const turns = await page.evaluate(() => {
+    const s = (window as PipWindow).__step;
+    return s?.kind === "episode" ? s.episode.beats.filter((b) => b.yourTurn).length : 0;
+  });
+  expect(beats).toBeGreaterThan(0);
+  for (let t = 0; t < turns; t++) {
+    await expect(page.getByText("Your turn!")).toBeVisible({ timeout: 60_000 });
+    const { widget, answer } = (await page.evaluate(() => (window as PipWindow).__beat!.yourTurn))!;
+    await enterAnswer(page, widget, answer);
+    await expect(page.locator(".episode .bubble")).toBeVisible();
+    await page.getByRole("button", { name: "Next" }).click();
+  }
+}
+
+type ItemStep = Extract<Step, { kind: "item" }>;
+
+export interface Child {
+  /** Whether to get this question right (default: always). */
+  knows?: (step: ItemStep) => boolean;
+  /** Called with each step once it is on screen, before the child responds. */
+  sees?: (step: Step) => Promise<void> | void;
+}
+
+/** Play the session from the current step until `until` matches (that step is left on screen) or the session ends. */
+export async function play(page: Page, child: Child = {}, until?: (s: Step) => boolean): Promise<Step | undefined> {
+  for (;;) {
+    const step = await currentStep(page);
+    if (!step) return undefined;
+    if (step.kind !== "episode") await expect(page.locator(".session .bubble")).toContainText(step.kind === "item" ? step.item.say : step.line);
+    await child.sees?.(step);
+    if (until?.(step)) return step;
+    await andMoveOn(page, async () => {
+      switch (step.kind) {
+        case "item": {
+          const right = child.knows?.(step) ?? true;
+          return enterAnswer(page, step.item.widget, right ? step.item.answer : wrongAnswer(step.item.answer));
+        }
+        case "episode":
+          return watchEpisode(page);
+        case "reflect":
+          return page.getByRole("button", { name: "Easy!" }).click();
+        default:
+          return page.locator(".session .btn-go").click();
+      }
+    });
+  }
+}

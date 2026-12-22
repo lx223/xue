@@ -1,4 +1,5 @@
 import type { Rep, UnitId } from "../curriculum/types";
+import type { FactForm } from "../tables/facts";
 
 export type StageName = "check" | "teach" | "practise" | "quiz" | "reflect" | "revisit";
 /** Where an item was asked: a flow stage, or the placement quick check. */
@@ -43,6 +44,8 @@ export type TutorEventBody =
   | { type: "placement_result"; unit: UnitId; outcome: "known" | "gap" }
   | { type: "placement_done"; year: string; subjects: string[]; probed: number; gaps: UnitId[] }
   | { type: "flagged_for_parent"; unit: UnitId; reason: string }
+  /** Times tables: one try at one fact, `a × b`. Attempt 2 is after a hint. Not tied to a unit, so mastery ignores it. */
+  | { type: "fact_answered"; a: number; b: number; form: FactForm; attempt: 1 | 2; correct: boolean; ms: number; response: number }
   | { type: "reflect"; unit: UnitId; confidence: 1 | 2 | 3 };
 
 export type TutorEvent = Base & TutorEventBody;

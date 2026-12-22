@@ -1,0 +1,46 @@
+import { expect, history, openAs, openPip, play, SAM, startSession, test } from "./pip";
+
+test("a grown-up sets up Pip, and it is remembered next time", async ({ page }) => {
+  await openPip(page);
+  await expect(page.getByRole("heading", { name: "Set up Pip" })).toBeVisible();
+  const start = page.getByRole("button", { name: "Start" });
+  await expect(start).toBeDisabled(); // no name yet
+
+  await page.getByLabel("Child's first name").fill("Amina");
+  await page.getByLabel("School year").selectOption({ label: "Year 3" });
+  await page.getByRole("switch").click();
+  await page.getByLabel("The reward").fill("a swim");
+  await start.click();
+  await expect(page.getByRole("heading", { name: "Hi Amina!" })).toBeVisible();
+
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Hi Amina!" })).toBeVisible();
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("tutor.profile.v1")!));
+  expect(saved).toMatchObject({ name: "Amina", year: "Y3", reward: { goal: 3, text: "a swim" } });
+});
+
+test("the first session starts with a quick check of what the child knows", async ({ page }) => {
+  await openAs(page, SAM, []);
+  await startSession(page);
+  let asked = 0;
+  await play(page, { sees: (s) => void (asked += s.kind === "item" ? 1 : 0) }, (s) => s.kind === "say" && s.line.startsWith("Thanks, Sam!"));
+  expect(asked).toBeGreaterThan(0);
+  expect(asked).toBeLessThanOrEqual(10);
+  const done = (await history(page)).find((e) => e.type === "placement_done");
+  expect(done).toMatchObject({ year: "Y2", probed: asked, gaps: [] });
+});
+
+test("a child can stop part-way, but not by accident", async ({ page }) => {
+  await openAs(page, SAM);
+  await startSession(page);
+  await page.getByRole("button", { name: "stop" }).click();
+  await expect(page.getByText("Stop for today?")).toBeVisible();
+  await page.getByRole("button", { name: "Keep going" }).click();
+  await expect(page.getByText("Stop for today?")).toBeHidden();
+  await expect(page.locator(".session")).toBeVisible();
+
+  await page.getByRole("button", { name: "stop" }).click();
+  await page.getByRole("button", { name: "Stop", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Hi Sam!" })).toBeVisible();
+  expect((await history(page)).at(-1)?.type).toBe("session_ended");
+});
