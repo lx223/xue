@@ -56,7 +56,11 @@ describe("generators: answers are computed, and consistent with what is shown", 
           expect(new Set(values).size).toBe(values.length);
         }
         if (w.type === "number-entry" && w.show?.kind === "blocks") {
-          expect(item.answer).toBe((w.show.hundreds ?? 0) * 100 + w.show.tens * 10 + w.show.ones);
+          const shown = (w.show.hundreds ?? 0) * 100 + w.show.tens * 10 + w.show.ones;
+          // The blocks show the answer, or the number the question starts from and names ("Share 351 into 3 equal
+          // groups"). With a flat as one whole, 220 is named as 2.2.
+          const named = (item.prompt.match(/\d+(\.\d+)?/g) ?? []).map(Number);
+          if (!named.includes(shown) && !named.includes(shown / 100)) expect(item.answer).toBe(shown);
         }
         if (w.type === "tens-ones" && w.show && "tens" in w.show) {
           expect(item.answer).toEqual({ tens: w.show.tens, ones: w.show.ones });
