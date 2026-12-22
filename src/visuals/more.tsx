@@ -9,6 +9,8 @@ import type { PictureName } from "../core/content/picture-names";
 import { BarModelView } from "./barmodel";
 import { BarChartSVG, BlockDiagramSVG, DotPlotSVG, LineGraphSVG, PictogramView, PieChartSVG, StemLeafView, TallyChartView } from "./charts";
 import { ClockView } from "./clock";
+import { CodeView } from "./code";
+import { ScreenView } from "./screen";
 import { CoinsView } from "./coins";
 import { BalanceView, FingersView, FlashView, PictureSceneView, PicturesView } from "./early";
 import { FigureSVG } from "./figure";
@@ -406,6 +408,10 @@ export function MoreVisualView({ visual, render }: { visual: MoreVisual; render:
       return <PictureSceneView v={v} />;
     case "balance":
       return <BalanceView v={v} />;
+    case "code":
+      return <CodeView v={v} />;
+    case "screen":
+      return <ScreenView v={v} />;
     case "fingers":
       return <FingersView v={v} />;
     case "unit_measure":

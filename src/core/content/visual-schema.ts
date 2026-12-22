@@ -2,6 +2,7 @@
 // A visual is valid here exactly when VisualView can draw it.
 import { LENGTH_OBJECTS, MEASURE_UNITS } from "./measure-units";
 import { MathError, parseExpression } from "../grader/algebra";
+import { INPUTS_SCHEMA, PROGRAM_SCHEMA, WORLD_SCHEMA } from "../code/schema";
 import { check, s, type Schema } from "../schema";
 import { ICON_NAMES } from "./icon-names";
 import { COLOUR_NAMES, PICTURE_NAMES } from "./picture-names";
@@ -458,6 +459,26 @@ export const VISUAL_SCHEMA: Schema = s.tagged("kind", {
     right: s.arr(pictureSet, 0, 3),
     down: s.opt(s.str(["left", "right", "level"])),
     label: optText(),
+  }),
+  code: s.custom("a program, a robot's grid, or both", (v, p) => {
+    const out = check(
+      s.obj({ kind: s.lit("code"), code: s.opt(PROGRAM_SCHEMA), world: s.opt(WORLD_SCHEMA), ran: s.opt(s.bool()), inputs: s.opt(INPUTS_SCHEMA), highlight: optText(), label: optText() }),
+      v,
+      p,
+    );
+    const c = v as { code?: unknown; world?: unknown };
+    return out.length || c.code || c.world ? out : [`${p}: needs code, a world, or both`];
+  }),
+  screen: s.obj({
+    kind: s.lit("screen"),
+    app: s.opt(s.str(["web", "chat", "popup", "plain"])),
+    title: optText(),
+    address: optText(),
+    rows: s.arr(
+      s.obj({ t: s.text(), as: s.opt(s.str(["heading", "text", "small", "button", "link", "input", "result", "ad", "me", "them", "image"])), from: optText(), sub: optText() }),
+      1,
+      10,
+    ),
   }),
   fingers: s.obj({ kind: s.lit("fingers"), n: s.int(0, 10) }),
   written: s.custom("written method", (v, p) => {

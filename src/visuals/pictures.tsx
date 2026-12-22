@@ -6,6 +6,7 @@
 // (stripes, dots, checks …) that tells the colours apart in greyscale, and the colour name can be written under it.
 import { useId } from "react";
 import { COLOUR_NAMES, PICTURE_NAMES, type ColourName, type PictureName } from "../core/content/picture-names";
+import { TECH_PICTURES } from "./pictures-tech";
 
 export { COLOUR_NAMES, PICTURE_NAMES, type ColourName, type PictureName };
 
@@ -648,6 +649,7 @@ export const PICTURES = {
   )),
   // a sorting hoop from above: a thick ring, so a colour's texture still shows
   hoop: P("hoop", "#f97316", (f) => <path d="M50 4 A 46 46 0 1 0 50.01 4 Z M50 13 A 37 37 0 1 1 49.99 13 Z" fill={f} fillRule="evenodd" {...st} />),
+  ...TECH_PICTURES,
 } satisfies Record<PictureName, PicDef>;
 
 /** "1 apple", "3 apples", "2 cherries". */

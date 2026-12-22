@@ -8,6 +8,7 @@ export const INTERACTIONS = [
   "measure-read", "plot-point", "graph-read", "graph-draw", "table-fill", "chart-read", "chart-build", "tally",
   "label-diagram", "highlight-text", "sentence-build", "word-build", "audio-choice", "equation-entry", "algebra-entry",
   "place-objects", "bundle-tens", "tens-ones", "exact-entry", "touch-count", "written-method",
+  "code-read", "code-build",
 ] as const;
 
 export const REPRESENTATIONS = [
@@ -15,7 +16,7 @@ export const REPRESENTATIONS = [
   "coins", "fraction-shape", "fraction-wall", "pictogram", "tally-chart", "block-diagram", "bar-chart", "line-graph",
   "pie-chart", "table", "venn", "carroll", "grid", "coordinates", "shape-2d", "shape-3d", "ruler", "scale",
   "thermometer", "jug", "symbols", "text-passage", "picture", "diagram", "audio", "dot-plot", "stem-and-leaf", "sentence",
-  "word-card", "dictionary-entry", "box-plot", "normal-curve",
+  "word-card", "dictionary-entry", "box-plot", "normal-curve", "code-blocks", "screen",
 ] as const;
 
 export type Interaction = (typeof INTERACTIONS)[number] | `other:${string}`;

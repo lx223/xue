@@ -8,8 +8,11 @@ import { isMixed, isStd, isSurd, rational } from "../grader/exact";
 import { parseInequality, parseSolutions } from "../grader/solutions";
 import { canMake, fewestCoins, purseHas } from "../grader/money";
 import { gcd2, surd } from "../items/maths";
+import { programProblem, runProgram, codeRows } from "../code/program";
+import { ANSWERS_SCHEMA, BLOCK_NAMES, INPUTS_SCHEMA, PROGRAM_SCHEMA, WORLD_SCHEMA } from "../code/schema";
 import { check, s, type Schema } from "../schema";
 import { splitText } from "./text";
+import type { CodeBlock } from "../code/program";
 import type { AnswerCheck, BarSpec, MoreWidgetSpec, Respond } from "./types";
 import { COLOUR_NAMES, PICTURE_NAMES } from "./picture-names";
 import { CLOCK_FACE_PROPS, COIN_SCHEMA, GRID_SCHEMA, visualRef } from "./visual-schema";
@@ -598,6 +601,53 @@ export const MORE_WIDGET_SPECS: Record<T, SpecDef> = {
       if (a.length > (spec.maxPoints ?? 12)) return [`answer has more corners than maxPoints`];
       if (!a.every((p) => isP(p) && inGrid(spec.grid, p))) return [`a corner is off the grid`];
       return spec.snap && !a.every((p) => onSnap(p.x, spec.snap!) && onSnap(p.y, spec.snap!)) ? [`a corner is not on the snap ${spec.snap}`] : [];
+    },
+  }),
+
+  "code-read": def("code-read", {
+    schema: s.obj({
+      type: s.lit("code-read"),
+      show,
+      code: PROGRAM_SCHEMA,
+      world: s.opt(WORLD_SCHEMA),
+      inputs: s.opt(INPUTS_SCHEMA),
+      tap: s.opt(s.str(["cell", "block"])),
+      ...RESPOND_PROPS,
+    }),
+    check: (spec) => (spec.tap === "cell" ? { kind: "point" } : spec.tap === "block" ? { kind: "choice" } : respondCheck(spec)),
+    answerProblems: (spec, a) => {
+      if (spec.tap === "block")
+        return codeRows(spec.code).some((r) => r.block && r.path === a) ? [] : [`answer must be a block's path (${codeRows(spec.code).map((r) => r.path).join(", ")})`];
+      if (spec.tap !== "cell") return respondProblems(spec, a);
+      if (!spec.world) return [`tap "cell" needs a world`];
+      const end = runProgram(spec.code, { world: spec.world, inputs: spec.inputs });
+      if (end.endless) return [`the program never stops`];
+      return isP(a) && a.x === end.x && a.y === end.y ? [] : [`the robot stops at {x: ${end.x}, y: ${end.y}}, not ${JSON.stringify(a)}`];
+    },
+  }),
+
+  "code-build": def("code-build", {
+    schema: s.obj({
+      type: s.lit("code-build"),
+      show,
+      palette: s.custom("1 to 8 blocks", (v, p) => [...check(PROGRAM_SCHEMA, v, p), ...(Array.isArray(v) && (v.length < 1 || v.length > 8) ? [`${p}: needs 1 to 8 blocks`] : [])]),
+      start: s.opt(PROGRAM_SCHEMA),
+      world: s.opt(WORLD_SCHEMA),
+      cases: s.opt(s.arr(s.obj({ inputs: s.opt(INPUTS_SCHEMA), answers: s.opt(ANSWERS_SCHEMA) }), 1, 6)),
+      uses: s.opt(s.arr(s.str(BLOCK_NAMES))),
+      maxBlocks: s.opt(s.int(1, 24)),
+      facing: s.opt(s.bool()),
+    }),
+    check: (spec) => ({ kind: "program", world: spec.world, cases: spec.cases, uses: spec.uses, maxBlocks: spec.maxBlocks, facing: spec.facing }),
+    answerProblems: (spec, a) => {
+      const bad = check(PROGRAM_SCHEMA, a, "answer");
+      if (bad.length) return bad;
+      const prog = a as CodeBlock[];
+      const why = programProblem(prog, prog, spec);
+      const out = why ? [`the answer isn't a right program: ${why}`] : [];
+      if (spec.world && runProgram(prog, { world: spec.world, ...spec.cases?.[0] }).bumped) out.push(`the answer bumps into something`);
+      if (spec.start && !programProblem(prog, spec.start, spec)) out.push(`the start is already right`);
+      return out;
     },
   }),
 

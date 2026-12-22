@@ -154,10 +154,11 @@ In the app (and in `npm test`) a pack with problems is dropped and reported in G
   - `Caption { text, sub? }`
   - `NumberLineJump { min, max, start, jumps }`
   - The place-value scenes are `Spill`, `BundleTens`, `PlaceValueChart` (pass `hundreds` for H/T/O), `DigitValue`, `PartWhole`, `Exchange` and `ZeroPlaceholder`.
+  - `CodeRun { code, world?, inputs? }` runs a block program one block at a time. Block programs are data that really runs (`src/core/code`): see `AUTHORING.md` §16.
   - To add a scene, add a file to `src/scenes/library/` that exports `scenes = [defineScene({ name, params, component })]`.
   - `Animate { w, h, elements }` draws a diagram whose parts appear, slide, circle or jiggle.
 - **Icons:** `{ "kind": "icon", "icon": "hedgehog" }` draws a flat picture from `public/icons`, copied from Microsoft's [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT, `public/icons/LICENSE`).
-- **Widgets** are keyed by the SPEC interaction vocabulary, and every SPEC interaction is built (39). Try them all at `?gallery` or in Grown-ups → Widgets. Params, answer shapes and limits: `research/platform/CHANGES.md` → "Widgets". Unknown `other:` types show a placeholder, and items that need it are skipped. Year 7+ items get the calmer "secondary" styling. To add a widget:
+- **Widgets** are keyed by the SPEC interaction vocabulary, and every SPEC interaction is built (41). Try them all at `?gallery` or in Grown-ups → Widgets. Params, answer shapes and limits: `research/platform/CHANGES.md` → "Widgets". Unknown `other:` types show a placeholder, and items that need it are skipped. Year 7+ items get the calmer "secondary" styling. To add a widget:
   1. Add its schema and default answer check to `MORE_WIDGET_SPECS` in `src/core/content/widget-specs.ts`.
   2. Add its type to the `WidgetSpec` union.
   3. Add `src/widgets/kinds/<type>.tsx` and a demo in `src/widgets/gallery-demos.ts`.
