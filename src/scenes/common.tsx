@@ -1,5 +1,5 @@
-// Shared pieces for scenes. A scene = a Remotion component + a param schema, defined with defineScene().
-import { AbsoluteFill, spring, useCurrentFrame, useVideoConfig } from "remotion";
+// Shared pieces for scenes. A scene = a component that draws the current frame (timeline.ts) + a param schema,
+// defined with defineScene().
 import type { ThemeShape } from "../core/content/types";
 import type { Schema } from "../core/schema";
 import { C } from "../visuals/palette";
@@ -7,9 +7,8 @@ import { Cube, ThemeItem } from "../visuals/shapes";
 
 export const SCENE_W = 1280;
 export const SCENE_H = 720;
-export const FPS = 30;
 
-/** What the Player passes in: the beat's (validated) props and the child's theme shape. */
+/** What the player passes in: the beat's (validated) props and the child's theme shape. */
 export interface SceneInput<P = Record<string, unknown>> {
   props: P;
   shape: ThemeShape;
@@ -26,18 +25,17 @@ export interface SceneDef<P = Record<string, unknown>> {
 /** Typed helper: the component sees props as P (already validated against `params`). */
 export const defineScene = <P,>(d: SceneDef<P>): SceneDef => d as unknown as SceneDef;
 
-export function useSpringAt(delay: number, damping = 14) {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  return spring({ frame: frame - delay, fps, config: { damping } });
-}
+/** A layer that covers the whole stage. */
+export const Layer: React.FC<{ style?: React.CSSProperties; children: React.ReactNode }> = ({ style, children }) => (
+  <div style={{ position: "absolute", inset: 0, ...style }}>{children}</div>
+);
 
 export const Stage: React.FC<{ children: React.ReactNode; caption?: React.ReactNode; captionOpacity?: number }> = ({
   children,
   caption,
   captionOpacity = 1,
 }) => (
-  <AbsoluteFill style={{ background: C.paper, fontFamily: "inherit" }}>
+  <Layer style={{ background: C.paper, fontFamily: "inherit" }}>
     <svg viewBox={`0 0 ${SCENE_W} ${SCENE_H}`} width="100%" height="100%">
       {children}
       {caption && (
@@ -46,7 +44,7 @@ export const Stage: React.FC<{ children: React.ReactNode; caption?: React.ReactN
         </text>
       )}
     </svg>
-  </AbsoluteFill>
+  </Layer>
 );
 
 export const Item: React.FC<{

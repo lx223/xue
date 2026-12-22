@@ -1,11 +1,12 @@
 // Regroup: base-10 blocks on a mat, then a list of animated steps — add, take away, make a ten from ten ones
 // ("combine into a ten"), break a ten into ones (exchange), and the same for hundreds. Covers column addition
 // and subtraction with exchange, bridging ten, and partitioning, without a scene per calculation.
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { mix } from "motion";
 import { check as checkWith, s } from "../../core/schema";
 import { C } from "../../visuals/palette";
 import { Cube, HundredFlat, TenStick } from "../../visuals/shapes";
 import { defineScene, Stage, type SceneInput } from "../common";
+import { springAt, useTimeline } from "../timeline";
 
 export type RegroupMove = "add" | "remove" | "make-ten" | "break-ten" | "make-hundred" | "break-hundred";
 export interface RegroupStep {
@@ -57,14 +58,13 @@ const GAP = 10;
 const FS = 15; // flat's small cube
 
 const Regroup: React.FC<SceneInput<RegroupP>> = ({ props }) => {
-  const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
+  const { frame, frames } = useTimeline();
   const { states } = regroupStates(props);
   const steps = props.steps;
   // Timing: blocks pop in over ~20 frames, then each step gets an equal slice of what's left (at most 45 frames).
   const intro = 20;
-  const slot = Math.max(12, Math.min(45, (durationInFrames - intro - 15) / Math.max(1, steps.length)));
-  const ps = steps.map((_, j) => Math.min(1, spring({ frame: frame - intro - j * slot, fps, config: { damping: 16 } })));
+  const slot = Math.max(12, Math.min(45, (frames - intro - 15) / Math.max(1, steps.length)));
+  const ps = steps.map((_, j) => Math.min(1, springAt(frame - intro - j * slot, { damping: 16 })));
   const j = Math.max(0, ps.findIndex((p) => p < 0.999)); // the step being animated (or the last)
   const done = ps.every((p) => p >= 0.999);
   const cur = done ? steps.length : j;
@@ -72,7 +72,7 @@ const Regroup: React.FC<SceneInput<RegroupP>> = ({ props }) => {
   const before = states[cur === steps.length ? steps.length : cur];
   const after = states[Math.min(steps.length, cur + 1)];
   const step = cur < steps.length ? steps[cur] : undefined;
-  const pop = Math.min(1, spring({ frame: frame - 2, fps, config: { damping: 14 } }));
+  const pop = Math.min(1, springAt(frame - 2, { damping: 14 }));
 
   // Layout big enough for every state.
   const maxH = Math.max(...states.map((m) => m.hundreds));
@@ -110,8 +110,8 @@ const Regroup: React.FC<SceneInput<RegroupP>> = ({ props }) => {
         out.push(
           <Cube
             key={`bt${c}`}
-            x={interpolate(p, [0, 1], [tx(i), ox(k)])}
-            y={interpolate(p, [0, 1], [10 + c * S, oy(k)])}
+            x={mix(tx(i), ox(k), p)}
+            y={mix(10 + c * S, oy(k), p)}
             s={S}
             color={p < 0.5 ? C.ten : C.one}
             dark={p < 0.5 ? C.tenDark : C.oneDark}
@@ -134,8 +134,8 @@ const Regroup: React.FC<SceneInput<RegroupP>> = ({ props }) => {
       out.push(
         <Cube
           key={`o${k}`}
-          x={interpolate(p, [0, 1], [ox(k), tx(m.tens)])}
-          y={interpolate(p, [0, 1], [oy(k), 10 + c * S])}
+          x={mix(ox(k), tx(m.tens), p)}
+          y={mix(oy(k), 10 + c * S, p)}
           s={S}
           color={p < 0.5 ? C.one : C.ten}
           dark={p < 0.5 ? C.oneDark : C.tenDark}

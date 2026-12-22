@@ -12,4 +12,3 @@ for (const [file, defs] of Object.entries(modules)) {
 }
 
 export const sceneComponent = (name: string) => SCENE_DEFS[name]?.component ?? MissingScene;
-export { FPS, SCENE_H, SCENE_W } from "./common";

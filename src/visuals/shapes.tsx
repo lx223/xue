@@ -1,4 +1,4 @@
-// Shared SVG primitives. Used by Remotion scenes AND interactive widgets, so the child manipulates what they watched.
+// Shared SVG primitives. Used by scenes AND interactive widgets, so the child manipulates what they watched.
 import type { ThemeShape } from "../core/content/types";
 import { C } from "./palette";
 

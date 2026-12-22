@@ -1,11 +1,12 @@
 // Place-value scenes (the original seven). Each declares its params; packs are checked against them.
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { mix, transform } from "motion";
 import { s } from "../../core/schema";
 import { C } from "../../visuals/palette";
 import { looseLayout } from "../../visuals/layout";
 import { Cube, TenStick } from "../../visuals/shapes";
 import { BlocksSVG, ChartSVG, PartWholeSVG } from "../../visuals/views";
-import { defineScene, Item, Stage, useSpringAt, type SceneInput } from "../common";
+import { defineScene, Item, Stage, type SceneInput } from "../common";
+import { springAt, useSpringAt, useTimeline } from "../timeline";
 
 const item = s.opt(s.str(["theme", "base10"]));
 const place = s.opt(s.str(["hundreds", "tens", "ones"]));
@@ -14,8 +15,7 @@ const place = s.opt(s.str(["hundreds", "tens", "ones"]));
 
 type SpillP = { count: number; item?: "theme" | "base10" };
 const Spill: React.FC<SceneInput<SpillP>> = ({ props, shape }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { frame } = useTimeline();
   const count = props.count;
   const base10 = props.item === "base10";
   const sz = 46;
@@ -23,8 +23,8 @@ const Spill: React.FC<SceneInput<SpillP>> = ({ props, shape }) => {
   return (
     <Stage>
       {pts.map((p, i) => {
-        const t = spring({ frame: frame - i * 1.2, fps, config: { damping: 9, mass: 0.6 } });
-        const y = interpolate(t, [0, 1], [-80, p.y]);
+        const t = springAt(frame - i * 1.2, { damping: 9, mass: 0.6 });
+        const y = mix(-80, p.y, t);
         return <Item key={i} base10={base10} shape={shape} x={p.x} y={y} s={sz} rotate={(1 - t) * (i % 2 ? 90 : -90)} />;
       })}
     </Stage>
@@ -35,8 +35,7 @@ const Spill: React.FC<SceneInput<SpillP>> = ({ props, shape }) => {
 
 type BundleP = { count: number; item?: "theme" | "base10"; auto?: boolean };
 const BundleTens: React.FC<SceneInput<BundleP>> = ({ props, shape }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { frame } = useTimeline();
   const count = props.count;
   const base10 = props.item === "base10";
   const auto = props.auto !== false;
@@ -50,7 +49,7 @@ const BundleTens: React.FC<SceneInput<BundleP>> = ({ props, shape }) => {
   const stickY = 150;
   const onesStartX = stickX(tens) + 60;
   const onesDelay = start + tens * perGroup;
-  const labelT = spring({ frame: frame - (onesDelay + 20), fps, config: { damping: 20 } });
+  const labelT = springAt(frame - (onesDelay + 20), { damping: 20 });
 
   return (
     <Stage
@@ -61,20 +60,20 @@ const BundleTens: React.FC<SceneInput<BundleP>> = ({ props, shape }) => {
         const g = Math.floor(i / 10);
         const grouped = g < tens;
         const delay = grouped ? start + g * perGroup + (i % 10) * 1.5 : onesDelay;
-        const t = auto ? spring({ frame: frame - delay, fps, config: { damping: 15 } }) : 0;
+        const t = auto ? springAt(frame - delay, { damping: 15 }) : 0;
         const target = grouped
           ? { x: stickX(g), y: stickY + (i % 10) * sz }
           : { x: onesStartX + ((i - tens * 10) % 2) * (sz + 8), y: stickY + 10 * sz - (Math.floor((i - tens * 10) / 2) + 1) * (sz + 8) };
-        const x = interpolate(t, [0, 1], [p.x, target.x]);
-        const y = interpolate(t, [0, 1], [p.y, target.y]);
+        const x = mix(p.x, target.x, t);
+        const y = mix(p.y, target.y, t);
         // Once a group has landed, cubes become a solid ten-stick (base10) or get a ribbon (theme items).
-        const landed = grouped && auto ? spring({ frame: frame - (start + g * perGroup + 22), fps, config: { damping: 18 } }) : 0;
+        const landed = grouped && auto ? springAt(frame - (start + g * perGroup + 22), { damping: 18 }) : 0;
         if (base10 && landed > 0.5) return null;
         return <Item key={i} base10={base10} shape={shape} x={x} y={y} s={sz} />;
       })}
       {auto &&
         Array.from({ length: tens }, (_, g) => {
-          const landed = spring({ frame: frame - (start + g * perGroup + 22), fps, config: { damping: 18 } });
+          const landed = springAt(frame - (start + g * perGroup + 22), { damping: 18 });
           return base10 ? (
             <TenStick
               key={g}
@@ -82,7 +81,7 @@ const BundleTens: React.FC<SceneInput<BundleP>> = ({ props, shape }) => {
               y={stickY}
               s={sz}
               opacity={landed > 0.5 ? 1 : 0}
-              scale={interpolate(landed, [0.5, 1], [1.08, 1], { extrapolateLeft: "clamp" })}
+              scale={transform(landed, [0.5, 1], [1.08, 1])}
             />
           ) : (
             <g key={g} opacity={landed}>
@@ -101,13 +100,12 @@ const BundleTens: React.FC<SceneInput<BundleP>> = ({ props, shape }) => {
 
 type ChartP = { hundreds?: number; tens: number; ones: number; digits?: boolean; highlight?: "hundreds" | "tens" | "ones" };
 const PlaceValueChartScene: React.FC<SceneInput<ChartP>> = ({ props }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { frame } = useTimeline();
   const { tens, ones } = props;
   const hundreds = props.hundreds ?? 0;
-  const pop = (i: number) => spring({ frame: frame - 6 - i * 4, fps, config: { damping: 12 } });
-  const digitT = spring({ frame: frame - (12 + (hundreds + tens + ones) * 4), fps, config: { damping: 18 } });
-  const glow = interpolate(Math.sin(frame / 6), [-1, 1], [0.5, 1.4]);
+  const pop = (i: number) => springAt(frame - 6 - i * 4, { damping: 12 });
+  const digitT = springAt(frame - (12 + (hundreds + tens + ones) * 4), { damping: 18 });
+  const glow = transform(Math.sin(frame / 6), [-1, 1], [0.5, 1.4]);
   const wide = props.hundreds !== undefined;
   return (
     <Stage>
@@ -145,18 +143,18 @@ const DigitValue: React.FC<SceneInput<DigitP>> = ({ props }) => {
         <text
           x={540}
           y={330}
-          fontSize={interpolate(isT ? grow : 0, [0, 1], [220, 300])}
+          fontSize={mix(220, 300, isT ? grow : 0)}
           fill={C.tenDark}
-          opacity={isT ? 1 : interpolate(grow, [0, 1], [1, 0.35])}
+          opacity={isT ? 1 : mix(1, 0.35, grow)}
         >
           {t}
         </text>
         <text
           x={740}
           y={330}
-          fontSize={interpolate(!isT ? grow : 0, [0, 1], [220, 300])}
+          fontSize={mix(220, 300, !isT ? grow : 0)}
           fill={C.oneDark}
-          opacity={!isT ? 1 : interpolate(grow, [0, 1], [1, 0.35])}
+          opacity={!isT ? 1 : mix(1, 0.35, grow)}
         >
           {o}
         </text>
@@ -180,10 +178,10 @@ const DigitValue: React.FC<SceneInput<DigitP>> = ({ props }) => {
 
 type PartWholeP = { whole: number | null; parts: (number | null)[]; split?: boolean };
 const PartWholeScene: React.FC<SceneInput<PartWholeP>> = ({ props }) => {
-  const frame = useCurrentFrame();
+  const { frame } = useTimeline();
   const split = props.split === true;
-  const lines = split ? interpolate(frame, [10, 35], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1;
-  const partOpacity = split ? interpolate(frame, [30, 50], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1;
+  const lines = split ? transform(frame, [10, 35], [0, 1]) : 1;
+  const partOpacity = split ? transform(frame, [30, 50], [0, 1]) : 1;
   return (
     <Stage>
       <svg x={290} y={40} width={700} height={640} viewBox="0 0 600 420">
@@ -197,13 +195,12 @@ const PartWholeScene: React.FC<SceneInput<PartWholeP>> = ({ props }) => {
 
 type ExchangeP = { tens: number; ones: number };
 const Exchange: React.FC<SceneInput<ExchangeP>> = ({ props }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { frame } = useTimeline();
   const { tens, ones } = props;
   const sz = 40;
   const crackAt = 45;
   const shake = frame < crackAt && frame > 15 ? Math.sin(frame * 2.2) * 6 : 0;
-  const t = spring({ frame: frame - crackAt, fps, config: { damping: 14 } });
+  const t = springAt(frame - crackAt, { damping: 14 });
   const stickX = (g: number) => 160 + g * 80;
   const y0 = 140;
   const onesX0 = stickX(tens) + 60;
@@ -225,8 +222,8 @@ const Exchange: React.FC<SceneInput<ExchangeP>> = ({ props }) => {
           return (
             <Cube
               key={`b${i}`}
-              x={interpolate(t, [0, 1], [stickX(tens - 1), tx])}
-              y={interpolate(t, [0, 1], [y0 + i * sz, ty])}
+              x={mix(stickX(tens - 1), tx, t)}
+              y={mix(y0 + i * sz, ty, t)}
               s={sz}
               color={t < 0.5 ? C.ten : C.one}
               dark={t < 0.5 ? C.tenDark : C.oneDark}
@@ -245,11 +242,10 @@ const Exchange: React.FC<SceneInput<ExchangeP>> = ({ props }) => {
 
 type ZeroP = { t: number; stage: "ones" | "tens" | "teen" };
 const ZeroPlaceholder: React.FC<SceneInput<ZeroP>> = ({ props }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { frame } = useTimeline();
   const { t, stage } = props;
-  const appear = spring({ frame: frame - 5, fps, config: { damping: 14 } });
-  const zero = spring({ frame: frame - 40, fps, config: { damping: 8 } });
+  const appear = springAt(frame - 5, { damping: 14 });
+  const zero = springAt(frame - 40, { damping: 8 });
   const tens = stage === "tens" ? t : stage === "teen" ? 1 : 0;
   const ones = stage === "ones" ? t : stage === "teen" ? t : 0;
   return (

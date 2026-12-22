@@ -2,13 +2,14 @@
 // These take the same Visual data as widgets, so a new representation added to views.tsx is
 // immediately usable in episodes via the Show scene.
 import { useLayoutEffect, useRef, useState } from "react";
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { transform } from "motion";
 import type { Visual } from "../../core/content/types";
 import { VISUAL_SCHEMA } from "../../core/content/schemas";
 import { s } from "../../core/schema";
 import { C } from "../../visuals/palette";
 import { ArraySVG, BlocksSVG, ChartSVG, NumberLineSVG, ObjectsSVG, PartWholeSVG, TenFrameSVG, VisualView } from "../../visuals/views";
-import { defineScene, SCENE_H, SCENE_W, Stage, useSpringAt, type SceneInput } from "../common";
+import { defineScene, Layer, SCENE_H, SCENE_W, Stage, type SceneInput } from "../common";
+import { springAt, useSpringAt, useTimeline } from "../timeline";
 import { fractionText, lineNum, lineValue, type LineValue } from "../../core/content/line-values";
 
 /** Visuals drawn natively in the stage SVG (with pop-in animation). Every other kind goes through VisualView. */
@@ -16,7 +17,7 @@ export const NATIVE_SCENE_VISUALS = new Set([
   "none", "blocks", "chart", "part_whole", "equation", "number", "words", "text", "number_line", "ten_frame", "objects", "array",
 ]);
 
-/** Draws a Visual inside the 1280×720 stage (SVG-native, so it animates inside Remotion). */
+/** Draws a Visual inside the 1280×720 stage (SVG-native, so its parts can move one by one). */
 function VisualInScene({ v, t }: { v: Visual; t: number }) {
   const box = { x: 140, y: 50, w: SCENE_W - 280, h: SCENE_H - 190 };
   const pop = (i: number) => Math.max(0, Math.min(1, t * 12 - i * 0.4));
@@ -88,7 +89,7 @@ function FitBox({ children }: { children: React.ReactNode }) {
 export function ShowContent({ visual, caption, t, cap = 1 }: { visual: Visual; caption?: string; t: number; cap?: number }) {
   const native = NATIVE_SCENE_VISUALS.has(visual.kind);
   return (
-    <AbsoluteFill>
+    <Layer>
       <Stage caption={caption} captionOpacity={cap}>
         {native && (
           <g opacity={Math.min(1, t * 1.4)}>
@@ -103,7 +104,7 @@ export function ShowContent({ visual, caption, t, cap = 1 }: { visual: Visual; c
           </FitBox>
         </div>
       )}
-    </AbsoluteFill>
+    </Layer>
   );
 }
 
@@ -149,8 +150,7 @@ type JumpP = {
   hopLabels?: boolean;
 };
 const NumberLineJump: React.FC<SceneInput<JumpP>> = ({ props }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { frame } = useTimeline();
   const { min, max } = props;
   // fraction mode (round 8): start and jumps may be "2/7"; labels and the caption are written as fractions
   const d = props.denominator;
@@ -166,7 +166,7 @@ const NumberLineJump: React.FC<SceneInput<JumpP>> = ({ props }) => {
   const hops = jumps.map((j, i) => {
     const from = at;
     at += j;
-    const p = spring({ frame: frame - 12 - i * 22, fps, config: { damping: 16 } });
+    const p = springAt(frame - 12 - i * 22, { damping: 16 });
     return { from, to: at, p, j };
   });
   const cur = hops.reduce((v, h) => (h.p > 0.5 ? h.to : v), start);
@@ -191,7 +191,7 @@ const NumberLineJump: React.FC<SceneInput<JumpP>> = ({ props }) => {
         return h.p > 0.01 ? (
           <g key={i}>
             <path d={`M ${xa} ${lineY - 10} Q ${mid} ${lineY - rise} ${xb} ${lineY - 10}`} fill="none" stroke={C.gold} strokeWidth={7} strokeLinecap="round" />
-            {props.hopLabels !== false && <text x={(xa + X(h.to)) / 2} y={lineY - rise / 2 - 30} textAnchor="middle" fontSize={40} fontWeight={900} fill={C.gold} opacity={interpolate(h.p, [0.6, 1], [0, 1], { extrapolateLeft: "clamp" })}>
+            {props.hopLabels !== false && <text x={(xa + X(h.to)) / 2} y={lineY - rise / 2 - 30} textAnchor="middle" fontSize={40} fontWeight={900} fill={C.gold} opacity={transform(h.p, [0.6, 1], [0, 1])}>
               {h.j > 0 ? `+${say(h.j)}` : `−${say(-h.j)}`}
             </text>}
           </g>
