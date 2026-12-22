@@ -13,7 +13,7 @@ import { Radio, RadioGroup, RadioIndicator } from "@ui-sdk/react/radio";
 import { Switch, SwitchThumb } from "@ui-sdk/react/switch";
 import { useState } from "react";
 import type { ThemeId } from "../core/content/types";
-import { THEMES } from "../content";
+import { THEMES } from "../content/themes";
 import type { Profile } from "./services";
 import { YEARS } from "../core/curriculum/ids";
 import { DEFAULT_YEAR } from "../core/planner/scope";

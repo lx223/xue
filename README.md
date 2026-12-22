@@ -69,6 +69,10 @@ src/ui                screens: home, session, episode player, grown-ups, setup
 
 **UI components:** [UI SDK](https://github.com/vercel-labs/ui) (`@ui-sdk/react`, Vercel Labs, beta `0.1.0-beta.26`). It provides unstyled, accessible parts that are styled through `data-slot` and state attributes. `src/ui/styles.css` gives the child screens Pip's look, and `src/ui/grownups.css` (scoped to `.gu-*`) gives the grown-up pages theirs. The bundled docs are in `node_modules/@ui-sdk/react/docs`. Versions are pinned.
 
+**Phones and tablets.** `src/ui/touch.css` is loaded last and holds every small-screen rule: phone upright (≤ 600px wide), phone on its side (≤ 500px high), tablet upright, and landscape. The aim is that the question and its Check button are on screen together, nothing scrolls sideways, and touch targets are at least 44px. Check new widgets in `?gallery` at 360×640 and 740×360. On grids, a child can hold and slide to aim, and lifting places the point.
+
+**First load.** The home and setup screens don't import the engine, widgets or packs. Those download behind them (`src/ui/App.tsx`), with packs in one file per subject and year (`vite.config.ts`). Keep `src/ui/services.ts` and `Home.tsx` free of static imports from `src/catalog.ts`, `src/widgets` and `src/scenes`.
+
 **Lesson animation:** [Motion](https://motion.dev) (`motion`, MIT) runs the playback clock and supplies the springs. A scene keeps no animation state: it reads the current frame from `useTimeline()` and draws that moment, using `springAt()` for movement. That is what lets the storyboard and the tests show any moment of a lesson. Timings are in frames, 30 to a second, but playback draws at the screen's own rate, so `frame` can be fractional: never compare it with `===`.
 
 ## Importing the knowledge-point map

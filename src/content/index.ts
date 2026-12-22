@@ -4,9 +4,14 @@
 // crash a session. Check them with `npm run content:check`.
 import type { ContentPack } from "../core/content/types";
 
-const jsonPacks = import.meta.glob<ContentPack>("./packs/**/*.json", { eager: true, import: "default" });
+const lazyPacks = import.meta.glob<ContentPack>("./packs/**/*.json", { import: "default" });
 
-/** Every pack file found, keyed by file path (before validation). */
-export const PACK_FILES: Record<string, ContentPack> = jsonPacks;
+/**
+ * Every pack file found, keyed by file path (before validation). Loaded on demand, so the first screen doesn't wait
+ * for megabytes of lessons on a phone; vite.config.ts bundles them into one chunk per subject and year.
+ */
+export async function loadPackFiles(): Promise<Record<string, ContentPack>> {
+  return Object.fromEntries(await Promise.all(Object.entries(lazyPacks).map(async ([file, load]) => [file, await load()] as const)));
+}
 
 export { THEMES } from "./themes";

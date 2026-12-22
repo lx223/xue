@@ -8,7 +8,7 @@ import { playProps } from "../core/content/flash-beat";
 import { SceneStill } from "../scenes/ScenePlayer";
 import { FPS } from "../scenes/timeline";
 import { Widget } from "../widgets/Widget";
-import { THEMES } from "../content";
+import { THEMES } from "../content/themes";
 import { loadCatalog } from "../catalog";
 
 function EpisodeBoard({ episode, theme, label }: { episode: Episode; theme: Theme; label: string }) {
