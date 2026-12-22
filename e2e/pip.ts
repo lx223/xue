@@ -68,6 +68,12 @@ export async function startSession(page: Page) {
   await expect(page.locator(".session")).toBeVisible({ timeout: 30_000 }); // the lessons may still be downloading
 }
 
+export async function openTimesTables(page: Page) {
+  await page.getByRole("button", { name: "Choose what to learn" }).click();
+  await page.getByRole("button", { name: /^Times tables/ }).click();
+  await expect(page.getByRole("heading", { name: "Times tables", exact: true })).toBeVisible();
+}
+
 export async function openGrownUps(page: Page) {
   const button = page.getByRole("button", { name: /Grown-ups|Keep holding/ });
   await expect(page.locator(".gu-toast")).toHaveCount(0); // a notice can cover the button for its 5 seconds

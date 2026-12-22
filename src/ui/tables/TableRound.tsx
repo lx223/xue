@@ -10,6 +10,7 @@ import { useKeys } from "../../widgets/keys";
 import { Keypad, pressKey } from "../../widgets/NumberPad";
 import { BuddySays } from "../SpeechBubble";
 import { StepDots } from "../StepDots";
+import { sessionSeed } from "../checks";
 import { type Profile, services } from "../services";
 import { stopSpeaking } from "../speech";
 import { ArrayPicture } from "./ArrayPicture";
@@ -17,7 +18,7 @@ import { ArrayPicture } from "./ArrayPicture";
 const MAX_DIGITS = 2;
 
 function newRound(plan: RoundPlan, profile: Profile) {
-  const gen = runTableRound(plan, { log: services.log, clock: services.clock, rng: makeRng(Date.now() & 0xffffffff), childName: profile.name });
+  const gen = runTableRound(plan, { log: services.log, clock: services.clock, rng: makeRng(sessionSeed()), childName: profile.name });
   return { gen, first: gen.next({ type: "next" }).value as TableStep };
 }
 

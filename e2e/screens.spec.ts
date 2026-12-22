@@ -1,4 +1,4 @@
-import { expect, expectFits, openAs, openGrownUps, openPip, play, SAM, startSession, test } from "./pip";
+import { expect, expectFits, openAs, openGrownUps, openPip, openTimesTables, play, SAM, startSession, test } from "./pip";
 
 test("the setup screen fits the width", async ({ page }) => {
   await openPip(page);
@@ -11,6 +11,19 @@ test("the child's screens fit the width", async ({ page }) => {
   await expectFits(page, "home");
   await startSession(page);
   await play(page, { sees: (s) => expectFits(page, s.kind === "item" ? s.item.widget.type : s.kind) }, (s) => s.kind === "item" && s.stage === "check");
+});
+
+test("the times tables screens fit the width", async ({ page }) => {
+  await openAs(page, SAM);
+  await openTimesTables(page);
+  await expectFits(page, "times tables");
+  await page.getByRole("button", { name: /^9 times table/ }).click();
+  for (const button of ["Let's go!", "I'm ready"]) {
+    await expectFits(page, `before "${button}"`);
+    await page.getByRole("button", { name: button }).click();
+  }
+  await expect(page.locator(".tt-question")).toBeVisible();
+  await expectFits(page, "a times tables question");
 });
 
 test("the grown-ups screens fit the width", async ({ page }) => {
