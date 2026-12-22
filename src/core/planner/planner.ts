@@ -1,0 +1,77 @@
+import type { Curriculum, UnitId } from "../curriculum/types";
+import { effectivePrereqs, findUnit, unitsInOrder } from "../curriculum/graph";
+import { assumedKnown, unitRankFor, yearCeilings, type LearnerScope } from "./scope";
+import type { Mastery } from "../learner/mastery";
+import { isSecureOrBetter } from "../learner/mastery";
+
+export type FlowName = "learn" | "review" | "relearn";
+
+export interface Candidate {
+  unit: UnitId;
+  flow: FlowName;
+  reason: string;
+}
+
+export interface Eligible {
+  reviews: Candidate[]; // spaced re-checks that are due
+  learn: Candidate[]; // relearn (failed re-check) first, then new units whose prereqs are secure
+  /** Units that would be up next but have no content yet — skipped, reported for grown-ups/authors. */
+  noContent: UnitId[];
+}
+
+export interface EligibleOptions {
+  /** Whether a unit has content that can run (a valid pack). Default: everything is teachable. */
+  teachable?: (unit: UnitId) => boolean;
+  /** The child's year and enabled subjects. Without it, every year and subject is in play (tests, tools). */
+  scope?: LearnerScope;
+}
+
+/**
+ * Rules decide what is allowed. Pickers may only choose from this set.
+ * Prereqs count as met once "secure" (quiz passed): waiting for the delayed re-check would stall progress.
+ * Units without content are skipped; a prereq without content is seen through to its own prereqs.
+ */
+export function eligible(c: Curriculum, mastery: Map<UnitId, Mastery>, now: number, opts: EligibleOptions = {}): Eligible {
+  const teachable = opts.teachable ?? (() => true);
+  const reviews: Candidate[] = [];
+  const relearn: Candidate[] = [];
+  const learn: Candidate[] = [];
+  const noContent: UnitId[] = [];
+  const scope = opts.scope;
+  const ceilings = scope ? yearCeilings(c, mastery, scope, teachable) : undefined;
+  const met = (p: UnitId) => {
+    const pm = mastery.get(p);
+    if (isSecureOrBetter(pm)) return true;
+    const pu = scope && findUnit(c, p);
+    return !!(pu && assumedKnown(c, pu, pm, scope));
+  };
+  for (const u of unitsInOrder(c)) {
+    const m = mastery.get(u.id);
+    if (!m) continue;
+    if (scope) {
+      if (!scope.subjects.includes(u.subject)) continue;
+      // Earlier years: only gaps and things already started. Later years: only up to the ceiling.
+      const below = assumedKnown(c, u, m, scope);
+      if (below) continue;
+      if (unitRankFor(c, u, scope.year) > (ceilings![u.subject] ?? -1) && !isSecureOrBetter(m) && m.state === "unknown") continue;
+    }
+    const canTeach = teachable(u.id);
+    if (isSecureOrBetter(m)) {
+      if (canTeach && m.nextReview !== undefined && m.nextReview <= now) {
+        reviews.push({ unit: u.id, flow: "review", reason: "re-check due" });
+      }
+      continue;
+    }
+    const ready = effectivePrereqs(c, u, teachable).every(met);
+    if (!canTeach) {
+      if (ready) noContent.push(u.id);
+      continue;
+    }
+    if (m.state === "needs_review") {
+      relearn.push({ unit: u.id, flow: "relearn", reason: "forgot at re-check" });
+      continue;
+    }
+    if (ready) learn.push({ unit: u.id, flow: "learn", reason: m.state === "learning" ? "in progress" : "next up" });
+  }
+  return { reviews, learn: [...relearn, ...learn], noContent };
+}

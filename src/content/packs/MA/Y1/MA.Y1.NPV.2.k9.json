@@ -1,0 +1,397 @@
+{
+  "unit": "MA.Y1.NPV.2.k9",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y1 batch A",
+  "sources": [
+    "NC Y1 maths statutory text (OGL): count, read and write numbers to 100 in numerals; count in multiples of twos, fives and tens",
+    "KP description MA.Y1.NPV.2.k9"
+  ],
+  "meta": {
+    "title": "Twos, fives or tens?"
+  },
+  "intro": "Today: find the step, then count in twos, fives or tens.",
+  "win": "You can find the step and keep it the same, {name}!",
+  "parentTip": "count socks in twos, fingers in fives and 10p coins in tens. Ask: what is the step?",
+  "episode": {
+    "id": "npv2-k9-main",
+    "title": "Find the step",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "objects",
+                "count": 6,
+                "groups": 3
+              },
+              {
+                "kind": "objects",
+                "count": 15,
+                "groups": 3
+              },
+              {
+                "kind": "objects",
+                "count": 30,
+                "groups": 3
+              }
+            ]
+          },
+          "caption": "2s, 5s, 10s"
+        },
+        "say": "My {items} come in twos, fives and tens.",
+        "seconds": 6
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "10, 15, 20, 25",
+          "sub": "the step is 5"
+        },
+        "say": "First find the step. Here it goes up 5 each time.",
+        "seconds": 5
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 30,
+          "start": 0,
+          "jumps": [
+            10,
+            10,
+            10
+          ],
+          "labelEvery": 10
+        },
+        "say": "Then keep the same step. In tens: 10, 20, 30.",
+        "seconds": 6
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "6, 8, 10, ?"
+        },
+        "say": "Count in twos: 6, 8, 10. 10 is a ten, so 20 comes next! Am I right, {name}?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "6, 8, 10, ?"
+            }
+          },
+          "answer": 12,
+          "diagnose": [
+            {
+              "response": 20,
+              "key": "wrong_step"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Keep the step of 2: 10 and 2 more is 12.",
+            "wrong_step": "That's what I said, but that's a jump of 10. Keep jumping 2: 12.",
+            "other": "The step is 2. 2 more than 10 is 12."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "25, 30, ?, ?"
+        },
+        "say": "Your turn. 25, 30. Find the step. What comes next?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "fill-blanks",
+            "show": {
+              "kind": "none"
+            },
+            "text": "25, 30, {0}, {1}",
+            "blanks": [
+              {
+                "input": "number"
+              },
+              {
+                "input": "number"
+              }
+            ]
+          },
+          "answer": [
+            35,
+            40
+          ],
+          "diagnose": [
+            {
+              "response": [
+                40,
+                50
+              ],
+              "key": "wrong_step"
+            }
+          ],
+          "react": {
+            "correct": "Yes! The step is 5: 35, then 40.",
+            "wrong_step": "That jumps in tens. The step here is 5: 35, then 40.",
+            "other": "Find the step: 25 to 30 is 5. So 35, then 40."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv2-k9-reteach",
+    "title": "Steps on ten frames",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 20,
+            "frames": 2
+          },
+          "caption": "rows: 5, 10, 15, 20"
+        },
+        "say": "A row of a ten frame is 5. Count the rows: 5, 10, 15, 20.",
+        "seconds": 5
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 20,
+            "frames": 2
+          },
+          "caption": "10, 20"
+        },
+        "say": "A full frame is 10. Count the frames: 10, 20.",
+        "seconds": 5
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "same step",
+          "sub": "2s, 5s or 10s"
+        },
+        "say": "Find the step, then keep it the same every time.",
+        "seconds": 5
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "g": {
+            "choose": [
+              2,
+              5,
+              10
+            ]
+          },
+          "st": {
+            "int": [
+              1,
+              6
+            ]
+          },
+          "a": "g * st",
+          "b": "g * (st + 1)",
+          "c": "g * (st + 2)"
+        },
+        "bands": {
+          "1": {
+            "st": {
+              "int": [
+                0,
+                3
+              ]
+            }
+          },
+          "3": {
+            "st": {
+              "int": [
+                5,
+                7
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "Keep the step: {a}, {b}, {c}, ?",
+        "say": "{a}, {b}, {c}. Find the step. What comes next?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "text",
+            "text": "{a}, {b}, {c}, ?"
+          }
+        },
+        "answer": "c + g",
+        "explain": "It goes up {g} each time, so after {c} comes {c + g}.",
+        "misconceptions": [
+          {
+            "id": "wrong_step",
+            "when": "(g != 2 && response == c + 1) || (g != 10 && response == c + 10)",
+            "example": "g != 2 ? c + 1 : c + 10"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "g": {
+            "choose": [
+              2,
+              5,
+              10
+            ]
+          },
+          "st": {
+            "int": [
+              0,
+              4
+            ]
+          },
+          "t0": "g * st",
+          "t1": "g * (st + 1)",
+          "t2": "g * (st + 2)",
+          "t3": "g * (st + 3)",
+          "t4": "g * (st + 4)"
+        },
+        "bands": {
+          "1": {
+            "st": {
+              "int": [
+                0,
+                2
+              ]
+            }
+          },
+          "3": {
+            "st": {
+              "int": [
+                4,
+                6
+              ]
+            }
+          }
+        },
+        "rep": "number-line",
+        "prompt": "Find the step. Fill in the next two.",
+        "say": "{t0}, {t1}, {t2}. Find the step. What are the next two numbers?",
+        "widget": {
+          "type": "fill-blanks",
+          "show": {
+            "kind": "number_line",
+            "min": 0,
+            "max": "{10 * g}",
+            "step": "{g}",
+            "labelEvery": "{5 * g}",
+            "marks": [
+              "{t0}",
+              "{t1}",
+              "{t2}"
+            ]
+          },
+          "text": "{t0}, {t1}, {t2}, {{0}}, {{1}}",
+          "blanks": [
+            {
+              "input": "number"
+            },
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[t3, t4]",
+        "answerText": "{t3}, {t4}",
+        "explain": "Up {g} each time: {t2}, {t3}, {t4}."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "g": {
+            "choose": [
+              2,
+              5,
+              10
+            ]
+          },
+          "n": {
+            "int": [
+              2,
+              6
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                2,
+                4
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "int": [
+                5,
+                8
+              ]
+            }
+          }
+        },
+        "rep": "objects",
+        "prompt": "How many dots? Count in {g}s.",
+        "say": "Each group has {g} dots. Count in {g}s. How many dots?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "objects",
+            "count": "{n * g}",
+            "groups": "{n}"
+          }
+        },
+        "answer": "g * n",
+        "explain": "One number for each group: {join(range(g, g * n, g), ', ')}. There are {g * n}.",
+        "misconceptions": [
+          {
+            "id": "counted_groups_not_items",
+            "when": "response == n",
+            "example": "n",
+            "overlapOk": "the groups are drawn; giving the number of groups is the error"
+          }
+        ],
+        "answerText": "{n * g}"
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "wrong_step",
+      "description": "Changes the step part-way: jumps a ten after reaching a ten (6, 8, 10 → 20) or slips into ones (25, 30 → 31)",
+      "reaction": "That jump is a different size. Keep the step the same: {answer}.",
+      "hint": "Look at the jumps so far. How big is each one?"
+    },
+    {
+      "id": "counted_groups_not_items",
+      "description": "Counts the groups instead of counting in the step (4 groups of 5 → 4); the groups are on screen, and giving their number is the error",
+      "reaction": "That's the number of groups. Say the step for each group: {answer}.",
+      "hint": "Touch each group. Say the next number in the step each time."
+    }
+  ]
+}

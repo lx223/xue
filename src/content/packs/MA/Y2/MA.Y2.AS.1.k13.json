@@ -1,0 +1,232 @@
+{
+  "unit": "MA.Y2.AS.1.k13",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch B; review-lint clean-up 2026-12-15",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): solve problems with addition and subtraction using concrete objects and pictorial representations",
+    "KP description MA.Y2.AS.1.k13"
+  ],
+  "meta": { "title": "What was there at the start?" },
+  "intro": "Today: solve stories where the start or the change is missing.",
+  "win": "Missing start or missing change: you can find it with a bar, {name}!",
+  "parentTip": "secretly put some coins in a cup, then add 4 more and show the total. Can they work out how many were in the cup at the start?",
+  "episode": {
+    "id": "as1-k13-main",
+    "title": "The missing part",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "objects", "count": 12 }, "caption": "now 12: 5 of them are new" },
+        "seconds": 6,
+        "say": "Grace had some {items}. She got 5 more. Now she has 12. How many did she have at the start?"
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "bar_model", "bars": [{ "total": 12, "parts": [{ "value": null, "size": 7 }, { "value": 5, "size": 5 }] }] }, "caption": "whole 12, one part 5" },
+        "seconds": 6,
+        "say": "Draw a bar. The whole bar is 12. One part is the 5 she got. The other part is what she had at the start."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "12 − 5 = 7", "sub": "whole − part = missing part" },
+        "seconds": 6,
+        "say": "Whole take away the part we know: 12 − 5 = 7. Grace started with 7. Check: 7 + 5 = 12."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "text", "text": "Kofi had 9 marbles. He got some more. Now he has 15. How many did he get?" } },
+        "seconds": 7,
+        "say": "Kofi had 9 marbles and got some more. Now he has 15. I see 9 and 15, so I add: 24! How many did he get, {name}?",
+        "yourTurn": {
+          "widget": { "type": "number-entry", "show": { "kind": "passage", "text": "Kofi had 9 marbles. He got some more. Now he has 15. How many did he get?" } },
+          "answer": 6,
+          "diagnose": [{ "response": 24, "key": "added" }],
+          "react": {
+            "correct": "Yes, 6! 15 is the whole and 9 is one part. 15 − 9 = 6. Check: 9 + 6 = 15.",
+            "added": "That's what I did! But 15 is already the whole. The missing part is 15 − 9 = 6.",
+            "other": "15 is the whole, 9 is one part. 15 − 9 = 6, so he got 6."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "text", "text": "Some children were on a bus. 8 more got on. Now there are 20." } },
+        "seconds": 6,
+        "say": "Your turn. Some children were on a bus. 8 more got on. Now there are 20. How many were on at the start?",
+        "yourTurn": {
+          "widget": { "type": "bar-model", "show": { "kind": "passage", "text": "Some children were on a bus. 8 more got on. Now there are 20." }, "bars": [{ "total": 20, "parts": [{ "value": null, "size": 12 }, { "value": 8, "size": 8 }] }] },
+          "answer": [12],
+          "diagnose": [{ "response": [28], "key": "added" }],
+          "react": {
+            "correct": "Yes! The whole is 20 and 8 got on. 20 − 8 = 12 were on at the start.",
+            "added": "20 is already the whole bar. Take away the 8 who got on: 20 − 8 = 12.",
+            "other": "The whole bar is 20. One part is 8. The other part is 20 − 8 = 12."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as1-k13-reteach",
+    "title": "Undo it",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": { "min": 0, "max": 20, "start": 12, "jumps": [-5], "labelEvery": 2 },
+        "seconds": 6,
+        "say": "Grace ended on 12 after getting 5. Undo that: jump back 5 from 12. We land on 7."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "7 + 5 = 12", "sub": "she started with 7" },
+        "seconds": 5,
+        "say": "So she started with 7. 7 and 5 more makes 12, so it checks out."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "z": { "choose": ["zero", "tens", "small"] },
+          "t": { "int": [2, 5] },
+          "o": { "int": [1, 4] },
+          "u": { "int": [1, 4] },
+          "q": { "int": [1, 5] },
+          "who": { "int": [0, 5] },
+          "th": { "int": [0, 3] },
+          "a": { "int": [5, 60] },
+          "b": { "int": [3, 30] },
+          "c": "a + b",
+          "N": "at(['Grace', 'Kofi', 'Ana', 'Mateo', 'Ffion', 'Rhys'], who)",
+          "Pr": "at(['She', 'He', 'She', 'He', 'She', 'He'], who)",
+          "pr": "at(['she', 'he', 'she', 'he', 'she', 'he'], who)",
+          "T": "at(['stickers', 'shells', 'stamps', 'marbles'], th)",
+          "T1": "at(['sticker', 'shell', 'stamp', 'marble'], th)"
+        },
+        "bands": { "1": { "a": { "int": [3, 12] }, "b": { "int": [2, 8] } }, "3": { "a": "z == 'zero' ? 10 * t : (z == 'tens' ? 10 * t + o : q)", "b": "z == 'tens' ? 10 * u : 10 * u + o" } },
+        "where": ["ones(a) + ones(b) < 10"],
+        "rep": "text-passage",
+        "prompt": "How many {T} did {N} have at the start?",
+        "say": "{N} had some {T}. {Pr} got {b} more. Now {pr} has {c}. How many did {pr} have at the start?",
+        "widget": { "type": "number-entry", "show": { "kind": "passage", "text": "{N} had some {T}. {Pr} got {b} more. Now {pr} has {c}. How many did {pr} have at the start?" } },
+        "answer": "c - b",
+        "answerText": "{plural(a, T1)}",
+        "explain": "{c} is the whole and {b} is one part. {c} − {b} = {a}. Check: {a} + {b} = {c}.",
+        "misconceptions": [{ "id": "added", "when": "response == c + b", "example": "c + b" }]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "z": { "choose": ["zero", "tens", "small"] },
+          "t": { "int": [2, 5] },
+          "o": { "int": [1, 4] },
+          "u": { "int": [1, 4] },
+          "q": { "int": [1, 5] },
+          "who": { "int": [0, 5] },
+          "th": { "int": [0, 3] },
+          "a": { "int": [5, 60] },
+          "b": { "int": [3, 30] },
+          "c": "a + b",
+          "N": "at(['Grace', 'Kofi', 'Ana', 'Mateo', 'Ffion', 'Rhys'], who)",
+          "Pr": "at(['She', 'He', 'She', 'He', 'She', 'He'], who)",
+          "pr": "at(['she', 'he', 'she', 'he', 'she', 'he'], who)",
+          "T": "at(['stickers', 'shells', 'stamps', 'marbles'], th)",
+          "T1": "at(['sticker', 'shell', 'stamp', 'marble'], th)"
+        },
+        "bands": { "1": { "a": { "int": [3, 12] }, "b": { "int": [2, 8] } }, "3": { "a": "z == 'zero' ? 10 * t : (z == 'tens' ? 10 * t + o : q)", "b": "z == 'tens' ? 10 * u : 10 * u + o" } },
+        "where": ["ones(a) + ones(b) < 10"],
+        "rep": "bar-model",
+        "prompt": "How many more {T} did {N} get?",
+        "say": "{N} had {plural(a, T1)} and got some more. Now {pr} has {c}. How many more did {pr} get?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "row",
+            "items": [
+              { "kind": "passage", "text": "{N} had {plural(a, T1)}. {Pr} got some more. Now {pr} has {c}." },
+              { "kind": "bar_model", "bars": [{ "total": "{c}", "parts": [{ "value": "{a}", "size": "{a}" }, { "value": null, "size": "{b}" }] }] }
+            ]
+          }
+        },
+        "answer": "c - a",
+        "answerText": "{plural(b, T1)}",
+        "explain": "The whole bar is {c}. One part is {a}. The missing part is {c} − {a} = {b}.",
+        "misconceptions": [{ "id": "added", "when": "response == c + a", "example": "c + a" }]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": { "choose": ["start", "change"] },
+          "who": { "int": [0, 5] },
+          "r": { "int": [5, 50] },
+          "b": { "int": [3, 30] },
+          "s": "r + b",
+          "N": "at(['Grace', 'Kofi', 'Ana', 'Mateo', 'Ffion', 'Rhys'], who)",
+          "Pr": "at(['She', 'He', 'She', 'He', 'She', 'He'], who)",
+          "pr": "at(['she', 'he', 'she', 'he', 'she', 'he'], who)",
+          "Q": "kind == 'start' ? 'How many did ' + pr + ' have at the start?' : 'How many did ' + pr + ' give away?'"
+        },
+        "bands": { "1": { "r": { "int": [3, 12] }, "b": { "int": [2, 8] } }, "3": { "kind": "'start'", "r": { "int": [20, 50] }, "b": { "int": [11, 30] } } },
+        "where": ["ones(r) + ones(b) < 10", "r != b"],
+        "rep": "text-passage",
+        "prompt": "{kind == 'start' ? 'How many cards did ' + N + ' have at the start?' : 'How many cards did ' + N + ' give away?'}",
+        "say": "{kind == 'start' ? N + ' had some cards. ' + Pr + ' gave ' + b + ' away.' : N + ' had ' + s + ' cards. ' + Pr + ' gave some away.'} Now {pr} has {r} left. {Q}",
+        "widget": { "type": "number-entry", "show": { "kind": "passage", "text": "{kind == 'start' ? N + ' had some cards. ' + Pr + ' gave ' + b + ' away.' : N + ' had ' + s + ' cards. ' + Pr + ' gave some away.'} Now {pr} has {r} left. {Q}" } },
+        "answer": "kind == 'start' ? s : b",
+        "answerText": "{kind == 'start' ? s : b} cards",
+        "explain": "{kind == 'start' ? 'The start is the whole: the ' + b + ' given away and the ' + r + ' left. ' + r + ' + ' + b + ' = ' + s + '.' : 'The start, ' + s + ', is the whole. ' + r + ' are left, so ' + s + ' − ' + r + ' = ' + b + ' were given away.'}",
+        "misconceptions": [
+          { "id": "subtracted", "when": "kind == 'start' && b != 2 * r && r != 2 * b && response == abs(r - b)", "example": "kind == 'start' && b != 2 * r && r != 2 * b ? abs(r - b) : (kind == 'start' ? s : b)" },
+          { "id": "added", "when": "kind == 'change' && response == s + r", "example": "kind == 'change' ? s + r : s" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "z": { "choose": ["zero", "tens", "small"] },
+          "t": { "int": [2, 5] },
+          "o": { "int": [1, 4] },
+          "u": { "int": [1, 4] },
+          "q": { "int": [1, 5] },
+          "a": { "int": [5, 50] },
+          "b": { "int": [3, 30] },
+          "c": "a + b"
+        },
+        "bands": { "1": { "a": { "int": [3, 12] }, "b": { "int": [2, 8] } }, "3": { "a": "z == 'zero' ? 10 * t : (z == 'tens' ? 10 * t + o : q)", "b": "z == 'tens' ? 10 * u : 10 * u + o" } },
+        "where": ["ones(a) + ones(b) < 10"],
+        "band3Trap": { "reason": "zero and place-value traps: a part that is a whole number of tens, whole tens added, or a one-digit part with a big whole", "when": "ones(a) == 0 || ones(b) == 0 || a < 10" },
+        "rep": "bar-model",
+        "prompt": "Write a number sentence that finds the missing part.",
+        "say": "The whole bar is {c}. One part is {a}. Write a number sentence that finds the missing part.",
+        "widget": { "type": "equation-entry", "show": { "kind": "bar_model", "bars": [{ "total": "{c}", "parts": [{ "value": "{a}", "size": "{a}" }, { "value": null, "size": "{b}" }] }] } },
+        "answer": "c + ' - ' + a + ' = ' + b",
+        "anyTrueSentence": "any true number sentence with the whole and the known part finds the missing part",
+        "answerText": "{c} − {a} = {b}",
+        "explain": "Whole take away the part we know: {c} − {a} = {b}."
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "added",
+      "description": "Adds the two numbers in the story even though one of them is already the whole (had 9, now has 15, how many did he get → 24)",
+      "reaction": "One of those numbers is already the whole. Take away the part you know: {answer}.",
+      "hint": "Which number is the whole bar? Which is one part?"
+    },
+    {
+      "id": "subtracted",
+      "description": "Subtracts because the story says 'gave away', when the start is missing and must be found by adding (gave 10 away, 23 left → 13)",
+      "reaction": "The start was bigger than what's left. Put back what was given away: {answer}.",
+      "hint": "At the start, did they have more or less than now?"
+    }
+  ]
+}

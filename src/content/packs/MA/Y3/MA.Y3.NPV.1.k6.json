@@ -1,0 +1,497 @@
+{
+  "unit": "MA.Y3.NPV.1.k6",
+  "version": "0.3.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b02",
+  "sources": [
+    "NC Y3 maths statutory text (OGL): count from 0 in multiples of 4, 8, 50 and 100; find 10 or 100 more or less than a given number",
+    "KP description MA.Y3.NPV.1.k6"
+  ],
+  "meta": {
+    "title": "A hundred more, a hundred less"
+  },
+  "intro": "Today: find 100 more and 100 less than a 3-digit number.",
+  "win": "You can find 100 more or 100 less, {name}. Only the hundreds digit changes!",
+  "parentTip": "write a 3-digit number on paper. Take turns to say 100 more and 100 less. Which digits stay the same?",
+  "episode": {
+    "id": "npv1-k6-main",
+    "title": "Only the hundreds change",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "hundreds": 3,
+            "tens": 2,
+            "ones": 6
+          },
+          "caption": "326"
+        },
+        "seconds": 5,
+        "say": "Ana has 326 {items}. A box of 100 more arrives."
+      },
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "hundreds": 4,
+          "tens": 2,
+          "ones": 6,
+          "digits": true,
+          "highlight": "hundreds"
+        },
+        "seconds": 7,
+        "say": "Add one hundred: 4 hundreds, 2 tens and 6 ones. That's 426. Only the hundreds digit changes."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "426 − 100 = 326",
+          "sub": "100 less: one hundred fewer"
+        },
+        "seconds": 5,
+        "say": "100 less takes one hundred away. The tens and ones stay the same."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "100 more than 507"
+        },
+        "seconds": 5,
+        "say": "100 more than 507. I'll add 1 to the middle digit: 517! What is 100 more than 507 really, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                507,
+                "+",
+                100,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 607,
+          "diagnose": [
+            {
+              "response": 517,
+              "key": "wrong_step"
+            },
+            {
+              "response": 508,
+              "key": "ones"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Add 1 to the hundreds digit: 5 hundreds become 6. 607.",
+            "wrong_step": "That's what I did! But 517 is only 10 more. 100 more changes the hundreds: 607.",
+            "ones": "That's only 1 more. 100 more than 507 is 607.",
+            "other": "100 more: the hundreds digit goes from 5 to 6. 607."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "100 less than 162"
+        },
+        "seconds": 4,
+        "say": "Your turn. What is 100 less than 162?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                162,
+                "−",
+                100,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 62,
+          "diagnose": [
+            {
+              "response": 152,
+              "key": "wrong_step"
+            },
+            {
+              "response": 262,
+              "key": "added"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Take away the only hundred. No hundreds are left, so it's 62.",
+            "wrong_step": "That's 10 less. Take away the whole hundred: 62.",
+            "added": "That's 100 more. 100 less than 162 is 62.",
+            "other": "Take away the hundred flat. 6 tens and 2 ones are left: 62."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv1-k6-reteach",
+    "title": "Big jumps on a line",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 1000,
+          "start": 326,
+          "jumps": [
+            100,
+            100,
+            100
+          ],
+          "step": 50,
+          "labelEvery": 100
+        },
+        "seconds": 6,
+        "say": "On a line, 100 more is a big jump: 326, 426, 526, 626."
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 1000,
+          "start": 626,
+          "jumps": [
+            -100,
+            -100
+          ],
+          "step": 50,
+          "labelEvery": 100
+        },
+        "seconds": 6,
+        "say": "100 less jumps back: 526, then 426. The 26 stays the same."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "dir": {
+            "choose": [
+              "more",
+              "less"
+            ]
+          },
+          "kind": {
+            "choose": [
+              "plain",
+              "plain",
+              "zero",
+              "edge"
+            ]
+          },
+          "hp": {
+            "int": [
+              2,
+              8
+            ]
+          },
+          "t": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "o": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "h": "kind == 'edge' && dir == 'less' ? 1 : hp",
+          "tt": "kind == 'zero' ? 0 : (kind == 'edge' && dir == 'more' ? 9 : t)",
+          "a": "100 * h + 10 * tt + o",
+          "ans": "dir == 'more' ? a + 100 : a - 100"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "plain"
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "zero",
+                "edge"
+              ]
+            }
+          }
+        },
+        "rep": "place-value-chart",
+        "prompt": "What is 100 {dir} than {a}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "chart",
+                "hundreds": "{h}",
+                "tens": "{tt}",
+                "ones": "{o}",
+                "digits": true
+              },
+              {
+                "kind": "text",
+                "text": "100 {dir}"
+              }
+            ]
+          }
+        },
+        "answer": "ans",
+        "explain": "{dir == 'more' ? 'Add' : 'Take away'} one hundred. The hundreds digit goes from {h} to {hundreds(ans)}{hundreds(ans) == 0 ? ', so there are no hundreds left' : ''}. The tens and ones stay the same, so it is {ans}.",
+        "misconceptions": [
+          {
+            "id": "wrong_step",
+            "when": "response != 100 && ((dir == 'more' && (response == a + 10 || response == a + 1)) || (dir == 'less' && (response == a - 10 || response == a - 1)))",
+            "example": "dir == 'more' ? a + 10 : (a - 10 != 100 ? a - 10 : a - 1)"
+          },
+          {
+            "id": "subtracted",
+            "when": "dir == 'more' && a - 100 != 100 && response == a - 100",
+            "example": "dir == 'more' && a - 100 != 100 ? a - 100 : ans"
+          },
+          {
+            "id": "added",
+            "when": "dir == 'less' && response == a + 100",
+            "example": "dir == 'less' ? a + 100 : ans"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "dir": {
+            "choose": [
+              1,
+              -1
+            ]
+          },
+          "trap": {
+            "choose": [
+              0,
+              1
+            ]
+          },
+          "p0": {
+            "int": [
+              100,
+              899
+            ]
+          },
+          "p1": {
+            "int": [
+              100,
+              899
+            ]
+          },
+          "p2": {
+            "int": [
+              100,
+              899
+            ]
+          },
+          "p3": {
+            "int": [
+              100,
+              899
+            ]
+          },
+          "hc": {
+            "int": [
+              1,
+              8
+            ]
+          },
+          "oc": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "td": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "od": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "c2": "dir > 0 ? 100 * hc + oc : 100 * (hc + 1) + oc",
+          "c3": "dir > 0 ? 100 * hc + 90 + od : 100 + 10 * td + od",
+          "x0": "dir > 0 ? p0 : p0 + 100",
+          "x1": "dir > 0 ? p1 : p1 + 100",
+          "x2": "trap == 1 ? c2 : (dir > 0 ? p2 : p2 + 100)",
+          "x3": "trap == 1 ? c3 : (dir > 0 ? p3 : p3 + 100)",
+          "y0": "x0 + 100 * dir",
+          "y1": "x1 + 100 * dir",
+          "y2": "x2 + 100 * dir",
+          "y3": "x3 + 100 * dir",
+          "rev": "band == 3 ? 1 : 0"
+        },
+        "bands": {
+          "1": {
+            "trap": 0
+          },
+          "3": {
+            "trap": 1
+          }
+        },
+        "where": [
+          "len(unique([x0, x1, x2, x3])) == 4"
+        ],
+        "rep": "table",
+        "prompt": "Use the rule to fill in the table.",
+        "say": "{dir > 0 ? 'The rule is 100 more.' : 'The rule is 100 less.'} Fill in the empty boxes.",
+        "widget": {
+          "type": "table-fill",
+          "header": [
+            "input",
+            "output"
+          ],
+          "caption": "{dir > 0 ? 'Rule: 100 more' : 'Rule: 100 less'}",
+          "rows": [
+            [
+              "{x0}",
+              "{y0}"
+            ],
+            [
+              "{x1}",
+              null
+            ],
+            [
+              "{x2}",
+              null
+            ],
+            [
+              "{rev == 1 ? null : x3}",
+              "{rev == 1 ? y3 : null}"
+            ]
+          ]
+        },
+        "answer": "rev == 1 ? [y1, y2, x3] : [y1, y2, y3]",
+        "answerText": "{rev == 1 ? y1 + ', ' + y2 + ', and the missing input is ' + x3 : y1 + ', ' + y2 + ' and ' + y3}",
+        "explain": "{dir > 0 ? 'Add' : 'Take away'} 100 each time: {x1} becomes {y1}, and {x2} becomes {y2}. {rev == 1 ? 'For the missing input, go the other way: 100 ' + (dir > 0 ? 'less' : 'more') + ' than ' + y3 + ' is ' + x3 + '.' : 'Then ' + x3 + ' becomes ' + y3 + '.'}"
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "dir": {
+            "choose": [
+              "more",
+              "less"
+            ]
+          },
+          "hm": {
+            "int": [
+              1,
+              8
+            ]
+          },
+          "hl": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "z": {
+            "choose": [
+              0,
+              0,
+              1
+            ]
+          },
+          "tr": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "o": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "h": "dir == 'more' ? hm : hl",
+          "t": "z == 1 ? 0 : tr",
+          "a": "100 * h + 10 * t + o",
+          "ans": "dir == 'more' ? a + 100 : a - 100"
+        },
+        "bands": {
+          "1": {
+            "z": 0
+          },
+          "3": {
+            "z": 1,
+            "hl": {
+              "int": [
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "rep": "base-10",
+        "prompt": "Show 100 {dir} than {a} with the blocks.",
+        "say": "Here is {a} in blocks. Change the blocks to show 100 {dir} than {a}.",
+        "widget": {
+          "type": "base-10-build",
+          "hundreds": true,
+          "start": "{a}",
+          "only": "{dir == 'more' ? 'add' : 'remove'}",
+          "target": "{ans}"
+        },
+        "answer": "ans",
+        "explain": "{dir == 'more' ? 'Add one hundred flat' : 'Take away one hundred flat'}. The tens and ones stay the same: {ans}.",
+        "band3Trap": {
+          "reason": "no tens (a zero in the middle), and often taking away the only hundred flat",
+          "when": "t == 0"
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "wrong_step",
+      "description": "Changes the tens or the ones instead of the hundreds (100 more than 507 → 517 or 508)",
+      "reaction": "That changes the tens or ones. 100 more or less changes the hundreds digit: {answer}.",
+      "hint": "Which digit shows the hundreds?"
+    },
+    {
+      "id": "subtracted",
+      "description": "Takes 100 away when asked for 100 more (100 more than 326 → 226)",
+      "reaction": "That's 100 less. 100 more is bigger: {answer}.",
+      "hint": "Should the answer be bigger or smaller?"
+    },
+    {
+      "id": "added",
+      "description": "Adds 100 when asked for 100 less (100 less than 326 → 426)",
+      "reaction": "That's 100 more. 100 less is smaller: {answer}.",
+      "hint": "Should the answer be bigger or smaller?"
+    }
+  ]
+}

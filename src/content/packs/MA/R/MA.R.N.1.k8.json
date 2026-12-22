@@ -1,0 +1,347 @@
+{
+  "unit": "MA.R.N.1.k8",
+  "version": "0.1.2",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Reception batch A",
+  "sources": [
+    "EYFS statutory framework, ELG Number (OGL): have a deep understanding of number to 10, including the composition of each number",
+    "KP description MA.R.N.1.k8"
+  ],
+  "meta": {
+    "title": "One more, one less"
+  },
+  "intro": "Today: we find one more and one less.",
+  "win": "You can find one more and one less!",
+  "parentTip": "build a tower of bricks. Add one and ask how many now; take one off and ask again.",
+  "episode": {
+    "id": "n1-k8-main",
+    "title": "Add one, take one",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 5,
+            "shape": "star"
+          }
+        },
+        "seconds": 4,
+        "say": "I have 5 {items}."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 6,
+            "shape": "star"
+          },
+          "caption": "5 and 1 more"
+        },
+        "seconds": 5,
+        "say": "Add one more. Now there are 6."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 10,
+            "labelEvery": 1,
+            "marks": [
+              5,
+              6
+            ]
+          },
+          "caption": "one more"
+        },
+        "seconds": 6,
+        "say": "One more is the next number. 5, then 6."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 4,
+            "shape": "dot"
+          }
+        },
+        "seconds": 6,
+        "say": "Now one less than 4. I say 5! What is one less than 4?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "objects",
+              "count": 4,
+              "shape": "dot"
+            }
+          },
+          "answer": 3,
+          "diagnose": [
+            {
+              "response": 5,
+              "key": "one_more_for_one_less"
+            }
+          ],
+          "react": {
+            "correct": "Yes, 3! One less means take one away.",
+            "one_more_for_one_less": "That's what I said! 5 is one more. One less is 3.",
+            "other": "Take one away from 4. That leaves 3."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 9,
+            "shape": "ball"
+          }
+        },
+        "seconds": 4,
+        "say": "Your turn. What is one more than 9?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "objects",
+              "count": 9,
+              "shape": "ball"
+            }
+          },
+          "answer": 10,
+          "react": {
+            "correct": "Yes! One more than 9 is 10.",
+            "other": "9, then the next number. One more is 10."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "n1-k8-reteach",
+    "title": "In the frame",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 7
+          },
+          "caption": "7"
+        },
+        "seconds": 5,
+        "say": "7 counters in the frame."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 8
+          },
+          "caption": "one more: 8"
+        },
+        "seconds": 5,
+        "say": "Put one more in. Now 8."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 6
+          },
+          "caption": "one less: 6"
+        },
+        "seconds": 5,
+        "say": "Back to 7. Take one out. Now 6."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "m": {
+            "choose": [
+              "more",
+              "less"
+            ]
+          },
+          "n": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "s": {
+            "int": [
+              0,
+              4
+            ]
+          },
+          "sh": "at(['marble', 'ball', 'star', 'gem', 'dot'], s)",
+          "ans": "m == 'more' ? n + 1 : n - 1"
+        },
+        "bands": {
+          "1": {
+            "m": {
+              "choose": [
+                "more"
+              ]
+            },
+            "n": {
+              "int": [
+                1,
+                5
+              ]
+            }
+          },
+          "3": {
+            "m": {
+              "choose": [
+                "less",
+                "less",
+                "more"
+              ]
+            },
+            "n": {
+              "choose": [
+                1,
+                2,
+                9,
+                10,
+                6,
+                7
+              ]
+            }
+          }
+        },
+        "where": [
+          "ans >= 0",
+          "ans <= 10"
+        ],
+        "rep": "objects",
+        "prompt": "One {m}?",
+        "say": "{n == 1 ? 'Here is 1' : 'Here are ' + n}. What is one {m}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "objects",
+            "count": "{n}",
+            "shape": "{sh}"
+          }
+        },
+        "answer": "ans",
+        "explain": "{m == 'more' ? 'Add one to ' + n : 'Take one from ' + n}. That makes {ans}.",
+        "misconceptions": [
+          {
+            "id": "one_more_for_one_less",
+            "when": "m == 'less' && response == n + 1",
+            "example": "m == 'less' ? n + 1 : ans"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "m": {
+            "choose": [
+              "more",
+              "less"
+            ]
+          },
+          "n": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "ans": "m == 'more' ? n + 1 : n - 1"
+        },
+        "bands": {
+          "1": {
+            "m": {
+              "choose": [
+                "more"
+              ]
+            },
+            "n": {
+              "int": [
+                1,
+                5
+              ]
+            }
+          },
+          "3": {
+            "m": {
+              "choose": [
+                "less",
+                "less",
+                "more"
+              ]
+            },
+            "n": {
+              "choose": [
+                1,
+                2,
+                9,
+                10,
+                6,
+                7
+              ]
+            }
+          }
+        },
+        "where": [
+          "ans >= 0",
+          "ans <= 10"
+        ],
+        "rep": "number-line",
+        "prompt": "One {m} than {n}?",
+        "say": "What is one {m} than {n}?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 10,
+            "labelEvery": 1,
+            "marks": [
+              "{n}"
+            ]
+          },
+          "options": "{m == 'more' ? [n - 1, n + 1, n + 2 <= 10 ? n + 2 : n] : [n - 1, n + 1 <= 10 ? n + 1 : n, n >= 2 ? n - 2 : n]}",
+          "readOptions": true
+        },
+        "answer": "ans",
+        "explain": "One {m} is the {m == 'more' ? 'next number' : 'number before'}. It's {ans}.",
+        "misconceptions": [
+          {
+            "id": "one_more_for_one_less",
+            "when": "m == 'less' && response == n + 1",
+            "example": "m == 'less' ? n + 1 : ans"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "one_more_for_one_less",
+      "description": "Gives one more when asked for one less (one less than 6 → 7)",
+      "reaction": "That's one more. One less means one fewer: {answer}.",
+      "hint": "Does one less mean add or take away?"
+    }
+  ]
+}

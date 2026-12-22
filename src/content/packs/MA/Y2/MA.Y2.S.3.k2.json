@@ -1,0 +1,232 @@
+{
+  "unit": "MA.Y2.S.3.k2",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch J",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): ask and answer questions about totalling and comparing categorical data",
+    "KP description MA.Y2.S.3.k2"
+  ],
+  "meta": { "title": "Questions about a table" },
+  "intro": "Today: we'll use a table to find how many altogether and how many more.",
+  "win": "You can answer altogether and how-many-more questions from a table, {name}!",
+  "parentTip": "make a table of the shoes, socks and hats by the door. Ask each other: how many altogether? How many more shoes than hats?",
+  "episode": {
+    "id": "s3-k2-main",
+    "title": "Read the rows, then work it out",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": { "kind": "table", "header": ["Fruit", "Number"], "rows": [["Apples", 8], ["Pears", 3], ["Plums", 6]] },
+          "caption": "Apples 8, Pears 3, Plums 6"
+        },
+        "seconds": 5,
+        "say": "I counted the fruit in a bowl with my {items}. The table says 8 apples, 3 pears and 6 plums."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "part_whole", "whole": 17, "parts": [8, 3, 6] }, "caption": "8 + 3 + 6 = 17" },
+        "seconds": 6,
+        "say": "How many altogether? Add every row: 8 add 3 is 11, add 6 is 17."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "8 − 3 = 5", "sub": "how many more apples than pears?" },
+        "seconds": 6,
+        "say": "How many more apples than pears? Find the difference: 8 take away 3 is 5."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "table", "header": ["Colour", "Number"], "rows": [["Red", 12], ["Blue", 7], ["Green", 9]] } },
+        "seconds": 6,
+        "say": "How many more red than blue? Red has 12, so the answer is 12. Am I right, {name}?",
+        "yourTurn": {
+          "widget": { "type": "chart-read", "chart": { "kind": "table", "header": ["Colour", "Number"], "rows": [["Red", 12], ["Blue", 7], ["Green", 9]] } },
+          "answer": 5,
+          "diagnose": [
+            { "response": 12, "key": "read_one_value" },
+            { "response": 19, "key": "added" }
+          ],
+          "react": {
+            "correct": "Yes! 12 is just how many red. The difference is 12 take away 7, which is 5.",
+            "read_one_value": "That's what I said! But 12 is just how many red. The difference is 12 take away 7: 5.",
+            "added": "19 is red and blue together. How many more is the difference: 12 take away 7 is 5.",
+            "other": "Red 12, Blue 7. 12 take away 7 is 5."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "table", "header": ["Way to school", "Number"], "rows": [["Bus", 4], ["Car", 9], ["Walk", 5]] } },
+        "seconds": 4,
+        "say": "Your turn. How many children are in the table altogether?",
+        "yourTurn": {
+          "widget": { "type": "number-entry", "show": { "kind": "table", "header": ["Way to school", "Number"], "rows": [["Bus", 4], ["Car", 9], ["Walk", 5]] } },
+          "answer": 18,
+          "diagnose": [
+            { "response": 13, "key": "missed_row" },
+            { "response": 9, "key": "missed_row" },
+            { "response": 14, "key": "missed_row" }
+          ],
+          "react": {
+            "correct": "Yes! 4 add 9 add 5 is 18. You used every row.",
+            "missed_row": "Altogether means every row: 4 add 9 add 5 is 18.",
+            "other": "Bus 4, Car 9, Walk 5. 4 add 9 is 13, add 5 is 18."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "s3-k2-reteach",
+    "title": "Towers side by side",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "block_diagram", "categories": ["Red", "Blue"], "values": [12, 7] }, "caption": "Red 12, Blue 7" },
+        "seconds": 6,
+        "say": "Here are Red and Blue as towers. Red is taller. How much taller? Count the blocks above Blue's top."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "12 − 7 = 5", "sub": "the difference is how many more" },
+        "seconds": 5,
+        "say": "Red is 5 blocks taller, so there are 5 more red than blue. 12 take away 7 is 5."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": { "int": [0, 3] },
+          "cats": "at([['Red', 'Blue', 'Green'], ['Cats', 'Dogs', 'Fish'], ['Bus', 'Car', 'Walk'], ['Apples', 'Pears', 'Plums']], t)",
+          "head": "at(['Colour', 'Pet', 'Way to school', 'Fruit'], t)",
+          "a": { "int": [2, 15] },
+          "b": { "int": [2, 15] },
+          "c": { "int": [2, 15] }
+        },
+        "bands": {
+          "1": { "a": { "int": [1, 6] }, "b": { "int": [1, 6] }, "c": { "int": [1, 6] } },
+          "3": { "a": { "int": [8, 25] }, "b": { "int": [8, 25] }, "c": { "int": [8, 25] } }
+        },
+        "rep": "table",
+        "prompt": "How many altogether?",
+        "say": "Read each row of the table. How many are there altogether?",
+        "widget": {
+          "type": "number-entry",
+          "show": { "kind": "table", "header": ["{head}", "Number"], "rows": [["{at(cats, 0)}", "{a}"], ["{at(cats, 1)}", "{b}"], ["{at(cats, 2)}", "{c}"]] }
+        },
+        "answer": "a + b + c",
+        "explain": "Add every row: {a} add {b} is {a + b}, add {c} is {a + b + c}.",
+        "misconceptions": [
+          { "id": "missed_row", "when": "!has([a, b, c], response) && ((c > 1 && response == a + b) || (b > 1 && response == a + c) || (a > 1 && response == b + c))", "example": "a > 1 && !has([a, b, c], b + c) ? b + c : (b > 1 && !has([a, b, c], a + c) ? a + c : (c > 1 && !has([a, b, c], a + b) ? a + b : a + b + c))" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": { "int": [0, 3] },
+          "cats": "at([['Red', 'Blue', 'Green'], ['Cats', 'Dogs', 'Fish'], ['Bus', 'Car', 'Walk'], ['Apples', 'Pears', 'Plums']], t)",
+          "low": "at([['red', 'blue', 'green'], ['cats', 'dogs', 'fish'], ['children by bus', 'children by car', 'children walking'], ['apples', 'pears', 'plums']], t)",
+          "head": "at(['Colour', 'Pet', 'Way to school', 'Fruit'], t)",
+          "a": { "int": [2, 20] },
+          "b": { "int": [2, 20] },
+          "c": { "int": [2, 20] },
+          "i": { "int": [0, 2] },
+          "j": { "int": [0, 2] },
+          "x": "at([a, b, c], i)",
+          "y": "at([a, b, c], j)",
+          "fw": { "choose": [0, 0, 1] }
+        },
+        "bands": {
+          "1": { "a": { "int": [1, 10] }, "b": { "int": [1, 10] }, "c": { "int": [1, 10] } },
+          "3": { "a": { "int": [10, 40] }, "b": { "int": [10, 40] }, "c": { "int": [10, 40] }, "fw": { "choose": [0, 1] } }
+        },
+        "where": ["i != j", "x > y", "x != 2 * y", "a != b", "b != c", "a != c", "band != 3 || ones(x) < ones(y)"],
+        "rep": "table",
+        "prompt": "{fw == 1 ? 'How many fewer ' + at(low, j) + ' than ' + at(low, i) : 'How many more ' + at(low, i) + ' than ' + at(low, j)}?",
+        "say": "Look at the table. {fw == 1 ? 'How many fewer ' + at(low, j) + ' than ' + at(low, i) : 'How many more ' + at(low, i) + ' than ' + at(low, j)}?",
+        "widget": {
+          "type": "chart-read",
+          "chart": { "kind": "table", "header": ["{head}", "Number"], "rows": [["{at(cats, 0)}", "{a}"], ["{at(cats, 1)}", "{b}"], ["{at(cats, 2)}", "{c}"]] }
+        },
+        "answer": "x - y",
+        "explain": "{fw == 1 ? 'How many fewer' : 'How many more'} means find the difference. {x} take away {y} is {x - y}.",
+        "misconceptions": [
+          { "id": "added", "when": "!has([a, b, c], x + y) && response == x + y", "example": "!has([a, b, c], x + y) ? x + y : x - y" },
+          { "id": "read_one_value", "when": "abs(response - (x - y)) > 1 && (response == x || response == y)", "example": "abs(x - (x - y)) > 1 ? x : (abs(y - (x - y)) > 1 ? y : x - y)", "overlapOk": true }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": { "int": [0, 3] },
+          "cats": "at([['Red', 'Blue', 'Green'], ['Cats', 'Dogs', 'Fish'], ['Bus', 'Car', 'Walk'], ['Apples', 'Pears', 'Plums']], t)",
+          "low": "at([['red', 'blue', 'green'], ['cats', 'dogs', 'fish'], ['children by bus', 'children by car', 'children walking'], ['apples', 'pears', 'plums']], t)",
+          "head": "at(['Colour', 'Pet', 'Way to school', 'Fruit'], t)",
+          "a": { "int": [2, 20] },
+          "b": { "int": [2, 20] },
+          "c": { "int": [2, 20] },
+          "i": { "int": [0, 2] },
+          "j": { "int": [0, 2] },
+          "x": "at([a, b, c], i)",
+          "y": "at([a, b, c], j)",
+          "fw": { "choose": [0, 0, 1] }
+        },
+        "bands": {
+          "1": { "a": { "int": [1, 10] }, "b": { "int": [1, 10] }, "c": { "int": [1, 10] } },
+          "3": { "a": { "int": [10, 40] }, "b": { "int": [10, 40] }, "c": { "int": [10, 40] }, "fw": { "choose": [1] } }
+        },
+        "where": ["i != j", "x > y", "a != b", "b != c", "a != c", "band != 3 || ones(x) < ones(y)"],
+        "rep": "symbols",
+        "prompt": "{fw == 1 ? 'How many fewer ' + at(low, j) + ' than ' + at(low, i) : 'How many more ' + at(low, i) + ' than ' + at(low, j)}? Write the subtraction.",
+        "say": "{fw == 1 ? 'How many fewer ' + at(low, j) + ' than ' + at(low, i) : 'How many more ' + at(low, i) + ' than ' + at(low, j)}? Write the subtraction that works it out.",
+        "widget": {
+          "type": "fill-blanks",
+          "show": { "kind": "table", "header": ["{head}", "Number"], "rows": [["{at(cats, 0)}", "{a}"], ["{at(cats, 1)}", "{b}"], ["{at(cats, 2)}", "{c}"]] },
+          "text": "{{0}} − {{1}} = {{2}}",
+          "blanks": [{ "input": "number" }, { "input": "number" }, { "input": "number" }]
+        },
+        "answer": "[x, y, x - y]",
+        "answerText": "{x} − {y} = {x - y}",
+        "explain": "Start with the bigger number, {x}, and take away {y}. {x} − {y} = {x - y}.",
+        "misconceptions": [
+          { "id": "commutes_subtraction", "when": "response == [y, x, x - y]", "example": "[y, x, x - y]" }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "added",
+      "description": "Adds the two counts when asked how many more (Red 12, Blue 7: answers 19)",
+      "reaction": "That's both together. How many more means the difference. It's {answer}.",
+      "hint": "Which has more? Take the smaller number away from the bigger one."
+    },
+    {
+      "id": "read_one_value",
+      "description": "Answers a comparison question with one of the counts instead of the difference (says 12 for how many more red than blue)",
+      "reaction": "That's the number in one row. We need the difference. It's {answer}.",
+      "hint": "Find both numbers. How far apart are they?"
+    },
+    {
+      "id": "missed_row",
+      "description": "Leaves out a category when finding the total (Bus 4, Car 9, Walk 5: adds only 4 and 9 and says 13)",
+      "reaction": "Altogether means every row. It's {answer}.",
+      "hint": "Did you add every row? Point to each one as you add it."
+    },
+    {
+      "id": "commutes_subtraction",
+      "description": "Writes the smaller count first in the subtraction for a difference, as if swapping didn't matter (writes 7 − 12 = 5 for how many more red than blue)",
+      "reaction": "Swapping the numbers in a take away changes it. To find the difference, start from the larger count: {answer}.",
+      "hint": "Which row has more? Start the take away with that number."
+    }
+  ]
+}

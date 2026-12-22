@@ -1,0 +1,408 @@
+{
+  "unit": "MA.Y1.NPV.2.k8",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y1 batch A",
+  "sources": [
+    "NC Y1 maths statutory text (OGL): count, read and write numbers to 100 in numerals; count in multiples of twos, fives and tens",
+    "KP description MA.Y1.NPV.2.k8"
+  ],
+  "meta": {
+    "title": "Count in tens"
+  },
+  "intro": "Today: count in tens, starting from 0.",
+  "win": "You can count in tens, {name}: 10, 20, 30, all the way to 100!",
+  "parentTip": "bundle straws or pencils in tens with a band. Count the bundles: 10, 20, 30.",
+  "episode": {
+    "id": "npv2-k8-main",
+    "title": "Groups of ten",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 30,
+            "groups": 3
+          },
+          "caption": "3 tens"
+        },
+        "say": "My {items} are packed in tens. Let's count them in tens.",
+        "seconds": 5
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "tens": 4,
+            "ones": 0
+          },
+          "caption": "10, 20, 30, 40"
+        },
+        "say": "Each stick is 10 cubes. Count the sticks in tens: 10, 20, 30, 40.",
+        "seconds": 5
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 100,
+          "start": 0,
+          "jumps": [
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "labelEvery": 10
+        },
+        "say": "On a number line: 10, 20, 30, 40, 50. Every number ends in 0.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "tens": 6,
+            "ones": 0
+          }
+        },
+        "say": "Let me count these sticks: 1, 2, 3, 4, 5, 6. So 6! Am I right, {name}?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "blocks",
+              "tens": 6,
+              "ones": 0
+            }
+          },
+          "answer": 60,
+          "diagnose": [
+            {
+              "response": 6,
+              "key": "tens_counted_as_ones"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Each stick is 10: 10, 20, 30, 40, 50, 60.",
+            "tens_counted_as_ones": "That's what I did! But each stick is 10, not 1. In tens: 10, 20, 30, 40, 50, 60.",
+            "other": "Count the sticks in tens: 10, 20, 30, 40, 50, 60."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "70, 80, ?, ?"
+        },
+        "say": "Your turn. Count in tens: 70, 80, then what?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "fill-blanks",
+            "show": {
+              "kind": "none"
+            },
+            "text": "70, 80, {0}, {1}",
+            "blanks": [
+              {
+                "input": "number"
+              },
+              {
+                "input": "number"
+              }
+            ]
+          },
+          "answer": [
+            90,
+            100
+          ],
+          "diagnose": [
+            {
+              "response": [
+                81,
+                82
+              ],
+              "key": "wrong_step"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 90, then 100. Ten more each time.",
+            "wrong_step": "Those go up in ones. Jump 10 each time: 90, then 100.",
+            "other": "Ten more each time: 80, 90, 100."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv2-k8-reteach",
+    "title": "Full ten frames",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 30,
+            "frames": 3
+          },
+          "caption": "10, 20, 30"
+        },
+        "say": "Each full ten frame is 10. Count the frames: 10, 20, 30.",
+        "seconds": 5
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "10, 20, 30, 40",
+          "sub": "tens end in 0"
+        },
+        "say": "Counting in tens, every number ends in 0.",
+        "seconds": 5
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": {
+            "int": [
+              2,
+              9
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "t": {
+              "int": [
+                2,
+                5
+              ]
+            }
+          },
+          "3": {
+            "t": {
+              "int": [
+                8,
+                10
+              ]
+            }
+          }
+        },
+        "rep": "base-10",
+        "prompt": "How many cubes? Count in tens.",
+        "say": "Each stick is 10 cubes. Count in tens. How many cubes?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "blocks",
+            "tens": "{t}",
+            "ones": 0
+          }
+        },
+        "answer": "10 * t",
+        "explain": "Count the sticks in tens: {join(range(10, 10 * t, 10), ', ')}. That's {10 * t}.",
+        "misconceptions": [
+          {
+            "id": "tens_counted_as_ones",
+            "when": "response == t",
+            "example": "t",
+            "overlapOk": "the tens are drawn; giving the number of tens is the error"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": {
+            "int": [
+              2,
+              7
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "t": {
+              "int": [
+                2,
+                4
+              ]
+            }
+          },
+          "3": {
+            "t": {
+              "int": [
+                7,
+                10
+              ]
+            }
+          }
+        },
+        "rep": "objects",
+        "prompt": "How many dots? Count in tens.",
+        "say": "Each group has 10 dots. Count in tens. How many dots?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "objects",
+            "count": "{10 * t}",
+            "groups": "{t}"
+          }
+        },
+        "answer": "10 * t",
+        "explain": "Say one number for each group of ten: {join(range(10, 10 * t, 10), ', ')}. That's {10 * t}.",
+        "misconceptions": [
+          {
+            "id": "tens_counted_as_ones",
+            "when": "response == t",
+            "example": "t",
+            "overlapOk": "the tens are drawn; giving the number of tens is the error"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "st": {
+            "int": [
+              0,
+              5
+            ]
+          },
+          "t0": "10 * st",
+          "t1": "10 * st + 10",
+          "t2": "10 * st + 20",
+          "t3": "10 * st + 30",
+          "t4": "10 * st + 40"
+        },
+        "bands": {
+          "1": {
+            "st": {
+              "int": [
+                0,
+                2
+              ]
+            }
+          },
+          "3": {
+            "st": {
+              "int": [
+                4,
+                6
+              ]
+            }
+          }
+        },
+        "rep": "number-line",
+        "prompt": "Count in tens. Fill in the next two.",
+        "say": "Count in tens: {t0}, {t1}, {t2}. What are the next two numbers?",
+        "widget": {
+          "type": "fill-blanks",
+          "show": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 100,
+            "step": 10,
+            "labelEvery": 50,
+            "marks": [
+              "{t0}",
+              "{t1}",
+              "{t2}"
+            ]
+          },
+          "text": "{t0}, {t1}, {t2}, {{0}}, {{1}}",
+          "blanks": [
+            {
+              "input": "number"
+            },
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[t3, t4]",
+        "answerText": "{t3}, {t4}",
+        "explain": "Ten more each time: {t2}, {t3}, {t4}."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "st": {
+            "int": [
+              2,
+              7
+            ]
+          },
+          "c": "10 * st"
+        },
+        "bands": {
+          "1": {
+            "st": {
+              "int": [
+                2,
+                4
+              ]
+            }
+          },
+          "3": {
+            "st": {
+              "int": [
+                7,
+                9
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "What comes next? {c - 20}, {c - 10}, {c}, ?",
+        "say": "Count in tens: {c - 20}, {c - 10}, {c}. What comes next?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "text",
+            "text": "{c - 20}, {c - 10}, {c}, ?"
+          }
+        },
+        "answer": "c + 10",
+        "explain": "The step is 10. 10 more than {c} is {c + 10}.",
+        "misconceptions": [
+          {
+            "id": "wrong_step",
+            "when": "response == c + 1",
+            "example": "c + 1"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "tens_counted_as_ones",
+      "description": "Counts each stick or group of ten as one (6 sticks → 6, not 60); the number of sticks is on screen, and giving it is the error",
+      "reaction": "Each ten is worth 10, not 1. Count in tens: {answer}.",
+      "hint": "Point to each ten and say 10, 20, 30…"
+    },
+    {
+      "id": "wrong_step",
+      "description": "Slips into ones after a ten (30, 40, 50 → 51)",
+      "reaction": "That goes up by one. Counting in tens, jump 10 each time: {answer}.",
+      "hint": "Look at the jumps so far. How big is each one?"
+    }
+  ]
+}

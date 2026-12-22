@@ -1,0 +1,489 @@
+{
+  "unit": "MA.Y2.AS.4.k1",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch C; review-lint clean-up 2026-12-15",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): show that addition of two numbers can be done in any order (commutative) and subtraction of one number from another cannot",
+    "KP description MA.Y2.AS.4.k1"
+  ],
+  "meta": {
+    "title": "Add in any order"
+  },
+  "intro": "Today: does it matter which number we add first? Let's find out!",
+  "win": "Add in any order and the total stays the same. You showed it, {name}!",
+  "parentTip": "put 2 grapes on one side of a plate and 5 on the other. Count them all. Spin the plate round and count again: still 7?",
+  "episode": {
+    "id": "as4-k1-main",
+    "title": "Turn the tray",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "objects",
+                "count": 2
+              },
+              {
+                "kind": "objects",
+                "count": 5
+              }
+            ]
+          },
+          "caption": "2 and 5"
+        },
+        "seconds": 5,
+        "say": "I've got 2 {items} here and 5 there. That's 7 altogether."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "objects",
+                "count": 5
+              },
+              {
+                "kind": "objects",
+                "count": 2
+              }
+            ]
+          },
+          "caption": "5 and 2"
+        },
+        "seconds": 5,
+        "say": "Now I turn the tray round. 5 here and 2 there. Still 7! None went away."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "2 + 5 = 5 + 2",
+          "sub": "same total either way"
+        },
+        "seconds": 5,
+        "say": "2 + 5 is 7, and 5 + 2 is 7. We can add in any order. The total stays the same."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "4 + 6 = 10",
+          "sub": "6 + 4 = ?"
+        },
+        "seconds": 5,
+        "say": "4 + 6 is 10. If I swap them, 6 + 4 must be different. Maybe 11? What is 6 + 4, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                6,
+                "+",
+                4,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 10,
+          "diagnose": [
+            {
+              "response": 11,
+              "key": "order_changes_total"
+            },
+            {
+              "response": 9,
+              "key": "order_changes_total"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Swapping doesn't change the total. 4 + 6 = 10, so 6 + 4 = 10.",
+            "order_changes_total": "That's what I thought! But it's the same 4 and 6, just turned round. 6 + 4 = 10.",
+            "other": "We know 4 + 6 = 10. Turning it round keeps the same numbers, so 6 + 4 = 10."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "3 and 8",
+          "sub": "add them both ways"
+        },
+        "seconds": 5,
+        "say": "Your turn. Use 3 and 8. Write one sentence that shows both ways of adding them are equal.",
+        "yourTurn": {
+          "widget": {
+            "type": "equation-entry",
+            "show": {
+              "kind": "none"
+            }
+          },
+          "answer": "3 + 8 = 8 + 3",
+          "check": {
+            "kind": "equation",
+            "sameOrder": true
+          },
+          "react": {
+            "correct": "Yes! 3 + 8 is 11 and 8 + 3 is 11. Both sides are the same.",
+            "other": "Swap the numbers on the other side: 3 + 8 = 8 + 3. Both make 11."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as4-k1-reteach",
+    "title": "Hop either way",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 10,
+          "start": 2,
+          "jumps": [
+            5
+          ]
+        },
+        "seconds": 5,
+        "say": "2 + 5. Start at 2 and hop 5. We land on 7."
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 10,
+          "start": 5,
+          "jumps": [
+            2
+          ]
+        },
+        "seconds": 5,
+        "say": "5 + 2. Start at 5 and hop 2. We land on 7 too!"
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "2 + 5 = 5 + 2"
+        },
+        "seconds": 4,
+        "say": "Same numbers, same total, whichever comes first."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "a": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "b": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "kind": {
+            "choose": [
+              "same",
+              "same",
+              "same",
+              "first",
+              "first",
+              "second",
+              "second"
+            ]
+          },
+          "d": "kind == 'same' ? a : (kind == 'first' ? a - 1 : a + 1)"
+        },
+        "bands": {
+          "1": {
+            "a": {
+              "int": [
+                2,
+                6
+              ]
+            },
+            "b": {
+              "int": [
+                1,
+                6
+              ]
+            }
+          },
+          "3": {
+            "a": {
+              "int": [
+                6,
+                9
+              ]
+            },
+            "b": {
+              "int": [
+                5,
+                9
+              ]
+            }
+          }
+        },
+        "where": [
+          "a != b",
+          "band != 1 || a + b <= 10"
+        ],
+        "rep": "objects",
+        "prompt": "Which total is bigger: {a} + {b} or {b} + {d}?",
+        "say": "Look at the groups. Which total is bigger?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "objects",
+                "count": "{a}"
+              },
+              {
+                "kind": "objects",
+                "count": "{b}"
+              },
+              {
+                "kind": "text",
+                "text": "or"
+              },
+              {
+                "kind": "objects",
+                "count": "{b}"
+              },
+              {
+                "kind": "objects",
+                "count": "{d}"
+              }
+            ]
+          },
+          "options": [
+            {
+              "label": "{a} + {b}",
+              "value": "first",
+              "say": "{a} add {b}"
+            },
+            {
+              "label": "{b} + {d}",
+              "value": "second",
+              "say": "{b} add {d}"
+            },
+            {
+              "label": "they are the same",
+              "value": "same",
+              "say": "they are the same"
+            }
+          ]
+        },
+        "shuffle": false,
+        "answer": "kind",
+        "answerText": "{kind == 'same' ? 'They are the same: both make ' + (a + b) : (kind == 'first' ? a + ' + ' + b + ' is bigger: ' + (a + b) + ' is more than ' + (b + d) : b + ' + ' + d + ' is bigger: ' + (b + d) + ' is more than ' + (a + b))}",
+        "explain": "{a} + {b} = {a + b} and {b} + {d} = {b + d}. {kind == 'same' ? 'Same numbers turned round, so the same total.' : 'The numbers are not the same, so the totals are different.'}",
+        "misconceptions": [
+          {
+            "id": "order_changes_total",
+            "when": "kind == 'same' && response != 'same'",
+            "example": "kind == 'same' ? 'first' : answer"
+          }
+        ],
+        "isRight": "option == (a + b > b + d ? 'first' : (a + b < b + d ? 'second' : 'same'))"
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "r": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "q": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "k": {
+            "choose": [
+              0
+            ]
+          },
+          "a": {
+            "int": [
+              1,
+              12
+            ]
+          },
+          "b": {
+            "int": [
+              1,
+              9
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "a": {
+              "int": [
+                1,
+                9
+              ]
+            }
+          },
+          "3": {
+            "k": {
+              "choose": [
+                0,
+                1
+              ]
+            },
+            "a": "k == 0 ? 11 + r % 9 : 3 + r % 7",
+            "b": "k == 0 ? 20 - a : 11 - a + q % (a - 1)"
+          }
+        },
+        "where": [
+          "a != b",
+          "a + b <= 20",
+          "band != 1 || a + b <= 10"
+        ],
+        "rep": "symbols",
+        "prompt": "{a} + {b} = {b} + ?",
+        "say": "{a} add {b} equals {b} add what?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "equation",
+            "parts": [
+              "{a}",
+              "+",
+              "{b}",
+              "=",
+              "{b}",
+              "+",
+              null
+            ]
+          }
+        },
+        "answer": "a",
+        "answerText": "{a}. {a} + {b} = {b} + {a}",
+        "explain": "Swap the numbers round: {a} + {b} = {b} + {a}. Both make {a + b}.",
+        "misconceptions": [
+          {
+            "id": "equal_means_answer",
+            "when": "b > 1 && response == a + b",
+            "example": "b > 1 ? a + b : a"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "r": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "q": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "k": {
+            "choose": [
+              0
+            ]
+          },
+          "a": {
+            "int": [
+              2,
+              15
+            ]
+          },
+          "b": {
+            "int": [
+              1,
+              9
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "a": {
+              "int": [
+                2,
+                9
+              ]
+            }
+          },
+          "3": {
+            "k": {
+              "choose": [
+                0,
+                1,
+                1
+              ]
+            },
+            "a": "k == 0 ? 11 + r % 9 : 3 + r % 7",
+            "b": "k == 0 ? 20 - a : 11 - a + q % (a - 1)"
+          }
+        },
+        "where": [
+          "a != b",
+          "a + b <= 20"
+        ],
+        "rep": "symbols",
+        "prompt": "{a} + {b} = {a + b}. So {b} + {a} = ?",
+        "say": "{a} add {b} is {a + b}. So what is {b} add {a}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "equation",
+            "parts": [
+              "{b}",
+              "+",
+              "{a}",
+              "=",
+              null
+            ]
+          }
+        },
+        "answer": "a + b",
+        "answerText": "{b} + {a} = {a + b}",
+        "explain": "It's the same numbers turned round, so the total is the same: {a + b}."
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "order_changes_total",
+      "description": "Thinks swapping the numbers in an addition changes the total (4 + 6 = 10 but 6 + 4 = 11)",
+      "reaction": "Turning an addition round keeps the same numbers, so the total stays the same. {answer}.",
+      "hint": "Are the numbers the same, just in a different order?"
+    },
+    {
+      "id": "equal_means_answer",
+      "description": "Reads = as 'write the answer next' (3 + 8 = 8 + ? answered 11)",
+      "reaction": "= means both sides are worth the same. The other side needs to make the same total. It's {answer}.",
+      "hint": "What is the left side worth? What goes with this number to make the same?"
+    }
+  ]
+}

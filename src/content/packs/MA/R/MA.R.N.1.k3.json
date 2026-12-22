@@ -1,0 +1,157 @@
+{
+  "unit": "MA.R.N.1.k3",
+  "version": "0.1.2",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Reception batch A",
+  "sources": [
+    "EYFS statutory framework, ELG Number (OGL): have a deep understanding of number to 10, including the composition of each number",
+    "KP description MA.R.N.1.k3"
+  ],
+  "meta": { "title": "Count one by one" },
+  "intro": "Today: we count things, one number each.",
+  "win": "You can count up to 5, {name}!",
+  "parentTip": "line up a few spoons. Touch each one as you count together, then ask: so how many spoons?",
+  "episode": {
+    "id": "n1-k3-main",
+    "title": "The last number tells",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "objects", "count": 3, "shape": "star" } },
+        "seconds": 4,
+        "say": "Look at my {items}! How many are there?"
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "objects", "count": 3, "shape": "star" }, "caption": "1, 2, 3" },
+        "seconds": 6,
+        "say": "Touch each one. Say one number each. 1, 2, 3."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "3", "sub": "the last number" },
+        "seconds": 5,
+        "say": "The last number was 3. So there are 3."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "pictures", "pic": "counter", "count": 4, "layout": "scatter", "seed": 4 } },
+        "seconds": 6,
+        "say": "My turn. 1, 2, 3, 4, 5. So 5! How many are there?",
+        "yourTurn": {
+          "widget": { "type": "touch-count", "pic": "counter", "count": 4, "seed": 4 },
+          "answer": 4,
+          "diagnose": [{ "response": 5, "key": "counted_twice" }, { "response": 3, "key": "missed_one" }],
+          "react": {
+            "correct": "Yes, 4! I touched one dot twice.",
+            "counted_twice": "That's what I said! I counted one dot twice. It's 4.",
+            "missed_one": "One dot was missed. Touch each one once: 4.",
+            "other": "Touch each dot once. 1, 2, 3, 4. It's 4."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "pictures", "pic": "ball", "count": 5, "layout": "scatter", "seed": 5 } },
+        "seconds": 4,
+        "say": "Your turn. Count them. How many?",
+        "yourTurn": {
+          "widget": { "type": "touch-count", "pic": "ball", "count": 5, "seed": 5 },
+          "answer": 5,
+          "react": {
+            "correct": "Yes! 1, 2, 3, 4, 5. The last number is 5.",
+            "other": "Touch each one: 1, 2, 3, 4, 5. There are 5."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "n1-k3-reteach",
+    "title": "Counters in a frame",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "ten_frame", "filled": 4 }, "caption": "1, 2, 3, 4" },
+        "seconds": 6,
+        "say": "Counters in a frame. One number each. 1, 2, 3, 4."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "4", "sub": "the last number" },
+        "seconds": 5,
+        "say": "We stopped at 4. So there are 4 counters."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": { "int": [1, 5] },
+          "s": { "int": [0, 4] },
+          "pk": "at(['ball', 'star', 'apple', 'duck', 'counter'], s)"
+        },
+        "bands": { "1": { "n": { "int": [1, 3] } }, "3": { "n": { "choose": [3, 4, 4, 5, 5] } } },
+        "rep": "objects",
+        "prompt": "How many?",
+        "say": "Count them. How many are there?",
+        "widget": { "type": "touch-count", "pic": "{pk}", "count": "{n}", "seed": "{s + 1}" },
+        "answer": "n",
+        "explain": "{n == 1 ? 'There is just 1.' : join(range(1, n)) + '. The last number is ' + n + '.'}"
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": { "int": [1, 5] },
+          "i": { "int": [1, 4] },
+          "j": { "int": [1, 4] },
+          "pos": { "int": [0, 2] },
+          "s": { "int": [0, 4] },
+          "sh": "at(['marble', 'ball', 'star', 'gem', 'dot'], s)",
+          "d1": "1 + (n - 1 + i) % 5",
+          "d2": "1 + (n - 1 + j) % 5",
+          "L": "insertAt([d1, d2], pos, n)"
+        },
+        "bands": { "1": { "i": { "choose": [2, 3] }, "j": { "choose": [2, 3] } }, "3": { "i": { "choose": [1, 4] }, "j": { "choose": [1, 4] }, "n": { "int": [2, 5] } } },
+        "where": ["i != j"],
+        "rep": "picture",
+        "prompt": "Find {n}.",
+        "say": "Which group has {n}? Count to check.",
+        "widget": {
+          "type": "single-choice",
+          "options": [
+            { "value": "{str(at(L, 0))}", "alt": "a group of {sh}s", "visual": { "kind": "objects", "count": "{at(L, 0)}", "shape": "{sh}" } },
+            { "value": "{str(at(L, 1))}", "alt": "a group of {sh}s", "visual": { "kind": "objects", "count": "{at(L, 1)}", "shape": "{sh}" } },
+            { "value": "{str(at(L, 2))}", "alt": "a group of {sh}s", "visual": { "kind": "objects", "count": "{at(L, 2)}", "shape": "{sh}" } }
+          ]
+        },
+        "shuffle": false,
+        "answer": "str(n)",
+        "answerText": "the group of {n}",
+        "explain": "Count each group. {n == 1 ? 'Just 1.' : 'It goes ' + join(range(1, n)) + '.'}"
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": { "int": [2, 5] },
+          "s": { "int": [0, 4] },
+          "sh": "at(['marble', 'ball', 'star', 'gem', 'dot'], s)"
+        },
+        "bands": { "1": { "n": { "int": [2, 4] } }, "3": { "n": { "choose": [3, 4, 4, 5, 5] } } },
+        "rep": "objects",
+        "prompt": "How many?",
+        "say": "I count {join(range(1, n))}. So how many?",
+        "widget": { "type": "number-entry", "show": { "kind": "objects", "count": "{n}", "shape": "{sh}" } },
+        "answer": "n",
+        "explain": "The last number we said was {n}. So there are {n}."
+      }
+    }
+  ],
+  "misconceptions": []
+}

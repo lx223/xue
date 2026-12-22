@@ -1,0 +1,160 @@
+// Grown-up setup form, built from UI SDK parts (unstyled; styled in grownups.css).
+import { Button } from "@ui-sdk/react/button";
+import { Field, FieldDescription, FieldLabel, FieldLegend, FieldSet } from "@ui-sdk/react/field";
+import { Input } from "@ui-sdk/react/input";
+import {
+  NumberInput,
+  NumberInputControl,
+  NumberInputDecrement,
+  NumberInputGroup,
+  NumberInputIncrement,
+} from "@ui-sdk/react/number-input";
+import { Radio, RadioGroup, RadioIndicator } from "@ui-sdk/react/radio";
+import { Switch, SwitchThumb } from "@ui-sdk/react/switch";
+import { useState } from "react";
+import type { ThemeId } from "../core/content/types";
+import { THEMES } from "../content";
+import type { Profile } from "./services";
+import { YEARS } from "../core/curriculum/ids";
+import { DEFAULT_YEAR } from "../core/planner/scope";
+
+export const yearLabel = (y: string) => (y === "R" ? "Reception" : `Year ${y.slice(1)}`);
+
+/** School year picker (native select: 14 options, works well on tablets). */
+export function YearSelect({ value, onChange }: { value: string; onChange: (y: string) => void }) {
+  return (
+    <select className="gu-select" value={value} onChange={(e) => onChange(e.target.value)} aria-label="School year">
+      {YEARS.map((y) => (
+        <option key={y} value={y}>
+          {yearLabel(y)}
+        </option>
+      ))}
+    </select>
+  );
+}
+
+/** Child's name, school year, one interest, optional real-world reward (and, in Settings, extra subjects). */
+export function ProfileForm({
+  initial,
+  onSave,
+  saveLabel = "Start",
+  showSubjects = false,
+}: {
+  initial?: Profile;
+  onSave: (p: Profile) => void;
+  saveLabel?: string;
+  showSubjects?: boolean;
+}) {
+  const [name, setName] = useState(initial?.name ?? "");
+  const [year, setYear] = useState(initial?.year ?? DEFAULT_YEAR);
+  const [extra, setExtra] = useState(!!initial?.extraSubjects?.length);
+  const [theme, setTheme] = useState<ThemeId>(initial?.theme ?? "dinosaurs");
+  const [rewardOn, setRewardOn] = useState(!!initial?.reward);
+  const [goal, setGoal] = useState<number | null>(initial?.reward?.goal ?? 3);
+  const [text, setText] = useState(initial?.reward?.text ?? "a trip to the park");
+
+  return (
+    <form
+      className="gu-form"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!name.trim()) return;
+        onSave({
+          ...initial,
+          name: name.trim(),
+          year,
+          extraSubjects: extra ? ["EN", "SC"] : undefined,
+          theme,
+          reward: rewardOn ? { goal: goal ?? 3, text: text.trim() || "a treat" } : undefined,
+        });
+      }}
+    >
+      <Field name="name">
+        <FieldLabel>Child's first name</FieldLabel>
+        <Input value={name} onValueChange={setName} maxLength={20} autoComplete="off" placeholder="e.g. Sam" required />
+        <FieldDescription>Or a nickname. Pip says it out loud.</FieldDescription>
+      </Field>
+
+      <Field>
+        <FieldLabel>School year</FieldLabel>
+        <YearSelect value={year} onChange={setYear} />
+        <FieldDescription>Pip starts with this year's maths, after a short warm-up to spot gaps from earlier years.</FieldDescription>
+      </Field>
+
+      {showSubjects && (
+        <Field className="gu-switch-row">
+          <div>
+            <FieldLabel>Show English and science (preview)</FieldLabel>
+            <FieldDescription>Maths comes first. Turn this on to let Pip offer English and science units too.</FieldDescription>
+          </div>
+          <Switch checked={extra} onCheckedChange={setExtra}>
+            <SwitchThumb />
+          </Switch>
+        </Field>
+      )}
+
+      <Field>
+        <FieldLabel>What do they love?</FieldLabel>
+        <FieldDescription>Pip's stories are set in this world.</FieldDescription>
+        <RadioGroup value={theme} onValueChange={(v) => setTheme(v as ThemeId)} className="gu-theme-group">
+          {Object.values(THEMES).map((t) => (
+            <label key={t.id} className="gu-theme">
+              <Radio value={t.id}>
+                <RadioIndicator />
+              </Radio>
+              {t.label}
+            </label>
+          ))}
+        </RadioGroup>
+      </Field>
+
+      <FieldSet className="gu-fieldset">
+        <FieldLegend>Reward</FieldLegend>
+        <Field className="gu-switch-row">
+          <div>
+            <FieldLabel>Set a real-world reward</FieldLabel>
+            <FieldDescription>Something you'll do together after a few things are learnt.</FieldDescription>
+          </div>
+          <Switch checked={rewardOn} onCheckedChange={setRewardOn}>
+            <SwitchThumb />
+          </Switch>
+        </Field>
+        {rewardOn && (
+          <div className="gu-reward">
+            <Field>
+              <FieldLabel>After this many things learnt</FieldLabel>
+              <NumberInput value={goal} onValueChange={setGoal} min={1} max={6}>
+                <NumberInputGroup>
+                  <NumberInputDecrement aria-label="Fewer">−</NumberInputDecrement>
+                  <NumberInputControl />
+                  <NumberInputIncrement aria-label="More">+</NumberInputIncrement>
+                </NumberInputGroup>
+              </NumberInput>
+            </Field>
+            <Field>
+              <FieldLabel>The reward</FieldLabel>
+              <Input value={text} onValueChange={setText} maxLength={40} />
+            </Field>
+          </div>
+        )}
+      </FieldSet>
+
+      <Button type="submit" className="gu-button gu-primary" disabled={!name.trim()}>
+        {saveLabel}
+      </Button>
+      <p className="gu-fine">Everything stays on this device. No account, no ads, nothing sold to your child.</p>
+    </form>
+  );
+}
+
+export function Setup({ onDone }: { onDone: (p: Profile) => void }) {
+  return (
+    <div className="gu-page">
+      <h1>Set up Pip</h1>
+      <p className="gu-lead">For a grown-up. Takes a minute. Then hand the device to your child.</p>
+      <div className="gu-card">
+        <ProfileForm onSave={onDone} />
+      </div>
+    </div>
+  );
+}

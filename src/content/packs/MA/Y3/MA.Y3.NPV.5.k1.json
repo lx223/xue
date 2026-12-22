@@ -1,0 +1,440 @@
+{
+  "unit": "MA.Y3.NPV.5.k1",
+  "version": "0.3.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b01",
+  "sources": [
+    "NC Y3 maths statutory text (OGL): read and write numbers up to 1000 in numerals and in words",
+    "KP description MA.Y3.NPV.5.k1"
+  ],
+  "meta": {
+    "title": "Words and digits to 100"
+  },
+  "intro": "Today: change number words into digits, and digits into words, up to 100.",
+  "win": "You can read and write numbers to 100 in words and digits, {name}!",
+  "parentTip": "write number words on cards, like sixty-two or fifteen. Take turns reading a card and writing it in digits. Watch out for fifteen and fifty!",
+  "episode": {
+    "id": "npv5-k1-main",
+    "title": "Tens word, then ones word",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "words",
+            "text": "forty-seven"
+          }
+        },
+        "seconds": 5,
+        "say": "A label on a box of {items} says forty-seven. How do we write that in digits?"
+      },
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "tens": 4,
+          "ones": 7,
+          "digits": true
+        },
+        "seconds": 6,
+        "say": "Forty means 4 tens. Seven means 7 ones. So forty-seven is 47."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "47 = forty-seven",
+          "sub": "tens word, hyphen, ones word"
+        },
+        "seconds": 5,
+        "say": "Going back the other way: the tens word, a hyphen, then the ones word."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "words",
+            "text": "sixty-two"
+          }
+        },
+        "seconds": 5,
+        "say": "Sixty-two. Sixty is 60 and two is 2. So I write 60, then 2: 602! What number is sixty-two really?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "words",
+              "text": "sixty-two"
+            },
+            "maxDigits": 3
+          },
+          "answer": 62,
+          "diagnose": [
+            {
+              "response": 602,
+              "key": "wrote_parts_separately"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Sixty is 6 tens, so the 6 goes in the tens place. Then 2 ones: 62.",
+            "wrote_parts_separately": "That's what I did! But 602 is six hundred and two. Sixty-two is 6 tens and 2 ones: 62.",
+            "other": "Sixty is 6 tens and two is 2 ones. Sixty-two is 62."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "38 in words?"
+        },
+        "seconds": 4,
+        "say": "Your turn. Write 38 in words.",
+        "yourTurn": {
+          "widget": {
+            "type": "text-entry",
+            "show": {
+              "kind": "number",
+              "n": 38
+            },
+            "placeholder": "type the words"
+          },
+          "answer": "thirty-eight",
+          "check": {
+            "kind": "text"
+          },
+          "diagnose": [
+            {
+              "response": "eighty-three",
+              "key": "swap_tens_ones"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Thirty, a hyphen, then eight: thirty-eight.",
+            "swap_tens_ones": "That's 83. In 38 the 3 is tens: thirty-eight.",
+            "other": "3 tens is thirty and 8 ones is eight: thirty-eight."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv5-k1-reteach",
+    "title": "Words on a number line",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 30,
+          "start": 0,
+          "jumps": [
+            10,
+            10,
+            9
+          ],
+          "labelEvery": 10
+        },
+        "seconds": 7,
+        "say": "Twenty-nine: two jumps of ten make twenty, then nine more. In digits, 29."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 60,
+            "labelEvery": 10,
+            "marks": [
+              15,
+              50
+            ]
+          },
+          "caption": "fifteen 15, fifty 50"
+        },
+        "seconds": 7,
+        "say": "Fifteen is just past 10: 15. Fifty is 5 tens, much further along: 50."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": {
+            "choose": [
+              "any",
+              "any",
+              "any",
+              "teen",
+              "ty"
+            ]
+          },
+          "t": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "o": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "q": {
+            "int": [
+              3,
+              9
+            ]
+          },
+          "n": "kind == 'teen' ? 10 + q : (kind == 'ty' ? 10 * t : 10 * t + o)",
+          "tt": "kind == 'teen' ? 10 * q : (kind == 'ty' ? 10 + t : 0)",
+          "sep": "100 * tens(n) + ones(n)"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "any"
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "teen",
+                "ty",
+                "any"
+              ]
+            }
+          }
+        },
+        "rep": "text-passage",
+        "prompt": "Write this number in digits.",
+        "say": "Read the words. Write the number in digits.",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "words",
+            "text": "{words(n)}"
+          },
+          "maxDigits": 3
+        },
+        "answer": "n",
+        "explain": "The words say {plural(tens(n), 'ten')}{ones(n) == 0 ? '' : ' and ' + plural(ones(n), 'one')}, so the number is {n}.",
+        "misconceptions": [
+          {
+            "id": "teen_ty_confused",
+            "when": "tt > 0 && tt <= 99 && response == tt",
+            "example": "tt > 0 && tt <= 99 ? tt : n"
+          },
+          {
+            "id": "wrote_parts_separately",
+            "when": "kind == 'any' && response == sep",
+            "example": "kind == 'any' ? sep : n"
+          }
+        ],
+        "band3Trap": {
+          "reason": "teen and -ty words that sound alike (sixteen, sixty)",
+          "when": "kind != 'any'",
+          "rules": [
+            "teen_ty_confused"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "d": {
+            "int": [
+              1,
+              8
+            ]
+          },
+          "o": "1 + (t + d - 1) % 9",
+          "n": "10 * t + o",
+          "right": "words(n)",
+          "swap": "words(10 * o + t)",
+          "kind": {
+            "choose": [
+              "mix"
+            ]
+          },
+          "third": "kind == 'teen' ? words(10 + o) : words(t) + ' ' + words(o)"
+        },
+        "where": [
+          "o != 1"
+        ],
+        "bands": {
+          "3": {
+            "kind": {
+              "choose": [
+                "teen",
+                "teen",
+                "mix"
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "Which words say {n}?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "number",
+            "n": "{n}"
+          },
+          "options": "{[right, swap, third]}"
+        },
+        "answer": "right",
+        "explain": "{n} is {words(10 * t)}, a hyphen, then {words(o)}: {right}.",
+        "misconceptions": [
+          {
+            "id": "swap_tens_ones",
+            "when": "response == swap",
+            "example": "swap"
+          },
+          {
+            "id": "digit_names",
+            "when": "kind == 'mix' && response == third",
+            "example": "kind == 'mix' ? third : right"
+          },
+          {
+            "id": "teen_ty_confused",
+            "when": "kind == 'teen' && response == third",
+            "example": "kind == 'teen' ? third : right"
+          }
+        ],
+        "band3Trap": {
+          "reason": "in most items a teen word built from the same digits (twenty-six vs sixteen) is among the options",
+          "when": "kind == 'teen'",
+          "rules": [
+            "teen_ty_confused"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": {
+            "choose": [
+              "any",
+              "any",
+              "any",
+              "teen",
+              "ty"
+            ]
+          },
+          "t": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "o": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "q": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "n": "kind == 'teen' ? 10 + q : (kind == 'ty' ? 10 * t : 10 * t + o)"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "any"
+              ]
+            },
+            "t": {
+              "int": [
+                2,
+                6
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "any",
+                "teen",
+                "ty"
+              ]
+            },
+            "t": {
+              "choose": [
+                4,
+                4,
+                8,
+                9
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "Write {n} in words.",
+        "say": "Write this number in words.",
+        "widget": {
+          "type": "text-entry",
+          "show": {
+            "kind": "number",
+            "n": "{n}"
+          },
+          "placeholder": "type the words"
+        },
+        "check": {
+          "kind": "text",
+          "accept": "{[words(n)]}"
+        },
+        "answer": "words(n)",
+        "explain": "{kind == 'any' ? n + ' is ' + words(10 * tens(n)) + ', then a hyphen and ' + words(ones(n)) + ': ' + words(n) : n + ' is ' + words(n)}.",
+        "band3Trap": {
+          "reason": "forty (no u), eighty and ninety, and teen or -ty words",
+          "when": "kind == 'teen' || has([4, 8, 9], t)"
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "teen_ty_confused",
+      "description": "Mixes up -teen and -ty numbers (reads sixteen as 60, or sixty as 16)",
+      "reaction": "Teen numbers are 1 ten and some ones; -ty numbers are lots of tens. It's {answer}.",
+      "hint": "Does the word end in teen or ty?"
+    },
+    {
+      "id": "wrote_parts_separately",
+      "description": "Writes each part of the number name as its own numeral (sixty-two → 602)",
+      "reaction": "That has three digits, so it's in the hundreds. The number is {answer}.",
+      "hint": "How many tens? How many ones? So how many digits?"
+    },
+    {
+      "id": "swap_tens_ones",
+      "description": "Picks the words for the digits the wrong way round (38 → eighty-three)",
+      "reaction": "The first digit is the tens, so its word comes first. It's {answer}.",
+      "hint": "What is the first digit worth? Start with that tens word."
+    },
+    {
+      "id": "digit_names",
+      "description": "Names each digit instead of using the tens word (58 → five eight)",
+      "reaction": "We don't just name the digits. The first digit gives a tens word. It's {answer}.",
+      "hint": "What is the first digit worth? Say that tens word first."
+    }
+  ]
+}

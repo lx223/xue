@@ -1,0 +1,413 @@
+{
+  "unit": "MA.Y6.F.5.k4",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y6 batch b04",
+  "sources": [
+    "NC Y6 maths statutory text (OGL): divide proper fractions by whole numbers [for example, 1/3 ÷ 2 = 1/6]",
+    "KP description MA.Y6.F.5.k4"
+  ],
+  "meta": {
+    "title": "Turn it over"
+  },
+  "intro": "Today: we find reciprocals of whole numbers, fractions and mixed numbers.",
+  "win": "You can find the reciprocal of a whole number, a fraction or a mixed number, {name}!",
+  "parentTip": "write a fraction on a card. Your child writes its reciprocal on the back, then you check together that the two multiply to make one.",
+  "episode": {
+    "id": "f5-k4-main",
+    "title": "Make exactly one",
+    "beats": [
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "3/4 × 4/3 = 1"
+        },
+        "say": "My {items} found a pair of numbers. Three quarters times four thirds makes exactly one.",
+        "seconds": 7
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "1 ÷ 3/4 = 4/3",
+          "sub": "turn the fraction over"
+        },
+        "say": "Four thirds is the reciprocal of three quarters. A reciprocal is the number you multiply by to make one.",
+        "seconds": 8
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "5 = 5/1 → 1/5"
+        },
+        "say": "A whole number is a fraction over one. So the reciprocal of five is one fifth.",
+        "seconds": 7
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "2 1/3"
+        },
+        "say": "Now two and one third. I turn over the fraction part: two and three over one, which is five! What is the reciprocal of two and one third?",
+        "seconds": 9,
+        "yourTurn": {
+          "widget": {
+            "type": "exact-entry",
+            "format": "mixed",
+            "mixed": "either",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                "1 ÷",
+                "2 1/3",
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": {
+            "n": 3,
+            "d": 7
+          },
+          "diagnose": [
+            {
+              "response": {
+                "n": 5,
+                "d": 1
+              },
+              "key": "flipped_fraction_part_only"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Two and one third is seven thirds. Turned over, that is three sevenths.",
+            "flipped_fraction_part_only": "That's what I did! But five times two and one third isn't one. Write seven thirds first, then turn it over: three sevenths.",
+            "other": "Two and one third is seven thirds. Turn it over: three sevenths."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "2/9"
+        },
+        "say": "Your turn. What is the reciprocal of two ninths?",
+        "seconds": 6,
+        "yourTurn": {
+          "widget": {
+            "type": "exact-entry",
+            "format": "mixed",
+            "mixed": "either",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                "1 ÷",
+                "2/9",
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": {
+            "n": 9,
+            "d": 2
+          },
+          "react": {
+            "correct": "Yes! Nine halves, or four and a half. Two ninths times nine halves is one.",
+            "other": "Turn two ninths over: nine over two. That is nine halves, or four and a half."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "f5-k4-reteach",
+    "title": "How many fit in one?",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "fraction",
+            "shape": "bar",
+            "parts": 4,
+            "shaded": 3
+          },
+          "caption": "1 ÷ 3/4"
+        },
+        "say": "How many three quarters fit into one whole? One, and one third of another one.",
+        "seconds": 7
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "1 ÷ 3/4 = 1 1/3"
+        },
+        "say": "One and one third is four thirds. That is the reciprocal of three quarters.",
+        "seconds": 6
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "ORDS": "['', 'whole', 'half', 'third', 'quarter', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth', 'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth', 'seventeenth', 'eighteenth', 'nineteenth']",
+          "TENW": "['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety']",
+          "TENO": "['', '', 'twentieth', 'thirtieth', 'fortieth', 'fiftieth', 'sixtieth', 'seventieth', 'eightieth', 'ninetieth']",
+          "ONEO": "['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth']",
+          "kind": {
+            "choose": [
+              "whole",
+              "frac",
+              "mixed"
+            ]
+          },
+          "b": {
+            "int": [
+              3,
+              9
+            ]
+          },
+          "ra": {
+            "int": [
+              0,
+              999
+            ]
+          },
+          "a": "2 + floor(ra * (b - 2) / 1000)",
+          "w": {
+            "int": [
+              1,
+              3
+            ]
+          },
+          "nw": {
+            "int": [
+              2,
+              12
+            ]
+          },
+          "XN": "kind == 'whole' ? nw : (kind == 'frac' ? a : w * b + a)",
+          "XD": "kind == 'whole' ? 1 : b",
+          "xs": "kind == 'whole' ? str(nw) : (kind == 'frac' ? a + '/' + b : w + ' ' + a + '/' + b)",
+          "xw": "kind == 'whole' ? words(nw) : (kind == 'frac' ? (words(a) + ' ' + ((a) == 1 ? ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) : ((b) == 2 ? 'halves' : ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) + 's'))) : ((w) == 0 ? (words(a) + ' ' + ((a) == 1 ? ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) : ((b) == 2 ? 'halves' : ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) + 's'))) : ((a) == 0 ? words(w) : words(w) + ' and ' + ((a) == 1 ? (((b) == 8 || (b) == 11 || (b) == 18) ? 'an ' : 'a ') + ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) : (words(a) + ' ' + ((a) == 1 ? ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) : ((b) == 2 ? 'halves' : ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) + 's')))))))",
+          "an": "simplest(XD, XN).n",
+          "ad": "simplest(XD, XN).d",
+          "ffN": "w * a + b",
+          "ffOK": "kind == 'mixed' && !((ffN) * (XN) == (XD) * (a))"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "whole",
+                "frac"
+              ]
+            },
+            "b": {
+              "int": [
+                3,
+                5
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "mixed",
+                "mixed",
+                "frac"
+              ]
+            }
+          }
+        },
+        "where": [
+          "gcd(a, b) == 1"
+        ],
+        "rep": "symbols",
+        "prompt": "What is the reciprocal of {xs}?",
+        "say": "What is the reciprocal of {xw}?",
+        "widget": {
+          "type": "exact-entry",
+          "format": "mixed",
+          "mixed": "either",
+          "show": "{{kind: 'equation', parts: ['1 ÷', xs, '=', null]}}"
+        },
+        "answer": "mixed(XD, XN)",
+        "answerText": "{((floor((an) / (ad))) == 0 ? (words(((an) % (ad))) + ' ' + ((((an) % (ad))) == 1 ? ((ad) < 20 ? at(ORDS, ad) : ((ad) % 10 == 0 ? at(TENO, floor((ad) / 10)) : at(TENW, floor((ad) / 10)) + '-' + at(ONEO, (ad) % 10))) : ((ad) == 2 ? 'halves' : ((ad) < 20 ? at(ORDS, ad) : ((ad) % 10 == 0 ? at(TENO, floor((ad) / 10)) : at(TENW, floor((ad) / 10)) + '-' + at(ONEO, (ad) % 10))) + 's'))) : ((((an) % (ad))) == 0 ? words(floor((an) / (ad))) : words(floor((an) / (ad))) + ' and ' + ((((an) % (ad))) == 1 ? (((ad) == 8 || (ad) == 11 || (ad) == 18) ? 'an ' : 'a ') + ((ad) < 20 ? at(ORDS, ad) : ((ad) % 10 == 0 ? at(TENO, floor((ad) / 10)) : at(TENW, floor((ad) / 10)) + '-' + at(ONEO, (ad) % 10))) : (words(((an) % (ad))) + ' ' + ((((an) % (ad))) == 1 ? ((ad) < 20 ? at(ORDS, ad) : ((ad) % 10 == 0 ? at(TENO, floor((ad) / 10)) : at(TENW, floor((ad) / 10)) + '-' + at(ONEO, (ad) % 10))) : ((ad) == 2 ? 'halves' : ((ad) < 20 ? at(ORDS, ad) : ((ad) % 10 == 0 ? at(TENO, floor((ad) / 10)) : at(TENW, floor((ad) / 10)) + '-' + at(ONEO, (ad) % 10))) + 's'))))))}",
+        "explain": "{kind == 'whole' ? upper(slice(words(nw), 0, 1)) + slice(words(nw), 1) + ' is ' + words(nw) + ' over one. Turned over, that is ' + ((floor((an) / (ad))) == 0 ? (words(((an) % (ad))) + ' ' + ((((an) % (ad))) == 1 ? ((ad) < 20 ? at(ORDS, ad) : ((ad) % 10 == 0 ? at(TENO, floor((ad) / 10)) : at(TENW, floor((ad) / 10)) + '-' + at(ONEO, (ad) % 10))) : ((ad) == 2 ? 'halves' : ((ad) < 20 ? at(ORDS, ad) : ((ad) % 10 == 0 ? at(TENO, floor((ad) / 10)) : at(TENW, floor((ad) / 10)) + '-' + at(ONEO, (ad) % 10))) + 's'))) : ((((an) % (ad))) == 0 ? words(floor((an) / (ad))) : words(floor((an) / (ad))) + ' and ' + ((((an) % (ad))) == 1 ? (((ad) == 8 || (ad) == 11 || (ad) == 18) ? 'an ' : 'a ') + ((ad) < 20 ? at(ORDS, ad) : ((ad) % 10 == 0 ? at(TENO, floor((ad) / 10)) : at(TENW, floor((ad) / 10)) + '-' + at(ONEO, (ad) % 10))) : (words(((an) % (ad))) + ' ' + ((((an) % (ad))) == 1 ? ((ad) < 20 ? at(ORDS, ad) : ((ad) % 10 == 0 ? at(TENO, floor((ad) / 10)) : at(TENW, floor((ad) / 10)) + '-' + at(ONEO, (ad) % 10))) : ((ad) == 2 ? 'halves' : ((ad) < 20 ? at(ORDS, ad) : ((ad) % 10 == 0 ? at(TENO, floor((ad) / 10)) : at(TENW, floor((ad) / 10)) + '-' + at(ONEO, (ad) % 10))) + 's')))))) + '.' : (kind == 'mixed' ? upper(slice(((w) == 0 ? (words(a) + ' ' + ((a) == 1 ? ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) : ((b) == 2 ? 'halves' : ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) + 's'))) : ((a) == 0 ? words(w) : words(w) + ' and ' + ((a) == 1 ? (((b) == 8 || (b) == 11 || (b) == 18) ? 'an ' : 'a ') + ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) : (words(a) + ' ' + ((a) == 1 ? ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) : ((b) == 2 ? 'halves' : ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) + 's')))))), 0, 1)) + slice(((w) == 0 ? (words(a) + ' ' + ((a) == 1 ? ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) : ((b) == 2 ? 'halves' : ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) + 's'))) : ((a) == 0 ? words(w) : words(w) + ' and ' + ((a) == 1 ? (((b) == 8 || (b) == 11 || (b) == 18) ? 'an ' : 'a ') + ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) : (words(a) + ' ' + ((a) == 1 ? ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) : ((b) == 2 ? 'halves' : ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) + 's')))))), 1) + ' is ' + (words(XN) + ' ' + ((XN) == 1 ? ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) : ((b) == 2 ? 'halves' : ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) + 's'))) + '. Turned over, that is ' + words(XD) + ' over ' + words(XN) + '.' : 'Turn the fraction over: ' + words(XD) + ' over ' + words(XN) + ', which is ' + ((floor((an) / (ad))) == 0 ? (words(((an) % (ad))) + ' ' + ((((an) % (ad))) == 1 ? ((ad) < 20 ? at(ORDS, ad) : ((ad) % 10 == 0 ? at(TENO, floor((ad) / 10)) : at(TENW, floor((ad) / 10)) + '-' + at(ONEO, (ad) % 10))) : ((ad) == 2 ? 'halves' : ((ad) < 20 ? at(ORDS, ad) : ((ad) % 10 == 0 ? at(TENO, floor((ad) / 10)) : at(TENW, floor((ad) / 10)) + '-' + at(ONEO, (ad) % 10))) + 's'))) : ((((an) % (ad))) == 0 ? words(floor((an) / (ad))) : words(floor((an) / (ad))) + ' and ' + ((((an) % (ad))) == 1 ? (((ad) == 8 || (ad) == 11 || (ad) == 18) ? 'an ' : 'a ') + ((ad) < 20 ? at(ORDS, ad) : ((ad) % 10 == 0 ? at(TENO, floor((ad) / 10)) : at(TENW, floor((ad) / 10)) + '-' + at(ONEO, (ad) % 10))) : (words(((an) % (ad))) + ' ' + ((((an) % (ad))) == 1 ? ((ad) < 20 ? at(ORDS, ad) : ((ad) % 10 == 0 ? at(TENO, floor((ad) / 10)) : at(TENW, floor((ad) / 10)) + '-' + at(ONEO, (ad) % 10))) : ((ad) == 2 ? 'halves' : ((ad) < 20 ? at(ORDS, ad) : ((ad) % 10 == 0 ? at(TENO, floor((ad) / 10)) : at(TENW, floor((ad) / 10)) + '-' + at(ONEO, (ad) % 10))) + 's')))))) + '.')}",
+        "misconceptions": [
+          {
+            "id": "flipped_fraction_part_only",
+            "when": "ffOK && toFrac(response).n * (a) == toFrac(response).d * (ffN)",
+            "example": "ffOK ? frac(ffN, a) : answer"
+          }
+        ],
+        "band3Trap": {
+          "reason": "a mixed number must become an improper fraction first",
+          "when": "kind == 'mixed'",
+          "rules": [
+            "flipped_fraction_part_only"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "ORDS": "['', 'whole', 'half', 'third', 'quarter', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth', 'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth', 'seventeenth', 'eighteenth', 'nineteenth']",
+          "TENW": "['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety']",
+          "TENO": "['', '', 'twentieth', 'thirtieth', 'fortieth', 'fiftieth', 'sixtieth', 'seventieth', 'eightieth', 'ninetieth']",
+          "ONEO": "['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth']",
+          "kind": {
+            "choose": [
+              "whole",
+              "frac",
+              "mixed"
+            ]
+          },
+          "b": {
+            "int": [
+              3,
+              9
+            ]
+          },
+          "ra": {
+            "int": [
+              0,
+              999
+            ]
+          },
+          "a": "2 + floor(ra * (b - 2) / 1000)",
+          "w": {
+            "int": [
+              1,
+              3
+            ]
+          },
+          "nw": {
+            "int": [
+              2,
+              12
+            ]
+          },
+          "XN": "kind == 'whole' ? nw : (kind == 'frac' ? a : w * b + a)",
+          "XD": "kind == 'whole' ? 1 : b",
+          "xs": "kind == 'whole' ? str(nw) : (kind == 'frac' ? a + '/' + b : w + ' ' + a + '/' + b)",
+          "xw": "kind == 'whole' ? words(nw) : (kind == 'frac' ? (words(a) + ' ' + ((a) == 1 ? ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) : ((b) == 2 ? 'halves' : ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) + 's'))) : ((w) == 0 ? (words(a) + ' ' + ((a) == 1 ? ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) : ((b) == 2 ? 'halves' : ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) + 's'))) : ((a) == 0 ? words(w) : words(w) + ' and ' + ((a) == 1 ? (((b) == 8 || (b) == 11 || (b) == 18) ? 'an ' : 'a ') + ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) : (words(a) + ' ' + ((a) == 1 ? ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) : ((b) == 2 ? 'halves' : ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) + 's')))))))",
+          "an": "simplest(XD, XN).n",
+          "ad": "simplest(XD, XN).d",
+          "ffN": "w * a + b",
+          "ffOK": "kind == 'mixed' && !((ffN) * (XN) == (XD) * (a))",
+          "CAST": "['Amara', 'Kwame', 'Mei', 'Jun', 'Oliwia', 'Tomasz', 'Siobhan', 'Ciaran', 'Priya', 'Arjun', 'Zainab', 'Yusuf', 'Chloe', 'Harry', 'Ruby', 'Alfie', 'Isla', 'Noah', 'Grace', 'Kofi', 'Ana', 'Mateo', 'Ffion', 'Rhys']",
+          "who": {
+            "int": [
+              0,
+              23
+            ]
+          },
+          "nm": "at(CAST, who)"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "whole",
+                "frac"
+              ]
+            },
+            "b": {
+              "int": [
+                3,
+                5
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "mixed",
+                "mixed",
+                "frac"
+              ]
+            }
+          }
+        },
+        "where": [
+          "gcd(a, b) == 1"
+        ],
+        "rep": "text-passage",
+        "prompt": "{nm} multiplies {xs} by a number and gets exactly 1. What is the number?",
+        "say": "{nm} multiplies {xw} by a number and gets exactly one. What is the number?",
+        "widget": {
+          "type": "exact-entry",
+          "format": "mixed",
+          "mixed": "either"
+        },
+        "answer": "mixed(XD, XN)",
+        "answerText": "{((floor((an) / (ad))) == 0 ? (words(((an) % (ad))) + ' ' + ((((an) % (ad))) == 1 ? ((ad) < 20 ? at(ORDS, ad) : ((ad) % 10 == 0 ? at(TENO, floor((ad) / 10)) : at(TENW, floor((ad) / 10)) + '-' + at(ONEO, (ad) % 10))) : ((ad) == 2 ? 'halves' : ((ad) < 20 ? at(ORDS, ad) : ((ad) % 10 == 0 ? at(TENO, floor((ad) / 10)) : at(TENW, floor((ad) / 10)) + '-' + at(ONEO, (ad) % 10))) + 's'))) : ((((an) % (ad))) == 0 ? words(floor((an) / (ad))) : words(floor((an) / (ad))) + ' and ' + ((((an) % (ad))) == 1 ? (((ad) == 8 || (ad) == 11 || (ad) == 18) ? 'an ' : 'a ') + ((ad) < 20 ? at(ORDS, ad) : ((ad) % 10 == 0 ? at(TENO, floor((ad) / 10)) : at(TENW, floor((ad) / 10)) + '-' + at(ONEO, (ad) % 10))) : (words(((an) % (ad))) + ' ' + ((((an) % (ad))) == 1 ? ((ad) < 20 ? at(ORDS, ad) : ((ad) % 10 == 0 ? at(TENO, floor((ad) / 10)) : at(TENW, floor((ad) / 10)) + '-' + at(ONEO, (ad) % 10))) : ((ad) == 2 ? 'halves' : ((ad) < 20 ? at(ORDS, ad) : ((ad) % 10 == 0 ? at(TENO, floor((ad) / 10)) : at(TENW, floor((ad) / 10)) + '-' + at(ONEO, (ad) % 10))) + 's'))))))}",
+        "explain": "{'The number is the reciprocal. ' + (kind == 'whole' ? upper(slice(words(nw), 0, 1)) + slice(words(nw), 1) + ' is ' + words(nw) + ' over one. Turned over, that is ' + ((floor((an) / (ad))) == 0 ? (words(((an) % (ad))) + ' ' + ((((an) % (ad))) == 1 ? ((ad) < 20 ? at(ORDS, ad) : ((ad) % 10 == 0 ? at(TENO, floor((ad) / 10)) : at(TENW, floor((ad) / 10)) + '-' + at(ONEO, (ad) % 10))) : ((ad) == 2 ? 'halves' : ((ad) < 20 ? at(ORDS, ad) : ((ad) % 10 == 0 ? at(TENO, floor((ad) / 10)) : at(TENW, floor((ad) / 10)) + '-' + at(ONEO, (ad) % 10))) + 's'))) : ((((an) % (ad))) == 0 ? words(floor((an) / (ad))) : words(floor((an) / (ad))) + ' and ' + ((((an) % (ad))) == 1 ? (((ad) == 8 || (ad) == 11 || (ad) == 18) ? 'an ' : 'a ') + ((ad) < 20 ? at(ORDS, ad) : ((ad) % 10 == 0 ? at(TENO, floor((ad) / 10)) : at(TENW, floor((ad) / 10)) + '-' + at(ONEO, (ad) % 10))) : (words(((an) % (ad))) + ' ' + ((((an) % (ad))) == 1 ? ((ad) < 20 ? at(ORDS, ad) : ((ad) % 10 == 0 ? at(TENO, floor((ad) / 10)) : at(TENW, floor((ad) / 10)) + '-' + at(ONEO, (ad) % 10))) : ((ad) == 2 ? 'halves' : ((ad) < 20 ? at(ORDS, ad) : ((ad) % 10 == 0 ? at(TENO, floor((ad) / 10)) : at(TENW, floor((ad) / 10)) + '-' + at(ONEO, (ad) % 10))) + 's')))))) + '.' : (kind == 'mixed' ? upper(slice(((w) == 0 ? (words(a) + ' ' + ((a) == 1 ? ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) : ((b) == 2 ? 'halves' : ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) + 's'))) : ((a) == 0 ? words(w) : words(w) + ' and ' + ((a) == 1 ? (((b) == 8 || (b) == 11 || (b) == 18) ? 'an ' : 'a ') + ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) : (words(a) + ' ' + ((a) == 1 ? ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) : ((b) == 2 ? 'halves' : ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) + 's')))))), 0, 1)) + slice(((w) == 0 ? (words(a) + ' ' + ((a) == 1 ? ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) : ((b) == 2 ? 'halves' : ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) + 's'))) : ((a) == 0 ? words(w) : words(w) + ' and ' + ((a) == 1 ? (((b) == 8 || (b) == 11 || (b) == 18) ? 'an ' : 'a ') + ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) : (words(a) + ' ' + ((a) == 1 ? ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) : ((b) == 2 ? 'halves' : ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) + 's')))))), 1) + ' is ' + (words(XN) + ' ' + ((XN) == 1 ? ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) : ((b) == 2 ? 'halves' : ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) + 's'))) + '. Turned over, that is ' + words(XD) + ' over ' + words(XN) + '.' : 'Turn the fraction over: ' + words(XD) + ' over ' + words(XN) + ', which is ' + ((floor((an) / (ad))) == 0 ? (words(((an) % (ad))) + ' ' + ((((an) % (ad))) == 1 ? ((ad) < 20 ? at(ORDS, ad) : ((ad) % 10 == 0 ? at(TENO, floor((ad) / 10)) : at(TENW, floor((ad) / 10)) + '-' + at(ONEO, (ad) % 10))) : ((ad) == 2 ? 'halves' : ((ad) < 20 ? at(ORDS, ad) : ((ad) % 10 == 0 ? at(TENO, floor((ad) / 10)) : at(TENW, floor((ad) / 10)) + '-' + at(ONEO, (ad) % 10))) + 's'))) : ((((an) % (ad))) == 0 ? words(floor((an) / (ad))) : words(floor((an) / (ad))) + ' and ' + ((((an) % (ad))) == 1 ? (((ad) == 8 || (ad) == 11 || (ad) == 18) ? 'an ' : 'a ') + ((ad) < 20 ? at(ORDS, ad) : ((ad) % 10 == 0 ? at(TENO, floor((ad) / 10)) : at(TENW, floor((ad) / 10)) + '-' + at(ONEO, (ad) % 10))) : (words(((an) % (ad))) + ' ' + ((((an) % (ad))) == 1 ? ((ad) < 20 ? at(ORDS, ad) : ((ad) % 10 == 0 ? at(TENO, floor((ad) / 10)) : at(TENW, floor((ad) / 10)) + '-' + at(ONEO, (ad) % 10))) : ((ad) == 2 ? 'halves' : ((ad) < 20 ? at(ORDS, ad) : ((ad) % 10 == 0 ? at(TENO, floor((ad) / 10)) : at(TENW, floor((ad) / 10)) + '-' + at(ONEO, (ad) % 10))) + 's')))))) + '.'))}",
+        "misconceptions": [
+          {
+            "id": "flipped_fraction_part_only",
+            "when": "ffOK && toFrac(response).n * (a) == toFrac(response).d * (ffN)",
+            "example": "ffOK ? frac(ffN, a) : answer"
+          }
+        ],
+        "band3Trap": {
+          "reason": "a mixed number must become an improper fraction first",
+          "when": "kind == 'mixed'",
+          "rules": [
+            "flipped_fraction_part_only"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "band": 1,
+      "params": {
+        "vars": {
+          "ORDS": "['', 'whole', 'half', 'third', 'quarter', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth', 'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth', 'seventeenth', 'eighteenth', 'nineteenth']",
+          "TENW": "['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety']",
+          "TENO": "['', '', 'twentieth', 'thirtieth', 'fortieth', 'fiftieth', 'sixtieth', 'seventieth', 'eightieth', 'ninetieth']",
+          "ONEO": "['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth']",
+          "b": {
+            "int": [
+              2,
+              12
+            ]
+          }
+        },
+        "rep": "symbols",
+        "prompt": "What is the reciprocal of 1/{b}?",
+        "say": "What is the reciprocal of one {((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10)))}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "equation",
+            "parts": [
+              "1/{b}",
+              "×",
+              null,
+              "=",
+              "1"
+            ]
+          }
+        },
+        "answer": "b",
+        "answerText": "{words(b)}",
+        "explain": "{'One ' + ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) + ' turned over is ' + words(b) + ' over one, which is ' + words(b) + '. One ' + ((b) < 20 ? at(ORDS, b) : ((b) % 10 == 0 ? at(TENO, floor((b) / 10)) : at(TENW, floor((b) / 10)) + '-' + at(ONEO, (b) % 10))) + ' times ' + words(b) + ' is one.'}"
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "flipped_fraction_part_only",
+      "description": "Finds the reciprocal of a mixed number by flipping only the fraction part (2 1/3 → 2 3/1, or 3), instead of writing it as an improper fraction first",
+      "reaction": "Write the mixed number as an improper fraction first, then turn that fraction over. It's {answer}.",
+      "hint": "How many thirds are in the whole mixed number?"
+    }
+  ]
+}

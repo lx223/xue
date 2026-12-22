@@ -1,0 +1,408 @@
+{
+  "unit": "MA.Y1.MD.1.k3",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y1 batch D",
+  "sources": [
+    "NC Y1 maths statutory text (OGL): solve one-step problems involving multiplication and division, by calculating the answer using concrete objects, pictorial representations and arrays with the support of the teacher",
+    "KP description MA.Y1.MD.1.k3"
+  ],
+  "meta": {
+    "title": "Add the rows of an array"
+  },
+  "intro": "Today: read an array row by row, and write it as adding.",
+  "win": "You can add the rows of an array, {name}!",
+  "parentTip": "line up 12 buttons in 3 rows of 4. Count one row, then add the rows: 4 add 4 add 4 is 12.",
+  "episode": {
+    "id": "md1-k3-main",
+    "title": "Rows of equal size",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 12,
+            "groups": 3
+          },
+          "caption": "12 in 3 equal groups"
+        },
+        "seconds": 5,
+        "say": "I have 12 {items} in 3 equal groups."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "array",
+            "rows": 3,
+            "cols": 4
+          },
+          "caption": "an array"
+        },
+        "seconds": 5,
+        "say": "Let's put each group in a row. Rows go across. This is an array."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "4 + 4 + 4 = 12",
+          "sub": "3 rows of 4"
+        },
+        "seconds": 5,
+        "say": "Each row has 4. 4 add 4 add 4 makes 12."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "array",
+            "rows": 4,
+            "cols": 3
+          },
+          "caption": "4 rows, 3 in each"
+        },
+        "seconds": 6,
+        "say": "4 rows of 3. I add 4 and 3. That makes 7! Right, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "array",
+              "rows": 4,
+              "cols": 3
+            },
+            "options": [
+              {
+                "label": "3 + 3 + 3 + 3 = 12",
+                "value": "right"
+              },
+              {
+                "label": "4 + 3 = 7",
+                "value": "add"
+              },
+              {
+                "label": "3 + 3 + 3 = 9",
+                "value": "short"
+              }
+            ]
+          },
+          "answer": "right",
+          "diagnose": [
+            {
+              "response": "add",
+              "key": "added"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 4 rows, with 3 in each. 3 add 3 add 3 add 3 makes 12.",
+            "added": "That's what I did! But there are 4 rows of 3. Add 3 for each row: 12.",
+            "other": "Count the rows: 4. Add 3 for each row. That makes 12."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "array",
+            "rows": 2,
+            "cols": 5
+          }
+        },
+        "seconds": 5,
+        "say": "Your turn. Fill in the gaps for this array.",
+        "yourTurn": {
+          "widget": {
+            "type": "fill-blanks",
+            "show": {
+              "kind": "array",
+              "rows": 2,
+              "cols": 5
+            },
+            "text": "{0} rows of {1} make {2}",
+            "blanks": [
+              {
+                "input": "number"
+              },
+              {
+                "input": "number"
+              },
+              {
+                "input": "number"
+              }
+            ]
+          },
+          "answer": [
+            2,
+            5,
+            10
+          ],
+          "diagnose": [
+            {
+              "response": [
+                5,
+                2,
+                10
+              ],
+              "key": "groups_and_size_swapped"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 2 rows of 5 make 10. 5 add 5 is 10.",
+            "groups_and_size_swapped": "Rows go across. There are 2 rows, with 5 in each row.",
+            "other": "Count the rows going across: 2. Each row has 5. That makes 10."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "md1-k3-reteach",
+    "title": "Rows as jumps",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 15,
+          "start": 0,
+          "jumps": [
+            5,
+            5,
+            5
+          ],
+          "labelEvery": 5
+        },
+        "seconds": 6,
+        "say": "3 rows of 5 is like 3 jumps of 5. 5, 10, 15."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "15 altogether",
+          "sub": "3 rows of 5"
+        },
+        "seconds": 5,
+        "say": "Each jump is one row. 3 rows of 5 make 15."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "ri": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "ci": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "c": "2 + ci % 4",
+          "r": "2 + ri % 3",
+          "p": "r * c"
+        },
+        "where": [
+          "p <= (band == 3 ? 30 : 20)"
+        ],
+        "bands": {
+          "1": {
+            "r": "2 + ri % 2",
+            "c": "2 + ci % 2"
+          },
+          "3": {
+            "c": "at([5, 10], ci % 2)",
+            "r": "c == 5 ? 3 + ri % 4 : 2 + ri % 2"
+          }
+        },
+        "rep": "array",
+        "prompt": "Fill in the gaps for the array.",
+        "say": "How many rows? How many in each row? How many altogether?",
+        "widget": {
+          "type": "fill-blanks",
+          "show": {
+            "kind": "array",
+            "rows": "{r}",
+            "cols": "{c}"
+          },
+          "text": "{{0}} rows of {{1}} make {{2}}",
+          "blanks": [
+            {
+              "input": "number"
+            },
+            {
+              "input": "number"
+            },
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[r, c, p]",
+        "answerText": "{r} rows of {c} make {p}",
+        "explain": "Rows go across. There are {r} rows, with {c} in each row. {r} rows of {c} make {p}.",
+        "misconceptions": [
+          {
+            "id": "groups_and_size_swapped",
+            "when": "r != c && response == [c, r, p]",
+            "example": "r != c ? [c, r, p] : answer"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "ri": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "ci": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "c": "2 + ci % 4",
+          "r": "2 + ri % 3",
+          "p": "r * c"
+        },
+        "bands": {
+          "1": {
+            "r": "2 + ri % 2",
+            "c": "2 + ci % 2"
+          },
+          "3": {
+            "c": "at([5, 10], ci % 2)",
+            "r": "c == 5 ? 3 + ri % 3 : 2 + ri % 2"
+          }
+        },
+        "rep": "symbols",
+        "prompt": "Add the rows. Write the number sentence.",
+        "say": "Add one row at a time. Write the number sentence.",
+        "widget": {
+          "type": "equation-entry",
+          "show": {
+            "kind": "array",
+            "rows": "{r}",
+            "cols": "{c}"
+          },
+          "keys": [
+            "+",
+            "="
+          ]
+        },
+        "answer": "join(repeat(str(c), r), ' + ') + ' = ' + p",
+        "check": {
+          "kind": "equation",
+          "operation": "+"
+        },
+        "answerText": "{join(repeat(str(c), r), ' add ')} makes {p}",
+        "explain": "There are {r} rows of {c}. So {join(repeat(str(c), r), ' + ') + ' = ' + p}.",
+        "misconceptions": [
+          {
+            "id": "groups_and_size_swapped",
+            "when": "r != c && (join(filter(map(range(0, len(response) - 1), slice(response, it, it + 1)), it != ' '), '') == join(repeat(str(r), c), '+') + '=' + p || join(filter(map(range(0, len(response) - 1), slice(response, it, it + 1)), it != ' '), '') == p + '=' + join(repeat(str(r), c), '+'))",
+            "example": "r != c ? join(repeat(str(r), c), ' + ') + ' = ' + p : answer"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "ri": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "ci": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "c": "2 + ci % 4",
+          "r": "2 + ri % 3",
+          "p": "r * c",
+          "k": "r > 2 && !(r == 3 && c == 3) ? r - 1 : r + 1"
+        },
+        "where": [
+          "r + c != p",
+          "p <= (band == 3 ? 30 : 20)"
+        ],
+        "bands": {
+          "1": {
+            "r": "2 + ri % 2",
+            "c": "2 + ci % 2"
+          },
+          "3": {
+            "c": "at([5, 10], ci % 2)",
+            "r": "c == 5 ? 3 + ri % 4 : 2 + ri % 2"
+          }
+        },
+        "rep": "array",
+        "prompt": "Which adding sentence matches the rows?",
+        "say": "Which adding sentence matches the rows of this array?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "array",
+            "rows": "{r}",
+            "cols": "{c}"
+          },
+          "options": [
+            {
+              "label": "{join(repeat(str(c), r), ' + ') + ' = ' + p}",
+              "value": "right"
+            },
+            {
+              "label": "{r + ' + ' + c + ' = ' + (r + c)}",
+              "value": "add"
+            },
+            {
+              "label": "{join(repeat(str(c), k), ' + ') + ' = ' + (k * c)}",
+              "value": "rows"
+            }
+          ]
+        },
+        "answer": "'right'",
+        "answerText": "{join(repeat(str(c), r), ' add ')} makes {p}",
+        "explain": "There are {r} rows, with {c} in each row. So {join(repeat(str(c), r), ' + ') + ' = ' + p}.",
+        "misconceptions": [
+          {
+            "id": "added",
+            "when": "response == 'add'",
+            "example": "'add'"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "added",
+      "description": "Adds the number of rows and the number in each row (4 rows of 3 written as 4 + 3 = 7)",
+      "reaction": "That adds the two numbers once. Add one row at a time: {answer}.",
+      "hint": "How many are in one row? Add that number for every row."
+    },
+    {
+      "id": "groups_and_size_swapped",
+      "description": "Reads the columns as the rows (calls 2 rows of 5 \"5 rows of 2\", or writes 4 + 4 + 4 + 4 + 4 for 4 rows of 5 when asked to add the rows)",
+      "reaction": "That reads down the columns. Rows go across: {answer}.",
+      "hint": "Count the rows going across. How many are in one row?"
+    }
+  ]
+}

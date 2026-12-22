@@ -1,0 +1,436 @@
+{
+  "unit": "MA.Y2.EXT.2.k1",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch A; review-lint clean-up 2026-12-15",
+  "sources": [
+    "Map objective MA.Y2.EXT.2 (extension, Y3 NC content): counting in hundreds",
+    "KP description MA.Y2.EXT.2.k1"
+  ],
+  "meta": {
+    "title": "Jumps of a hundred"
+  },
+  "intro": "Today: count up and down in hundreds. Big jumps!",
+  "win": "You can count in hundreds, {name}, up and down. Only the hundreds digit changes!",
+  "parentTip": "pretend each step on the stairs is worth 100. Start at 250 and climb: 350, 450… then come back down.",
+  "episode": {
+    "id": "ext2-k1-main",
+    "title": "Only the hundreds change",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "hundreds": 2,
+            "tens": 0,
+            "ones": 0
+          },
+          "caption": "200"
+        },
+        "seconds": 5,
+        "say": "One big box holds 100 {items}. I have two boxes: that's 200."
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 1000,
+          "start": 0,
+          "jumps": [
+            100,
+            100,
+            100,
+            100,
+            100
+          ],
+          "step": 100,
+          "labelEvery": 100
+        },
+        "seconds": 7,
+        "say": "Jump in hundreds: 100, 200, 300, 400, 500."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "hundreds": 2,
+            "tens": 4,
+            "ones": 5
+          },
+          "caption": "245"
+        },
+        "seconds": 5,
+        "say": "Now start at 245: 2 hundreds, 4 tens and 5 ones. Add one more hundred."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "245, 345, 445",
+          "sub": "the tens and ones stay the same"
+        },
+        "seconds": 5,
+        "say": "245, 345, 445. The hundreds digit goes up by one. The tens and ones stay put."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "157, 257, 357, ?"
+        },
+        "seconds": 4,
+        "say": "157, 257, 357. Next is 358, one more! What comes after 357, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "157, 257, 357, ?"
+            }
+          },
+          "answer": 457,
+          "diagnose": [
+            {
+              "response": 358,
+              "key": "wrong_step"
+            },
+            {
+              "response": 367,
+              "key": "tens"
+            }
+          ],
+          "react": {
+            "correct": "Yes! One more hundred: 3 hundreds becomes 4 hundreds. 457.",
+            "wrong_step": "That's what I said, but that's a step of one. The step is 100: 457.",
+            "tens": "That adds a ten. The step is a hundred, so the hundreds digit changes: 457.",
+            "other": "The step is 100. Only the hundreds digit changes: 457."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "940, 840, ?, ?"
+        },
+        "seconds": 4,
+        "say": "Your turn. Count back in hundreds: 940, 840, then what?",
+        "yourTurn": {
+          "widget": {
+            "type": "fill-blanks",
+            "show": {
+              "kind": "number_line",
+              "min": 0,
+              "max": 1000,
+              "step": 100,
+              "labelEvery": 100,
+              "marks": [
+                940,
+                840
+              ]
+            },
+            "text": "940, 840, {0}, {1}",
+            "blanks": [
+              {
+                "input": "number"
+              },
+              {
+                "input": "number"
+              }
+            ]
+          },
+          "answer": [
+            740,
+            640
+          ],
+          "diagnose": [
+            {
+              "response": [
+                830,
+                820
+              ],
+              "key": "tens"
+            },
+            {
+              "response": [
+                940,
+                1040
+              ],
+              "key": "wrong_direction"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 740, then 640. The hundreds go down, the 40 stays.",
+            "tens": "Those go down in tens. Take away a hundred each time: 740, 640.",
+            "wrong_direction": "This one goes down. 100 less than 840 is 740, then 640.",
+            "other": "100 less each time: 840, 740, 640."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "ext2-k1-reteach",
+    "title": "Hundreds column",
+    "beats": [
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "hundreds": 3,
+          "tens": 2,
+          "ones": 5,
+          "digits": true,
+          "highlight": "hundreds"
+        },
+        "seconds": 5,
+        "say": "325 is 3 hundreds, 2 tens and 5 ones."
+      },
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "hundreds": 4,
+          "tens": 2,
+          "ones": 5,
+          "digits": true,
+          "highlight": "hundreds"
+        },
+        "seconds": 5,
+        "say": "Add one hundred: 4 hundreds, 2 tens and 5 ones. That's 425."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "325, 425, 525",
+          "sub": "one more hundred each time"
+        },
+        "seconds": 4,
+        "say": "Keep going: 525. Only the hundreds column changes."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "s": {
+            "choose": [
+              1,
+              -1
+            ]
+          },
+          "hu": {
+            "int": [
+              0,
+              5
+            ]
+          },
+          "hd": {
+            "int": [
+              4,
+              9
+            ]
+          },
+          "tt": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "oo": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "h": "s > 0 ? hu : hd",
+          "a": "100 * h + 10 * tt + oo",
+          "t1": "a + 100 * s",
+          "t2": "a + 200 * s",
+          "t3": "a + 300 * s",
+          "t4": "a + 400 * s"
+        },
+        "bands": {
+          "1": {
+            "s": {
+              "choose": [
+                1
+              ]
+            },
+            "hu": 0,
+            "tt": 0
+          },
+          "3": {
+            "s": {
+              "choose": [
+                -1,
+                -1,
+                1
+              ]
+            },
+            "hd": {
+              "int": [
+                4,
+                5
+              ]
+            },
+            "tt": 0
+          }
+        },
+        "rep": "symbols",
+        "prompt": "Count {s > 0 ? 'on' : 'back'} in hundreds. Fill in the next two.",
+        "say": "{a}, {t1}, {t2}. Count {s > 0 ? 'on' : 'back'} in hundreds. What are the next two numbers?",
+        "widget": {
+          "type": "fill-blanks",
+          "show": {
+            "kind": "none"
+          },
+          "text": "{a}, {t1}, {t2}, {{0}}, {{1}}",
+          "blanks": [
+            {
+              "input": "number"
+            },
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[t3, t4]",
+        "answerText": "{t3}, {t4}",
+        "explain": "100 {s > 0 ? 'more' : 'less'} each time. Only the hundreds digit changes: {t3}, then {t4}."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "s": {
+            "choose": [
+              1,
+              -1
+            ]
+          },
+          "hu": {
+            "int": [
+              0,
+              6
+            ]
+          },
+          "hd": {
+            "int": [
+              3,
+              9
+            ]
+          },
+          "m": {
+            "choose": [
+              0,
+              10,
+              20,
+              30,
+              40,
+              50,
+              60,
+              70,
+              80,
+              90
+            ]
+          },
+          "oo": 0,
+          "h": "s > 0 ? hu : hd",
+          "a": "100 * h + m + oo",
+          "t1": "a + 100 * s",
+          "t2": "a + 200 * s",
+          "t3": "a + 300 * s"
+        },
+        "bands": {
+          "1": {
+            "m": {
+              "choose": [
+                0
+              ]
+            }
+          },
+          "3": {
+            "s": {
+              "choose": [
+                -1,
+                -1,
+                1
+              ]
+            },
+            "hd": {
+              "int": [
+                3,
+                4
+              ]
+            },
+            "hu": {
+              "int": [
+                5,
+                6
+              ]
+            },
+            "oo": {
+              "int": [
+                1,
+                9
+              ]
+            }
+          }
+        },
+        "rep": "number-line",
+        "prompt": "What comes next? {a}, {t1}, {t2}, ?",
+        "say": "{a}, {t1}, {t2}. Count {s > 0 ? 'on' : 'back'} in hundreds. What comes next?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 1000,
+            "step": 100,
+            "labelEvery": 100,
+            "marks": [
+              "{a}",
+              "{t1}",
+              "{t2}"
+            ]
+          },
+          "maxDigits": 4
+        },
+        "answer": "t3",
+        "explain": "The step is 100, going {s > 0 ? 'up' : 'down'}. 100 {s > 0 ? 'more' : 'less'} than {t2} is {t3}.",
+        "misconceptions": [
+          {
+            "id": "wrong_step",
+            "when": "((t2 + s) % 100 != 0 && response == t2 + s) || ((t2 + 10 * s) % 100 != 0 && response == t2 + 10 * s)",
+            "example": "(t2 + 10 * s) % 100 != 0 ? t2 + 10 * s : ((t2 + s) % 100 != 0 ? t2 + s : t3)"
+          },
+          {
+            "id": "wrong_direction",
+            "when": "response == t1",
+            "example": "t1",
+            "overlapOk": "the number before is shown by definition; counting the wrong way is the misconception"
+          }
+        ],
+        "band3Trap": {
+          "reason": "mostly counting back, with a ones digit, landing below 200 (counting on lands at 800 or more)",
+          "when": "oo > 0 && (s < 0 ? t3 < 200 : t3 >= 800)"
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "wrong_step",
+      "description": "Steps by one or ten instead of a hundred (357 → 358 or 367)",
+      "reaction": "That changes the ones or tens. A hundred step changes the hundreds digit: {answer}.",
+      "hint": "Which digit changes when you add a hundred?"
+    },
+    {
+      "id": "wrong_direction",
+      "description": "Continues the pattern the wrong way (840, 740 → 840)",
+      "reaction": "Check which way it goes: up or down? It's {answer}.",
+      "hint": "Is each number bigger or smaller than the one before?"
+    }
+  ]
+}

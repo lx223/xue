@@ -1,0 +1,157 @@
+{
+  "unit": "MA.Y2.AS.1.k10",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch B; review-lint clean-up 2026-12-15",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): solve problems with addition and subtraction, applying their increasing knowledge of mental and written methods",
+    "KP description MA.Y2.AS.1.k10"
+  ],
+  "meta": { "title": "Back to ten first" },
+  "intro": "Today: subtract by going back to 10 first.",
+  "win": "Back to ten, then take the rest. You can bridge back through ten, {name}!",
+  "parentTip": "draw a ten frame (2 rows of 5 boxes) and fill it with 10 pasta pieces, with 4 more beside it: 14. Take away 6 by removing the 4 first, then 2 from the frame.",
+  "episode": {
+    "id": "as1-k10-main",
+    "title": "Empty the extras",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "ten_frame", "filled": 13, "frames": 2 }, "caption": "13" },
+        "seconds": 5,
+        "say": "13 {items}: a full ten and 3 more. I need to take away 5."
+      },
+      {
+        "scene": "PartWhole",
+        "props": { "whole": 5, "parts": [3, 2], "split": true },
+        "seconds": 6,
+        "say": "Split the 5 into 3 and 2. Take away the 3 first. That gets us back to 10."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "ten_frame", "filled": 8 }, "caption": "10 take away 2" },
+        "seconds": 5,
+        "say": "Then take the other 2 from the full ten. 8 are left."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "13 − 5 = 8", "sub": "13 − 3 − 2" },
+        "seconds": 5,
+        "say": "So 13 − 5 is 13 − 3 − 2, which is 8. Back to ten first, then take the rest."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "14 − 6 = ?" },
+        "seconds": 6,
+        "say": "14 − 6. I take away 4 to get to 10. Then I take away the 6: 4! What is 14 take away 6, {name}?",
+        "yourTurn": {
+          "widget": { "type": "number-entry", "show": { "kind": "equation", "parts": [14, "−", 6, "=", null] } },
+          "answer": 8,
+          "diagnose": [
+            { "response": 4, "key": "bridge_whole_again" },
+            { "response": 12, "key": "smaller_from_larger" }
+          ],
+          "react": {
+            "correct": "Yes, 8! 4 of the 6 were already gone. Only 2 more to take: 10 − 2 = 8.",
+            "bridge_whole_again": "That's what I did! But 4 of the 6 already went. Only 2 are left to take: 10 − 2 = 8.",
+            "smaller_from_larger": "6 − 4 swaps the ones round. We're taking 6 from 14: back to 10 is 4, then 2 more: 8.",
+            "other": "Split 6 into 4 and 2. 14 − 4 = 10, then 10 − 2 = 8."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "ten_frame", "filled": 12, "frames": 2 }, "caption": "12 − 5" },
+        "seconds": 5,
+        "say": "Your turn. 12 − 5. Take 2 to get back to 10. How much more do we take?",
+        "yourTurn": {
+          "widget": { "type": "fill-blanks", "show": { "kind": "ten_frame", "filled": 12, "frames": 2 }, "text": "12 − 5 = 12 − 2 − {0} = {1}", "blanks": [{ "input": "number" }, { "input": "number" }] },
+          "answer": [3, 7],
+          "diagnose": [{ "response": [5, 5], "key": "bridge_whole_again" }],
+          "react": {
+            "correct": "Yes! 5 is 2 and 3. 12 − 2 = 10, then 10 − 3 = 7.",
+            "bridge_whole_again": "The 2 came out of the 5, so only 3 are left to take: 10 − 3 = 7.",
+            "other": "Split the 5 into 2 and 3. 12 − 2 = 10, and 10 − 3 = 7."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as1-k10-reteach",
+    "title": "Stop at ten",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": { "min": 0, "max": 20, "start": 13, "jumps": [-3, -2], "labelEvery": 2 },
+        "seconds": 7,
+        "say": "Start at 13. Jump back 3 and stop on 10. Then jump back the 2 that are left: 8."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "13 − 5 = 8", "sub": "13 − 3 = 10, 10 − 2 = 8" },
+        "seconds": 5,
+        "say": "Stopping at 10 makes it easy. 13 − 5 = 8."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": { "o": { "int": [1, 3] }, "s": { "int": [4, 6] }, "a": { "int": [11, 18] }, "b": { "int": [3, 9] } },
+        "bands": { "1": { "a": { "int": [11, 14] }, "b": { "int": [3, 6] } }, "3": { "a": "10 + o", "b": "o + s" } },
+        "band3Trap": { "reason": "only a few ones to take first, so the second step takes 4 to 6 from the ten (12 − 8 = 12 − 2 − 6)", "when": "ones(a) <= 3 && b - ones(a) >= 4", "rules": ["bridge_whole_again"] },
+        "where": ["ones(a) < b"],
+        "rep": "ten-frame",
+        "prompt": "{a} − {b} = ?",
+        "say": "{a} take away {b}. Go back to 10 first.",
+        "widget": { "type": "number-entry", "show": { "kind": "row", "items": [{ "kind": "ten_frame", "filled": "{a}", "frames": 2 }, { "kind": "equation", "parts": ["{a}", "−", "{b}", "=", null] }] } },
+        "answer": "a - b",
+        "explain": "Take {ones(a)} to get back to 10. That leaves {b - ones(a)} more to take: 10 − {b - ones(a)} = {a - b}.",
+        "misconceptions": [
+          { "id": "bridge_whole_again", "when": "a != 11 && 10 - b != ones(a) && response == 10 - b", "example": "a != 11 && 10 - b != ones(a) ? 10 - b : a - b", "overlapOk": "taking the whole number from 10 is the misconception, even when that number is on screen" },
+          { "id": "smaller_from_larger", "when": "b != 2 * ones(a) && response == 10 + b - ones(a)", "example": "b != 2 * ones(a) ? 10 + b - ones(a) : a - b" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": { "o": { "int": [1, 3] }, "s": { "int": [4, 6] }, "a": { "int": [11, 18] }, "b": { "int": [3, 9] } },
+        "bands": { "1": { "a": { "int": [11, 14] }, "b": { "int": [3, 6] } }, "3": { "a": "10 + o", "b": "o + s" } },
+        "band3Trap": { "reason": "only a few ones to take first, so the second step takes 4 to 6 from the ten (12 − 8 = 12 − 2 − 6)", "when": "ones(a) <= 3 && b - ones(a) >= 4", "rules": ["bridge_whole_again"] },
+        "where": ["ones(a) < b"],
+        "rep": "part-whole",
+        "prompt": "Split {b} to get back to ten. Fill in the blanks.",
+        "say": "{a} take away {b}. Split the {b}: take {ones(a)} first to get back to 10.",
+        "widget": {
+          "type": "fill-blanks",
+          "show": { "kind": "part_whole", "whole": "{b}", "parts": ["{ones(a)}", null] },
+          "text": "{a} − {b} = {a} − {ones(a)} − {{0}} = {{1}}",
+          "blanks": [{ "input": "number" }, { "input": "number" }]
+        },
+        "answer": "[b - ones(a), a - b]",
+        "answerText": "{a} − {ones(a)} − {b - ones(a)} = {a - b}",
+        "explain": "{b} is {ones(a)} and {b - ones(a)}. {a} − {ones(a)} = 10, then 10 − {b - ones(a)} = {a - b}.",
+        "misconceptions": [
+          { "id": "bridge_whole_again", "when": "a != 11 && 10 - b != ones(a) && at(response, 1) == 10 - b", "example": "a != 11 && 10 - b != ones(a) ? [b - ones(a), 10 - b] : [b - ones(a), a - b]", "overlapOk": "taking the whole number from 10 is the misconception, even when that number is on screen" }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "bridge_whole_again",
+      "description": "After using part of a number to bridge back to 10, takes away the whole number again instead of what is left (14 − 6: 14 − 4 = 10, then 10 − 6 = 4)",
+      "reaction": "Part of the number was already taken. Take only what's left: {answer}.",
+      "hint": "How much did you take to reach 10? How much is still to take?"
+    },
+    {
+      "id": "smaller_from_larger",
+      "description": "Takes the smaller ones digit from the larger, whichever number it belongs to (14 − 6: does 6 − 4 = 2 and answers 12)",
+      "reaction": "That took the small ones digit from the big one. Go back to 10 first, then take the rest: {answer}.",
+      "hint": "There aren't enough ones. What happens when you go back to 10?"
+    }
+  ]
+}

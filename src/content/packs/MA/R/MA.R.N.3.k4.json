@@ -1,0 +1,346 @@
+{
+  "unit": "MA.R.N.3.k4",
+  "version": "0.1.2",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Reception batch B",
+  "sources": [
+    "EYFS statutory framework, ELG Number (OGL): automatically recall (without reference to rhymes, counting or other aids) number bonds up to 5 (including subtraction facts) and some number bonds to 10, including double facts",
+    "KP description MA.R.N.3.k4"
+  ],
+  "meta": {
+    "title": "Make 10"
+  },
+  "intro": "Today: we find pairs that make 10.",
+  "win": "You know pairs that make 10, {name}!",
+  "parentTip": "hold up some fingers and ask how many more make 10. Check by holding up the rest.",
+  "episode": {
+    "id": "n3-k4-main",
+    "title": "Fill the frame",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 7
+          },
+          "caption": "7"
+        },
+        "seconds": 5,
+        "say": "I put 7 {items} in a ten frame."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 7
+          },
+          "caption": "7 full, 3 empty"
+        },
+        "seconds": 6,
+        "say": "7 spaces are full. 3 spaces are empty."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "7 + 3 = 10",
+          "sub": "a full frame"
+        },
+        "seconds": 5,
+        "say": "7 and 3 make 10. A full frame!"
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 6
+          }
+        },
+        "seconds": 6,
+        "say": "6 counters. I think 6 more make 10. How many more make 10?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "ten_frame",
+              "filled": 6
+            }
+          },
+          "answer": 4,
+          "diagnose": [
+            {
+              "response": 6,
+              "key": "counted_filled_spaces"
+            }
+          ],
+          "react": {
+            "correct": "Yes, 4! Count the empty spaces: 4.",
+            "counted_filled_spaces": "That's what I said! But 6 are full. 4 spaces are empty.",
+            "other": "Count the empty spaces. 6 and 4 make 10."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "8 + ? = 10"
+        },
+        "seconds": 5,
+        "say": "Your turn. 8 add what makes 10?",
+        "yourTurn": {
+          "widget": {
+            "type": "fill-blanks",
+            "text": "8 + {0} = 10",
+            "blanks": [
+              {
+                "input": "number"
+              }
+            ]
+          },
+          "answer": [
+            2
+          ],
+          "diagnose": [
+            {
+              "response": [
+                18
+              ],
+              "key": "added"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 8 and 2 make 10.",
+            "added": "18 is more than 10. 8 and 2 make 10.",
+            "other": "8, then 9, 10. That's 2 more."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "n3-k4-reteach",
+    "title": "Hop to 10",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 10,
+          "start": 8,
+          "jumps": [
+            1,
+            1
+          ],
+          "labelEvery": 1
+        },
+        "seconds": 6,
+        "say": "Start at 8. Hop to 10: 9, 10."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "8 + 2 = 10",
+          "sub": "2 hops"
+        },
+        "seconds": 5,
+        "say": "2 hops. 8 and 2 make 10."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "a": {
+            "int": [
+              1,
+              9
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "a": {
+              "int": [
+                6,
+                9
+              ]
+            }
+          },
+          "3": {
+            "a": {
+              "choose": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          }
+        },
+        "rep": "ten-frame",
+        "prompt": "How many more?",
+        "say": "How many more make 10?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "ten_frame",
+            "filled": "{a}"
+          }
+        },
+        "answer": "10 - a",
+        "explain": "Count the empty spaces: {10 - a}. {a} and {10 - a} make 10.",
+        "band3Trap": {
+          "reason": "few counters, so the big empty part must be counted, not the counters",
+          "when": "a <= 4",
+          "rules": [
+            "counted_filled_spaces"
+          ]
+        },
+        "misconceptions": [
+          {
+            "id": "counted_filled_spaces",
+            "when": "a >= 1 && abs(10 - 2 * a) > 1 && response == a",
+            "example": "a >= 1 && abs(10 - 2 * a) > 1 ? a : 10 - a",
+            "overlapOk": true
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "k": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "a": {
+            "int": [
+              1,
+              9
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "k": 0,
+            "a": {
+              "int": [
+                6,
+                9
+              ]
+            }
+          },
+          "3": {
+            "k": 1
+          }
+        },
+        "rep": "symbols",
+        "prompt": "Fill the gap.",
+        "say": "{k == 0 ? a + ' add what' : 'What add ' + a} makes 10?",
+        "widget": {
+          "type": "fill-blanks",
+          "text": "{k == 1 ? '{{0}}' : a} + {k == 1 ? a : '{{0}}'} = 10",
+          "blanks": [
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[10 - a]",
+        "explain": "{a} and {10 - a} make 10.",
+        "misconceptions": [
+          {
+            "id": "added",
+            "when": "str(response) == str(10 + a)",
+            "example": "[10 + a]"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "w": {
+            "int": [
+              6,
+              10
+            ]
+          },
+          "a": {
+            "int": [
+              1,
+              9
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "w": {
+              "int": [
+                6,
+                7
+              ]
+            }
+          },
+          "3": {
+            "w": {
+              "int": [
+                9,
+                10
+              ]
+            }
+          }
+        },
+        "where": [
+          "a < w"
+        ],
+        "rep": "part-whole",
+        "prompt": "Missing part?",
+        "say": "{w} is the whole. One part is {a}. What is the other part?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "part_whole",
+            "whole": "{w}",
+            "parts": [
+              "{a}",
+              null
+            ]
+          }
+        },
+        "answer": "w - a",
+        "explain": "{a} and {w - a} make {w}.",
+        "misconceptions": [
+          {
+            "id": "added",
+            "when": "response == w + a",
+            "example": "w + a"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "counted_filled_spaces",
+      "description": "Counts the counters in the ten frame instead of the empty spaces when asked how many more make 10 (6 counters: says 6 more)",
+      "reaction": "That's how many are full. Count the empty spaces: {answer}.",
+      "hint": "Look at the empty spaces. How many?"
+    },
+    {
+      "id": "added",
+      "description": "Adds the two numbers given instead of finding the missing part (8 add what makes 10: answers 18)",
+      "reaction": "That's more than the whole. It's {answer}.",
+      "hint": "The parts make the whole. How many more make it?"
+    }
+  ]
+}

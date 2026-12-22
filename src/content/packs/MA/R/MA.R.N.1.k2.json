@@ -1,0 +1,183 @@
+{
+  "unit": "MA.R.N.1.k2",
+  "version": "0.1.3",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Reception batch A",
+  "sources": [
+    "EYFS statutory framework, ELG Number (OGL): have a deep understanding of number to 10, including the composition of each number",
+    "KP description MA.R.N.1.k2"
+  ],
+  "meta": { "title": "Find 6 to 10" },
+  "intro": "Today: we find the numbers 6 to 10.",
+  "win": "You can find 6 to 10, {name}!",
+  "parentTip": "look for numbers 6 to 10 on doors, buses and clocks. Ask your child to say each one, and check 6 and 9 the right way up.",
+  "episode": {
+    "id": "n1-k2-main",
+    "title": "Six or nine?",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "row", "items": [{ "kind": "ten_frame", "filled": 6 }, { "kind": "number", "n": 6 }] }, "caption": "6" },
+        "seconds": 5,
+        "say": "Look, 6 {items}! We write 6 like this."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "row", "items": [{ "kind": "number", "n": 6 }, { "kind": "number", "n": 7 }, { "kind": "number", "n": 8 }, { "kind": "number", "n": 9 }, { "kind": "number", "n": 10 }] } },
+        "seconds": 6,
+        "say": "Here are 6, 7, 8, 9, 10. 10 has two parts."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "row", "items": [{ "kind": "number", "n": 6 }, { "kind": "number", "n": 9 }] } },
+        "seconds": 6,
+        "say": "6 and 9 look alike. 6 has its circle at the bottom. 9 has its circle at the top."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "number", "n": 9 } },
+        "seconds": 5,
+        "say": "I want a 6. I pick this one! Which one is 6?",
+        "yourTurn": {
+          "widget": {
+            "type": "audio-choice",
+            "say": "six",
+            "options": [{ "value": "9", "alt": "a number", "visual": { "kind": "number", "n": 9 } }, { "value": "8", "alt": "a number", "visual": { "kind": "number", "n": 8 } }, { "value": "6", "alt": "a number", "visual": { "kind": "number", "n": 6 } }]
+          },
+          "answer": "6",
+          "diagnose": [{ "response": "9", "key": "numeral_look_alike" }],
+          "react": {
+            "correct": "Yes, that's 6! Its circle is at the bottom.",
+            "numeral_look_alike": "That's the one I picked! That is 9. 6 has its circle at the bottom.",
+            "other": "That is 8. Find the 6, circle at the bottom."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "ten_frame", "filled": 7 } },
+        "seconds": 4,
+        "say": "Your turn. Listen, then tap the number.",
+        "yourTurn": {
+          "widget": {
+            "type": "audio-choice",
+            "say": "seven",
+            "options": [{ "value": "1", "alt": "a number", "visual": { "kind": "number", "n": 1 } }, { "value": "10", "alt": "a number", "visual": { "kind": "number", "n": 10 } }, { "value": "7", "alt": "a number", "visual": { "kind": "number", "n": 7 } }]
+          },
+          "answer": "7",
+          "diagnose": [{ "response": "1", "key": "numeral_look_alike" }],
+          "react": {
+            "correct": "Yes, 7! It has a line across the top.",
+            "numeral_look_alike": "That is 1. 7 has a line across the top.",
+            "other": "That is 10. We heard 7, with a line on top."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "n1-k2-reteach",
+    "title": "Along the line",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "number_line", "min": 0, "max": 10, "labelEvery": 1, "marks": [6, 7, 8, 9, 10] } },
+        "seconds": 6,
+        "say": "Count along the line. 6, 7, 8, 9, 10."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "row", "items": [{ "kind": "objects", "count": 6, "shape": "dot" }, { "kind": "number", "n": 6 }] } },
+        "seconds": 5,
+        "say": "6 dots. This is 6. Circle at the bottom."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "row", "items": [{ "kind": "objects", "count": 9, "shape": "dot" }, { "kind": "number", "n": 9 }] } },
+        "seconds": 5,
+        "say": "9 dots. This is 9. Circle at the top."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": { "int": [6, 10] },
+          "trap": { "choose": [0, 1] },
+          "i": { "int": [1, 4] },
+          "j": { "int": [1, 4] },
+          "la": "trap == 1 && n == 6 ? 9 : (trap == 1 && n == 9 ? 6 : (trap == 1 && n == 7 ? 1 : -1))",
+          "d1": "la >= 0 ? la : 6 + (n - 6 + i) % 5",
+          "d2": "6 + (n - 6 + j) % 5"
+        },
+        "bands": {
+          "1": { "trap": { "choose": [0] }, "i": { "choose": [2, 3] }, "j": { "choose": [2, 3] } },
+          "3": { "trap": { "choose": [1] }, "n": { "choose": [6, 6, 7, 8, 9, 9, 10] }, "i": { "choose": [1, 4] }, "j": { "choose": [1, 4] } }
+        },
+        "where": ["i != j", "d1 != d2", "d1 != n", "d2 != n"],
+        "band3Trap": { "reason": "look-alike numerals as options (6 and 9 turned round, 7 and 1)", "when": "la >= 0", "rules": ["numeral_look_alike"] },
+        "rep": "audio",
+        "prompt": "Find the number.",
+        "say": "Listen. Tap the number you hear.",
+        "widget": { "type": "audio-choice", "say": "{words(n)}", "options": [{ "value": "{n}", "alt": "a number", "visual": { "kind": "number", "n": "{n}" } }, { "value": "{d1}", "alt": "a number", "visual": { "kind": "number", "n": "{d1}" } }, { "value": "{d2}", "alt": "a number", "visual": { "kind": "number", "n": "{d2}" } }] },
+        "answer": "n",
+        "answerText": "{n}",
+        "explain": "You heard {n}. This is how {n} looks.",
+        "misconceptions": [
+          { "id": "numeral_look_alike", "when": "la >= 0 && str(response) == str(la)", "example": "la >= 0 ? la : n" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": { "int": [6, 10] },
+          "trap": { "choose": [0, 1] },
+          "i": { "int": [1, 4] },
+          "j": { "int": [1, 4] },
+          "pos": { "int": [0, 2] },
+          "la": "trap == 1 && n == 6 ? 9 : (trap == 1 && n == 9 ? 6 : -1)",
+          "d1": "la >= 0 ? la : 6 + (n - 6 + i) % 5",
+          "d2": "6 + (n - 6 + j) % 5",
+          "L": "insertAt([d1, d2], pos, n)"
+        },
+        "bands": {
+          "1": { "trap": { "choose": [0] }, "i": { "choose": [2, 3] }, "j": { "choose": [2, 3] } },
+          "3": { "trap": { "choose": [1] }, "n": { "choose": [6, 6, 7, 8, 9, 9, 10] }, "i": { "choose": [1, 4] }, "j": { "choose": [1, 4] } }
+        },
+        "where": ["i != j", "d1 != d2", "d1 != n", "d2 != n"],
+        "rep": "symbols",
+        "prompt": "Find this many.",
+        "say": "Look at the number. Which frame shows it?",
+        "widget": {
+          "type": "single-choice",
+          "show": { "kind": "number", "n": "{n}" },
+          "options": [
+            { "value": "{str(at(L, 0))}", "alt": "a ten frame", "visual": { "kind": "ten_frame", "filled": "{at(L, 0)}" } },
+            { "value": "{str(at(L, 1))}", "alt": "a ten frame", "visual": { "kind": "ten_frame", "filled": "{at(L, 1)}" } },
+            { "value": "{str(at(L, 2))}", "alt": "a ten frame", "visual": { "kind": "ten_frame", "filled": "{at(L, 2)}" } }
+          ]
+        },
+        "shuffle": false,
+        "answer": "str(n)",
+        "answerText": "{n} counters",
+        "explain": "This number is {n}. Find the frame with {n} counters.",
+        "band3Trap": { "reason": "frames one counter apart, and the 6/9 look-alike", "when": "la >= 0 || abs(d1 - n) == 1 || abs(d2 - n) == 1", "rules": ["numeral_look_alike"] },
+        "misconceptions": [
+          { "id": "numeral_look_alike", "when": "la >= 0 && str(response) == str(la)", "example": "la >= 0 ? str(la) : str(n)" }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "numeral_look_alike",
+      "description": "Mixes up numerals that look alike: reads 9 as 6 (turned round) or 7 as 1 (hears 6, taps 9)",
+      "reaction": "Those look alike! Check where the circle or line is. It's {answer}.",
+      "hint": "Look at the top of the number. What is there?"
+    }
+  ]
+}

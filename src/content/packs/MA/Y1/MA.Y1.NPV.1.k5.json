@@ -1,0 +1,467 @@
+{
+  "unit": "MA.Y1.NPV.1.k5",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y1 batch A",
+  "sources": [
+    "NC Y1 maths statutory text (OGL): count to and across 100, forwards and backwards, beginning with 0 or 1, or from any given number",
+    "KP description MA.Y1.NPV.1.k5"
+  ],
+  "meta": {
+    "title": "Count on and back to 100"
+  },
+  "intro": "Today: count on and back past every ten, all the way to 100.",
+  "win": "You can count on and back past a ten, {name}!",
+  "parentTip": "count on from a big number, like 57, as you walk. Listen for what happens after a 9.",
+  "episode": {
+    "id": "npv1-k5-main",
+    "title": "Past every ten",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "tens": 5,
+            "ones": 7
+          },
+          "caption": "57"
+        },
+        "say": "I have 57 {items}: 5 tens and 7 ones. Let's count on.",
+        "seconds": 5
+      },
+      {
+        "scene": "Regroup",
+        "props": {
+          "tens": 5,
+          "ones": 7,
+          "steps": [
+            {
+              "do": "add",
+              "ones": 1
+            },
+            {
+              "do": "add",
+              "ones": 1
+            },
+            {
+              "do": "add",
+              "ones": 1
+            },
+            {
+              "do": "make-ten"
+            }
+          ],
+          "caption": "total"
+        },
+        "say": "58, 59, then one more makes ten ones. They make a new ten: 60!",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30
+              ],
+              [
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40
+              ]
+            ]
+          },
+          "caption": "21 to 40"
+        },
+        "say": "On a hundred square, each row ends with a ten. After 30, a new row starts: 31.",
+        "seconds": 6
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "67, 68, 69, ?"
+        },
+        "say": "67, 68, 69. Next is 60! Am I right, {name}?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "67, 68, 69, ?"
+            }
+          },
+          "answer": 70,
+          "diagnose": [
+            {
+              "response": 60,
+              "key": "tens_not_changed"
+            }
+          ],
+          "react": {
+            "correct": "Yes! After 69 the tens change: 70.",
+            "tens_not_changed": "That's what I said, but 60 is back down. After 69 the tens change: 70.",
+            "other": "Count on one from 69. Seventy: 70."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "42, 41, 40, ?, ?"
+        },
+        "say": "Your turn. Count back: 42, 41, 40. What are the next two?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "fill-blanks",
+            "show": {
+              "kind": "none"
+            },
+            "text": "42, 41, 40, {0}, {1}",
+            "blanks": [
+              {
+                "input": "number"
+              },
+              {
+                "input": "number"
+              }
+            ]
+          },
+          "answer": [
+            39,
+            38
+          ],
+          "diagnose": [
+            {
+              "response": [
+                49,
+                48
+              ],
+              "key": "tens_not_changed"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 40, 39, 38. Going back past 40, the tens change too.",
+            "other": "One less each time: 40, then 39, then 38.",
+            "tens_not_changed": "The ones went to 9, but the tens must go down too. 40, then 39, 38."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv1-k5-reteach",
+    "title": "Past a ten on a line",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 25,
+          "max": 35,
+          "start": 27,
+          "jumps": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "labelEvery": 5
+        },
+        "say": "On a line, count on past a ten: 28, 29, 30, 31.",
+        "seconds": 6
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 45,
+          "max": 55,
+          "start": 51,
+          "jumps": [
+            -1,
+            -1,
+            -1
+          ],
+          "labelEvery": 5
+        },
+        "say": "Now count back past a ten: 50, 49, 48.",
+        "seconds": 6
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "29, 30 and 50, 49",
+          "sub": "the tens change"
+        },
+        "say": "After a 9, the tens go up. Before a 0, they go down.",
+        "seconds": 5
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "dir": {
+            "choose": [
+              0,
+              1
+            ]
+          },
+          "t": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "o": {
+            "int": [
+              0,
+              3
+            ]
+          },
+          "a": "dir == 1 ? 10 * t + o : 10 * t - 1 - o",
+          "st": "dir == 1 ? -1 : 1",
+          "t0": "a",
+          "t1": "a + st",
+          "t2": "a + 2 * st",
+          "t3": "a + 3 * st",
+          "t4": "a + 4 * st"
+        },
+        "bands": {
+          "1": {
+            "dir": {
+              "choose": [
+                0
+              ]
+            },
+            "t": {
+              "int": [
+                2,
+                5
+              ]
+            }
+          },
+          "3": {
+            "dir": {
+              "choose": [
+                1,
+                1,
+                0
+              ]
+            },
+            "t": {
+              "choose": [
+                10,
+                10,
+                4,
+                7
+              ]
+            }
+          }
+        },
+        "rep": "number-line",
+        "prompt": "Count {dir == 1 ? 'back' : 'on'}. Fill in the next two.",
+        "say": "Count {dir == 1 ? 'back' : 'on'}: {t0}, {t1}, {t2}. What are the next two numbers?",
+        "widget": {
+          "type": "fill-blanks",
+          "show": {
+            "kind": "number_line",
+            "min": "{10 * t - 10}",
+            "max": "{10 * t + 10}",
+            "labelEvery": "{band == 1 ? 10 : 20}",
+            "marks": [
+              "{t0}",
+              "{t1}",
+              "{t2}"
+            ]
+          },
+          "text": "{t0}, {t1}, {t2}, {{0}}, {{1}}",
+          "blanks": [
+            {
+              "input": "number"
+            },
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[t3, t4]",
+        "answerText": "{t3}, {t4}",
+        "explain": "{dir == 1 ? 'One less' : 'One more'} each time: {t2}, {t3}, {t4}."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "r": {
+            "int": [
+              1,
+              7
+            ]
+          },
+          "k": {
+            "choose": [
+              "end",
+              "start",
+              "mid"
+            ]
+          },
+          "j": {
+            "int": [
+              2,
+              8
+            ]
+          },
+          "c": "10 * r + 10",
+          "m": "k == 'end' ? c : (k == 'start' ? c + 1 : 10 * r + j)"
+        },
+        "bands": {
+          "1": {
+            "r": {
+              "int": [
+                0,
+                3
+              ]
+            }
+          },
+          "3": {
+            "r": {
+              "int": [
+                6,
+                8
+              ]
+            },
+            "k": {
+              "choose": [
+                "end",
+                "end",
+                "start"
+              ]
+            }
+          }
+        },
+        "rep": "grid",
+        "prompt": "What number is missing?",
+        "say": "This is part of a hundred square. Which number is missing?",
+        "widget": {
+          "type": "number-entry",
+          "show": "{{kind: 'table', rows: [map(range(10 * r + 1, 10 * r + 10), it == m ? null : it), map(range(10 * r + 11, 10 * r + 20), it == m ? null : it)]}}"
+        },
+        "answer": "m",
+        "explain": "{k == 'end' ? 'The row ends with a ten: ' + (m - 1) + ', then ' + m : (k == 'start' ? 'After ' + c + ' a new row starts: ' + m : 'Count along the row: ' + (m - 1) + ', ' + m + ', ' + (m + 1))}.",
+        "misconceptions": [
+          {
+            "id": "tens_not_changed",
+            "when": "k == 'end' && response == c - 10",
+            "example": "k == 'end' ? c - 10 : m"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "dir": {
+            "choose": [
+              0,
+              1
+            ]
+          },
+          "t": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "a": "dir == 1 ? 10 * t + 2 : 10 * t - 3",
+          "st": "dir == 1 ? -1 : 1",
+          "b": "a + st",
+          "c": "a + 2 * st",
+          "ans": "a + 3 * st"
+        },
+        "bands": {
+          "1": {
+            "dir": {
+              "choose": [
+                0
+              ]
+            },
+            "t": {
+              "int": [
+                2,
+                5
+              ]
+            }
+          },
+          "3": {
+            "dir": {
+              "choose": [
+                1,
+                1,
+                0
+              ]
+            },
+            "t": {
+              "choose": [
+                10,
+                6,
+                7,
+                8,
+                9
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "What comes next? {a}, {b}, {c}, ?",
+        "say": "Count {dir == 1 ? 'back' : 'on'}: {a}, {b}, {c}. What comes next?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "text",
+            "text": "{a}, {b}, {c}, ?"
+          }
+        },
+        "answer": "ans",
+        "explain": "{dir == 1 ? 'Counting back, one less than ' + c + ' is ' + ans + '. The tens change' : 'Counting on, after ' + c + ' comes a new ten: ' + ans}.",
+        "misconceptions": [
+          {
+            "id": "tens_not_changed",
+            "when": "(dir == 0 && response == ans - 10) || (dir == 1 && ans < 99 && response == ans + 10)",
+            "example": "dir == 0 ? ans - 10 : (ans < 99 ? ans + 10 : ans)"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "tens_not_changed",
+      "description": "Crossing a ten in ones, changes the ones but not the tens (67, 68, 69 → 60; 42, 41, 40 → 49)",
+      "reaction": "After a 9 the tens go up. Before a 0 they go down. It's {answer}.",
+      "hint": "Look at the tens. What happens to them after a 9, or before a 0?"
+    }
+  ]
+}

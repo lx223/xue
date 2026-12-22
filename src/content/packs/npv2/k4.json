@@ -1,0 +1,208 @@
+{
+  "unit": "MA.Y2.NPV.2.k4",
+  "meta": {
+    "schoolStep": "Split a two-digit number into tens and ones"
+  },
+  "parentTip": "make a number with coins (10p and 1p) and find two different ways to make it.",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content-agent (Claude), 2026-11-21",
+  "sources": [
+    "DfE Y2 NPV statutory requirements",
+    "KP description MA.Y2.NPV.2.k4"
+  ],
+  "intro": "Today: splitting numbers into tens and ones!",
+  "win": "You can split any number into tens and ones, {name}!",
+  "episode": {
+    "id": "npv2-u4-main",
+    "title": "Split it!",
+    "beats": [
+      {
+        "scene": "PartWhole",
+        "props": {
+          "whole": 47,
+          "parts": [
+            null,
+            null
+          ],
+          "split": false
+        },
+        "seconds": 4,
+        "say": "I counted forty-seven {items} at {setting}! This is a part-whole model. The whole goes at the top."
+      },
+      {
+        "scene": "PartWhole",
+        "props": {
+          "whole": 47,
+          "parts": [
+            40,
+            7
+          ],
+          "split": true
+        },
+        "seconds": 6,
+        "say": "We can split forty-seven into its tens and its ones. Forty… and seven."
+      },
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "tens": 4,
+          "ones": 7,
+          "digits": true
+        },
+        "seconds": 5,
+        "say": "Because 4 tens is forty, and 7 ones is seven. Forty-seven is forty plus seven."
+      },
+      {
+        "scene": "PartWhole",
+        "props": {
+          "whole": 58,
+          "parts": [
+            50,
+            null
+          ],
+          "split": true
+        },
+        "seconds": 3,
+        "say": "Your turn! Fifty-eight is fifty and what?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "part_whole",
+              "whole": 58,
+              "parts": [
+                50,
+                null
+              ]
+            }
+          },
+          "answer": 8,
+          "diagnose": [
+            {
+              "response": 58,
+              "key": "whole"
+            }
+          ],
+          "react": {
+            "correct": "Eight! Fifty-eight is fifty plus eight.",
+            "whole": "That's the whole! The missing part is just the ones: 8.",
+            "other": "58 has 5 tens and 8 ones. So the missing part is 8."
+          }
+        }
+      },
+      {
+        "scene": "PartWhole",
+        "props": {
+          "whole": 36,
+          "parts": [
+            3,
+            6
+          ],
+          "split": true
+        },
+        "seconds": 3,
+        "say": "Thirty-six splits into 3 and 6! Right, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "part_whole",
+              "whole": 36,
+              "parts": [
+                3,
+                6
+              ]
+            },
+            "options": [
+              {
+                "label": "Yes, 3 and 6",
+                "value": "yes"
+              },
+              {
+                "label": "No! 30 and 6",
+                "value": "fix"
+              }
+            ]
+          },
+          "answer": "fix",
+          "diagnose": [
+            {
+              "response": "yes",
+              "key": "face_value"
+            }
+          ],
+          "react": {
+            "correct": "You're right! The 3 is 3 tens, so it's thirty. Thirty and six.",
+            "face_value": "Hmm… 3 and 6 only make nine! The 3 is really 3 tens: thirty. So it's thirty and six.",
+            "other": "It's thirty and six."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv2-u4-reteach",
+    "title": "Tens part, ones part",
+    "beats": [
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "tens": 2,
+          "ones": 9,
+          "digits": true,
+          "highlight": "tens"
+        },
+        "seconds": 5,
+        "say": "Twenty-nine. The tens part: 2 tens, that's twenty."
+      },
+      {
+        "scene": "PartWhole",
+        "props": {
+          "whole": 29,
+          "parts": [
+            20,
+            9
+          ],
+          "split": true
+        },
+        "seconds": 5,
+        "say": "The ones part: nine. Twenty-nine is twenty plus nine."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "partition",
+      "params": {
+        "visual": "part_whole"
+      }
+    },
+    {
+      "generator": "partition",
+      "params": {
+        "visual": "equation"
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "face_value",
+      "description": "Writes the tens digit instead of its value (4 instead of 40)",
+      "reaction": "That's the digit — but it's worth tens! The tens part is {answer}.",
+      "hint": "How many tens? Now say it in tens: ten, twenty, thirty…"
+    },
+    {
+      "id": "add_digits",
+      "description": "Adds the digits (40 and 7 makes 11)",
+      "reaction": "Forty is a big part! Forty and seven make {answer}.",
+      "hint": "Start at the tens number and add the ones."
+    },
+    {
+      "id": "concatenate",
+      "description": "Joins the numbers side by side (40 and 7 makes 407)",
+      "reaction": "That's too big! Forty and seven make {answer}.",
+      "hint": "Forty has no ones. Put the 7 in the ones place."
+    }
+  ]
+}

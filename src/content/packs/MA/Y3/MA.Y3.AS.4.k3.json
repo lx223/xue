@@ -1,0 +1,411 @@
+{
+  "unit": "MA.Y3.AS.4.k3",
+  "version": "0.3.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b04",
+  "sources": [
+    "NC Y3 maths statutory text (OGL): solve problems, including missing number problems, using number facts, place value, and more complex addition and subtraction",
+    "KP description MA.Y3.AS.4.k3"
+  ],
+  "meta": {
+    "title": "Add or take away?"
+  },
+  "intro": "Today: mixed adding and take away facts to 20. Read the sign first.",
+  "win": "You read the sign and used your facts, {name}! Adding and taking away to 20.",
+  "parentTip": "write + and − on two scraps of paper. Pick one, then say two numbers up to 10 (for − start with a number from 11 to 20). Swap roles.",
+  "episode": {
+    "id": "as4-k3-main",
+    "title": "Read the sign",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "part_whole",
+            "whole": 15,
+            "parts": [
+              9,
+              6
+            ]
+          },
+          "caption": "9 and 6 make 15"
+        },
+        "seconds": 6,
+        "say": "I've got 9 {items} and 6 {items}. That's 15. One picture gives adding and take away facts."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "9 + 6 = 15",
+          "sub": "15 − 6 = 9"
+        },
+        "seconds": 6,
+        "say": "9 + 6 = 15. And if the 6 go away, 9 are left: 15 − 6 = 9."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "+ or − ?",
+          "sub": "read the sign first"
+        },
+        "seconds": 5,
+        "say": "Some facts add and some take away. Read the sign first, then use what you know."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "14 − 5"
+        },
+        "seconds": 5,
+        "say": "14 − 5. 14 and 5 make 19, so it's 19! What is 14 − 5 really, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                14,
+                "−",
+                5,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 9,
+          "diagnose": [
+            {
+              "response": 19,
+              "key": "added"
+            }
+          ],
+          "react": {
+            "correct": "Yes! The sign is take away. 14 take away 4 is 10, and 1 more leaves 9.",
+            "added": "That's what I did! But the sign says take away. 14 − 5 = 9, because 9 + 5 = 14.",
+            "other": "It's a take away. 14 − 4 = 10, then take 1 more: 9."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "7 + 6    13 − 6"
+        },
+        "seconds": 5,
+        "say": "Your turn. Fill in both facts: 7 add 6, and 13 take away 6.",
+        "yourTurn": {
+          "widget": {
+            "type": "fill-blanks",
+            "show": {
+              "kind": "none"
+            },
+            "text": "7 + 6 = {0}    13 − 6 = {1}",
+            "blanks": [
+              {
+                "input": "number"
+              },
+              {
+                "input": "number"
+              }
+            ]
+          },
+          "answer": [
+            13,
+            7
+          ],
+          "react": {
+            "correct": "Yes! 7 + 6 = 13, so 13 − 6 = 7.",
+            "other": "7 + 6 = 13. Take the 6 away again and 7 are left: 13 − 6 = 7."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as4-k3-reteach",
+    "title": "Forwards or back",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 20,
+          "start": 9,
+          "jumps": [
+            6
+          ],
+          "labelEvery": 5
+        },
+        "seconds": 5,
+        "say": "Adding jumps forwards. From 9, jump on 6. We land on 15."
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 20,
+          "start": 15,
+          "jumps": [
+            -6
+          ],
+          "labelEvery": 5
+        },
+        "seconds": 5,
+        "say": "Taking away jumps back. From 15, jump back 6. We land on 9."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "+ on, − back",
+          "sub": "9 + 6 = 15    15 − 6 = 9"
+        },
+        "seconds": 5,
+        "say": "The sign tells us which way to jump."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": {
+            "choose": [
+              "ab",
+              "at",
+              "sb",
+              "st"
+            ]
+          },
+          "r": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "q": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "x": "kind == 'ab' || kind == 'sb' ? 2 + r % 8 : 1 + r % 8",
+          "y": "kind == 'ab' || kind == 'sb' ? 11 - x + q % (x - 1) : 1 + q % (10 - x)",
+          "w": "x + y",
+          "isadd": "kind == 'ab' || kind == 'at'",
+          "a": "isadd ? x : w",
+          "b": "y",
+          "op": "isadd ? '+' : '−'",
+          "ans": "isadd ? w : x",
+          "big": "max(x, y)",
+          "small": "min(x, y)",
+          "ow": "ones(w)"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "at",
+                "st"
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "ab",
+                "sb",
+                "sb",
+                "ab"
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "{a} {op} {b} = ?",
+        "say": "What is {a} {isadd ? 'add' : 'take away'} {b}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "equation",
+            "parts": [
+              "{a}",
+              "{op}",
+              "{b}",
+              "=",
+              null
+            ]
+          }
+        },
+        "answer": "ans",
+        "explain": "{isadd ? (w > 10 ? big + ' and ' + (10 - big) + ' make 10, then ' + (small - 10 + big) + ' more makes ' + w : 'Count on ' + small + ' from ' + big + ': ' + w) : (w > 10 && y > ow ? 'Take away ' + ow + ' to reach 10, then ' + (y - ow) + ' more leaves ' + x : w + ' − ' + y + ' = ' + x + ', because ' + x + ' + ' + y + ' = ' + w)}.",
+        "misconceptions": [
+          {
+            "id": "added",
+            "when": "!isadd && response == w + y",
+            "example": "!isadd ? w + y : ans"
+          },
+          {
+            "id": "subtracted",
+            "when": "isadd && x != y && x != 2 * y && y != 2 * x && response == abs(x - y)",
+            "example": "isadd && x != y && x != 2 * y && y != 2 * x ? abs(x - y) : ans"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": {
+            "choose": [
+              "b",
+              "b",
+              "t"
+            ]
+          },
+          "m": {
+            "choose": [
+              0,
+              1
+            ]
+          },
+          "r": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "q": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "x": "kind == 'b' ? 2 + r % 8 : 1 + r % 8",
+          "y": "kind == 'b' ? 11 - x + q % (x - 1) : 1 + q % (10 - x)",
+          "w": "x + y"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "t"
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "b"
+              ]
+            }
+          }
+        },
+        "rep": "part-whole",
+        "prompt": "Find the missing number.",
+        "say": "{m == 0 ? 'The whole is ' + w + '. One part is ' + x + '. What is the other part?' : 'The parts are ' + x + ' and ' + y + '. What is the whole?'}",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "part_whole",
+            "whole": "{m == 0 ? w : null}",
+            "parts": [
+              "{x}",
+              "{m == 0 ? null : y}"
+            ]
+          }
+        },
+        "answer": "m == 0 ? y : w",
+        "explain": "{m == 0 ? 'Take the part from the whole: ' + w + ' − ' + x + ' = ' + y : 'Add the parts: ' + x + ' + ' + y + ' = ' + w}.",
+        "misconceptions": [
+          {
+            "id": "added",
+            "when": "m == 0 && response == w + x",
+            "example": "m == 0 ? w + x : w"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": {
+            "choose": [
+              "b",
+              "b",
+              "t"
+            ]
+          },
+          "r": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "q": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "x": "kind == 'b' ? 2 + r % 8 : 1 + r % 8",
+          "y": "kind == 'b' ? 11 - x + q % (x - 1) : 1 + q % (10 - x)",
+          "w": "x + y"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "t"
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "b"
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "Fill in both facts.",
+        "say": "Fill in both facts. {x} add {y}, and {w} take away {y}.",
+        "widget": {
+          "type": "fill-blanks",
+          "show": {
+            "kind": "none"
+          },
+          "text": "{x} + {y} = {{0}}    {w} − {y} = {{1}}",
+          "blanks": [
+            {
+              "input": "number"
+            },
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[w, x]",
+        "answerText": "{x} + {y} = {w} and {w} − {y} = {x}",
+        "explain": "{x} + {y} = {w}. Take the {y} away again and {x} is left: {w} − {y} = {x}."
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "added",
+      "description": "Adds when the fact or the model asks to take away (14 − 5 → 19)",
+      "reaction": "Taking away, or finding a missing part, gives a smaller number. It's {answer}.",
+      "hint": "Should the answer be more or less than the biggest number?"
+    },
+    {
+      "id": "subtracted",
+      "description": "Takes the smaller number from the larger in an adding fact (8 + 3 → 5)",
+      "reaction": "The sign is +, so put the two numbers together. It's {answer}.",
+      "hint": "Is the sign + or −?"
+    }
+  ]
+}

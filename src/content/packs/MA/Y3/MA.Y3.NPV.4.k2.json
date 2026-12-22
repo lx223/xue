@@ -1,0 +1,446 @@
+{
+  "unit": "MA.Y3.NPV.4.k2",
+  "version": "0.3.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b01",
+  "sources": [
+    "NC Y3 maths statutory text (OGL): identify, represent and estimate numbers using different representations",
+    "KP description MA.Y3.NPV.4.k2"
+  ],
+  "meta": {
+    "title": "Numbers to 1000 on a line"
+  },
+  "intro": "Today: read and place numbers on lines that go up to 1000.",
+  "win": "You can read lines to 1000 that count in hundreds, fifties or tens, {name}!",
+  "parentTip": "draw a line from 0 to 1000 with a mark for every hundred. Ask: where would 450 go? Where would 990 go? Check by counting the hundreds.",
+  "episode": {
+    "id": "npv4-k2-main",
+    "title": "Count the gaps first",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 1000,
+            "step": 100,
+            "labelEvery": 100
+          },
+          "caption": "0 to 1000"
+        },
+        "seconds": 5,
+        "say": "A long path of {items} goes from 0 to 1000. Each big mark is a hundred more."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 300,
+            "max": 400,
+            "step": 10,
+            "labelEvery": 100,
+            "arrow": 340
+          },
+          "caption": "340"
+        },
+        "seconds": 6,
+        "say": "Zoom in between 300 and 400. There are ten gaps, so each mark is ten. The arrow is on 340."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "what is each mark?",
+          "sub": "count the gaps between two labels"
+        },
+        "seconds": 5,
+        "say": "Lines can count in hundreds, fifties, tens or ones. Count the gaps between two labels first."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 200,
+            "max": 300,
+            "step": 10,
+            "labelEvery": 100,
+            "arrow": 260
+          }
+        },
+        "seconds": 5,
+        "say": "From 200 I count 6 marks along. So the arrow is on 206! What number is the arrow really on?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-line-read",
+            "line": {
+              "min": 200,
+              "max": 300,
+              "step": 10,
+              "labelEvery": 100,
+              "arrow": 260
+            }
+          },
+          "answer": 260,
+          "diagnose": [
+            {
+              "response": 206,
+              "key": "scale_by_ones"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Ten gaps from 200 to 300, so each mark is ten. 6 tens past 200 is 260.",
+            "scale_by_ones": "That's what I did! But each mark here is ten: 210, 220, … 260.",
+            "other": "Each mark is ten. Count on from 200: 210, 220, 230, 240, 250, 260."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "Put 750 on the line"
+        },
+        "seconds": 4,
+        "say": "Your turn. Put 750 on the line.",
+        "yourTurn": {
+          "widget": {
+            "type": "number-line-place",
+            "show": {
+              "kind": "none"
+            },
+            "min": 0,
+            "max": 1000,
+            "step": 50,
+            "labelEvery": 100
+          },
+          "answer": 750,
+          "react": {
+            "correct": "Yes! Find 700, then go halfway to 800. That's 750.",
+            "other": "750 has 7 hundreds. Find 700, then go halfway to 800: 750."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv4-k2-reteach",
+    "title": "Hundreds and tens in blocks",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "hundreds": 3,
+            "tens": 4,
+            "ones": 0
+          },
+          "caption": "340"
+        },
+        "seconds": 6,
+        "say": "340 is 3 hundreds and 4 tens."
+      },
+      {
+        "scene": "PartWhole",
+        "props": {
+          "whole": 340,
+          "parts": [
+            300,
+            40
+          ],
+          "split": true
+        },
+        "seconds": 6,
+        "say": "So 340 is 300 and 40 more. On a line, find 300 first, then count on 4 tens."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": {
+            "choose": [
+              "h100",
+              "h50",
+              "seg10",
+              "seg10"
+            ]
+          },
+          "a": {
+            "choose": [
+              1,
+              2,
+              3,
+              4,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          "b": {
+            "choose": [
+              1,
+              3,
+              5,
+              7,
+              9,
+              11,
+              13,
+              15,
+              17,
+              19
+            ]
+          },
+          "s": {
+            "int": [
+              1,
+              8
+            ]
+          },
+          "c": {
+            "choose": [
+              1,
+              2,
+              3,
+              4,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          "f": {
+            "choose": [
+              1,
+              3,
+              7,
+              9,
+              11,
+              13,
+              17,
+              19
+            ]
+          },
+          "mn": "kind == 'seg10' || kind == 'seg5' ? 100 * s : 0",
+          "mx": "kind == 'seg10' || kind == 'seg5' ? 100 * s + 100 : 1000",
+          "g": "kind == 'h100' ? 100 : (kind == 'h50' ? 50 : (kind == 'seg10' ? 10 : 5))",
+          "le": "kind == 'h100' || kind == 'h50' ? 500 : (kind == 'seg10' ? 100 : 50)",
+          "arrow": "kind == 'h100' ? 100 * a : (kind == 'h50' ? 50 * b : (kind == 'seg10' ? 100 * s + 10 * c : 100 * s + 5 * f))",
+          "L": "mn + le * floor((arrow - mn) / le)",
+          "wrong": "L + (arrow - L) / g"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "h100",
+                "seg10"
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "h50",
+                "seg10",
+                "seg5",
+                "seg5"
+              ]
+            }
+          }
+        },
+        "rep": "number-line",
+        "prompt": "What number is the arrow pointing to?",
+        "say": "Check what each mark is worth. What number is the arrow pointing to?",
+        "widget": {
+          "type": "number-line-read",
+          "line": {
+            "min": "{mn}",
+            "max": "{mx}",
+            "step": "{g}",
+            "labelEvery": "{le}",
+            "arrow": "{arrow}"
+          },
+          "maxDigits": 4
+        },
+        "answer": "arrow",
+        "explain": "From {L} to {L + le} there are {le / g} gaps, so each mark is worth {g}. From {L}, count on in {g}s to {arrow}.",
+        "misconceptions": [
+          {
+            "id": "scale_by_ones",
+            "when": "abs(wrong - arrow) > 1 && response == wrong",
+            "example": "abs(wrong - arrow) > 1 ? wrong : arrow"
+          }
+        ],
+        "band3Trap": {
+          "reason": "lines marked in 5s or 50s, so the step is not a ten or a hundred",
+          "when": "g == 50 || g == 5",
+          "rules": [
+            "scale_by_ones"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": {
+            "choose": [
+              "fifty",
+              "ten",
+              "ten"
+            ]
+          },
+          "h": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "d": {
+            "int": [
+              1,
+              8
+            ]
+          },
+          "t": "kind == 'fifty' ? 5 : 1 + (h + d - 1) % 9",
+          "n": "100 * h + 10 * t",
+          "st": "kind == 'fifty' ? 50 : 10",
+          "sw": "100 * t + 10 * h"
+        },
+        "where": [
+          "t != h"
+        ],
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "fifty"
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "ten"
+              ]
+            },
+            "d": {
+              "int": [
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "rep": "number-line",
+        "prompt": "Put {n} on the line.",
+        "say": "Put {n} on the number line.",
+        "widget": {
+          "type": "number-line-place",
+          "show": {
+            "kind": "none"
+          },
+          "min": 0,
+          "max": 1000,
+          "step": "{st}",
+          "labelEvery": 100
+        },
+        "answer": "n",
+        "explain": "{n} is {plural(h, 'hundred')} and {plural(t, 'ten')}: find {100 * h}, then {t == 5 ? 'go halfway to ' + (100 * h + 100) : 'count on ' + plural(t, 'ten')}.",
+        "misconceptions": [
+          {
+            "id": "swap_hundreds_tens",
+            "when": "kind == 'ten' && response == sw",
+            "example": "kind == 'ten' ? sw : n"
+          }
+        ],
+        "band3Trap": {
+          "reason": "tens digit 1 to 3 more than the hundreds digit (340, 560), so the swapped number (430, 650) is close by",
+          "when": "kind == 'ten' && t > h && t - h <= 3",
+          "rules": [
+            "swap_hundreds_tens"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "h": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "t": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "n": "100 * h + 10 * t"
+        },
+        "bands": {
+          "1": {
+            "t": {
+              "choose": [
+                5
+              ]
+            }
+          },
+          "3": {
+            "t": {
+              "int": [
+                6,
+                9
+              ]
+            }
+          }
+        },
+        "rep": "base-10",
+        "prompt": "Put this number on the line.",
+        "say": "Work out the number from the blocks. Then put it on the line.",
+        "widget": {
+          "type": "number-line-place",
+          "show": {
+            "kind": "blocks",
+            "hundreds": "{h}",
+            "tens": "{t}",
+            "ones": 0
+          },
+          "min": 0,
+          "max": 1000,
+          "step": 10,
+          "labelEvery": 100
+        },
+        "answer": "n",
+        "explain": "The blocks show {plural(h, 'hundred')} and {plural(t, 'ten')}: {n}. Find {100 * h}, then count on {plural(t, 'ten')}.",
+        "band3Trap": {
+          "reason": "6 to 9 tens, close to the next hundred",
+          "when": "t >= 6"
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "scale_by_ones",
+      "description": "Counts each mark as one when the marks go up in 5s, 10s, 50s or 100s (arrow at 260 on a 200 to 300 line marked in tens → reads 206)",
+      "reaction": "Each mark here is worth more than one. It's {answer}.",
+      "hint": "How many gaps between two labels? So what is each mark worth?"
+    },
+    {
+      "id": "swap_hundreds_tens",
+      "description": "Places a hundreds-and-tens number with those two digits swapped (puts 750 at 570)",
+      "reaction": "The first digit tells you which hundred to find. It's {answer}.",
+      "hint": "How many hundreds? Find that hundred on the line first."
+    }
+  ]
+}

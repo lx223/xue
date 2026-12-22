@@ -1,0 +1,450 @@
+{
+  "unit": "MA.Y3.AS.1c.k2",
+  "version": "0.3.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b03",
+  "sources": [
+    "NC Y3 maths statutory text (OGL): add and subtract numbers mentally, including: a three-digit number and hundreds",
+    "KP description MA.Y3.AS.1c.k2"
+  ],
+  "meta": {
+    "title": "Add and take away hundreds"
+  },
+  "intro": "Today: add and take away hundreds, like 352 add 400.",
+  "win": "Hundreds join the hundreds, and the rest stays put. You can add and take away hundreds now, {name}.",
+  "parentTip": "use £1 coins as hundreds. Make £3 and 52p, then add four £1 coins. Which coins changed?",
+  "episode": {
+    "id": "as1c-k2-main",
+    "title": "Hundreds join the hundreds",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "blocks",
+                "hundreds": 3,
+                "tens": 5,
+                "ones": 2
+              },
+              {
+                "kind": "blocks",
+                "hundreds": 4,
+                "tens": 0,
+                "ones": 0
+              }
+            ]
+          },
+          "caption": "352 and 400"
+        },
+        "seconds": 5,
+        "say": "We have 352 {items}. 400 more arrive in crates of a hundred."
+      },
+      {
+        "scene": "Regroup",
+        "props": {
+          "hundreds": 3,
+          "tens": 5,
+          "ones": 2,
+          "steps": [
+            {
+              "do": "add",
+              "hundreds": 4
+            }
+          ],
+          "caption": "blocks"
+        },
+        "seconds": 6,
+        "say": "3 hundreds and 4 hundreds make 7 hundreds. The tens and ones stay the same."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "352 + 400 = 752",
+          "sub": "3 + 4 = 7, so 7 hundreds"
+        },
+        "seconds": 6,
+        "say": "352 add 400 is 752. Take away works the same way, in hundreds."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "900 − 600 = ?"
+        },
+        "seconds": 6,
+        "say": "900 take away 600. 9 take away 6 is 3. So the answer is 3! What do you get, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                900,
+                "−",
+                600,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 300,
+          "diagnose": [
+            {
+              "response": 3,
+              "key": "hundreds_face_value"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 9 hundreds take away 6 hundreds is 3 hundreds: 300.",
+            "hundreds_face_value": "That's what I did! But these are hundreds. 3 hundreds is 300.",
+            "other": "9 take away 6 is 3, so 9 hundreds take away 6 hundreds is 3 hundreds: 300."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "645 − 200 = ?"
+        },
+        "seconds": 5,
+        "say": "Your turn. 645 take away 200.",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                645,
+                "−",
+                200,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 445,
+          "diagnose": [
+            {
+              "response": 625,
+              "key": "hundreds_from_tens"
+            },
+            {
+              "response": 845,
+              "key": "added"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 6 hundreds take away 2 hundreds is 4 hundreds. The 45 stays: 445.",
+            "hundreds_from_tens": "200 is 2 hundreds, so take it from the hundreds, not the tens. 445.",
+            "added": "This one takes away, so the answer is smaller than 645. 6 hundreds take away 2 hundreds: 445.",
+            "other": "Take 2 hundreds from 6 hundreds: 4 hundreds. The tens and ones stay: 445."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as1c-k2-reteach",
+    "title": "Jumps of a hundred",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 52,
+          "max": 852,
+          "start": 352,
+          "jumps": [
+            100,
+            100,
+            100,
+            100
+          ],
+          "step": 100,
+          "labelEvery": 100
+        },
+        "seconds": 8,
+        "say": "352 add 400 is four jumps of a hundred: 452, 552, 652, 752."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "352 + 400 = 752",
+          "sub": "the 52 stays the same"
+        },
+        "seconds": 5,
+        "say": "Each jump changed the hundreds. The 52 never changed."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "op": {
+            "choose": [
+              "add",
+              "sub"
+            ]
+          },
+          "kind": {
+            "choose": [
+              "pure",
+              "mixed",
+              "mixed"
+            ]
+          },
+          "x": {
+            "int": [
+              1,
+              8
+            ]
+          },
+          "y": {
+            "int": [
+              1,
+              8
+            ]
+          },
+          "rest": {
+            "int": [
+              0,
+              2519
+            ]
+          },
+          "xx": "kind == 'edge' ? (op == 'sub' ? 0 : 9 - y) : x",
+          "tail": "kind == 'pure' || (kind == 'edge' && op == 'add' && rest % 2 == 0) ? 0 : (kind == 'zero' ? 1 + rest % 9 : 10 + rest % 90)",
+          "a": "op == 'add' ? xx * 100 + tail : (xx + y) * 100 + tail",
+          "b": "100 * y"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "pure"
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "edge",
+                "zero",
+                "mixed"
+              ]
+            }
+          }
+        },
+        "where": [
+          "xx + y <= 9"
+        ],
+        "rep": "symbols",
+        "band3Trap": {
+          "reason": "a zero tens digit (305 + 400), an answer with no hundreds (452 − 400) or in the 900s",
+          "when": "tens(a) == 0 || (op == 'add' ? a + b : a - b) < 100 || (op == 'add' ? a + b : a - b) >= 900",
+          "rules": [
+            "hundreds_face_value"
+          ]
+        },
+        "prompt": "{a} {op == 'add' ? '+' : '−'} {b} = ?",
+        "say": "What is {a} {op == 'add' ? 'add' : 'take away'} {b}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "equation",
+            "parts": [
+              "{a}",
+              "{op == 'add' ? '+' : '−'}",
+              "{b}",
+              "=",
+              null
+            ]
+          }
+        },
+        "answer": "op == 'add' ? a + b : a - b",
+        "explain": "{op == 'add' ? plural(hundreds(a), 'hundred') + ' and ' + plural(y, 'hundred') + ' make ' + plural(hundreds(a) + y, 'hundred') + '.' : plural(hundreds(a), 'hundred') + ' take away ' + plural(y, 'hundred') + ' leaves ' + (hundreds(a) == y ? 'no hundreds' : plural(hundreds(a) - y, 'hundred')) + '.'}{tail == 0 ? '' : ' The ' + tail + ' does not change.'} So {a} {op == 'add' ? 'add' : 'take away'} {b} is {op == 'add' ? a + b : a - b}.",
+        "misconceptions": [
+          {
+            "id": "hundreds_face_value",
+            "when": "((tail == 0) && ((op == 'add' ? a + b : a - b) / 100) != null && ((op == 'add' ? a + b : a - b) / 100) >= 0 && !has([a, b], (op == 'add' ? a + b : a - b) / 100) && abs(((op == 'add' ? a + b : a - b) / 100) - (answer)) > 1) && (response == ((op == 'add' ? a + b : a - b) / 100))",
+            "example": "((tail == 0) && ((op == 'add' ? a + b : a - b) / 100) != null && ((op == 'add' ? a + b : a - b) / 100) >= 0 && !has([a, b], (op == 'add' ? a + b : a - b) / 100) && abs(((op == 'add' ? a + b : a - b) / 100) - (answer)) > 1) ? ((op == 'add' ? a + b : a - b) / 100) : answer"
+          },
+          {
+            "id": "hundreds_added_to_tens",
+            "when": "((op == 'add' && tail > 0 && tens(a) + y <= 9) && (a + 10 * y) != null && (a + 10 * y) >= 0 && !has([a, b], a + 10 * y) && abs((a + 10 * y) - (answer)) > 1 && (a + 10 * y) != ((op == 'add' ? a + b : a - b) / 100)) && (response == (a + 10 * y))",
+            "example": "((op == 'add' && tail > 0 && tens(a) + y <= 9) && (a + 10 * y) != null && (a + 10 * y) >= 0 && !has([a, b], a + 10 * y) && abs((a + 10 * y) - (answer)) > 1 && (a + 10 * y) != ((op == 'add' ? a + b : a - b) / 100)) ? (a + 10 * y) : answer"
+          },
+          {
+            "id": "hundreds_from_tens",
+            "when": "((op == 'sub' && tail > 0 && tens(a) >= y) && (a - 10 * y) != null && (a - 10 * y) >= 0 && !has([a, b], a - 10 * y) && abs((a - 10 * y) - (answer)) > 1 && (a - 10 * y) != ((op == 'add' ? a + b : a - b) / 100) && (a - 10 * y) != (a + 10 * y)) && (response == (a - 10 * y))",
+            "example": "((op == 'sub' && tail > 0 && tens(a) >= y) && (a - 10 * y) != null && (a - 10 * y) >= 0 && !has([a, b], a - 10 * y) && abs((a - 10 * y) - (answer)) > 1 && (a - 10 * y) != ((op == 'add' ? a + b : a - b) / 100) && (a - 10 * y) != (a + 10 * y)) ? (a - 10 * y) : answer"
+          },
+          {
+            "id": "added",
+            "when": "((op == 'sub') && (a + b) != null && (a + b) >= 0 && !has([a, b], a + b) && abs((a + b) - (answer)) > 1 && (a + b) != ((op == 'add' ? a + b : a - b) / 100) && (a + b) != (a + 10 * y) && (a + b) != (a - 10 * y)) && (response == (a + b))",
+            "example": "((op == 'sub') && (a + b) != null && (a + b) >= 0 && !has([a, b], a + b) && abs((a + b) - (answer)) > 1 && (a + b) != ((op == 'add' ? a + b : a - b) / 100) && (a + b) != (a + 10 * y) && (a + b) != (a - 10 * y)) ? (a + b) : answer"
+          },
+          {
+            "id": "subtracted",
+            "when": "((op == 'add' && a != b) && (a - b) != null && (a - b) >= 0 && !has([a, b], a - b) && abs((a - b) - (answer)) > 1 && (a - b) != ((op == 'add' ? a + b : a - b) / 100) && (a - b) != (a + 10 * y) && (a - b) != (a - 10 * y) && (a - b) != (a + b)) && (response == (a - b))",
+            "example": "((op == 'add' && a != b) && (a - b) != null && (a - b) >= 0 && !has([a, b], a - b) && abs((a - b) - (answer)) > 1 && (a - b) != ((op == 'add' ? a + b : a - b) / 100) && (a - b) != (a + 10 * y) && (a - b) != (a - 10 * y) && (a - b) != (a + b)) ? (a - b) : answer"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "op": {
+            "choose": [
+              "add",
+              "sub"
+            ]
+          },
+          "kind": {
+            "choose": [
+              "pure",
+              "mixed",
+              "mixed"
+            ]
+          },
+          "x": {
+            "int": [
+              1,
+              8
+            ]
+          },
+          "y": {
+            "int": [
+              1,
+              8
+            ]
+          },
+          "rest": {
+            "int": [
+              0,
+              2519
+            ]
+          },
+          "xx": "kind == 'edge' ? (op == 'sub' ? 0 : 9 - y) : x",
+          "tail": "kind == 'pure' || (kind == 'edge' && op == 'add' && rest % 2 == 0) ? 0 : (kind == 'zero' ? 1 + rest % 9 : 10 + rest % 90)",
+          "a": "op == 'add' ? xx * 100 + tail : (xx + y) * 100 + tail",
+          "b": "100 * y"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "pure"
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "edge",
+                "zero",
+                "mixed"
+              ]
+            }
+          }
+        },
+        "where": [
+          "xx + y <= 9"
+        ],
+        "rep": "base-10",
+        "band3Trap": {
+          "reason": "a zero tens digit (305 + 400), an answer with no hundreds (452 − 400) or in the 900s",
+          "when": "tens(a) == 0 || (op == 'add' ? a + b : a - b) < 100 || (op == 'add' ? a + b : a - b) >= 900",
+          "rules": [
+            "hundreds_face_value"
+          ]
+        },
+        "prompt": "{a} {op == 'add' ? '+' : '−'} {b} = ?",
+        "say": "Here is {a}. {op == 'add' ? 'Add' : 'Take away'} {plural(y, 'hundred')}. How many {op == 'add' ? 'altogether' : 'are left'}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "blocks",
+                "hundreds": "{hundreds(a)}",
+                "tens": "{tens(a)}",
+                "ones": "{ones(a)}"
+              },
+              {
+                "kind": "text",
+                "text": "{(op == 'add' ? '+ ' : '− ') + b}"
+              }
+            ]
+          }
+        },
+        "answer": "op == 'add' ? a + b : a - b",
+        "explain": "{op == 'add' ? plural(hundreds(a), 'hundred') + ' and ' + plural(y, 'hundred') + ' make ' + plural(hundreds(a) + y, 'hundred') + '.' : plural(hundreds(a), 'hundred') + ' take away ' + plural(y, 'hundred') + ' leaves ' + (hundreds(a) == y ? 'no hundreds' : plural(hundreds(a) - y, 'hundred')) + '.'}{tail == 0 ? '' : ' The ' + tail + ' does not change.'} So {a} {op == 'add' ? 'add' : 'take away'} {b} is {op == 'add' ? a + b : a - b}.",
+        "misconceptions": [
+          {
+            "id": "hundreds_face_value",
+            "when": "((tail == 0) && ((op == 'add' ? a + b : a - b) / 100) != null && ((op == 'add' ? a + b : a - b) / 100) >= 0 && !has([a, b, y, hundreds(a), tens(a), ones(a)], (op == 'add' ? a + b : a - b) / 100) && abs(((op == 'add' ? a + b : a - b) / 100) - (answer)) > 1) && (response == ((op == 'add' ? a + b : a - b) / 100))",
+            "example": "((tail == 0) && ((op == 'add' ? a + b : a - b) / 100) != null && ((op == 'add' ? a + b : a - b) / 100) >= 0 && !has([a, b, y, hundreds(a), tens(a), ones(a)], (op == 'add' ? a + b : a - b) / 100) && abs(((op == 'add' ? a + b : a - b) / 100) - (answer)) > 1) ? ((op == 'add' ? a + b : a - b) / 100) : answer"
+          },
+          {
+            "id": "hundreds_added_to_tens",
+            "when": "((op == 'add' && tail > 0 && tens(a) + y <= 9) && (a + 10 * y) != null && (a + 10 * y) >= 0 && !has([a, b, y, hundreds(a), tens(a), ones(a)], a + 10 * y) && abs((a + 10 * y) - (answer)) > 1 && (a + 10 * y) != ((op == 'add' ? a + b : a - b) / 100)) && (response == (a + 10 * y))",
+            "example": "((op == 'add' && tail > 0 && tens(a) + y <= 9) && (a + 10 * y) != null && (a + 10 * y) >= 0 && !has([a, b, y, hundreds(a), tens(a), ones(a)], a + 10 * y) && abs((a + 10 * y) - (answer)) > 1 && (a + 10 * y) != ((op == 'add' ? a + b : a - b) / 100)) ? (a + 10 * y) : answer"
+          },
+          {
+            "id": "hundreds_from_tens",
+            "when": "((op == 'sub' && tail > 0 && tens(a) >= y) && (a - 10 * y) != null && (a - 10 * y) >= 0 && !has([a, b, y, hundreds(a), tens(a), ones(a)], a - 10 * y) && abs((a - 10 * y) - (answer)) > 1 && (a - 10 * y) != ((op == 'add' ? a + b : a - b) / 100) && (a - 10 * y) != (a + 10 * y)) && (response == (a - 10 * y))",
+            "example": "((op == 'sub' && tail > 0 && tens(a) >= y) && (a - 10 * y) != null && (a - 10 * y) >= 0 && !has([a, b, y, hundreds(a), tens(a), ones(a)], a - 10 * y) && abs((a - 10 * y) - (answer)) > 1 && (a - 10 * y) != ((op == 'add' ? a + b : a - b) / 100) && (a - 10 * y) != (a + 10 * y)) ? (a - 10 * y) : answer"
+          },
+          {
+            "id": "added",
+            "when": "((op == 'sub') && (a + b) != null && (a + b) >= 0 && !has([a, b, y, hundreds(a), tens(a), ones(a)], a + b) && abs((a + b) - (answer)) > 1 && (a + b) != ((op == 'add' ? a + b : a - b) / 100) && (a + b) != (a + 10 * y) && (a + b) != (a - 10 * y)) && (response == (a + b))",
+            "example": "((op == 'sub') && (a + b) != null && (a + b) >= 0 && !has([a, b, y, hundreds(a), tens(a), ones(a)], a + b) && abs((a + b) - (answer)) > 1 && (a + b) != ((op == 'add' ? a + b : a - b) / 100) && (a + b) != (a + 10 * y) && (a + b) != (a - 10 * y)) ? (a + b) : answer"
+          },
+          {
+            "id": "subtracted",
+            "when": "((op == 'add' && a != b) && (a - b) != null && (a - b) >= 0 && !has([a, b, y, hundreds(a), tens(a), ones(a)], a - b) && abs((a - b) - (answer)) > 1 && (a - b) != ((op == 'add' ? a + b : a - b) / 100) && (a - b) != (a + 10 * y) && (a - b) != (a - 10 * y) && (a - b) != (a + b)) && (response == (a - b))",
+            "example": "((op == 'add' && a != b) && (a - b) != null && (a - b) >= 0 && !has([a, b, y, hundreds(a), tens(a), ones(a)], a - b) && abs((a - b) - (answer)) > 1 && (a - b) != ((op == 'add' ? a + b : a - b) / 100) && (a - b) != (a + 10 * y) && (a - b) != (a - 10 * y) && (a - b) != (a + b)) ? (a - b) : answer"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hundreds_face_value",
+      "description": "Uses the one-digit fact but forgets the numbers are hundreds (900 − 600 answered 3)",
+      "reaction": "The fact is right, but these are hundreds. Say it in hundreds. It's {answer}.",
+      "hint": "How many hundreds is that? What number is that many hundreds?"
+    },
+    {
+      "id": "hundreds_added_to_tens",
+      "description": "Adds the hundreds to the tens digit instead of the hundreds digit (352 + 400 → 392)",
+      "reaction": "Those are hundreds, so they join the hundreds. The tens stay the same. It's {answer}.",
+      "hint": "How many hundreds are you adding? Which digit shows the hundreds?"
+    },
+    {
+      "id": "hundreds_from_tens",
+      "description": "Takes the hundreds away from the tens digit instead of the hundreds digit (645 − 200 → 625)",
+      "reaction": "Those are hundreds, so take them from the hundreds. The tens stay the same. It's {answer}.",
+      "hint": "How many hundreds are you taking away? Which digit shows the hundreds?"
+    },
+    {
+      "id": "added",
+      "description": "Adds when the question is take away (645 − 200 → 845)",
+      "reaction": "This one takes away, so the answer is smaller than the first number. It's {answer}.",
+      "hint": "Look at the sign. Is it add or take away?"
+    },
+    {
+      "id": "subtracted",
+      "description": "Takes away when the question adds (352 + 200 → 152)",
+      "reaction": "This one adds, so the answer is bigger than the first number. It's {answer}.",
+      "hint": "Look at the sign. Is it add or take away?"
+    }
+  ]
+}

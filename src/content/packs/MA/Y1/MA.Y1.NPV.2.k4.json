@@ -1,0 +1,415 @@
+{
+  "unit": "MA.Y1.NPV.2.k4",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y1 batch A",
+  "sources": [
+    "NC Y1 maths statutory text (OGL): count, read and write numbers to 100 in numerals; count in multiples of twos, fives and tens",
+    "KP description MA.Y1.NPV.2.k4"
+  ],
+  "meta": {
+    "title": "Group in tens, then count"
+  },
+  "intro": "Today: put things in tens, then count the tens and the ones.",
+  "win": "You can count a big set in tens and ones, {name}!",
+  "parentTip": "pour out some dry pasta. Make piles of ten together. Count the piles in tens, then the rest.",
+  "episode": {
+    "id": "npv2-k4-main",
+    "title": "Tens, then ones",
+    "beats": [
+      {
+        "scene": "Spill",
+        "props": {
+          "count": 26,
+          "item": "theme"
+        },
+        "say": "Oh no, my {items} spilled! Counting one by one, I keep losing my place.",
+        "seconds": 6
+      },
+      {
+        "scene": "BundleTens",
+        "props": {
+          "count": 26,
+          "item": "theme"
+        },
+        "say": "Let's put them in tens. 2 tens, and 6 left over.",
+        "seconds": 7
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "tens": 2,
+            "ones": 6
+          },
+          "caption": "10, 20, then 21 … 26"
+        },
+        "say": "Say the tens: 10, 20. Then count on the ones: 21, 22, 23, 24, 25, 26.",
+        "seconds": 7
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 35,
+            "frames": 4
+          }
+        },
+        "say": "My turn. 3 full frames and 5 more. That's 8! Am I right, {name}?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "ten_frame",
+              "filled": 35,
+              "frames": 4
+            }
+          },
+          "answer": 35,
+          "diagnose": [
+            {
+              "response": 8,
+              "key": "tens_counted_as_ones"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Each full frame is 10: 10, 20, 30. Then 5 more is 35.",
+            "tens_counted_as_ones": "That's what I did! But a full frame is 10, not 1. 10, 20, 30, then 5 more: 35.",
+            "other": "Count the full frames in tens: 10, 20, 30. Then 31, 32, 33, 34, 35."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "objects",
+                "count": 50,
+                "groups": 5
+              },
+              {
+                "kind": "objects",
+                "count": 2
+              }
+            ]
+          }
+        },
+        "say": "Your turn. Each box holds ten dots. How many in all?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "row",
+              "items": [
+                {
+                  "kind": "objects",
+                  "count": 50,
+                  "groups": 5
+                },
+                {
+                  "kind": "objects",
+                  "count": 2
+                }
+              ]
+            }
+          },
+          "answer": 52,
+          "diagnose": [
+            {
+              "response": 7,
+              "key": "tens_counted_as_ones"
+            },
+            {
+              "response": 25,
+              "key": "swap_tens_ones"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 10, 20, 30, 40, 50, then 51, 52.",
+            "tens_counted_as_ones": "Each box is ten, not one. 10, 20, 30, 40, 50, then 51, 52.",
+            "swap_tens_ones": "5 tens and 2 ones. The tens come first: 52.",
+            "other": "Count the boxes in tens: 10, 20, 30, 40, 50. Then 51, 52."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv2-k4-reteach",
+    "title": "Jump in tens",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 50,
+          "start": 0,
+          "jumps": [
+            10,
+            10,
+            10,
+            10,
+            1,
+            1,
+            1
+          ],
+          "labelEvery": 10
+        },
+        "say": "4 groups of ten and 3 more. Jump ten, 4 times. Then step 1, 2, 3.",
+        "seconds": 8
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "40 and 3 is 43",
+          "sub": "tens, then the ones"
+        },
+        "say": "We land on 43: 4 tens and 3 ones.",
+        "seconds": 5
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": {
+            "int": [
+              2,
+              3
+            ]
+          },
+          "o": {
+            "int": [
+              1,
+              9
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "t": {
+              "int": [
+                2,
+                2
+              ]
+            }
+          },
+          "3": {
+            "t": {
+              "int": [
+                3,
+                3
+              ]
+            },
+            "o": {
+              "choose": [
+                0,
+                8,
+                9
+              ]
+            }
+          }
+        },
+        "rep": "ten-frame",
+        "prompt": "Full frames are tens. How many dots?",
+        "say": "A full frame is ten. How many dots are there?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "ten_frame",
+            "filled": "{10 * t + o}",
+            "frames": "{o == 0 ? t : t + 1}"
+          }
+        },
+        "answer": "10 * t + o",
+        "explain": "Tens: {join(range(10, 10 * t, 10), ', ')}. {o == 0 ? 'No ones, so it is ' + 10 * t : 'Count on ' + o + ' more: ' + (10 * t + o)}.",
+        "misconceptions": [
+          {
+            "id": "tens_counted_as_ones",
+            "when": "o != 0 && t + o != 10 && response == t + o",
+            "example": "o != 0 && t + o != 10 ? t + o : 10 * t + o"
+          },
+          {
+            "id": "swap_tens_ones",
+            "when": "o != t && o != 0 && response == 10 * o + t",
+            "example": "o != t && o != 0 ? 10 * o + t : 10 * t + o"
+          }
+        ],
+        "band3Trap": "3 full frames with 0, 8 or 9 more dots"
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": {
+            "int": [
+              2,
+              7
+            ]
+          },
+          "o": {
+            "int": [
+              0,
+              9
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "t": {
+              "int": [
+                2,
+                4
+              ]
+            },
+            "o": {
+              "int": [
+                1,
+                9
+              ]
+            }
+          },
+          "3": {
+            "t": {
+              "int": [
+                3,
+                6
+              ]
+            },
+            "o": {
+              "choose": [
+                0,
+                7,
+                8,
+                9
+              ]
+            }
+          }
+        },
+        "rep": "objects",
+        "prompt": "Each box holds 10. How many dots?",
+        "say": "Each box holds ten dots. How many dots in all?",
+        "widget": {
+          "type": "number-entry",
+          "show": "{{kind: 'row', items: o == 0 ? [{kind: 'objects', count: 10 * t, groups: t}] : [{kind: 'objects', count: 10 * t, groups: t}, {kind: 'objects', count: o}]}}"
+        },
+        "answer": "10 * t + o",
+        "explain": "Tens: {join(range(10, 10 * t, 10), ', ')}. {o == 0 ? 'No ones, so it is ' + 10 * t : 'Count on ' + o + ' more: ' + (10 * t + o)}.",
+        "misconceptions": [
+          {
+            "id": "tens_counted_as_ones",
+            "when": "o != 0 && t + o != 10 && response == t + o",
+            "example": "o != 0 && t + o != 10 ? t + o : 10 * t + o"
+          },
+          {
+            "id": "swap_tens_ones",
+            "when": "o != t && o != 0 && response == 10 * o + t",
+            "example": "o != t && o != 0 ? 10 * o + t : 10 * t + o"
+          }
+        ],
+        "band3Trap": "no loose ones, or more ones than tens (so a swapped answer looks right)"
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": {
+            "int": [
+              2,
+              7
+            ]
+          },
+          "o": {
+            "int": [
+              0,
+              9
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "t": {
+              "int": [
+                2,
+                4
+              ]
+            },
+            "o": {
+              "int": [
+                1,
+                9
+              ]
+            }
+          },
+          "3": {
+            "t": {
+              "int": [
+                3,
+                6
+              ]
+            },
+            "o": {
+              "choose": [
+                0,
+                7,
+                8,
+                9
+              ]
+            }
+          }
+        },
+        "rep": "base-10",
+        "prompt": "How many cubes? Each stick is 10.",
+        "say": "Each stick is 10 cubes. How many cubes are there?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "blocks",
+            "tens": "{t}",
+            "ones": "{o}"
+          }
+        },
+        "answer": "10 * t + o",
+        "explain": "Tens: {join(range(10, 10 * t, 10), ', ')}. {o == 0 ? 'No ones, so it is ' + 10 * t : 'Count on ' + o + ' more: ' + (10 * t + o)}.",
+        "misconceptions": [
+          {
+            "id": "tens_counted_as_ones",
+            "when": "o != 0 && t + o != 10 && response == t + o",
+            "example": "o != 0 && t + o != 10 ? t + o : 10 * t + o"
+          },
+          {
+            "id": "swap_tens_ones",
+            "when": "o != t && o != 0 && response == 10 * o + t",
+            "example": "o != t && o != 0 ? 10 * o + t : 10 * t + o"
+          }
+        ],
+        "band3Trap": "no loose cubes, or more ones than tens (so a swapped answer looks right)"
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "tens_counted_as_ones",
+      "description": "Counts each ten (a full frame, a box of ten, a stick) as one (3 full frames and 5 more → 8)",
+      "reaction": "A full ten counts as 10, not 1. It's {answer}.",
+      "hint": "Say the tens first: 10, 20, 30… Then count on the rest."
+    },
+    {
+      "id": "swap_tens_ones",
+      "description": "Says the ones before the tens (5 tens and 2 ones → 25)",
+      "reaction": "Say the tens first, then the ones: {answer}.",
+      "hint": "How many tens are there? Start with those."
+    }
+  ]
+}

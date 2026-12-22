@@ -1,0 +1,377 @@
+{
+  "unit": "MA.Y1.NPV.2.k3",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y1 batch A",
+  "sources": [
+    "NC Y1 maths statutory text (OGL): count, read and write numbers to 100 in numerals; count in multiples of twos, fives and tens",
+    "KP description MA.Y1.NPV.2.k3"
+  ],
+  "meta": {
+    "title": "Count up to 20"
+  },
+  "intro": "Today: count up to 20 things without losing your place.",
+  "win": "You can count up to 20 things in rows and circles, {name}!",
+  "parentTip": "lay up to 20 buttons in a circle. Mark where you start, then count.",
+  "episode": {
+    "id": "npv2-k3-main",
+    "title": "Keep your place",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 14
+          }
+        },
+        "say": "So many {items}! How many are there? Let's count carefully.",
+        "seconds": 5
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 14,
+            "frames": 2
+          },
+          "caption": "10 and 4 more"
+        },
+        "say": "Fill a ten frame: that's 10. Then 11, 12, 13, 14 in the next one.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "pictures",
+            "pic": "counter",
+            "count": 12,
+            "layout": "ring",
+            "label": "counters in a ring"
+          }
+        },
+        "say": "In a ring, start at the top one. Stop just before you get back to it.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "pictures",
+            "pic": "counter",
+            "count": 9,
+            "layout": "ring",
+            "label": "counters in a ring"
+          }
+        },
+        "say": "I'll count round: 1, 2, 3 … 9, 10! There are 10. Am I right, {name}?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "pictures",
+              "pic": "counter",
+              "count": 9,
+              "layout": "ring",
+              "label": "counters in a ring"
+            }
+          },
+          "answer": 9,
+          "diagnose": [
+            {
+              "response": 10,
+              "key": "counted_start_twice"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 9. I counted the first dot again, so I got one too many.",
+            "counted_start_twice": "That's what I did! I counted the start dot again. Stop before it: 9.",
+            "other": "Start at the top and go round once: 9."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "array",
+            "rows": 2,
+            "cols": 8
+          }
+        },
+        "say": "Your turn. How many dots? Count along each row.",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "array",
+              "rows": 2,
+              "cols": 8
+            }
+          },
+          "answer": 16,
+          "diagnose": [
+            {
+              "response": 8,
+              "key": "one_row"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 8 in the top row, then 9 to 16 along the bottom.",
+            "one_row": "That's one row. Keep counting along the bottom: 9, 10 … 16.",
+            "other": "Count the top row: 8. Then keep going: 9, 10 … 16."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv2-k3-reteach",
+    "title": "Tens and ones",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "tens": 1,
+            "ones": 3
+          },
+          "caption": "13"
+        },
+        "say": "A ten stick is 10 cubes. Count on the loose cubes: 11, 12, 13.",
+        "seconds": 5
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "tens": 1,
+            "ones": 7
+          },
+          "caption": "17"
+        },
+        "say": "1 ten and 7 more: 11, 12, 13, 14, 15, 16, 17.",
+        "seconds": 5
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              11,
+              20
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                11,
+                14
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "int": [
+                16,
+                20
+              ]
+            }
+          }
+        },
+        "rep": "objects",
+        "prompt": "How many {band == 3 ? 'counters' : 'dots'}?",
+        "say": "{band == 3 ? 'They are all mixed up. Count each one once.' : 'Count the dots. Keep your place.'} How many?",
+        "widget": {
+          "type": "number-entry",
+          "show": "{band == 3 ? {kind: 'pictures', pic: 'counter', count: n, layout: 'scatter', seed: 7 * n + 3, label: 'counters, all mixed up'} : {kind: 'objects', count: n}}"
+        },
+        "answer": "n",
+        "explain": "{band == 3 ? 'Touch each one once as you count. There are ' + n : 'The top row is 10. Then ' + join(range(11, n), ', ') + '. There are ' + n}.",
+        "band3Trap": "scattered, with no rows to follow"
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              10,
+              16
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                8,
+                11
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "int": [
+                16,
+                20
+              ]
+            }
+          }
+        },
+        "rep": "picture",
+        "prompt": "How many counters in the ring?",
+        "say": "Start at the top one. Count once round. How many?",
+        "widget": {
+          "type": "number-entry",
+          "show": "{{kind: 'pictures', pic: 'counter', count: n, layout: 'ring', label: 'counters in a ring'}}"
+        },
+        "answer": "n",
+        "explain": "Start at the top. Go round once, one number for each. There are {n}.",
+        "misconceptions": [
+          {
+            "id": "counted_start_twice",
+            "when": "response == n + 1",
+            "example": "n + 1",
+            "overlapOk": "in a ring, counting the first one again gives exactly one too many: that is the error"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              11,
+              20
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                11,
+                14
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "int": [
+                16,
+                20
+              ]
+            }
+          }
+        },
+        "rep": "ten-frame",
+        "prompt": "How many dots?",
+        "say": "{band == 3 ? 'One frame is full.' : 'Each full ten frame holds 10.'} How many dots?",
+        "widget": {
+          "type": "number-entry",
+          "show": "{band == 3 ? {kind: 'row', items: [{kind: 'ten_frame', filled: n - 10}, {kind: 'ten_frame', filled: 10}]} : {kind: 'ten_frame', filled: n, frames: 2}}"
+        },
+        "answer": "n",
+        "explain": "{band == 3 ? 'The full frame is 10. Count on the other one: ' : 'One full frame is 10. Then '}{join(range(11, n), ', ')}{n == 20 ? '. Both frames are full' : ''}. There are {n}.",
+        "misconceptions": [
+          {
+            "id": "counted_frame_spaces",
+            "when": "n <= 18 && response == 20",
+            "example": "n <= 18 ? 20 : n"
+          }
+        ],
+        "band3Trap": "the full frame is drawn second, so the part-filled frame comes first"
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "r": {
+            "int": [
+              2,
+              4
+            ]
+          },
+          "c": {
+            "int": [
+              3,
+              6
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "r": {
+              "int": [
+                2,
+                2
+              ]
+            }
+          },
+          "3": {
+            "r": {
+              "int": [
+                3,
+                4
+              ]
+            },
+            "c": {
+              "int": [
+                5,
+                6
+              ]
+            }
+          }
+        },
+        "where": [
+          "r * c <= 20",
+          "r * c >= 8"
+        ],
+        "rep": "array",
+        "prompt": "How many dots?",
+        "say": "The dots are in rows. Count along each row. How many?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "array",
+            "rows": "{r}",
+            "cols": "{c}"
+          }
+        },
+        "answer": "r * c",
+        "explain": "Count along each row, then go on to the next. There are {r * c}."
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "counted_frame_spaces",
+      "description": "Counts the empty boxes of the ten frames as well as the dots (17 dots in 2 frames → 20)",
+      "reaction": "Only the dots count, not the empty boxes. It's {answer}.",
+      "hint": "Point only at the boxes with a dot in. How many?"
+    },
+    {
+      "id": "counted_start_twice",
+      "description": "Counting round a ring, counts the first one again at the end, so gets one too many (9 in a ring → 10)",
+      "reaction": "The first one got counted again at the end. Stop just before it: {answer}.",
+      "hint": "Put a finger on the top one. Stop when you get back to it."
+    }
+  ]
+}

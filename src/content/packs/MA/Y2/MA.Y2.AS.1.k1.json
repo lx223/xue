@@ -1,0 +1,184 @@
+{
+  "unit": "MA.Y2.AS.1.k1",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch B; review-lint clean-up 2026-12-15",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): solve problems with addition and subtraction using concrete objects and pictorial representations",
+    "KP description MA.Y2.AS.1.k1"
+  ],
+  "meta": { "title": "Join the groups" },
+  "intro": "Today: put two groups together and find how many altogether.",
+  "win": "You can join two groups and find the total, {name}!",
+  "parentTip": "make two piles of spoons or socks. Push them together and count how many altogether, starting from the bigger pile.",
+  "episode": {
+    "id": "as1-k1-main",
+    "title": "Push them together",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "row", "items": [{ "kind": "objects", "count": 7 }, { "kind": "objects", "count": 4 }] }, "caption": "7 and 4" },
+        "seconds": 5,
+        "say": "I've got 7 {items} in one pile and 4 in another. How many altogether?"
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "ten_frame", "filled": 11, "frames": 2 }, "caption": "7 and 4 joined" },
+        "seconds": 6,
+        "say": "Push the piles together. They fill one ten frame, with 1 more. That's 11."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "7 + 4 = 11", "sub": "adding means joining" },
+        "seconds": 5,
+        "say": "Joining groups is adding. 7 add 4 makes 11 altogether."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "row", "items": [{ "kind": "objects", "count": 8 }, { "kind": "objects", "count": 5 }] }, "caption": "8 and 5" },
+        "seconds": 6,
+        "say": "8 and 5. I start at 8 and touch the first new one: 8, 9, 10, 11, 12. So 12? What is 8 add 5, {name}?",
+        "yourTurn": {
+          "widget": { "type": "number-entry", "show": { "kind": "equation", "parts": [8, "+", 5, "=", null] } },
+          "answer": 13,
+          "diagnose": [
+            { "response": 12, "key": "off_by_one" },
+            { "response": 3, "key": "subtracted" }
+          ],
+          "react": {
+            "correct": "Yes, 13! I said 8 again on a new one. The first new one is 9: 9, 10, 11, 12, 13.",
+            "off_by_one": "That's what I got! But the 8 were already counted. The first new one is 9, so we reach 13.",
+            "subtracted": "3 is how many more 8 is than 5. Joining means adding: 8 and 5 make 13.",
+            "other": "Start at 8 and count on 5 new ones: 9, 10, 11, 12, 13. It's 13."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "row", "items": [{ "kind": "objects", "count": 6 }, { "kind": "objects", "count": 9 }] }, "caption": "6 and 9" },
+        "seconds": 5,
+        "say": "Your turn. 6 and 9. How many altogether? Try starting with the 9.",
+        "yourTurn": {
+          "widget": { "type": "number-entry", "show": { "kind": "equation", "parts": [6, "+", 9, "=", null] } },
+          "answer": 15,
+          "diagnose": [
+            { "response": 14, "key": "off_by_one" },
+            { "response": 3, "key": "subtracted" }
+          ],
+          "react": {
+            "correct": "Yes! Start at 9 and count on 6: 10, 11, 12, 13, 14, 15. 6 + 9 = 15.",
+            "off_by_one": "So close. The 9 are already counted, so count 6 new ones: 10 up to 15. It's 15.",
+            "subtracted": "3 is how many more 9 is than 6. Joining means adding: 6 + 9 = 15.",
+            "other": "9 and 6 more: 10, 11, 12, 13, 14, 15. It's 15."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as1-k1-reteach",
+    "title": "Hop them on",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": { "min": 0, "max": 20, "start": 7, "jumps": [1, 1, 1, 1], "labelEvery": 5 },
+        "seconds": 6,
+        "say": "Put the 7 on the line. The other group has 4, so make 4 hops: 8, 9, 10, 11."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "7 + 4 = 11", "sub": "one hop for each new one" },
+        "seconds": 5,
+        "say": "We land on 11. 7 and 4 joined together make 11."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": { "g": { "int": [1, 5] }, "a": { "int": [2, 12] }, "b": { "int": [2, 8] } },
+        "bands": { "1": { "a": { "int": [2, 6] }, "b": { "int": [2, 4] } }, "3": { "a": { "int": [5, 9] }, "b": "10 - a + g" } },
+        "band3Trap": { "reason": "the two groups always make more than 10, so counting on crosses a ten", "when": "a < 10 && a + b > 10" },
+        "where": ["a + b <= 20"],
+        "rep": "objects",
+        "prompt": "{a} and {b}. How many altogether?",
+        "say": "{a} counters and {b} counters. How many altogether?",
+        "widget": { "type": "number-entry", "show": { "kind": "row", "items": [{ "kind": "objects", "count": "{a}", "shape": "dot" }, { "kind": "objects", "count": "{b}", "shape": "dot" }] } },
+        "answer": "a + b",
+        "explain": "Join them: {max(a, b)} and {min(a, b)} more makes {a + b}.",
+        "misconceptions": [
+          { "id": "off_by_one", "when": "response == a + b - 1", "example": "a + b - 1", "overlapOk": "counting the start number again is the misconception (the fencepost); one direction only" },
+          { "id": "subtracted", "when": "a != b && a != 2 * b && b != 2 * a && response == abs(a - b)", "example": "a == b || a == 2 * b || b == 2 * a ? a + b : abs(a - b)" },
+          { "id": "one_group_only", "when": "response == a || response == b", "example": "abs(a - b) == a ? b : a", "overlapOk": "giving one of the groups shown is the misconception" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": { "i": { "int": [0, 3] }, "g": { "int": [1, 5] }, "a": { "int": [3, 12] }, "b": { "int": [2, 8] } },
+        "bands": { "1": { "a": { "int": [2, 6] }, "b": { "int": [2, 4] } }, "3": { "a": { "int": [5, 9] }, "b": "10 - a + g" } },
+        "band3Trap": { "reason": "the two groups always make more than 10, so counting on crosses a ten", "when": "a < 10 && a + b > 10" },
+        "where": ["a + b <= 20"],
+        "rep": "picture",
+        "prompt": "{a} {at(['marbles', 'balls', 'stars', 'gems'], i)} and {b} more. How many altogether?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "row",
+            "items": [
+              { "kind": "objects", "count": "{a}", "shape": "{at(['marble', 'ball', 'star', 'gem'], i)}" },
+              { "kind": "objects", "count": "{b}", "shape": "{at(['marble', 'ball', 'star', 'gem'], i)}" }
+            ]
+          }
+        },
+        "answer": "a + b",
+        "explain": "Start with the {max(a, b)} and count on {min(a, b)}: that makes {a + b} altogether.",
+        "misconceptions": [
+          { "id": "off_by_one", "when": "response == a + b - 1", "example": "a + b - 1", "overlapOk": "counting the start number again is the misconception (the fencepost); one direction only" },
+          { "id": "subtracted", "when": "a != b && a != 2 * b && b != 2 * a && response == abs(a - b)", "example": "a == b || a == 2 * b || b == 2 * a ? a + b : abs(a - b)" },
+          { "id": "one_group_only", "when": "response == a || response == b", "example": "abs(a - b) == a ? b : a", "overlapOk": "giving one of the groups shown is the misconception" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": { "g": { "int": [1, 5] }, "a": { "int": [5, 14] }, "b": { "int": [2, 9] } },
+        "bands": { "1": { "a": { "int": [2, 8] }, "b": { "int": [2, 5] } }, "3": { "a": { "int": [5, 9] }, "b": "10 - a + g" } },
+        "where": ["a + b <= 20"],
+        "rep": "symbols",
+        "prompt": "{a} + {b} = ?",
+        "say": "What is {a} add {b}?",
+        "widget": { "type": "number-entry", "show": { "kind": "equation", "parts": ["{a}", "+", "{b}", "=", null] } },
+        "answer": "a + b",
+        "explain": "Picture {a} and {b} pushed together: {a} add {b} is {a + b}.",
+        "misconceptions": [
+          { "id": "off_by_one", "when": "response == a + b - 1", "example": "a + b - 1", "overlapOk": "counting the start number again is the misconception (the fencepost); one direction only" },
+          { "id": "subtracted", "when": "a != b && a != 2 * b && b != 2 * a && response == abs(a - b)", "example": "a == b || a == 2 * b || b == 2 * a ? a + b : abs(a - b)" }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "off_by_one",
+      "description": "Counts on from the first group but says its number again on the first new object, so the total is one short (8 and 5: says 8, 9, 10, 11, 12 and answers 12)",
+      "reaction": "I think you said the start number again on the first new one. The next number is the first new one: it's {answer}.",
+      "hint": "The first group is already counted. What number do you say for the first new one?"
+    },
+    {
+      "id": "subtracted",
+      "description": "Finds the difference between the groups instead of joining them (9 and 6 → 3)",
+      "reaction": "That's how many more one group has. Altogether means join them: {answer}.",
+      "hint": "Push the two groups together. Are there more or fewer now?"
+    },
+    {
+      "id": "one_group_only",
+      "description": "Gives the size of one group instead of the total (7 and 4 → 7)",
+      "reaction": "That's just one group. Join both groups: {answer} altogether.",
+      "hint": "Did you count the other group too?"
+    }
+  ]
+}

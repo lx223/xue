@@ -1,0 +1,374 @@
+{
+  "unit": "MA.Y2.M.1.k3",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch G; review-lint clean-up 2026-12-15",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): choose and use appropriate standard units to estimate and measure length/height in any direction (m/cm); mass (kg/g); temperature (°C); capacity (litres/ml) to the nearest appropriate unit, using rulers, scales, thermometers and measuring vessels",
+    "KP description MA.Y2.M.1.k3"
+  ],
+  "meta": {
+    "title": "Good guesses for length"
+  },
+  "intro": "Today: estimate lengths. A sensible guess in cm or m!",
+  "win": "You can make sensible estimates in centimetres and metres, {name}!",
+  "parentTip": "guess how long a spoon is in cm and how long the hallway is in m, then measure to check.",
+  "episode": {
+    "id": "m1-k3-main",
+    "title": "Sensible guesses",
+    "beats": [
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "About how long?",
+          "sub": "a sensible guess"
+        },
+        "seconds": 5,
+        "say": "No ruler today! Let's estimate how long my {item} is. Estimate means a sensible guess."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "1 cm",
+          "sub": "about as wide as a fingertip"
+        },
+        "seconds": 5,
+        "say": "1 centimetre is about as wide as your fingertip. We use centimetres for small things."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "1 m",
+          "sub": "about floor to door handle"
+        },
+        "seconds": 5,
+        "say": "1 metre is much longer: about from the floor to a door handle. We use metres for big things."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "A door?"
+        },
+        "seconds": 5,
+        "say": "A door is about how tall? I think about 20 centimetres. What is a sensible guess, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "text",
+              "text": "A door is about…"
+            },
+            "options": [
+              {
+                "label": "2 cm",
+                "value": "2cm"
+              },
+              {
+                "label": "20 cm",
+                "value": "20cm"
+              },
+              {
+                "label": "2 m",
+                "value": "2m"
+              }
+            ]
+          },
+          "answer": "2m",
+          "diagnose": [
+            {
+              "response": "20cm",
+              "key": "unit_too_small"
+            }
+          ],
+          "react": {
+            "correct": "Yes! A door is taller than a grown-up: about 2 metres.",
+            "unit_too_small": "That's what I said! But 20 centimetres is shorter than a ruler. A door is about 2 metres tall.",
+            "other": "2 centimetres is tiny, like a button. A door is taller than a grown-up: about 2 metres."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ruler",
+            "max": 30,
+            "major": 10,
+            "value": 18,
+            "unit": "cm"
+          }
+        },
+        "seconds": 6,
+        "say": "Your turn. This ruler only shows 0, 10, 20 and 30. About how long is the strip?",
+        "yourTurn": {
+          "widget": {
+            "type": "measure-read",
+            "instrument": {
+              "kind": "ruler",
+              "max": 30,
+              "major": 10,
+              "value": 18,
+              "unit": "cm"
+            },
+            "unit": "cm"
+          },
+          "answer": 18,
+          "check": {
+            "kind": "number",
+            "tolerance": 2
+          },
+          "diagnose": [
+            {
+              "response": 1,
+              "key": "scale_by_ones"
+            },
+            {
+              "response": 2,
+              "key": "scale_by_ones"
+            }
+          ],
+          "react": {
+            "correct": "Good estimate! It ends a bit before 20, so about 18 centimetres.",
+            "scale_by_ones": "Each space here is 10 centimetres, not 1. It ends just before 20, so about 18 centimetres.",
+            "other": "It ends a little before 20, so about 18 or 19 centimetres is a good estimate."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "m1-k3-reteach",
+    "title": "Use what you know",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 10
+          },
+          "caption": "10 fingertips: about 10 cm"
+        },
+        "seconds": 6,
+        "say": "Put 10 fingertips side by side. That's about 10 centimetres."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "bar_model",
+            "bars": [
+              {
+                "parts": [
+                  {
+                    "value": "1 m",
+                    "size": 1
+                  },
+                  {
+                    "value": "1 m",
+                    "size": 1
+                  }
+                ],
+                "label": "door"
+              }
+            ]
+          },
+          "caption": "a door: about 2 m"
+        },
+        "seconds": 5,
+        "say": "A metre is about floor to door handle. A door is about 2 of those: about 2 metres."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "pencil: 15 cm",
+          "sub": "door: 2 m"
+        },
+        "seconds": 5,
+        "say": "Use things you know. A pencil is about 15 centimetres. Small things: centimetres. Big things: metres."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "i": {
+            "int": [
+              0,
+              11
+            ]
+          },
+          "obj": "at(['pencil', 'crayon', 'paperclip', 'spoon', 'school shoe', 'reading book', 'bed', 'door', 'car', 'bus', 'giraffe', 'swimming pool', 'school ruler', 'table', 'classroom', 'skipping rope', 'teddy bear', 'school hall'], i)",
+          "v": "at([15, 8, 3, 15, 20, 25, 2, 2, 4, 10, 5, 25, 30, 1, 8, 2, 30, 20], i)",
+          "u": "at(['cm', 'cm', 'cm', 'cm', 'cm', 'cm', 'm', 'm', 'm', 'm', 'm', 'm', 'cm', 'm', 'm', 'm', 'cm', 'm'], i)",
+          "o": "u == 'cm' ? 'm' : 'cm'",
+          "d": "at(['long', 'long', 'long', 'long', 'long', 'tall', 'long', 'tall', 'long', 'long', 'tall', 'long', 'long', 'long', 'long', 'long', 'tall', 'long'], i)",
+          "W": "u == 'cm' ? 'centimetres' : (v == 1 ? 'metre' : 'metres')",
+          "x": "v < 10 ? v * 10 : (obj == 'teddy bear' ? 3 : v + 50)"
+        },
+        "rep": "text-passage",
+        "prompt": "About how {d} is a {obj}?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "text",
+            "text": "a {obj}"
+          },
+          "options": [
+            {
+              "label": "about {v} {u}",
+              "value": "{v} {u}"
+            },
+            {
+              "label": "about {v} {o}",
+              "value": "{v} {o}"
+            },
+            {
+              "label": "about {x} {u}",
+              "value": "{x} {u}"
+            }
+          ]
+        },
+        "answer": "v + ' ' + u",
+        "answerText": "about {v} {W}",
+        "explain": "A {obj} is about {v} {W} {d}. {u == 'cm' ? 'It is small, so centimetres.' : 'It is big, so metres.'}",
+        "misconceptions": [
+          {
+            "id": "unit_too_small",
+            "when": "u == 'm' && response == v + ' cm'",
+            "example": "u == 'm' ? v + ' cm' : v + ' ' + u"
+          },
+          {
+            "id": "unit_too_big",
+            "when": "u == 'cm' && response == v + ' m'",
+            "example": "u == 'cm' ? v + ' m' : v + ' ' + u"
+          }
+        ],
+        "bands": {
+          "3": {
+            "i": {
+              "int": [
+                12,
+                17
+              ]
+            }
+          }
+        },
+        "band3Trap": {
+          "reason": "objects near the centimetre/metre boundary (a table, a school ruler, a teddy bear)",
+          "when": "i >= 12",
+          "rules": [
+            "unit_too_small",
+            "unit_too_big"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "M": 30,
+          "J": 10,
+          "t": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "o": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "n": "t == 0 ? 4 + o % 6 : 10 * t + o"
+        },
+        "bands": {
+          "1": {
+            "M": 20,
+            "J": 5,
+            "t": {
+              "int": [
+                1,
+                3
+              ]
+            },
+            "o": {
+              "int": [
+                1,
+                4
+              ]
+            },
+            "n": "5 * t + o"
+          },
+          "3": {
+            "M": 50,
+            "t": {
+              "int": [
+                1,
+                4
+              ]
+            },
+            "o": {
+              "int": [
+                3,
+                7
+              ]
+            }
+          }
+        },
+        "rep": "ruler",
+        "prompt": "About how long is the strip?",
+        "say": "This ruler only has a mark every {J} centimetres. About how long is the strip?",
+        "widget": {
+          "type": "measure-read",
+          "instrument": {
+            "kind": "ruler",
+            "max": "{M}",
+            "major": "{J}",
+            "value": "{n}",
+            "unit": "cm"
+          },
+          "unit": "cm"
+        },
+        "check": {
+          "kind": "number",
+          "tolerance": 2
+        },
+        "answer": "n",
+        "answerText": "about {n} centimetres",
+        "explain": "It ends between {floor(n / J) * J} and {floor(n / J) * J + J}. About {n} centimetres is a good estimate.",
+        "misconceptions": [
+          {
+            "id": "scale_by_ones",
+            "when": "floor(n / J) >= 1 && (response == floor(n / J) || response == floor(n / J) + 1)",
+            "example": "floor(n / J) >= 1 ? floor(n / J) : n"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "unit_too_small",
+      "description": "Picks the small unit for something long or tall (says a door is about 2 cm, or a bus about 10 cm)",
+      "reaction": "That's big! A bigger unit fits better: {answer}.",
+      "hint": "Could you hold it in one hand?"
+    },
+    {
+      "id": "unit_too_big",
+      "description": "Picks the big unit for something short (says a crayon is about 8 m)",
+      "reaction": "That's small. A smaller unit fits better: {answer}.",
+      "hint": "Could you hold it in one hand?"
+    },
+    {
+      "id": "scale_by_ones",
+      "description": "Counts each labelled step as 1 when the labels go up in 5s or 10s (reads a strip ending near 18 on a ruler marked 0, 10, 20, 30 as 1 or 2)",
+      "reaction": "Each space between the labels is more than 1 centimetre here. It's {answer}.",
+      "hint": "What are the labels counting in?"
+    }
+  ]
+}

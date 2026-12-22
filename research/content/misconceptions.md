@@ -1,0 +1,450 @@
+# Misconception registry (maths)
+
+**This file is the registry.** `npm run content:check` reads it: every misconception id a pack uses must be listed here, and an id may be listed only once in the whole file, with one meaning. Reuse an id only when its meaning matches; if a pack's error is different (even the mirror image, e.g. tens added to the ones vs ones added to the tens), give it a new id. Format the checker reads: any Markdown table row whose first cell is a `backticked_id`; the cell under the column headed "meaning" is its meaning. Other columns are notes.
+
+Year coordinators add new ids under a `## <YEAR>` section at the end (table `| id | meaning |`), merging only within their own section. Ids are lower_snake_case.
+
+The first table was generated from the Year 2 packs on 2026-11-28 (`src/content/packs/MA/Y2`, `src/content/packs/npv2`); its "packs" and "used in" columns are a snapshot. 68 ids were used in 2 or more packs: the shared core.
+
+| id | packs | meaning (first pack's description) | used in |
+|---|---:|---|---|
+| `off_by_one` | 44 | Counts one object twice or misses one when joining (says 8 + 5 = 12 by saying '8' on the first new object) | AS.1.k1, AS.1.k10, AS.1.k2, AS.1.k3, AS.1.k4, AS.1.k5, AS.1.k6, AS.1.k8 … |
+| `added` | 40 | Adds in a take-away or a 'how many more' story, often because the word 'more' appears (15 and 9, how many more → 24) | AS.1.k12, AS.1.k13, AS.1.k14, AS.1.k15, AS.1.k16, AS.1.k6, AS.1.k7, AS.1.k8 … |
+| `subtracted` | 25 | Finds the difference between the groups instead of the total (8 and 5 → 3) | AS.1.k1, AS.1.k11, AS.1.k13, AS.1.k14, AS.1.k16, AS.1.k2, AS.1.k3, AS.1.k4 … |
+| `picked_smaller` | 12 | Picks the smaller fraction when asked for the larger (same-size parts) | EXT.1.k4, GS.1.k2, GS.2.k2, M.2.k1, M.2.k3, M.3.k1, M.3.k4, NPV.4.k1 … |
+| `swap_tens_ones` | 9 | Writes the digits the wrong way round (4 tens and 7 ones → 74) | NPV.2.k1, NPV.2.k2, NPV.3.k1, NPV.3.k2, NPV.3.k3, NPV.3.k5, NPV.5.k1, NPV.5.k2 … |
+| `category_mixup` | 8 | Has the right numbers but puts them against the wrong categories (copies 4, 2, 5 in table order into rows listed Fish, Cat, Dog) | S.1.k1, S.1.k2, S.1.k3, S.1.k4, S.1.k5, S.1.k6, S.2.k1, S.2.k2 |
+| `other_part` | 8 | Names the other part: the unshaded, not-chosen or left-over fraction instead of the one asked (says 3/4 when 1 of 4 equal parts is shaded) | EXT.1.k1, EXT.1.k2, EXT.1.k3, F.1.k2, F.1.k3, F.1.k4, F.1.k6, F.2.k1 |
+| `reversed` | 8 | Counts from the wrong end of the line (puts 1/4 of the way along at the 3/4 mark) | F.1.k5, GP.2.k2, M.2.k2, M.2.k3, M.8.k1, NPV.4.k4, NPV.5.k4, S.2.k3 |
+| `smaller_from_larger` | 8 | Takes the smaller ones digit from the larger, whichever number it belongs to (14 - 6: does 6 - 4 = 2 and answers 12) | AS.1.k10, AS.2.k6, AS.2.k7, AS.3a.k6, AS.3c.k4, M.1.k9, M.5.k2, M.5.k3 |
+| `equal_means_answer` | 7 | Reads = as 'the answer comes next': calls 9 = 4 + 5 false, or accepts 4 + 5 = 10 because the answer is at the end | AS.2.k8, AS.4.k1, AS.5.k5, EXT.1.k4, M.2.k4, NPV.4.k1, NPV.4.k3 |
+| `fraction_upside_down` | 7 | Swaps the top and bottom numbers (writes 4/3 for 3 out of 4 equal parts) | EXT.1.k1, EXT.1.k2, EXT.1.k3, F.1.k2, F.1.k4, F.1.k6, F.2.k1 |
+| `picked_greater` | 7 | Picks the larger fraction when asked for the smaller (same-size parts) | EXT.1.k4, GS.1.k2, M.2.k1, M.5.k1, NPV.4.k2, NPV.6.k1, S.2.k1 |
+| `commutes_subtraction` | 6 | Writes the smaller number first in a subtraction, as if order doesn't matter (3 - 10 = 7) | AS.1.k7, AS.2.k8, AS.4.k3, AS.5.k1, AS.5.k3, S.3.k2 |
+| `multiplied` | 6 | Multiplies when the question divides (20 ÷ 2 → 40) | MD.1.k4, MD.1.k5, MD.2.k3, MD.2.k4, MD.2.k5, MD.4.k7 |
+| `scale_by_ones` | 6 | Counts each unlabelled mark as 1 when the marks go up in 2s, 5s or 10s (reads 14 as 12 on a scale marked in 2s) | M.1.k3, M.1.k5, M.1.k6, M.1.k8, NPV.3.k3, S.1.k6 |
+| `shaded_over_unshaded` | 6 | Writes shaded parts over unshaded parts instead of over all the parts (calls 1 shaded of 4 equal parts 1/3) | EXT.1.k1, EXT.1.k2, EXT.1.k3, F.1.k2, F.1.k4, F.1.k6 |
+| `wrong_step` | 6 | Steps by one or ten instead of a hundred (357 → 358 or 367) | EXT.2.k1, GP.1.k3, NPV.1.k1, NPV.1.k2, NPV.1.k3, NPV.1.k4 |
+| `counted_coins_not_value` | 5 | Counts how many coins there are instead of what they are worth (says 4p for 20p, 20p, 5p, 2p) | M.3.k2, M.3.k3, M.3.k4, M.4.k1, M.5.k1 |
+| `no_regroup` | 5 | Doesn't turn ten ones into a new ten (47 + 6 → 43 or 413) | AS.3a.k4, AS.3c.k2, AS.3c.k4, M.1.k9, M.5.k2 |
+| `tens_as_ones` | 5 | Treats tens digits as ones and adds every digit (30 + 5 → 8; 42 + 36 → 15) | AS.3a.k1, AS.3c.k1, AS.3c.k2, NPV.2.k1, NPV.2.k5 |
+| `total_not_groups` | 5 | Gives the total instead of the number of groups, jumps or the amount in each (how many 5s in 20? → 20) | MD.1.k4, MD.2.k4, MD.4.k2, MD.4.k5, MD.4.k7 |
+| `wrong_direction` | 5 | Continues the pattern the wrong way (840, 740 → 840) | EXT.2.k1, GP.2.k3, NPV.1.k1, NPV.1.k4, NPV.3.k4 |
+| `gave_divisor` | 4 | Answers with the number of groups or group size given in the question (share 10 between 2 → 2) | MD.2.k4, MD.2.k5, MD.4.k5, MD.4.k7 |
+| `groups_not_total` | 4 | Gives the number of groups or jumps instead of the total (3 groups of 2 → 3) | MD.1.k2, MD.4.k1, MD.4.k4, MD.4.k6 |
+| `order_changes_total` | 4 | Thinks adding the same numbers in a different order changes the total | AS.3d.k3, AS.4.k1, AS.4.k2, MD.3.k1 |
+| `sign_reversed` | 4 | Knows which is greater but points the sign the wrong way | M.2.k4, NPV.4.k1, NPV.4.k2, NPV.4.k3 |
+| `tens_counted_as_ones` | 4 | Counts each group of ten (stick, frame, bundle) or hundred as one (11 tens and 3 ones → 14) | NPV.1.k5, NPV.3.k1, NPV.3.k2, NPV.3.k3 |
+| `unit_too_big` | 4 | Picks the big unit (m, kg, l) for something short, light or small (a crayon measured in m) | M.1.k3, M.1.k4, M.1.k5, M.1.k7 |
+| `unit_too_small` | 4 | Picks the small unit (cm, g, ml) for something long, heavy or big (a bus measured in cm) | M.1.k3, M.1.k4, M.1.k5, M.1.k7 |
+| `added_ones_to_tens` | 4 | Adds the one-digit number to the tens digit (43 + 5 → 93) | AS.1.k11, AS.3a.k2, AS.3a.k3, AS.3a.k4 |
+| `commutes_division` | 3 | Writes the division with the numbers swapped (3 ÷ 12 instead of 12 ÷ 3) | MD.2.k3, MD.2.k5, MD.3.k1 |
+| `copied_fact` | 3 | Writes the given fact again instead of its turnaround (asked for the turnaround of 6 + 8 = 14, writes 6 + 8 = 14) | AS.4.k2, AS.4.k3, AS.5.k3 |
+| `copied_last` | 3 | Copies the shape or number just before the gap instead of using the repeating part (▲ ■ ● ▲ ■ ? → ■) | GP.1.k1, GP.1.k2, GP.1.k3 |
+| `face_value` | 3 | Uses the one-digit fact but forgets the numbers are tens (30 + 40 answered 7; 80 − 30 answered 5) | AS.2.k9, NPV.2.k3, NPV.2.k4 |
+| `gate_as_four` | 3 | Counts only the four upright sticks in a tally gate, so each gate is read as 4 (reads a gate and 3 as 7, not 8) | S.1.k3, S.1.k4, S.3.k1 |
+| `half_quarter_confused` | 3 | Mixes up halves and quarters (calls one of 2 equal parts a quarter, or one of 4 equal parts a half) | F.1.k1, F.2.k2, M.7.k2 |
+| `missed_a_number` | 3 | Adds only two of the three numbers (4 + 4 + 3 → 8) | AS.3d.k1, AS.3d.k2, AS.3d.k3 |
+| `ones_first` | 3 | Compares the ones digits before the tens (thinks 29 > 45 because 9 > 5) | NPV.4.k2, NPV.4.k3, NPV.6.k1 |
+| `polygon_names_mixed` | 3 | Mixes up the names of many-sided shapes (calls a 6-sided shape a pentagon or an octagon) instead of counting the sides | GS.1.k1, GS.1.k5, GS.4.k2 |
+| `row_miscounted` | 3 | Checks only some rows, so accepts a chart where one row is one more than the data | S.1.k1, S.1.k3, S.1.k5 |
+| `tens_only` | 3 | Works with the tens and forgets the ones of the second number (34 + 25 → 54; 68 − 25 → 48) | AS.3c.k1, AS.3c.k2, AS.3c.k3 |
+| `whole_not_first` | 3 | Puts a part first and the whole at the end of a subtraction (writes 5 − 4 = 9 for the family 9, 4, 5) | AS.4.k3, AS.5.k1, AS.5.k3 |
+| `add_digits` | 2 | Adds the tens and ones together instead of reading the number | NPV.2.k2, NPV.2.k4 |
+| `added_tens_to_ones` | 1 | Adds a multiple of ten to the ones digit instead of the tens (34 + 20 → 36) | AS.3b.k2 |
+| `bridge_whole_again` | 2 | After using part of a number to bridge back to 10, takes away the whole number again instead of what is left (14 - 6: 14 - 4 = 10, then 10 - 6 = 4) | AS.1.k10, AS.1.k5 |
+| `concatenate` | 2 | Joins the numbers side by side (40 and 7 makes 407) | NPV.2.k4, NPV.2.k5 |
+| `counted_other_group` | 2 | Counts the shapes that don't fit the rule instead of the ones that do | GS.4.k4, S.2.k3 |
+| `cube_cuboid_confused` | 2 | Mixes up a cube and a cuboid (doesn't check that a cube's faces are all squares) | GS.2.k1, GS.4.k3 |
+| `drop_zero` | 2 | Leaves out the zero (writes 4 for 40) | NPV.2.k2, NPV.2.k6 |
+| `flat_name_for_solid` | 2 | Gives a solid the name of a flat shape (calls a sphere a circle or a cube a square) | GS.2.k1, GS.4.k3 |
+| `gave_end_number` | 2 | When counting on to find a gap, gives the number landed on instead of the number of jumps (17 - 14: counts 15, 16, 17 and answers 17) | AS.1.k8, AS.1.k9 |
+| `hour_minute_swap` | 2 | Reads the hands the wrong way round, taking the short hand for minutes and the long hand for hours (reads 4:15 as 3:20) | M.7.k1, M.7.k3 |
+| `ignored_unit` | 2 | Compares the numbers and ignores £ and p (thinks 50p is more than £1 because 50 > 1) | M.3.k1, M.3.k4 |
+| `key_ignored` | 2 | Ignores the key and treats each symbol as 1 (reads 4 symbols of 2 as 4, or draws 6 symbols for 6) | S.1.k2, S.2.k2 |
+| `missed_row` | 2 | Leaves out a category when finding the total (adds only two of three rows) | S.3.k1, S.3.k2 |
+| `orientation_matters` | 2 | Thinks turning a shape changes it (a square on its corner 'is a diamond') | GS.1.k1, GS.1.k3 |
+| `outline_as_face` | 2 | Names the shape a solid's outline makes in a picture instead of a real flat face (says a cone has a triangle face, a sphere has a circle face, or a cylinder has rectangle faces) | GS.3.k1, GS.3.k2 |
+| `past_to_swap` | 2 | Mixes up quarter past and quarter to (puts the minute hand on 9 for quarter past, or calls 3:45 quarter past 3) | M.7.k1, M.7.k2 |
+| `quarter_to_hour` | 2 | Pairs 'quarter to' with the hour just gone: calls 4:45 'quarter to 4', or sets/writes quarter to 5 as 5:45 | M.7.k1, M.7.k2 |
+| `read_one_value` | 2 | Answers a comparison question with one of the counts instead of the difference (says 9 for how many more cats than dogs) | S.3.k1, S.3.k2 |
+| `shaded_the_denominator` | 2 | Shades as many parts as the bottom number (shades all 8 parts for 3/8) | EXT.1.k1, F.1.k3 |
+| `some_sides_equal` | 2 | Counts a shape as 'all sides equal' when only some sides match (a rectangle's opposite sides) | GS.1.k3, GS.1.k5 |
+| `square_rectangle_confused` | 2 | Mixes up squares and rectangles (calls a long rectangle a square, or picks a rectangle for a square) | GS.1.k1, GS.4.k2 |
+| `teen_ty_confused` | 2 | Mixes up -teen and -ty numbers (hears seventy, writes 17; hears fourteen, writes 40) | NPV.5.k1, NPV.5.k2 |
+| `time_as_decimal` | 2 | Treats an hour as 100 minutes (from 3:45 to 4:15 says 70 minutes) | M.6.k3, M.8.k2 |
+| `unequal_parts` | 2 | Calls parts halves or quarters without checking they are equal (says a rectangle cut into 4 different-sized strips shows quarters) | F.1.k1, F.1.k3 |
+| `unit_too_short` | 2 | Thinks the shapes just take turns, missing that the repeating part is longer (▲ ■ ■ ▲ ■ ? → ▲) | GP.1.k1, GP.1.k2 |
+| `wrote_parts_separately` | 2 | Writes each part of the number name as its own numeral (sixty-two → 602) | NPV.5.k1, NPV.5.k2 |
+| `added_one_not_double` | 1 | Reads 'double' as 'one more' (double 6 answered 7) | AS.2.k4 |
+| `addend_as_count` | 1 | Uses the number being added as the number of groups (5 + 5 + 5 written as 5 × 5) | MD.4.k2 |
+| `adjust_wrong_way` | 1 | Uses the nearby ten but then adjusts the wrong way (34 + 9 → 45; 52 − 9 → 41) | AS.3a.k7 |
+| `all_corners_counted` | 1 | Counts every corner as a square corner, including slanted ones | GS.1.k3 |
+| `am_pm_swap` | 1 | Mixes up a.m. and p.m. (says lunch at 1 a.m., or thinks small numbers are always a.m.) | M.6.k2 |
+| `bigger_denominator_bigger` | 1 | Thinks a bigger bottom number means a bigger fraction (says 1/8 > 1/3 because 8 > 3) | EXT.1.k4 |
+| `check_adds_whole` | 1 | Checks a take away by adding the whole instead of the part taken away (checks 13 − 8 = 5 with 5 + 13) | AS.5.k2 |
+| `checked_one_property` | 1 | Uses only one clue (the number of faces) and picks a solid that fails another clue (a pyramid for 5 faces and 6 vertices) | GS.2.k3 |
+| `chose_long_count` | 1 | Picks the counting strategy with many more steps (counts back 13 for 16 - 13, or counts on from 2 for 17 - 2) | AS.1.k9 |
+| `closed_called_open` | 1 | Calls a closed outline open, often because it is curved or wonky | GS.1.k4 |
+| `counted_all` | 1 | Counts every object instead of only one group (6 shapes, 2 circles, answers 6) | S.2.k3 |
+| `counted_clock_numbers` | 1 | Counts the numbers on the clock face as right angles (says 12 to 3 is 3 right angles) | GP.2.k5 |
+| `counted_groups_not_items` | 1 | Counts the groups instead of counting in the step (4 groups of 5 → 4, not 20) | NPV.1.k2 |
+| `counted_items_not_groups` | 1 | Uses the total number of objects as the number of groups (4 groups of 3 → 12 × 3) | MD.2.k1 |
+| `counted_parts_sides` | 1 | Adds the sides of the pieces to name the new shape (2 triangles make a 'hexagon' because 3 + 3 = 6) | GS.1.k7 |
+| `counted_taken_away` | 1 | Gives the number taken away instead of the number left (12 take away 4 → 4) | AS.1.k6 |
+| `counted_visible_only` | 1 | Counts only the faces they can see in the picture, missing the hidden ones | GS.2.k2 |
+| `curve_counted_as_side` | 1 | Counts the curved edge of a circle as a side (says a circle has 1 side) | GS.1.k2 |
+| `curved_surface_missed` | 1 | Says all the faces of a curved solid are flat (misses the curved surface) | GS.2.k3 |
+| `day_is_12_hours` | 1 | Thinks a day has 12 hours because the clock face shows 12 | M.8.k2 |
+| `denominator_as_count` | 1 | Gives the bottom number as the answer instead of sharing (says 1/4 of 8 = 4) | F.2.k1 |
+| `different_units` | 1 | Compares counts made with different-sized units (thinks 8 cubes is longer than 4 big blocks because 8 > 4) | M.1.k1 |
+| `digit_as_coins` | 1 | Uses the digit of the amount as the number of coins (swaps 20p for two 2p coins, or 50p for five 5p coins) | M.4.k2 |
+| `digit_names` | 1 | Names each digit instead of using the tens word (68 → six-eight) | NPV.5.k2 |
+| `directions_swapped` | 1 | Mixes up the two counts (goes 3 right and 2 up when told 2 right and 3 up) | GP.2.k3 |
+| `divided` | 1 | Divides when the question multiplies (10 × 2 → 5) | MD.1.k5 |
+| `doubled_not_halved` | 1 | Doubles when asked to halve (half of 14 answered 28) | AS.2.k4 |
+| `earlier_later_confused` | 1 | Mixes up earlier and later (picks the later time when asked for the earlier one) | M.6.k1 |
+| `ends_in_three` | 1 | Thinks numbers in the 3s count end in 3 (says 9, 13 or picks 23), copying the 5s and 10s pattern | NPV.1.k3 |
+| `equal_fractions_differ` | 1 | Thinks 2/4 and 1/2 can't be the same because the numbers are different (often: 2/4 is more because 2 and 4 are bigger) | F.2.k2 |
+| `equal_halves_not_mirror` | 1 | Thinks two halves of the same size make a line of symmetry, even when they are not mirror images (a slanted 4-sided shape) | GS.1.k6 |
+| `exact_not_enough` | 1 | Thinks you need more than the price, so exactly the right money is 'not enough' | M.5.k1 |
+| `flat_seen_as_solid` | 1 | Calls a flat 2-D shape solid | GS.4.k1 |
+| `flip_turn_confused` | 1 | Mixes up a flip and a turn (calls a mirror image a turn, or a turned shape a flip) | GP.2.k4 |
+| `forgot_adjust` | 1 | Adds or takes the nearby ten but forgets to adjust by 1 (34 + 9 → 44) | AS.3a.k7 |
+| `four_sides_square_corners` | 1 | Thinks every 4-sided shape has square corners (picks a slanted 4-sided shape) | GS.1.k3 |
+| `fourty_spelling` | 1 | Spells forty with a u (fourty), copying four | NPV.5.k3 |
+| `gap_ignored` | 1 | Calls an outline with a gap closed, especially when the gap is small | GS.1.k4 |
+| `gave_end_time` | 1 | Gives the finishing time instead of how long passed (from 2 o'clock to 5 o'clock says 5 hours) | M.6.k3 |
+| `gave_larger_amount` | 1 | In a 'how many more' question, gives the larger amount instead of the difference (9 and 6 → 9) | AS.1.k12 |
+| `gave_product` | 1 | Copies the answer of the fact into the gap (2 × ? = 16 → 16) | MD.1.k3 |
+| `half_symbol_missed` | 1 | Leaves off a needed half symbol, or counts a half symbol as a whole one (with 1 symbol = 2, shows 5 as 2 or 3 symbols) | S.1.k2 |
+| `half_symbol_whole` | 1 | Counts a half symbol as a whole one (with 1 symbol = 2, reads 3 and a half symbols as 8 instead of 7) | S.2.k2 |
+| `higher_is_heavier` | 1 | Thinks the side of a balance that goes up is the heavier side | M.2.k4 |
+| `hour_hand_ignores_minutes` | 1 | Reads the hour from the number the hour hand is nearest, not the one it has just passed (reads 4:50 as 5:50) | M.7.k3 |
+| `ignore_extra_ten` | 1 | Misses the ten hiding in 10+ ones | NPV.2.k5 |
+| `ignored_side_lengths` | 1 | Uses only part of the clue: picks a square for '4 square corners, 2 long and 2 short sides' | GS.1.k5 |
+| `minus_zero_is_zero` | 1 | Thinks taking away 0 leaves 0 (5 − 0 = 0), mixing up 'take away nothing' with 'take away all' | AS.2.k2 |
+| `minute_number_as_minutes` | 1 | Reads the number the minute hand points to as the minutes (hand on 7 read as 7 minutes, writes 6:07 for 6:35) | M.7.k3 |
+| `minutes_first` | 1 | Compares the minutes before the hours (thinks 4:45 is later than 5:15 because 45 > 15) | M.6.k1 |
+| `missed_the_turn` | 1 | Says a shape was slid when it was turned (it moved and also points a new way) | GP.2.k4 |
+| `missing_hyphen` | 1 | Spells the words correctly but leaves out the hyphen (thirty five for thirty-five) | NPV.5.k3 |
+| `missing_zero` | 1 | Leaves out the zero that holds the tens place (1 hundred, 0 tens, 5 ones → 15) | NPV.1.k5 |
+| `named_a_part` | 1 | Names one of the pieces instead of the new shape they make | GS.1.k7 |
+| `named_the_whole` | 1 | Names the big shape instead of the pieces it is made from | GS.1.k7 |
+| `near_double_no_adjust` | 1 | Uses the double for a near double but doesn't adjust by 1 (7 + 8 answered 14 or 16) | AS.2.k4 |
+| `next_ten_up` | 1 | Always goes to the next ten up, even when the ten below is nearer (72 → 80) | NPV.3.k5 |
+| `no_unit` | 1 | Writes an amount of money with no £ or p (writes 20 for 20p) | M.3.k1 |
+| `not_fewest` | 1 | Makes the amount correctly but with more coins than needed (four 10p coins for 40p instead of two 20p) | M.4.k3 |
+| `not_lined_up` | 1 | Compares where the far ends are without lining up the starts (thinks a short strip pushed along is longer) | M.2.k1 |
+| `off_centre_line` | 1 | Thinks any line on a symmetric shape is a line of symmetry, even when it is not through the middle | GS.1.k6 |
+| `one_group_only` | 1 | Gives the size of one group instead of the total (7 and 4 → 7) | AS.1.k1 |
+| `one_part_only` | 1 | Finds one equal part but not the number of parts asked (gives 1/4 of 12 = 3 when asked for 3/4) | F.1.k5 |
+| `one_step_only` | 1 | Stops after the first calculation of a two-step problem, or adds only two of three numbers (12, +5, −4 → 17) | AS.1.k15 |
+| `ones_as_tens` | 1 | Thinks a ones digit is worth tens | NPV.2.k3 |
+| `ones_changed` | 1 | Changes the ones digit by 1 instead of the tens digit (10 more than 34 → 35) | AS.3b.k1 |
+| `opposite_position` | 1 | Uses the opposite position word (says in front of for behind, or above for below) | GP.2.k1 |
+| `other_face` | 1 | Draws round a different face from the one asked for (picks a triangle for the square bottom of a pyramid, or a rectangle for the end of a prism) | GS.3.k2 |
+| `outline_only` | 1 | Checks only the outline of a picture and misses a part that is only on one side | GS.1.k6 |
+| `overlap_not_counted` | 1 | Counts only one part of a circle and leaves out the overlap when asked how many have a property | GS.4.k5 |
+| `parity_from_tens` | 1 | Decides odd or even from the tens digit, not the ones digit (thinks 38 is odd because 3 is odd) | MD.1.k1 |
+| `picked_middle` | 1 | Chooses the go-between (the thing named in both statements) as the longest/tallest or shortest | M.2.k3 |
+| `prism_pyramid_confused` | 1 | Mixes up pyramids and prisms | GS.2.k1 |
+| `product_as_sum` | 1 | Thinks the product is the sum (product of 4 and 2 → 6) | MD.2.k6 |
+| `rigid_partition` | 1 | Only knows the standard split (47 = 40 + 7) and gives just the ones digit | NPV.2.k5 |
+| `rounded_down_tens_digit` | 1 | Keeps the tens digit and drops the ones, even when the next ten is nearer (47 → 40) | NPV.3.k5 |
+| `row_column_confused` | 1 | Mixes up rows and columns: moves along a row (one more) when asked for the number below, or down a column (ten more) when asked for the one to the right (below 46 → 47) | NPV.3.k4 |
+| `size_is_value` | 1 | Judges a coin's value by its size (thinks 2p is worth more than 5p because the 2p coin is bigger) | M.3.k1 |
+| `size_matters` | 1 | Thinks size decides a shape's name ('it's a hexagon because it's big') | GS.1.k5 |
+| `solid_name_for_flat` | 1 | Names the solid object instead of the flat shape of its face (calls a coin's face a cylinder) | GS.4.k2 |
+| `solid_seen_as_flat` | 1 | Calls a 3-D solid flat, often naming it after its face (a cube 'is a square') | GS.4.k1 |
+| `start_as_rule` | 1 | Describes the growth by the first step's size instead of the change between steps (towers 3, 5, 7 → grows by 3) | GP.1.k3 |
+| `start_for_end` | 1 | Gives the start time when asked when something ends | M.6.k4 |
+| `start_not_zero` | 1 | Reads the number at the far end when the object doesn't start at 0 (says 10 cm for an object from 3 to 10) | M.1.k2 |
+| `started_with_smaller` | 1 | Always counts on from the first number, even when it is the smaller one (3 + 14: counts on 14 from 3) | AS.1.k4 |
+| `teen_ordinal_suffix` | 1 | Uses st, nd or rd for 11, 12 and 13 (11st, 12nd, 13rd) instead of th | NPV.5.k4 |
+| `teen_ty` | 1 | Mixes up 'teen' and 'ty' numbers (fourteen and forty) | NPV.2.k6 |
+| `tens_from_ones` | 1 | Takes the tens digit away from the ones (76 − 30 → 73) | AS.3b.k3 |
+| `tens_to_ten` | 1 | Finding change from £1, makes both the tens and the ones add to 10 (35p + 75p), so the change is 10p too much | M.5.k3 |
+| `th_for_every_number` | 1 | Writes th after every position (22th, 31th, 3th) | NPV.5.k4 |
+| `took_ones_from_tens` | 1 | Takes the ones away from the tens digit (67 − 4 → 27) | AS.3a.k5 |
+| `total_as_part` | 1 | Uses the whole as one of the parts when writing the sentence (parts 6 and 2, whole 8 → writes 6 + 8 = 14) | AS.1.k2 |
+| `turned_other_way` | 1 | Measures the turn in the opposite direction (calls a quarter turn anticlockwise a three-quarter turn) | GP.2.k5 |
+| `unbundled` | 1 | Counts every cube as a one instead of making tens | NPV.2.k1 |
+| `unit_confused` | 1 | Mixes up pence and pounds (picks the £2 coin for 2p, or writes 50p as £50) | M.3.k1 |
+| `vertices_edges_confused` | 1 | Mixes up edges and vertices (gives a cube's 12 edges as its vertices) | GS.2.k2 |
+| `whole_number` | 1 | Gives the whole number instead of one digit's value | NPV.2.k3 |
+| `word_sign_mixup` | 1 | Matches a multiplication word (lots of, times) to ÷ or a division word (share, divide) to × | MD.2.k6 |
+| `wrong_column` | 1 | Reads the day from the column next to the date on a calendar | M.8.k1 |
+| `wrong_denominator` | 1 | Picks a shape with the right number shaded but the wrong number of equal parts (picks 1 shaded of 4 for 1/3) | F.1.k3 |
+| `wrong_row` | 1 | Reads the row above or below the one asked about (gives Play's time for Painting) | M.6.k4 |
+| `wrote_side_by_side` | 1 | Writes the tens number and the ones side by side (30 + 5 written as 305) | AS.3a.k1 |
+
+## Y2
+
+Ids added in the Year 2 round-1 fixes (2026-11-28), seeded into the registry on 2026-12-15. `added_tens_to_ones` was used with two opposite meanings; AS.1.k11's use is now `added_ones_to_tens`.
+
+| id | meaning | used in |
+|---|---|---|
+| `chose_equal` | Says two different fractions are the same, often because each has 1 shaded part (calls 1/3 and 1/4 of the same bar the same) | EXT.1.k4 |
+| `counted_objects_not_groups` | Counts the shaded objects instead of the shaded groups when the set is in equal groups (writes 2 as the top number for 1 of 4 groups of 2) | F.1.k4 |
+| `read_last_mark` | Gives the last whole unit the end has passed instead of the nearest one (says 6 cm for a strip that ends just before 7) | M.1.k2 |
+| `to_hour_as_hour` | Uses the hour after "to" as the hour (sets twenty-five to seven as 7:35 instead of 6:35) | M.7.k3 |
+| `past_for_to` | Gives the minutes past when asked how many minutes to the next hour (at 6:40, says 40 minutes to 7, not 20) | M.7.k3 |
+| `before_after_confused` | Mixes up before and after (asked what comes after Tuesday, says Monday) | M.8.k1 |
+| `greater_less_swapped` | Mixes up the words "greater than" and "less than" (says 8 is less than 5) | NPV.4.k1 |
+| `ones_first_less` | Picks the number with fewer ones as "less", ignoring the tens (says 41 is less than 38 because 1 < 8) | NPV.4.k2 |
+| `cardinal_for_ordinal` | Reads a position as the counting number (says twenty-three for 23rd instead of twenty-third) | NPV.5.k4 |
+
+## Y3
+
+Ids added by the Year 3 fan-out (2026-12-15). Proposed by batch authors, merged by the Y3 coordinator.
+
+| id | meaning | first used in |
+|---|---|---|
+| `forgot_to_double` | Uses the fact from the half-size table and forgets to double it (7 × 4 → 14, the answer to 7 × 2; 6 × 8 → 24, the answer to 6 × 4) | MA.Y3.MD.1.k3 |
+| `first_digit_as_tens` | Takes the first digit of a three-digit number as the tens digit, as in two-digit numbers (says the tens digit of 746 is 7) | MA.Y3.NPV.2.k2 |
+| `last_digit_as_tens` | Takes the last digit of a three-digit number as the tens digit, naming places from the wrong end (says the tens digit of 408 is 8) | MA.Y3.NPV.2.k2 |
+| `zero_place_skipped` | Skips a zero digit when naming places, so the hundreds digit is read one place too low (says the 5 in 503 is worth 50) | MA.Y3.NPV.2.k3 |
+| `rounded_down_hundreds_digit` | Keeps the hundreds digit and drops the tens and ones, even when the next hundred is nearer (in an estimate, rounds 279 to 200, so 412 + 279 is "about 600") | MA.Y3.AS.3.k1 |
+| `added_all_numbers` | Adds every number in a balance sentence, ignoring where the = is (for 8 + 7 = ? + 9 writes 24) | MA.Y3.AS.4.k5 |
+| `rule_from_column` | Gives the step between the inputs as the rule, reading down the table instead of across from in to out (in 4, 9, 14 and out 14, 19, 24: says the rule is + 5, not + 10) | MA.Y3.AS.4.k6 |
+| `bigger_subtrahend_bigger` | Thinks taking away a bigger number leaves more, so points the sign the wrong way (says 500 − 210 > 500 − 199 because 210 > 199) | MA.Y3.AS.4.k11 |
+| `added_to_hundreds` | Adds the ones or tens to the hundreds digit instead of their own column (345 + 3 → 645; 345 + 30 → 645) | MA.Y3.AS.1a.k1 |
+| `no_new_hundred` | Doesn't turn ten tens into a new hundred, so the hundreds digit stays the same (395 + 10 → 305; 356 + 271 → 527) | MA.Y3.AS.1b.k2 |
+| `ten_not_taken` | Exchanges a ten for ten ones but leaves the tens digit as it was (461 − 5 → 466; 63 − 28 → 45) | MA.Y3.AS.1a.k2 |
+| `hundred_not_taken` | Exchanges a hundred for ten tens but leaves the hundreds digit as it was (412 − 30 → 482; 405 − 10 → 495) | MA.Y3.AS.1b.k4 |
+| `hundreds_face_value` | Uses the one-digit fact but forgets the numbers are hundreds (900 − 600 answered 3; 200 + 500 answered 7) | MA.Y3.AS.1c.k2 |
+| `hundreds_added_to_tens` | Adds the hundreds to the tens digit instead of the hundreds digit (352 + 400 → 392) | MA.Y3.AS.1c.k2 |
+| `hundreds_from_tens` | Takes the hundreds away from the tens digit instead of the hundreds digit (645 − 200 → 625) | MA.Y3.AS.1c.k2 |
+| `swap_hundreds_tens` | Swaps the hundreds and tens digits of a number (puts 750 at 570 on a 0 to 1000 line) | MA.Y3.NPV.4.k2 |
+| `times_ten_for_nine` | Uses the 10 times fact for a 9 times fact and doesn't take one lot away (6 × 9 → 60) | MA.Y3.EXT.1.k1 |
+| `multiplied_ones_only` | Multiplies only the ones of a two-digit number and leaves the tens as they were (12 × 3 → 16, from 10 + 2 × 3) | MA.Y3.MD.3.k2 |
+| `ten_swapped_for_one` | When exchanging, swaps a ten for just one one instead of ten ones (says 56 is 4 tens and 7 ones) | MA.Y3.NPV.4.k5 |
+| `gave_tens_digit` | Gives the tens digit when asked how many tens make the whole number, forgetting the tens inside the hundreds (says 450 is 5 tens, not 45) | MA.Y3.NPV.4.k6 |
+| `half_rounded_down` | Takes a number ending in 5 down to the ten below instead of up (says 85 is nearest to 80, not 90) | MA.Y3.NPV.4.k8 |
+| `looked_at_ones` | Rounds to the nearest hundred by looking at the ones digit instead of the tens (says 349 rounds to 400 because of the 9) | MA.Y3.NPV.4.k9 |
+| `rounded_to_ten` | Rounds to the nearest ten when asked for the nearest hundred (gives 360 for 362 to the nearest hundred) | MA.Y3.NPV.4.k9 |
+| `zero_wrong_place` | Writes a zero placeholder but in the wrong place (three hundred and fifty → 305; four hundred and six → 460) | MA.Y3.NPV.5.k2 |
+| `parity_from_first_digit` | Decides odd or even from the first (hundreds) digit, not the ones digit (thinks 427 is even because 4 is even) | MA.Y3.NPV.1.k8 |
+| `took_from_hundreds` | Takes the tens or ones away from the hundreds digit instead of their own column (10 less than 243 → 143) | MA.Y3.NPV.1.k5 |
+| `added_factors` | Adds the two numbers instead of multiplying them (an array of 2 rows of 5 called 2 + 5 = 7 dots; 6 jumps of 4 → 10; 36 × 10 → 46) | MA.Y3.MD.2.k2 |
+| `times_zero_unchanged` | Thinks multiplying by 0 leaves the number the same, mixing it up with × 1 (7 × 0 answered 7) | MA.Y3.MD.2.k7 |
+| `wrong_number_of_places` | Moves the digits the wrong number of places when multiplying by 10 or 100: one place for × 100 (7 × 100 → 70) or two places for × 10 (36 × 10 → 3600) | MA.Y3.MD.2.k9 |
+| `ones_not_multiplied` | Splits a two-digit number, multiplies the tens part but adds the ones on without multiplying them (14 × 3 → 30 + 4 = 34) | MA.Y3.MD.2.k10 |
+| `missed_a_factor` | Multiplies only two of three numbers, usually after pairing the easy two (4 × 9 × 5 → 20) | MA.Y3.MD.2.k12 |
+| `ones_not_divided` | Splits a two-digit number, divides the tens part but adds the other part on without dividing it (36 ÷ 3 → 10 + 6 = 16) | MA.Y3.MD.2.k13 |
+| `leftover_ten_dropped` | Shares the tens, then drops the spare ten instead of exchanging it for ones (74 ÷ 2 → 32: 7 tens ÷ 2 = 3 tens, 4 ones ÷ 2 = 2) | MA.Y3.MD.2.k14 |
+| `hundreds_not_first` | Compares the tens (or ones) before the hundreds, so picks the number with more tens (thinks 798 > 806 because 9 tens is more than 0 tens) | MA.Y3.NPV.3.k3 |
+| `zero_in_front` | Puts the 0 first when making the smallest number from digit cards, leaving only a 2-digit number (4, 0 and 7 → 47 instead of 407) | MA.Y3.NPV.6.k2 |
+| `digits_not_lined_up` | Compares first digits without lining up the places, so treats a 2-digit number as big (thinks 87 is more than 245 because 8 > 2) | MA.Y3.NPV.6.k3 |
+| `wrong_conversion_factor` | Uses the wrong number of small units in one big unit when converting: 10 instead of 100, or 100 instead of 1000 (4 m → 40 cm; 3 cm → 300 mm; 2 kg → 200 g) | MA.Y3.M.1.k4 |
+| `ignored_measure_unit` | Works with the numbers and ignores the units, comparing or adding them as if the units were the same (thinks 900 g is heavier than 2 kg because 900 > 2; 2 m + 50 cm → 52 cm) | MA.Y3.M.1.k7 |
+| `ignored_scale_numbers` | Judges which is more by how high the water or how far round the needle looks, without reading the numbers on two different scales (picks a 500 ml jug filled to 300 ml over a 1000 ml jug filled to 400 ml) | MA.Y3.M.1.k1 |
+| `mass_capacity_confused` | Mixes up mass and capacity: picks a capacity unit or tool for how heavy something is, or a mass one for how much liquid (says a dog's mass is 20 litres; picks a weighing scale to find how much juice is in a bottle) | MA.Y3.M.1.k6 |
+| `how_long_means_length` | Reads "how long" as a length even when it asks about time, so picks a ruler to find how long a film lasts | MA.Y3.M.1.k12 |
+| `area_for_perimeter` | Finds the area instead of the perimeter: counts the squares inside or multiplies the sides (a 3 by 2 rectangle → 6 instead of 10) | MA.Y3.M.2.k1 |
+| `counted_edge_squares` | Counts the squares along the inside of the border instead of the unit edges, so each corner square counts once instead of twice (a 4 by 3 rectangle → 10 instead of 14) | MA.Y3.M.2.k1 |
+| `two_sides_only` | Adds only the labelled sides and leaves out the equal sides that have no label (a 5 cm by 3 cm rectangle → 8 cm instead of 16 cm; a square with 7 m sides → 14 m) | MA.Y3.M.2.k3 |
+| `missed_a_side` | Leaves out one side when adding round a shape whose sides are all labelled (a triangle with sides 4 cm, 6 cm and 7 cm → 10 cm) | MA.Y3.M.2.k3 |
+| `perimeter_for_area` | Finds the perimeter instead of the area: counts the edges round the shape instead of the squares inside (a 5 by 2 rectangle → 14 instead of 10) | MA.Y3.EXT.2.k1 |
+| `counted_marks_not_jumps` | Counts the marks on a number line instead of the equal jumps between them, so names the fraction with one part too many or stops a mark short (calls 2 jumps of 5 on a 0 to 1 line 2/6; puts 3/8 on the third mark, which is 2/8) | MA.Y3.F.3.k4 |
+| `added_denominators` | Adds the bottom numbers as well as the top numbers when adding fractions with the same denominator (2/7 + 3/7 → 5/14) | MA.Y3.F.5.k3 |
+| `added_to_top_and_bottom` | Makes an equivalent fraction by adding the same amount to the top as was added to the bottom, instead of multiplying (1/4 = ?/8 → 5, because 4 + 4 = 8 so 1 + 4 = 5) | MA.Y3.F.4.k3 |
+| `changed_bottom_only` | Changes the bottom number of an equivalent fraction but keeps the top number (says 2/3 = 2/6; shades 3 of 8 parts to match 3/4) | MA.Y3.F.4.k1 |
+| `twelve_not_added` | Writes an afternoon or evening time on a 24-hour clock without adding 12 to the hour (3:20 in the afternoon written as 03:20) | MA.Y3.M.4.k2 |
+| `roman_order_ignored` | Ignores which side of the V or X an I is on, so treats IV and VI (or IX and XI) as the same (reads IV as 6, or picks XI for 9) | MA.Y3.M.4.k3 |
+| `only_regular_counts` | Thinks only the neat, regular version of a polygon has that name (says a wonky 5-sided shape is not a pentagon because it doesn't look like the regular one) | MA.Y3.GS.1.k1 |
+| `noon_midnight_confused` | Mixes up noon and midnight, often thinking 12 a.m. is noon (says 12:10 p.m. is just after midnight) | MA.Y3.M.5.k2 |
+| `bigger_numerator_smaller` | Orders or compares same-denominator fractions back to front, applying the unit-fraction rule to the top numbers (thinks 5/6 is smaller than 1/6 because "bigger numbers make smaller fractions") | MA.Y3.F.6.k4 |
+| `hour_not_changed` | Moves the minutes past an o'clock but leaves the hour as it was (after 3:50 going up in tens writes 3:00; 10 minutes before 7:05 sets 7:55) | MA.Y3.M.5.k4 |
+| `pounds_to_ten` | Finding change from £10, makes the pounds add to 10 and the pence add to 100, so the change is £1 too much (price £7 and 20p, says the change is £3 and 80p) | MA.Y3.M.3.k9 |
+| `height_for_change` | Picks the part of a line graph that ends at the highest point when asked where it rose the most, instead of the steepest part (picks Week 4 to 5 because Week 5 is highest, though the plant grew most from Week 2 to 3) | MA.Y3.EXT.4.k2 |
+| `two_outcomes_equal` | Thinks two possible outcomes must be equally likely just because there are two of them (says a triangle and a circle are equally likely from a bag of 2 triangles and 6 circles) | MA.Y3.EXT.5.k1 |
+| `unlikely_as_impossible` | Calls an outcome that could happen but probably won't 'impossible' (says picking the only triangle from a bag of 1 triangle and 5 circles is impossible) | MA.Y3.EXT.5.k2 |
+| `months_alternate` | Thinks the months simply take turns between 31 and 30 days, so goes wrong where two 31-day months sit together (says August has 30 days because July has 31) | MA.Y3.M.6.k3 |
+| `half_mark_rounded` | Reads a bar or pointer that stops halfway between two labelled marks as the mark above or below (reads a bar halfway between 20 and 30 on a scale of 10s as 20 or 30, not 25) | MA.Y3.S.2.k3 |
+| `upright_only_perpendicular` | Thinks perpendicular lines must be one horizontal and one vertical, so says "neither" for two slanted lines that cross at a square corner | MA.Y3.GS.4.k1 |
+| `not_touching_called_parallel` | Calls two lines parallel just because they don't touch on the page, though they get closer and would meet if drawn longer | MA.Y3.GS.4.k1 |
+| `horizontal_vertical_swapped` | Mixes up the words horizontal and vertical (calls a side that goes straight up and down horizontal) | MA.Y3.GS.4.k1 |
+| `slanted_not_parallel` | Thinks slanted sides can't be parallel (says a rhombus, or a rectangle tilted on dotty paper, has no parallel sides) | MA.Y3.GS.4.k2 |
+| `pairs_counted_as_sides` | Counts the parallel sides instead of the pairs (says a rectangle has 4 pairs of parallel sides, not 2) | MA.Y3.GS.4.k2 |
+| `diagonals_counted` | Counts a rectangle's corner-to-corner lines as lines of symmetry (says a rectangle has 4 lines of symmetry, not 2) | MA.Y3.EXT.3.k3 |
+| `only_upright_lines` | Counts only the up-and-down and across fold lines and misses the slanted ones (says a square has 2 lines of symmetry, not 4) | MA.Y3.EXT.3.k3 |
+| `end_time_as_length` | Judges how long an activity lasts by when it ends, not by counting from its start to its end (thinks Music, 11:40 to 12:10, lasts longer than Swimming, 9:15 to 9:50, because it ends later) | MA.Y3.M.7.k2 |
+| `arm_length_as_size` | Judges the size of an angle by how long its lines are, not by how far it opens (says a narrow angle drawn with long lines is greater than a right angle) | MA.Y3.GS.3.k2 |
+| `acute_obtuse_swapped` | Mixes up the names acute and obtuse (calls a narrow 40° angle obtuse, or a wide 130° angle acute) | MA.Y3.GS.3.k3 |
+| `columns_misaligned` | Lines the shorter number up on the left in a written method, so its tens go under the hundreds (345 + 21 → 555; 345 − 21 → 135) | MA.Y3.AS.2.k6 |
+
+## R
+
+Ids added by the Reception packs (2026-12-15, wave A).
+
+| id | meaning | used in |
+|---|---|---|
+| `numeral_look_alike` | Mixes up numerals that look alike: 2 and 5, 6 and 9 (turned round), 7 and 1 (hears 6, taps 9) | N.1.k1, N.1.k2 |
+| `took_whole_pool` | Doesn't stop at the number asked when counting out, and moves the whole pile (asked for 4 from 7, puts all 7 on the plate) | N.1.k5 |
+| `counted_empty_spaces` | Counts the empty spaces in a ten frame instead of the counters (8 counters, says 2) | N.1.k6 |
+| `counted_filled_spaces` | Counts the counters already in a ten frame when asked how many more make 10 (7 counters, says 7, not 3) | N.1.k6, N.3.k4 |
+| `one_more_for_one_less` | Gives one more when asked for one less (one less than 6 → 7) | N.1.k8 |
+| `longer_looks_more` | Judges a group by the space it takes up, not how many: thinks a spread-out row has more (3 boxes spread out vs 4 balls: says there are more boxes) | NP.2.k1, NP.2.k2 |
+| `decade_not_changed` | At a new ten keeps the old ten instead of moving on: after 29 says "twenty-ten" (writes 210) or goes back to 20, instead of 30 | NP.1.k6 |
+| `size_is_weight` | Judges weight by size: thinks the bigger thing is heavier (picks the big balloon, though the small stone's side of the balance went down) | M.1.k2 |
+| `taller_holds_more` | Thinks the taller container always holds more (picks a tall thin glass over a short wide bowl that holds much more) | M.1.k3 |
+| `length_for_capacity` | Treats a "holds more" question as a length question because the containers are different heights (chooses "long" for a tall glass and a wide bowl of water) | M.1.k4 |
+| `gaps_in_measure` | Leaves gaps between the cubes when measuring, so counts too few (4 spaced cubes under a pencil that is 6 cubes long) | M.1.k5 |
+| `measure_not_from_end` | Doesn't start the cube line at the end of the object: counts cubes sticking out past the start, or starts part-way along (says 8 for a pencil 6 cubes long) | M.1.k5 |
+
+## Y1
+
+Ids added by the Y1 coordinator (2026-12-15) from the Y1 maths packs (`src/content/packs/MA/Y1`). Y1 packs also reuse registered ids with their registered meaning; `unit_too_small` / `unit_too_big` and `ignored_unit` are used for units of time (M.2d.k1) in the same sense.
+
+| id | meaning | used in |
+|---|---|---|
+| `tens_not_changed` | Counting in ones across a ten (or finding one more / one less), changes the ones but not the tens (67, 68, 69 → 60; one less than 60 → 69) | NPV.1.k5, NPV.3.k3 |
+| `more_less_swapped` | Mixes up the words more and less/fewer: gives one less when asked for one more (one more than 4 → 3), picks the bigger group when asked which has fewer, or the more likely outcome when asked which is less likely | NPV.3.k1–k3, NPV.4.k7, NPV.4.k8, EXT.4.k1 |
+| `counted_frame_spaces` | Counts the empty boxes of a ten frame as well as the dots, so gives the frame size (8 dots in a ten frame → 10) | NPV.2.k2, NPV.2.k3 |
+| `lookalike_numeral` | Picks a numeral that looks like the one asked for (taps 9 for 6, or 7 for 1) | NPV.4.k1 |
+| `wrong_ten` | Counts the ones right but from the wrong ten on a 0–30 line (reads an arrow 3 marks after 20 as 13) | NPV.4.k6 |
+| `most_least_swapped` | Mixes up most and least (picks 18 as the least of 15, 9 and 18; picks a triangle for the most corners) | NPV.4.k9, GS.1a.k4 |
+| `first_letter_guess` | Reads only the first letter of a number word and picks another number starting the same way (reads six as 7, ten as 2) | NPV.5.k2, NPV.5.k3 |
+| `spelled_as_it_sounds` | Spells a number word the way it sounds (ate for eight, wun for one, forteen for fourteen) | NPV.5.k3, NPV.5.k4 |
+| `built_from_ones_word` | Builds a teen word from the plain ones word without its spelling change (threeteen, fiveteen) | NPV.5.k4 |
+| `dropped_ten` | Uses the small ones fact but leaves out the ten within 20 (13 + 4 answered 7 because 3 + 4 = 7; 17 − 4 answered 3) | AS.2.k3, AS.2.k4 |
+| `bridge_added_whole` | After using part of a number to make 10, adds the whole number again (7 + 5: 7 + 3 = 10, then 10 + 5 = 15); the adding mirror of `bridge_whole_again` | AS.3.k3 |
+| `groups_and_size_swapped` | Swaps the number of groups (or rows) and the number in each (writes 2 + 2 + 2 + 2 for 2 groups of 4; reads 2 rows of 5 as 5 rows of 2) | MD.1.k2, MD.1.k3, MD.1.k5 |
+| `length_width_confused` | Judges width by height or length (says a tall, thin door is wider than a short, wide one) | M.1a.k1 |
+| `attribute_word_confused` | Uses a comparison word for the wrong kind of measure (says "longer" for two jars when the question is how much they hold) | M.1a.k3 |
+| `height_only` | Judges how much a container holds by its height or water level alone, ignoring width (says a tall thin glass holds more than a wide bowl) | M.1c.k1 |
+| `not_end_to_end` | Measures with units that leave gaps or don't start at the end of the object, or accepts such a measure (4 clips with gaps → "4 clips long") | M.2a.k1 |
+| `counted_past_end` | Counts every unit laid out, including those past the end or top of the object (tower of 10 cubes next to a teddy 7 cubes tall → 10) | M.2a.k1, M.2a.k2 |
+| `first_digit_only` | Reads only the first digit of a two-digit hour on a digital clock (10:00 → one o'clock) | M.6.k2, M.6.k4 |
+| `square_not_rectangle` | Thinks a square can't be a rectangle (says "false" to "this shape is a rectangle" for a square) | GS.1a.k1 |
+| `oval_circle_confused` | Mixes up a circle and an oval (taps the oval when asked for the circle, or the other way) | GS.1a.k2 |
+| `counted_start_twice` | Counts the first side or corner again on the way round a shape, so gets one too many (a hexagon has 7 corners) | GS.1a.k4 |
+| `curve_counted_straight` | Counts a curved edge as a straight side (says a half circle has 2 straight sides) | GS.1a.k4 |
+| `cube_not_cuboid` | Thinks a cube can't be a cuboid (says "false" to "this shape is a cuboid" for a cube) | GS.1b.k2 |
+| `cone_pyramid_confused` | Mixes up a cone and a pyramid because both come to a point | GS.1b.k3 |
+| `grew_by_one` | Adds 1 each step whatever the pattern grows by (towers of 2, 4, 6: says 7 next) | EXT.1.k3 |
+| `longer_covers_more` | Judges which shape covers more by its longest side, not the space inside (a strip 7 squares long vs a 3 by 3 square: picks the strip) | EXT.6.k1 |
+
+## Y5
+
+Added by the Y5 coordinator (wave B) from authors' proposals; each checked against the registry for an existing meaning first.
+
+| id | meaning | first pack |
+|---|---|---|
+| `place_named_from_left` | Names places counting digits from the left, as if the first digit were the ones (says the 7 in 4,372,615 is in the hundreds place because it is the third digit) | MA.Y5.NPV.1.k1 |
+| `gave_place_digit` | Gives only the digit in one column when asked how many thousands (or hundreds, or ten thousands) make a number, forgetting the ones inside the bigger places (says 45,000 is 5 thousands, not 45) | MA.Y5.NPV.1.k3 |
+| `thousands_zeros_missing` | Writes too few digits after the thousands, leaving out the zeros that hold the hundreds or tens (forty-five thousand and six → 4506 or 456) | MA.Y5.NPV.1.k4 |
+| `parts_as_wholes` | Gives the number of parts in one whole (the denominator) as the number of wholes a fraction makes (12/4 → 4 instead of 3) | MA.Y5.F.2.k4 |
+| `not_simplest` | Divides the numerator and denominator by a common factor that isn't the biggest, so the fraction is equal but not in its simplest form (8/12 → 4/6) | MA.Y5.F.2.k5 |
+| `whole_dropped` | Leaves out the whole-number part of a mixed number when reading, converting or calculating (reads 2 3/4 as 3/4; 11/4 → 3/4; 2 3/10 → 30/100) | MA.Y5.F.2.k6 |
+| `ends_in_digit` | Thinks a number is a multiple of n because it ends in the same digit as n, for tables other than 3 (says 46 is a multiple of 6, or 27 is a multiple of 7); the 3s case is `ends_in_three` | MA.Y5.MD.1.k1 |
+| `factor_multiple_swapped` | Mixes up factors and multiples (says 4 is a multiple of 12, when 4 is a factor of 12) | MA.Y5.MD.1.k1 |
+| `one_and_itself_missed` | Forgets that 1 and the number itself are factors (lists the factors of 18 as 2, 3, 6 and 9, or says 1 is not a factor of 24) | MA.Y5.MD.1.k2 |
+| `pairs_counted_twice` | Counts a factor pair and the same pair turned round as two pairs (says 20 has 6 factor pairs, counting 4 × 5 and 5 × 4) | MA.Y5.MD.1.k3 |
+| `factor_of_one_only` | Gives a factor of only one of two numbers as their highest common factor (says the HCF of 8 and 12 is 8) | MA.Y5.MD.1.k4 |
+| `common_multiple_for_factor` | Gives a common multiple when asked for a common factor (says the HCF of 8 and 12 is 24) | MA.Y5.MD.1.k4 |
+| `even_so_divisible` | Thinks an even number always divides by 4 or by 6, checking only that it is even (says 134 is divisible by 4, or 50 by 6) | MA.Y5.MD.1.k5 |
+| `nine_test_used_three` | Calls a number divisible by 9 when its digit total is a multiple of 3 but not of 9 (says 156 divides by 9 because 1 + 5 + 6 = 12) | MA.Y5.MD.1.k5 |
+| `parity_sum_product_mixed` | Uses the adding rule for odd and even when multiplying, or the other way round (says 37 × 15 is even, as odd + odd is even) | MA.Y5.MD.1.k5 |
+| `next_place_unchanged` | When a step makes ten in a place, writes 0 there but doesn't add 1 to the next place (1000 more than 39,500 → 30,500) | MA.Y5.NPV.2.k1 |
+| `part_not_multiplied` | Splits a number into place-value parts, multiplies the first part, then adds the other parts on without multiplying them (2153 × 3 → 6000 + 153 = 6153) | MA.Y5.MD.4.k2 |
+| `zero_inserted_not_moved` | Multiplies or divides a decimal by 10 or 100 by putting a zero in beside the decimal point instead of moving the digits (4.5 × 10 → 40.5; 6.3 ÷ 10 → 6.03) | MA.Y5.MD.7.k3 |
+| `removed_every_zero` | Divides by 10, 100 or 1000 by crossing out zeros, including a zero inside the number that holds a place (3060 ÷ 10 → 36) | MA.Y5.MD.7.k2 |
+| `all_shapes_one_whole` | Treats all the shapes in a picture as one whole, so counts the shaded parts out of every part (two circles in quarters with 1 3/4 shaded read as 7/8) | MA.Y5.F.3.k1 |
+| `improper_not_mixed` | Leaves the amount as an improper fraction, or takes out only some of the wholes, when the question asks for a mixed number (writes 7/4, or 1 7/4 for 2 3/4) | MA.Y5.F.3.k1 |
+| `added_whole_to_numerator` | Turns a mixed number into an improper fraction by adding the whole number to the numerator instead of multiplying it by the denominator (2 3/4 → 5/4) | MA.Y5.F.3.k2 |
+| `minus_sign_dropped` | Leaves off the minus sign, treating a number below zero as the same number above zero (reads −6 °C as 6, or puts −6 at 6 on a number line) | MA.Y5.NPV.3.k1 |
+| `negative_compared_as_positive` | Compares negative numbers by their digits and ignores the minus sign (thinks −8 is greater, or warmer, than −3 because 8 > 3) | MA.Y5.NPV.3.k1 |
+| `counted_up_below_zero` | Below zero, counts the marks the wrong way from a labelled number (reads the mark two below −5 as −3) | MA.Y5.NPV.3.k1 |
+| `zero_skipped` | Leaves 0 out when counting through zero, so lands one step too far (counting back 5 from 2 → −4 instead of −3) | MA.Y5.NPV.3.k2 |
+| `subtracted_across_zero` | Takes the smaller number from the larger when two temperatures are either side of zero, instead of adding the parts to and from 0 (from −4 °C to 7 °C → 3 degrees, not 11) | MA.Y5.NPV.3.k4 |
+| `added_same_side` | Adds the two distances from zero when both temperatures are below zero, as if the change went through 0 (from −9 °C to −3 °C → 12 degrees, not 6) | MA.Y5.NPV.3.k4 |
+
+## Y6
+
+Added by the Y6 coordinator (wave B) from authors' proposals; each checked against the registry for an existing meaning first.
+
+| id | meaning | first pack |
+|---|---|---|
+| `decimal_place_too_high` | Puts a decimal digit one place too high, often by skipping a zero place, so it is worth ten times too much (calls the 3 in 2.035 "0.3", not 0.03; writes 3 + 4/10 + 5/1000 as 3.45; writes £8.40 ÷ 8 as £1.50, not £1.05) | MA.Y6.F.7.k1 |
+| `digit_not_value` | Gives the digit itself instead of the value it has in its place (says the 7 in 3.471 is worth 7, not 0.07) | MA.Y6.F.7.k1 |
+| `ths_dropped` | Names a decimal place with the whole-number word, dropping the "th" (says the 4 in 0.045 is in the hundreds place, not the hundredths) | MA.Y6.F.7.k1 |
+| `hundredth_bigger_than_tenth` | Thinks a hundredth is bigger than a tenth because 100 is more than 10 (says it takes 0.1 hundredths, not 10, to make 1 tenth) | MA.Y6.F.7.k2 |
+| `wrong_place_factor` | Uses 10 where two decimal places apart need 100 (or 100 where one place needs 10) when exchanging between places (says 3 tenths = 30 thousandths, not 300) | MA.Y6.F.7.k2 |
+| `converted_wrong_way` | Divides where it should multiply when changing to a smaller place (says 4 tenths = 0.4 hundredths, not 40 hundredths) | MA.Y6.F.7.k2 |
+| `added_zero` | Puts a zero on the end to multiply by 10, which leaves a decimal's value unchanged (2.5 × 10 → 2.50) | MA.Y6.F.7.k4 |
+| `times_tenth_as_ten` | Treats × 0.1 as × 10, as if multiplying always makes a number bigger (4.5 × 0.1 → 45, not 0.45) | MA.Y6.F.7.k4 |
+| `div_wrong_number_of_places` | Moves the digits the wrong number of places when dividing by 10, 100 or 1000 (36 ÷ 100 → 3.6, not 0.36) | MA.Y6.F.7.k5 |
+| `longer_decimal_bigger` | Thinks a decimal with more digits after the point is bigger, comparing them like whole numbers (says 0.25 > 0.3 because 25 > 3) | MA.Y6.F.7.k6 |
+| `zero_after_point_ignored` | Thinks a zero straight after the point changes nothing, so treats 2.05 as equal to 2.5 | MA.Y6.F.7.k6 |
+| `decimal_point_misplaced` | Gets the digits right but puts the decimal point in the wrong place, so the answer is 10 or 100 times too big or too small (0.3 × 4 → 0.12; 4.37 × 6 → 262.2; 7 ÷ 4 → 17.5) | MA.Y6.F.8.k1 |
+| `multiplying_makes_bigger` | Thinks multiplying always makes a number bigger, even by a decimal less than 1 (says 0.5 × 8 is more than 8) | MA.Y6.F.8.k5 |
+| `truncated_not_rounded` | Drops the decimal part instead of rounding to the nearest whole number, even when it is 0.5 or more (estimates 4.7 × 6 as 4 × 6 = 24, not 5 × 6 = 30) | MA.Y6.F.8.k6 |
+| `exact_not_estimate` | Works out the exact answer when asked for an estimate from rounded numbers (gives 28.2 for "round 4.7, then multiply by 6") | MA.Y6.F.8.k6 |
+| `leftover_not_exchanged` | Shares each place on its own and drops what is left over instead of exchanging it into the next place (7.4 ÷ 2 → 3.2, not 3.7) | MA.Y6.F.9.k1 |
+| `remainder_as_decimal` | Writes the remainder as the digits after the point (7 ÷ 4 = 1 r 3 written 1.3, not 1.75) | MA.Y6.F.9.k2 |
+| `added_tops_and_bottoms` | Adds numerator to numerator and denominator to denominator when the denominators differ (1/2 + 1/3 → 2/5; 3/4 − 1/2 → 2/2) | MA.Y6.F.3.k4 |
+| `renamed_one_fraction` | Renames one fraction over the common denominator but leaves the other's numerator as it was (2/3 + 1/4 → 8/12 + 1/12 = 9/12) | MA.Y6.F.3.k4 |
+| `fraction_smaller_from_larger` | In mixed-number subtraction, takes the smaller fraction from the larger instead of exchanging a whole (3 1/4 − 1 3/4 → 2 2/4) | MA.Y6.F.3.k2 |
+| `extra_whole_dropped` | Adds mixed numbers and the fraction parts make more than one whole, but the new whole is lost (1 3/4 + 2 2/4 → 3 1/4) | MA.Y6.F.3.k2 |
+| `stopped_after_one_step` | In a two-step fraction story, gives the answer to one step only (5 m of rope, 1 1/2 m and 2 1/4 m used → 3 3/4 m, the amount used, instead of 1 1/4 m left) | MA.Y6.F.3.k7 |
+| `added_known_part` | Finds a missing part by adding the known part to the total instead of subtracting (1/4 + ? = 5/8 → 7/8) | MA.Y6.F.3.k8 |
+| `rounded_down_always` | Estimates by dropping the fraction parts instead of rounding each mixed number to the nearest whole (3 7/8 + 2 1/6 ≈ 5, not 6) | MA.Y6.F.3.k8 |
+| `not_simplest_form` | Gives a correct fraction but not in its simplest form when the simplest form is asked for (2/3 × 3/4 → 6/12) | MA.Y6.F.4.k3 |
+| `kept_denominator` | Multiplies the numerators but keeps the shared denominator, as when adding (2/5 × 3/5 → 6/5) | MA.Y6.F.4.k3 |
+| `added_not_multiplied` | Adds the fractions when the question asks for a fraction of a fraction (1/2 of 1/3 → 5/6) | MA.Y6.F.4.k3 |
+| `used_part_not_rest` | Multiplies by the part the story gives instead of the rest of the whole (3/4 is grass and the rest is flower beds; 1/2 of the beds → 3/8, not 1/8) | MA.Y6.F.4.k4 |
+| `subtracted_for_missing_factor` | Finds a missing numerator or denominator in a multiplication by subtracting instead of dividing (2/3 × ?/5 = 8/15 → 6, from 8 − 2) | MA.Y6.F.4.k5 |
+| `multiplied_top_and_bottom` | Multiplies both the numerator and the denominator by the whole number, which makes an equivalent fraction (2/5 × 3 → 6/15) | MA.Y6.F.4.k1 |
+| `multiplied_denominator` | Multiplies the denominator instead of the numerator when multiplying by a whole number (2/5 × 3 → 2/15) | MA.Y6.F.4.k1 |
+| `times_always_bigger` | Thinks multiplying always makes a number bigger, so expects 8 × 3/4 to be more than 8 | MA.Y6.F.4.k6 |
+| `multiplied_by_numerator_only` | Multiplies by the numerator and ignores the denominator (24 × 3/4 → 72) | MA.Y6.F.4.k6 |
+| `divided_denominator` | Divides the denominator by the whole number instead of multiplying it (1/4 ÷ 2 → 1/2), so the answer gets bigger | MA.Y6.F.5.k2 |
+| `divided_top_and_bottom` | Divides both the numerator and the denominator by the whole number, which only makes an equivalent fraction (4/6 ÷ 2 → 2/3) | MA.Y6.F.5.k3 |
+| `flipped_fraction_part_only` | Finds the reciprocal of a mixed number by flipping only the fraction part (2 1/3 → 2 3/1, or 3), instead of writing it as an improper fraction first | MA.Y6.F.5.k4 |
+| `last_digit_test` | Uses only the last digit to test for 3, 4 or 9: thinks a number ending in 3, 6 or 9 divides by 3, or any even number divides by 4 (says 2184 doesn't divide by 3 because it ends in 4; picks 326 for 4) | MA.Y6.MD.5.k1 |
+| `three_test_for_nine` | Uses the test for 3 when testing for 9: a digit sum in the 3 times table is taken as enough (picks 1236 as a multiple of 9 because 1 + 2 + 3 + 6 = 12) | MA.Y6.MD.5.k1 |
+| `one_test_for_six` | Checks only one of the two tests for 6: picks an even number whose digit sum isn't a multiple of 3 (1234), or an odd multiple of 3 (1239) | MA.Y6.MD.5.k1 |
+| `no_placeholder_zero` | In long multiplication, writes the tens row without its placeholder 0, so that row is worth ten times too little (34 × 26 → 204 + 68 = 272 instead of 884) | MA.Y6.MD.1.k3 |
+| `tens_row_missing` | In long multiplication, multiplies by the ones digit only and leaves out the tens row (34 × 26 → 34 × 6 = 204) | MA.Y6.MD.1.k3 |
+| `missed_cross_products` | Multiplies tens by tens and ones by ones only, leaving out the two cross parts of the grid (35 × 26 → 600 + 30 = 630 instead of 910) | MA.Y6.MD.1.k2 |
+| `quotient_zero_dropped` | Leaves out a 0 in the answer of a division when a step doesn't divide, so the other digits slide into the wrong places (3672 ÷ 18 → 24 instead of 204; 1236 ÷ 12 → 13 instead of 103) | MA.Y6.MD.2.k3 |
+| `remainder_too_big` | Stops a division step with a remainder as big as or bigger than the divisor, so that digit of the answer is too small (89 ÷ 12 → 6 r 17 instead of 7 r 5) | MA.Y6.MD.2.k2 |
+| `chunk_tens_as_ones` | When dividing in chunks, adds a chunk of tens of groups as if it were ones (672 ÷ 16: 40 groups then 2 groups → 6 instead of 42) | MA.Y6.MD.2.k1 |
+| `remainder_over_dividend` | Writes the remainder as a fraction of the number divided instead of the divisor (47 ÷ 12 = 3 r 11 → 3 11/47 instead of 3 11/12) | MA.Y6.MD.2.k4 |
+| `rounded_down_not_up` | Gives the whole-number answer when the story needs one more group for the leftover (148 people, 12 seats in a minibus → 12 minibuses, leaving 4 people behind) | MA.Y6.MD.2.k5 |
+| `rounded_up_not_down` | Counts the leftover as one more group when the story asks for full groups only (150 eggs in boxes of 12 → 13 full boxes instead of 12) | MA.Y6.MD.2.k5 |
+| `gave_quotient_not_remainder` | Gives the number of groups when the story asks how many are left over (150 eggs in boxes of 12, how many eggs are left? → 12 instead of 6) | MA.Y6.MD.2.k5 |
+| `zeros_miscounted` | Uses the times-table fact but ends with too many or too few zeros (400 × 30 → 1200; 500 × 40 → 2000, missing the 0 in 5 × 4 = 20; 48,000 ÷ 60 → 80) | MA.Y6.MD.4.k2 |
+| `bigger_divisor_bigger` | Thinks dividing by a bigger number gives a bigger answer (says 360 ÷ 15 > 360 ÷ 12 because 15 > 12) | MA.Y6.MD.4.k6 |
+| `adjusted_like_sum` | Thinks a product stays the same if you add to one number and take the same amount from the other, as with a sum (says 24 × 15 = 34 × 5) | MA.Y6.MD.4.k6 |
+| `missed_factor_pair` | Misses a factor pair when listing factors, so the count is 2 short (lists 1 × 36, 2 × 18, 3 × 12, 6 × 6 and skips 4 × 9, so says 36 has 7 factors) | MA.Y6.MD.5.k2 |
+| `square_root_counted_twice` | Counts the middle factor of a square number twice (6 × 6 counted as two factors, so says 36 has 10 factors) | MA.Y6.MD.5.k2 |
+| `counted_pairs_not_factors` | Counts the factor pairs instead of the factors (24 has 4 pairs, so says it has 4 factors) | MA.Y6.MD.5.k2 |
+| `factor_multiple_confused` | Mixes up factors and multiples (gives 36 as a factor of 18, or 3 as a multiple of 12) | MA.Y6.MD.5.k2 |
+| `odd_means_prime` | Thinks an odd number must be prime (says 51 or 91 is prime, missing 3 × 17 and 7 × 13) | MA.Y6.MD.5.k3 |
+| `one_is_prime` | Counts 1 as a prime number (1 has only one factor, so it is neither prime nor composite) | MA.Y6.MD.5.k3 |
+| `two_not_prime` | Thinks 2 can't be prime because it is even (2 has exactly two factors, 1 and 2) | MA.Y6.MD.5.k3 |
+| `stopped_at_composite` | Stops splitting before every factor is prime when writing a prime factorisation (72 = 8 × 9, or 60 = 4 × 3 × 5) | MA.Y6.MD.5.k4 |
+| `dropped_repeated_prime` | Writes each prime factor once and drops the repeats (60 → 2 × 3 × 5, which only makes 30) | MA.Y6.MD.5.k4 |
+| `lower_common_factor` | Gives a common factor that isn't the highest (says the HCF of 24 and 36 is 2 or 6, not 12) | MA.Y6.MD.5.k5 |
+| `lcm_for_hcf` | Gives the lowest common multiple when asked for the highest common factor (says the HCF of 6 and 8 is 24) | MA.Y6.MD.5.k5 |
+| `product_as_lcm` | Multiplies two numbers to get their lowest common multiple even when they share a factor (says the LCM of 6 and 8 is 48, not 24; uses 6 × 8 = 48 as the common denominator of 1/6 and 3/8) | MA.Y6.MD.5.k6 |
+| `hcf_for_lcm` | Gives the highest common factor when asked for the lowest common multiple (says the LCM of 6 and 8 is 2) | MA.Y6.MD.5.k6 |
+| `lcm_as_last_common` | Picks a later common multiple instead of the lowest one (from 12 and 24 in the overlap, gives 24 as the LCM of 3 and 4) | MA.Y6.MD.5.k6 |
+| `placeholder_zeros_dropped` | Writes only the digits heard and leaves out the zeros that hold empty places (three million fifty thousand → 350,000) | MA.Y6.NPV.1.k2 |
+| `later_digits_first` | Lets digits after the first difference decide (thinks 4,529,876 > 4,530,412 because of the 9 and 8) | MA.Y6.NPV.1.k3 |
+| `always_rounded_up` | Always goes to the next multiple up, even when the one below is nearer (7,248,516 to the nearest million → 8,000,000) | MA.Y6.NPV.2.k1 |
+| `rounded_wrong_place` | Rounds to a different place from the one asked (asked for the nearest million, rounds 7,248,516 to 7,200,000) | MA.Y6.NPV.2.k1 |
+| `nine_rounded_no_exchange` | Rounding a 9 up, writes 0 but doesn't add 1 to the next place (6997 to the nearest ten → 6900; 3,962,000 to the nearest hundred thousand → 3,000,000) | MA.Y6.NPV.2.k1 |
+| `wrong_sign` | Gives a number with the wrong sign: drops the negative sign or adds one where none belongs (reads −6 °C as 6 °C; 12 m below sea level → 12; 6 m above → −6) | MA.Y6.NPV.3.k1 |
+| `negative_counted_wrong_way` | Counts from a label on the negative side in the wrong direction (reads the mark 3 to the right of −20 as −23, not −17; reads −14 °C as −6 °C) | MA.Y6.NPV.3.k1 |
+| `negatives_by_size` | Ignores the negative sign and compares sizes, so thinks −8 is greater than −3, or −9 is greater than 4 | MA.Y6.NPV.3.k3 |
+| `magnitudes_subtracted` | Finds a difference across zero by subtracting the numbers without their signs (from −3 °C to 5 °C → 2 degrees, not 8) | MA.Y6.NPV.3.k4 |
+| `wrong_inverse` | Uses the wrong inverse to find a missing number: undoes a subtraction by subtracting again (? − 2500 = 4100 → 1600) | MA.Y6.AS.1.k4 |
+| `not_checked_estimate` | Accepts an answer without checking it against an estimate (calls 412,760 a sensible total for 38,120 + 4987, when the estimate is about 43,000) | MA.Y6.AS.2.k3 |
+| `left_to_right` | Works strictly left to right instead of doing × and ÷ before + and − (20 − 4 × 3 → 48; 2 + 3 × 4 → 20; says 4 + 6 × 3 = 30 is true) | MA.Y6.MD.6.k2 |
+| `brackets_missing` | Leaves out brackets a story needs, so the × or ÷ happens first (writes 5 × 3 + 4 for 5 bags each holding 3 red and 4 blue; 18 + 6 ÷ 4 for sharing 18 + 6 between 4) | MA.Y6.MD.6.k1 |
+| `brackets_ignored` | Ignores brackets and uses the usual order instead (5 × (6 − 2) → 28; 3 × (4 + 2) → 14) | MA.Y6.MD.6.k3 |

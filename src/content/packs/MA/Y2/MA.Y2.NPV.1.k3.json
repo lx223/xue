@@ -1,0 +1,453 @@
+{
+  "unit": "MA.Y2.NPV.1.k3",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch A; review-lint clean-up 2026-12-15",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): count in steps of 2, 3, and 5 from 0, and in tens from any number, forward and backward",
+    "KP description MA.Y2.NPV.1.k3"
+  ],
+  "meta": {
+    "title": "Counting in threes"
+  },
+  "intro": "Today: count in threes, and fill in a table of 2s, 3s, 5s and 10s.",
+  "win": "3, 6, 9, 12… You can count in threes, {name}!",
+  "parentTip": "make groups of 3 with spoons or toy cars and count them together: 3, 6, 9, 12, 15.",
+  "episode": {
+    "id": "npv1-k3-main",
+    "title": "Jumps of three",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 12,
+            "groups": 4
+          },
+          "caption": "groups of 3"
+        },
+        "seconds": 5,
+        "say": "My {items} are in groups of 3. Let's count them in threes."
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 15,
+          "start": 0,
+          "jumps": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "seconds": 7,
+        "say": "Jump 3 each time: 3, 6, 9, 12, 15."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "3, 6, 9, 12, 15",
+          "sub": "3 more each time"
+        },
+        "seconds": 5,
+        "say": "3, 6, 9, 12, 15. Each number is 3 more than the one before."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "3, 6, 9, ?"
+        },
+        "seconds": 4,
+        "say": "3, 6, 9… now 3 more. I'll count: 9, 10, 11. So 11! What comes next, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "number_line",
+              "min": 0,
+              "max": 15,
+              "marks": [
+                3,
+                6,
+                9
+              ]
+            }
+          },
+          "answer": 12,
+          "diagnose": [
+            {
+              "response": 11,
+              "key": "off_by_one"
+            },
+            {
+              "response": 10,
+              "key": "wrong_step"
+            }
+          ],
+          "react": {
+            "correct": "Yes! I counted the 9 by mistake. Start after it: 10, 11, 12. It's 12.",
+            "off_by_one": "That's what I did! But we start on 9, so we don't count it. 10, 11, 12: it's 12.",
+            "wrong_step": "10 is only one more than 9. Count on 3: 10, 11, 12. It's 12.",
+            "other": "Count 3 more from 9: 10, 11, 12. It's 12."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "a table of steps"
+        },
+        "seconds": 4,
+        "say": "Your turn. Here is a table of steps. Fill in the two gaps.",
+        "yourTurn": {
+          "widget": {
+            "type": "table-fill",
+            "header": [
+              "jumps",
+              "2s",
+              "3s",
+              "5s",
+              "10s"
+            ],
+            "rows": [
+              [
+                1,
+                2,
+                3,
+                5,
+                10
+              ],
+              [
+                2,
+                4,
+                6,
+                10,
+                20
+              ],
+              [
+                3,
+                6,
+                null,
+                15,
+                30
+              ],
+              [
+                4,
+                8,
+                12,
+                null,
+                40
+              ]
+            ]
+          },
+          "answer": [
+            9,
+            20
+          ],
+          "diagnose": [
+            {
+              "response": [
+                13,
+                20
+              ],
+              "key": "ends_in_three"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 3 jumps of 3 is 9, and 4 jumps of 5 is 20.",
+            "ends_in_three": "Three jumps of 3: 3, 6, 9. It's 9, not 13.",
+            "other": "Count down each column: 3, 6, 9 for threes, and 5, 10, 15, 20 for fives."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv1-k3-reteach",
+    "title": "Rows of three",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "array",
+            "rows": 4,
+            "cols": 3
+          },
+          "caption": "3, 6, 9, 12"
+        },
+        "seconds": 6,
+        "say": "Each row has 3 dots. Count row by row: 3, 6, 9, 12."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "array",
+            "rows": 6,
+            "cols": 3
+          },
+          "caption": "15, 18"
+        },
+        "seconds": 6,
+        "say": "Two more rows: 15, 18. Each row adds 3."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "st": {
+            "int": [
+              0,
+              8
+            ]
+          },
+          "a": "3 * st",
+          "b": "3 * (st + 1)",
+          "c": "3 * (st + 2)"
+        },
+        "bands": {
+          "1": {
+            "st": {
+              "int": [
+                0,
+                3
+              ]
+            }
+          },
+          "3": {
+            "st": {
+              "int": [
+                5,
+                10
+              ]
+            }
+          }
+        },
+        "rep": "number-line",
+        "prompt": "Count in 3s. What comes next? {a}, {b}, {c}, ?",
+        "say": "Count in threes. {a}, {b}, {c}. What comes next?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 40,
+            "labelEvery": 10,
+            "marks": [
+              "{a}",
+              "{b}",
+              "{c}"
+            ]
+          }
+        },
+        "answer": "c + 3",
+        "explain": "3 more than {c} is {c + 3}.",
+        "misconceptions": [
+          {
+            "id": "off_by_one",
+            "when": "response == c + 2",
+            "example": "c + 2",
+            "overlapOk": true
+          },
+          {
+            "id": "wrong_step",
+            "when": "(c + 1) % 10 != 0 && response == c + 1",
+            "example": "(c + 1) % 10 != 0 ? c + 1 : c + 3"
+          }
+        ],
+        "band3Trap": {
+          "reason": "later in the 3s count (answers 24 to 39), past the first few facts",
+          "when": "st >= 5"
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "m": {
+            "int": [
+              1,
+              5
+            ]
+          },
+          "q": {
+            "choose": [
+              2,
+              5,
+              10
+            ]
+          },
+          "r1": "m + 2",
+          "r2": "m + 3",
+          "r3": "m + 4"
+        },
+        "rep": "table",
+        "prompt": "Fill in the gaps in the table of steps.",
+        "say": "Each row is a number of jumps. Fill in the gaps.",
+        "widget": {
+          "type": "table-fill",
+          "header": [
+            "jumps",
+            "2s",
+            "3s",
+            "5s",
+            "10s"
+          ],
+          "rows": [
+            [
+              "{m}",
+              "{2 * m}",
+              "{3 * m}",
+              "{5 * m}",
+              "{10 * m}"
+            ],
+            [
+              "{m + 1}",
+              "{2 * (m + 1)}",
+              "{3 * (m + 1)}",
+              "{5 * (m + 1)}",
+              "{10 * (m + 1)}"
+            ],
+            [
+              "{r1}",
+              "{2 * r1}",
+              null,
+              "{5 * r1}",
+              "{10 * r1}"
+            ],
+            [
+              "{r2}",
+              "{q == 2 ? null : 2 * r2}",
+              "{3 * r2}",
+              "{q == 5 ? null : 5 * r2}",
+              "{q == 10 ? null : 10 * r2}"
+            ],
+            [
+              "{r3}",
+              "{2 * r3}",
+              null,
+              "{5 * r3}",
+              "{10 * r3}"
+            ]
+          ]
+        },
+        "answer": "[3 * r1, q * r2, 3 * r3]",
+        "answerText": "{3 * r1}, {q * r2} and {3 * r3}",
+        "explain": "{r1} jumps of 3 is {3 * r1}. {r2} jumps of {q} is {q * r2}. {r3} jumps of 3 is {3 * r3}.",
+        "bands": {
+          "1": {
+            "m": {
+              "int": [
+                1,
+                2
+              ]
+            }
+          },
+          "3": {
+            "m": {
+              "int": [
+                4,
+                5
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "k": {
+            "int": [
+              4,
+              10
+            ]
+          },
+          "d1": {
+            "choose": [
+              13,
+              23,
+              43
+            ]
+          },
+          "n": "3 * k"
+        },
+        "where": [
+          "d1 != n + 1 && d1 != n - 1"
+        ],
+        "rep": "symbols",
+        "prompt": "Which number do we say when we count in 3s?",
+        "say": "Counting in threes from 0. Which of these numbers do we say?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "none"
+          },
+          "options": "{[n, d1, n + 1, n - 1]}"
+        },
+        "answer": "n",
+        "explain": "3, 6, 9… keep going and you say {n}. It's {k} jumps of 3.",
+        "misconceptions": [
+          {
+            "id": "ends_in_three",
+            "when": "response == d1",
+            "example": "d1"
+          }
+        ],
+        "bands": {
+          "1": {
+            "k": {
+              "int": [
+                4,
+                6
+              ]
+            }
+          },
+          "3": {
+            "k": {
+              "int": [
+                7,
+                10
+              ]
+            }
+          }
+        },
+        "band3Trap": {
+          "reason": "bigger multiples of 3 (21 to 30), with distractors one either side",
+          "when": "k >= 7"
+        },
+        "isRight": "option % 3 == 0"
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "ends_in_three",
+      "description": "Thinks every number in the 3s count ends in 3, copying the 5s and 10s pattern (picks 23 or 43 as a number we say)",
+      "reaction": "Threes don't all end in 3: 3, 6, 9, 12. The one we say is {answer}.",
+      "hint": "Count in threes from 0 on your fingers. Do you say that number?"
+    },
+    {
+      "id": "off_by_one",
+      "description": "Counts the starting number when counting on 3 (after 9, counts 9, 10, 11 and says 11)",
+      "reaction": "We don't count the number we start on. Count 3 more after it: {answer}.",
+      "hint": "Keep the last number in your head, then count 3 more on your fingers."
+    },
+    {
+      "id": "wrong_step",
+      "description": "Steps by 1 instead of 3 (3, 6, 9, then 10)",
+      "reaction": "That's only one more. Count on 3: {answer}.",
+      "hint": "Count 3 more from the last number, one finger at a time."
+    }
+  ]
+}

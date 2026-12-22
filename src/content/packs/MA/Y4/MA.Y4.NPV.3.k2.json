@@ -1,0 +1,350 @@
+{
+  "unit": "MA.Y4.NPV.3.k2",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y4 batch b01",
+  "sources": [
+    "NC Y4 maths statutory text (OGL): count backwards through zero to include negative numbers",
+    "KP description MA.Y4.NPV.3.k2"
+  ],
+  "meta": {
+    "title": "Counting down past zero"
+  },
+  "intro": "Today: count back past zero into the negative numbers.",
+  "win": "You can count back past zero and name the negative numbers, {name}!",
+  "parentTip": "count down together like a rocket launch, but keep going after zero: negative 1, negative 2... How far can you go?",
+  "episode": {
+    "id": "npv3-k2-main",
+    "title": "Past zero",
+    "beats": [
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "5, 4, 3, 2, 1, 0"
+        },
+        "seconds": 5,
+        "say": "The {items} rocket counts down: 5, 4, 3, 2, 1, 0."
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": -6,
+          "max": 6,
+          "start": 3,
+          "jumps": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "step": 1,
+          "labelEvery": 1,
+          "caption": "land",
+          "hopLabels": false
+        },
+        "seconds": 8,
+        "say": "We can count back past zero: 2, 1, 0, negative 1, negative 2, negative 3."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "−1, −2, −3",
+          "sub": "below zero"
+        },
+        "seconds": 7,
+        "say": "Numbers below zero are negative. They have a minus sign. We say negative 1, negative 2, negative 3."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "2, count back 4"
+        },
+        "seconds": 8,
+        "say": "Start at 2 and count back 4. I go 1, then I skip 0: negative 1, negative 2, negative 3. Where do I really land, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "allowNegative": true,
+            "show": {
+              "kind": "number_line",
+              "min": -6,
+              "max": 6,
+              "step": 1,
+              "labelEvery": 1,
+              "marks": [
+                2
+              ]
+            }
+          },
+          "answer": -2,
+          "diagnose": [
+            {
+              "response": -3,
+              "key": "skipped_zero"
+            },
+            {
+              "response": 6,
+              "key": "wrong_direction"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 1, 0, negative 1, negative 2. Zero counts as a step, so we land on negative 2.",
+            "skipped_zero": "That's what I did! But 0 is a step too: 1, 0, negative 1, negative 2.",
+            "wrong_direction": "That counts up. Counting back goes down: 1, 0, negative 1, negative 2.",
+            "other": "Count back one at a time: 1, 0, negative 1, negative 2."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "Where is the arrow?"
+        },
+        "seconds": 4,
+        "say": "Your turn. What number is the arrow pointing to?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-line-read",
+            "allowNegative": true,
+            "line": {
+              "min": -10,
+              "max": 10,
+              "step": 1,
+              "labelEvery": 5,
+              "arrow": -4
+            }
+          },
+          "answer": -4,
+          "diagnose": [
+            {
+              "response": 4,
+              "key": "sign_dropped"
+            }
+          ],
+          "react": {
+            "correct": "Yes! The arrow is 4 steps below zero: negative 4.",
+            "sign_dropped": "The arrow is to the left of zero, so the number is negative: negative 4.",
+            "other": "Count back from 0: 1, 2, 3, 4 steps. It's negative 4."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv3-k2-reteach",
+    "title": "A cold thermometer",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "thermometer",
+            "min": -5,
+            "max": 5,
+            "major": 1,
+            "minor": 1,
+            "value": -1,
+            "unit": "°C"
+          },
+          "caption": "−1 °C"
+        },
+        "seconds": 7,
+        "say": "Temperatures count back past zero too: 3, 2, 1, 0, then negative 1 degree."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "3, 2, 1, 0, −1, −2",
+          "sub": "1 degree colder each step"
+        },
+        "seconds": 6,
+        "say": "Each step down is 1 degree colder: 0, negative 1, negative 2."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "neg": {
+            "choose": [
+              1,
+              1,
+              1,
+              0
+            ]
+          },
+          "m": {
+            "int": [
+              1,
+              19
+            ]
+          },
+          "lab": 5,
+          "lo": -20,
+          "hi": 20,
+          "v": "neg == 1 ? -m : m",
+          "L": "round(v / lab) * lab",
+          "k": "abs(v - L)",
+          "Vv": "v < 0 ? 'negative ' + abs(v) : '' + v",
+          "LV": "L < 0 ? 'negative ' + abs(L) : '' + L"
+        },
+        "bands": {
+          "1": {
+            "m": {
+              "int": [
+                1,
+                9
+              ]
+            },
+            "lo": -10,
+            "hi": 10
+          },
+          "3": {
+            "neg": 1,
+            "m": {
+              "int": [
+                11,
+                19
+              ]
+            },
+            "lab": 10
+          }
+        },
+        "where": [
+          "m % lab != 0"
+        ],
+        "rep": "number-line",
+        "prompt": "What number is the arrow pointing to?",
+        "widget": {
+          "type": "number-line-read",
+          "allowNegative": true,
+          "line": {
+            "min": "{lo}",
+            "max": "{hi}",
+            "step": 1,
+            "labelEvery": "{lab}",
+            "arrow": "{v}"
+          }
+        },
+        "answer": "v",
+        "answerText": "{Vv}",
+        "explain": "Start at {LV}. The arrow is {plural(k, 'step')} {v < L ? 'further left' : 'to the right'}, so it is {Vv}.",
+        "band3Trap": {
+          "reason": "the arrow is more than 10 below zero on a line labelled only in tens, so the count goes back from −10 or −20",
+          "when": "v < -10"
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "di": {
+            "int": [
+              0,
+              3
+            ]
+          },
+          "d": "at([1, 2, 5, 10], di)",
+          "j": {
+            "int": [
+              1,
+              3
+            ]
+          },
+          "off": 0,
+          "t4": "off - d * j",
+          "t0": "t4 + 4 * d",
+          "t1": "t4 + 3 * d",
+          "t2": "t4 + 2 * d",
+          "t3": "t4 + d",
+          "S0": "t0 < 0 ? '−' + abs(t0) : '' + t0",
+          "S1": "t1 < 0 ? '−' + abs(t1) : '' + t1",
+          "S2": "t2 < 0 ? '−' + abs(t2) : '' + t2",
+          "S3": "t3 < 0 ? '−' + abs(t3) : '' + t3",
+          "V0": "t0 < 0 ? 'negative ' + abs(t0) : '' + t0",
+          "V1": "t1 < 0 ? 'negative ' + abs(t1) : '' + t1",
+          "V2": "t2 < 0 ? 'negative ' + abs(t2) : '' + t2",
+          "V3": "t3 < 0 ? 'negative ' + abs(t3) : '' + t3",
+          "V4": "t4 < 0 ? 'negative ' + abs(t4) : '' + t4"
+        },
+        "bands": {
+          "1": {
+            "di": {
+              "int": [
+                0,
+                1
+              ]
+            },
+            "j": 1
+          },
+          "3": {
+            "di": {
+              "int": [
+                1,
+                3
+              ]
+            },
+            "off": {
+              "choose": [
+                1,
+                3
+              ]
+            },
+            "j": {
+              "int": [
+                2,
+                3
+              ]
+            }
+          }
+        },
+        "where": [
+          "t4 >= -20",
+          "t4 < 0"
+        ],
+        "rep": "symbols",
+        "prompt": "What comes next? {S0}, {S1}, {S2}, {S3}, ?",
+        "say": "Count back in {d}s: {V0}, {V1}, {V2}, {V3}. What comes next?",
+        "widget": {
+          "type": "number-entry",
+          "allowNegative": true,
+          "show": {
+            "kind": "text",
+            "text": "{S0}, {S1}, {S2}, {S3}, ?"
+          }
+        },
+        "answer": "t4",
+        "answerText": "{V4}",
+        "explain": "Each number is {d} less. {d} less than {V3} is {V4}.",
+        "misconceptions": [
+          {
+            "id": "wrong_direction",
+            "when": "response == t2",
+            "example": "t2",
+            "overlapOk": "going back up to the number before is the wrong-direction error"
+          }
+        ],
+        "band3Trap": {
+          "reason": "steps of 2, 5 or 10 from an odd start, so the count lands between the tens below zero (11, 1, −9, −19)",
+          "when": "off > 0",
+          "rules": [
+            "wrong_direction"
+          ]
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "wrong_direction",
+      "description": "Turns round at zero and counts back up (3, 2, 1, 0, −1 → 0 instead of −2)",
+      "reaction": "The count keeps going down, past zero. It's {answer}.",
+      "hint": "Is each number bigger or smaller than the one before?"
+    }
+  ]
+}

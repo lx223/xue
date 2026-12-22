@@ -1,0 +1,373 @@
+{
+  "unit": "MA.Y1.M.6.k1",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y1 batch E",
+  "sources": [
+    "NC Y1 maths statutory text (OGL): Tell the time to the hour and half past the hour and draw the hands on a clock face to show these times.",
+    "KP description MA.Y1.M.6.k1"
+  ],
+  "meta": {
+    "title": "O'clock: long hand on 12"
+  },
+  "intro": "Today: read o'clock times and show them on a clock.",
+  "win": "Long hand on 12, short hand on the hour. You can read o'clock, {name}!",
+  "parentTip": "at each o'clock today, look at a clock together. Where is the long hand? Where is the short hand?",
+  "episode": {
+    "id": "m6-k1-main",
+    "title": "Long hand on 12",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "clock",
+            "h": 3,
+            "m": 0
+          },
+          "caption": "three o'clock"
+        },
+        "seconds": 5,
+        "say": "We go to {setting} at 3 o'clock. Let's look at the clock."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "clock",
+            "h": 3,
+            "m": 0
+          },
+          "caption": "long hand, short hand"
+        },
+        "seconds": 6,
+        "say": "The long hand is the minute hand. The short hand is the hour hand."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "clock",
+            "h": 3,
+            "m": 0
+          },
+          "caption": "long hand on 12: o'clock"
+        },
+        "seconds": 7,
+        "say": "The long hand, the minute hand, points to 12. So it's o'clock. The short hand, the hour hand, points to 3."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "clock",
+            "h": 5,
+            "m": 0
+          }
+        },
+        "seconds": 6,
+        "say": "The long hand points to 12. So it's 12 o'clock! What time is it?",
+        "yourTurn": {
+          "widget": {
+            "type": "clock-read",
+            "time": {
+              "h": 5,
+              "m": 0
+            },
+            "style": "analogue",
+            "options": [
+              {
+                "label": "Twelve o'clock",
+                "value": "12"
+              },
+              {
+                "label": "Five o'clock",
+                "value": "5"
+              },
+              {
+                "label": "Six o'clock",
+                "value": "6"
+              }
+            ]
+          },
+          "answer": "5",
+          "diagnose": [
+            {
+              "response": "12",
+              "key": "hour_minute_swap"
+            }
+          ],
+          "react": {
+            "correct": "Yes! The short hand points to 5. It's five o'clock.",
+            "hour_minute_swap": "That's what I said! But the long hand only says o'clock. The short hand says 5.",
+            "other": "The long hand on 12 means o'clock. The short hand, the hour hand, points to 5: five o'clock."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "eight o'clock"
+        },
+        "seconds": 5,
+        "say": "Your turn. Show 8 o'clock on the clock.",
+        "yourTurn": {
+          "widget": {
+            "type": "clock-set",
+            "show": {
+              "kind": "words",
+              "text": "eight o'clock"
+            },
+            "step": 60,
+            "start": {
+              "h": 12,
+              "m": 0
+            }
+          },
+          "answer": {
+            "h": 8,
+            "m": 0
+          },
+          "react": {
+            "correct": "Yes! Long hand on 12, short hand on 8. Eight o'clock.",
+            "other": "For eight o'clock, the long hand stays on 12. The short hand, the hour hand, points to 8."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "m6-k1-reteach",
+    "title": "The short hand walks along",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 12,
+            "step": 1,
+            "labelEvery": 1,
+            "arrow": 3
+          },
+          "caption": "the short hand is at 3"
+        },
+        "seconds": 7,
+        "say": "The short hand steps along the numbers, like on a number line. Now it's at 3."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "3 o'clock",
+          "sub": "short hand: the hour"
+        },
+        "seconds": 7,
+        "say": "At o'clock the long hand is on 12. The short hand tells us which o'clock."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "h": {
+            "int": [
+              1,
+              12
+            ]
+          },
+          "pv": "h == 1 ? 12 : h - 1",
+          "nx": "h % 12 + 1",
+          "hp": {
+            "choose": [
+              0
+            ]
+          },
+          "nopt": 4,
+          "R": "upper(slice(timeWords(h, 0), 0, 1)) + slice(timeWords(h, 0), 1)",
+          "SW": "upper(slice(timeWords(12, 0), 0, 1)) + slice(timeWords(12, 0), 1)",
+          "W": "slice(unique(filter([12, pv, nx, (h + 5) % 12 + 1], it != h)), 0, nopt - 1)",
+          "WL": "map(W, upper(slice(timeWords(it, 0), 0, 1)) + slice(timeWords(it, 0), 1))",
+          "HP": "upper(slice(timeWords(h, 30), 0, 1)) + slice(timeWords(h, 30), 1)",
+          "pos": {
+            "int": [
+              0,
+              3
+            ]
+          },
+          "opts": "insertAt(hp == 1 ? [WL[0], WL[1], HP] : WL, pos, R)"
+        },
+        "bands": {
+          "1": {
+            "nopt": 3,
+            "pos": {
+              "int": [
+                0,
+                2
+              ]
+            }
+          },
+          "3": {
+            "hp": {
+              "choose": [
+                1
+              ]
+            }
+          }
+        },
+        "rep": "clock",
+        "prompt": "What time is it?",
+        "say": "Look at both hands. What time is it?",
+        "widget": {
+          "type": "clock-read",
+          "time": {
+            "h": "{h}",
+            "m": 0
+          },
+          "style": "analogue",
+          "options": "{opts}"
+        },
+        "shuffle": false,
+        "answer": "R",
+        "answerText": "{R}",
+        "explain": "The long hand is on 12, so it's o'clock. The short hand points to {h}: {timeWords(h, 0)}.",
+        "misconceptions": [
+          {
+            "id": "hour_minute_swap",
+            "when": "h != 12 && h != 11 && h != 1 && response == SW",
+            "example": "h != 12 && h != 11 && h != 1 ? SW : R"
+          }
+        ],
+        "band3Trap": "a half past choice for the same hour sits next to the right answer"
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "h": {
+            "int": [
+              1,
+              12
+            ]
+          },
+          "s": {
+            "int": [
+              1,
+              12
+            ]
+          },
+          "st": 60,
+          "R": "upper(slice(timeWords(h, 0), 0, 1)) + slice(timeWords(h, 0), 1)"
+        },
+        "bands": {
+          "3": {
+            "st": 30
+          }
+        },
+        "where": [
+          "s != h"
+        ],
+        "rep": "word-card",
+        "prompt": "Show {timeWords(h, 0)}.",
+        "say": "Move the hands to show {timeWords(h, 0)}.",
+        "widget": {
+          "type": "clock-set",
+          "show": {
+            "kind": "words",
+            "text": "{R}"
+          },
+          "step": "{st}",
+          "start": {
+            "h": "{s}",
+            "m": 0
+          }
+        },
+        "answer": "time(h, 0)",
+        "answerText": "{R}",
+        "explain": "Long hand on 12. Short hand on {h}. That's {timeWords(h, 0)}.",
+        "band3Trap": "the long hand can also stop on 6, so it must be kept on 12"
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "h": {
+            "int": [
+              1,
+              12
+            ]
+          },
+          "pv": "h == 1 ? 12 : h - 1",
+          "pos": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "d2": "time((h + 5) % 12 + 1, 0)",
+          "T": "insertAt([d2, time(pv, 0)], pos, time(h, 0))",
+          "L": "['a', 'b', 'c']",
+          "TWH": "upper(slice(timeWords(h, 0), 0, 1)) + slice(timeWords(h, 0), 1)"
+        },
+        "bands": {
+          "3": {
+            "pv": "h % 12 + 1",
+            "d2": "time(h, 30)"
+          }
+        },
+        "rep": "word-card",
+        "prompt": "Which clock shows {timeWords(h, 0)}?",
+        "say": "Which clock shows {timeWords(h, 0)}?",
+        "widget": {
+          "type": "single-choice",
+          "options": [
+            {
+              "value": "a",
+              "alt": "the first clock",
+              "visual": {
+                "kind": "clock",
+                "h": "{T[0].h}",
+                "m": "{T[0].m}"
+              }
+            },
+            {
+              "value": "b",
+              "alt": "the second clock",
+              "visual": {
+                "kind": "clock",
+                "h": "{T[1].h}",
+                "m": "{T[1].m}"
+              }
+            },
+            {
+              "value": "c",
+              "alt": "the third clock",
+              "visual": {
+                "kind": "clock",
+                "h": "{T[2].h}",
+                "m": "{T[2].m}"
+              }
+            }
+          ]
+        },
+        "shuffle": false,
+        "answer": "L[pos]",
+        "answerText": "The clock showing {timeWords(h, 0)}",
+        "explain": "{TWH} has the long hand on 12 and the short hand on {h}.",
+        "band3Trap": "the next o'clock and half past the same hour sit beside the right clock"
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hour_minute_swap",
+      "description": "Reads the hands the wrong way round, taking the long hand for the hour (says 12 o'clock for 5 o'clock, because the long hand points to 12)",
+      "reaction": "The short hand is the hour hand. The long hand is the minute hand. It's {answer}.",
+      "hint": "Find the short hand, the hour hand. Where does it point?"
+    }
+  ]
+}

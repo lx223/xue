@@ -1,0 +1,198 @@
+{
+  "unit": "MA.Y2.NPV.2.k5",
+  "meta": {
+    "schoolStep": "Split a two-digit number in more than one way"
+  },
+  "parentTip": "make a number with coins (10p and 1p) and find two different ways to make it.",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content-agent (Claude), 2026-11-21; review-lint clean-up 2026-12-15",
+  "sources": [
+    "DfE Y2 NPV statutory requirements",
+    "KP description MA.Y2.NPV.2.k5"
+  ],
+  "intro": "Today: split a number a different way!",
+  "win": "You can split numbers lots of ways, {name}. That will make adding easy later!",
+  "episode": {
+    "id": "npv2-u5-main",
+    "title": "Crack a ten",
+    "beats": [
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "tens": 4,
+          "ones": 7,
+          "digits": true
+        },
+        "seconds": 4,
+        "say": "Forty-seven is 4 tens and 7 ones. But guess what? I can break a ten!"
+      },
+      {
+        "scene": "Exchange",
+        "props": {
+          "tens": 4,
+          "ones": 7
+        },
+        "seconds": 7,
+        "say": "Crack! One ten becomes ten ones. Now it's 3 tens and 17 ones. Still forty-seven!"
+      },
+      {
+        "scene": "PartWhole",
+        "props": {
+          "whole": 47,
+          "parts": [
+            30,
+            17
+          ],
+          "split": true
+        },
+        "seconds": 5,
+        "say": "So forty-seven is thirty plus seventeen. Same number, split a different way."
+      },
+      {
+        "scene": "PartWhole",
+        "props": {
+          "whole": 52,
+          "parts": [
+            40,
+            null
+          ],
+          "split": true
+        },
+        "seconds": 4,
+        "say": "Your turn. Fifty-two is forty and what? Show it with only 4 tens.",
+        "yourTurn": {
+          "widget": {
+            "type": "base-10-build",
+            "target": 52,
+            "start": 52,
+            "exchange": true,
+            "answer": "blocks"
+          },
+          "answer": 52,
+          "blocks": {
+            "tens": 4,
+            "ones": 12
+          },
+          "diagnose": [
+            {
+              "response": {
+                "tens": 4,
+                "ones": 2
+              },
+              "key": "rigid"
+            }
+          ],
+          "react": {
+            "correct": "Twelve! 4 tens and 12 ones is still fifty-two. So fifty-two is forty and twelve.",
+            "rigid": "That's 4 tens and 2 ones: forty-two. Break the fifth ten into ten ones instead. Then it's 4 tens and 12 ones.",
+            "other": "Keep 4 tens and break the last ten into ten ones. 4 tens and 12 ones: forty and twelve."
+          }
+        }
+      },
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "tens": 2,
+          "ones": 15,
+          "digits": false
+        },
+        "seconds": 3,
+        "say": "What number is 2 tens and 15 ones?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "blocks",
+              "tens": 2,
+              "ones": 15
+            }
+          },
+          "answer": 35,
+          "diagnose": [
+            {
+              "response": 25,
+              "key": "ignore_extra_ten"
+            }
+          ],
+          "react": {
+            "correct": "Thirty-five! The 15 ones were hiding another ten.",
+            "ignore_extra_ten": "Look at the ones — 15 ones has a ten hiding inside! So it's 35.",
+            "other": "15 ones is 1 ten and 5 ones. So 2 tens and 15 ones is 3 tens and 5 ones: 35."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv2-u5-reteach",
+    "title": "Break a ten again",
+    "beats": [
+      {
+        "scene": "Exchange",
+        "props": {
+          "tens": 3,
+          "ones": 4
+        },
+        "seconds": 7,
+        "say": "Thirty-four. Break one ten into ten ones… now it's 2 tens and 14 ones."
+      },
+      {
+        "scene": "PartWhole",
+        "props": {
+          "whole": 34,
+          "parts": [
+            20,
+            14
+          ],
+          "split": true
+        },
+        "seconds": 5,
+        "say": "So thirty-four is twenty plus fourteen. Or thirty plus four. Both are right!"
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "flexible_partition",
+      "params": {
+        "visual": "part_whole"
+      }
+    },
+    {
+      "generator": "flexible_partition",
+      "params": {
+        "visual": "equation"
+      }
+    },
+    {
+      "generator": "exchange_count"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "rigid_partition",
+      "description": "Only knows the standard split (47 = 40 + 7) and gives just the ones digit",
+      "reaction": "That would make it too small! One ten is left over too. It's {answer}.",
+      "hint": "How many tens are left after the first part? Add the ones to that."
+    },
+    {
+      "id": "tens_as_ones",
+      "description": "Counts a leftover ten as one",
+      "reaction": "The leftover ten is worth ten, not one! It's {answer}.",
+      "hint": "A ten is ten ones. Count it as ten."
+    },
+    {
+      "id": "ignore_extra_ten",
+      "description": "Misses the ten hiding in 10+ ones",
+      "reaction": "There's a ten hiding in those ones! It's {answer}.",
+      "hint": "More than ten ones? Make a ten from them first."
+    },
+    {
+      "id": "concatenate",
+      "description": "Writes the tens and ones side by side (3 tens 17 ones → 317)",
+      "reaction": "That's too big! 3 tens and 17 ones make {answer}.",
+      "hint": "Turn ten of the ones into a ten first."
+    }
+  ]
+}

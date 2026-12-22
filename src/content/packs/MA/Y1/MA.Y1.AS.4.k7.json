@@ -1,0 +1,487 @@
+{
+  "unit": "MA.Y1.AS.4.k7",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y1 batch C",
+  "sources": [
+    "NC Y1 maths statutory text (OGL): solve one-step problems that involve addition and subtraction, using concrete objects and pictorial representations, and missing number problems such as 7 = __ − 9",
+    "KP description MA.Y1.AS.4.k7"
+  ],
+  "meta": {
+    "title": "Find the missing number: taking away"
+  },
+  "intro": "Today: find the missing number in a take-away sentence.",
+  "win": "You can find missing numbers in take aways, {name}! Even 7 = ? − 9.",
+  "parentTip": "hide some buttons under a cup and leave 4 showing. Say: I had 9, some are hiding, and 4 are left. How many are hiding? Lift the cup to check.",
+  "episode": {
+    "id": "y1as4-k7-main",
+    "title": "Whole or part?",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 9
+          },
+          "caption": "9"
+        },
+        "seconds": 5,
+        "say": "I had 9 {items}. Some rolled away. Now 4 are left."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "part_whole",
+            "whole": 9,
+            "parts": [
+              null,
+              4
+            ]
+          },
+          "caption": "9 − ? = 4"
+        },
+        "seconds": 7,
+        "say": "9 is the whole. 4 are left. So 5 rolled away: 9 − 5 = 4."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "part_whole",
+            "whole": null,
+            "parts": [
+              3,
+              5
+            ]
+          },
+          "caption": "? − 3 = 5"
+        },
+        "seconds": 7,
+        "say": "Now try ? − 3 = 5. The box is the whole. Add the parts: 3 + 5 = 8."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "? − 4 = 6"
+        },
+        "seconds": 7,
+        "say": "What take away 4 leaves 6? It's a take away, so 6 − 4 = 2. What goes in the box?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                null,
+                "−",
+                4,
+                "=",
+                6
+              ]
+            }
+          },
+          "answer": 10,
+          "diagnose": [
+            {
+              "response": 2,
+              "key": "subtracted"
+            }
+          ],
+          "react": {
+            "correct": "Yes! The box is the whole. 4 + 6 = 10, so 10 − 4 = 6.",
+            "subtracted": "That's what I did! But the box is the whole, so add the parts: 4 + 6 = 10.",
+            "other": "The box is the whole. Add the parts: 4 + 6 = 10."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "7 = ? − 9"
+        },
+        "seconds": 6,
+        "say": "Your turn. 7 equals what take away 9?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                7,
+                "=",
+                null,
+                "−",
+                9
+              ]
+            }
+          },
+          "answer": 16,
+          "diagnose": [
+            {
+              "response": 2,
+              "key": "subtracted"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 16 − 9 = 7. The box is the whole: 9 + 7 = 16.",
+            "subtracted": "9 take away 7 is 2, but the box is the whole. Add the parts: 9 + 7 = 16.",
+            "other": "The box is the whole. Add the parts: 9 + 7 = 16. So 7 = 16 − 9."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "y1as4-k7-reteach",
+    "title": "Find the whole bar",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "bar_model",
+            "bars": [
+              {
+                "total": null,
+                "parts": [
+                  {
+                    "value": 3,
+                    "size": 3
+                  },
+                  {
+                    "value": 5,
+                    "size": 5
+                  }
+                ]
+              }
+            ]
+          },
+          "caption": "? − 3 = 5"
+        },
+        "seconds": 6,
+        "say": "The whole bar is missing. The parts are 3 and 5."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "3 + 5 = 8",
+          "sub": "8 − 3 = 5"
+        },
+        "seconds": 6,
+        "say": "Add the parts to find the whole: 8. So 8 − 3 = 5."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "f": {
+            "choose": [
+              0,
+              0,
+              1,
+              2
+            ]
+          },
+          "p": {
+            "int": [
+              0,
+              10
+            ]
+          },
+          "r": {
+            "int": [
+              0,
+              10
+            ]
+          },
+          "w": "p + r",
+          "whole": "f == 1 || f == 3",
+          "ans": "f == 1 || f == 3 ? w : p",
+          "pre": "f == 0 ? w + ' − ' : (f == 1 ? '' : (f == 2 ? r + ' = ' + w + ' − ' : r + ' = '))",
+          "post": "f == 0 ? ' = ' + r : (f == 1 ? ' − ' + p + ' = ' + r : (f == 2 ? '' : ' − ' + p))",
+          "ask": "f == 0 ? w + ' take away what leaves ' + r + '?' : (f == 1 ? 'What take away ' + p + ' leaves ' + r + '?' : (f == 2 ? r + ' equals ' + w + ' take away what?' : r + ' equals what take away ' + p + '?'))",
+          "full": "f == 0 ? w + ' − ' + p + ' = ' + r : (f == 1 ? w + ' − ' + p + ' = ' + r : (f == 2 ? r + ' = ' + w + ' − ' + p : r + ' = ' + w + ' − ' + p))",
+          "why": "f == 1 || f == 3 ? 'The box is the whole. Add the parts: ' + p + ' + ' + r + ' = ' + w : w + ' is the whole and ' + r + ' is left. ' + r + ' and ' + p + ' make ' + w + ', so the box is ' + p"
+        },
+        "bands": {
+          "1": {
+            "f": {
+              "choose": [
+                0
+              ]
+            },
+            "p": {
+              "int": [
+                1,
+                5
+              ]
+            },
+            "r": {
+              "int": [
+                1,
+                5
+              ]
+            }
+          },
+          "3": {
+            "f": {
+              "choose": [
+                1,
+                3,
+                3,
+                2
+              ]
+            },
+            "p": {
+              "int": [
+                1,
+                10
+              ]
+            }
+          }
+        },
+        "where": [
+          "w >= 1",
+          "w <= 20"
+        ],
+        "rep": "symbols",
+        "prompt": "What number goes in the box?",
+        "say": "{ask}",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "equation",
+            "parts": "{f == 0 ? [w, '−', null, '=', r] : (f == 1 ? [null, '−', p, '=', r] : (f == 2 ? [r, '=', w, '−', null] : [r, '=', null, '−', p]))}"
+          }
+        },
+        "answer": "ans",
+        "answerText": "{full}",
+        "explain": "{why}.",
+        "misconceptions": [
+          {
+            "id": "subtracted",
+            "when": "whole && p > 0 && r > 0 && p != r && p != 2 * r && r != 2 * p && response == abs(p - r)",
+            "example": "whole && p > 0 && r > 0 && p != r && p != 2 * r && r != 2 * p ? abs(p - r) : ans"
+          },
+          {
+            "id": "added",
+            "when": "!whole && r > 0 && response == w + r",
+            "example": "!whole && r > 0 ? w + r : ans"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "f": {
+            "choose": [
+              0,
+              1
+            ]
+          },
+          "p": {
+            "int": [
+              0,
+              10
+            ]
+          },
+          "r": {
+            "int": [
+              0,
+              10
+            ]
+          },
+          "w": "p + r",
+          "whole": "f == 1 || f == 3",
+          "ans": "f == 1 || f == 3 ? w : p",
+          "pre": "f == 0 ? w + ' − ' : (f == 1 ? '' : (f == 2 ? r + ' = ' + w + ' − ' : r + ' = '))",
+          "post": "f == 0 ? ' = ' + r : (f == 1 ? ' − ' + p + ' = ' + r : (f == 2 ? '' : ' − ' + p))",
+          "ask": "f == 0 ? w + ' take away what leaves ' + r + '?' : (f == 1 ? 'What take away ' + p + ' leaves ' + r + '?' : (f == 2 ? r + ' equals ' + w + ' take away what?' : r + ' equals what take away ' + p + '?'))",
+          "full": "f == 0 ? w + ' − ' + p + ' = ' + r : (f == 1 ? w + ' − ' + p + ' = ' + r : (f == 2 ? r + ' = ' + w + ' − ' + p : r + ' = ' + w + ' − ' + p))",
+          "why": "f == 1 || f == 3 ? 'The box is the whole. Add the parts: ' + p + ' + ' + r + ' = ' + w : w + ' is the whole and ' + r + ' is left. ' + r + ' and ' + p + ' make ' + w + ', so the box is ' + p"
+        },
+        "bands": {
+          "1": {
+            "f": {
+              "choose": [
+                0
+              ]
+            },
+            "p": {
+              "int": [
+                1,
+                5
+              ]
+            },
+            "r": {
+              "int": [
+                1,
+                5
+              ]
+            }
+          },
+          "3": {
+            "f": {
+              "choose": [
+                1
+              ]
+            },
+            "p": {
+              "int": [
+                1,
+                10
+              ]
+            },
+            "r": {
+              "int": [
+                1,
+                10
+              ]
+            }
+          }
+        },
+        "where": [
+          "w >= 1",
+          "w <= 20"
+        ],
+        "rep": "part-whole",
+        "prompt": "{f == 0 ? w + ' − ? = ' + r : '? − ' + p + ' = ' + r}",
+        "say": "{ask} Use the model.",
+        "widget": {
+          "type": "number-entry",
+          "show": "{{kind: 'part_whole', whole: f == 0 ? w : null, parts: f == 0 ? [null, r] : [p, r]}}"
+        },
+        "answer": "ans",
+        "answerText": "{full}",
+        "explain": "{why}.",
+        "misconceptions": [
+          {
+            "id": "subtracted",
+            "when": "whole && p > 0 && r > 0 && p != r && p != 2 * r && r != 2 * p && response == abs(p - r)",
+            "example": "whole && p > 0 && r > 0 && p != r && p != 2 * r && r != 2 * p ? abs(p - r) : ans"
+          },
+          {
+            "id": "added",
+            "when": "!whole && r > 0 && response == w + r",
+            "example": "!whole && r > 0 ? w + r : ans"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "f": {
+            "choose": [
+              0,
+              0,
+              1,
+              2
+            ]
+          },
+          "p": {
+            "int": [
+              0,
+              10
+            ]
+          },
+          "r": {
+            "int": [
+              0,
+              10
+            ]
+          },
+          "w": "p + r",
+          "whole": "f == 1 || f == 3",
+          "ans": "f == 1 || f == 3 ? w : p",
+          "pre": "f == 0 ? w + ' − ' : (f == 1 ? '' : (f == 2 ? r + ' = ' + w + ' − ' : r + ' = '))",
+          "post": "f == 0 ? ' = ' + r : (f == 1 ? ' − ' + p + ' = ' + r : (f == 2 ? '' : ' − ' + p))",
+          "ask": "f == 0 ? w + ' take away what leaves ' + r + '?' : (f == 1 ? 'What take away ' + p + ' leaves ' + r + '?' : (f == 2 ? r + ' equals ' + w + ' take away what?' : r + ' equals what take away ' + p + '?'))",
+          "full": "f == 0 ? w + ' − ' + p + ' = ' + r : (f == 1 ? w + ' − ' + p + ' = ' + r : (f == 2 ? r + ' = ' + w + ' − ' + p : r + ' = ' + w + ' − ' + p))",
+          "why": "f == 1 || f == 3 ? 'The box is the whole. Add the parts: ' + p + ' + ' + r + ' = ' + w : w + ' is the whole and ' + r + ' is left. ' + r + ' and ' + p + ' make ' + w + ', so the box is ' + p"
+        },
+        "bands": {
+          "1": {
+            "f": {
+              "choose": [
+                0
+              ]
+            },
+            "p": {
+              "int": [
+                1,
+                5
+              ]
+            },
+            "r": {
+              "int": [
+                1,
+                5
+              ]
+            }
+          },
+          "3": {
+            "f": {
+              "choose": [
+                1,
+                3,
+                3,
+                2
+              ]
+            },
+            "p": {
+              "int": [
+                1,
+                10
+              ]
+            }
+          }
+        },
+        "where": [
+          "w >= 1",
+          "w <= 20"
+        ],
+        "rep": "symbols",
+        "prompt": "Fill in the missing number.",
+        "say": "{ask}",
+        "widget": {
+          "type": "fill-blanks",
+          "show": {
+            "kind": "none"
+          },
+          "text": "{pre}{{0}}{post}",
+          "blanks": [
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[ans]",
+        "answerText": "{full}",
+        "explain": "{why}."
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "subtracted",
+      "description": "Takes away the two numbers shown when the box is the whole (? − 4 = 6: answers 2)",
+      "reaction": "The box is the whole here, so add the parts. It's {answer}.",
+      "hint": "Is the box the whole or a part?"
+    },
+    {
+      "id": "added",
+      "description": "Adds the numbers shown when the box is a part (9 − ? = 4: answers 13)",
+      "reaction": "The box is a part, so it's less than the whole. It's {answer}.",
+      "hint": "Is the box the whole or a part?"
+    }
+  ]
+}

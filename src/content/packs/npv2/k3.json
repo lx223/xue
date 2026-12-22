@@ -1,0 +1,208 @@
+{
+  "unit": "MA.Y2.NPV.2.k3",
+  "meta": {
+    "schoolStep": "Say what each digit in a two-digit number is worth"
+  },
+  "parentTip": "spot two-digit numbers on buses, doors or prices and ask what each digit is worth.",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content-agent (Claude), 2026-11-21; review-lint clean-up 2026-12-15",
+  "sources": [
+    "DfE Y2 NPV statutory requirements",
+    "KP description MA.Y2.NPV.2.k3"
+  ],
+  "intro": "Today: what is each digit worth?",
+  "win": "You know what each digit is worth, {name}! The place tells you.",
+  "episode": {
+    "id": "npv2-u3-main",
+    "title": "Where a digit lives",
+    "beats": [
+      {
+        "scene": "DigitValue",
+        "props": {
+          "n": 47,
+          "focus": "tens"
+        },
+        "seconds": 5,
+        "say": "Here's forty-seven. Look at the 4. It looks small… but it lives in the tens place!"
+      },
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "tens": 4,
+          "ones": 7,
+          "digits": true,
+          "highlight": "tens"
+        },
+        "seconds": 5,
+        "say": "The 4 means 4 tens. That's worth forty!"
+      },
+      {
+        "scene": "DigitValue",
+        "props": {
+          "n": 47,
+          "focus": "ones"
+        },
+        "seconds": 4,
+        "say": "And the 7 lives in the ones place. It's worth just seven."
+      },
+      {
+        "scene": "DigitValue",
+        "props": {
+          "n": 63,
+          "focus": "tens"
+        },
+        "seconds": 3,
+        "say": "In sixty-three, the 6 is worth… six? What is the 6 worth, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "number",
+              "n": 63,
+              "highlight": "tens"
+            },
+            "options": [
+              {
+                "label": "6",
+                "value": "6"
+              },
+              {
+                "label": "60",
+                "value": "60"
+              }
+            ]
+          },
+          "answer": "60",
+          "diagnose": [
+            {
+              "response": "6",
+              "key": "face_value"
+            }
+          ],
+          "react": {
+            "correct": "Yes! The 6 is in the tens place, so it's worth sixty. Thanks for fixing me!",
+            "face_value": "That's what I said! But wait — it's in the tens place. 6 tens is sixty.",
+            "other": "The 6 is in the tens place: 6 tens is sixty."
+          }
+        }
+      },
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "tens": 5,
+          "ones": 2,
+          "digits": true,
+          "highlight": "tens"
+        },
+        "seconds": 3,
+        "say": "Your turn. In fifty-two, what is the 5 worth?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "chart",
+              "tens": 5,
+              "ones": 2,
+              "digits": true,
+              "highlight": "tens"
+            },
+            "options": [
+              {
+                "label": "5",
+                "value": "5"
+              },
+              {
+                "label": "50",
+                "value": "50"
+              },
+              {
+                "label": "52",
+                "value": "52"
+              }
+            ]
+          },
+          "answer": "50",
+          "diagnose": [
+            {
+              "response": "5",
+              "key": "face_value"
+            },
+            {
+              "response": "52",
+              "key": "whole"
+            }
+          ],
+          "react": {
+            "correct": "Fifty! Five tens. You've got it.",
+            "face_value": "It's in the tens place, so it's 5 tens: fifty.",
+            "whole": "That's the whole number! Just the 5 is worth 5 tens: fifty.",
+            "other": "The 5 is worth fifty."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv2-u3-reteach",
+    "title": "Tens are bigger",
+    "beats": [
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "tens": 3,
+          "ones": 8,
+          "digits": true,
+          "highlight": "tens"
+        },
+        "seconds": 6,
+        "say": "Thirty-eight. Look at the blocks above the 3: three long tens. So the 3 is worth thirty."
+      },
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "tens": 3,
+          "ones": 8,
+          "digits": true,
+          "highlight": "ones"
+        },
+        "seconds": 5,
+        "say": "Above the 8 are eight little ones. So the 8 is worth eight."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "digit_value",
+      "params": {
+        "visual": "chart"
+      }
+    },
+    {
+      "generator": "digit_value",
+      "params": {
+        "visual": "blocks"
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "face_value",
+      "description": "Says a tens digit is worth its face value (the 4 in 47 is worth 4)",
+      "reaction": "Careful — that digit is in the tens place, so it's worth tens! It's {answer}.",
+      "hint": "Which place is it in? If it's the tens place, it's worth that many tens."
+    },
+    {
+      "id": "ones_as_tens",
+      "description": "Thinks a ones digit is worth tens",
+      "reaction": "That one's in the ones place, so it's just {answer}.",
+      "hint": "The digit on the right is the ones."
+    },
+    {
+      "id": "whole_number",
+      "description": "Gives the whole number instead of one digit's value",
+      "reaction": "That's the whole number! Just that one digit is worth {answer}.",
+      "hint": "Look at just the one digit. Where does it live?"
+    }
+  ]
+}

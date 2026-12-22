@@ -1,0 +1,385 @@
+{
+  "unit": "MA.Y3.MD.1.k2",
+  "version": "0.3.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b05",
+  "sources": [
+    "NC Y3 maths statutory text (OGL): recall and use multiplication and division facts for the 3, 4 and 8 multiplication tables",
+    "KP description MA.Y3.MD.1.k2"
+  ],
+  "meta": {
+    "title": "The 3 times table"
+  },
+  "intro": "Today: the 3 times table, up to 12 threes.",
+  "win": "You counted in 3s and used the 3 times table, {name}!",
+  "parentTip": "count stairs or steps in 3s together, then ask: how many 3s make 18?",
+  "episode": {
+    "id": "md1-k2-main",
+    "title": "Count in threes",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 12,
+            "groups": 4
+          },
+          "caption": "4 packs of 3"
+        },
+        "seconds": 5,
+        "say": "I have 4 packs of {items}, with 3 in each pack. How many is that?"
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "array",
+            "rows": 4,
+            "cols": 3
+          },
+          "caption": "4 rows of 3"
+        },
+        "seconds": 5,
+        "say": "Put them in rows: 4 rows of 3. Count in 3s: 3, 6, 9, 12."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "4 × 3 = 12",
+          "sub": "5 × 3 = 15, 6 × 3 = 18"
+        },
+        "seconds": 6,
+        "say": "4 times 3 is 12. Each new row adds 3 more: 5 threes are 15, and 6 threes are 18."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "7 × 3 = ?"
+        },
+        "seconds": 5,
+        "say": "7 times 3. The 3s end in 3, like 3, 13 and 23. So it's 23! What is 7 times 3 really, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                7,
+                "×",
+                3,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 21,
+          "diagnose": [
+            {
+              "response": 23,
+              "key": "ends_in_three"
+            },
+            {
+              "response": 10,
+              "key": "added_factors"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 6 threes are 18, and 3 more is 21. Not every 3s number ends in 3.",
+            "ends_in_three": "That's what I said! But count on from 18: 19, 20, 21. So 7 × 3 = 21.",
+            "added_factors": "That's 7 add 3. Times means 7 lots of 3: 18 and 3 more is 21.",
+            "other": "6 threes are 18. One more 3 makes 21, so 7 × 3 = 21."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "3 × 9 = ?"
+        },
+        "seconds": 5,
+        "say": "Your turn. What is 3 times 9? It's the same as 9 threes.",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                3,
+                "×",
+                9,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 27,
+          "diagnose": [
+            {
+              "response": 12,
+              "key": "added_factors"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 9 threes are 27. 10 threes would be 30, and 3 less is 27.",
+            "added_factors": "That's 3 add 9. Times means 9 lots of 3, which is 27.",
+            "other": "10 threes are 30. Take one 3 away: 27. So 3 × 9 = 27."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "md1-k2-reteach",
+    "title": "Jumps of three",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 24,
+          "start": 0,
+          "jumps": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "labelEvery": 3
+        },
+        "seconds": 7,
+        "say": "8 jumps of 3 land on 24. So 8 times 3 is 24."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "8 × 3 = 24",
+          "sub": "3, 6, 9, 12, 15, 18, 21, 24"
+        },
+        "seconds": 6,
+        "say": "Look at the ones digits: 3, 6, 9, 2, 5, 8, 1, 4. They change every time."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": {
+            "choose": [
+              3
+            ]
+          },
+          "lo": 1,
+          "hi": 12,
+          "r": {
+            "int": [
+              0,
+              9999
+            ]
+          },
+          "top": "t == 10 ? min(hi, 10) : hi",
+          "k": "lo + r % (top - lo + 1)",
+          "p": "k * t",
+          "flip": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "a": "flip == 1 ? t : k",
+          "b": "flip == 1 ? k : t",
+          "op": "'x'",
+          "first": "op == 'x' ? a : p",
+          "second": "op == 'x' ? b : t",
+          "sign": "op == 'x' ? '×' : '÷'",
+          "word": "op == 'x' ? 'times' : 'divided by'",
+          "ans": "op == 'x' ? p : k"
+        },
+        "bands": {
+          "1": {
+            "hi": 5
+          },
+          "3": {
+            "lo": 6
+          }
+        },
+        "rep": "symbols",
+        "prompt": "{first} {sign} {second} = ?",
+        "say": "What is {first} {word} {second}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "equation",
+            "parts": [
+              "{first}",
+              "{sign}",
+              "{second}",
+              "=",
+              null
+            ]
+          }
+        },
+        "answer": "ans",
+        "answerText": "{first} {word} {second} is {ans}",
+        "explain": "{op == 'x' ? (k > 5 ? '5 threes are 15, and ' + plural(k - 5, 'more three') + (k == 6 ? ' makes ' : ' make ') + p : plural(k, 'lot') + ' of 3 is ' + p) : k + ' × ' + t + ' = ' + p + ', so ' + p + ' ÷ ' + t + ' = ' + k}.",
+        "misconceptions": [
+          {
+            "id": "added_factors",
+            "when": "op == 'x' && abs(a + b - p) > 1 && response == a + b",
+            "example": "op == 'x' && abs(a + b - p) > 1 ? a + b : ans"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "k": {
+            "int": [
+              2,
+              12
+            ]
+          },
+          "p": "k * 3"
+        },
+        "bands": {
+          "1": {
+            "k": {
+              "int": [
+                2,
+                5
+              ]
+            }
+          },
+          "3": {
+            "k": {
+              "int": [
+                7,
+                12
+              ]
+            }
+          }
+        },
+        "rep": "array",
+        "prompt": "{k} rows of 3. How many dots?",
+        "say": "The array has {k} rows of 3. How many dots are there?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "array",
+            "rows": "{k}",
+            "cols": 3
+          }
+        },
+        "answer": "p",
+        "answerText": "{p} dots",
+        "explain": "{k} rows of 3 is {k} × 3 = {p}.",
+        "misconceptions": [
+          {
+            "id": "added_factors",
+            "when": "abs(k + 3 - p) > 1 && response == k + 3",
+            "example": "abs(k + 3 - p) > 1 ? k + 3 : p"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": {
+            "choose": [
+              3
+            ]
+          },
+          "lo": 1,
+          "hi": 12,
+          "r": {
+            "int": [
+              0,
+              9999
+            ]
+          },
+          "top": "t == 10 ? min(hi, 10) : hi",
+          "k": "lo + r % (top - lo + 1)",
+          "p": "k * t",
+          "flip": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "a": "flip == 1 ? t : k",
+          "b": "flip == 1 ? k : t",
+          "op": "'d'",
+          "first": "op == 'x' ? a : p",
+          "second": "op == 'x' ? b : t",
+          "sign": "op == 'x' ? '×' : '÷'",
+          "word": "op == 'x' ? 'times' : 'divided by'",
+          "ans": "op == 'x' ? p : k"
+        },
+        "bands": {
+          "1": {
+            "hi": 5
+          },
+          "3": {
+            "lo": 7
+          }
+        },
+        "rep": "symbols",
+        "prompt": "{first} {sign} {second} = ?",
+        "say": "What is {first} {word} {second}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "equation",
+            "parts": [
+              "{first}",
+              "{sign}",
+              "{second}",
+              "=",
+              null
+            ]
+          }
+        },
+        "answer": "ans",
+        "answerText": "{first} {word} {second} is {ans}",
+        "explain": "{op == 'x' ? plural(k, 'lot') + ' of ' + t + ' is ' + p : k + ' × ' + t + ' = ' + p + ', so ' + p + ' ÷ ' + t + ' = ' + k}.",
+        "misconceptions": [
+          {
+            "id": "multiplied",
+            "when": "op == 'd' && response == p * t",
+            "example": "op == 'd' ? p * t : ans"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "added_factors",
+      "description": "Adds the two numbers when the sign says times (7 × 3 → 10)",
+      "reaction": "That's adding the two numbers. Times means lots of, so {answer}.",
+      "hint": "How many lots? How many in each lot?"
+    },
+    {
+      "id": "multiplied",
+      "description": "Multiplies when the sign says divide (18 ÷ 3 → 54)",
+      "reaction": "That's times, but the sign says divide, so {answer}.",
+      "hint": "Look at the sign. How many of the second number make the first?"
+    },
+    {
+      "id": "ends_in_three",
+      "description": "Thinks numbers in the 3 times table end in 3, copying the 5s and 10s pattern (7 × 3 → 23)",
+      "reaction": "Not every 3s number ends in 3. Count on in 3s: {answer}.",
+      "hint": "Count on in 3s from a fact you know."
+    }
+  ]
+}

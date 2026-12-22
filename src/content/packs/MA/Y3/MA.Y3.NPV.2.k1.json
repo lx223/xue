@@ -1,0 +1,391 @@
+{
+  "unit": "MA.Y3.NPV.2.k1",
+  "version": "0.3.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b01",
+  "sources": [
+    "NC Y3 maths statutory text (OGL): recognise the place value of each digit in a three-digit number (hundreds, tens, ones)",
+    "KP description MA.Y3.NPV.2.k1"
+  ],
+  "meta": {
+    "title": "Tens and ones again"
+  },
+  "intro": "Today: read tens and ones, and say what each digit is worth.",
+  "win": "You can say what each digit in a two-digit number is worth, {name}!",
+  "parentTip": "put some pasta into piles of ten with a few left over. Count the tens, then the ones, and write the number. What is the first digit worth?",
+  "episode": {
+    "id": "npv2-k1-main",
+    "title": "Tens first, then ones",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "tens": 4,
+            "ones": 7
+          }
+        },
+        "seconds": 5,
+        "say": "I packed my {items} in bags of ten. There are 4 full bags and 7 loose ones."
+      },
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "tens": 4,
+          "ones": 7,
+          "digits": true
+        },
+        "seconds": 6,
+        "say": "On the chart: 4 tens and 7 ones. We write it as 47."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "47 = 40 + 7",
+          "sub": "the 4 is worth 40"
+        },
+        "seconds": 5,
+        "say": "The 4 is in the tens place, so it is worth 40. The 7 is in the ones place: it is worth 7."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "the 6 in 63?"
+        },
+        "seconds": 5,
+        "say": "What is the 6 in 63 worth? It's a 6, so I say it's worth 6. What is the 6 really worth?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "number",
+              "n": 63,
+              "highlight": "tens"
+            },
+            "options": [
+              {
+                "label": "6",
+                "value": "6"
+              },
+              {
+                "label": "60",
+                "value": "60"
+              },
+              {
+                "label": "63",
+                "value": "63"
+              }
+            ]
+          },
+          "answer": "60",
+          "diagnose": [
+            {
+              "response": "6",
+              "key": "face_value"
+            },
+            {
+              "response": "63",
+              "key": "whole_number"
+            }
+          ],
+          "react": {
+            "correct": "Yes! The 6 is in the tens place. 6 tens is worth 60.",
+            "face_value": "That's what I said! But the 6 is in the tens place. 6 tens is 60.",
+            "whole_number": "63 is the whole number. Just the 6 is 6 tens: 60.",
+            "other": "The 6 is in the tens place, so it means 6 tens. That's 60."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "What number?"
+        },
+        "seconds": 4,
+        "say": "Your turn. What number do these blocks make?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "blocks",
+              "tens": 5,
+              "ones": 2
+            }
+          },
+          "answer": 52,
+          "diagnose": [
+            {
+              "response": 7,
+              "key": "tens_counted_as_ones"
+            },
+            {
+              "response": 25,
+              "key": "swap_tens_ones"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 5 tens and 2 ones: 52.",
+            "tens_counted_as_ones": "Each stick is a ten, not a one. 5 tens and 2 ones make 52.",
+            "swap_tens_ones": "That's 25. The tens come first: 5 tens and 2 ones is 52.",
+            "other": "Count the sticks in tens: 10, 20, 30, 40, 50. Then 2 more: 52."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv2-k1-reteach",
+    "title": "Jump the tens",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 60,
+          "start": 0,
+          "jumps": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            8
+          ],
+          "labelEvery": 10
+        },
+        "seconds": 8,
+        "say": "58 on a number line: 5 jumps of ten get us to 50. Then 8 more: 58."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "part_whole",
+            "whole": 58,
+            "parts": [
+              50,
+              8
+            ]
+          },
+          "caption": "58 = 50 + 8"
+        },
+        "seconds": 6,
+        "say": "So the 5 in 58 is worth 50, and the 8 is worth 8."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": {
+            "choose": [
+              "any",
+              "any",
+              "any",
+              "zero"
+            ]
+          },
+          "t": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "e": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "o": "kind == 'zero' ? 0 : e",
+          "n": "10 * t + o"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "any"
+              ]
+            },
+            "t": {
+              "int": [
+                1,
+                5
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "zero",
+                "zero",
+                "any"
+              ]
+            },
+            "e": {
+              "int": [
+                5,
+                9
+              ]
+            }
+          }
+        },
+        "rep": "base-10",
+        "prompt": "What number do the blocks show?",
+        "say": "Count the tens, then the ones. What number do the blocks show?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "blocks",
+            "tens": "{t}",
+            "ones": "{o}"
+          },
+          "maxDigits": 3
+        },
+        "answer": "n",
+        "explain": "{o == 0 ? plural(t, 'ten') + ' and no ones make ' + n + '. The 0 holds the ones place' : plural(t, 'ten') + ' and ' + plural(o, 'one') + ' make ' + n}.",
+        "misconceptions": [
+          {
+            "id": "drop_zero",
+            "when": "o == 0 && response == t",
+            "example": "o == 0 ? t : n",
+            "overlapOk": "writing just the tens count shown (6 for 6 tens, no ones) is the missing-zero error itself"
+          },
+          {
+            "id": "tens_counted_as_ones",
+            "when": "o != 0 && t + o != n - 1 && response == t + o",
+            "example": "o != 0 ? t + o : n"
+          },
+          {
+            "id": "swap_tens_ones",
+            "when": "o != 0 && o != t && response == 10 * o + t",
+            "example": "o != 0 && o != t ? 10 * o + t : n"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "place": {
+            "choose": [
+              "tens",
+              "ones"
+            ]
+          },
+          "t": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "d": {
+            "int": [
+              1,
+              8
+            ]
+          },
+          "o": "1 + (t + d - 1) % 9",
+          "n": "10 * t + o",
+          "right": "place == 'tens' ? 10 * t : o",
+          "face": "place == 'tens' ? t : 10 * o",
+          "far": "place == 'tens' ? 10 * o : 10 * t",
+          "pos": {
+            "int": [
+              0,
+              2
+            ]
+          }
+        },
+        "bands": {
+          "3": {
+            "place": {
+              "choose": [
+                "tens",
+                "tens",
+                "ones"
+              ]
+            }
+          }
+        },
+        "rep": "place-value-chart",
+        "prompt": "What is the {place == 'tens' ? t : o} in {n} worth?",
+        "say": "Look at the chart. What is the {place == 'tens' ? t : o} in {n} worth?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "chart",
+            "tens": "{t}",
+            "ones": "{o}",
+            "digits": true,
+            "highlight": "{place}"
+          },
+          "options": "{insertAt(band == 3 ? [face, n, far] : [face, n], pos, right)}"
+        },
+        "answer": "str(right)",
+        "explain": "The {place == 'tens' ? t : o} is in the {place} place, so it is worth {right}.",
+        "misconceptions": [
+          {
+            "id": "face_value",
+            "when": "place == 'tens' && response == str(t)",
+            "example": "place == 'tens' ? str(t) : str(right)",
+            "overlapOk": "giving the highlighted digit itself, not its value, is the face-value error"
+          },
+          {
+            "id": "ones_as_tens",
+            "when": "place == 'ones' && response == str(10 * o)",
+            "example": "place == 'ones' ? str(10 * o) : str(right)"
+          },
+          {
+            "id": "whole_number",
+            "when": "response == str(n)",
+            "example": "str(n)",
+            "overlapOk": "picking the whole number shown instead of one digit's value is the error"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "drop_zero",
+      "description": "Writes only the tens digit when there are no ones (6 tens and no ones → 6, not 60)",
+      "reaction": "With no ones, a 0 holds the ones place. It's {answer}.",
+      "hint": "No loose ones? What goes in the ones place?"
+    },
+    {
+      "id": "tens_counted_as_ones",
+      "description": "Counts each ten stick as one (5 sticks and 2 cubes → 7)",
+      "reaction": "Each stick is worth ten. The number is {answer}.",
+      "hint": "Count the sticks in tens first: 10, 20, 30…"
+    },
+    {
+      "id": "swap_tens_ones",
+      "description": "Writes the digits the wrong way round (5 tens and 2 ones → 25)",
+      "reaction": "The tens digit comes first, then the ones. It's {answer}.",
+      "hint": "How many tens? Write that digit first."
+    },
+    {
+      "id": "face_value",
+      "description": "Says a tens digit is worth its face value (the 6 in 63 is worth 6)",
+      "reaction": "That digit is in the tens place, so it means tens. It's worth {answer}.",
+      "hint": "Which place is the digit in? How many tens is that?"
+    },
+    {
+      "id": "ones_as_tens",
+      "description": "Thinks a ones digit is worth tens (the 3 in 63 is worth 30)",
+      "reaction": "That digit is in the ones place, so it is just ones. It's worth {answer}.",
+      "hint": "Is the digit in the tens place or the ones place?"
+    },
+    {
+      "id": "whole_number",
+      "description": "Gives the whole number instead of one digit's value (the 6 in 63 → 63)",
+      "reaction": "That's the whole number. Just that one digit is worth {answer}.",
+      "hint": "Look at only that digit. Which place is it in?"
+    }
+  ]
+}

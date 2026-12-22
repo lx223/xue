@@ -1,0 +1,526 @@
+{
+  "unit": "MA.Y5.NPV.1.k2",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y5 batch b01",
+  "sources": [
+    "NC Y5 maths statutory text (OGL): read, write, order and compare numbers to at least 1 000 000 and determine the value of each digit",
+    "KP description MA.Y5.NPV.1.k2"
+  ],
+  "meta": {
+    "title": "What each digit is worth"
+  },
+  "intro": "Today: find what any digit is worth in a number up to a million.",
+  "win": "You can find the value of any digit up to a million, {name}!",
+  "parentTip": "write a six-digit number, like a car's mileage. Ask: what is each digit worth? Try one with a zero in it.",
+  "episode": {
+    "id": "npv1-k2-main",
+    "title": "The place sets the value",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "header": [
+              "HTh",
+              "TTh",
+              "Th",
+              "H",
+              "T",
+              "O"
+            ],
+            "rows": [
+              [
+                "3",
+                "5",
+                "2",
+                "4",
+                "1",
+                "7"
+              ]
+            ]
+          },
+          "caption": "352,417"
+        },
+        "seconds": 6,
+        "say": "A giant jar holds 352,417 {items}. What is each digit worth?"
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "header": [
+              "HTh",
+              "TTh",
+              "Th",
+              "H",
+              "T",
+              "O"
+            ],
+            "rows": [
+              [
+                "3",
+                "5",
+                "2",
+                "4",
+                "1",
+                "7"
+              ],
+              [
+                "300,000",
+                "50,000",
+                "2000",
+                "400",
+                "10",
+                "7"
+              ]
+            ]
+          }
+        },
+        "seconds": 8,
+        "say": "The 5 is in the ten thousands place, so it's worth 50,000. The 3 is worth 300,000."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "5 → 50,000",
+          "sub": "5 ten thousands"
+        },
+        "seconds": 6,
+        "say": "A digit's value is the digit times its place. 5 ten thousands is 50,000."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "the 6 in 604,215"
+        },
+        "seconds": 7,
+        "say": "What is the 6 in 604,215 worth? I'll skip the 0, so the 6 is ten thousands: 60,000. What is the 6 worth?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "text",
+              "text": "604,215"
+            },
+            "options": [
+              {
+                "label": "6000",
+                "value": "6000"
+              },
+              {
+                "label": "60,000",
+                "value": "60000"
+              },
+              {
+                "label": "600,000",
+                "value": "600000"
+              }
+            ]
+          },
+          "answer": "600000",
+          "diagnose": [
+            {
+              "response": "60000",
+              "key": "zero_place_skipped"
+            }
+          ],
+          "react": {
+            "correct": "Yes! The 0 holds the ten thousands place, so the 6 is in the hundred thousands place: 600,000.",
+            "zero_place_skipped": "That's what I said! But the 0 holds a place too. The 6 is hundred thousands: 600,000.",
+            "other": "Count from the right, the 0 too: the 6 is in the hundred thousands place. It's worth 600,000."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "the 3 in 135,702"
+        },
+        "seconds": 5,
+        "say": "Your turn. What is the 3 in 135,702 worth?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "135,702"
+            },
+            "maxDigits": 7
+          },
+          "answer": 30000,
+          "react": {
+            "correct": "Yes! The 3 is in the ten thousands place: 3 ten thousands is 30,000.",
+            "other": "Count from the right: ones, tens, hundreds, thousands, ten thousands. The 3 is worth 30,000."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv1-k2-reteach",
+    "title": "Split at the big places",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "equation",
+            "parts": [
+              "352,417",
+              "=",
+              "300,000",
+              "+",
+              "50,000",
+              "+",
+              "2417"
+            ]
+          }
+        },
+        "seconds": 7,
+        "say": "Split 352,417 at the big places: 300,000 and 50,000, then 2417."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "equation",
+            "parts": [
+              "50,000",
+              "=",
+              "5",
+              "×",
+              "10,000"
+            ]
+          }
+        },
+        "seconds": 6,
+        "say": "So the 5 is worth 5 ten thousands: 50,000. Read the value from the place."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "L": {
+            "choose": [
+              5,
+              6,
+              6
+            ]
+          },
+          "rest": {
+            "int": [
+              0,
+              99999
+            ]
+          },
+          "hi": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "N0": "L == 6 ? hi * 100000 + rest : hi * 10000 + rest % 10000",
+          "p": {
+            "int": [
+              2,
+              4
+            ]
+          },
+          "z": {
+            "choose": [
+              0
+            ]
+          },
+          "N": "z == 1 ? N0 - digit(N0, p - 1) * 10 ** (p - 1) : N0",
+          "d": "digit(N, p)",
+          "right": "d * 10 ** p",
+          "AB": "['O', 'T', 'H', 'Th', 'TTh', 'HTh', 'M']",
+          "PL": "['ones', 'tens', 'hundreds', 'thousands', 'ten thousands', 'hundred thousands']",
+          "SG": "['one', 'ten', 'hundred', 'thousand', 'ten thousand', 'hundred thousand']",
+          "hdr": "map(range(0, L - 1), at(AB, L - 1 - it))",
+          "fN": "((N) >= 1000000 ? str(floor((N) / 1000000)) + ',' + slice(str(1000 + floor((N) / 1000) % 1000), 1) + ',' + slice(str(1000 + (N) % 1000), 1) : ((N) >= 10000 ? str(floor((N) / 1000)) + ',' + slice(str(1000 + (N) % 1000), 1) : str((N))))",
+          "fR": "((right) >= 1000000 ? str(floor((right) / 1000000)) + ',' + slice(str(1000 + floor((right) / 1000) % 1000), 1) + ',' + slice(str(1000 + (right) % 1000), 1) : ((right) >= 10000 ? str(floor((right) / 1000)) + ',' + slice(str(1000 + (right) % 1000), 1) : str((right))))",
+          "g1": "floor(N / 1000)",
+          "g2": "N % 1000",
+          "low": "right / 10",
+          "zb": "count(map(range(0, p - 1), digit(N, it)), it == 0)"
+        },
+        "where": [
+          "d != 0",
+          "count(digits(N), it == d) == 1",
+          "p <= L - 1"
+        ],
+        "bands": {
+          "1": {
+            "L": {
+              "choose": [
+                5
+              ]
+            },
+            "p": {
+              "int": [
+                2,
+                4
+              ]
+            }
+          },
+          "3": {
+            "L": {
+              "choose": [
+                6
+              ]
+            },
+            "p": {
+              "int": [
+                3,
+                5
+              ]
+            },
+            "z": {
+              "choose": [
+                1
+              ]
+            }
+          }
+        },
+        "rep": "place-value-chart",
+        "prompt": "What is the {d} in {fN} worth?",
+        "say": "What is the {d} in {words(N)} worth?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "table",
+            "header": "{hdr}",
+            "rows": "{[map(digits(N), str(it))]}"
+          },
+          "maxDigits": 7
+        },
+        "answer": "right",
+        "answerText": "{fR}",
+        "explain": "The {d} is in the {at(PL, p)} place, so it's worth {plural(d, at(SG, p))}: {fR}.",
+        "misconceptions": [
+          {
+            "id": "zero_place_skipped",
+            "when": "zb >= 1 && !has([g1, g2], low) && response == low",
+            "example": "zb >= 1 && !has([g1, g2], low) ? low : right"
+          }
+        ],
+        "band3Trap": {
+          "reason": "a 0 just to the right of the digit, so skipping it gives a value ten times too small",
+          "when": "zb >= 1",
+          "rules": [
+            "zero_place_skipped"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "d": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "p": {
+            "int": [
+              2,
+              5
+            ]
+          },
+          "a0": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "a1": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "a2": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "a3": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "a4": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "a5": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "X": "a5 * 100000 + a4 * 10000 + a3 * 1000 + a2 * 100 + a1 * 10 + a0",
+          "qs": "p <= 3 ? [p, p + 1, p + 2, p - 1] : [p, p - 1, p - 2, p < 5 ? p + 1 : p - 3]",
+          "nums": "map(qs, X - digit(X, it) * 10 ** it + d * 10 ** it)",
+          "V": "d * 10 ** p",
+          "fV": "((V) >= 1000000 ? str(floor((V) / 1000000)) + ',' + slice(str(1000 + floor((V) / 1000) % 1000), 1) + ',' + slice(str(1000 + (V) % 1000), 1) : ((V) >= 10000 ? str(floor((V) / 1000)) + ',' + slice(str(1000 + (V) % 1000), 1) : str((V))))",
+          "right": "at(nums, 0)",
+          "opts": "map(nums, {label: ((it) >= 1000000 ? str(floor((it) / 1000000)) + ',' + slice(str(1000 + floor((it) / 1000) % 1000), 1) + ',' + slice(str(1000 + (it) % 1000), 1) : ((it) >= 10000 ? str(floor((it) / 1000)) + ',' + slice(str(1000 + (it) % 1000), 1) : str((it)))), value: str(it)})",
+          "zeros": "count(digits(X), it == 0)",
+          "PL": "['ones', 'tens', 'hundreds', 'thousands', 'ten thousands', 'hundred thousands']",
+          "SG": "['one', 'ten', 'hundred', 'thousand', 'ten thousand', 'hundred thousand']"
+        },
+        "where": [
+          "!has(digits(X), d)"
+        ],
+        "bands": {
+          "1": {
+            "p": {
+              "int": [
+                2,
+                4
+              ]
+            }
+          },
+          "3": {
+            "a0": {
+              "choose": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            },
+            "a1": {
+              "choose": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            },
+            "a2": {
+              "choose": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            },
+            "a3": {
+              "choose": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            },
+            "a4": {
+              "choose": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "In which number is the {d} worth {fV}?",
+        "say": "In which number is the {d} worth {words(V)}?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "none"
+          },
+          "options": "{opts}"
+        },
+        "answer": "str(right)",
+        "isRight": "digit(option, p) == d",
+        "answerText": "{((right) >= 1000000 ? str(floor((right) / 1000000)) + ',' + slice(str(1000 + floor((right) / 1000) % 1000), 1) + ',' + slice(str(1000 + (right) % 1000), 1) : ((right) >= 10000 ? str(floor((right) / 1000)) + ',' + slice(str(1000 + (right) % 1000), 1) : str((right))))}",
+        "explain": "{fV} is {plural(d, at(SG, p))}, so the {d} must be in the {at(PL, p)} place: {((right) >= 1000000 ? str(floor((right) / 1000000)) + ',' + slice(str(1000 + floor((right) / 1000) % 1000), 1) + ',' + slice(str(1000 + (right) % 1000), 1) : ((right) >= 10000 ? str(floor((right) / 1000)) + ',' + slice(str(1000 + (right) % 1000), 1) : str((right))))}.",
+        "misconceptions": [],
+        "band3Trap": {
+          "reason": "zeros among the other digits, so the places must be counted past them",
+          "when": "zeros >= 2"
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "zero_place_skipped",
+      "description": "Skips a zero digit when counting places, so the digit is read one place too low (says the 6 in 604,215 is worth 60,000)",
+      "reaction": "A 0 holds a place too. Counting it in, the digit is worth {answer}.",
+      "hint": "Name every place from the right, the zeros too. Where does your digit sit?"
+    }
+  ]
+}

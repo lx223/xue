@@ -1,0 +1,531 @@
+{
+  "unit": "MA.Y6.NPV.2.k2",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y6 batch b01",
+  "sources": [
+    "NC Y6 maths statutory text (OGL): round any whole number to a required degree of accuracy",
+    "KP description MA.Y6.NPV.2.k2"
+  ],
+  "meta": {
+    "title": "Round to any place"
+  },
+  "intro": "Today: round big numbers to the nearest ten thousand, hundred thousand or million.",
+  "win": "You can round to any place, up to the nearest million, {name}!",
+  "parentTip": "find a big number in the news, like a crowd or a population. Round it to the nearest million, then to the nearest hundred thousand.",
+  "episode": {
+    "id": "npv2-k2-main",
+    "title": "Find the place, look right",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "4,995,000"
+          }
+        },
+        "seconds": 6,
+        "say": "Imagine 4,995,000 {items}. What is that to the nearest ten thousand?"
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "diagram",
+            "w": 900,
+            "h": 190,
+            "label": "number line from 4,990,000 to 5,000,000 with 4,995,000 marked",
+            "elements": [
+              {
+                "el": "line",
+                "x1": 60,
+                "y1": 110,
+                "x2": 840,
+                "y2": 110,
+                "stroke": "#334155"
+              },
+              {
+                "el": "line",
+                "x1": 60,
+                "y1": 92,
+                "x2": 60,
+                "y2": 128,
+                "stroke": "#334155"
+              },
+              {
+                "el": "line",
+                "x1": 840,
+                "y1": 92,
+                "x2": 840,
+                "y2": 128,
+                "stroke": "#334155"
+              },
+              {
+                "el": "text",
+                "x": 60,
+                "y": 168,
+                "text": "4,990,000",
+                "size": 28,
+                "anchor": "middle"
+              },
+              {
+                "el": "text",
+                "x": 840,
+                "y": 168,
+                "text": "5,000,000",
+                "size": 28,
+                "anchor": "middle"
+              },
+              {
+                "el": "circle",
+                "x": 450.0,
+                "y": 110,
+                "r": 11,
+                "fill": "#dc2626",
+                "stroke": "#7f1d1d"
+              },
+              {
+                "el": "text",
+                "x": 450.0,
+                "y": 70,
+                "text": "4,995,000",
+                "size": 26,
+                "anchor": "middle"
+              }
+            ]
+          }
+        },
+        "seconds": 8,
+        "say": "4,995,000 is exactly halfway between 4,990,000 and 5,000,000. Halfway rounds up, to 5,000,000."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "find the place",
+          "sub": "then look one digit right"
+        },
+        "seconds": 6,
+        "say": "To round to any place, find that digit. Then look at the digit to its right."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "3,962,000 to the nearest hundred thousand"
+          }
+        },
+        "seconds": 8,
+        "say": "The 9 is in the hundred thousands. It rounds up to 0, so I get 3,000,000. What is it to the nearest hundred thousand?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "3,962,000 to the nearest hundred thousand"
+            },
+            "maxDigits": 8
+          },
+          "answer": 4000000,
+          "diagnose": [
+            {
+              "response": 3000000,
+              "key": "nine_rounded_no_exchange"
+            },
+            {
+              "response": 3900000,
+              "key": "truncated_not_rounded"
+            },
+            {
+              "response": 400000,
+              "key": "zeros_miscounted"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 9 hundred thousands and 1 more make 10. That's a new million: 4,000,000.",
+            "nine_rounded_no_exchange": "That's what I did! But 10 hundred thousands make a new million. So it's 4,000,000.",
+            "truncated_not_rounded": "The next digit is 6, which is 5 or more. So round up: 4,000,000.",
+            "zeros_miscounted": "Count the zeros: four million is 4,000,000, with six zeros.",
+            "other": "3,962,000 is between 3,900,000 and 4,000,000. It is past halfway, so 4,000,000."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "7,248,516 to the nearest million"
+          }
+        },
+        "seconds": 6,
+        "say": "Your turn. Round 7,248,516 to the nearest million.",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "text",
+              "text": "7,248,516 to the nearest million"
+            },
+            "options": [
+              {
+                "label": "7,200,000",
+                "value": "7200000"
+              },
+              {
+                "label": "8,000,000",
+                "value": "8000000"
+              },
+              {
+                "label": "7,000,000",
+                "value": "7000000"
+              }
+            ]
+          },
+          "answer": "7000000",
+          "diagnose": [
+            {
+              "response": "7200000",
+              "key": "rounded_wrong_place"
+            },
+            {
+              "response": "8000000",
+              "key": "always_rounded_up"
+            }
+          ],
+          "react": {
+            "correct": "Yes! The hundred thousands digit is 2, so round down to 7,000,000.",
+            "rounded_wrong_place": "7,200,000 is the nearest hundred thousand. The nearest million is 7,000,000.",
+            "always_rounded_up": "The next digit is 2, which is 4 or less. So round down: 7,000,000.",
+            "other": "Find the millions digit, 7. The next digit is 2, so it stays 7,000,000."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv2-k2-reteach",
+    "title": "Ten make the next one",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "header": [
+              "M",
+              "HTh",
+              "TTh",
+              "Th",
+              "H",
+              "T",
+              "O"
+            ],
+            "rows": [
+              [
+                3,
+                9,
+                6,
+                2,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "seconds": 8,
+        "say": "The 9 is in the hundred thousands. The next digit is 6, so the 9 goes up and makes ten."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "3,962,000 → 4,000,000",
+          "sub": "10 hundred thousands = 1 million"
+        },
+        "seconds": 6,
+        "say": "Ten hundred thousands make one more million. So 3,962,000 rounds to 4,000,000."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "P": {
+            "choose": [
+              10000,
+              100000,
+              1000000
+            ]
+          },
+          "kind": {
+            "choose": [
+              "plain",
+              "plain",
+              "nine",
+              "half"
+            ]
+          },
+          "base": {
+            "int": [
+              100000,
+              9999999
+            ]
+          },
+          "w": {
+            "int": [
+              1,
+              99
+            ]
+          },
+          "n": "kind == 'plain' ? floor(base / P) * P + floor(w * P / 100) : (kind == 'half' ? floor(base / P) * P + P / 2 : (floor(base / (10 * P)) * 10 + 9) * P + P / 2 + floor(w * P / 200))",
+          "R": "round(n / P) * P",
+          "L": "floor(n / P) * P",
+          "H": "L + P",
+          "M": "L + P / 2",
+          "Gn": "(n >= 1000000 ? floor(n / 1000000) + ',' + slice(str(1000 + floor(n / 1000) % 1000), 1) + ',' + slice(str(1000 + n % 1000), 1) : (n >= 10000 ? floor(n / 1000) + ',' + slice(str(1000 + n % 1000), 1) : str(n)))",
+          "GR": "(R >= 1000000 ? floor(R / 1000000) + ',' + slice(str(1000 + floor(R / 1000) % 1000), 1) + ',' + slice(str(1000 + R % 1000), 1) : (R >= 10000 ? floor(R / 1000) + ',' + slice(str(1000 + R % 1000), 1) : str(R)))",
+          "GL": "(L >= 1000000 ? floor(L / 1000000) + ',' + slice(str(1000 + floor(L / 1000) % 1000), 1) + ',' + slice(str(1000 + L % 1000), 1) : (L >= 10000 ? floor(L / 1000) + ',' + slice(str(1000 + L % 1000), 1) : str(L)))",
+          "GH": "(H >= 1000000 ? floor(H / 1000000) + ',' + slice(str(1000 + floor(H / 1000) % 1000), 1) + ',' + slice(str(1000 + H % 1000), 1) : (H >= 10000 ? floor(H / 1000) + ',' + slice(str(1000 + H % 1000), 1) : str(H)))",
+          "GM": "(M >= 1000000 ? floor(M / 1000000) + ',' + slice(str(1000 + floor(M / 1000) % 1000), 1) + ',' + slice(str(1000 + M % 1000), 1) : (M >= 10000 ? floor(M / 1000) + ',' + slice(str(1000 + M % 1000), 1) : str(M)))",
+          "PW": "P == 1000000 ? 'million' : (P >= 1000000 ? floor(P / 1000000) + ',' + slice(str(1000 + floor(P / 1000) % 1000), 1) + ',' + slice(str(1000 + P % 1000), 1) : (P >= 10000 ? floor(P / 1000) + ',' + slice(str(1000 + P % 1000), 1) : str(P)))"
+        },
+        "bands": {
+          "1": {
+            "P": {
+              "choose": [
+                10000,
+                100000
+              ]
+            },
+            "base": {
+              "int": [
+                100000,
+                999999
+              ]
+            },
+            "kind": {
+              "choose": [
+                "plain",
+                "plain",
+                "half"
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "nine",
+                "nine",
+                "half"
+              ]
+            }
+          }
+        },
+        "where": [
+          "n % P != 0",
+          "n >= 100000",
+          "n <= 9999999"
+        ],
+        "rep": "number-line",
+        "band3Trap": {
+          "reason": "the digit in the rounding place is a 9 that rounds up (6997 → 7000), or the number is exactly halfway",
+          "when": "kind != 'plain'"
+        },
+        "prompt": "Round {Gn} to the nearest {PW}.",
+        "widget": {
+          "type": "number-entry",
+          "maxDigits": 8,
+          "show": "{{kind: 'diagram', w: 900, h: 190, label: 'number line from ' + GL + ' to the next ' + PW + ', with ' + Gn + ' marked', elements: [{el: 'line', x1: 60, y1: 110, x2: 840, y2: 110, stroke: '#334155'}, {el: 'line', x1: 60, y1: 92, x2: 60, y2: 128, stroke: '#334155'}, {el: 'line', x1: 450, y1: 98, x2: 450, y2: 122, stroke: '#334155'}, {el: 'line', x1: 840, y1: 92, x2: 840, y2: 128, stroke: '#334155'}, {el: 'text', x: 60, y: 168, text: GL, size: 28, anchor: 'middle'}, {el: 'text', x: 450, y: 168, text: GM, size: 24, anchor: 'middle'}, {el: 'text', x: 840, y: 168, text: '?', size: 28, anchor: 'middle'}, {el: 'circle', x: 60 + 780 * (n - L) / (H - L), y: 110, r: 11, fill: '#dc2626', stroke: '#7f1d1d'}, {el: 'text', x: 60 + 780 * (n - L) / (H - L), y: 70, text: Gn, size: 28, anchor: 'middle'}]}}"
+        },
+        "answer": "R",
+        "answerText": "{GR}",
+        "explain": "{Gn} is between {GL} and {GH}. {n - L >= P / 2 ? 'It is halfway or more, so it rounds up' : 'It is less than halfway, so it rounds down'} to {GR}.",
+        "misconceptions": [
+          {
+            "id": "zeros_miscounted",
+            "when": "response * 10 == R || response == R * 10",
+            "example": "R * 10"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "P": {
+            "choose": [
+              10000,
+              100000,
+              1000000
+            ]
+          },
+          "kind": {
+            "choose": [
+              "plain",
+              "plain",
+              "nine",
+              "half"
+            ]
+          },
+          "base": {
+            "int": [
+              100000,
+              9999999
+            ]
+          },
+          "w": {
+            "int": [
+              1,
+              99
+            ]
+          },
+          "n": "kind == 'plain' ? floor(base / P) * P + floor(w * P / 100) : (kind == 'half' ? floor(base / P) * P + P / 2 : (floor(base / (10 * P)) * 10 + 9) * P + P / 2 + floor(w * P / 200))",
+          "R": "round(n / P) * P",
+          "L": "floor(n / P) * P",
+          "H": "L + P",
+          "M": "L + P / 2",
+          "Gn": "(n >= 1000000 ? floor(n / 1000000) + ',' + slice(str(1000 + floor(n / 1000) % 1000), 1) + ',' + slice(str(1000 + n % 1000), 1) : (n >= 10000 ? floor(n / 1000) + ',' + slice(str(1000 + n % 1000), 1) : str(n)))",
+          "GR": "(R >= 1000000 ? floor(R / 1000000) + ',' + slice(str(1000 + floor(R / 1000) % 1000), 1) + ',' + slice(str(1000 + R % 1000), 1) : (R >= 10000 ? floor(R / 1000) + ',' + slice(str(1000 + R % 1000), 1) : str(R)))",
+          "GL": "(L >= 1000000 ? floor(L / 1000000) + ',' + slice(str(1000 + floor(L / 1000) % 1000), 1) + ',' + slice(str(1000 + L % 1000), 1) : (L >= 10000 ? floor(L / 1000) + ',' + slice(str(1000 + L % 1000), 1) : str(L)))",
+          "GH": "(H >= 1000000 ? floor(H / 1000000) + ',' + slice(str(1000 + floor(H / 1000) % 1000), 1) + ',' + slice(str(1000 + H % 1000), 1) : (H >= 10000 ? floor(H / 1000) + ',' + slice(str(1000 + H % 1000), 1) : str(H)))",
+          "GM": "(M >= 1000000 ? floor(M / 1000000) + ',' + slice(str(1000 + floor(M / 1000) % 1000), 1) + ',' + slice(str(1000 + M % 1000), 1) : (M >= 10000 ? floor(M / 1000) + ',' + slice(str(1000 + M % 1000), 1) : str(M)))",
+          "PW": "P == 1000000 ? 'million' : (P >= 1000000 ? floor(P / 1000000) + ',' + slice(str(1000 + floor(P / 1000) % 1000), 1) + ',' + slice(str(1000 + P % 1000), 1) : (P >= 10000 ? floor(P / 1000) + ',' + slice(str(1000 + P % 1000), 1) : str(P)))",
+          "X2": "P >= 100 ? round(n / (P / 10)) * (P / 10) : round(n / 100) * 100",
+          "Xn": "kind == 'nine' ? R - 10 * P : (P >= 1000000 ? round(n / (P / 100)) * (P / 100) : round(n / (10 * P)) * (10 * P))",
+          "Rd": "R == L ? H : L",
+          "OPTS": "unique([R, Rd, X2, Xn])"
+        },
+        "bands": {
+          "1": {
+            "P": {
+              "choose": [
+                10000,
+                100000
+              ]
+            },
+            "base": {
+              "int": [
+                100000,
+                999999
+              ]
+            },
+            "kind": {
+              "choose": [
+                "plain",
+                "plain",
+                "half"
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "nine",
+                "nine",
+                "half"
+              ]
+            }
+          }
+        },
+        "where": [
+          "n % P != 0",
+          "n >= 100000",
+          "n <= 9999999",
+          "len(OPTS) >= 3",
+          "all(OPTS, it > 0 && it <= 10000000)"
+        ],
+        "rep": "symbols",
+        "band3Trap": {
+          "reason": "the digit in the rounding place is a 9 that rounds up (6997 → 7000), or the number is exactly halfway",
+          "when": "kind != 'plain'",
+          "rules": [
+            "nine_rounded_no_exchange",
+            "half_rounded_down"
+          ]
+        },
+        "prompt": "Round {Gn} to the nearest {PW}.",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "none"
+          },
+          "options": "{map(OPTS, {label: (it >= 1000000 ? floor(it / 1000000) + ',' + slice(str(1000 + floor(it / 1000) % 1000), 1) + ',' + slice(str(1000 + it % 1000), 1) : (it >= 10000 ? floor(it / 1000) + ',' + slice(str(1000 + it % 1000), 1) : str(it))), value: str(it)})}"
+        },
+        "isRight": "num(option) == round(n / P) * P",
+        "answer": "str(R)",
+        "answerText": "{GR}",
+        "explain": "{Gn} is between {GL} and {GH}. {n - L >= P / 2 ? 'It is halfway or more, so it rounds up' : 'It is less than halfway, so it rounds down'} to {GR}.",
+        "misconceptions": [
+          {
+            "id": "half_rounded_down",
+            "when": "n - L == P / 2 && response == str(L)",
+            "example": "n - L == P / 2 ? str(L) : answer"
+          },
+          {
+            "id": "nine_rounded_no_exchange",
+            "when": "kind == 'nine' && response == str(R - 10 * P)",
+            "example": "kind == 'nine' ? str(R - 10 * P) : answer"
+          },
+          {
+            "id": "truncated_not_rounded",
+            "when": "n - L > P / 2 && response == str(L)",
+            "example": "n - L > P / 2 ? str(L) : answer"
+          },
+          {
+            "id": "always_rounded_up",
+            "when": "n - L < P / 2 && response == str(H)",
+            "example": "n - L < P / 2 ? str(H) : answer"
+          },
+          {
+            "id": "rounded_wrong_place",
+            "when": "(response == str(X2) && X2 != R && X2 != L && X2 != H) || (kind != 'nine' && response == str(Xn) && Xn != R && Xn != L && Xn != H)",
+            "example": "X2 != R && X2 != L && X2 != H ? str(X2) : answer"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "truncated_not_rounded",
+      "description": "Keeps the digit in the rounding place and drops the rest, even when the next multiple is nearer (4,386,750 to the nearest thousand → 4,386,000)",
+      "reaction": "Look at the digit to the right of the rounding place. It's 5 or more, so round up: {answer}.",
+      "hint": "Is the number past the halfway mark?"
+    },
+    {
+      "id": "half_rounded_down",
+      "description": "Takes a number exactly halfway down instead of up (says 52,450 to the nearest hundred is 52,400)",
+      "reaction": "Exactly halfway rounds up. It's {answer}.",
+      "hint": "The number is exactly halfway. Which way do we go then?"
+    },
+    {
+      "id": "always_rounded_up",
+      "description": "Always goes to the next multiple up, even when the one below is nearer (7,248,516 to the nearest million → 8,000,000)",
+      "reaction": "This number is less than halfway, so it rounds down: {answer}.",
+      "hint": "Is the digit to the right of the rounding place 4 or less?"
+    },
+    {
+      "id": "nine_rounded_no_exchange",
+      "description": "Rounding up a 9, writes 0 but doesn't add 1 to the next place (6997 to the nearest ten → 6900; 3,962,000 to the nearest hundred thousand → 3,000,000)",
+      "reaction": "When a 9 rounds up, it makes ten: exchange it for one more in the next place. It's {answer}.",
+      "hint": "What happens to the next place when a 9 goes up by one?"
+    },
+    {
+      "id": "rounded_wrong_place",
+      "description": "Rounds to a different place from the one asked (asked for the nearest million, rounds 7,248,516 to 7,200,000)",
+      "reaction": "Check which place the question asks for. It's {answer}.",
+      "hint": "Which place are we rounding to? Find that digit first."
+    },
+    {
+      "id": "zeros_miscounted",
+      "description": "Writes a value with one zero too many or too few (rounds 4,995,000 to 5,000,000 but writes 500,000)",
+      "reaction": "Count the zeros again: the answer is {answer}.",
+      "hint": "How many digits should the rounded number have?"
+    }
+  ]
+}

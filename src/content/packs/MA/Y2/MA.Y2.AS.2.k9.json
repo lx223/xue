@@ -1,0 +1,206 @@
+{
+  "unit": "MA.Y2.AS.2.k9",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch C; review-lint clean-up 2026-12-15",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): recall and use addition and subtraction facts to 20 fluently, and derive and use related facts up to 100",
+    "KP description MA.Y2.AS.2.k9"
+  ],
+  "meta": { "title": "3 + 4 helps with 30 + 40" },
+  "intro": "Today: use facts you know, like 3 + 4, to add and take away tens.",
+  "win": "You used 3 + 4 = 7 to do 30 + 40 = 70, {name}! Small facts help with big tens.",
+  "parentTip": "bundle straws or pencils into tens with elastic bands. Make 3 tens and 4 tens: how many straws? Then take 3 tens away from 7 tens.",
+  "episode": {
+    "id": "as2-k9-main",
+    "title": "Tens like ones",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "row", "items": [{ "kind": "blocks", "tens": 3, "ones": 0 }, { "kind": "blocks", "tens": 4, "ones": 0 }] }, "caption": "30 and 40" },
+        "seconds": 5,
+        "say": "I've got 3 packs of ten {items}. Then I get 4 more packs of ten."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "blocks", "tens": 7, "ones": 0 }, "caption": "3 tens + 4 tens = 7 tens" },
+        "seconds": 6,
+        "say": "3 tens and 4 tens make 7 tens. Just like 3 + 4 = 7, but every one is a ten."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "30 + 40 = 70", "sub": "because 3 + 4 = 7" },
+        "seconds": 5,
+        "say": "7 tens is seventy. So 30 + 40 = 70. And 70 − 30 = 40, because 7 − 3 = 4."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "50 + 20 = ?" },
+        "seconds": 5,
+        "say": "50 + 20. 5 + 2 is 7, so the answer is 7! What is 50 add 20, {name}?",
+        "yourTurn": {
+          "widget": { "type": "number-entry", "show": { "kind": "equation", "parts": [50, "+", 20, "=", null] } },
+          "answer": 70,
+          "diagnose": [{ "response": 7, "key": "face_value" }],
+          "react": {
+            "correct": "Yes! I forgot they were tens. 5 tens and 2 tens make 7 tens: seventy.",
+            "face_value": "That's what I said! But these are tens. 5 tens and 2 tens make 7 tens: 70.",
+            "other": "5 + 2 = 7, so 5 tens and 2 tens make 7 tens. 50 + 20 = 70."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "80 − 30 = ?" },
+        "seconds": 5,
+        "say": "Your turn. 80 take away 30. Which fact helps?",
+        "yourTurn": {
+          "widget": { "type": "number-entry", "show": { "kind": "equation", "parts": [80, "−", 30, "=", null] } },
+          "answer": 50,
+          "diagnose": [
+            { "response": 5, "key": "face_value" },
+            { "response": 110, "key": "added" }
+          ],
+          "react": {
+            "correct": "Yes! 8 − 3 = 5, so 8 tens take away 3 tens is 5 tens: 50.",
+            "face_value": "8 − 3 is 5, but these are tens. 5 tens is 50.",
+            "added": "110 is 80 and 30 together. Take away: 8 tens − 3 tens = 5 tens, 50.",
+            "other": "8 − 3 = 5. So 8 tens − 3 tens = 5 tens. 80 − 30 = 50."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as2-k9-reteach",
+    "title": "Hop in tens",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": { "min": 0, "max": 100, "start": 30, "jumps": [10, 10, 10, 10], "step": 10, "labelEvery": 10 },
+        "seconds": 6,
+        "say": "Start at 30. Hop 4 tens: 40, 50, 60, 70. So 30 + 40 = 70."
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": { "min": 0, "max": 100, "start": 70, "jumps": [-10, -10, -10], "step": 10, "labelEvery": 10 },
+        "seconds": 6,
+        "say": "Start at 70. Hop back 3 tens: 60, 50, 40. So 70 − 30 = 40."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "3 + 4 = 7", "sub": "30 + 40 = 70" },
+        "seconds": 4,
+        "say": "Count the tens like ones, then say the tens: 7 tens is 70."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": { "choose": ["any"] },
+          "r": { "int": [2, 9] },
+          "q": { "int": [1, 9] },
+          "op": { "choose": ["+", "−"] },
+          "x": { "int": [1, 9] },
+          "y": { "int": [1, 9] }
+        },
+        "bands": {
+          "1": { "op": { "choose": ["+"] } },
+          "3": {
+            "kind": { "choose": ["hundred", "from100", "minus"] },
+            "op": "kind == 'hundred' ? '+' : '−'",
+            "x": "kind == 'from100' ? 10 : r",
+            "y": "kind == 'hundred' ? 10 - r : (kind == 'from100' ? q : 1 + q % (r - 1))"
+          }
+        },
+        "where": ["op == '+' ? x + y <= 10 : y < x"],
+        "rep": "symbols",
+        "prompt": "{10 * x} {op} {10 * y} = ?",
+        "say": "What is {10 * x} {op == '+' ? 'add' : 'take away'} {10 * y}?",
+        "widget": { "type": "number-entry", "show": { "kind": "equation", "parts": ["{10 * x}", "{op}", "{10 * y}", "=", null] } },
+        "answer": "op == '+' ? 10 * (x + y) : 10 * (x - y)",
+        "answerText": "{10 * x} {op == '+' ? 'add' : 'take away'} {10 * y} is {op == '+' ? 10 * (x + y) : 10 * (x - y)}",
+        "explain": "{x} {op} {y} = {op == '+' ? x + y : x - y}, so {plural(x, 'ten')} {op == '+' ? 'add' : 'take away'} {plural(y, 'ten')} is {plural(op == '+' ? x + y : x - y, 'ten')}: {op == '+' ? 10 * (x + y) : 10 * (x - y)}.",
+        "misconceptions": [
+          { "id": "face_value", "when": "(op == '+' ? x + y : x - y) != 10 * y && (op == '+' ? x + y : x - y) != 10 * x && response == (op == '+' ? x + y : x - y)", "example": "(op == '+' ? x + y : x - y) != 10 * y && (op == '+' ? x + y : x - y) != 10 * x ? (op == '+' ? x + y : x - y) : answer" },
+          { "id": "added", "when": "op == '−' && response == 10 * (x + y)", "example": "10 * (x + y)" },
+          { "id": "subtracted", "when": "op == '+' && x != y && y != 2 * x && x != 2 * y && response == 10 * abs(x - y)", "example": "op == '+' && x != y && y != 2 * x && x != 2 * y ? 10 * abs(x - y) : answer" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "x": { "int": [1, 8] },
+          "y0": { "int": [1, 8] },
+          "c": { "choose": [0] },
+          "y": "c == 1 ? 10 - x : y0"
+        },
+        "bands": {
+          "3": { "c": { "choose": [0, 1, 2] }, "y": "c == 1 ? 10 - x : (c == 2 ? 9 - x : y0)" }
+        },
+        "band3Trap": { "reason": "the tens make 9 or 10 tens, right up to 100 (60 + 40 = 100: a new word and a three-digit answer)", "when": "x + y >= 9" },
+        "where": ["x + y <= 10"],
+        "rep": "base-10",
+        "prompt": "{10 * x} + {10 * y} = ?",
+        "say": "{plural(x, 'ten')} and {plural(y, 'ten')}. What is {10 * x} add {10 * y}?",
+        "widget": { "type": "number-entry", "show": { "kind": "row", "items": [{ "kind": "blocks", "tens": "{x}", "ones": 0 }, { "kind": "blocks", "tens": "{y}", "ones": 0 }] } },
+        "answer": "10 * (x + y)",
+        "answerText": "{x + y} tens: {10 * (x + y)}",
+        "explain": "{plural(x, 'ten')} and {plural(y, 'ten')} make {x + y} tens. That's {10 * (x + y)}.",
+        "misconceptions": [
+          { "id": "face_value", "when": "x + y != 10 * y && x + y != 10 * x && response == x + y", "example": "x + y != 10 * y && x + y != 10 * x ? x + y : answer" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "w": { "int": [3, 10] },
+          "x": { "int": [1, 9] },
+          "kind": { "choose": ["sub", "add"] }
+        },
+        "bands": {
+          "3": { "w": 10 }
+        },
+        "where": ["x < w"],
+        "rep": "symbols",
+        "prompt": "{kind == 'sub' ? (10 * w) + ' − ? = ' + (10 * x) : (10 * x) + ' + ? = ' + (10 * w)}",
+        "say": "{kind == 'sub' ? (10 * w) + ' take away what leaves ' + (10 * x) : (10 * x) + ' add what makes ' + (10 * w)}?",
+        "widget": { "type": "number-entry", "show": { "kind": "equation", "parts": ["{kind == 'sub' ? 10 * w : 10 * x}", "{kind == 'sub' ? '−' : '+'}", null, "=", "{kind == 'sub' ? 10 * x : 10 * w}"] } },
+        "answer": "10 * (w - x)",
+        "answerText": "{10 * (w - x)}",
+        "explain": "{w} − {x} = {w - x}, so the missing number is {plural(w - x, 'ten')}: {10 * (w - x)}.",
+        "misconceptions": [
+          { "id": "face_value", "when": "w - x != 10 * x && response == w - x", "example": "w - x != 10 * x ? w - x : answer" },
+          { "id": "added", "when": "response == 10 * (w + x)", "example": "10 * (w + x)" }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "face_value",
+      "description": "Uses the one-digit fact but forgets the numbers are tens (30 + 40 answered 7; 80 − 30 answered 5)",
+      "reaction": "The fact is right, but these are tens! Say it in tens. It's {answer}.",
+      "hint": "How many tens is that? What number is that many tens?"
+    },
+    {
+      "id": "added",
+      "description": "Adds the numbers when it should take away or find a missing part (80 − 30 answered 110)",
+      "reaction": "That's adding them together. Look at the sign and what's missing. It's {answer}.",
+      "hint": "Look at the sign. Should the answer be bigger or smaller?"
+    },
+    {
+      "id": "subtracted",
+      "description": "Takes away when the sign says add (50 + 20 answered 30)",
+      "reaction": "That's taking away, but the sign is plus. It's {answer}.",
+      "hint": "Look at the sign first. Plus means more."
+    }
+  ]
+}

@@ -1,0 +1,332 @@
+{
+  "unit": "MA.Y3.M.1.k8",
+  "version": "0.3.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b09",
+  "sources": [
+    "NC Y3 maths statutory text (OGL): measure, compare, add and subtract: lengths (m/cm/mm); mass (kg/g); volume/capacity (l/ml)",
+    "KP description MA.Y3.M.1.k8"
+  ],
+  "meta": {
+    "title": "Read a measuring jug"
+  },
+  "intro": "Today: we read how much water is in a jug, whatever the marks count in.",
+  "win": "You can read a jug when the marks go up in 20s, 50s or 100s, {name}!",
+  "parentTip": "use a measuring jug at the sink. Fill it to a line between two numbers. Ask: what is each mark worth? How much is in it?",
+  "episode": {
+    "id": "m1-k8-main",
+    "title": "What is one mark worth?",
+    "beats": [
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "How much water?",
+          "sub": "read the jug"
+        },
+        "seconds": 5,
+        "say": "At {setting}, I pour water into a big jug. How much is in it?"
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "jug",
+            "max": 1000,
+            "major": 100,
+            "value": 300,
+            "unit": "ml"
+          },
+          "caption": "300 ml"
+        },
+        "seconds": 7,
+        "say": "Look across from the top of the water to the scale. It's level with 300. That's 300 millilitres."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "What is one mark worth?",
+          "sub": "check the labels"
+        },
+        "seconds": 5,
+        "say": "Some jugs have marks between the labels. Before you read, find what each mark is worth."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "jug",
+            "max": 1000,
+            "major": 200,
+            "minor": 50,
+            "value": 450,
+            "unit": "ml"
+          }
+        },
+        "seconds": 7,
+        "say": "The labels go 200, 400, 600. The water is 1 mark past 400. So it's 401 millilitres! How much water is in the jug, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "measure-read",
+            "instrument": {
+              "kind": "jug",
+              "max": 1000,
+              "major": 200,
+              "minor": 50,
+              "value": 450,
+              "unit": "ml"
+            },
+            "unit": "ml"
+          },
+          "answer": 450,
+          "diagnose": [
+            {
+              "response": 401,
+              "key": "scale_by_ones"
+            }
+          ],
+          "react": {
+            "correct": "Yes! There are 4 jumps from 400 to 600, so each mark is 50. One mark past 400 is 450 millilitres.",
+            "scale_by_ones": "That's what I said! But each mark is worth 50, not 1. One mark past 400 is 450 millilitres.",
+            "other": "From 400 to 600 there are 4 jumps, so each mark is 50. One mark past 400 is 450 millilitres."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "jug",
+            "max": 500,
+            "major": 100,
+            "minor": 20,
+            "value": 260,
+            "unit": "ml"
+          }
+        },
+        "seconds": 6,
+        "say": "Your turn. Check what each mark is worth. How much water is in this jug?",
+        "yourTurn": {
+          "widget": {
+            "type": "measure-read",
+            "instrument": {
+              "kind": "jug",
+              "max": 500,
+              "major": 100,
+              "minor": 20,
+              "value": 260,
+              "unit": "ml"
+            },
+            "unit": "ml"
+          },
+          "answer": 260,
+          "diagnose": [
+            {
+              "response": 203,
+              "key": "scale_by_ones"
+            }
+          ],
+          "react": {
+            "correct": "Yes, 260 millilitres. Each mark is 20, so 3 marks past 200 is 260.",
+            "scale_by_ones": "Each mark here is worth 20, not 1. Count on from 200: 220, 240, 260 millilitres.",
+            "other": "There are 5 jumps from 200 to 300, so each mark is 20. Count on from 200: 220, 240, 260 millilitres."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "m1-k8-reteach",
+    "title": "The scale on its side",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 1000,
+          "start": 400,
+          "jumps": [
+            50
+          ],
+          "step": 50,
+          "labelEvery": 200
+        },
+        "seconds": 7,
+        "say": "Lay the jug's scale on its side. The labels go up in 200s, with 4 jumps of 50 between them. One jump past 400 is 450."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "each mark = 50",
+          "sub": "400, 450"
+        },
+        "seconds": 5,
+        "say": "So the water was at 450 millilitres. Find what one mark is worth, then count on."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "c": {
+            "choose": [
+              2,
+              3,
+              6
+            ]
+          },
+          "M": "at([500, 1000, 1000, 500, 1000, 1000, 500, 5], c)",
+          "J": "at([100, 100, 200, 100, 200, 500, 100, 1], c)",
+          "m": "at([100, 100, 100, 50, 50, 100, 20, 1], c)",
+          "U": "c == 7 ? 'l' : 'ml'",
+          "W": "c == 7 ? 'litre' : 'millilitre'",
+          "q": "J / m",
+          "r1": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "r2": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "v": "q == 1 ? J * (1 + r1 % (M / J)) : (r1 % (M / J)) * J + (1 + r2 % (q - 1)) * m"
+        },
+        "bands": {
+          "1": {
+            "c": {
+              "choose": [
+                0,
+                1,
+                7
+              ]
+            }
+          },
+          "3": {
+            "c": {
+              "choose": [
+                4,
+                5,
+                6
+              ]
+            }
+          }
+        },
+        "rep": "jug",
+        "prompt": "How much water is in the jug?",
+        "say": "Read the jug. How many {W}s of water?",
+        "widget": {
+          "type": "measure-read",
+          "instrument": {
+            "kind": "jug",
+            "max": "{M}",
+            "major": "{J}",
+            "minor": "{m}",
+            "value": "{v}",
+            "unit": "{U}"
+          },
+          "unit": "{U}"
+        },
+        "answer": "v",
+        "answerText": "{plural(v, W)}",
+        "explain": "{v % J == 0 ? 'The water is level with the ' + v + ' label' : 'The labels go up in ' + J + 's and each mark is ' + m + '. Count on from ' + (v - v % J) + ': the water is level with ' + v}, so it's {plural(v, W)}.",
+        "misconceptions": [
+          {
+            "id": "scale_by_ones",
+            "when": "v >= J && m != 1 && v % J != 0 && abs(response - v) > 1 && response == floor(v / J) * J + (v % J) / m",
+            "example": "v >= J && m != 1 && v % J != 0 && abs(floor(v / J) * J + (v % J) / m - v) > 1 ? floor(v / J) * J + (v % J) / m : v"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "c": {
+            "choose": [
+              2,
+              3,
+              6
+            ]
+          },
+          "M": "at([500, 1000, 1000, 500, 1000, 1000, 500, 5], c)",
+          "J": "at([100, 100, 200, 100, 200, 500, 100, 1], c)",
+          "m": "at([100, 100, 100, 50, 50, 100, 20, 1], c)",
+          "U": "c == 7 ? 'l' : 'ml'",
+          "W": "c == 7 ? 'litre' : 'millilitre'",
+          "q": "J / m",
+          "r1": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "r2": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "v": "q == 1 ? J * (1 + r1 % (M / J)) : (r1 % (M / J)) * J + (1 + r2 % (q - 1)) * m"
+        },
+        "bands": {
+          "1": {
+            "c": {
+              "choose": [
+                0,
+                1,
+                7
+              ]
+            }
+          },
+          "3": {
+            "c": {
+              "choose": [
+                4,
+                5,
+                6
+              ]
+            }
+          }
+        },
+        "rep": "number-line",
+        "prompt": "A jug's scale on its side. What is the arrow at?",
+        "say": "This is a jug's scale lying on its side. How many {W}s is the arrow pointing to?",
+        "widget": {
+          "type": "number-line-read",
+          "line": {
+            "min": 0,
+            "max": "{M}",
+            "step": "{m}",
+            "labelEvery": "{J}",
+            "arrow": "{v}"
+          },
+          "unit": "{U}"
+        },
+        "answer": "v",
+        "answerText": "{plural(v, W)}",
+        "explain": "{v % J == 0 ? 'The arrow is on the ' + v + ' label' : 'Each mark is ' + m + '. Count on from ' + (v - v % J) + ': the arrow is at ' + v}, so it's {plural(v, W)}.",
+        "misconceptions": [
+          {
+            "id": "scale_by_ones",
+            "when": "v >= J && m != 1 && v % J != 0 && abs(response - v) > 1 && response == floor(v / J) * J + (v % J) / m",
+            "example": "v >= J && m != 1 && v % J != 0 && abs(floor(v / J) * J + (v % J) / m - v) > 1 ? floor(v / J) * J + (v % J) / m : v"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "scale_by_ones",
+      "description": "Counts each unlabelled mark as 1 when the marks go up in 20s, 50s or 100s (reads 450 ml as 401 ml on a jug labelled in 200s with a mark every 50)",
+      "reaction": "Each small mark is worth more than 1 here. It's {answer}.",
+      "hint": "What are the labels counting in? How many jumps are between two labels?"
+    }
+  ]
+}

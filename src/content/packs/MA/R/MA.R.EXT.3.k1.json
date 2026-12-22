@@ -1,0 +1,449 @@
+{
+  "unit": "MA.R.EXT.3.k1",
+  "version": "0.1.2",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Reception batch D",
+  "sources": [
+    "Extension (not an ELG): coins and small amounts of money",
+    "KP description MA.R.EXT.3.k1"
+  ],
+  "meta": {
+    "title": "Coins and what they are worth"
+  },
+  "intro": "Today: coins, and what each is worth.",
+  "win": "You know the coins now, {name}!",
+  "parentTip": "tip out some coins and find each one by its number. Is the biggest coin worth the most?",
+  "episode": {
+    "id": "r-ext3-k1-main",
+    "title": "Read the number",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "coins",
+            "coins": [
+              1,
+              2,
+              5,
+              10,
+              20,
+              50,
+              100,
+              200
+            ]
+          }
+        },
+        "seconds": 5,
+        "say": "{name}, look at all these coins!"
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "coins",
+            "coins": [
+              1,
+              2,
+              5,
+              10,
+              20,
+              50
+            ]
+          },
+          "caption": "1p 2p 5p 10p 20p 50p"
+        },
+        "seconds": 7,
+        "say": "Each coin shows a number. These are pence."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "coins",
+            "coins": [
+              100,
+              200
+            ]
+          },
+          "caption": "£1 £2"
+        },
+        "seconds": 5,
+        "say": "These are pounds. One pound, two pounds."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "coins",
+                "coins": [
+                  2
+                ]
+              },
+              {
+                "kind": "coins",
+                "coins": [
+                  5
+                ]
+              }
+            ]
+          }
+        },
+        "seconds": 6,
+        "say": "The 2p coin is bigger. So it is worth more! Which is worth more?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "options": [
+              {
+                "label": "2p",
+                "value": "2",
+                "visual": {
+                  "kind": "coins",
+                  "coins": [
+                    2
+                  ]
+                },
+                "say": "two pence"
+              },
+              {
+                "label": "5p",
+                "value": "5",
+                "visual": {
+                  "kind": "coins",
+                  "coins": [
+                    5
+                  ]
+                },
+                "say": "five pence"
+              }
+            ]
+          },
+          "answer": "5",
+          "diagnose": [
+            {
+              "response": "2",
+              "key": "size_is_value"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 5 is more than 2. The 5p is worth more.",
+            "size_is_value": "I picked the big one too! But read the numbers. 5p is worth more.",
+            "other": "Read the number on each coin. 5p is worth more."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "10p"
+        },
+        "seconds": 5,
+        "say": "Your turn. Find the ten pence coin.",
+        "yourTurn": {
+          "widget": {
+            "type": "coin-select",
+            "coins": [
+              1,
+              2,
+              5,
+              10,
+              20,
+              50
+            ]
+          },
+          "answer": 10,
+          "react": {
+            "correct": "Yes! That coin shows 10. It is 10p.",
+            "other": "Look for the number 10. That is the 10p coin."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "r-ext3-k1-reteach",
+    "title": "Coins and pennies",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "coins",
+                "coins": [
+                  5
+                ]
+              },
+              {
+                "kind": "objects",
+                "count": 5,
+                "shape": "dot"
+              }
+            ]
+          },
+          "caption": "5p is worth 5"
+        },
+        "seconds": 6,
+        "say": "A 5p coin is worth 5 pennies."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "coins",
+                "coins": [
+                  2
+                ]
+              },
+              {
+                "kind": "objects",
+                "count": 2,
+                "shape": "dot"
+              }
+            ]
+          },
+          "caption": "2p is worth 2"
+        },
+        "seconds": 6,
+        "say": "A 2p coin is worth 2 pennies."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "read the number"
+        },
+        "seconds": 5,
+        "say": "So the number tells us, not the size."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "POOL": "[1, 2, 5, 10, 20, 50, 100, 200]",
+          "v": {
+            "choose": [
+              1,
+              2,
+              5,
+              10,
+              20,
+              50,
+              100,
+              200
+            ]
+          },
+          "a": {
+            "int": [
+              0,
+              7
+            ]
+          },
+          "b": {
+            "int": [
+              0,
+              7
+            ]
+          },
+          "tw": "v < 100 ? v * 100 : v / 100",
+          "twin": "has([1, 2, 100, 200], v) ? 1 : 0",
+          "d1": "band == 3 && twin == 1 ? tw : at(POOL, a)",
+          "d2": "at(POOL, b)",
+          "pos": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "all": "insertAt([d1, d2], pos, v)",
+          "sp": "v == 1 ? 'one penny' : (v < 100 ? words(v) + ' pence' : (v == 100 ? 'one pound' : 'two pounds'))",
+          "ans": "str(v)"
+        },
+        "where": [
+          "len(unique([v, d1, d2])) == 3"
+        ],
+        "bands": {
+          "1": {
+            "v": {
+              "choose": [
+                1,
+                2,
+                5,
+                10
+              ]
+            },
+            "a": {
+              "int": [
+                0,
+                3
+              ]
+            },
+            "b": {
+              "int": [
+                0,
+                3
+              ]
+            }
+          },
+          "3": {
+            "v": {
+              "choose": [
+                1,
+                2,
+                100,
+                200
+              ]
+            }
+          }
+        },
+        "rep": "audio",
+        "prompt": "Find the coin.",
+        "say": "Listen. Find {sp}.",
+        "widget": {
+          "type": "audio-choice",
+          "say": "{sp}",
+          "autoplay": false,
+          "options": "{map(all, {label: money(it), value: str(it), visual: {kind: 'coins', coins: [it]}})}"
+        },
+        "shuffle": false,
+        "answer": "ans",
+        "answerText": "{sp}",
+        "explain": "Look for the number and the sign. That is {money(v)}.",
+        "misconceptions": [
+          {
+            "id": "unit_confused",
+            "when": "twin == 1 && response == str(tw)",
+            "example": "twin == 1 ? str(tw) : ans"
+          }
+        ],
+        "band3Trap": {
+          "reason": "a coin with the same number but the other sign is there (2p and £2)",
+          "when": "twin == 1",
+          "rules": [
+            "unit_confused"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "P": "[[1, 2], [5, 10], [1, 10], [5, 20], [20, 50], [2, 50], [1, 50], [10, 50], [2, 5], [1, 5], [2, 10], [10, 20], [2, 20], [50, 100]]",
+          "i": {
+            "int": [
+              0,
+              7
+            ]
+          },
+          "a": "P[i][0]",
+          "b": "P[i][1]",
+          "trap": "i >= 8 ? 1 : 0",
+          "flip": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "x": "flip == 1 ? b : a",
+          "y": "flip == 1 ? a : b",
+          "sx": "x == 1 ? 'one penny' : (x < 100 ? words(x) + ' pence' : 'one pound')",
+          "sy": "y == 1 ? 'one penny' : (y < 100 ? words(y) + ' pence' : 'one pound')",
+          "sb": "b < 100 ? words(b) + ' pence' : 'one pound'",
+          "how": "trap == 1 ? 'The bigger coin is not worth more' : 'Read the numbers'"
+        },
+        "bands": {
+          "1": {
+            "i": {
+              "int": [
+                0,
+                5
+              ]
+            }
+          },
+          "3": {
+            "i": {
+              "int": [
+                8,
+                13
+              ]
+            }
+          }
+        },
+        "rep": "coins",
+        "prompt": "Which is worth more?",
+        "say": "Which is worth more?",
+        "widget": {
+          "type": "single-choice",
+          "options": [
+            {
+              "label": "{money(x)}",
+              "value": "{str(x)}",
+              "visual": {
+                "kind": "coins",
+                "coins": [
+                  "{x}"
+                ]
+              },
+              "say": "{sx}"
+            },
+            {
+              "label": "{money(y)}",
+              "value": "{str(y)}",
+              "visual": {
+                "kind": "coins",
+                "coins": [
+                  "{y}"
+                ]
+              },
+              "say": "{sy}"
+            }
+          ]
+        },
+        "shuffle": false,
+        "answer": "str(b)",
+        "answerText": "{sb}",
+        "explain": "{how}. {money(b)} is worth more than {money(a)}.",
+        "misconceptions": [
+          {
+            "id": "size_is_value",
+            "when": "trap == 1 && response == str(a)",
+            "example": "trap == 1 ? str(a) : str(b)"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the coin worth more is the smaller coin (5p and 2p, 20p and 10p)",
+          "when": "trap == 1",
+          "rules": [
+            "size_is_value"
+          ]
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "size_is_value",
+      "description": "Judges a coin's value by its size (thinks the 2p is worth more than the 5p because the 2p coin is bigger)",
+      "reaction": "That coin is bigger. The number tells us. It is {answer}.",
+      "hint": "What number is on each coin?"
+    },
+    {
+      "id": "unit_confused",
+      "description": "Mixes up pence and pounds (hears two pence and picks the £2 coin)",
+      "reaction": "Careful: p is pence, £ is pounds. It is {answer}.",
+      "hint": "Is it pence or pounds?"
+    }
+  ]
+}

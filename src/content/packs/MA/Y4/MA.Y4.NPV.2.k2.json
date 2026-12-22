@@ -1,0 +1,365 @@
+{
+  "unit": "MA.Y4.NPV.2.k2",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y4 batch b01",
+  "sources": [
+    "NC Y4 maths statutory text (OGL): find 1000 more or less than a given number",
+    "KP description MA.Y4.NPV.2.k2"
+  ],
+  "meta": {
+    "title": "One fact, many sums"
+  },
+  "intro": "Today: use one small fact, like 3 + 4 = 7, to add tens, hundreds and thousands.",
+  "win": "You can use one fact to add tens, hundreds and thousands, {name}!",
+  "parentTip": "say a small fact like 2 + 5 = 7. Take turns to make it bigger: 20 + 50, 200 + 500, 2000 + 5000.",
+  "episode": {
+    "id": "npv2-k2-main",
+    "title": "The same fact, bigger",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "blocks",
+                "hundreds": 3,
+                "tens": 0,
+                "ones": 0
+              },
+              {
+                "kind": "text",
+                "text": "+"
+              },
+              {
+                "kind": "blocks",
+                "hundreds": 4,
+                "tens": 0,
+                "ones": 0
+              }
+            ]
+          },
+          "caption": "300 + 400"
+        },
+        "seconds": 6,
+        "say": "Here are 3 hundreds and 4 hundreds of {items}. How many hundreds altogether?"
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "3 + 4 = 7",
+          "sub": "so 300 + 400 = 700"
+        },
+        "seconds": 6,
+        "say": "3 add 4 is 7. So 3 hundreds add 4 hundreds make 7 hundreds: 700."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "30 + 40 = 70",
+          "sub": "3000 + 4000 = 7000"
+        },
+        "seconds": 7,
+        "say": "The same fact works for tens and thousands. 30 add 40 is 70, and 3000 add 4000 is 7000."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "600 + 200 = ?"
+        },
+        "seconds": 6,
+        "say": "6 add 2 is 8, so 600 add 200 is 8. What is 600 add 200, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                600,
+                "+",
+                200,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 800,
+          "diagnose": [
+            {
+              "response": 8,
+              "key": "hundreds_face_value"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 6 hundreds add 2 hundreds make 8 hundreds: 800.",
+            "hundreds_face_value": "That's what I said! But these are hundreds. 6 hundreds add 2 hundreds make 8 hundreds: 800.",
+            "other": "Use 6 + 2 = 8. These are hundreds, so the answer is 8 hundreds: 800."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "700 + 800 = ?"
+        },
+        "seconds": 5,
+        "say": "Your turn. Use 7 + 8 = 15. What is 700 add 800?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                700,
+                "+",
+                800,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 1500,
+          "diagnose": [
+            {
+              "response": 15,
+              "key": "hundreds_face_value"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 15 hundreds is 1500: that's 1 thousand and 5 hundreds.",
+            "hundreds_face_value": "15 is the fact. These are hundreds, so it's 15 hundreds: 1500.",
+            "other": "7 + 8 = 15, so 7 hundreds add 8 hundreds make 15 hundreds: 1500."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv2-k2-reteach",
+    "title": "Jumps of a hundred",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 1000,
+          "start": 300,
+          "jumps": [
+            400
+          ],
+          "step": 100,
+          "labelEvery": 100,
+          "caption": "land"
+        },
+        "seconds": 7,
+        "say": "On a line marked in hundreds, start at 300 and jump 4 hundreds. We land on 700."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "3 + 4 = 7",
+          "sub": "3 hundreds + 4 hundreds"
+        },
+        "seconds": 5,
+        "say": "3 add 4 is 7, so 3 hundreds add 4 hundreds is 7 hundreds."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "a": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "b": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "pi": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "p": "at([10, 100, 1000], pi)",
+          "U": "at(['ten', 'hundred', 'thousand'], pi)",
+          "kind": {
+            "choose": [
+              "sum",
+              "sum",
+              "miss"
+            ]
+          },
+          "cap": 18,
+          "lo": 2,
+          "x": "a * p",
+          "y": "b * p",
+          "s": "(a + b) * p",
+          "ans": "kind == 'miss' ? y : s",
+          "eq": "kind == 'miss' ? {kind: 'equation', parts: [x, '+', null, '=', s]} : {kind: 'equation', parts: [x, '+', y, '=', null]}"
+        },
+        "bands": {
+          "1": {
+            "pi": {
+              "int": [
+                0,
+                1
+              ]
+            },
+            "kind": {
+              "choose": [
+                "sum"
+              ]
+            },
+            "cap": 9
+          },
+          "3": {
+            "pi": {
+              "int": [
+                0,
+                1
+              ]
+            },
+            "kind": {
+              "choose": [
+                "sum",
+                "miss",
+                "miss"
+              ]
+            },
+            "lo": 10
+          }
+        },
+        "where": [
+          "a + b <= cap",
+          "a + b >= lo",
+          "s <= 9999",
+          "!(a == 1 && b == 9)",
+          "!(a == 9 && b == 1)"
+        ],
+        "rep": "symbols",
+        "prompt": "{kind == 'miss' ? x + ' + ? = ' + s : x + ' + ' + y + ' = ?'}",
+        "say": "{kind == 'miss' ? x + ' add what makes ' + s + '?' : 'What is ' + x + ' add ' + y + '?'}",
+        "widget": {
+          "type": "number-entry",
+          "show": "{eq}"
+        },
+        "answer": "ans",
+        "explain": "{a} + {b} = {a + b}. So {plural(a, U)} add {plural(b, U)} make {plural(a + b, U)}{kind == 'miss' ? '. The missing number is ' + y : ': ' + s}.",
+        "misconceptions": [
+          {
+            "id": "face_value",
+            "when": "p == 10 && response == ans / 10",
+            "example": "p == 10 ? ans / 10 : ans"
+          },
+          {
+            "id": "hundreds_face_value",
+            "when": "p == 100 && response == ans / 100",
+            "example": "p == 100 ? ans / 100 : ans"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the fact crosses ten, so the answer makes a new hundred or thousand (700 + 800 = 1500), and most items have the missing number in the middle",
+          "when": "a + b >= 10",
+          "rules": [
+            "face_value",
+            "hundreds_face_value"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "a": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "b": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "cap": 9,
+          "lo": 2,
+          "m3": "'th'",
+          "f": "a + b"
+        },
+        "bands": {
+          "3": {
+            "cap": 18,
+            "lo": 10,
+            "m3": "'miss'"
+          }
+        },
+        "where": [
+          "f <= cap",
+          "f >= lo"
+        ],
+        "rep": "table",
+        "prompt": "Use the first fact to fill in the table.",
+        "say": "{a} add {b} is {f}. Use that fact to fill in the table.",
+        "widget": {
+          "type": "table-fill",
+          "header": [
+            "sum",
+            "answer"
+          ],
+          "input": "number",
+          "rows": [
+            [
+              "{a} + {b}",
+              "{f}"
+            ],
+            [
+              "{10 * a} + {10 * b}",
+              null
+            ],
+            [
+              "{100 * a} + {100 * b}",
+              null
+            ],
+            [
+              "{m3 == 'th' ? (1000 * a) + ' + ' + (1000 * b) : (100 * a) + ' + ? = ' + (100 * f)}",
+              null
+            ]
+          ]
+        },
+        "answer": "[10 * f, 100 * f, m3 == 'th' ? 1000 * f : 100 * b]",
+        "answerText": "{10 * f}, {100 * f} and {m3 == 'th' ? 1000 * f : 100 * b}",
+        "explain": "{a} + {b} = {f}. So the tens make {10 * f} and the hundreds make {100 * f}. {m3 == 'th' ? 'The thousands make ' + (1000 * f) : 'The missing number is ' + (100 * b)}.",
+        "band3Trap": {
+          "reason": "the fact crosses ten (7 + 5 = 12), so the hundreds row makes a thousand, and one row has the missing number first",
+          "when": "f >= 10"
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "face_value",
+      "description": "Uses the one-digit fact but forgets the numbers are tens (50 + 30 answered 8)",
+      "reaction": "These are tens, not ones. The answer is {answer}.",
+      "hint": "How many tens are there altogether?"
+    },
+    {
+      "id": "hundreds_face_value",
+      "description": "Uses the one-digit fact but forgets the numbers are hundreds (600 + 200 answered 8)",
+      "reaction": "These are hundreds, not ones. The answer is {answer}.",
+      "hint": "How many hundreds are there altogether?"
+    }
+  ]
+}

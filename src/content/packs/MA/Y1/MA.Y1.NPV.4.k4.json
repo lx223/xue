@@ -1,0 +1,294 @@
+{
+  "unit": "MA.Y1.NPV.4.k4",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y1 batch B",
+  "sources": [
+    "NC Y1 maths statutory text (OGL): identify and represent numbers using objects and pictorial representations including the number line, and use the language of: equal to, more than, less than (fewer), most, least",
+    "KP description MA.Y1.NPV.4.k4"
+  ],
+  "meta": {
+    "title": "Tally marks in fives"
+  },
+  "intro": "Today: we keep count with tally marks.",
+  "win": "You can read and make tally marks, {name}!",
+  "parentTip": "count cars going past and make a tally mark for each. Cross the fifth mark over the four.",
+  "episode": {
+    "id": "npv4-k4-main",
+    "title": "Gates of five",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 7
+          },
+          "caption": "7"
+        },
+        "seconds": 5,
+        "say": "I've got 7 {items}. Let's make a mark for each one."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "tally_chart",
+            "categories": [
+              "Tally"
+            ],
+            "values": [
+              7
+            ]
+          },
+          "caption": "a gate of 5"
+        },
+        "seconds": 6,
+        "say": "One mark for each. The fifth mark goes across the first four. That makes a gate of 5."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "tally_chart",
+            "categories": [
+              "Tally"
+            ],
+            "values": [
+              10
+            ]
+          },
+          "caption": "5, 10"
+        },
+        "seconds": 5,
+        "say": "Two gates. Count them in fives: 5, 10."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "tally_chart",
+            "categories": [
+              "Tally"
+            ],
+            "values": [
+              12
+            ]
+          }
+        },
+        "seconds": 6,
+        "say": "Each gate has 4 marks up, so 4, 8. Then 9, 10. It's 10! Right, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "tally_chart",
+              "categories": [
+                "Tally"
+              ],
+              "values": [
+                12
+              ]
+            }
+          },
+          "answer": 12,
+          "diagnose": [
+            {
+              "response": 10,
+              "key": "gate_as_four"
+            }
+          ],
+          "react": {
+            "correct": "Yes! The line across counts too. Each gate is 5: 5, 10, then 11, 12.",
+            "gate_as_four": "That's what I did! But the line across counts too. Each gate is 5: 5, 10, 11, 12.",
+            "other": "Count the gates in fives, then the marks: 5, 10, 11, 12."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 9,
+            "shape": "dot"
+          }
+        },
+        "seconds": 5,
+        "say": "Your turn. Make a tally for these dots.",
+        "yourTurn": {
+          "widget": {
+            "type": "tally",
+            "show": {
+              "kind": "objects",
+              "count": 9,
+              "shape": "dot"
+            },
+            "rows": [
+              {
+                "label": "Tally"
+              }
+            ]
+          },
+          "answer": 9,
+          "react": {
+            "correct": "Yes! A gate of 5, then 4 more marks: 9.",
+            "other": "There are 9 dots. That's a gate of 5 and 4 more marks."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv4-k4-reteach",
+    "title": "Jumps of five",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 20,
+          "start": 0,
+          "jumps": [
+            5,
+            5,
+            1,
+            1,
+            1
+          ],
+          "labelEvery": 5
+        },
+        "seconds": 7,
+        "say": "Each gate is a jump of 5: 5, 10. Then 3 small steps: 11, 12, 13."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "13",
+          "sub": "2 gates and 3 more"
+        },
+        "seconds": 5,
+        "say": "So 2 gates and 3 more marks make 13."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              6,
+              20
+            ]
+          },
+          "g": "floor(n / 5)",
+          "r": "n % 5"
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                3,
+                9
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "int": [
+                11,
+                20
+              ]
+            }
+          }
+        },
+        "rep": "objects",
+        "prompt": "Make a tally for these dots.",
+        "say": "Count the dots. Make one tally mark for each.",
+        "widget": {
+          "type": "tally",
+          "show": {
+            "kind": "objects",
+            "count": "{n}",
+            "shape": "dot"
+          },
+          "rows": [
+            {
+              "label": "Tally"
+            }
+          ]
+        },
+        "answer": "n",
+        "explain": "{n} dots: {g == 0 ? n + ' marks, with no gate yet' : (g == 1 ? '1 gate of 5' : g + ' gates of 5') + (r == 0 ? '' : ' and ' + plural(r, 'more mark'))}."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              6,
+              20
+            ]
+          },
+          "g": "floor(n / 5)",
+          "r": "n % 5"
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                3,
+                9
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "int": [
+                11,
+                20
+              ]
+            }
+          }
+        },
+        "rep": "tally-chart",
+        "prompt": "What number does the tally show?",
+        "say": "{g == 0 ? 'Count the marks.' : 'Each gate is 5 marks.'} What number does the tally show?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "tally_chart",
+            "categories": [
+              "Tally"
+            ],
+            "values": [
+              "{n}"
+            ]
+          },
+          "maxDigits": 2
+        },
+        "answer": "n",
+        "explain": "{g == 0 ? 'No gate yet. Count the marks: ' + n : (g == 1 ? '1 gate is 5' : g + ' gates make ' + 5 * g) + (r == 0 ? '' : ', then ' + r + (r == 1 ? ' more makes ' : ' more make ') + n)}.",
+        "misconceptions": [
+          {
+            "id": "gate_as_four",
+            "when": "g >= 2 && response == n - g",
+            "example": "g >= 2 ? n - g : n"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "gate_as_four",
+      "description": "Counts only the four upright marks in each gate, so a gate is read as 4 (reads 2 gates and 2 marks as 10, not 12)",
+      "reaction": "The line across counts too, so each gate is 5. It's {answer}.",
+      "hint": "How many marks are in one gate, with the line across?"
+    }
+  ]
+}

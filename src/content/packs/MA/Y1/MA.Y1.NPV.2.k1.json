@@ -1,0 +1,297 @@
+{
+  "unit": "MA.Y1.NPV.2.k1",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y1 batch A",
+  "sources": [
+    "NC Y1 maths statutory text (OGL): count, read and write numbers to 100 in numerals; count in multiples of twos, fives and tens",
+    "KP description MA.Y1.NPV.2.k1"
+  ],
+  "meta": {
+    "title": "Count up to 5"
+  },
+  "intro": "Today: count up to 5 things, one number for each.",
+  "win": "You can count up to 5 things, one at a time, {name}!",
+  "parentTip": "count toys into a box together. Touch each one as you say its number.",
+  "episode": {
+    "id": "npv2-k1-main",
+    "title": "One number each",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 3
+          }
+        },
+        "say": "Look, some {items}! How many are there? Let's count.",
+        "seconds": 5
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 3
+          },
+          "caption": "1, 2, 3"
+        },
+        "say": "Touch each one and say one number: 1, 2, 3. The last number we say is how many: 3.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 4
+          }
+        },
+        "say": "My turn. 1, 2, 3, 4, 5! There are 5. Am I right, {name}?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "objects",
+              "count": 4
+            }
+          },
+          "answer": 4,
+          "diagnose": [
+            {
+              "response": 5,
+              "key": "counted_twice"
+            }
+          ],
+          "react": {
+            "correct": "Yes! There are 4. I counted one of them twice.",
+            "counted_twice": "That's what I said! But I counted one twice. One number each: 4.",
+            "other": "Touch each one once: 1, 2, 3, 4."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "put 5 in"
+        },
+        "say": "Your turn. Put 5 counters in the ten frame.",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "place-objects",
+            "zones": [
+              {
+                "kind": "ten-frame"
+              }
+            ]
+          },
+          "answer": 5,
+          "react": {
+            "correct": "Yes! 1, 2, 3, 4, 5. The top row is full.",
+            "other": "Put them in one at a time and count: 1, 2, 3, 4, 5."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv2-k1-reteach",
+    "title": "Point and count",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "shape",
+                "shape": "star"
+              },
+              {
+                "kind": "shape",
+                "shape": "star"
+              },
+              {
+                "kind": "shape",
+                "shape": "star"
+              },
+              {
+                "kind": "shape",
+                "shape": "star"
+              }
+            ]
+          },
+          "caption": "1, 2, 3, 4"
+        },
+        "say": "Point to each star as you count: 1, 2, 3, 4. There are 4.",
+        "seconds": 5
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "array",
+            "rows": 1,
+            "cols": 5
+          },
+          "caption": "5"
+        },
+        "say": "Five in a line. One number for each: 1, 2, 3, 4, 5.",
+        "seconds": 5
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              1,
+              5
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                1,
+                3
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "int": [
+                3,
+                5
+              ]
+            }
+          }
+        },
+        "rep": "objects",
+        "prompt": "How many dots?",
+        "say": "Count the dots. Touch each one once. How many?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "objects",
+            "count": "{n}"
+          }
+        },
+        "answer": "n",
+        "explain": "{n == 1 ? 'There is just 1 dot' : 'One number for each dot: ' + join(range(1, n), ', ') + '. There are ' + n}."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              2,
+              5
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                1,
+                3
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "int": [
+                3,
+                5
+              ]
+            }
+          }
+        },
+        "rep": "ten-frame",
+        "prompt": "Put {plural(n, 'counter')} in the ten frame.",
+        "say": "Put {plural(n, 'counter')} in the ten frame. Count as you go.",
+        "widget": {
+          "type": "place-objects",
+          "zones": [
+            {
+              "kind": "ten-frame"
+            }
+          ]
+        },
+        "answer": "n",
+        "answerText": "{plural(n, 'counter')}",
+        "explain": "Put them in one at a time and count: {join(range(1, n), ', ')}."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "PATS": "[[1, 0], [0, 1, 1], [1, 1, 0], [0, 1], [0, 1, 1, 1], [1, 1, 1, 0], [1, 0, 0], [1, 0, 1], [0, 1, 1, 0], [1, 1, 0, 1, 0], [0, 1, 1, 1, 0], [1, 1, 0, 1, 1, 0], [1, 0, 1, 1, 0, 1], [1, 0, 1, 0, 1], [0, 1, 1, 0, 1], [1, 0, 0, 1, 1], [1, 1, 0, 1, 0, 1], [1, 0, 1, 1, 0, 1], [0, 1, 1, 0, 1, 1], [1, 1, 0, 1, 1, 1]]",
+          "pi": {
+            "int": [
+              6,
+              12
+            ]
+          },
+          "pat": "at(PATS, pi)",
+          "n": "sum(pat)",
+          "h": "len(pat) - n"
+        },
+        "bands": {
+          "1": {
+            "pi": {
+              "int": [
+                0,
+                5
+              ]
+            }
+          },
+          "3": {
+            "pi": {
+              "int": [
+                13,
+                19
+              ]
+            }
+          }
+        },
+        "rep": "picture",
+        "prompt": "How many stars?",
+        "say": "Count only the stars. How many stars are there?",
+        "widget": {
+          "type": "number-entry",
+          "show": "{{kind: 'row', items: map(pat, {kind: 'shape', shape: it == 1 ? 'star' : 'heart'})}}"
+        },
+        "answer": "n",
+        "explain": "Count just the stars: {join(range(1, n), ', ')}. There {n == 1 ? 'is 1 star' : 'are ' + n + ' stars'}.",
+        "misconceptions": [
+          {
+            "id": "counted_all",
+            "when": "h >= 2 && response == len(pat)",
+            "example": "h >= 2 ? len(pat) : n"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "counted_all",
+      "description": "Counts every shape instead of only the stars (2 stars and 2 hearts → 4)",
+      "reaction": "That counts the hearts too. Count just the stars: {answer}.",
+      "hint": "Put your finger on each star. Skip the hearts."
+    }
+  ]
+}

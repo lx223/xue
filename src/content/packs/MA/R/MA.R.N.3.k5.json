@@ -1,0 +1,346 @@
+{
+  "unit": "MA.R.N.3.k5",
+  "version": "0.1.2",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Reception batch B",
+  "sources": [
+    "EYFS statutory framework, ELG Number (OGL): automatically recall (without reference to rhymes, counting or other aids) number bonds up to 5 (including subtraction facts) and some number bonds to 10, including double facts",
+    "KP description MA.R.N.3.k5"
+  ],
+  "meta": {
+    "title": "How many are left?"
+  },
+  "intro": "Today: take some away. How many are left?",
+  "win": "You can find how many are left, {name}!",
+  "parentTip": "put 6 grapes on a plate. Eat 2, then count together how many are left.",
+  "episode": {
+    "id": "n3-k5-main",
+    "title": "Some go away",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 6,
+            "shape": "ball"
+          },
+          "caption": "6"
+        },
+        "seconds": 5,
+        "say": "I have 6 {items}. 2 roll away."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "pictures",
+            "pic": "ball",
+            "count": 6,
+            "crossed": 2,
+            "layout": "grid"
+          },
+          "caption": "2 gone"
+        },
+        "seconds": 6,
+        "say": "Cross out the 2 that roll away."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 4,
+            "shape": "ball"
+          },
+          "caption": "4 left"
+        },
+        "seconds": 5,
+        "say": "Count the ones still here. 4 are left."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "pictures",
+            "pic": "counter",
+            "count": 7,
+            "crossed": 3,
+            "layout": "grid"
+          }
+        },
+        "seconds": 6,
+        "say": "7 dots. 3 are crossed out. I say 3 left! How many are left?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "pictures",
+              "pic": "counter",
+              "count": 7,
+              "crossed": 3,
+              "layout": "grid"
+            }
+          },
+          "answer": 4,
+          "diagnose": [
+            {
+              "response": 3,
+              "key": "counted_taken_away"
+            }
+          ],
+          "react": {
+            "correct": "Yes, 4! I counted the ones that went away.",
+            "counted_taken_away": "That's what I did! 3 went away. 4 are left.",
+            "other": "Count the ones not crossed out. 4 are left."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 8,
+            "shape": "dot"
+          }
+        },
+        "seconds": 6,
+        "say": "Your turn. Take 5 away. How many are left?",
+        "yourTurn": {
+          "widget": {
+            "type": "place-objects",
+            "zones": [
+              {
+                "kind": "row",
+                "start": 8
+              }
+            ],
+            "pool": 0
+          },
+          "answer": 3,
+          "diagnose": [
+            {
+              "response": 5,
+              "key": "counted_taken_away"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 8 take away 5 leaves 3.",
+            "counted_taken_away": "5 went away. Count the ones still there: 3.",
+            "other": "Tap 5 to take them away. Then count what's left."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "n3-k5-reteach",
+    "title": "Empty the frame",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 9
+          },
+          "caption": "9"
+        },
+        "seconds": 5,
+        "say": "9 counters in the frame. Take 4 away."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 5
+          },
+          "caption": "5 left"
+        },
+        "seconds": 6,
+        "say": "8, 7, 6, 5. Now count what's left: 5."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "5 left"
+        },
+        "seconds": 5,
+        "say": "9 take away 4 leaves 5."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              3,
+              10
+            ]
+          },
+          "t": {
+            "int": [
+              1,
+              6
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                3,
+                5
+              ]
+            },
+            "t": {
+              "int": [
+                1,
+                2
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "int": [
+                8,
+                10
+              ]
+            },
+            "t": {
+              "int": [
+                4,
+                7
+              ]
+            }
+          }
+        },
+        "where": [
+          "t < n"
+        ],
+        "rep": "objects",
+        "prompt": "How many left?",
+        "say": "{n} counters. Take {t} away. How many are left?",
+        "widget": {
+          "type": "place-objects",
+          "zones": [
+            {
+              "kind": "row",
+              "start": "{n}"
+            }
+          ],
+          "pool": 0
+        },
+        "answer": "n - t",
+        "explain": "{n} take away {t} leaves {n - t}.",
+        "misconceptions": [
+          {
+            "id": "counted_taken_away",
+            "when": "abs(n - 2 * t) > 1 && response == t",
+            "example": "abs(n - 2 * t) > 1 ? t : n - t",
+            "overlapOk": true
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              3,
+              10
+            ]
+          },
+          "t": {
+            "int": [
+              1,
+              6
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                3,
+                5
+              ]
+            },
+            "t": {
+              "int": [
+                1,
+                2
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "int": [
+                8,
+                10
+              ]
+            },
+            "t": {
+              "int": [
+                4,
+                7
+              ]
+            }
+          }
+        },
+        "where": [
+          "t < n"
+        ],
+        "rep": "picture",
+        "prompt": "How many left?",
+        "say": "{n} dots. {t == 1 ? '1 is' : t + ' are'} crossed out. How many are left?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "pictures",
+            "pic": "counter",
+            "count": "{n}",
+            "crossed": "{t}",
+            "layout": "grid"
+          }
+        },
+        "answer": "n - t",
+        "explain": "{n} take away {t} leaves {n - t}.",
+        "misconceptions": [
+          {
+            "id": "added",
+            "when": "response == n + t",
+            "example": "n + t"
+          },
+          {
+            "id": "counted_taken_away",
+            "when": "abs(n - 2 * t) > 1 && response == t",
+            "example": "abs(n - 2 * t) > 1 ? t : n - t",
+            "overlapOk": true
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "counted_taken_away",
+      "description": "Gives the number taken away instead of the number left (7 balls, 3 go away: answers 3)",
+      "reaction": "That's how many went away. The answer is how many are left: {answer}.",
+      "hint": "Cover the ones that went away. How many can you still see?"
+    },
+    {
+      "id": "added",
+      "description": "Adds instead of taking away (6 balls, 2 crossed out: answers 8)",
+      "reaction": "Taking away leaves fewer, not more. It's {answer}.",
+      "hint": "Are there more or fewer at the end?"
+    }
+  ]
+}

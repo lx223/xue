@@ -1,0 +1,266 @@
+{
+  "unit": "MA.Y2.S.1.k2",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch J",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): interpret and construct simple pictograms, tally charts, block diagrams and simple tables",
+    "KP description MA.Y2.S.1.k2"
+  ],
+  "meta": { "title": "One symbol, lots of things" },
+  "intro": "Today: a pictogram where one symbol stands for 2, 5 or 10.",
+  "win": "You can use a key where one symbol counts more, {name}, and draw half symbols too!",
+  "parentTip": "draw a pictogram of the shoes in your hall where one circle stands for a pair (2 shoes). What do you draw for one odd shoe?",
+  "episode": {
+    "id": "s1-k2-main",
+    "title": "Count in twos",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "objects", "count": 8, "groups": 4 }, "caption": "8 in pairs" },
+        "seconds": 5,
+        "say": "I've got 8 {items}. That's a lot of symbols to draw! Let's put them in pairs."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "pictogram", "categories": ["Mine"], "values": [8], "key": 2 }, "caption": "1 symbol = 2" },
+        "seconds": 6,
+        "say": "If one symbol stands for 2, I need only 4 symbols. Count in twos: 2, 4, 6, 8."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "pictogram", "categories": ["Five"], "values": [5], "key": 2 }, "caption": "half a symbol = 1" },
+        "seconds": 6,
+        "say": "What about 5? 2, 4, then just 1 more. Half a symbol stands for 1. So 5 is 2 and a half symbols."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": { "kind": "table", "header": ["Colour", "Number"], "rows": [["Red", 6], ["Blue", 4]] },
+          "caption": "1 symbol = 2"
+        },
+        "seconds": 5,
+        "say": "The key says 1 symbol is 2. Red is 6, so I drew 6 symbols. Blue is 4, so 4 symbols. OK, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "chart-build",
+            "show": { "kind": "table", "header": ["Colour", "Number"], "rows": [["Red", 6], ["Blue", 4]] },
+            "chart": "pictogram",
+            "categories": ["Red", "Blue"],
+            "max": 12,
+            "key": 2,
+            "start": [12, 8]
+          },
+          "answer": [6, 4],
+          "diagnose": [{ "response": [12, 8], "key": "key_ignored" }],
+          "react": {
+            "correct": "Yes! Each symbol is 2, so Red needs 3 symbols: 2, 4, 6. Blue needs 2: 2, 4.",
+            "key_ignored": "That's what I did! But 6 symbols of 2 make 12. Red needs 3 symbols, Blue needs 2.",
+            "other": "Count in twos. Red 6 is 3 symbols. Blue 4 is 2 symbols."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": { "kind": "table", "header": ["Weather", "Number"], "rows": [["Sun", 5], ["Rain", 8], ["Cloud", 3]] }
+        },
+        "seconds": 4,
+        "say": "Your turn. One symbol stands for 2. Make a pictogram of this table.",
+        "yourTurn": {
+          "widget": {
+            "type": "chart-build",
+            "show": { "kind": "table", "header": ["Weather", "Number"], "rows": [["Sun", 5], ["Rain", 8], ["Cloud", 3]] },
+            "chart": "pictogram",
+            "categories": ["Sun", "Rain", "Cloud"],
+            "max": 10,
+            "key": 2,
+            "step": 1
+          },
+          "answer": [5, 8, 3],
+          "diagnose": [
+            { "response": [4, 8, 2], "key": "half_symbol_missed" },
+            { "response": [6, 8, 4], "key": "half_symbol_missed" }
+          ],
+          "react": {
+            "correct": "Yes! Sun is 2 and a half symbols, Rain is 4, Cloud is 1 and a half.",
+            "half_symbol_missed": "Sun is 5 and Cloud is 3. They're odd, so each needs a half symbol at the end.",
+            "other": "Count in twos. Sun 5 is 2 and a half symbols. Rain 8 is 4. Cloud 3 is 1 and a half."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "s1-k2-reteach",
+    "title": "Jumps of two",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": { "min": 0, "max": 10, "start": 0, "jumps": [2, 2, 2] },
+        "seconds": 6,
+        "say": "Each symbol is a jump of 2. Three jumps: 2, 4, 6. So 6 needs 3 symbols."
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": { "min": 0, "max": 10, "start": 0, "jumps": [2, 2, 1] },
+        "seconds": 6,
+        "say": "For 5: two jumps make 4. One more is only half a jump, so we draw half a symbol."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "5 → 2 and a half", "sub": "1 symbol = 2, half a symbol = 1" },
+        "seconds": 4,
+        "say": "5 is 2 and a half symbols when one symbol stands for 2."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": { "int": [0, 3] },
+          "cats": "at([['Red', 'Blue', 'Green'], ['Cat', 'Dog', 'Fish'], ['Sun', 'Rain', 'Snow'], ['Apple', 'Pear', 'Plum']], t)",
+          "head": "at(['Colour', 'Pet', 'Weather', 'Fruit'], t)",
+          "k": { "choose": [2, 2, 10, 5] },
+          "h": "k == 5 ? 5 : k / 2",
+          "xo": { "int": [0, 3] },
+          "yo": { "int": [0, 3] },
+          "x": { "int": [1, 8] },
+          "y": { "int": [1, 8] },
+          "z": { "int": [1, 8] },
+          "a": "h * x",
+          "b": "h * y",
+          "c": "h * z",
+          "da": "a < k ? 'half a symbol' : floor(a / k) + (a % k != 0 ? ' and a half' : '') + (a > k ? ' symbols' : ' symbol')",
+          "db": "b < k ? 'half a symbol' : floor(b / k) + (b % k != 0 ? ' and a half' : '') + (b > k ? ' symbols' : ' symbol')",
+          "dc": "c < k ? 'half a symbol' : floor(c / k) + (c % k != 0 ? ' and a half' : '') + (c > k ? ' symbols' : ' symbol')"
+        },
+        "bands": {
+          "1": { "k": { "choose": [2, 10] }, "h": "k", "x": { "int": [1, 5] }, "y": { "int": [1, 5] }, "z": { "int": [1, 5] } },
+          "3": { "k": { "choose": [2, 10] }, "h": "k / 2", "x": "2 * xo + 1", "y": "2 * yo + 1", "z": { "int": [1, 8] } }
+        },
+        "band3Trap": "two rows need a half symbol",
+        "where": ["a != b", "b != c", "a != c", "band == 1 || k == 5 || a % k != 0 || b % k != 0 || c % k != 0"],
+        "rep": "pictogram",
+        "prompt": "Make a pictogram of the table. 1 symbol = {k}.",
+        "say": "Make a pictogram of the table. Each symbol stands for {k}.",
+        "widget": {
+          "type": "chart-build",
+          "show": { "kind": "table", "header": ["{head}", "Number"], "rows": [["{at(cats, 0)}", "{a}"], ["{at(cats, 1)}", "{b}"], ["{at(cats, 2)}", "{c}"]] },
+          "chart": "pictogram",
+          "categories": "{cats}",
+          "max": "{h * 10}",
+          "key": "{k}",
+          "step": "{h}"
+        },
+        "answer": "[a, b, c]",
+        "answerText": "{at(cats, 0)} {a}, {at(cats, 1)} {b}, {at(cats, 2)} {c}",
+        "explain": "Count in {k}s. {at(cats, 0)} needs {da}, {at(cats, 1)} {db} and {at(cats, 2)} {dc}.",
+        "misconceptions": [
+          { "id": "category_mixup", "when": "response != answer && sorted(response) == sorted(answer)", "example": "[b, a, c]" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": { "int": [0, 3] },
+          "cats": "at([['Red', 'Blue', 'Green'], ['Cat', 'Dog', 'Fish'], ['Sun', 'Rain', 'Snow'], ['Apple', 'Pear', 'Plum']], t)",
+          "k": { "choose": [2, 5] },
+          "h": "k == 5 ? 5 : 1",
+          "xo": { "int": [0, 4] },
+          "yo": { "int": [0, 4] },
+          "x": { "int": [2, 8] },
+          "y": { "int": [2, 8] },
+          "z": { "int": [2, 8] },
+          "a": "h * x",
+          "b": "h * y",
+          "c": "h * z"
+        },
+        "bands": {
+          "1": { "k": { "choose": [5] }, "x": { "int": [1, 5] }, "y": { "int": [1, 5] }, "z": { "int": [1, 5] } },
+          "3": { "k": { "choose": [2] }, "x": "2 * xo + 1", "y": "2 * yo + 1", "z": { "int": [2, 10] } }
+        },
+        "band3Trap": "two rows are odd, so they need a half symbol",
+        "where": ["a != b", "b != c", "a != c", "k == 2 || max(a, b, c) <= 30", "k == 5 || a % k != 0 || b % k != 0 || c % k != 0"],
+        "rep": "tally-chart",
+        "prompt": "Make a pictogram of the tally chart. 1 symbol = {k}.",
+        "say": "Count each tally. Then make a pictogram where each symbol stands for {k}.",
+        "widget": {
+          "type": "chart-build",
+          "show": { "kind": "tally_chart", "categories": "{cats}", "values": "{[a, b, c]}" },
+          "chart": "pictogram",
+          "categories": "{cats}",
+          "max": "{h * 10}",
+          "key": "{k}",
+          "step": "{h}"
+        },
+        "answer": "[a, b, c]",
+        "answerText": "{at(cats, 0)} {a}, {at(cats, 1)} {b}, {at(cats, 2)} {c}",
+        "explain": "The tallies show {a}, {b} and {c}. {k == 5 ? 'Each gate of 5 is one symbol.' : 'Count in twos; an odd number needs half a symbol.'}",
+        "misconceptions": [
+          { "id": "category_mixup", "when": "response != answer && sorted(response) == sorted(answer)", "example": "[b, a, c]" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "cat": { "choose": ["Red", "Cats", "Sun", "Apples", "Bus"] },
+          "k": { "choose": [2, 2, 5, 10] },
+          "h": "k == 5 ? 0 : k / 2",
+          "m": { "int": [2, 6] },
+          "hf": { "choose": [0, 1] },
+          "half": "h == 0 ? 0 : hf",
+          "n": "m * k + half * h",
+          "right": "half == 1 ? m + ' and a half' : str(m)",
+          "opts": "half == 1 ? [right, str(m), str(m + 1), str(n)] : [right, m + ' and a half', str(m + 1), str(n)]"
+        },
+        "bands": {
+          "1": { "k": { "choose": [2, 10] }, "hf": { "choose": [0] } },
+          "3": { "k": { "choose": [2, 10] }, "hf": { "choose": [1] } }
+        },
+        "band3Trap": "the number always needs a half symbol",
+        "rep": "symbols",
+        "prompt": "1 symbol = {k}. How many symbols show {n}?",
+        "say": "Each symbol stands for {k}. How many symbols do we draw to show {n}?",
+        "widget": {
+          "type": "single-choice",
+          "show": { "kind": "table", "header": ["Kind", "Number"], "rows": [["{cat}", "{n}"]] },
+          "options": "{opts}"
+        },
+        "answer": "right",
+        "answerText": "{right} symbols",
+        "explain": "Count in {k}s: {m} whole symbols make {m * k}.{half == 1 ? ' ' + h + ' more is half a symbol.' : ''} So we draw {right} symbols for {n}.",
+        "misconceptions": [
+          { "id": "key_ignored", "when": "response == str(n)", "example": "str(n)", "overlapOk": true },
+          { "id": "half_symbol_missed", "when": "half == 1 && (response == str(m) || response == str(m + 1))", "example": "half == 1 ? str(m) : answer" }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "key_ignored",
+      "description": "Ignores the key and draws one symbol for each thing (draws 6 symbols for Red 6 when 1 symbol = 2)",
+      "reaction": "Look at the key: each symbol stands for more than 1. It's {answer}.",
+      "hint": "What does one symbol stand for? Count in that number."
+    },
+    {
+      "id": "half_symbol_missed",
+      "description": "Leaves off a needed half symbol, or counts a half symbol as a whole one (with 1 symbol = 2, shows 5 as 2 or 3 symbols)",
+      "reaction": "Half a symbol stands for half the key. It's {answer}.",
+      "hint": "Is the number odd? Then the last symbol is only a half."
+    },
+    {
+      "id": "category_mixup",
+      "description": "Has the right numbers but puts them against the wrong categories (draws Blue's 4 in the Red row and Red's 6 in the Blue row)",
+      "reaction": "The numbers are right, but some are in the wrong row. It's {answer}.",
+      "hint": "Point to a row name. Find the same name in the data. What number does it have?"
+    }
+  ]
+}

@@ -1,0 +1,351 @@
+{
+  "unit": "MA.Y1.NPV.1.k4",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y1 batch A",
+  "sources": [
+    "NC Y1 maths statutory text (OGL): count to and across 100, forwards and backwards, beginning with 0 or 1, or from any given number",
+    "KP description MA.Y1.NPV.1.k4"
+  ],
+  "meta": {
+    "title": "Count past 10 and back"
+  },
+  "intro": "Today: count on and back past 10, up to 20.",
+  "win": "You can count on and back past 10, {name}!",
+  "parentTip": "count to 20 and back while you bounce a ball. Slow down around 10.",
+  "episode": {
+    "id": "npv1-k4-main",
+    "title": "Past ten and back",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 8,
+            "frames": 2
+          },
+          "caption": "8"
+        },
+        "say": "I have 8 {items}. More are coming! Let's count on past 10.",
+        "seconds": 5
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 13,
+            "frames": 2
+          },
+          "caption": "9, 10, 11, 12, 13"
+        },
+        "say": "9, 10: the frame is full. Then 11, 12, 13 in a new frame.",
+        "seconds": 6
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 20,
+          "start": 12,
+          "jumps": [
+            -1,
+            -1,
+            -1
+          ],
+          "labelEvery": 5
+        },
+        "say": "Now count back past 10: 11, 10, 9.",
+        "seconds": 6
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "14, 15, ?"
+        },
+        "say": "14, 15, then sixteen. Six and one, so I'll write 61! Am I right, {name}?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "14, 15, ?"
+            }
+          },
+          "answer": 16,
+          "diagnose": [
+            {
+              "response": 61,
+              "key": "swap_tens_ones"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Sixteen is 1 ten and 6 ones. We write 16.",
+            "swap_tens_ones": "That's what I wrote! We say six first, but we write the 1 first: 16.",
+            "other": "One more than 15 is 16."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "13, 12, 11, ?, ?"
+        },
+        "say": "Your turn. Count back: 13, 12, 11, then what?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "fill-blanks",
+            "show": {
+              "kind": "none"
+            },
+            "text": "13, 12, 11, {0}, {1}",
+            "blanks": [
+              {
+                "input": "number"
+              },
+              {
+                "input": "number"
+              }
+            ]
+          },
+          "answer": [
+            10,
+            9
+          ],
+          "react": {
+            "correct": "Yes! 11, 10, 9. We counted back past 10.",
+            "other": "One less each time: 11, then 10, then 9."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv1-k4-reteach",
+    "title": "Back past ten with blocks",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "tens": 1,
+            "ones": 2
+          },
+          "caption": "12"
+        },
+        "say": "12 is 1 ten and 2 ones.",
+        "seconds": 5
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "tens": 1,
+            "ones": 0
+          },
+          "caption": "11, 10"
+        },
+        "say": "Take one at a time: 11, 10. Now just the ten is left.",
+        "seconds": 5
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "tens": 0,
+            "ones": 9
+          },
+          "caption": "9"
+        },
+        "say": "One less than 10 is 9. We counted back past 10.",
+        "seconds": 5
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "dir": {
+            "choose": [
+              0,
+              1
+            ]
+          },
+          "a0": {
+            "int": [
+              5,
+              16
+            ]
+          },
+          "a": "dir == 1 ? a0 + 4 : a0",
+          "st": "dir == 1 ? -1 : 1",
+          "t0": "a",
+          "t1": "a + st",
+          "t2": "a + 2 * st",
+          "t3": "a + 3 * st",
+          "t4": "a + 4 * st"
+        },
+        "bands": {
+          "1": {
+            "dir": {
+              "choose": [
+                0
+              ]
+            },
+            "a0": {
+              "int": [
+                10,
+                16
+              ]
+            }
+          },
+          "3": {
+            "dir": {
+              "choose": [
+                1,
+                1,
+                0
+              ]
+            },
+            "a0": {
+              "int": [
+                6,
+                9
+              ]
+            }
+          }
+        },
+        "rep": "number-line",
+        "prompt": "Count {dir == 1 ? 'back' : 'on'}. Fill in the next two.",
+        "say": "Count {dir == 1 ? 'back' : 'on'}: {t0}, {t1}, {t2}. What are the next two numbers?",
+        "widget": {
+          "type": "fill-blanks",
+          "show": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 20,
+            "labelEvery": "{band == 1 ? 5 : 20}",
+            "marks": [
+              "{t0}",
+              "{t1}",
+              "{t2}"
+            ]
+          },
+          "text": "{t0}, {t1}, {t2}, {{0}}, {{1}}",
+          "blanks": [
+            {
+              "input": "number"
+            },
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[t3, t4]",
+        "answerText": "{t3}, {t4}",
+        "explain": "{dir == 1 ? 'One less' : 'One more'} each time: {t2}, {t3}, {t4}."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "dir": {
+            "choose": [
+              0,
+              1
+            ]
+          },
+          "a0": {
+            "int": [
+              8,
+              17
+            ]
+          },
+          "a": "dir == 1 ? a0 + 3 : a0",
+          "st": "dir == 1 ? -1 : 1",
+          "b": "a + st",
+          "c": "a + 2 * st",
+          "ans": "a + 3 * st"
+        },
+        "bands": {
+          "1": {
+            "dir": {
+              "choose": [
+                0
+              ]
+            },
+            "a0": {
+              "int": [
+                9,
+                16
+              ]
+            }
+          },
+          "3": {
+            "dir": {
+              "choose": [
+                1,
+                1,
+                0
+              ]
+            },
+            "a0": {
+              "int": [
+                7,
+                10
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "What comes next? {a}, {b}, {c}, ?",
+        "say": "Count {dir == 1 ? 'back' : 'on'}: {a}, {b}, {c}. What comes next?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "text",
+            "text": "{a}, {b}, {c}, ?"
+          }
+        },
+        "answer": "ans",
+        "explain": "{dir == 1 ? 'Counting back, one less' : 'Counting on, one more'}: {c}, then {ans}.",
+        "misconceptions": [
+          {
+            "id": "swap_tens_ones",
+            "when": "ans >= 13 && ans <= 19 && response == 10 * ones(ans) + 1",
+            "example": "ans >= 13 && ans <= 19 ? 10 * ones(ans) + 1 : ans"
+          },
+          {
+            "id": "wrong_direction",
+            "when": "dir == 1 && response == c + 1",
+            "example": "dir == 1 ? c + 1 : ans",
+            "overlapOk": "counting back, c + 1 is the number before on screen; going back up to it is the error"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "swap_tens_ones",
+      "description": "Writes a teen number from 13 to 19 the wrong way round, because the ones are said first (sixteen → 61)",
+      "reaction": "In teen numbers we say the ones first. We write the 1 first: {answer}.",
+      "hint": "A teen number is 1 ten and some ones. Which digit do we write first?"
+    },
+    {
+      "id": "wrong_direction",
+      "description": "Counting back, gives the number after instead of the next one down (12, 11, 10 → 11)",
+      "reaction": "We are counting back, so each number is one less. It's {answer}.",
+      "hint": "Are the numbers getting bigger or smaller? Keep going the same way."
+    }
+  ]
+}

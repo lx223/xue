@@ -1,0 +1,229 @@
+{
+  "unit": "MA.Y2.AS.2.k3",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch C; review-lint clean-up 2026-12-15",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): recall and use addition and subtraction facts to 20 fluently, and derive and use related facts up to 100",
+    "KP description MA.Y2.AS.2.k3"
+  ],
+  "meta": { "title": "Read the sign first" },
+  "intro": "Today: add and take away within 10. Look at the sign first!",
+  "win": "You read the sign, then worked it out, {name}. Add and take away, all mixed up!",
+  "parentTip": "say a mix of little sums out loud, like '6 add 2' then '6 take away 2'. Your child shows the answer on their fingers. Same numbers, different answers!",
+  "episode": {
+    "id": "as2-k3-main",
+    "title": "Plus or minus?",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "row", "items": [{ "kind": "objects", "count": 6 }, { "kind": "objects", "count": 2 }] }, "caption": "6 and 2" },
+        "seconds": 5,
+        "say": "I've got 6 {items}. Do I get 2 more, or give 2 away? The sign tells me."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "6 + 2 = 8", "sub": "6 − 2 = 4" },
+        "seconds": 6,
+        "say": "Plus means 2 more: 6 + 2 = 8. Minus means 2 go away: 6 − 2 = 4. Same numbers, different answers."
+      },
+      {
+        "scene": "PartWhole",
+        "props": { "whole": 8, "parts": [6, 2], "split": true },
+        "seconds": 6,
+        "say": "Facts are friends. 6 + 2 = 8, so 8 − 2 = 6 and 8 − 6 = 2."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "7 − 2 = ?" },
+        "seconds": 5,
+        "say": "7 and 2. That's easy: 9! What should it be, {name}?",
+        "yourTurn": {
+          "widget": { "type": "number-entry", "show": { "kind": "equation", "parts": [7, "−", 2, "=", null] } },
+          "answer": 5,
+          "diagnose": [{ "response": 9, "key": "added" }],
+          "react": {
+            "correct": "Yes! I didn't look at the sign. It's minus, so 2 go away: 7 − 2 = 5.",
+            "added": "That's what I did! But the sign is minus, so 2 go away. 7 − 2 = 5.",
+            "other": "The sign is minus. Hop back 2 from 7: 6, 5. 7 − 2 = 5."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "= 5 or = 7?" },
+        "seconds": 5,
+        "say": "Your turn. Sort these facts. Does each one make 5, or 7?",
+        "yourTurn": {
+          "widget": {
+            "type": "drag-sort",
+            "show": { "kind": "none" },
+            "items": [
+              { "label": "3 + 2", "say": "3 add 2", "value": "a" },
+              { "label": "9 − 4", "say": "9 take away 4", "value": "b" },
+              { "label": "4 + 3", "say": "4 add 3", "value": "c" },
+              { "label": "10 − 3", "say": "10 take away 3", "value": "d" }
+            ],
+            "buckets": [
+              { "label": "makes 5", "value": "five" },
+              { "label": "makes 7", "value": "seven" }
+            ]
+          },
+          "answer": [["a", "five"], ["b", "five"], ["c", "seven"], ["d", "seven"]],
+          "react": {
+            "correct": "Yes! 3 + 2 and 9 − 4 make 5. 4 + 3 and 10 − 3 make 7.",
+            "other": "Check each sign. 3 + 2 = 5 and 9 − 4 = 5. 4 + 3 = 7 and 10 − 3 = 7."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as2-k3-reteach",
+    "title": "Forward or back",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": { "min": 0, "max": 10, "start": 4, "jumps": [3] },
+        "seconds": 5,
+        "say": "4 + 3. Plus hops forward. Start at 4, hop 3 on: 7."
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": { "min": 0, "max": 10, "start": 4, "jumps": [-3] },
+        "seconds": 5,
+        "say": "4 − 3. Minus hops back. Start at 4, hop 3 back: 1."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "4 + 3 = 7", "sub": "4 − 3 = 1" },
+        "seconds": 4,
+        "say": "Look at the sign first. Then hop the right way."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": { "choose": ["any"] },
+          "r": { "int": [2, 9] },
+          "q": { "int": [1, 8] },
+          "op": { "choose": ["+", "−"] },
+          "x": { "int": [1, 10] },
+          "y": { "int": [1, 9] }
+        },
+        "bands": {
+          "1": { "x": { "int": [1, 6] }, "y": { "int": [1, 4] } },
+          "3": {
+            "kind": { "choose": ["ten", "all", "zero", "minus"] },
+            "op": "kind == 'ten' ? '+' : (kind == 'zero' ? at(['+', '−'], q % 2) : '−')",
+            "x": "kind == 'minus' ? r + 1 : r",
+            "y": "kind == 'ten' ? 10 - r : (kind == 'all' ? r : (kind == 'zero' ? 0 : 1 + q % r))"
+          }
+        },
+        "where": ["kind != 'any' || (op == '+' ? x + y <= 10 : y < x)"],
+        "rep": "symbols",
+        "prompt": "{x} {op} {y} = ?",
+        "say": "What is {x} {op == '+' ? 'add' : 'take away'} {y}?",
+        "widget": { "type": "number-entry", "show": { "kind": "equation", "parts": ["{x}", "{op}", "{y}", "=", null] } },
+        "answer": "op == '+' ? x + y : x - y",
+        "answerText": "{x} {op == '+' ? 'add' : 'take away'} {y} is {op == '+' ? x + y : x - y}",
+        "explain": "{y == 0 ? (op == '+' ? 'Adding 0 changes nothing' : 'Taking away 0 changes nothing') + ', so it stays ' + x : 'The sign is ' + (op == '+' ? 'plus, so hop on ' : 'minus, so hop back ') + y + ' from ' + x + '. That\\'s ' + (op == '+' ? x + y : x - y)}.",
+        "misconceptions": [
+          { "id": "added", "when": "op == '−' && y > 0 && response == x + y", "example": "op == '−' && y > 0 ? x + y : answer" },
+          { "id": "subtracted", "when": "op == '+' && y > 0 && x != y && abs(x - y) != x && abs(x - y) != y && response == abs(x - y)", "example": "op == '+' && y > 0 && x != y && abs(x - y) != x && abs(x - y) != y ? abs(x - y) : answer" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t1": { "int": [2, 8] },
+          "k": { "int": [1, 2] },
+          "t2": "t1 + k",
+          "r1": { "int": [0, 99] },
+          "r2": { "int": [0, 99] },
+          "p1": "1 + r1 % (t1 - 1 > 0 ? t1 - 1 : 1)",
+          "q1": "t1 + 1 + r1 % (10 - t1)",
+          "p2": "1 + r2 % (t2 - 1)",
+          "q2": "t2 + 1 + r2 % (10 - t2)"
+        },
+        "bands": {
+          "3": { "k": 1, "q1": 10, "p2": "t2" }
+        },
+        "band3Trap": { "reason": "the two totals are one apart, and the cards include a take away from 10 and an add 0", "when": "k == 1 && q1 == 10 && p2 == t2" },
+        "where": ["t2 <= 9", "p1 < t1"],
+        "rep": "symbols",
+        "prompt": "Sort the facts by their answer.",
+        "say": "Sort the facts. Which make {t1}, and which make {t2}?",
+        "widget": {
+          "type": "drag-sort",
+          "show": { "kind": "none" },
+          "items": [
+            { "label": "{p1} + {t1 - p1}", "say": "{p1} add {t1 - p1}", "value": "a" },
+            { "label": "{q1} − {q1 - t1}", "say": "{q1} take away {q1 - t1}", "value": "b" },
+            { "label": "{p2} + {t2 - p2}", "say": "{p2} add {t2 - p2}", "value": "c" },
+            { "label": "{q2} − {q2 - t2}", "say": "{q2} take away {q2 - t2}", "value": "d" }
+          ],
+          "buckets": [
+            { "label": "makes {t1}", "value": "one" },
+            { "label": "makes {t2}", "value": "two" }
+          ]
+        },
+        "answer": "[['a', 'one'], ['b', 'one'], ['c', 'two'], ['d', 'two']]",
+        "answerText": "{p1} + {t1 - p1} and {q1} − {q1 - t1} make {t1}. {p2} + {t2 - p2} and {q2} − {q2 - t2} make {t2}",
+        "explain": "{p1} + {t1 - p1} = {t1} and {q1} − {q1 - t1} = {t1}. {p2} + {t2 - p2} = {t2} and {q2} − {q2 - t2} = {t2}."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": { "choose": ["any"] },
+          "r": { "int": [2, 9] },
+          "q": { "int": [1, 8] },
+          "op": { "choose": ["+", "−"] },
+          "x": { "int": [1, 10] },
+          "y": { "int": [1, 9] }
+        },
+        "bands": {
+          "3": {
+            "kind": { "choose": ["ten", "from10", "from10", "all"] },
+            "op": "kind == 'ten' ? '+' : '−'",
+            "x": "kind == 'from10' ? 10 : r",
+            "y": "kind == 'ten' ? 10 - r : (kind == 'all' ? r : 1 + q % 9)"
+          }
+        },
+        "where": ["kind != 'any' || (op == '+' ? x + y <= 10 : y < x)"],
+        "rep": "number-line",
+        "prompt": "{x} {op} {y} = ?",
+        "say": "Start at {x}. {op == '+' ? 'Hop on' : 'Hop back'} {y}. Where do you land?",
+        "widget": { "type": "number-entry", "show": { "kind": "number_line", "min": 0, "max": 10, "arrow": "{x}" } },
+        "answer": "op == '+' ? x + y : x - y",
+        "answerText": "{op == '+' ? x + y : x - y}",
+        "explain": "From {x}, hop {op == '+' ? 'on' : 'back'} {y}: you land on {op == '+' ? x + y : x - y}.",
+        "misconceptions": [
+          { "id": "added", "when": "op == '−' && y > 0 && x + y != 10 && response == x + y", "example": "op == '−' && y > 0 && x + y != 10 ? x + y : answer" },
+          { "id": "subtracted", "when": "op == '+' && y > 0 && x != y && abs(x - y) != x && abs(x - y) != y && response == abs(x - y)", "example": "op == '+' && y > 0 && x != y && abs(x - y) != x && abs(x - y) != y ? abs(x - y) : answer" }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "added",
+      "description": "Adds when the sign says take away (7 − 2 answered 9): didn't read the sign",
+      "reaction": "That's adding, but the sign is minus. Some go away. It's {answer}.",
+      "hint": "Look at the sign first. Is it plus or minus?"
+    },
+    {
+      "id": "subtracted",
+      "description": "Takes away when the sign says add (6 + 2 answered 4): didn't read the sign",
+      "reaction": "That's taking away, but the sign is plus. We get more. It's {answer}.",
+      "hint": "Look at the sign first. Plus means more."
+    }
+  ]
+}

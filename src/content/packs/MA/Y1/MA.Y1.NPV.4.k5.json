@@ -1,0 +1,326 @@
+{
+  "unit": "MA.Y1.NPV.4.k5",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y1 batch B",
+  "sources": [
+    "NC Y1 maths statutory text (OGL): identify and represent numbers using objects and pictorial representations including the number line, and use the language of: equal to, more than, less than (fewer), most, least",
+    "KP description MA.Y1.NPV.4.k5"
+  ],
+  "meta": {
+    "title": "A ten and some ones"
+  },
+  "intro": "Today: teen numbers are a ten and some ones.",
+  "win": "You can split teen numbers into a ten and ones, {name}!",
+  "parentTip": "put 10 spoons in a cup and some more beside it. Ask how many altogether.",
+  "episode": {
+    "id": "npv4-k5-main",
+    "title": "A ten and some ones",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 14
+          },
+          "caption": "14"
+        },
+        "seconds": 5,
+        "say": "I've got 14 {items}. That's a lot to count!"
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 14,
+            "frames": 2
+          },
+          "caption": "10 and 4"
+        },
+        "seconds": 5,
+        "say": "Fill a ten frame: that's 10. 4 more are left over."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "14 = 10 + 4",
+          "sub": "1 ten and 4 ones"
+        },
+        "seconds": 5,
+        "say": "14 is 1 ten and 4 ones. 14 is the same as 10 add 4."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "tens": 1,
+            "ones": 6
+          }
+        },
+        "seconds": 6,
+        "say": "I count the blocks: 1, 2, 3, 4, 5, 6, 7. It's 7! Right, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "blocks",
+              "tens": 1,
+              "ones": 6
+            }
+          },
+          "answer": 16,
+          "diagnose": [
+            {
+              "response": 7,
+              "key": "tens_counted_as_ones"
+            }
+          ],
+          "react": {
+            "correct": "Yes! The stick is 1 ten. 10 and 6 ones make 16.",
+            "tens_counted_as_ones": "That's what I did! But the stick is a ten, not one. 10 and 6 make 16.",
+            "other": "The stick is 10. Count on 6 ones: 11, 12, 13, 14, 15, 16."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 18,
+            "frames": 2
+          }
+        },
+        "seconds": 5,
+        "say": "Your turn. 18 is 10 and how many more?",
+        "yourTurn": {
+          "widget": {
+            "type": "fill-blanks",
+            "show": {
+              "kind": "ten_frame",
+              "filled": 18,
+              "frames": 2
+            },
+            "text": "18 = 10 + {0}",
+            "blanks": [
+              {
+                "input": "number"
+              }
+            ]
+          },
+          "answer": [
+            8
+          ],
+          "react": {
+            "correct": "Yes! 18 is 1 ten and 8 ones: 18 = 10 + 8.",
+            "other": "One full frame is 10. 8 more make 18, so 18 = 10 + 8."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv4-k5-reteach",
+    "title": "Split it into 10 and more",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "part_whole",
+            "whole": 13,
+            "parts": [
+              10,
+              3
+            ]
+          },
+          "caption": "13 = 10 + 3"
+        },
+        "seconds": 5,
+        "say": "13 splits into 10 and 3. The 10 is one ten."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "part_whole",
+            "whole": 15,
+            "parts": [
+              10,
+              5
+            ]
+          },
+          "caption": "15 = 10 + 5"
+        },
+        "seconds": 5,
+        "say": "15 splits into 10 and 5. Every teen number has one ten."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "k": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "n": "10 + k",
+          "st": 0
+        },
+        "bands": {
+          "1": {
+            "k": {
+              "int": [
+                1,
+                5
+              ]
+            }
+          },
+          "3": {
+            "k": {
+              "int": [
+                1,
+                9
+              ]
+            },
+            "st": 1
+          }
+        },
+        "rep": "base-10",
+        "prompt": "{st == 1 ? 'Show ' + n + ' as 1 ten and some ones.' : 'Make ' + n + ' with 1 ten and some ones.'}",
+        "say": "{st == 1 ? 'Here are ' + n + ' ones. Show ' + n + ' as 1 ten and some ones.' : 'Make ' + n + '. Use 1 ten and some ones.'}",
+        "widget": {
+          "type": "base-10-build",
+          "target": "{n}",
+          "start": "{st == 1 ? {tens: 0, ones: n} : {tens: 0, ones: 0}}",
+          "exchange": "{st == 1}",
+          "answer": "blocks"
+        },
+        "answer": "tensOnes(n)",
+        "answerText": "1 ten and {plural(k, 'one')}",
+        "explain": "{st == 1 ? 'Swap 10 ones for 1 ten. ' : ''}{n} is 1 ten and {plural(k, 'one')}.",
+        "band3Trap": "all the cubes start as loose ones, so the child must swap 10 ones for a ten"
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "k": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "n": "10 + k",
+          "tr": 0
+        },
+        "bands": {
+          "1": {
+            "k": {
+              "int": [
+                1,
+                5
+              ]
+            }
+          },
+          "3": {
+            "k": {
+              "int": [
+                1,
+                9
+              ]
+            },
+            "tr": 1
+          }
+        },
+        "rep": "ten-frame",
+        "prompt": "How many counters?",
+        "say": "{tr == 1 ? 'Two ten frames. How many counters?' : 'A full frame and some more. How many counters?'}",
+        "widget": {
+          "type": "number-entry",
+          "show": "{tr == 1 ? {kind: 'row', items: [{kind: 'ten_frame', filled: k}, {kind: 'ten_frame', filled: 10}]} : {kind: 'ten_frame', filled: n, frames: 2}}",
+          "maxDigits": 2
+        },
+        "answer": "n",
+        "explain": "The full frame is 10. {k == 1 ? '1 more makes' : k + ' more make'} {n}.",
+        "band3Trap": "the part-full frame comes first and the full ten second, so the ten must be spotted, not counted from the left"
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "k": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "n": "10 + k",
+          "kd": 0,
+          "T": "kd == 1 ? '{0} = 10 + ' + k : (kd == 2 ? n + ' = {0} + ' + k : (kd == 3 ? n + ' = ' + k + ' + {0}' : n + ' = 10 + {0}'))"
+        },
+        "bands": {
+          "1": {
+            "k": {
+              "int": [
+                1,
+                5
+              ]
+            }
+          },
+          "3": {
+            "k": {
+              "int": [
+                1,
+                9
+              ]
+            },
+            "kd": {
+              "choose": [
+                0,
+                1,
+                1,
+                2,
+                3
+              ]
+            }
+          }
+        },
+        "rep": "part-whole",
+        "prompt": "What goes in the box?",
+        "say": "{kd == 1 ? 'What is 10 add ' + k + '?' : (kd == 2 ? n + ' is what number, add ' + k + '?' : (kd == 3 ? n + ' is ' + k + ' add what?' : n + ' is 10 add what?'))} Fill in the box.",
+        "widget": {
+          "type": "fill-blanks",
+          "show": "{{kind: 'part_whole', whole: kd == 1 ? null : n, parts: kd == 2 ? [null, k] : (kd == 3 ? [k, null] : (kd == 1 ? [10, k] : [10, null]))}}",
+          "text": "{T}",
+          "blanks": [
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[kd == 0 ? k : (kd == 1 ? n : 10)]",
+        "answerText": "{kd == 3 ? n + ' = ' + k + ' + 10' : n + ' = 10 + ' + k}",
+        "explain": "{n} is 1 ten and {plural(k, 'one')}, so {kd == 3 ? n + ' = ' + k + ' + 10' : n + ' = 10 + ' + k}.",
+        "band3Trap": "the box is not at the end: the whole or the ten is missing (? = 10 + 4, 14 = ? + 4, 14 = 4 + ?)"
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "tens_counted_as_ones",
+      "description": "Counts the ten (a stick or a full frame) as just 1 (says 7 for 1 ten and 6 ones)",
+      "reaction": "The ten is worth 10, not 1. So it's {answer}.",
+      "hint": "How much is the whole ten worth?"
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "unit": "MA.Y2.AS.2.k7",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch C; review-lint clean-up 2026-12-15",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): recall and use addition and subtraction facts to 20 fluently, and derive and use related facts up to 100",
+    "KP description MA.Y2.AS.2.k7"
+  ],
+  "meta": { "title": "Facts to 20, mixed up" },
+  "intro": "Today: add and take away within 20, all mixed up. And make one number lots of ways!",
+  "win": "You used your facts to 20, {name}, adding and taking away. And you made numbers in lots of ways!",
+  "parentTip": "pick a number between 11 and 20. Take turns to say a way to make it, like '9 + 4' or '20 take away 7'. How many ways can you find together?",
+  "episode": {
+    "id": "as2-k7-main",
+    "title": "Lots of ways to 13",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "objects", "count": 13 }, "caption": "13" },
+        "seconds": 5,
+        "say": "Here are 13 {items}. How many ways can we make 13?"
+      },
+      {
+        "scene": "PartWhole",
+        "props": { "whole": 13, "parts": [9, 4], "split": true },
+        "seconds": 6,
+        "say": "9 and 4 make 13. So do 8 and 5, and 10 and 3."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "20 − 7 = 13", "sub": "15 − 2 = 13" },
+        "seconds": 5,
+        "say": "Take away can make 13 too. 20 − 7 is 13. So is 15 − 2."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "15 − 6 = ?" },
+        "seconds": 5,
+        "say": "15 and 6. I know this one: 21! What should it be, {name}?",
+        "yourTurn": {
+          "widget": { "type": "number-entry", "show": { "kind": "equation", "parts": [15, "−", 6, "=", null] } },
+          "answer": 9,
+          "diagnose": [
+            { "response": 21, "key": "added" },
+            { "response": 11, "key": "smaller_from_larger" },
+            { "response": 10, "key": "off_by_one" }
+          ],
+          "react": {
+            "correct": "Yes! I added, but it's a take away. Back 5 to 10, then 1 more: 9.",
+            "added": "That's what I did! But the sign is minus. 15 back 5 is 10, back 1 more is 9.",
+            "smaller_from_larger": "Swapping the numbers changes the answer. 6 is 5 and 1: 15 back 5 is 10, back 1 more is 9.",
+            "off_by_one": "Don't count the 15. Back 5 to 10, then back 1 more: 9.",
+            "other": "6 is 5 and 1. 15 take away 5 is 10. Take 1 more: 9."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "19 − ? = 13" },
+        "seconds": 5,
+        "say": "Your turn. Another way to make 13. 19 take away what is 13?",
+        "yourTurn": {
+          "widget": { "type": "number-entry", "show": { "kind": "equation", "parts": [19, "−", null, "=", 13] } },
+          "answer": 6,
+          "diagnose": [
+            { "response": 32, "key": "added" },
+            { "response": 7, "key": "off_by_one" }
+          ],
+          "react": {
+            "correct": "Yes! From 13, it's 6 more to 19. So 19 − 6 = 13.",
+            "added": "32 is 19 and 13 together. We need the gap between 13 and 19: 6.",
+            "off_by_one": "Count the hops from 13 to 19, not the 13: 6 hops.",
+            "other": "From 13, count on to 19: 6. So 19 − 6 = 13."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as2-k7-reteach",
+    "title": "Which way to hop?",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": { "min": 0, "max": 20, "start": 15, "jumps": [-5, -1], "labelEvery": 5 },
+        "seconds": 6,
+        "say": "15 − 6. Minus hops back. Back 5 to 10, then 1 more: 9."
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": { "min": 0, "max": 20, "start": 9, "jumps": [1, 3], "labelEvery": 5 },
+        "seconds": 6,
+        "say": "9 + 4. Plus hops on. 1 to get to 10, then 3 more: 13."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "15 − 6 = 9", "sub": "9 + 4 = 13" },
+        "seconds": 4,
+        "say": "Read the sign, hop to 10, then hop the rest."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "r": { "int": [0, 99] },
+          "q": { "int": [0, 99] },
+          "op": { "choose": ["+", "−"] },
+          "x": { "int": [2, 20] },
+          "y": { "int": [2, 9] }
+        },
+        "bands": {
+          "3": {
+            "x": "op == '+' ? 3 + r % 7 : 11 + r % 8",
+            "y": "op == '+' ? 11 - x + q % (x - 1) : ones(x) + 1 + q % (9 - ones(x))"
+          }
+        },
+        "where": ["op == '+' ? x + y <= 20 : y < x"],
+        "rep": "symbols",
+        "prompt": "{x} {op} {y} = ?",
+        "say": "What is {x} {op == '+' ? 'add' : 'take away'} {y}?",
+        "widget": { "type": "number-entry", "show": { "kind": "equation", "parts": ["{x}", "{op}", "{y}", "=", null] } },
+        "answer": "op == '+' ? x + y : x - y",
+        "answerText": "{x} {op == '+' ? 'add' : 'take away'} {y} is {op == '+' ? x + y : x - y}",
+        "explain": "The sign is {op == '+' ? 'plus' : 'minus'}. {x} {op == '+' ? 'add' : 'take away'} {y} is {op == '+' ? x + y : x - y}.",
+        "misconceptions": [
+          { "id": "smaller_from_larger", "when": "op == '−' && x > 10 && x < 20 && ones(x) < y && y != 2 * ones(x) && response == 10 + y - ones(x)", "example": "op == '−' && x > 10 && x < 20 && ones(x) < y && y != 2 * ones(x) ? 10 + y - ones(x) : answer" },
+          { "id": "added", "when": "op == '−' && response == x + y", "example": "x + y" },
+          { "id": "subtracted", "when": "op == '+' && x != y && y != 2 * x && x != 2 * y && response == abs(x - y)", "example": "op == '+' && x != y && y != 2 * x && x != 2 * y ? abs(x - y) : answer" },
+          { "id": "off_by_one", "when": "response == (op == '+' ? x + y - 1 : x - y + 1)", "example": "op == '+' ? x + y - 1 : x - y + 1", "overlapOk": "counting the start number again is the misconception (the fencepost); one direction only" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": { "int": [11, 20] },
+          "a": { "int": [2, 18] }
+        },
+        "bands": { "3": { "t": { "int": [11, 17] }, "a": { "int": [2, 9] } } },
+        "band3Trap": { "reason": "the missing part crosses ten: one part is one-digit and the whole is a teen (8 and ? make 13)", "when": "ones(t) < a && t < 20" },
+        "where": ["a < t", "t - a <= 10"],
+        "rep": "part-whole",
+        "prompt": "The whole is {t}. Find the missing part.",
+        "say": "The whole is {t}. One part is {a}. What is the other part?",
+        "widget": { "type": "number-entry", "show": { "kind": "part_whole", "whole": "{t}", "parts": ["{a}", null] } },
+        "answer": "t - a",
+        "answerText": "{t - a}. {a} and {t - a} make {t}",
+        "explain": "{a} and {t - a} make {t}, so the missing part is {t - a}.",
+        "misconceptions": [
+          { "id": "added", "when": "response == t + a", "example": "t + a" },
+          { "id": "off_by_one", "when": "response == t - a + 1", "example": "t - a + 1", "overlapOk": "counting the start number again is the misconception (the fencepost); one direction only" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "op": { "choose": ["+", "−"] },
+          "r": { "int": [0, 99] },
+          "q": { "int": [0, 99] },
+          "t": { "int": [5, 19] },
+          "x": "op == '+' ? 1 + r % (t - 1) : t + 1 + r % (20 - t)"
+        },
+        "bands": {
+          "3": {
+            "t": "op == '+' ? 11 + r % 8 : 5 + r % 5",
+            "x": "op == '+' ? t - 9 + q % (19 - t) : 11 + q % (t - 1)"
+          }
+        },
+        "band3Trap": { "reason": "the missing number crosses ten (13 = 5 + ?, 6 = 11 − ?); the measure can't see a sum written with a box", "when": "op == '+' ? x < 10 && t > 10 : x > 10 && t < 10" },
+        "where": ["op == '+' ? t - x <= 9 : x - t <= 9"],
+        "rep": "symbols",
+        "prompt": "Make {t}: {t} = {x} {op} ?",
+        "say": "Another way to make {t}. {t} equals {x} {op == '+' ? 'add' : 'take away'} what?",
+        "widget": { "type": "number-entry", "show": { "kind": "equation", "parts": ["{t}", "=", "{x}", "{op}", null] } },
+        "answer": "op == '+' ? t - x : x - t",
+        "answerText": "{t} = {x} {op} {op == '+' ? t - x : x - t}",
+        "explain": "{op == '+' ? 'From ' + x + ', count on to ' + t + ': that is ' + (t - x) : 'From ' + t + ', count on to ' + x + ': that is ' + (x - t)}. So {t} = {x} {op} {op == '+' ? t - x : x - t}.",
+        "misconceptions": [
+          { "id": "added", "when": "response == t + x", "example": "t + x" }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "added",
+      "description": "Adds the numbers it can see when it should take away (15 − 6 answered 21; 19 − ? = 13 answered 32)",
+      "reaction": "That's adding the numbers you can see, but this one needs a take away. It's {answer}.",
+      "hint": "Should the answer be bigger or smaller than the biggest number you can see?"
+    },
+    {
+      "id": "subtracted",
+      "description": "Takes away when the sign says add (9 + 4 answered 5)",
+      "reaction": "That's taking away, but the sign is plus. Adding makes more. It's {answer}.",
+      "hint": "Look at the sign first. Plus means more."
+    },
+    {
+      "id": "off_by_one",
+      "description": "Counts the starting number when counting on or back (15 − 6 answered 10)",
+      "reaction": "When you count on or back, don't count the number you start on. It's {answer}.",
+      "hint": "Start from the number you know. How many steps to 10, and how many more?"
+    },
+    {
+      "id": "smaller_from_larger",
+      "description": "Takes the smaller ones digit from the larger whatever the order (15 − 6: does 6 − 5 = 1 and answers 11)",
+      "reaction": "Swapping the numbers in a take away changes the answer. Go back to 10 first, then the rest. It's {answer}.",
+      "hint": "How many do you take to get back to 10? How many more after that?"
+    }
+  ]
+}

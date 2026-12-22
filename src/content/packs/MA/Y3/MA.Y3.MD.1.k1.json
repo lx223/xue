@@ -1,0 +1,409 @@
+{
+  "unit": "MA.Y3.MD.1.k1",
+  "version": "0.3.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b05",
+  "sources": [
+    "NC Y3 maths statutory text (OGL): recall and use multiplication and division facts for the 3, 4 and 8 multiplication tables",
+    "KP description MA.Y3.MD.1.k1"
+  ],
+  "meta": {
+    "title": "2, 5 and 10 facts again"
+  },
+  "intro": "Today: times and divide facts for the 2s, 5s and 10s.",
+  "win": "You used each fact both ways, times and divide, {name}!",
+  "parentTip": "pick a fact like 6 × 5 = 30 and ask for the divide fact that goes with it: 30 ÷ 5 = 6.",
+  "episode": {
+    "id": "md1-k1-main",
+    "title": "One fact, two ways",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 15,
+            "groups": 3
+          },
+          "caption": "3 bags of 5"
+        },
+        "seconds": 5,
+        "say": "Here are 3 bags of {items}, with 5 in each bag. How many altogether?"
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "array",
+            "rows": 3,
+            "cols": 5
+          },
+          "caption": "3 rows of 5"
+        },
+        "seconds": 5,
+        "say": "Put them in rows: 3 rows of 5. Count in 5s: 5, 10, 15."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "3 × 5 = 15",
+          "sub": "15 ÷ 5 = 3"
+        },
+        "seconds": 6,
+        "say": "3 times 5 is 15. Going back, 15 divided by 5 is 3. One fact, used both ways."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "6 × 2 = ?"
+        },
+        "seconds": 5,
+        "say": "6 times 2. 6 and 2 make 8, so 6 times 2 is 8! What is 6 times 2 really, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                6,
+                "×",
+                2,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 12,
+          "diagnose": [
+            {
+              "response": 8,
+              "key": "added_factors"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Times means lots of. 6 lots of 2 is 12, not 6 add 2.",
+            "added_factors": "That's what I did! I added. Times means lots of: 6 twos make 12.",
+            "other": "Count 6 twos: 2, 4, 6, 8, 10, 12. So 6 × 2 = 12."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "40 ÷ 10 = ?"
+        },
+        "seconds": 5,
+        "say": "Your turn. How many 10s make 40? What is 40 divided by 10?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                40,
+                "÷",
+                10,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 4,
+          "diagnose": [
+            {
+              "response": 400,
+              "key": "multiplied"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 4 tens make 40, so 40 ÷ 10 = 4.",
+            "multiplied": "That's 40 times 10. The sign says divide: 4 tens make 40, so it's 4.",
+            "other": "Count in 10s to 40: 10, 20, 30, 40. That's 4 tens, so 40 ÷ 10 = 4."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "md1-k1-reteach",
+    "title": "Jumps both ways",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 12,
+          "start": 0,
+          "jumps": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "labelEvery": 2
+        },
+        "seconds": 6,
+        "say": "6 jumps of 2 land on 12. So 6 times 2 is 12."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "12 ÷ 2 = 6",
+          "sub": "how many 2s make 12?"
+        },
+        "seconds": 5,
+        "say": "Now go the other way. How many jumps of 2 make 12? 6. So 12 divided by 2 is 6."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": {
+            "choose": [
+              2,
+              5,
+              10,
+              2,
+              5,
+              10,
+              3,
+              4
+            ]
+          },
+          "lo": 1,
+          "hi": 12,
+          "r": {
+            "int": [
+              0,
+              9999
+            ]
+          },
+          "top": "t == 10 ? min(hi, 10) : ((t == 3 || t == 4) ? min(hi, 5) : hi)",
+          "lo2": "(t == 3 || t == 4) ? min(lo, 3) : lo",
+          "k": "lo2 + r % (top - lo2 + 1)",
+          "p": "k * t",
+          "flip": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "a": "flip == 1 ? t : k",
+          "b": "flip == 1 ? k : t",
+          "op": {
+            "choose": [
+              "x",
+              "d"
+            ]
+          },
+          "first": "op == 'x' ? a : p",
+          "second": "op == 'x' ? b : t",
+          "sign": "op == 'x' ? '×' : '÷'",
+          "word": "op == 'x' ? 'times' : 'divided by'",
+          "ans": "op == 'x' ? p : k"
+        },
+        "bands": {
+          "1": {
+            "hi": 5
+          },
+          "3": {
+            "lo": 6
+          }
+        },
+        "rep": "symbols",
+        "prompt": "{first} {sign} {second} = ?",
+        "say": "What is {first} {word} {second}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "equation",
+            "parts": [
+              "{first}",
+              "{sign}",
+              "{second}",
+              "=",
+              null
+            ]
+          }
+        },
+        "answer": "ans",
+        "answerText": "{first} {word} {second} is {ans}",
+        "explain": "{op == 'x' ? plural(k, 'lot') + ' of ' + t + ' is ' + p : k + ' × ' + t + ' = ' + p + ', so ' + p + ' ÷ ' + t + ' = ' + k}.",
+        "misconceptions": [
+          {
+            "id": "multiplied",
+            "when": "op == 'd' && response == p * t",
+            "example": "op == 'd' ? p * t : ans"
+          },
+          {
+            "id": "added_factors",
+            "when": "op == 'x' && abs(a + b - p) > 1 && response == a + b",
+            "example": "op == 'x' && abs(a + b - p) > 1 ? a + b : ans"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": {
+            "choose": [
+              2,
+              5,
+              10,
+              2,
+              5,
+              10,
+              3,
+              4
+            ]
+          },
+          "lo": 1,
+          "hi": 12,
+          "r": {
+            "int": [
+              0,
+              9999
+            ]
+          },
+          "top": "t == 10 ? min(hi, 10) : ((t == 3 || t == 4) ? min(hi, 5) : hi)",
+          "lo2": "(t == 3 || t == 4) ? min(lo, 3) : lo",
+          "k": "lo2 + r % (top - lo2 + 1)",
+          "p": "k * t",
+          "flip": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "a": "flip == 1 ? t : k",
+          "b": "flip == 1 ? k : t",
+          "op": {
+            "choose": [
+              "x",
+              "d"
+            ]
+          },
+          "first": "op == 'x' ? a : p",
+          "second": "op == 'x' ? b : t",
+          "sign": "op == 'x' ? '×' : '÷'",
+          "word": "op == 'x' ? 'times' : 'divided by'",
+          "ans": "op == 'x' ? p : k",
+          "kind": {
+            "choose": [
+              "true",
+              "false"
+            ]
+          },
+          "dir": {
+            "choose": [
+              1,
+              -1
+            ]
+          },
+          "shown": "kind == 'true' ? ans : (op == 'x' ? (k == 1 ? p + t : p + dir * t) : (k == 1 ? 2 : k + dir))"
+        },
+        "bands": {
+          "1": {
+            "hi": 5
+          },
+          "3": {
+            "lo": 6
+          }
+        },
+        "rep": "symbols",
+        "prompt": "True or false? {first} {sign} {second} = {shown}",
+        "say": "True or false? {first} {word} {second} equals {shown}.",
+        "widget": {
+          "type": "true-false",
+          "statement": "{first} {sign} {second} = {shown}"
+        },
+        "answer": "shown == ans ? 'true' : 'false'",
+        "answerText": "{shown == ans ? \"That's true: \" + first + ' ' + word + ' ' + second + ' is ' + ans : \"That's false: \" + first + ' ' + word + ' ' + second + ' is ' + ans + ', not ' + shown}",
+        "explain": "{(op == 'x' ? plural(k, 'lot') + ' of ' + t + ' is ' + p : k + ' × ' + t + ' = ' + p + ', so ' + p + ' ÷ ' + t + ' = ' + k)}{shown == ans ? '. It is true' : ', not ' + shown + '. It is false'}."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": {
+            "choose": [
+              2,
+              5,
+              10
+            ]
+          },
+          "k": {
+            "int": [
+              2,
+              10
+            ]
+          },
+          "p": "k * t"
+        },
+        "bands": {
+          "1": {
+            "k": {
+              "int": [
+                2,
+                5
+              ]
+            }
+          },
+          "3": {
+            "k": {
+              "int": [
+                6,
+                10
+              ]
+            }
+          }
+        },
+        "rep": "array",
+        "prompt": "Use the array. Fill in both facts.",
+        "say": "The array has {k} rows of {t}. Fill in the times fact and the divide fact.",
+        "widget": {
+          "type": "fill-blanks",
+          "show": {
+            "kind": "array",
+            "rows": "{k}",
+            "cols": "{t}"
+          },
+          "text": "{k} × {t} = {{0}}   and   {p} ÷ {t} = {{1}}",
+          "blanks": [
+            {
+              "input": "number"
+            },
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[p, k]",
+        "answerText": "{k} times {t} is {p}, and {p} divided by {t} is {k}",
+        "explain": "{k} rows of {t} make {p}. So {k} × {t} = {p}, and {p} ÷ {t} = {k}."
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "added_factors",
+      "description": "Adds the two numbers when the sign says times (7 × 4 → 11)",
+      "reaction": "That's adding the two numbers. Times means lots of, so {answer}.",
+      "hint": "How many lots? How many in each lot?"
+    },
+    {
+      "id": "multiplied",
+      "description": "Multiplies when the sign says divide (24 ÷ 4 → 96)",
+      "reaction": "That's times, but the sign says divide, so {answer}.",
+      "hint": "Look at the sign. How many of the second number make the first?"
+    }
+  ]
+}

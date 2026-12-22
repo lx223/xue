@@ -1,0 +1,528 @@
+{
+  "unit": "MA.Y2.NPV.1.k4",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch A; review-lint clean-up 2026-12-15",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): count in steps of 2, 3, and 5 from 0, and in tens from any number, forward and backward",
+    "KP description MA.Y2.NPV.1.k4"
+  ],
+  "meta": {
+    "title": "Spot the step"
+  },
+  "intro": "Today: find the step in a number pattern, then keep it going, up or down.",
+  "win": "You can spot the step and keep a pattern going, {name}, up or down!",
+  "parentTip": "say three numbers in a pattern, like 30, 27, 24, and ask: what's the step? Is it going up or down? What comes next?",
+  "episode": {
+    "id": "npv1-k4-main",
+    "title": "Up or down, and by how much?",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 10,
+            "max": 25,
+            "marks": [
+              14,
+              16,
+              18
+            ]
+          },
+          "caption": "14, 16, 18"
+        },
+        "seconds": 5,
+        "say": "I'm putting {items} on stepping stones: 14, 16, 18. Which stone comes next?"
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 10,
+          "max": 25,
+          "start": 14,
+          "jumps": [
+            2,
+            2,
+            2
+          ]
+        },
+        "seconds": 6,
+        "say": "14 to 16 is a jump of 2. 16 to 18 is 2 again. The step is 2, so next is 20."
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 30,
+          "max": 55,
+          "start": 50,
+          "jumps": [
+            -5,
+            -5,
+            -5
+          ],
+          "labelEvery": 5
+        },
+        "seconds": 6,
+        "say": "This one goes down: 50, 45, 40. The step is 5, going back. Next is 35."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "up or down? how much?",
+          "sub": "check two jumps, then keep going"
+        },
+        "seconds": 5,
+        "say": "Ask two questions. Is it going up or down? How big is each jump?"
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "45, 40, 35, ?"
+        },
+        "seconds": 4,
+        "say": "45, 40, 35. It's fives! So next is 40. What comes next, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "45, 40, 35, ?"
+            }
+          },
+          "answer": 30,
+          "diagnose": [
+            {
+              "response": 40,
+              "key": "wrong_direction"
+            },
+            {
+              "response": 34,
+              "key": "wrong_step"
+            }
+          ],
+          "react": {
+            "correct": "Yes! The fives go down here. 5 less than 35 is 30.",
+            "wrong_direction": "That's what I said, but this pattern goes down. 5 less than 35 is 30.",
+            "wrong_step": "That's one less. The step is 5: 35 take away 5 is 30.",
+            "other": "It goes down 5 each time: 45, 40, 35, 30."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "27, 30, 33, ?, ?"
+        },
+        "seconds": 4,
+        "say": "Your turn. 27, 30, 33. Find the step, then fill in the next two.",
+        "yourTurn": {
+          "widget": {
+            "type": "fill-blanks",
+            "show": {
+              "kind": "number_line",
+              "min": 20,
+              "max": 40,
+              "labelEvery": 10,
+              "marks": [
+                27,
+                30,
+                33
+              ]
+            },
+            "text": "27, 30, 33, {0}, {1}",
+            "blanks": [
+              {
+                "input": "number"
+              },
+              {
+                "input": "number"
+              }
+            ]
+          },
+          "answer": [
+            36,
+            39
+          ],
+          "diagnose": [
+            {
+              "response": [
+                34,
+                35
+              ],
+              "key": "wrong_step"
+            },
+            {
+              "response": [
+                30,
+                27
+              ],
+              "key": "wrong_direction"
+            }
+          ],
+          "react": {
+            "correct": "Yes! The step is 3, going up: 36, then 39.",
+            "wrong_step": "Those go up in ones. Each jump here is 3: 36, then 39.",
+            "wrong_direction": "This one goes up. 3 more than 33 is 36, then 39.",
+            "other": "27 to 30 is 3. 30 to 33 is 3. So 36, then 39."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv1-k4-reteach",
+    "title": "Count the jump",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 30,
+            "frames": 3
+          },
+          "caption": "30"
+        },
+        "seconds": 5,
+        "say": "Here are 30 dots in three full frames. Take one full frame away each time."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 10,
+            "frames": 3
+          },
+          "caption": "30, 20, 10"
+        },
+        "seconds": 6,
+        "say": "30, 20, 10. Each time there's 10 less. The step is 10, going down."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "30, 20, 10, 0",
+          "sub": "10 less each time"
+        },
+        "seconds": 4,
+        "say": "So next is 0. Same jump, same way, every time."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "g": {
+            "choose": [
+              1,
+              2,
+              3,
+              5,
+              10
+            ]
+          },
+          "s": {
+            "choose": [
+              1,
+              -1
+            ]
+          },
+          "r": {
+            "int": [
+              0,
+              100
+            ]
+          },
+          "mode": 1,
+          "a": "mode == 0 || (mode == 1 && g == 3) ? g * floor(r / g) : r",
+          "t1": "a + g * s",
+          "t2": "a + 2 * g * s",
+          "t3": "a + 3 * g * s",
+          "lo": "floor(min(a, t3) / 10) * 10",
+          "hi": "ceil(max(a, t3) / 10) * 10"
+        },
+        "bands": {
+          "1": {
+            "g": {
+              "choose": [
+                2,
+                5,
+                10
+              ]
+            },
+            "s": {
+              "choose": [
+                1,
+                1,
+                -1
+              ]
+            },
+            "mode": 0
+          },
+          "3": {
+            "g": {
+              "choose": [
+                3,
+                5,
+                3,
+                10
+              ]
+            },
+            "s": {
+              "choose": [
+                -1,
+                -1,
+                1
+              ]
+            },
+            "mode": 2
+          }
+        },
+        "where": [
+          "t3 >= 0 && t3 <= 100"
+        ],
+        "rep": "number-line",
+        "prompt": "What comes next? {a}, {t1}, {t2}, ?",
+        "say": "{a}, {t1}, {t2}. Up or down? What's the step? What comes next?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "number_line",
+            "min": "{lo}",
+            "max": "{hi}",
+            "labelEvery": 10,
+            "marks": [
+              "{a}",
+              "{t1}",
+              "{t2}"
+            ]
+          }
+        },
+        "answer": "t3",
+        "explain": "It goes {s > 0 ? 'up' : 'down'} {g} each time. {g} {s > 0 ? 'more' : 'less'} than {t2} is {t3}.",
+        "misconceptions": [
+          {
+            "id": "wrong_direction",
+            "when": "response == t1",
+            "example": "t1",
+            "overlapOk": true
+          },
+          {
+            "id": "wrong_step",
+            "when": "g >= 3 && response == t2 + s",
+            "example": "g >= 3 ? t2 + s : t3"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "g": {
+            "choose": [
+              1,
+              2,
+              3,
+              5,
+              10
+            ]
+          },
+          "s": {
+            "choose": [
+              1,
+              -1
+            ]
+          },
+          "r": {
+            "int": [
+              0,
+              100
+            ]
+          },
+          "mode": 1,
+          "a": "mode == 0 || (mode == 1 && g == 3) ? g * floor(r / g) : r",
+          "t1": "a + g * s",
+          "t2": "a + 2 * g * s",
+          "t3": "a + 3 * g * s",
+          "t4": "a + 4 * g * s"
+        },
+        "where": [
+          "t4 >= 0 && t4 <= 100"
+        ],
+        "rep": "symbols",
+        "prompt": "Fill in the missing numbers.",
+        "say": "{a}, {t1}, gap, {t3}, gap. Find the step, then fill the gaps.",
+        "widget": {
+          "type": "fill-blanks",
+          "show": {
+            "kind": "none"
+          },
+          "text": "{a}, {t1}, {{0}}, {t3}, {{1}}",
+          "blanks": [
+            {
+              "input": "number"
+            },
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[t2, t4]",
+        "answerText": "{t2} and {t4}",
+        "explain": "It goes {s > 0 ? 'up' : 'down'} {g} each time: {a}, {t1}, {t2}, {t3}, {t4}.",
+        "bands": {
+          "1": {
+            "g": {
+              "choose": [
+                2,
+                5,
+                10
+              ]
+            },
+            "s": {
+              "choose": [
+                1,
+                1,
+                -1
+              ]
+            },
+            "mode": 0
+          },
+          "3": {
+            "g": {
+              "choose": [
+                3,
+                5,
+                3,
+                10
+              ]
+            },
+            "s": {
+              "choose": [
+                -1,
+                -1,
+                1
+              ]
+            },
+            "mode": 2
+          }
+        },
+        "band3Trap": {
+          "reason": "mostly counting down, or from a start that isn't in the 3s or 5s pattern",
+          "when": "s < 0 || a % g != 0"
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "g": {
+            "choose": [
+              2,
+              3,
+              5,
+              10
+            ]
+          },
+          "s": {
+            "choose": [
+              1,
+              -1
+            ]
+          },
+          "r": {
+            "int": [
+              0,
+              100
+            ]
+          },
+          "mode": 1,
+          "a": "mode == 0 || (mode == 1 && g == 3) ? g * floor(r / g) : r",
+          "t1": "a + g * s",
+          "t2": "a + 2 * g * s",
+          "t3": "a + 3 * g * s"
+        },
+        "where": [
+          "t3 >= 0 && t3 <= 100"
+        ],
+        "rep": "symbols",
+        "prompt": "{a}, {t1}, {t2}, {t3}. What is the step?",
+        "say": "{a}, {t1}, {t2}, {t3}. How big is each jump?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "none"
+          },
+          "options": [
+            2,
+            3,
+            5,
+            10
+          ]
+        },
+        "shuffle": false,
+        "answer": "g",
+        "answerText": "{g}, going {s > 0 ? 'up' : 'down'}",
+        "explain": "{a} to {t1} is a jump of {g}, and so is {t1} to {t2}. The step is {g}.",
+        "bands": {
+          "1": {
+            "g": {
+              "choose": [
+                2,
+                5,
+                10
+              ]
+            },
+            "s": {
+              "choose": [
+                1,
+                1,
+                -1
+              ]
+            },
+            "mode": 0
+          },
+          "3": {
+            "g": {
+              "choose": [
+                2,
+                3,
+                5,
+                10
+              ]
+            },
+            "s": {
+              "choose": [
+                -1,
+                -1,
+                1
+              ]
+            },
+            "mode": 2
+          }
+        },
+        "isRight": "option == abs(t1 - a)"
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "wrong_direction",
+      "description": "Continues the pattern the wrong way (45, 40, 35 → 40)",
+      "reaction": "Check the way it's going: up or down? The next one is {answer}.",
+      "hint": "Is each number bigger or smaller than the one before?"
+    },
+    {
+      "id": "wrong_step",
+      "description": "Steps by one instead of the pattern's step (27, 30, 33 → 34)",
+      "reaction": "That's a step of one. Use the pattern's jump: {answer}.",
+      "hint": "How far is it from the first number to the second?"
+    }
+  ]
+}

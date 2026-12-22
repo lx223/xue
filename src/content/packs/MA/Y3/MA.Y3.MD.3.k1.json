@@ -1,0 +1,343 @@
+{
+  "unit": "MA.Y3.MD.3.k1",
+  "version": "0.3.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b05",
+  "sources": [
+    "NC Y3 maths statutory text (OGL): solve problems, including missing number problems, involving multiplication and division, including positive integer scaling problems and correspondence problems in which n objects are connected to m objects",
+    "KP description MA.Y3.MD.3.k1"
+  ],
+  "meta": {
+    "title": "Find the missing number"
+  },
+  "intro": "Today: find the missing number in times and divide facts.",
+  "win": "You found missing numbers by using the facts you know, {name}!",
+  "parentTip": "hide some buttons under a cup: say there are 4 groups and 20 in all. How many in each group? Lift the cup to check.",
+  "episode": {
+    "id": "md3-k1-main",
+    "title": "What goes in the box?",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 28
+          },
+          "caption": "28 to put in bags of 4"
+        },
+        "seconds": 5,
+        "say": "28 {items} fit exactly into bags of 4. How many bags do we need?"
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "array",
+            "rows": 7,
+            "cols": 4
+          },
+          "caption": "7 rows of 4"
+        },
+        "seconds": 5,
+        "say": "Make rows of 4 until all 28 are used. Count the rows: 7."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "? × 4 = 28",
+          "sub": "the missing number is 7"
+        },
+        "seconds": 6,
+        "say": "So 7 times 4 is 28. The missing number is 7. That's the same as 28 divided by 4."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "? × 3 = 24"
+        },
+        "seconds": 6,
+        "say": "What times 3 makes 24? There's a 24 in it, so I'll write 24 in the box! What number really goes in the box?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                null,
+                "×",
+                3,
+                "=",
+                24
+              ]
+            }
+          },
+          "answer": 8,
+          "diagnose": [
+            {
+              "response": 24,
+              "key": "gave_product"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 24 is the answer already. 8 threes make 24, so the box is 8.",
+            "gave_product": "That's what I did! But 24 times 3 isn't 24. Count in 3s to 24: 8 threes.",
+            "other": "Count in 3s to 24: 3, 6, 9, 12, 15, 18, 21, 24. That's 8 threes."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "4 × ? = 36"
+        },
+        "seconds": 5,
+        "say": "Your turn. 4 times what number makes 36?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                4,
+                "×",
+                null,
+                "=",
+                36
+              ]
+            }
+          },
+          "answer": 9,
+          "diagnose": [
+            {
+              "response": 36,
+              "key": "gave_product"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 4 times 9 is 36. And 36 divided by 4 is 9.",
+            "gave_product": "36 is the answer to the fact. 4 times what makes 36? Count in 4s: 9.",
+            "other": "Count in 4s to 36: 4, 8, 12, 16, 20, 24, 28, 32, 36. That's 9 fours."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "md3-k1-reteach",
+    "title": "Count the jumps",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 30,
+          "start": 0,
+          "jumps": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "labelEvery": 5
+        },
+        "seconds": 7,
+        "say": "? times 5 is 30. Jump in 5s to 30 and count the jumps: 6."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "6 × 5 = 30",
+          "sub": "the missing number is 6"
+        },
+        "seconds": 6,
+        "say": "6 jumps of 5 make 30. So the missing number is 6, and 30 divided by 5 is 6."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "f": {
+            "choose": [
+              "f0",
+              "f1",
+              "f2",
+              "f3"
+            ]
+          },
+          "t": {
+            "choose": [
+              2,
+              3,
+              4,
+              5,
+              8,
+              10
+            ]
+          },
+          "lo": 2,
+          "hi": 12,
+          "r": {
+            "int": [
+              0,
+              9999
+            ]
+          },
+          "top": "t == 10 ? min(hi, 10) : hi",
+          "k": "lo + r % (top - lo + 1)",
+          "p": "k * t",
+          "parts": "f == 'f0' ? [null, '×', t, '=', p] : (f == 'f1' ? [t, '×', null, '=', p] : (f == 'f2' ? [p, '÷', null, '=', k] : [null, '÷', t, '=', k]))",
+          "ptxt": "f == 'f0' ? '? × ' + t + ' = ' + p : (f == 'f1' ? t + ' × ? = ' + p : (f == 'f2' ? p + ' ÷ ? = ' + k : '? ÷ ' + t + ' = ' + k))",
+          "stxt": "f == 'f0' ? 'What number times ' + t + ' makes ' + p + '?' : (f == 'f1' ? t + ' times what number makes ' + p + '?' : (f == 'f2' ? p + ' divided by what number is ' + k + '?' : 'What number divided by ' + t + ' is ' + k + '?'))",
+          "ans": "f == 'f2' ? t : (f == 'f3' ? p : k)",
+          "res": "f == 'f2' || f == 'f3' ? k : p",
+          "full": "f == 'f0' ? k + ' times ' + t + ' is ' + p : (f == 'f1' ? t + ' times ' + k + ' is ' + p : p + ' divided by ' + t + ' is ' + k)"
+        },
+        "bands": {
+          "1": {
+            "f": {
+              "choose": [
+                "f1"
+              ]
+            },
+            "hi": 5
+          },
+          "3": {
+            "f": {
+              "choose": [
+                "f0",
+                "f2",
+                "f3"
+              ]
+            },
+            "lo": 6
+          }
+        },
+        "rep": "symbols",
+        "prompt": "{ptxt}",
+        "say": "{stxt}",
+        "widget": {
+          "type": "number-entry",
+          "show": "{{kind: 'equation', parts: parts}}"
+        },
+        "answer": "ans",
+        "answerText": "{ans}, because {full}",
+        "explain": "{full}, so the missing number is {ans}.",
+        "misconceptions": [
+          {
+            "id": "gave_product",
+            "when": "abs(res - ans) > 1 && response == res",
+            "example": "abs(res - ans) > 1 ? res : ans",
+            "overlapOk": "the error is copying the number after = into the box"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "who": {
+            "int": [
+              0,
+              15
+            ]
+          },
+          "N": "at(['Amara', 'Kwame', 'Mei', 'Jun', 'Oliwia', 'Tomasz', 'Siobhan', 'Ciaran', 'Priya', 'Arjun', 'Zainab', 'Yusuf', 'Chloe', 'Kofi', 'Ffion', 'Rhys'], who)",
+          "pr": "at(['she', 'he', 'she', 'he', 'she', 'he', 'she', 'he', 'she', 'he', 'she', 'he', 'she', 'he', 'she', 'he'], who)",
+          "c": {
+            "int": [
+              0,
+              3
+            ]
+          },
+          "t": {
+            "choose": [
+              2,
+              3,
+              4,
+              5,
+              8,
+              10
+            ]
+          },
+          "k": {
+            "int": [
+              2,
+              10
+            ]
+          },
+          "p": "k * t",
+          "thing": "at(['cards', 'pencils', 'stickers', 'chairs'], c)",
+          "box": "at(['packs', 'pots', 'sheets', 'tables'], c)",
+          "box1": "at(['pack', 'pot', 'sheet', 'table'], c)",
+          "story": "c == 3 ? 'Each table has ' + t + ' chairs, and there are ' + p + ' chairs. How many tables are there?' : N + ' has ' + p + ' ' + thing + ' in ' + box + ' of ' + t + '. How many ' + box + ' does ' + pr + ' have?'"
+        },
+        "bands": {
+          "1": {
+            "t": {
+              "choose": [
+                2,
+                5,
+                10
+              ]
+            },
+            "k": {
+              "int": [
+                2,
+                5
+              ]
+            }
+          },
+          "3": {
+            "t": {
+              "choose": [
+                3,
+                4,
+                8
+              ]
+            },
+            "k": {
+              "int": [
+                6,
+                12
+              ]
+            }
+          }
+        },
+        "rep": "text-passage",
+        "prompt": "Fill in the missing number.",
+        "say": "{story} Fill in the missing number.",
+        "widget": {
+          "type": "fill-blanks",
+          "show": {
+            "kind": "passage",
+            "text": "{story}"
+          },
+          "text": "{{0}} × {t} = {p}",
+          "blanks": [
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[k]",
+        "answerText": "{k} {box}, because {k} times {t} is {p}",
+        "explain": "{k} lots of {t} make {p}, so there are {k} {box}. {p} ÷ {t} = {k}."
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "gave_product",
+      "description": "Copies the answer of the fact into the gap (? × 3 = 24 → 24)",
+      "reaction": "That number is in the fact already. The box is {answer}.",
+      "hint": "Try your number in the box. Does the fact work?"
+    }
+  ]
+}

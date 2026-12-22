@@ -1,0 +1,299 @@
+{
+  "unit": "MA.R.NP.1.k2",
+  "version": "0.1.2",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Reception batch B",
+  "sources": [
+    "EYFS statutory framework, ELG Numerical patterns (OGL): verbally count beyond 20, recognising the pattern of the counting system",
+    "KP description MA.R.NP.1.k2"
+  ],
+  "meta": {
+    "title": "Counting back from 10"
+  },
+  "intro": "Today: we count back from 10.",
+  "win": "You can count back from 10, {name}!",
+  "parentTip": "play rocket launch. Crouch down and count back together from 10 to 0, then jump up high.",
+  "episode": {
+    "id": "np1-k2-main",
+    "title": "Back we go",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 10,
+            "shape": "gem"
+          },
+          "caption": "10"
+        },
+        "seconds": 5,
+        "say": "I have 10 {items}. One goes each time."
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 10,
+          "start": 10,
+          "jumps": [
+            -1,
+            -1,
+            -1
+          ],
+          "labelEvery": 1,
+          "caption": "none",
+          "hopLabels": false
+        },
+        "seconds": 6,
+        "say": "Let's count back. 10, 9, 8, 7."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "10 9 8 7",
+          "sub": "count back"
+        },
+        "seconds": 5,
+        "say": "Counting back, each number is one less."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 10,
+            "labelEvery": 1,
+            "arrow": 6
+          },
+          "caption": "6"
+        },
+        "seconds": 6,
+        "say": "Before 6, I say 7. What comes before 6?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "number_line",
+              "min": 0,
+              "max": 10,
+              "labelEvery": 1,
+              "arrow": 6
+            }
+          },
+          "answer": 5,
+          "diagnose": [
+            {
+              "response": 7,
+              "key": "before_after_confused"
+            }
+          ],
+          "react": {
+            "correct": "Yes, 5! One step back from 6 is 5.",
+            "before_after_confused": "That's what I said! But 7 comes after 6. Before 6 is 5.",
+            "other": "Step back from 6. You land on 5."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "4  3  ?  1"
+        },
+        "seconds": 5,
+        "say": "Your turn. 4, 3, something, 1. What's missing?",
+        "yourTurn": {
+          "widget": {
+            "type": "fill-blanks",
+            "text": "4   3   {0}   1",
+            "blanks": [
+              {
+                "input": "number"
+              }
+            ]
+          },
+          "answer": [
+            2
+          ],
+          "diagnose": [
+            {
+              "response": [
+                4
+              ],
+              "key": "before_after_confused"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 4, 3, 2, 1. Back one each time.",
+            "before_after_confused": "4 comes after 3. Going back, 3 then 2.",
+            "other": "Say it with me: 4, 3, 2, 1. It's 2."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "np1-k2-reteach",
+    "title": "One goes away",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 5,
+            "shape": "marble"
+          },
+          "caption": "5"
+        },
+        "seconds": 5,
+        "say": "Here are 5 marbles. One rolls away."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 4,
+            "shape": "marble"
+          },
+          "caption": "4"
+        },
+        "seconds": 5,
+        "say": "Now there are 4. 4 is one less."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 3,
+            "shape": "marble"
+          },
+          "caption": "3"
+        },
+        "seconds": 5,
+        "say": "Another rolls away. 5, 4, 3. That's counting back."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              2,
+              10
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                2,
+                5
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "choose": [
+                10,
+                10,
+                1,
+                2,
+                3
+              ]
+            }
+          }
+        },
+        "rep": "number-line",
+        "prompt": "Which is before?",
+        "say": "What comes before {n}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 10,
+            "labelEvery": "{band == 3 ? 5 : 1}",
+            "arrow": "{n}"
+          }
+        },
+        "answer": "n - 1",
+        "explain": "Count back one from {n}. It is {n - 1}.",
+        "misconceptions": [
+          {
+            "id": "before_after_confused",
+            "when": "response == n + 1",
+            "example": "n + 1"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "a": {
+            "int": [
+              4,
+              10
+            ]
+          },
+          "p": {
+            "int": [
+              1,
+              2
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "a": {
+              "int": [
+                4,
+                6
+              ]
+            },
+            "p": 2
+          },
+          "3": {
+            "a": {
+              "choose": [
+                10,
+                3
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "Count back.",
+        "say": "Count back. {a}, {p == 1 ? 'something' : a - 1}, {p == 2 ? 'something' : a - 2}, {a - 3}. What's missing?",
+        "widget": {
+          "type": "fill-blanks",
+          "text": "{a}   {p == 1 ? '{{0}}' : a - 1}   {p == 2 ? '{{0}}' : a - 2}   {a - 3}",
+          "blanks": [
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[a - p]",
+        "explain": "{a}, {a - 1}, {a - 2}, {a - 3}. One less each time, so it's {a - p}."
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "before_after_confused",
+      "description": "Gives the number after when asked for the number before (asked what comes before 6, says 7)",
+      "reaction": "That number comes after. Before means one step back: {answer}.",
+      "hint": "Count back one step. Which number do you land on?"
+    }
+  ]
+}

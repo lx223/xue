@@ -1,0 +1,488 @@
+{
+  "unit": "MA.Y3.NPV.6.k2",
+  "version": "0.3.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b02",
+  "sources": [
+    "NC Y3 maths statutory text (OGL): solve number problems and practical problems involving these ideas",
+    "KP description MA.Y3.NPV.6.k2"
+  ],
+  "meta": {
+    "title": "Place value puzzles"
+  },
+  "intro": "Today: use hundreds, tens and ones to solve puzzles and stories.",
+  "win": "You can use hundreds, tens and ones to solve number puzzles, {name}!",
+  "parentTip": "write three digits on cards, like 5, 0 and 8. Who can make the biggest 3-digit number? The smallest?",
+  "episode": {
+    "id": "npv6-k2-main",
+    "title": "Mystery numbers",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "chart",
+            "hundreds": 3,
+            "tens": 0,
+            "ones": 7,
+            "digits": true
+          },
+          "caption": "3 hundreds, no tens, 7 ones"
+        },
+        "seconds": 5,
+        "say": "My mystery number has 3 hundreds, no tens and 7 ones. What is it?"
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "307",
+          "sub": "the 0 holds the tens place"
+        },
+        "seconds": 5,
+        "say": "It's 307. The zero holds the tens place, so the 3 stays in the hundreds."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "hundreds": 4,
+            "tens": 1,
+            "ones": 5
+          },
+          "caption": "415"
+        },
+        "seconds": 7,
+        "say": "A shop has 4 boxes of 100 pencils and 15 loose ones. 15 is 1 ten and 5 ones, so 415."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "6 hundreds and 4 ones"
+        },
+        "seconds": 5,
+        "say": "Here are 6 hundreds and 4 ones. I say that's 64! What number is it really, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "6 hundreds and 4 ones"
+            }
+          },
+          "answer": 604,
+          "diagnose": [
+            {
+              "response": 64,
+              "key": "missing_zero"
+            },
+            {
+              "response": 640,
+              "key": "swap"
+            }
+          ],
+          "react": {
+            "correct": "Yes! There are no tens, so a 0 holds the tens place: 604.",
+            "missing_zero": "That's what I said! But 64 has no hundreds. A 0 must hold the tens place: 604.",
+            "swap": "That puts the 4 in the tens. The 4 is ones: 604.",
+            "other": "6 hundreds, no tens and 4 ones: 604."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "How many straws?",
+          "sub": "2 boxes of 100 and 13 loose straws"
+        },
+        "seconds": 5,
+        "say": "Your turn. Kofi has 2 boxes of 100 straws and 13 loose straws. How many straws?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "passage",
+              "text": "Kofi has 2 boxes of 100 straws and 13 loose straws. How many straws?"
+            }
+          },
+          "answer": 213,
+          "diagnose": [
+            {
+              "response": 2013,
+              "key": "concatenate"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 2 hundreds, then 13 is 1 ten and 3 ones: 213.",
+            "concatenate": "That puts 2 and 13 side by side. 2 hundreds and 13 more is 213.",
+            "other": "200 and 13 more is 213."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv6-k2-reteach",
+    "title": "Where it sits on the line",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 1000,
+            "step": 50,
+            "labelEvery": 100,
+            "marks": [
+              64,
+              604
+            ]
+          },
+          "caption": "64 and 604"
+        },
+        "seconds": 6,
+        "say": "64 sits near 0. 604 is past 600. The 0 in 604 makes a big difference!"
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 600,
+            "max": 610,
+            "step": 1,
+            "labelEvery": 5,
+            "marks": [
+              604
+            ]
+          },
+          "caption": "604 is 600 and 4 more"
+        },
+        "seconds": 6,
+        "say": "Zoom in: 604 is 600 and 4 more. No tens, so the 0 holds the tens place."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": {
+            "choose": [
+              "canon",
+              "zero",
+              "manyones",
+              "manytens"
+            ]
+          },
+          "h": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "t": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "o": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "xo": {
+            "int": [
+              11,
+              19
+            ]
+          },
+          "xt": {
+            "int": [
+              11,
+              19
+            ]
+          },
+          "H": "kind == 'manytens' ? min(h, 8) : h",
+          "T": "kind == 'zero' ? 0 : (kind == 'manytens' ? xt : (kind == 'manyones' ? min(t, 8) : t))",
+          "O": "kind == 'manyones' ? xo : o",
+          "n": "100 * H + 10 * T + O",
+          "tw": "T == 0 ? 'no tens' : plural(T, 'ten')"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "canon"
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "zero",
+                "manyones",
+                "manytens"
+              ]
+            }
+          }
+        },
+        "rep": "place-value-chart",
+        "prompt": "What number does the chart show?",
+        "say": "The chart shows {plural(H, 'hundred')}, {tw} and {plural(O, 'one')}. What number is that?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "chart",
+            "hundreds": "{H}",
+            "tens": "{T}",
+            "ones": "{O}",
+            "digits": false
+          }
+        },
+        "answer": "n",
+        "explain": "{kind == 'manyones' ? O + ' ones is 1 ten and ' + plural(O - 10, 'one') + '. ' : (kind == 'manytens' ? T + ' tens is 1 hundred and ' + plural(T - 10, 'ten') + '. ' : '')}{plural(H, 'hundred')}, {tw} and {plural(O, 'one')} make {n}{T == 0 ? '. The 0 holds the tens place' : ''}.",
+        "misconceptions": [
+          {
+            "id": "missing_zero",
+            "when": "T == 0 && response == 10 * H + O",
+            "example": "T == 0 ? 10 * H + O : n"
+          },
+          {
+            "id": "ignore_extra_ten",
+            "when": "O >= 10 && response == n - 10",
+            "example": "O >= 10 ? n - 10 : n"
+          }
+        ],
+        "band3Trap": {
+          "reason": "a zero in the tens, or more than 9 ones or tens that must be exchanged",
+          "when": "kind != 'canon'",
+          "rules": [
+            "missing_zero",
+            "ignore_extra_ten"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": {
+            "choose": [
+              "canon",
+              "zero",
+              "manyones"
+            ]
+          },
+          "w": {
+            "int": [
+              0,
+              23
+            ]
+          },
+          "who": "at(['Amara', 'Kwame', 'Mei', 'Jun', 'Oliwia', 'Tomasz', 'Siobhan', 'Ciaran', 'Priya', 'Arjun', 'Zainab', 'Yusuf', 'Chloe', 'Harry', 'Ruby', 'Alfie', 'Isla', 'Noah', 'Grace', 'Kofi', 'Ana', 'Mateo', 'Ffion', 'Rhys'], w)",
+          "ti": {
+            "int": [
+              0,
+              3
+            ]
+          },
+          "th": "at(['straws', 'beads', 'stickers', 'pencils'], ti)",
+          "H": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "t": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "o": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "xo": {
+            "int": [
+              11,
+              19
+            ]
+          },
+          "T": "kind == 'zero' ? 0 : (kind == 'manyones' ? min(t, 8) : t)",
+          "O": "kind == 'manyones' ? xo : o",
+          "n": "100 * H + 10 * T + O"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "canon"
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "zero",
+                "manyones"
+              ]
+            }
+          }
+        },
+        "rep": "text-passage",
+        "prompt": "How many {th} is that?",
+        "say": "{who} has {H} boxes of 100 {th}{T == 0 ? '' : ', ' + T + ' packs of 10'} and {O} loose {th}. How many {th} is that?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "passage",
+            "text": "{who} has {H} boxes of 100 {th}{T == 0 ? '' : ', ' + T + ' packs of 10'} and {O} loose {th}. How many {th} is that?"
+          }
+        },
+        "answer": "n",
+        "explain": "{H} boxes of 100 make {100 * H}. {T == 0 ? 'There are no packs of 10, so the tens digit is 0. ' : T + ' packs of 10 make ' + 10 * T + '. '}{O >= 10 ? O + ' loose is 1 ten and ' + (O - 10) + ' more. ' : ''}Altogether: {n}.",
+        "misconceptions": [
+          {
+            "id": "missing_zero",
+            "when": "T == 0 && response == 10 * H + O",
+            "example": "T == 0 ? 10 * H + O : n"
+          },
+          {
+            "id": "ignore_extra_ten",
+            "when": "O >= 10 && response == n - 10",
+            "example": "O >= 10 ? n - 10 : n"
+          }
+        ],
+        "band3Trap": {
+          "reason": "no packs of 10 (a zero in the tens), or more than 9 loose ones to exchange",
+          "when": "kind != 'canon'",
+          "rules": [
+            "missing_zero",
+            "ignore_extra_ten"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "ask": {
+            "choose": [
+              "greatest",
+              "smallest"
+            ]
+          },
+          "z": {
+            "choose": [
+              0,
+              1
+            ]
+          },
+          "zp": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "d1": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "d2": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "d3": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "D": "z == 1 ? at([[d1, 0, d2], [0, d1, d2], [d1, d2, 0]], zp) : [d1, d2, d3]",
+          "sd": "sorted(D)",
+          "G": "100 * at(sd, 2) + 10 * at(sd, 1) + at(sd, 0)",
+          "S": "at(sd, 0) == 0 ? 100 * at(sd, 1) + at(sd, 2) : 100 * at(sd, 0) + 10 * at(sd, 1) + at(sd, 2)",
+          "ans": "ask == 'greatest' ? G : S"
+        },
+        "bands": {
+          "1": {
+            "z": 0
+          },
+          "3": {
+            "z": 1,
+            "ask": {
+              "choose": [
+                "smallest",
+                "smallest",
+                "greatest"
+              ]
+            }
+          }
+        },
+        "where": [
+          "d1 != d2 && d1 != d3 && d2 != d3"
+        ],
+        "rep": "symbols",
+        "prompt": "Use each digit once. Make the {ask} 3-digit number.",
+        "say": "Use the digits {at(D, 0)}, {at(D, 1)} and {at(D, 2)} once each. Make the {ask} 3-digit number you can.",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "text",
+            "text": "{at(D, 0)}, {at(D, 1)}, {at(D, 2)}"
+          }
+        },
+        "answer": "ans",
+        "explain": "{ask == 'greatest' ? 'Put the biggest digit in the hundreds, then the next biggest in the tens: ' + G : (at(sd, 0) == 0 ? 'A 3-digit number cannot start with 0. So ' + at(sd, 1) + ' goes in the hundreds and 0 in the tens: ' + S : 'Put the smallest digit in the hundreds, then the next smallest in the tens: ' + S)}.",
+        "misconceptions": [
+          {
+            "id": "zero_in_front",
+            "when": "ask == 'smallest' && has(D, 0) && response == 10 * at(sd, 1) + at(sd, 2)",
+            "example": "ask == 'smallest' && has(D, 0) ? 10 * at(sd, 1) + at(sd, 2) : answer"
+          }
+        ],
+        "band3Trap": {
+          "reason": "one digit is 0, which cannot go first, and mostly the smallest number is asked for",
+          "when": "z == 1",
+          "rules": [
+            "zero_in_front"
+          ]
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "missing_zero",
+      "description": "Leaves out the zero that holds the tens place (6 hundreds and 4 ones → 64)",
+      "reaction": "Don't forget the tens place. With no tens, a 0 holds it: {answer}.",
+      "hint": "How many tens are there? What digit shows that?"
+    },
+    {
+      "id": "ignore_extra_ten",
+      "description": "Misses the ten hiding in 10 or more ones (3 hundreds, 4 tens and 13 ones → 343 instead of 353)",
+      "reaction": "10 of those ones make another ten. So it's {answer}.",
+      "hint": "Are there 10 or more ones? What can they make?"
+    },
+    {
+      "id": "zero_in_front",
+      "description": "Puts the 0 first to make the smallest number, which leaves only a 2-digit number (4, 0 and 7 → 47 instead of 407)",
+      "reaction": "Starting with 0 leaves a 2-digit number. The smallest 3-digit number is {answer}.",
+      "hint": "Which digits are allowed in the hundreds place?"
+    }
+  ]
+}

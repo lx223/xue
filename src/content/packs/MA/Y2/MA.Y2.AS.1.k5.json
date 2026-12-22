@@ -1,0 +1,146 @@
+{
+  "unit": "MA.Y2.AS.1.k5",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch B; review-lint clean-up 2026-12-15",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): solve problems with addition and subtraction, applying their increasing knowledge of mental and written methods",
+    "KP description MA.Y2.AS.1.k5"
+  ],
+  "meta": { "title": "Make ten first" },
+  "intro": "Today: add by filling up a ten first.",
+  "win": "Fill the ten, then add the rest. You can bridge through ten, {name}!",
+  "parentTip": "draw 2 rows of 5 boxes on paper to make a ten frame. Put in 8 pasta pieces, then add 5 more: fill the frame first, then count what's left over.",
+  "episode": {
+    "id": "as1-k5-main",
+    "title": "Fill the frame",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "ten_frame", "filled": 8 }, "caption": "8" },
+        "seconds": 5,
+        "say": "8 {items} nearly fill this ten frame. Now 5 more arrive. How many altogether?"
+      },
+      {
+        "scene": "PartWhole",
+        "props": { "whole": 5, "parts": [2, 3], "split": true },
+        "seconds": 6,
+        "say": "8 needs 2 more to make 10. So split the 5 into 2 and 3."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "ten_frame", "filled": 13, "frames": 2 }, "caption": "10 and 3" },
+        "seconds": 6,
+        "say": "The 2 fill the frame: that's 10. The other 3 start a new frame. 10 and 3 make 13."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "8 + 5 = 13", "sub": "8 + 2 + 3" },
+        "seconds": 5,
+        "say": "So 8 + 5 is 8 + 2 + 3, which is 13. Make ten first, then add the rest."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "7 + 6 = ?" },
+        "seconds": 6,
+        "say": "7 + 6. 7 needs 3 to make 10. Then I add the 6: 16! What is 7 add 6, {name}?",
+        "yourTurn": {
+          "widget": { "type": "number-entry", "show": { "kind": "equation", "parts": [7, "+", 6, "=", null] } },
+          "answer": 13,
+          "diagnose": [{ "response": 16, "key": "bridge_whole_again" }],
+          "react": {
+            "correct": "Yes, 13! I used the 3 to make 10, so only 3 of the 6 were left. 10 + 3 = 13.",
+            "bridge_whole_again": "That's what I got! But 3 of the 6 already went into the ten. Only 3 are left: 10 + 3 = 13.",
+            "other": "Split 6 into 3 and 3. 7 + 3 = 10, then 3 more is 13."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "ten_frame", "filled": 9 }, "caption": "9 + 4" },
+        "seconds": 5,
+        "say": "Your turn. 9 + 4. 9 needs 1 to make 10. What's left of the 4?",
+        "yourTurn": {
+          "widget": { "type": "fill-blanks", "show": { "kind": "ten_frame", "filled": 9 }, "text": "9 + 4 = 9 + 1 + {0} = {1}", "blanks": [{ "input": "number" }, { "input": "number" }] },
+          "answer": [3, 13],
+          "diagnose": [{ "response": [4, 14], "key": "bridge_whole_again" }],
+          "react": {
+            "correct": "Yes! 4 is 1 and 3. 9 + 1 = 10, then 3 more: 13.",
+            "bridge_whole_again": "The 1 came out of the 4, so only 3 are left: 9 + 1 + 3 = 13.",
+            "other": "Split the 4 into 1 and 3. 9 + 1 = 10, and 10 + 3 = 13."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as1-k5-reteach",
+    "title": "Stop at ten",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": { "min": 0, "max": 20, "start": 8, "jumps": [2, 3], "labelEvery": 2 },
+        "seconds": 7,
+        "say": "Start at 8. Jump 2 to reach 10 and stop. Then jump the 3 that are left: 13."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "8 + 5 = 13", "sub": "8 + 2 = 10, 10 + 3 = 13" },
+        "seconds": 5,
+        "say": "Stopping at 10 makes it easy. 8 + 5 = 13."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": { "a": { "int": [6, 9] }, "b": { "int": [3, 9] } },
+        "bands": { "1": { "a": { "int": [8, 9] }, "b": { "int": [3, 6] } }, "3": { "a": { "int": [6, 8] }, "b": { "int": [6, 9] } } },
+        "band3Trap": { "reason": "the first number is 6 to 8, so more of the second number goes into the ten and the split is harder (6 + 9 = 6 + 4 + 5)", "when": "a <= 8 && b >= 6", "rules": ["bridge_whole_again"] },
+        "where": ["a + b > 10", "a + b <= 18"],
+        "rep": "ten-frame",
+        "prompt": "{a} + {b} = ?",
+        "say": "{a} add {b}. Fill the ten frame first.",
+        "widget": { "type": "number-entry", "show": { "kind": "row", "items": [{ "kind": "ten_frame", "filled": "{a}" }, { "kind": "equation", "parts": ["{a}", "+", "{b}", "=", null] }] } },
+        "answer": "a + b",
+        "explain": "{a} needs {10 - a} to make 10. That leaves {a + b - 10} of the {b}. 10 + {a + b - 10} = {a + b}.",
+        "misconceptions": [
+          { "id": "bridge_whole_again", "when": "a != 9 && response == 10 + b", "example": "a != 9 ? 10 + b : a + b" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": { "a": { "int": [6, 9] }, "b": { "int": [3, 9] } },
+        "bands": { "1": { "a": { "int": [8, 9] }, "b": { "int": [3, 6] } }, "3": { "a": { "int": [6, 8] }, "b": { "int": [6, 9] } } },
+        "band3Trap": { "reason": "the first number is 6 to 8, so more of the second number goes into the ten and the split is harder (6 + 9 = 6 + 4 + 5)", "when": "a <= 8 && b >= 6", "rules": ["bridge_whole_again"] },
+        "where": ["a + b > 10", "a + b <= 18"],
+        "rep": "part-whole",
+        "prompt": "Split {b} to make ten. Fill in the blanks.",
+        "say": "{a} add {b}. Split the {b} so part of it makes 10 with {a}.",
+        "widget": {
+          "type": "fill-blanks",
+          "show": { "kind": "part_whole", "whole": "{b}", "parts": ["{10 - a}", null] },
+          "text": "{a} + {b} = {a} + {10 - a} + {{0}} = {{1}}",
+          "blanks": [{ "input": "number" }, { "input": "number" }]
+        },
+        "answer": "[a + b - 10, a + b]",
+        "answerText": "{a} + {10 - a} + {a + b - 10} = {a + b}",
+        "explain": "{b} is {10 - a} and {a + b - 10}. {a} + {10 - a} = 10, then {a + b - 10} more is {a + b}.",
+        "misconceptions": [
+          { "id": "bridge_whole_again", "when": "a != 9 && at(response, 1) == 10 + b", "example": "a != 9 ? [a + b - 10, 10 + b] : [a + b - 10, a + b]" }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "bridge_whole_again",
+      "description": "After using part of a number to bridge to 10, uses the whole number again instead of what is left (7 + 6: 7 + 3 = 10, then 10 + 6 = 16)",
+      "reaction": "Part of the number already went into the ten. Add only what's left: {answer}.",
+      "hint": "How much of the second number did you use to make 10? How much is left?"
+    }
+  ]
+}

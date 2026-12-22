@@ -1,0 +1,420 @@
+{
+  "unit": "MA.R.N.3.k3",
+  "version": "0.1.2",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Reception batch B",
+  "sources": [
+    "EYFS statutory framework, ELG Number (OGL): automatically recall (without reference to rhymes, counting or other aids) number bonds up to 5 (including subtraction facts) and some number bonds to 10, including double facts",
+    "KP description MA.R.N.3.k3"
+  ],
+  "meta": {
+    "title": "Parts that make 5"
+  },
+  "intro": "Today: we find parts that make a whole.",
+  "win": "You know the parts that make 5, {name}!",
+  "parentTip": "hide some of 5 buttons under a cup. Your child says how many are hiding, then lifts the cup to check.",
+  "episode": {
+    "id": "n3-k3-main",
+    "title": "Two parts, one whole",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 5,
+            "shape": "ball"
+          },
+          "caption": "5"
+        },
+        "seconds": 5,
+        "say": "I have 5 {items}. Some in each hand."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "part_whole",
+            "whole": 5,
+            "parts": [
+              2,
+              3
+            ]
+          },
+          "caption": "2 and 3"
+        },
+        "seconds": 6,
+        "say": "2 in this hand, 3 in that. 5 is the whole."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "2 + 3 = 5",
+          "sub": "parts make the whole"
+        },
+        "seconds": 5,
+        "say": "2 and 3 are the parts. They make 5."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "part_whole",
+            "whole": 5,
+            "parts": [
+              4,
+              null
+            ]
+          }
+        },
+        "seconds": 6,
+        "say": "5 is the whole. One part is 4. I say 9. What is the other part?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "part_whole",
+              "whole": 5,
+              "parts": [
+                4,
+                null
+              ]
+            }
+          },
+          "answer": 1,
+          "diagnose": [
+            {
+              "response": 9,
+              "key": "added"
+            }
+          ],
+          "react": {
+            "correct": "Yes, 1! 4 and 1 make 5.",
+            "added": "That's what I said! But a part is smaller than the whole. 4 and 1 make 5.",
+            "other": "4 and 1 more make 5. The part is 1."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "2 + ? = 4"
+        },
+        "seconds": 5,
+        "say": "Your turn. 2 add what makes 4?",
+        "yourTurn": {
+          "widget": {
+            "type": "fill-blanks",
+            "text": "2 + {0} = 4",
+            "blanks": [
+              {
+                "input": "number"
+              }
+            ]
+          },
+          "answer": [
+            2
+          ],
+          "diagnose": [
+            {
+              "response": [
+                6
+              ],
+              "key": "added"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 2 and 2 make 4.",
+            "added": "6 is more than 4. 2 and 2 make 4.",
+            "other": "2, then 3, 4. That's 2 more."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "n3-k3-reteach",
+    "title": "Marbles in two hands",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "objects",
+                "count": 1,
+                "shape": "marble"
+              },
+              {
+                "kind": "objects",
+                "count": 4,
+                "shape": "marble"
+              }
+            ]
+          },
+          "caption": "1 and 4"
+        },
+        "seconds": 6,
+        "say": "5 marbles. 1 here and 4 there."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "objects",
+                "count": 3,
+                "shape": "marble"
+              },
+              {
+                "kind": "objects",
+                "count": 2,
+                "shape": "marble"
+              }
+            ]
+          },
+          "caption": "3 and 2"
+        },
+        "seconds": 6,
+        "say": "Move them about. 3 here and 2 there."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "3 + 2 = 5",
+          "sub": "still 5"
+        },
+        "seconds": 5,
+        "say": "Different parts, the same whole. Still 5."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "j": {
+            "int": [
+              0,
+              3
+            ]
+          },
+          "w": {
+            "int": [
+              2,
+              5
+            ]
+          },
+          "a": {
+            "int": [
+              1,
+              4
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "w": {
+              "int": [
+                3,
+                4
+              ]
+            }
+          },
+          "3": {
+            "w": 5,
+            "a": "at([0, 1, 4, 5], j)"
+          }
+        },
+        "where": [
+          "a <= w",
+          "band == 3 || a < w"
+        ],
+        "rep": "part-whole",
+        "prompt": "Missing part?",
+        "say": "{w} is the whole. One part is {a}. What is the other part?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "part_whole",
+            "whole": "{w}",
+            "parts": [
+              "{a}",
+              null
+            ]
+          }
+        },
+        "answer": "w - a",
+        "explain": "{a} and {w - a} make {w}.",
+        "misconceptions": [
+          {
+            "id": "added",
+            "when": "a >= 1 && response == w + a",
+            "example": "a >= 1 ? w + a : w - a"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "k": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "w": {
+            "int": [
+              2,
+              5
+            ]
+          },
+          "a": {
+            "int": [
+              1,
+              4
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "k": 0,
+            "w": {
+              "int": [
+                3,
+                4
+              ]
+            }
+          },
+          "3": {
+            "k": 1,
+            "w": {
+              "int": [
+                4,
+                5
+              ]
+            }
+          }
+        },
+        "where": [
+          "a < w"
+        ],
+        "rep": "symbols",
+        "prompt": "Fill the gap.",
+        "say": "{k == 0 ? a + ' add what' : 'What add ' + a} makes {w}?",
+        "widget": {
+          "type": "fill-blanks",
+          "text": "{k == 1 ? '{{0}}' : a} + {k == 1 ? a : '{{0}}'} = {w}",
+          "blanks": [
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[w - a]",
+        "explain": "{a} and {w - a} make {w}.",
+        "misconceptions": [
+          {
+            "id": "added",
+            "when": "str(response) == str(w + a)",
+            "example": "[w + a]"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "j": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "w": {
+            "int": [
+              2,
+              5
+            ]
+          },
+          "a": {
+            "int": [
+              1,
+              4
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "w": {
+              "int": [
+                2,
+                3
+              ]
+            }
+          },
+          "3": {
+            "w": 5,
+            "a": "at([0, 1, 2], j)"
+          }
+        },
+        "where": [
+          "a <= w",
+          "band == 3 || a < w"
+        ],
+        "rep": "part-whole",
+        "prompt": "Fill the gaps.",
+        "say": "Write the parts that make {w}.",
+        "widget": {
+          "type": "fill-blanks",
+          "show": {
+            "kind": "part_whole",
+            "whole": "{w}",
+            "parts": [
+              "{a}",
+              "{w - a}"
+            ]
+          },
+          "text": "{{0}} + {{1}} = {w}",
+          "blanks": [
+            {
+              "input": "number"
+            },
+            {
+              "input": "number"
+            }
+          ],
+          "anyOrder": [
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "answer": "[a, w - a]",
+        "answerText": "{a} and {w - a}",
+        "explain": "{a} and {w - a} make {w}.",
+        "band3Trap": {
+          "reason": "one part is 0 or 1, the parts most often missed",
+          "when": "a <= 1 || w - a <= 1"
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "added",
+      "description": "Adds the whole and the part instead of finding the other part (whole 5, part 4: answers 9)",
+      "reaction": "A part is smaller than the whole. It's {answer}.",
+      "hint": "The parts make the whole. How many more make it?"
+    }
+  ]
+}

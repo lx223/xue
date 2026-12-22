@@ -1,0 +1,340 @@
+{
+  "unit": "MA.Y3.AS.4.k2",
+  "version": "0.3.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b04",
+  "sources": [
+    "NC Y3 maths statutory text (OGL): solve problems, including missing number problems, using number facts, place value, and more complex addition and subtraction",
+    "KP description MA.Y3.AS.4.k2"
+  ],
+  "meta": {
+    "title": "Take away facts to 20"
+  },
+  "intro": "Today: take away within 20 by going back to ten.",
+  "win": "You know your take away facts to 20, {name}! Back to ten, then the rest.",
+  "parentTip": "put 15 spoons on the table and hide some under a tea towel. How many are hidden? Talk about going back to 10 first.",
+  "episode": {
+    "id": "as4-k2-main",
+    "title": "Back to ten",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 15,
+            "frames": 2
+          },
+          "caption": "15 take away 7"
+        },
+        "seconds": 5,
+        "say": "I've got 15 {items}. I give 7 away. How many are left?"
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 20,
+          "start": 15,
+          "jumps": [
+            -5,
+            -2
+          ],
+          "labelEvery": 5
+        },
+        "seconds": 6,
+        "say": "Jump back 5 to reach 10. Then jump back 2 more. We land on 8."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "15 − 7 = 8",
+          "sub": "9 − 0 = 9    9 − 9 = 0"
+        },
+        "seconds": 7,
+        "say": "15 − 7 = 8. Take away 0 and all 9 stay. Take away all 9 and none are left."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "14 − 6"
+        },
+        "seconds": 5,
+        "say": "14 − 6. 6 take away 4 is 2, so it's 12! What is 14 − 6 really, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                14,
+                "−",
+                6,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 8,
+          "diagnose": [
+            {
+              "response": 12,
+              "key": "smaller_from_larger"
+            }
+          ],
+          "react": {
+            "correct": "Yes! We take 6 from 14, not 4 from 6. Take 4 to reach 10, then 2 more: 8.",
+            "smaller_from_larger": "That's what I did! But we take 6 away from 14. Take 4 to reach 10, then 2 more: 8.",
+            "other": "From 14, take 4 to get to 10. Then take 2 more. That leaves 8."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "13 − 9"
+        },
+        "seconds": 4,
+        "say": "Your turn. What is 13 take away 9?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                13,
+                "−",
+                9,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 4,
+          "react": {
+            "correct": "Yes! Take 3 to reach 10, then 6 more: 4. And 9 + 4 = 13 checks it.",
+            "other": "From 13, take 3 to get to 10. Then take 6 more. That leaves 4."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as4-k2-reteach",
+    "title": "Empty the frame",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 15,
+            "frames": 2
+          },
+          "caption": "15 is 10 and 5"
+        },
+        "seconds": 6,
+        "say": "15 is a full ten and 5 more. Take away the 5 first. That leaves 10."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 8,
+            "frames": 2
+          },
+          "caption": "15 − 7 = 8"
+        },
+        "seconds": 6,
+        "say": "We still need to take 2 more. 10 take away 2 leaves 8."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": {
+            "choose": [
+              "bridge",
+              "bridge",
+              "double",
+              "zero",
+              "all",
+              "tidy"
+            ]
+          },
+          "r": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "q": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "o": "1 + r % 8",
+          "a": "kind == 'bridge' ? 10 + o : (kind == 'double' ? 2 * (2 + r % 8) : (kind == 'zero' || kind == 'all' ? 2 + r % 18 : 11 + r % 9))",
+          "b": "kind == 'bridge' ? o + 1 + q % (9 - o) : (kind == 'double' ? a / 2 : (kind == 'zero' ? 0 : (kind == 'all' ? a : 1 + q % (a - 10))))",
+          "oa": "ones(a)"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "tidy",
+                "zero",
+                "all",
+                "double"
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "bridge",
+                "bridge",
+                "double",
+                "bridge"
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "{a} − {b} = ?",
+        "say": "What is {a} take away {b}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "equation",
+            "parts": [
+              "{a}",
+              "−",
+              "{b}",
+              "=",
+              null
+            ]
+          }
+        },
+        "answer": "a - b",
+        "explain": "{kind == 'zero' ? 'Taking away 0 takes nothing, so ' + a + ' stays ' + a : (kind == 'all' ? 'Taking away all ' + a + ' leaves none: 0' : (a > 10 && b > oa ? 'Take away ' + oa + ' to reach 10, then ' + (b - oa) + ' more leaves ' + (a - b) : (kind == 'double' ? 'Double ' + b + ' is ' + a + ', so ' + a + ' − ' + b + ' = ' + b : a + ' − ' + b + ' = ' + (a - b) + '. The 10 stays and ' + b + ' comes off the ' + oa)))}.",
+        "misconceptions": [
+          {
+            "id": "minus_zero_is_zero",
+            "when": "kind == 'zero' && response == 0",
+            "example": "kind == 'zero' ? 0 : a - b",
+            "overlapOk": "the wrong answer 0 is the 0 in the question, and that copy is the misconception (taking away nothing read as leaving nothing)"
+          },
+          {
+            "id": "smaller_from_larger",
+            "when": "a > 10 && b < 10 && b > oa && b != 2 * oa && response == 10 + b - oa",
+            "example": "a > 10 && b < 10 && b > oa && b != 2 * oa ? 10 + b - oa : a - b"
+          },
+          {
+            "id": "added",
+            "when": "b > 0 && response == a + b",
+            "example": "b > 0 ? a + b : a - b"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": {
+            "choose": [
+              "bridge",
+              "bridge",
+              "tidy"
+            ]
+          },
+          "r": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "q": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "o": "1 + r % 8",
+          "a": "kind == 'bridge' ? 10 + o : 11 + r % 9",
+          "b": "kind == 'bridge' ? o + 1 + q % (9 - o) : 1 + q % (a - 10)",
+          "oa": "ones(a)"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "tidy"
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "bridge"
+              ]
+            }
+          }
+        },
+        "rep": "number-line",
+        "prompt": "Start at the arrow. Jump back {b}. Where do you land?",
+        "say": "The arrow is on {a}. Jump back {b}. Where do you land?",
+        "widget": {
+          "type": "number-line-read",
+          "line": {
+            "min": 0,
+            "max": 20,
+            "step": 1,
+            "labelEvery": 5,
+            "arrow": "{a}"
+          }
+        },
+        "answer": "a - b",
+        "explain": "{b > oa ? 'From ' + a + ', jump back ' + oa + ' to 10, then ' + (b - oa) + ' more to ' + (a - b) : 'From ' + a + ', jump back ' + b + ' to ' + (a - b)}. So {a} − {b} = {a - b}.",
+        "misconceptions": [
+          {
+            "id": "smaller_from_larger",
+            "when": "b > oa && b != 2 * oa && response == 10 + b - oa",
+            "example": "b > oa && b != 2 * oa ? 10 + b - oa : a - b"
+          },
+          {
+            "id": "added",
+            "when": "response == a + b",
+            "example": "a + b"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "smaller_from_larger",
+      "description": "Takes the smaller ones digit from the larger, whichever number it belongs to (14 − 6: does 6 − 4 = 2 and answers 12)",
+      "reaction": "We take the second number away from the first. Go back to 10, then the rest: {answer}.",
+      "hint": "How much do you take away to reach 10? How much is still left to take?"
+    },
+    {
+      "id": "added",
+      "description": "Adds the two numbers in a take away fact (13 − 9 → 22)",
+      "reaction": "The sign is take away, so the answer is smaller than the first number. It's {answer}.",
+      "hint": "Should the answer be more or less than the first number?"
+    },
+    {
+      "id": "minus_zero_is_zero",
+      "description": "Thinks taking away 0 leaves 0 (writes 12 − 0 = 0), mixing up 'take away nothing' with 'take away all'",
+      "reaction": "Taking away 0 takes nothing away, so all of them stay. It's {answer}.",
+      "hint": "If you take away nothing, how many are still there?"
+    }
+  ]
+}

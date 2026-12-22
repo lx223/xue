@@ -1,0 +1,371 @@
+{
+  "unit": "MA.R.NP.1.k5",
+  "version": "0.1.2",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Reception batch B",
+  "sources": [
+    "EYFS statutory framework, ELG Numerical patterns (OGL): verbally count beyond 20, recognising the pattern of the counting system",
+    "KP description MA.R.NP.1.k5"
+  ],
+  "meta": {
+    "title": "A full ten and more"
+  },
+  "intro": "Today: we see ten and some more.",
+  "win": "You can see ten and more, {name}!",
+  "parentTip": "put 10 spoons in a row, then add a few more. Say it together: ten and 3 more makes 13.",
+  "episode": {
+    "id": "np1-k5-main",
+    "title": "Fill a frame first",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 14,
+            "shape": "gem"
+          }
+        },
+        "seconds": 5,
+        "say": "I have 14 {items}. Let's put them in frames."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 10,
+            "frames": 2
+          },
+          "caption": "10"
+        },
+        "seconds": 5,
+        "say": "Fill the first frame. That's a full ten."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 14,
+            "frames": 2
+          },
+          "caption": "10 and 4"
+        },
+        "seconds": 6,
+        "say": "Then 4 more. Ten and 4 more make 14."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 16,
+            "frames": 2
+          }
+        },
+        "seconds": 6,
+        "say": "I see one full frame and 6 more. I say 7. How many are there?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "ten_frame",
+              "filled": 16,
+              "frames": 2
+            }
+          },
+          "answer": 16,
+          "diagnose": [
+            {
+              "response": 7,
+              "key": "tens_counted_as_ones"
+            }
+          ],
+          "react": {
+            "correct": "Yes, 16! A full frame is ten, not one.",
+            "tens_counted_as_ones": "That's what I said! But a full frame is ten. Ten and 6 make 16.",
+            "other": "A full ten, then 11, 12, 13, 14, 15, 16."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "13"
+        },
+        "seconds": 5,
+        "say": "Your turn. Make 13 on the frames.",
+        "yourTurn": {
+          "widget": {
+            "type": "place-objects",
+            "zones": [
+              {
+                "kind": "ten-frame"
+              },
+              {
+                "kind": "ten-frame"
+              }
+            ]
+          },
+          "answer": [
+            10,
+            3
+          ],
+          "check": {
+            "kind": "list",
+            "anyOrder": [
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          "diagnose": [
+            {
+              "response": [
+                1,
+                3
+              ],
+              "key": "tens_counted_as_ones"
+            }
+          ],
+          "react": {
+            "correct": "Yes! A full ten and 3 more make 13.",
+            "tens_counted_as_ones": "One counter is just one. 13 needs a full ten, then 3.",
+            "other": "Fill one frame with ten. Then put 3 more."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "np1-k5-reteach",
+    "title": "A line of ten",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "objects",
+                "count": 10,
+                "shape": "dot"
+              },
+              {
+                "kind": "objects",
+                "count": 5,
+                "shape": "dot"
+              }
+            ]
+          },
+          "caption": "10 and 5"
+        },
+        "seconds": 6,
+        "say": "Here is a line of ten. And 5 more."
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 20,
+          "start": 10,
+          "jumps": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "labelEvery": 5,
+          "caption": "none",
+          "hopLabels": false
+        },
+        "seconds": 6,
+        "say": "Start at 10. Count on 5: 11, 12, 13, 14, 15."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "15",
+          "sub": "ten and 5 more"
+        },
+        "seconds": 5,
+        "say": "Ten and 5 more make 15."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              11,
+              20
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                11,
+                14
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "int": [
+                16,
+                20
+              ]
+            }
+          }
+        },
+        "rep": "ten-frame",
+        "prompt": "How many?",
+        "say": "How many counters?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "ten_frame",
+            "filled": "{n}",
+            "frames": 2
+          }
+        },
+        "answer": "n",
+        "explain": "A full ten and {n - 10} more make {n}.",
+        "misconceptions": [
+          {
+            "id": "tens_counted_as_ones",
+            "when": "response == tens(n) + ones(n)",
+            "example": "tens(n) + ones(n)"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              11,
+              20
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                11,
+                14
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "int": [
+                16,
+                20
+              ]
+            }
+          }
+        },
+        "rep": "ten-frame",
+        "prompt": "Make {n}.",
+        "say": "Make {n} on the ten frames.",
+        "widget": {
+          "type": "place-objects",
+          "zones": [
+            {
+              "kind": "ten-frame"
+            },
+            {
+              "kind": "ten-frame"
+            }
+          ]
+        },
+        "check": {
+          "kind": "list",
+          "anyOrder": [
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "answer": "[10, n - 10]",
+        "answerText": "ten and {n - 10} more",
+        "explain": "Fill one frame with ten. Then put {n - 10} more."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              11,
+              19
+            ]
+          },
+          "pos": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "w2": "band == 3 ? (n < 19 ? n + 1 : n - 1) : (n <= 14 ? n + 4 : n - 4)",
+          "fills": "insertAt([ones(n), w2], pos, n)"
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                11,
+                14
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "int": [
+                15,
+                19
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "Which shows {n}?",
+        "say": "Which picture shows {n}?",
+        "widget": {
+          "type": "shape-pick",
+          "show": {
+            "kind": "number",
+            "n": "{n}"
+          },
+          "shapes": "{map(fills, {value: at(['a', 'b', 'c'], i), visual: {kind: 'ten_frame', filled: it, frames: 2}})}"
+        },
+        "answer": "at(['a', 'b', 'c'], pos)",
+        "answerText": "ten and {n - 10} more",
+        "explain": "{n} is a full ten and {n - 10} more."
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "tens_counted_as_ones",
+      "description": "Counts a full ten frame as one (a full frame and 6 more read as 7, not 16)",
+      "reaction": "A full frame is ten, not one. It's {answer}.",
+      "hint": "How many counters fill one frame?"
+    }
+  ]
+}

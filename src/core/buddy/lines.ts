@@ -1,0 +1,72 @@
+// Scripted buddy lines. Picked by rules, filled from slots, spoken by TTS. No live model.
+import type { Rng } from "../util/rng";
+
+export type LineKey =
+  | "greet_first"
+  | "greet_back"
+  | "review_intro"
+  | "review_pass"
+  | "review_fail"
+  | "check_intro"
+  | "check_known"
+  | "practise_intro"
+  | "quiz_intro"
+  | "quiz_pass"
+  | "quiz_fail_retry"
+  | "quiz_fail_again"
+  | "correct"
+  | "correct_after_hint"
+  | "near_miss"
+  | "try_again"
+  | "show_answer"
+  | "reflect_ask"
+  | "reflect_thanks"
+  | "reward_progress"
+  | "reward_reached"
+  | "goodbye"
+  | "all_done"
+  | "placement_intro"
+  | "placement_done";
+
+export type LineBank = Record<LineKey, string[]>;
+
+export const BUDDY = {
+  name: "Pip",
+  description: "A small, round, curious creature who loves counting things and sometimes gets muddled.",
+};
+
+export const LINES: LineBank = {
+  greet_first: ["Hi {name}! I'm Pip. I love counting things. Want to learn some maths with me?"],
+  greet_back: ["Hi {name}! Last time you learnt {lastWin}. Ready for more?", "You're back, {name}! Yay! Remember {lastWin}? You were brilliant."],
+  review_intro: ["First, a quick one. Do you still remember {unitTitle}?", "Let's see if your brain kept {unitTitle} safe!"],
+  review_pass: ["You still remember {unitTitle}! It's stuck in your brain for good.", "Yes! {unitTitle} is still there. Brilliant memory, {name}!"],
+  review_fail: ["Hmm, {unitTitle} got a bit wobbly. That's OK — we'll practise it again soon."],
+  check_intro: ["Let me see what you already know. Have a go — it's fine if you're not sure!"],
+  check_known: ["Wow, you already know this! Let's skip ahead."],
+  practise_intro: ["Now let's practise together. I'll help if you get stuck."],
+  quiz_intro: ["Your turn to show me! No help this time — you can do it."],
+  quiz_pass: ["You did it! You really know {unitTitle} now."],
+  quiz_fail_retry: ["That was tricky. Let me show you another way."],
+  quiz_fail_again: ["We'll come back to this one another day. Learning takes time!"],
+  correct: ["Yes! {answer}!", "That's it — {answer}!", "Spot on! {answer}."],
+  correct_after_hint: ["You got it — {answer}! Well worked out."],
+  near_miss: ["So close! Check it one more time."],
+  try_again: ["Not quite. Have another go!"],
+  show_answer: ["Let's look together. {explain}"],
+  reflect_ask: ["How did that feel?"],
+  reflect_thanks: ["Thanks for telling me!"],
+  reward_progress: ["{done} of {goal} things learnt for {reward}!"],
+  reward_reached: ["You've learnt {goal} things! Time for {reward}! Go tell a grown-up!"],
+  goodbye: ["Bye {name}! See you next time.", "That's all for today. See you soon, {name}!"],
+  placement_intro: ["First, a quick warm-up so I know where to start, {name}. Just have a go — it's fine to get some wrong!"],
+  placement_done: ["Thanks, {name}! Now I know what to teach you."],
+  all_done: ["You've learnt everything I have so far, {name}! More is coming soon."],
+};
+
+export function fill(template: string, vars: Record<string, string | number | undefined>): string {
+  return template.replace(/\{(\w+)\}/g, (_, k: string) => (vars[k] !== undefined ? String(vars[k]) : `{${k}}`));
+}
+
+export function line(bank: LineBank, key: LineKey, rng: Rng, vars: Record<string, string | number | undefined> = {}): string {
+  return fill(rng.pick(bank[key]), vars);
+}

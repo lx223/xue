@@ -1,0 +1,395 @@
+{
+  "unit": "MA.Y3.NPV.2.k3",
+  "version": "0.3.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b01",
+  "sources": [
+    "NC Y3 maths statutory text (OGL): recognise the place value of each digit in a three-digit number (hundreds, tens, ones)",
+    "KP description MA.Y3.NPV.2.k3"
+  ],
+  "meta": {
+    "title": "What is each digit worth?"
+  },
+  "intro": "Today: say what a digit is worth in a three-digit number, even when there's a zero.",
+  "win": "You can say what any digit is worth, zeros and all, {name}!",
+  "parentTip": "look for three-digit numbers on buses, doors or pages. Pick a digit and ask: is it worth hundreds, tens or ones? How much is that?",
+  "episode": {
+    "id": "npv2-k3-main",
+    "title": "The place gives the value",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "hundreds": 3,
+            "tens": 6,
+            "ones": 5
+          },
+          "caption": "365"
+        },
+        "seconds": 6,
+        "say": "We counted 365 {items}: 3 hundreds, 6 tens and 5 ones."
+      },
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "hundreds": 3,
+          "tens": 6,
+          "ones": 5,
+          "digits": true,
+          "highlight": "tens"
+        },
+        "seconds": 6,
+        "say": "The 6 is in the tens place. 6 tens is worth 60."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "300 + 60 + 5",
+          "sub": "365"
+        },
+        "seconds": 6,
+        "say": "So the 3 is worth 300, the 6 is worth 60 and the 5 is worth 5."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "the 4 in 482?"
+        },
+        "seconds": 5,
+        "say": "What is the 4 in 482 worth? It's a 4, so it's worth 4. What is the 4 really worth?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "chart",
+              "hundreds": 4,
+              "tens": 8,
+              "ones": 2,
+              "digits": true,
+              "highlight": "hundreds"
+            },
+            "options": [
+              {
+                "label": "4",
+                "value": "4"
+              },
+              {
+                "label": "40",
+                "value": "40"
+              },
+              {
+                "label": "400",
+                "value": "400"
+              }
+            ]
+          },
+          "answer": "400",
+          "diagnose": [
+            {
+              "response": "4",
+              "key": "face_value"
+            }
+          ],
+          "react": {
+            "correct": "Yes! The 4 is in the hundreds place. 4 hundreds is 400.",
+            "face_value": "That's what I said! But the 4 is in the hundreds place. 4 hundreds is 400.",
+            "other": "The 4 is the first of three digits: the hundreds place. It's worth 400."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "the 5 in 503?"
+        },
+        "seconds": 5,
+        "say": "Your turn. What is the 5 in 503 worth?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "number",
+              "n": 503
+            },
+            "maxDigits": 3
+          },
+          "answer": 500,
+          "diagnose": [
+            {
+              "response": 5,
+              "key": "face_value"
+            },
+            {
+              "response": 50,
+              "key": "zero_place_skipped"
+            }
+          ],
+          "react": {
+            "correct": "Yes! The 0 holds the tens place, so the 5 is in the hundreds place: 500.",
+            "face_value": "The 5 is in the hundreds place, so it is worth 5 hundreds: 500.",
+            "zero_place_skipped": "The 0 is a digit too: it holds the tens place. So the 5 is hundreds: 500.",
+            "other": "503 is 5 hundreds, no tens and 3 ones. The 5 is worth 500."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv2-k3-reteach",
+    "title": "Jumps of a hundred",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 400,
+          "start": 0,
+          "jumps": [
+            100,
+            100,
+            100,
+            60,
+            5
+          ],
+          "labelEvery": 100,
+          "step": 10
+        },
+        "seconds": 8,
+        "say": "365 on a number line: 3 jumps of a hundred is 300. Then 60 more, then 5 more."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "part_whole",
+            "whole": 365,
+            "parts": [
+              300,
+              60,
+              5
+            ]
+          },
+          "caption": "365 = 300 + 60 + 5"
+        },
+        "seconds": 6,
+        "say": "In 365, the 3 is worth 300, the 6 is worth 60 and the 5 is worth 5."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "place": {
+            "choose": [
+              "hundreds",
+              "tens"
+            ]
+          },
+          "zero": {
+            "choose": [
+              0
+            ]
+          },
+          "h": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "a": {
+            "int": [
+              1,
+              8
+            ]
+          },
+          "b": {
+            "int": [
+              1,
+              7
+            ]
+          },
+          "t0": "1 + (h + a - 1) % 9",
+          "o0": "1 + (h + a + b - 1) % 9 == h ? 1 + (h + a + b) % 9 : 1 + (h + a + b - 1) % 9",
+          "t": "zero == 1 && place == 'hundreds' ? 0 : t0",
+          "o": "zero == 1 && place == 'tens' ? 0 : o0",
+          "n": "100 * h + 10 * t + o",
+          "d": "place == 'hundreds' ? h : t",
+          "right": "place == 'hundreds' ? 100 * h : 10 * t"
+        },
+        "where": [
+          "o0 != t0"
+        ],
+        "bands": {
+          "1": {
+            "h": {
+              "int": [
+                1,
+                5
+              ]
+            }
+          },
+          "3": {
+            "zero": {
+              "choose": [
+                1,
+                1,
+                0
+              ]
+            }
+          }
+        },
+        "rep": "place-value-chart",
+        "band3Trap": {
+          "reason": "a 0 placeholder in another place (the 5 in 503, the 7 in 570), so places must be counted past the zero",
+          "when": "zero == 1",
+          "rules": [
+            "zero_place_skipped"
+          ]
+        },
+        "prompt": "What is the {d} in {n} worth?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "chart",
+            "hundreds": "{h}",
+            "tens": "{t}",
+            "ones": "{o}",
+            "digits": true,
+            "highlight": "{place}"
+          },
+          "maxDigits": 3
+        },
+        "answer": "right",
+        "explain": "The {d} is in the {place} place.{t == 0 ? ' The 0 holds the tens.' : ''} It is worth {plural(d, place == 'hundreds' ? 'hundred' : 'ten')}: {right}.",
+        "misconceptions": [
+          {
+            "id": "face_value",
+            "when": "response == d",
+            "example": "d",
+            "overlapOk": "giving the digit named in the question instead of its value is the face-value error"
+          },
+          {
+            "id": "zero_place_skipped",
+            "when": "place == 'hundreds' && t == 0 && response == 10 * h",
+            "example": "place == 'hundreds' && t == 0 ? 10 * h : right"
+          },
+          {
+            "id": "whole_number",
+            "when": "n - right > 1 && response == n",
+            "example": "n - right > 1 ? n : right",
+            "overlapOk": "giving the whole number shown instead of one digit's value is the error"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "place": {
+            "choose": [
+              "hundreds",
+              "tens",
+              "ones"
+            ]
+          },
+          "zero": {
+            "choose": [
+              0
+            ]
+          },
+          "h": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "a": {
+            "int": [
+              1,
+              8
+            ]
+          },
+          "b": {
+            "int": [
+              1,
+              7
+            ]
+          },
+          "t0": "1 + (h + a - 1) % 9",
+          "o0": "1 + (h + a + b - 1) % 9 == h ? 1 + (h + a + b) % 9 : 1 + (h + a + b - 1) % 9",
+          "t": "zero == 1 && place != 'tens' ? 0 : t0",
+          "o": "zero == 1 && place == 'tens' ? 0 : o0",
+          "n": "100 * h + 10 * t + o",
+          "d": "place == 'hundreds' ? h : (place == 'tens' ? t : o)",
+          "right": "place == 'hundreds' ? 100 * d : (place == 'tens' ? 10 * d : d)"
+        },
+        "where": [
+          "o0 != t0"
+        ],
+        "bands": {
+          "3": {
+            "zero": {
+              "choose": [
+                1,
+                1,
+                0
+              ]
+            }
+          }
+        },
+        "rep": "base-10",
+        "prompt": "The blocks show {n}. What is the {d} worth?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "blocks",
+            "hundreds": "{h}",
+            "tens": "{t}",
+            "ones": "{o}"
+          },
+          "options": "{[d, 10 * d, 100 * d]}"
+        },
+        "answer": "str(right)",
+        "explain": "The {d} in {n} is in the {place} place. Count the {place == 'hundreds' ? 'big squares' : (place == 'tens' ? 'sticks' : 'small cubes')}: {d == 1 ? 'there is 1' : 'there are ' + d}. It is worth {right}.",
+        "misconceptions": [
+          {
+            "id": "face_value",
+            "when": "place != 'ones' && response == str(d)",
+            "example": "place != 'ones' ? str(d) : str(right)",
+            "overlapOk": "picking the digit named in the question instead of its value is the face-value error"
+          },
+          {
+            "id": "zero_place_skipped",
+            "when": "place == 'hundreds' && t == 0 && response == str(10 * d)",
+            "example": "place == 'hundreds' && t == 0 ? str(10 * d) : str(right)"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "face_value",
+      "description": "Says a digit is worth its face value whatever its place (the 4 in 482 is worth 4)",
+      "reaction": "The place tells us what a digit is worth. It's worth {answer}.",
+      "hint": "Which place is the digit in: hundreds, tens or ones?"
+    },
+    {
+      "id": "zero_place_skipped",
+      "description": "Skips a zero when naming places, so the hundreds digit is read as tens (the 5 in 503 → 50)",
+      "reaction": "The 0 is a digit too: it holds the tens place. So the answer is {answer}.",
+      "hint": "Name every place from the right, the 0 too: ones, tens, …"
+    },
+    {
+      "id": "whole_number",
+      "description": "Gives the whole number instead of one digit's value (the 6 in 365 → 365)",
+      "reaction": "That's the whole number. Just that one digit is worth {answer}.",
+      "hint": "Look at only that digit. Which place is it in?"
+    }
+  ]
+}

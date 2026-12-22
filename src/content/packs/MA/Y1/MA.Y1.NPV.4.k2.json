@@ -1,0 +1,301 @@
+{
+  "unit": "MA.Y1.NPV.4.k2",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y1 batch B",
+  "sources": [
+    "NC Y1 maths statutory text (OGL): identify and represent numbers using objects and pictorial representations including the number line, and use the language of: equal to, more than, less than (fewer), most, least",
+    "KP description MA.Y1.NPV.4.k2"
+  ],
+  "meta": {
+    "title": "Numbers from 11 to 20"
+  },
+  "intro": "Today: we find the numbers from 11 to 20.",
+  "win": "You can find the numbers to 20, {name}!",
+  "parentTip": "write 11 to 20 on paper scraps. Say a number and ask your child to find it.",
+  "episode": {
+    "id": "npv4-k2-main",
+    "title": "Ten first, then more",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 16
+          },
+          "caption": "16"
+        },
+        "seconds": 5,
+        "say": "I've got 16 {items}. Let's find the number 16."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 16,
+            "frames": 2
+          },
+          "caption": "a ten and 6 more"
+        },
+        "seconds": 5,
+        "say": "16 is a full ten and 6 more. We write a 1 for the ten, then a 6."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 10,
+            "max": 20,
+            "labelEvery": 1
+          },
+          "caption": "10 to 20"
+        },
+        "seconds": 5,
+        "say": "Here are the numbers from 10 to 20, in order."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "words",
+            "text": "sixteen"
+          }
+        },
+        "seconds": 6,
+        "say": "Sixteen. I hear six first, so I'll tap 61. Am I right, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "options": [
+              {
+                "label": "61",
+                "value": "61"
+              },
+              {
+                "label": "16",
+                "value": "16"
+              },
+              {
+                "label": "6",
+                "value": "6"
+              }
+            ]
+          },
+          "answer": "16",
+          "diagnose": [
+            {
+              "response": "61",
+              "key": "swap_tens_ones"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Sixteen is a ten and 6. The 1 for the ten comes first: 16.",
+            "swap_tens_ones": "That's what I did! But 61 is much bigger. Sixteen is a ten and 6: 16.",
+            "other": "Sixteen is a ten and 6 more, so we write 16."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 20,
+            "frames": 2
+          }
+        },
+        "seconds": 5,
+        "say": "Your turn. Two full ten frames. Tap the number that shows how many.",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "ten_frame",
+              "filled": 20,
+              "frames": 2
+            },
+            "options": [
+              {
+                "label": "2",
+                "value": "2"
+              },
+              {
+                "label": "12",
+                "value": "12"
+              },
+              {
+                "label": "20",
+                "value": "20"
+              }
+            ]
+          },
+          "answer": "20",
+          "diagnose": [
+            {
+              "response": "2",
+              "key": "drop_zero"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Two full tens make 20: a 2, then a 0.",
+            "drop_zero": "That's 2. Twenty needs a 0 after the 2: 20.",
+            "other": "Two full ten frames make 20."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv4-k2-reteach",
+    "title": "A stick of ten",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "tens": 1,
+            "ones": 3
+          },
+          "caption": "1 ten and 3 ones"
+        },
+        "seconds": 5,
+        "say": "Thirteen is 1 ten and 3 ones. The stick is the ten."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "13",
+          "sub": "1 ten, 3 ones"
+        },
+        "seconds": 5,
+        "say": "We write the 1 for the ten first, then the 3: 13."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              11,
+              20
+            ]
+          },
+          "d1": "n >= 12 && n <= 19 ? 10 * ones(n) + 1 : (n == 11 ? 1 : 2)",
+          "d2": "11 + (ones(n) + 4) % 9",
+          "Wc": "upper(slice(words(n), 0, 1)) + slice(words(n), 1)"
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                11,
+                15
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "int": [
+                13,
+                19
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "Tap the number you hear.",
+        "say": "Listen. Tap the number {n}.",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "audio",
+            "say": "{words(n)}",
+            "label": "Hear it again"
+          },
+          "options": "{[n, d1, d2]}"
+        },
+        "answer": "n",
+        "explain": "{n == 20 ? 'Twenty is 2 tens: 20' : Wc + ' is 1 ten and ' + plural(ones(n), 'one') + ': ' + n}.",
+        "misconceptions": [
+          {
+            "id": "swap_tens_ones",
+            "when": "n >= 13 && n <= 19 && response == d1",
+            "example": "n >= 13 && n <= 19 ? d1 : n"
+          }
+        ],
+        "band3Trap": "teen numbers whose ones are heard first (sixteen, 61)"
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              11,
+              20
+            ]
+          },
+          "d1": "n >= 12 && n <= 19 ? 10 * ones(n) + 1 : (n == 11 ? 1 : 2)",
+          "d2": "11 + (ones(n) + 4) % 9",
+          "Wc": "upper(slice(words(n), 0, 1)) + slice(words(n), 1)"
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                11,
+                15
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "int": [
+                13,
+                19
+              ]
+            }
+          }
+        },
+        "rep": "ten-frame",
+        "prompt": "How many counters? Tap the number.",
+        "say": "Count the counters. Tap the number that shows how many.",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "ten_frame",
+            "filled": "{n}",
+            "frames": 2
+          },
+          "options": "{[n, d1, d2]}"
+        },
+        "answer": "n",
+        "explain": "{n == 20 ? 'Twenty is 2 tens: 20' : Wc + ' is 1 ten and ' + plural(ones(n), 'one') + ': ' + n}.",
+        "misconceptions": [
+          {
+            "id": "swap_tens_ones",
+            "when": "n >= 13 && n <= 19 && response == d1",
+            "example": "n >= 13 && n <= 19 ? d1 : n"
+          }
+        ],
+        "band3Trap": "teen numbers whose ones are heard first (sixteen, 61)"
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "swap_tens_ones",
+      "description": "Writes or picks a teen number (13 to 19) with its digits swapped, because the ones are heard first (sixteen → 61)",
+      "reaction": "That number is much bigger. The 1 for the ten comes first: {answer}.",
+      "hint": "Which part is the ten? Write it first."
+    }
+  ]
+}

@@ -1,0 +1,387 @@
+{
+  "unit": "MA.Y3.NPV.2.k2",
+  "version": "0.3.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b01",
+  "sources": [
+    "NC Y3 maths statutory text (OGL): recognise the place value of each digit in a three-digit number (hundreds, tens, ones)",
+    "KP description MA.Y3.NPV.2.k2"
+  ],
+  "meta": {
+    "title": "Hundreds, tens and ones places"
+  },
+  "intro": "Today: say which digit is in the hundreds, tens or ones place.",
+  "win": "You can find the hundreds, tens and ones digits, {name}!",
+  "parentTip": "write a three-digit number, like a house number or a page number. Point to each digit and say its place: hundreds, tens, ones.",
+  "episode": {
+    "id": "npv2-k2-main",
+    "title": "Three places",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "hundreds": 3,
+            "tens": 5,
+            "ones": 2
+          },
+          "caption": "352"
+        },
+        "seconds": 6,
+        "say": "There are 352 {items} {setting}: 3 big squares of a hundred, 5 tens and 2 ones."
+      },
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "hundreds": 3,
+          "tens": 5,
+          "ones": 2,
+          "digits": true
+        },
+        "seconds": 6,
+        "say": "A three-digit number has three places: hundreds, tens and ones."
+      },
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "hundreds": 3,
+          "tens": 5,
+          "ones": 2,
+          "digits": true,
+          "highlight": "hundreds"
+        },
+        "seconds": 6,
+        "say": "Read the places from the left: the 3 is hundreds, the 5 is tens, the 2 is ones."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "746",
+          "sub": "which digit is tens?"
+        },
+        "seconds": 5,
+        "say": "In 47 the first digit is the tens. So in 746 the tens digit must be 7! Which digit is really the tens digit?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "number",
+              "n": 746
+            },
+            "options": [
+              {
+                "label": "7",
+                "value": "7"
+              },
+              {
+                "label": "4",
+                "value": "4"
+              },
+              {
+                "label": "6",
+                "value": "6"
+              }
+            ]
+          },
+          "answer": "4",
+          "diagnose": [
+            {
+              "response": "7",
+              "key": "first_digit_as_tens"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 746 has three digits, so the 7 is hundreds. The tens digit is 4.",
+            "first_digit_as_tens": "That's what I did! But 746 has three digits, so the 7 is hundreds. The tens digit is 4.",
+            "other": "From the left: 7 hundreds, 4 tens, 6 ones. The tens digit is 4."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "408",
+          "sub": "the tens digit?"
+        },
+        "seconds": 4,
+        "say": "Your turn. What digit is in the tens place of 408?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "number",
+              "n": 408
+            },
+            "maxDigits": 1
+          },
+          "answer": 0,
+          "diagnose": [
+            {
+              "response": 4,
+              "key": "first_digit_as_tens"
+            },
+            {
+              "response": 8,
+              "key": "last_digit_as_tens"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 4 hundreds, no tens, 8 ones. The 0 sits in the tens place.",
+            "first_digit_as_tens": "The 4 is in the hundreds place. The middle digit is the tens: 0.",
+            "last_digit_as_tens": "The 8 is in the ones place. The middle digit is the tens: 0.",
+            "other": "Hundreds, tens, ones: 4, 0, 8. The tens digit is 0."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv2-k2-reteach",
+    "title": "Split it into parts",
+    "beats": [
+      {
+        "scene": "PartWhole",
+        "props": {
+          "whole": 275,
+          "parts": [
+            200,
+            70,
+            5
+          ],
+          "split": true
+        },
+        "seconds": 7,
+        "say": "275 splits into 200, 70 and 5. The 2 makes 200, so it is in the hundreds place."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "header": [
+              "hundreds",
+              "tens",
+              "ones"
+            ],
+            "rows": [
+              [
+                2,
+                7,
+                5
+              ]
+            ]
+          }
+        },
+        "seconds": 6,
+        "say": "The 7 makes 70: it is in the tens place. The 5 is in the ones place."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "place": {
+            "choose": [
+              "hundreds",
+              "tens",
+              "ones"
+            ]
+          },
+          "zero": {
+            "choose": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "h": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "a": {
+            "int": [
+              1,
+              8
+            ]
+          },
+          "b": {
+            "int": [
+              1,
+              7
+            ]
+          },
+          "t0": "1 + (h + a - 1) % 9",
+          "o": "1 + (h + a + b - 1) % 9 == h ? 1 + (h + a + b) % 9 : 1 + (h + a + b - 1) % 9",
+          "t": "zero == 1 ? 0 : t0",
+          "n": "100 * h + 10 * t + o",
+          "right": "place == 'hundreds' ? h : (place == 'tens' ? t : o)"
+        },
+        "where": [
+          "o != t0"
+        ],
+        "bands": {
+          "1": {
+            "zero": {
+              "choose": [
+                0
+              ]
+            }
+          },
+          "3": {
+            "place": {
+              "choose": [
+                "tens",
+                "tens",
+                "ones",
+                "hundreds"
+              ]
+            },
+            "zero": {
+              "choose": [
+                0,
+                1
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "What digit is in the {place} place of {n}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "number",
+            "n": "{n}"
+          },
+          "maxDigits": 1
+        },
+        "answer": "right",
+        "explain": "{n} has {plural(h, 'hundred')}, {t == 0 ? 'no tens' : plural(t, 'ten')} and {plural(o, 'one')}. The {place} digit is {right}.",
+        "misconceptions": [
+          {
+            "id": "first_digit_as_tens",
+            "when": "place == 'tens' && abs(h - t) > 1 && response == h",
+            "example": "place == 'tens' && abs(h - t) > 1 ? h : right"
+          },
+          {
+            "id": "last_digit_as_tens",
+            "when": "place == 'tens' && abs(o - t) > 1 && response == o",
+            "example": "place == 'tens' && abs(o - t) > 1 ? o : right"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "place": {
+            "choose": [
+              "hundreds",
+              "tens",
+              "ones"
+            ]
+          },
+          "h": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "a": {
+            "int": [
+              1,
+              8
+            ]
+          },
+          "b": {
+            "int": [
+              1,
+              7
+            ]
+          },
+          "t": "1 + (h + a - 1) % 9",
+          "o0": "1 + (h + a + b - 1) % 9 == h ? 1 + (h + a + b) % 9 : 1 + (h + a + b - 1) % 9",
+          "kind": {
+            "choose": [
+              "plain"
+            ]
+          },
+          "o": "kind == 'zero' ? 0 : o0",
+          "n": "100 * h + 10 * t + o",
+          "d": "place == 'hundreds' ? h : (place == 'tens' ? t : o)"
+        },
+        "where": [
+          "o0 != t"
+        ],
+        "bands": {
+          "3": {
+            "kind": {
+              "choose": [
+                "zero",
+                "plain"
+              ]
+            }
+          }
+        },
+        "rep": "place-value-chart",
+        "prompt": "Which place is the {d} in?",
+        "say": "Look at {n} on the chart. Which place is the {d} in?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "chart",
+            "hundreds": "{h}",
+            "tens": "{t}",
+            "ones": "{o}",
+            "digits": true
+          },
+          "options": [
+            {
+              "label": "hundreds",
+              "value": "hundreds"
+            },
+            {
+              "label": "tens",
+              "value": "tens"
+            },
+            {
+              "label": "ones",
+              "value": "ones"
+            }
+          ]
+        },
+        "shuffle": false,
+        "answer": "place",
+        "answerText": "the {place} place",
+        "explain": "In {n}, the {d} is in the {place} place.",
+        "misconceptions": [
+          {
+            "id": "first_digit_as_tens",
+            "when": "place == 'hundreds' && response == 'tens'",
+            "example": "place == 'hundreds' ? 'tens' : place"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "first_digit_as_tens",
+      "description": "Takes the first digit of a three-digit number as the tens digit, as in two-digit numbers (says the tens digit of 746 is 7)",
+      "reaction": "A three-digit number starts with hundreds, then tens, then ones. It's {answer}.",
+      "hint": "How many digits does the number have? Name the places from the left."
+    },
+    {
+      "id": "last_digit_as_tens",
+      "description": "Takes the last digit as the tens digit, counting places from the wrong end (says the tens digit of 408 is 8)",
+      "reaction": "The last digit is the ones. The tens digit is in the middle. It's {answer}.",
+      "hint": "Which digit is in the middle?"
+    }
+  ]
+}

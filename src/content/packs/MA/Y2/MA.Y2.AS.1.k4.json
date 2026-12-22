@@ -1,0 +1,190 @@
+{
+  "unit": "MA.Y2.AS.1.k4",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch B; review-lint clean-up 2026-12-15",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): solve problems with addition and subtraction, applying their increasing knowledge of mental and written methods",
+    "KP description MA.Y2.AS.1.k4"
+  ],
+  "meta": { "title": "Start with the bigger number" },
+  "intro": "Today: add by starting with the bigger number and counting on.",
+  "win": "You can add by starting at the bigger number and counting on, {name}!",
+  "parentTip": "roll two dice. Say the bigger number out loud, then count on the smaller one with your fingers.",
+  "episode": {
+    "id": "as1-k4-main",
+    "title": "Fewer jumps",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "row", "items": [{ "kind": "objects", "count": 2 }, { "kind": "objects", "count": 9 }] }, "caption": "2 and 9" },
+        "seconds": 5,
+        "say": "I have 2 {items} and you have 9. How many altogether?"
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": { "min": 0, "max": 20, "start": 2, "jumps": [1, 1, 1, 1, 1, 1, 1, 1, 1], "labelEvery": 2 },
+        "seconds": 8,
+        "say": "Start at 2 and count on 9? That's 9 jumps to keep track of. Phew!"
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": { "min": 0, "max": 20, "start": 9, "jumps": [1, 1], "labelEvery": 2 },
+        "seconds": 5,
+        "say": "Start at 9 instead. Count on 2: 10, 11. Only 2 jumps, and we still land on 11."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "9 + 2 = 11", "sub": "bigger number first, count on the smaller" },
+        "seconds": 5,
+        "say": "We can add in any order. So start with the bigger number and count on the smaller one."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "3 + 14" },
+        "seconds": 5,
+        "say": "3 + 14. I'll start at 3, because it comes first. Which number is best to start from, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": { "kind": "equation", "parts": [3, "+", 14] },
+            "options": [
+              { "label": "start at 3", "value": "3" },
+              { "label": "start at 14", "value": "14" }
+            ]
+          },
+          "answer": "14",
+          "diagnose": [{ "response": "3", "key": "started_with_smaller" }],
+          "react": {
+            "correct": "Yes! Start at 14 and count on just 3: 15, 16, 17. So 3 + 14 = 17.",
+            "started_with_smaller": "That's what I said! But then we'd count on 14. Start at 14 and count on 3: 15, 16, 17.",
+            "other": "Start at the bigger number, 14, and count on 3: 15, 16, 17."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "5 + 13 = ?" },
+        "seconds": 4,
+        "say": "Your turn. 5 + 13. Start with the bigger number.",
+        "yourTurn": {
+          "widget": { "type": "number-entry", "show": { "kind": "equation", "parts": [5, "+", 13, "=", null] } },
+          "answer": 18,
+          "diagnose": [
+            { "response": 17, "key": "off_by_one" },
+            { "response": 8, "key": "subtracted" }
+          ],
+          "react": {
+            "correct": "Yes! 13, then 14, 15, 16, 17, 18. 5 + 13 = 18.",
+            "off_by_one": "Nearly. Say 13 in your head, then count on 5 new numbers: 14, 15, 16, 17, 18.",
+            "subtracted": "8 is the gap between 5 and 13. We're adding: 13 and 5 more is 18.",
+            "other": "Start at 13 and count on 5: 14, 15, 16, 17, 18. It's 18."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as1-k4-reteach",
+    "title": "Keep the big pile in your head",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "row", "items": [{ "kind": "blocks", "tens": 1, "ones": 2 }, { "kind": "blocks", "tens": 0, "ones": 2 }] }, "caption": "12 and 2" },
+        "seconds": 6,
+        "say": "12 is a ten and 2 ones. Don't count them one by one. Just say 12. Then count on the 2 cubes: 13, 14."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "12 + 2 = 14", "sub": "say the big one, count the small one" },
+        "seconds": 5,
+        "say": "12 and 2 more is 14. It works for 2 + 12 too: start at 12."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": { "s": { "int": [1, 5] }, "L": { "int": [6, 17] }, "first": { "choose": [0, 1] }, "a": "first == 0 ? s : L", "b": "first == 0 ? L : s" },
+        "bands": { "1": { "s": { "int": [1, 3] }, "L": { "int": [5, 10] } }, "3": { "s": { "int": [3, 6] }, "L": { "int": [11, 16] }, "first": 0 } },
+        "band3Trap": { "reason": "the smaller number always comes first, so the child has to choose to start from the second number", "when": "first == 0" },
+        "where": ["s + L <= 20", "s < L"],
+        "rep": "symbols",
+        "prompt": "{a} + {b} = ?",
+        "say": "What is {a} add {b}? Start with the bigger number.",
+        "widget": { "type": "number-entry", "show": { "kind": "equation", "parts": ["{a}", "+", "{b}", "=", null] } },
+        "answer": "s + L",
+        "explain": "Start at {L} and count on {s}: {L + s}. So {a} + {b} = {s + L}.",
+        "misconceptions": [
+          { "id": "off_by_one", "when": "response == s + L - 1", "example": "s + L - 1", "overlapOk": "counting the start number again is the misconception (the fencepost); one direction only" },
+          { "id": "subtracted", "when": "L != 2 * s && response == L - s", "example": "L != 2 * s ? L - s : s + L" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": { "s": { "int": [1, 5] }, "L": { "int": [6, 17] }, "first": { "choose": [0, 1] }, "a": "first == 0 ? s : L", "b": "first == 0 ? L : s" },
+        "bands": { "1": { "s": { "int": [1, 3] }, "L": { "int": [5, 10] } }, "3": { "s": { "int": [3, 6] }, "L": { "int": [11, 16] }, "first": 0 } },
+        "band3Trap": { "reason": "the smaller number always comes first, so the child has to choose to start from the second number", "when": "first == 0" },
+        "where": ["s + L <= 20", "s < L"],
+        "rep": "number-line",
+        "prompt": "Where does {a} + {b} land?",
+        "say": "Start at the bigger number and count on. Where does {a} + {b} land?",
+        "widget": { "type": "number-line-place", "show": { "kind": "equation", "parts": ["{a}", "+", "{b}", "=", null] }, "min": 0, "max": 20, "labelEvery": 2 },
+        "answer": "s + L",
+        "explain": "Start at {L}, then {plural(s, 'jump')} on: we land on {s + L}.",
+        "misconceptions": [
+          { "id": "off_by_one", "when": "response == s + L - 1", "example": "s + L - 1", "overlapOk": "counting the start number again is the misconception (the fencepost); one direction only" },
+          { "id": "subtracted", "when": "L != 2 * s && response == L - s", "example": "L != 2 * s ? L - s : s + L" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": { "s": { "int": [1, 6] }, "L": { "int": [8, 17] }, "first": { "choose": [0, 1] }, "a": "first == 0 ? s : L", "b": "first == 0 ? L : s" },
+        "bands": { "3": { "s": { "int": [3, 6] }, "L": { "int": [11, 17] }, "first": 0 } },
+        "band3Trap": { "reason": "the smaller number always comes first, so starting from the first number is the long way", "when": "first == 0", "rules": ["started_with_smaller"] },
+        "where": ["s + L <= 20"],
+        "rep": "symbols",
+        "prompt": "{a} + {b}: which number is best to start from?",
+        "say": "{a} add {b}. Which number is best to start from?",
+        "widget": {
+          "type": "single-choice",
+          "show": { "kind": "equation", "parts": ["{a}", "+", "{b}"] },
+          "options": [
+            { "label": "start at {a}", "value": "{a}" },
+            { "label": "start at {b}", "value": "{b}" }
+          ]
+        },
+        "answer": "L",
+        "isRight": "option == max(a, b)",
+        "answerText": "start at {L}",
+        "explain": "Start at the bigger number, {L}, and count on just {s}.",
+        "misconceptions": [{ "id": "started_with_smaller", "when": "response == s", "example": "s", "overlapOk": "picking the smaller number shown is the misconception" }]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "started_with_smaller",
+      "description": "Always counts on from the first number, even when it is the smaller one (3 + 14: counts on 14 from 3)",
+      "reaction": "That works, but it's a lot of counting. Start at the bigger number: {answer}.",
+      "hint": "Which number is bigger? Start there."
+    },
+    {
+      "id": "off_by_one",
+      "description": "Says the starting number again as the first count (13 + 5: says 13, 14, 15, 16, 17)",
+      "reaction": "The start isn't counted again. First count is the next number. It's {answer}.",
+      "hint": "Say the bigger number in your head. What's the next number?"
+    },
+    {
+      "id": "subtracted",
+      "description": "Finds the difference instead of the total (5 + 13 → 8)",
+      "reaction": "That's the gap between the numbers. Adding makes more: {answer}.",
+      "hint": "Should the answer be bigger than both numbers?"
+    }
+  ]
+}

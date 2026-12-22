@@ -1,0 +1,478 @@
+{
+  "unit": "MA.Y2.AS.3c.k3",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch D; review-lint clean-up 2026-12-15",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): add and subtract numbers using concrete objects, pictorial representations, and mentally, including: two two-digit numbers",
+    "KP description MA.Y2.AS.3c.k3"
+  ],
+  "meta": {
+    "title": "Take away two-digit numbers"
+  },
+  "intro": "Today: take away a two-digit number, ones from ones and tens from tens.",
+  "win": "Ones from ones, tens from tens. You can take away two-digit numbers, {name}!",
+  "parentTip": "make 68p with 10p and 1p coins. Pay 25p: two 10p coins and five 1p coins. What's left?",
+  "episode": {
+    "id": "as3c-k3-main",
+    "title": "Column by column",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "tens": 6,
+            "ones": 8
+          },
+          "caption": "68"
+        },
+        "seconds": 5,
+        "say": "There are 68 {items}. 25 roll away."
+      },
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "tens": 4,
+          "ones": 3,
+          "digits": true
+        },
+        "seconds": 7,
+        "say": "Ones first: 8 take away 5 is 3. Then tens: 6 tens take away 2 tens is 4 tens. 43."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "68 − 25 = 43",
+          "sub": "ones from ones, tens from tens"
+        },
+        "seconds": 4,
+        "say": "68 take away 25 is 43."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "79 − 34 = ?"
+        },
+        "seconds": 5,
+        "say": "79 take away 34. 7 tens take away 3 tens is 4 tens. So it's 49! What is 79 take away 34, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                79,
+                "−",
+                34,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 45,
+          "diagnose": [
+            {
+              "response": 49,
+              "key": "tens_only"
+            }
+          ],
+          "react": {
+            "correct": "Yes! I forgot the ones. 9 take away 4 is 5. 4 tens and 5 ones: 45.",
+            "tens_only": "That's what I did! The tens are done, but take the 4 ones too: 45.",
+            "other": "Ones: 9 take away 4 is 5. Tens: 7 take away 3 is 4. So 45."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "87 − 52"
+        },
+        "seconds": 4,
+        "say": "Your turn. Here is 87 on the mat. Take 52 away.",
+        "yourTurn": {
+          "widget": {
+            "type": "base-10-build",
+            "start": 87,
+            "only": "remove",
+            "target": 35
+          },
+          "answer": 35,
+          "diagnose": [
+            {
+              "response": 37,
+              "key": "tens_only"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 7 take away 2 is 5. 8 tens take away 5 tens is 3 tens. 35.",
+            "tens_only": "You took the tens. Take the 2 ones as well: 35.",
+            "other": "Ones: 7 take away 2 is 5. Tens: 8 take away 5 is 3. 35."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as3c-k3-reteach",
+    "title": "Hop back",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 40,
+          "max": 70,
+          "start": 68,
+          "jumps": [
+            -10,
+            -10,
+            -5
+          ],
+          "labelEvery": 5
+        },
+        "seconds": 8,
+        "say": "68 take away 25. Hop back 2 tens: 58, 48. Then back 5: 43."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "68 − 25 = 43",
+          "sub": "back the tens, then the ones"
+        },
+        "seconds": 4,
+        "say": "Same answer as the blocks: 43."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "ta": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "oa": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "f": {
+            "int": [
+              0,
+              2519
+            ]
+          },
+          "g": {
+            "int": [
+              0,
+              2519
+            ]
+          },
+          "kind": {
+            "choose": [
+              "sameones",
+              "sametens",
+              "any"
+            ]
+          },
+          "oa3": "kind == 'sametens' ? 2 + f % 8 : oa",
+          "ob3": "kind == 'sameones' ? oa3 : (kind == 'sametens' ? 1 + g % (oa3 - 1) : 1 + g % oa3)",
+          "tb3": "kind == 'sametens' ? ta : 1 + f % (ta - 1)",
+          "a": {
+            "int": [
+              21,
+              99
+            ]
+          },
+          "b": {
+            "int": [
+              11,
+              88
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "a": {
+              "int": [
+                21,
+                59
+              ]
+            }
+          },
+          "3": {
+            "a": "ta * 10 + oa3",
+            "b": "tb3 * 10 + ob3"
+          }
+        },
+        "where": [
+          "ones(b) >= 1",
+          "ones(b) <= ones(a)",
+          "tens(b) <= tens(a)",
+          "b < a"
+        ],
+        "rep": "symbols",
+        "prompt": "{a} − {b} = ?",
+        "say": "What is {a} take away {b}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "equation",
+            "parts": [
+              "{a}",
+              "−",
+              "{b}",
+              "=",
+              null
+            ]
+          }
+        },
+        "answer": "a - b",
+        "explain": "Ones: {ones(a)} take away {ones(b)} is {ones(a) - ones(b)}. Tens: {tens(a)} take away {tens(b)} is {tens(a) - tens(b)}. So {a - b}.",
+        "misconceptions": [
+          {
+            "id": "tens_only",
+            "when": "(ones(b) >= 2 && !has([a, b], a - 10 * tens(b))) && response == a - 10 * tens(b)",
+            "example": "(ones(b) >= 2 && !has([a, b], a - 10 * tens(b))) ? a - 10 * tens(b) : answer"
+          },
+          {
+            "id": "added",
+            "when": "response == a + b",
+            "example": "a + b"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the same ones (57 − 27 leaves no ones) or the same tens (48 − 43 leaves no tens)",
+          "when": "ones(a) == ones(b) || tens(a) == tens(b)"
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "ta": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "oa": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "f": {
+            "int": [
+              0,
+              2519
+            ]
+          },
+          "g": {
+            "int": [
+              0,
+              2519
+            ]
+          },
+          "kind": {
+            "choose": [
+              "sameones",
+              "sametens",
+              "any"
+            ]
+          },
+          "oa3": "kind == 'sametens' ? 2 + f % 8 : oa",
+          "ob3": "kind == 'sameones' ? oa3 : (kind == 'sametens' ? 1 + g % (oa3 - 1) : 1 + g % oa3)",
+          "tb3": "kind == 'sametens' ? ta : 1 + f % (ta - 1)",
+          "a": {
+            "int": [
+              21,
+              99
+            ]
+          },
+          "b": {
+            "int": [
+              11,
+              88
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "a": {
+              "int": [
+                21,
+                59
+              ]
+            }
+          },
+          "3": {
+            "a": "ta * 10 + oa3",
+            "b": "tb3 * 10 + ob3"
+          }
+        },
+        "where": [
+          "ones(b) >= 1",
+          "ones(b) <= ones(a)",
+          "tens(b) <= tens(a)",
+          "b < a"
+        ],
+        "rep": "base-10",
+        "prompt": "{a} − {b} = ?",
+        "say": "This is {a}. Take away {b}. How many are left?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "blocks",
+                "tens": "{tens(a)}",
+                "ones": "{ones(a)}"
+              }
+            ]
+          }
+        },
+        "answer": "a - b",
+        "explain": "Take {plural(ones(b), 'one')} and {plural(tens(b), 'ten')} away. {a - b} is left.",
+        "misconceptions": [
+          {
+            "id": "tens_only",
+            "when": "(ones(b) >= 2 && !has([a, b, tens(a), ones(a)], a - 10 * tens(b))) && response == a - 10 * tens(b)",
+            "example": "(ones(b) >= 2 && !has([a, b, tens(a), ones(a)], a - 10 * tens(b))) ? a - 10 * tens(b) : answer"
+          },
+          {
+            "id": "added",
+            "when": "response == a + b",
+            "example": "a + b"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the same ones (57 − 27 leaves no ones) or the same tens (48 − 43 leaves no tens)",
+          "when": "ones(a) == ones(b) || tens(a) == tens(b)"
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "ta": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "oa": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "f": {
+            "int": [
+              0,
+              2519
+            ]
+          },
+          "g": {
+            "int": [
+              0,
+              2519
+            ]
+          },
+          "kind": {
+            "choose": [
+              "sameones",
+              "sametens",
+              "any"
+            ]
+          },
+          "oa3": "kind == 'sametens' ? 2 + f % 8 : oa",
+          "ob3": "kind == 'sameones' ? oa3 : (kind == 'sametens' ? 1 + g % (oa3 - 1) : 1 + g % oa3)",
+          "tb3": "kind == 'sametens' ? ta : 1 + f % (ta - 1)",
+          "a": {
+            "int": [
+              21,
+              99
+            ]
+          },
+          "b": {
+            "int": [
+              11,
+              88
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "a": {
+              "int": [
+                21,
+                59
+              ]
+            }
+          },
+          "3": {
+            "a": "ta * 10 + oa3",
+            "b": "tb3 * 10 + ob3"
+          }
+        },
+        "where": [
+          "ones(b) >= 1",
+          "ones(b) <= ones(a)",
+          "tens(b) <= tens(a)",
+          "b < a"
+        ],
+        "rep": "base-10",
+        "prompt": "{a} is on the mat. Take away {b}.",
+        "say": "Here is {a}. Take away {b} with the blocks.",
+        "widget": {
+          "type": "base-10-build",
+          "start": "{a}",
+          "only": "remove",
+          "target": "{a - b}"
+        },
+        "answer": "a - b",
+        "explain": "Ones: {ones(a)} take away {ones(b)}. Tens: {tens(a)} take away {tens(b)}. {a - b} is left.",
+        "misconceptions": [
+          {
+            "id": "tens_only",
+            "when": "(ones(b) >= 2 && !has([a, b], a - 10 * tens(b))) && response == a - 10 * tens(b)",
+            "example": "(ones(b) >= 2 && !has([a, b], a - 10 * tens(b))) ? a - 10 * tens(b) : answer"
+          },
+          {
+            "id": "added",
+            "when": "response == a + b",
+            "example": "a + b"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the same ones (57 − 27 leaves no ones) or the same tens (48 − 43 leaves no tens)",
+          "when": "ones(a) == ones(b) || tens(a) == tens(b)"
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "tens_only",
+      "description": "Takes away the tens and forgets the ones of the second number (79 − 34 → 49)",
+      "reaction": "The tens are done, but the ones were missed. It's {answer}.",
+      "hint": "You did the tens. What about the ones?"
+    },
+    {
+      "id": "added",
+      "description": "Adds when the question is take away (68 − 25 → 93)",
+      "reaction": "This one takes away, so the answer gets smaller. It's {answer}.",
+      "hint": "Look at the question. Is it add or take away?"
+    }
+  ]
+}

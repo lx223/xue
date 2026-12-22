@@ -1,0 +1,419 @@
+{
+  "unit": "MA.Y5.MD.3.k2",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y5 batch b03",
+  "sources": [
+    "NC Y5 maths statutory text (OGL): establish whether a number up to 100 is prime and recall prime numbers up to 19",
+    "KP description MA.Y5.MD.3.k2"
+  ],
+  "meta": {
+    "title": "Is it prime? Test it"
+  },
+  "intro": "Today: test whether a number up to 100 is prime by trying 2, 3, 5 and 7.",
+  "win": "You can test any number up to 100 to see if it's prime, {name}!",
+  "parentTip": "pick a house number under 100 on a walk. Test it together with 2, 3, 5 and 7. Is it prime?",
+  "episode": {
+    "id": "y5-md3-k2-main",
+    "title": "Test with 2, 3, 5 and 7",
+    "beats": [
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "Is 91 prime?"
+        },
+        "seconds": 6,
+        "say": "91 is odd, and it doesn't end in 5. Is it prime? Let's test it properly."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "header": [
+              "÷ 2",
+              "÷ 3",
+              "÷ 5",
+              "÷ 7"
+            ],
+            "rows": [
+              [
+                "no",
+                "no",
+                "no",
+                "yes"
+              ]
+            ]
+          },
+          "caption": "7 × 13 = 91"
+        },
+        "seconds": 7,
+        "say": "Try 2, 3, 5 and 7. 7 goes into 91 exactly 13 times. So 91 is not prime."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "test 2, 3, 5, 7",
+          "sub": "enough for numbers up to 100"
+        },
+        "seconds": 7,
+        "say": "For numbers up to 100, test 2, 3, 5 and 7. If none of them divides it, it is prime."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "Is 87 prime?"
+        },
+        "seconds": 6,
+        "say": "87 is odd and it isn't in the 5s. So 87 must be prime! True or false, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "true-false",
+            "statement": "87 is a prime number"
+          },
+          "answer": "false",
+          "diagnose": [
+            {
+              "response": "true",
+              "key": "odd_means_prime"
+            }
+          ],
+          "react": {
+            "correct": "Yes, it's false! 8 + 7 = 15, so 87 divides by 3: 3 × 29 = 87.",
+            "odd_means_prime": "That's what I said! But test 3: 8 + 7 = 15, so 87 = 3 × 29. Not prime.",
+            "other": "Test 3: the digits add to 15, which is in the 3s. 87 = 3 × 29, so it isn't prime."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "Which is prime?"
+        },
+        "seconds": 6,
+        "say": "Your turn. Test each one with 2, 3, 5 and 7. Which number is prime?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "none"
+            },
+            "options": [
+              {
+                "label": "51",
+                "value": "51"
+              },
+              {
+                "label": "57",
+                "value": "57"
+              },
+              {
+                "label": "59",
+                "value": "59"
+              },
+              {
+                "label": "77",
+                "value": "77"
+              }
+            ]
+          },
+          "answer": "59",
+          "diagnose": [
+            {
+              "response": "51",
+              "key": "odd_means_prime"
+            },
+            {
+              "response": "57",
+              "key": "odd_means_prime"
+            },
+            {
+              "response": "77",
+              "key": "odd_means_prime"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 2, 3, 5 and 7 don't go into 59, so it is prime.",
+            "odd_means_prime": "That one has a factor: 51 = 3 × 17, 57 = 3 × 19, 77 = 7 × 11. 59 has none.",
+            "other": "51 = 3 × 17, 57 = 3 × 19 and 77 = 7 × 11. Nothing divides 59, so 59 is prime."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "y5-md3-k2-reteach",
+    "title": "Rows of 7",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "array",
+            "rows": 7,
+            "cols": 7
+          },
+          "caption": "49 = 7 rows of 7"
+        },
+        "seconds": 6,
+        "say": "49 looks prime, but it makes 7 rows of 7. So 49 is composite."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "array",
+            "rows": 7,
+            "cols": 11
+          },
+          "caption": "77 = 7 rows of 11"
+        },
+        "seconds": 6,
+        "say": "77 makes 7 rows of 11. If 7 rows work, the number isn't prime."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "PL": "band == 1 ? primes(11, 47) : primes(23, 97)",
+          "WL": "band == 1 ? filter(range(10, 50), !isPrime(it)) : (band == 2 ? [21, 27, 33, 39, 49, 51, 57, 63, 69, 77, 81, 87, 91, 93, 99] : [49, 51, 57, 77, 87, 91, 93])",
+          "k": {
+            "int": [
+              0,
+              60
+            ]
+          },
+          "i0": {
+            "int": [
+              0,
+              60
+            ]
+          },
+          "i1": {
+            "int": [
+              0,
+              60
+            ]
+          },
+          "i2": {
+            "int": [
+              0,
+              60
+            ]
+          },
+          "pos": {
+            "int": [
+              0,
+              3
+            ]
+          },
+          "x": "at(PL, k % len(PL))",
+          "W": "[at(WL, i0 % len(WL)), at(WL, i1 % len(WL)), at(WL, i2 % len(WL))]",
+          "OV": "map(insertAt(W, pos, x), str(it))",
+          "OC": "filter(W, it % 2 == 1)"
+        },
+        "where": [
+          "len(unique(W)) == 3"
+        ],
+        "rep": "symbols",
+        "prompt": "Which of these numbers is prime?",
+        "say": "Test each number with 2, 3, 5 and 7. Which one is prime?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "none"
+          },
+          "options": "{OV}"
+        },
+        "answer": "str(x)",
+        "answerText": "{x}",
+        "explain": "None of 2, 3, 5 and 7 divides {x}, so it is prime. Each of the others divides by one of them.",
+        "isRight": "isPrime(option)",
+        "shuffle": false,
+        "misconceptions": [
+          {
+            "id": "odd_means_prime",
+            "when": "num(response) % 2 == 1 && !isPrime(num(response))",
+            "example": "len(OC) > 0 ? str(OC[0]) : answer"
+          }
+        ],
+        "band3Trap": {
+          "reason": "every wrong number is odd and not in the 5s: multiples of 7 (49, 77, 91) or of 3 (51, 57, 87)",
+          "when": "len(OC) == 3",
+          "rules": [
+            "odd_means_prime"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "PL": "band == 1 ? primes(11, 50) : primes(20, 97)",
+          "WL": "band == 1 ? filter(range(20, 50), !isPrime(it)) : (band == 2 ? [21, 27, 33, 39, 49, 51, 57, 63, 69, 77, 81, 87, 91, 93, 99] : [49, 51, 57, 77, 87, 91, 93])",
+          "c0": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "k0": {
+            "int": [
+              0,
+              60
+            ]
+          },
+          "x0": "c0 == 1 ? at(PL, k0 % len(PL)) : at(WL, k0 % len(WL))",
+          "c1": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "k1": {
+            "int": [
+              0,
+              60
+            ]
+          },
+          "x1": "c1 == 1 ? at(PL, k1 % len(PL)) : at(WL, k1 % len(WL))",
+          "c2": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "k2": {
+            "int": [
+              0,
+              60
+            ]
+          },
+          "x2": "c2 == 1 ? at(PL, k2 % len(PL)) : at(WL, k2 % len(WL))",
+          "c3": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "k3": {
+            "int": [
+              0,
+              60
+            ]
+          },
+          "x3": "c3 == 1 ? at(PL, k3 % len(PL)) : at(WL, k3 % len(WL))",
+          "c4": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "k4": {
+            "int": [
+              0,
+              60
+            ]
+          },
+          "x4": "c4 == 1 ? at(PL, k4 % len(PL)) : at(WL, k4 % len(WL))",
+          "XS": "[x0, x1, x2, x3, x4]",
+          "PS": "filter(XS, isPrime(it))",
+          "CS": "filter(XS, !isPrime(it))"
+        },
+        "where": [
+          "c0 + c1 + c2 + c3 + c4 >= 1 && c0 + c1 + c2 + c3 + c4 <= 4",
+          "len(unique(XS)) == 5"
+        ],
+        "rep": "symbols",
+        "prompt": "Sort the numbers: prime or not prime?",
+        "say": "Test each number with 2, 3, 5 and 7. Then sort it.",
+        "widget": {
+          "type": "drag-sort",
+          "show": {
+            "kind": "none"
+          },
+          "items": "{map(XS, {label: str(it), value: str(it)})}",
+          "buckets": [
+            {
+              "label": "prime",
+              "value": "prime"
+            },
+            {
+              "label": "not prime",
+              "value": "not"
+            }
+          ]
+        },
+        "answer": "map(XS, [str(it), isPrime(it) ? 'prime' : 'not'])",
+        "answerText": "{(len(PS) == 1 ? str(PS[0]) : join(slice(PS, 0, -1), ', ') + ' and ' + str(PS[-1]))} prime",
+        "explain": "{(len(CS) == 1 ? str(CS[0]) : join(slice(CS, 0, -1), ', ') + ' and ' + str(CS[-1]))} {len(CS) == 1 ? 'divides' : 'each divide'} by 2, 3, 5 or 7. Nothing divides {(len(PS) == 1 ? str(PS[0]) : join(slice(PS, 0, -1), ', ') + ' and ' + str(PS[-1]))}.",
+        "band3Trap": {
+          "reason": "the numbers that aren't prime are odd and not in the 5s (49, 51, 77, 91)",
+          "when": "len(CS) >= 1"
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "CL": "band == 1 ? [22, 34, 46, 58, 25, 35, 55, 65, 85, 95, 21, 27, 33, 39] : (band == 2 ? [21, 27, 33, 39, 49, 51, 57, 63, 69, 77, 81, 87, 91, 93, 99, 25, 35, 55, 65, 85, 95] : [49, 77, 91, 51, 57, 87, 93])",
+          "k": {
+            "int": [
+              0,
+              60
+            ]
+          },
+          "n": "at(CL, k % len(CL))",
+          "sp": "at(filter([2, 3, 5, 7], n % it == 0), 0)"
+        },
+        "rep": "table",
+        "prompt": "{n} is not prime. Find a factor of {n} that isn't 1 or {n}.",
+        "say": "{n} is not prime. Test 2, 3, 5 and 7. Type a factor of {n} that isn't 1 or {n}.",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "table",
+            "header": [
+              "÷ 2",
+              "÷ 3",
+              "÷ 5",
+              "÷ 7"
+            ],
+            "rows": [
+              [
+                "?",
+                "?",
+                "?",
+                "?"
+              ]
+            ]
+          }
+        },
+        "answer": "sp",
+        "check": {
+          "kind": "rule",
+          "when": "{n} % response == 0 && response > 1 && response < {n}"
+        },
+        "answerText": "{sp} works: {n} = {sp} × {n / sp}",
+        "explain": "{sp} goes into {n} exactly: {n} = {sp} × {n / sp}. So {n} has more than 2 factors.",
+        "band3Trap": {
+          "reason": "odd numbers not in the 5s, whose smallest factor is 3 or 7",
+          "when": "sp == 3 || sp == 7"
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "odd_means_prime",
+      "description": "Thinks an odd number is prime without testing it (calls 51, 87 or 91 prime)",
+      "reaction": "Odd numbers can still have factors: test 3 and 7. {answer}.",
+      "hint": "Add the digits to test 3. Then try 7."
+    }
+  ]
+}

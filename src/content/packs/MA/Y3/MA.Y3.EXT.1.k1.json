@@ -1,0 +1,409 @@
+{
+  "unit": "MA.Y3.EXT.1.k1",
+  "version": "0.3.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b05",
+  "sources": [
+    "NC Y4 maths statutory text (OGL), used as a Y3 extension: recall multiplication and division facts for multiplication tables up to 12 × 12 (here the 6, 7 and 9 tables, facts to 10 × 10)",
+    "KP description MA.Y3.EXT.1.k1"
+  ],
+  "meta": {
+    "title": "The 6, 7 and 9 tables"
+  },
+  "intro": "Today: the 6, 7 and 9 times tables, using facts you already know.",
+  "win": "You built the 6s, 7s and 9s from facts you know, {name}!",
+  "parentTip": "count fingers in 9s: 10 fingers each time, then fold one down. 3 nines: 30 take away 3 is 27.",
+  "episode": {
+    "id": "ext1-k1-main",
+    "title": "Build from facts you know",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 63,
+            "groups": 7
+          },
+          "caption": "7 boxes of 9"
+        },
+        "seconds": 5,
+        "say": "7 boxes with 9 {items} in each. How many altogether?"
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "array",
+            "rows": 7,
+            "cols": 10
+          },
+          "caption": "7 rows of 10"
+        },
+        "seconds": 5,
+        "say": "Pretend each box held 10. 7 rows of 10 is 70."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "array",
+            "rows": 7,
+            "cols": 9
+          },
+          "caption": "take 1 from each row"
+        },
+        "seconds": 7,
+        "say": "But each row has 1 too many. Take 7 away: 70 take away 7 is 63. So 7 times 9 is 63."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "6 × 9 = ?"
+        },
+        "seconds": 5,
+        "say": "6 times 9. 6 tens are 60, so 6 times 9 is 60! What is 6 times 9 really, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                6,
+                "×",
+                9,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 54,
+          "diagnose": [
+            {
+              "response": 60,
+              "key": "times_ten_for_nine"
+            },
+            {
+              "response": 15,
+              "key": "added_factors"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 6 tens are 60, then take 6 away: 54.",
+            "times_ten_for_nine": "That's what I did! 60 is 6 tens. 9 is one less than 10, so take 6 away: 54.",
+            "added_factors": "That's 6 add 9. Use the 10s: 60, then take 6 away. 54.",
+            "other": "6 tens are 60. Take away 6, one from each ten: 54."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "7 × 6 = ?"
+        },
+        "seconds": 6,
+        "say": "Your turn. 7 times 3 is 21. 6 is double 3, so double it. What is 7 times 6?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                7,
+                "×",
+                6,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 42,
+          "diagnose": [
+            {
+              "response": 21,
+              "key": "forgot_to_double"
+            },
+            {
+              "response": 13,
+              "key": "added_factors"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Double 21 is 42, so 7 × 6 = 42.",
+            "forgot_to_double": "21 is 7 threes. Double it for 7 sixes: 42.",
+            "added_factors": "That's 7 add 6. 7 threes are 21, and double 21 is 42.",
+            "other": "7 times 3 is 21. Double 21 is 42, so 7 × 6 = 42."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "ext1-k1-reteach",
+    "title": "Jumps of six",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 30,
+          "start": 0,
+          "jumps": [
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "labelEvery": 6
+        },
+        "seconds": 6,
+        "say": "5 jumps of 6 land on 30. So 5 times 6 is 30."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "5 × 6 = 30",
+          "sub": "5 × 3 = 15, double 15"
+        },
+        "seconds": 5,
+        "say": "Check it with the 3s. 5 times 3 is 15, and double 15 is 30."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": {
+            "choose": [
+              6,
+              7,
+              9
+            ]
+          },
+          "lo": 1,
+          "hi": 10,
+          "r": {
+            "int": [
+              0,
+              9999
+            ]
+          },
+          "top": "t == 10 ? min(hi, 10) : hi",
+          "k": "lo + r % (top - lo + 1)",
+          "p": "k * t",
+          "flip": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "a": "flip == 1 ? t : k",
+          "b": "flip == 1 ? k : t",
+          "op": "'x'",
+          "first": "op == 'x' ? a : p",
+          "second": "op == 'x' ? b : t",
+          "sign": "op == 'x' ? '×' : '÷'",
+          "word": "op == 'x' ? 'times' : 'divided by'",
+          "ans": "op == 'x' ? p : k"
+        },
+        "bands": {
+          "1": {
+            "hi": 5
+          },
+          "3": {
+            "lo": 6
+          }
+        },
+        "rep": "symbols",
+        "prompt": "{first} {sign} {second} = ?",
+        "say": "What is {first} {word} {second}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "equation",
+            "parts": [
+              "{first}",
+              "{sign}",
+              "{second}",
+              "=",
+              null
+            ]
+          }
+        },
+        "answer": "ans",
+        "answerText": "{first} {word} {second} is {ans}",
+        "explain": "{op == 'x' ? plural(k, 'lot') + ' of ' + t + ' is ' + p : k + ' × ' + t + ' = ' + p + ', so ' + p + ' ÷ ' + t + ' = ' + k}.",
+        "misconceptions": [
+          {
+            "id": "forgot_to_double",
+            "when": "op == 'x' && t == 6 && k != 2 && response == p / 2",
+            "example": "op == 'x' && t == 6 && k != 2 ? p / 2 : ans"
+          },
+          {
+            "id": "times_ten_for_nine",
+            "when": "op == 'x' && t == 9 && k >= 2 && response == 10 * k",
+            "example": "op == 'x' && t == 9 && k >= 2 ? 10 * k : ans"
+          },
+          {
+            "id": "added_factors",
+            "when": "op == 'x' && abs(a + b - p) > 1 && !(t == 6 && k != 2 && a + b == p / 2) && response == a + b",
+            "example": "op == 'x' && abs(a + b - p) > 1 && !(t == 6 && k != 2 && a + b == p / 2) ? a + b : ans"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": {
+            "choose": [
+              6,
+              7,
+              9
+            ]
+          },
+          "lo": 1,
+          "hi": 10,
+          "r": {
+            "int": [
+              0,
+              9999
+            ]
+          },
+          "top": "t == 10 ? min(hi, 10) : hi",
+          "k": "lo + r % (top - lo + 1)",
+          "p": "k * t",
+          "flip": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "a": "flip == 1 ? t : k",
+          "b": "flip == 1 ? k : t",
+          "op": "'x'",
+          "first": "op == 'x' ? a : p",
+          "second": "op == 'x' ? b : t",
+          "sign": "op == 'x' ? '×' : '÷'",
+          "word": "op == 'x' ? 'times' : 'divided by'",
+          "ans": "op == 'x' ? p : k",
+          "kind": {
+            "choose": [
+              "true",
+              "false"
+            ]
+          },
+          "dir": {
+            "choose": [
+              1,
+              -1
+            ]
+          },
+          "shown": "kind == 'true' ? ans : (op == 'x' ? (k == 1 ? p + t : p + dir * t) : (k == 1 ? 2 : k + dir))"
+        },
+        "bands": {
+          "1": {
+            "hi": 5
+          },
+          "3": {
+            "lo": 6
+          }
+        },
+        "rep": "symbols",
+        "prompt": "True or false? {first} {sign} {second} = {shown}",
+        "say": "True or false? {first} {word} {second} equals {shown}.",
+        "widget": {
+          "type": "true-false",
+          "statement": "{first} {sign} {second} = {shown}"
+        },
+        "answer": "shown == ans ? 'true' : 'false'",
+        "answerText": "{shown == ans ? \"That's true: \" + first + ' ' + word + ' ' + second + ' is ' + ans : \"That's false: \" + first + ' ' + word + ' ' + second + ' is ' + ans + ', not ' + shown}",
+        "explain": "{(op == 'x' ? plural(k, 'lot') + ' of ' + t + ' is ' + p : k + ' × ' + t + ' = ' + p + ', so ' + p + ' ÷ ' + t + ' = ' + k)}{shown == ans ? '. It is true' : ', not ' + shown + '. It is false'}."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": {
+            "choose": [
+              6,
+              7,
+              9
+            ]
+          },
+          "k": {
+            "int": [
+              2,
+              8
+            ]
+          },
+          "p": "k * t"
+        },
+        "bands": {
+          "1": {
+            "k": {
+              "int": [
+                2,
+                4
+              ]
+            }
+          },
+          "3": {
+            "k": {
+              "int": [
+                6,
+                10
+              ]
+            }
+          }
+        },
+        "rep": "array",
+        "prompt": "{k} rows of {t}. How many dots?",
+        "say": "The array has {k} rows of {t}. How many dots are there?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "array",
+            "rows": "{k}",
+            "cols": "{t}"
+          }
+        },
+        "answer": "p",
+        "answerText": "{p} dots",
+        "explain": "{k} rows of {t} is {k} × {t} = {p}.",
+        "misconceptions": [
+          {
+            "id": "added_factors",
+            "when": "abs(k + t - p) > 1 && response == k + t",
+            "example": "abs(k + t - p) > 1 ? k + t : p"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "times_ten_for_nine",
+      "description": "Uses the 10 times fact for a 9 times fact and doesn't take one lot away (6 × 9 → 60)",
+      "reaction": "That's the 10s answer. 9 is one less than 10, so take one lot away: {answer}.",
+      "hint": "Find the 10s fact first. What do you take away?"
+    },
+    {
+      "id": "forgot_to_double",
+      "description": "Uses the 3 times fact for a 6 times fact and forgets to double it (7 × 6 → 21)",
+      "reaction": "That's the smaller table's answer. Double it: {answer}.",
+      "hint": "6 is two 3s. What do you do with the 3s answer?"
+    },
+    {
+      "id": "added_factors",
+      "description": "Adds the two numbers when the sign says times (6 × 9 → 15)",
+      "reaction": "That's adding the two numbers. Times means lots of, so {answer}.",
+      "hint": "How many lots? How many in each lot?"
+    }
+  ]
+}

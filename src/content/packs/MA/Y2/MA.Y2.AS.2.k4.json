@@ -1,0 +1,184 @@
+{
+  "unit": "MA.Y2.AS.2.k4",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch C; review-lint clean-up 2026-12-15",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): recall and use addition and subtraction facts to 20 fluently, and derive and use related facts up to 100",
+    "KP description MA.Y2.AS.2.k4"
+  ],
+  "meta": { "title": "Doubles and near doubles" },
+  "intro": "Today: doubles! Then we'll use them for near doubles and halves.",
+  "win": "You know your doubles, {name}! And you can use them for near doubles and halves.",
+  "parentTip": "build two matching towers of bricks and say the double: double 6 is 12. Add one brick to a tower: what's 6 + 7 now?",
+  "episode": {
+    "id": "as2-k4-main",
+    "title": "Twice as many",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "row", "items": [{ "kind": "objects", "count": 6 }, { "kind": "objects", "count": 6 }] }, "caption": "6 and 6" },
+        "seconds": 5,
+        "say": "I've got 6 {items}. You've got 6 too. Let's put them together."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "6 + 6 = 12", "sub": "double 6 is 12" },
+        "seconds": 5,
+        "say": "The same number twice is a double. Double 6 is 12."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "row", "items": [{ "kind": "objects", "count": 6 }, { "kind": "objects", "count": 7 }] }, "caption": "6 + 7 = 13" },
+        "seconds": 6,
+        "say": "6 and 7 is nearly a double. It's double 6, and 1 more. 12 and 1 more is 13."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "7 + 8 = ?" },
+        "seconds": 5,
+        "say": "7 + 8. Double 7 is 14, so 7 + 8 is 14! What is 7 add 8, {name}?",
+        "yourTurn": {
+          "widget": { "type": "number-entry", "show": { "kind": "equation", "parts": [7, "+", 8, "=", null] } },
+          "answer": 15,
+          "diagnose": [
+            { "response": 14, "key": "near_double_no_adjust" },
+            { "response": 16, "key": "near_double_no_adjust" }
+          ],
+          "react": {
+            "correct": "Yes! I forgot the extra 1. Double 7 is 14, and 1 more is 15.",
+            "near_double_no_adjust": "That's a double, but 7 + 8 isn't quite a double. Double 7 is 14, and 1 more makes 15.",
+            "other": "Use double 7: that's 14. 8 is 1 more than 7, so 7 + 8 = 15."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "half of 18 = ?", "sub": "double what is 18?" },
+        "seconds": 5,
+        "say": "Your turn. Halving undoes doubling. What is half of 18?",
+        "yourTurn": {
+          "widget": { "type": "number-entry", "show": { "kind": "equation", "parts": ["half of 18", "=", null] } },
+          "answer": 9,
+          "diagnose": [{ "response": 36, "key": "doubled_not_halved" }],
+          "react": {
+            "correct": "Yes! Double 9 is 18, so half of 18 is 9.",
+            "doubled_not_halved": "36 is double 18. Half goes the other way: double 9 is 18, so half of 18 is 9.",
+            "other": "Which number doubles to make 18? Double 9 is 18, so half of 18 is 9."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as2-k4-reteach",
+    "title": "Two equal jumps",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": { "min": 0, "max": 16, "start": 0, "jumps": [7, 7], "labelEvery": 2 },
+        "seconds": 5,
+        "say": "Jump 7, then jump 7 again. We land on 14. That's double 7."
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": { "min": 0, "max": 16, "start": 0, "jumps": [7, 7, 1], "labelEvery": 2 },
+        "seconds": 6,
+        "say": "For 7 + 8, jump 7 and 7, then 1 more, because 8 is 7 and 1. We land on 15."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "half of 14 = 7", "sub": "two equal jumps of 7" },
+        "seconds": 5,
+        "say": "Two equal jumps of 7 make 14. So half of 14 is 7."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": { "n": { "int": [1, 10] } },
+        "bands": {
+          "1": { "n": { "int": [1, 5] } },
+          "3": { "n": { "int": [6, 10] } }
+        },
+        "rep": "objects",
+        "prompt": "Double {n} = ?",
+        "say": "Two groups of {n}. What is double {n}?",
+        "widget": { "type": "number-entry", "show": { "kind": "row", "items": [{ "kind": "objects", "count": "{n}" }, { "kind": "objects", "count": "{n}" }] } },
+        "answer": "2 * n",
+        "answerText": "Double {n} is {2 * n}",
+        "explain": "{n} + {n} = {2 * n}, so double {n} is {2 * n}.",
+        "misconceptions": [
+          { "id": "added_one_not_double", "when": "n > 2 && response == n + 1", "example": "n > 2 ? n + 1 : 2 * n" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "a": { "int": [2, 9] },
+          "big": { "choose": [0, 1] },
+          "l": "big == 1 ? a + 1 : a",
+          "r": "big == 1 ? a : a + 1"
+        },
+        "bands": {
+          "1": { "a": { "int": [1, 5] } },
+          "3": { "a": { "int": [5, 9] } }
+        },
+        "rep": "symbols",
+        "prompt": "Use a double: {l} + {r} = ?",
+        "say": "Use a double to help. What is {l} add {r}?",
+        "widget": { "type": "fill-blanks", "show": { "kind": "none" }, "text": "{l} + {r} = {{0}}", "blanks": [{ "input": "number" }] },
+        "answer": "[2 * a + 1]",
+        "answerText": "{l} + {r} = {2 * a + 1}",
+        "explain": "Double {a} is {2 * a}. One number is 1 more, so it's {2 * a} and 1 more: {2 * a + 1}.",
+        "misconceptions": [
+          { "id": "near_double_no_adjust", "when": "at(response, 0) == 2 * a || at(response, 0) == 2 * a + 2", "example": "[2 * a]" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": { "n": { "int": [2, 10] } },
+        "bands": {
+          "1": { "n": { "int": [1, 5] } },
+          "3": { "n": { "int": [6, 10] } }
+        },
+        "rep": "symbols",
+        "prompt": "Half of {2 * n} = ?",
+        "say": "What is half of {2 * n}?",
+        "widget": { "type": "number-entry", "show": { "kind": "equation", "parts": ["half of {2 * n}", "=", null] } },
+        "answer": "n",
+        "answerText": "Half of {2 * n} is {n}",
+        "explain": "Double {n} is {2 * n}, so half of {2 * n} is {n}.",
+        "misconceptions": [
+          { "id": "doubled_not_halved", "when": "response == 4 * n", "example": "4 * n" }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "near_double_no_adjust",
+      "description": "Uses the double for a near double but doesn't adjust by 1 (7 + 8 answered 14 or 16)",
+      "reaction": "Close! That's a double, but the two numbers aren't the same. Adjust by 1: it's {answer}.",
+      "hint": "Which double is nearby? Is the answer 1 more or 1 less than it?"
+    },
+    {
+      "id": "doubled_not_halved",
+      "description": "Doubles when asked to halve (half of 14 answered 28)",
+      "reaction": "That's double, but half is smaller. Split it into two equal groups. {answer}.",
+      "hint": "Which number, doubled, makes this one?"
+    },
+    {
+      "id": "added_one_not_double",
+      "description": "Reads 'double' as 'one more' (double 6 answered 7)",
+      "reaction": "Double means the same number twice, not 1 more. {answer}.",
+      "hint": "Count both groups. Double means two of the same."
+    }
+  ]
+}

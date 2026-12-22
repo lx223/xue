@@ -1,0 +1,390 @@
+{
+  "unit": "MA.Y2.MD.1.k4",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch E; review-lint clean-up 2026-12-15",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): recall and use multiplication and division facts for the 2, 5 and 10 multiplication tables, including recognising odd and even numbers",
+    "KP description MA.Y2.MD.1.k4"
+  ],
+  "meta": {
+    "title": "Divide with 2s, 5s and 10s",
+    "schoolStep": "Using the 2, 5 and 10 tables to divide"
+  },
+  "intro": "Today: dividing with the 2, 5 and 10 times tables.",
+  "win": "You can use your times tables to divide, {name}!",
+  "parentTip": "put 20 pieces of pasta out and make groups of 5. How many groups? Then try groups of 2 and groups of 10.",
+  "episode": {
+    "id": "md1-k4-main",
+    "title": "How many 5s?",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 30,
+            "groups": 6
+          },
+          "caption": "30 in bags of 5"
+        },
+        "seconds": 5,
+        "say": "I've got 30 {items}. I put 5 in each bag. How many bags?"
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 30,
+          "start": 0,
+          "jumps": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "labelEvery": 5
+        },
+        "seconds": 6,
+        "say": "Count in 5s to 30: 5, 10, 15, 20, 25, 30. That's 6 jumps, so 6 bags."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "30 ÷ 5 = 6",
+          "sub": "6 × 5 = 30"
+        },
+        "seconds": 5,
+        "say": "30 divided by 5 is 6. The times table helps: 6 fives make 30."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "40 ÷ 10 = ?"
+        },
+        "seconds": 4,
+        "say": "40 divided by 10. I'll take 10 away. 40 take away 10 is 30! What is 40 divided by 10, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                40,
+                "÷",
+                10,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 4,
+          "diagnose": [
+            {
+              "response": 30,
+              "key": "subtracted"
+            }
+          ],
+          "react": {
+            "correct": "Yes! How many 10s make 40? 4 tens. So 40 ÷ 10 = 4.",
+            "subtracted": "That's what I did, I took away just one 10! 4 tens make 40, so 40 ÷ 10 = 4.",
+            "other": "Count in 10s to 40: 10, 20, 30, 40. That's 4 tens, so 40 ÷ 10 = 4."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "14 ÷ 2 = ?"
+        },
+        "seconds": 4,
+        "say": "Your turn. What is 14 divided by 2?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                14,
+                "÷",
+                2,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 7,
+          "diagnose": [
+            {
+              "response": 12,
+              "key": "subtracted"
+            },
+            {
+              "response": 28,
+              "key": "multiplied"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 7 twos make 14, so 14 ÷ 2 = 7.",
+            "subtracted": "That's 14 take away 2. How many 2s make 14? 7.",
+            "multiplied": "That's 14 times 2. Dividing goes the other way: 14 ÷ 2 = 7.",
+            "other": "Count in 2s to 14: 2, 4, 6, 8, 10, 12, 14. That's 7 twos."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "md1-k4-reteach",
+    "title": "Rows of 5",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "array",
+            "rows": 4,
+            "cols": 5
+          },
+          "caption": "20 in rows of 5"
+        },
+        "seconds": 6,
+        "say": "20 dots in rows of 5. Count the rows: 1, 2, 3, 4."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "20 ÷ 5 = 4",
+          "sub": "4 rows of 5 make 20"
+        },
+        "seconds": 5,
+        "say": "So 20 divided by 5 is 4. And 4 × 5 = 20 checks it."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "d": {
+            "choose": [
+              2,
+              5,
+              10
+            ]
+          },
+          "lo": 1,
+          "hi": 12,
+          "r": {
+            "int": [
+              0,
+              9999
+            ]
+          },
+          "top": "min(hi, floor(100 / d))",
+          "q": "lo + r % (top - lo + 1)",
+          "n": "d * q"
+        },
+        "bands": {
+          "1": {
+            "hi": 5
+          },
+          "3": {
+            "lo": 6
+          }
+        },
+        "rep": "symbols",
+        "prompt": "{n} ÷ {d} = ?",
+        "say": "What is {n} divided by {d}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "equation",
+            "parts": [
+              "{n}",
+              "÷",
+              "{d}",
+              "=",
+              null
+            ]
+          }
+        },
+        "answer": "q",
+        "answerText": "{n} divided by {d} is {q}",
+        "explain": "{plural(q, 'lot')} of {d} make {n}, so {n} ÷ {d} = {q}.",
+        "misconceptions": [
+          {
+            "id": "multiplied",
+            "when": "response == n * d",
+            "example": "n * d"
+          },
+          {
+            "id": "subtracted",
+            "when": "q > 2 && abs(n - d - q) > 1 && response == n - d",
+            "example": "q > 2 && abs(n - d - q) > 1 ? n - d : q"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "d": {
+            "choose": [
+              2,
+              5,
+              10
+            ]
+          },
+          "lo": 1,
+          "hi": 12,
+          "r": {
+            "int": [
+              0,
+              9999
+            ]
+          },
+          "top": "min(hi, floor(100 / d))",
+          "q": "lo + r % (top - lo + 1)",
+          "n": "d * q",
+          "kind": {
+            "choose": [
+              "true",
+              "true",
+              "near",
+              "sub"
+            ]
+          },
+          "dir": {
+            "choose": [
+              1,
+              -1
+            ]
+          },
+          "shown": "kind == 'true' ? q : (kind == 'near' ? (q == 1 ? 2 : q + dir) : n - d)"
+        },
+        "bands": {
+          "1": {
+            "hi": 5
+          },
+          "3": {
+            "lo": 6
+          }
+        },
+        "where": [
+          "kind != 'sub' || n - d != q"
+        ],
+        "rep": "symbols",
+        "prompt": "True or false? {n} ÷ {d} = {shown}",
+        "say": "True or false? {n} divided by {d} equals {shown}.",
+        "widget": {
+          "type": "true-false",
+          "statement": "{n} ÷ {d} = {shown}"
+        },
+        "answer": "shown == q ? 'true' : 'false'",
+        "answerText": "{shown == q ? \"That's true: \" + n + ' divided by ' + d + ' is ' + q : \"That's false: \" + n + ' divided by ' + d + ' is ' + q + ', not ' + shown}",
+        "explain": "{q} × {d} = {n}, so {n} ÷ {d} = {q}{shown == q ? '. It is true' : ', not ' + shown + '. It is false'}.",
+        "misconceptions": [
+          {
+            "id": "subtracted",
+            "when": "kind == 'sub' && response == 'true'",
+            "example": "kind == 'sub' ? 'true' : (shown == q ? 'true' : 'false')"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "d": {
+            "choose": [
+              2,
+              5,
+              10
+            ]
+          },
+          "lo": 2,
+          "hi": 10,
+          "r": {
+            "int": [
+              0,
+              9999
+            ]
+          },
+          "top": "min(hi, floor(100 / d))",
+          "q": "lo + r % (top - lo + 1)",
+          "n": "d * q"
+        },
+        "bands": {
+          "1": {
+            "hi": 5
+          },
+          "3": {
+            "lo": 6
+          }
+        },
+        "rep": "number-line",
+        "prompt": "How many jumps of {d} from 0 to {n}?",
+        "say": "The marks go up in {d}s. How many jumps of {d} from 0 to {n}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "number_line",
+            "min": 0,
+            "max": "{n}",
+            "step": "{d}",
+            "labelEvery": "{n}"
+          }
+        },
+        "answer": "q",
+        "answerText": "{q} jumps. {n} divided by {d} is {q}",
+        "explain": "Count the jumps, not the marks: {q} jumps of {d} reach {n}. So {n} ÷ {d} = {q}.",
+        "misconceptions": [
+          {
+            "id": "total_not_groups",
+            "when": "response == n",
+            "example": "n",
+            "overlapOk": "giving the whole amount that is shown is the misconception"
+          },
+          {
+            "id": "off_by_one",
+            "when": "response == q + 1",
+            "example": "q + 1",
+            "overlapOk": "counting the marks instead of the jumps is the misconception (the fencepost); one direction only"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "multiplied",
+      "description": "Multiplies when the question divides (20 ÷ 2 → 40)",
+      "reaction": "That's times, but the question divides. It's {answer}.",
+      "hint": "Look at the sign. Does it say times or divide?"
+    },
+    {
+      "id": "subtracted",
+      "description": "Takes the divisor away once instead of dividing, or accepts that (40 ÷ 10 → 30)",
+      "reaction": "That takes away just one group. Dividing asks how many groups fit. It's {answer}.",
+      "hint": "How many of the smaller number make the bigger one?"
+    },
+    {
+      "id": "off_by_one",
+      "description": "Counts the marks instead of the jumps, so the 0 mark adds one (jumps of 5 from 0 to 30 → 7)",
+      "reaction": "That counts the 0 mark too. Count the jumps, not the marks. It's {answer}.",
+      "hint": "Put your finger on 0 and say nothing. Count each jump as you land."
+    },
+    {
+      "id": "total_not_groups",
+      "description": "Gives the total instead of the number of jumps (how many jumps of 5 from 0 to 30? → 30)",
+      "reaction": "That's where the jumps end. The question asks how many jumps. It's {answer}.",
+      "hint": "Count the jumps of that size from 0. How many did you make?"
+    }
+  ]
+}

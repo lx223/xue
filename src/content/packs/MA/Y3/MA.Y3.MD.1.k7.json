@@ -1,0 +1,526 @@
+{
+  "unit": "MA.Y3.MD.1.k7",
+  "version": "0.3.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b05",
+  "sources": [
+    "NC Y3 maths statutory text (OGL): recall and use multiplication and division facts for the 3, 4 and 8 multiplication tables",
+    "KP description MA.Y3.MD.1.k7"
+  ],
+  "meta": {
+    "title": "Read the sign first"
+  },
+  "intro": "Today: mixed facts. Read the sign, then use the fact you know.",
+  "win": "You read each sign and used the right fact, {name}!",
+  "parentTip": "write 4 cards: ×, ÷, + and −. Pick a card and use it with 24 and 4.",
+  "episode": {
+    "id": "md1-k7-main",
+    "title": "One picture, four facts",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 20,
+            "groups": 4
+          },
+          "caption": "4 groups of 5"
+        },
+        "seconds": 5,
+        "say": "Here are 20 {items} in 4 equal groups of 5."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "4 × 5 = 20",
+          "sub": "5 × 4 = 20, 20 ÷ 5 = 4, 20 ÷ 4 = 5"
+        },
+        "seconds": 6,
+        "say": "One picture gives four facts: two times facts and two divide facts."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "20 − 4 = 16",
+          "sub": "but 20 ÷ 4 = 5"
+        },
+        "seconds": 5,
+        "say": "The sign matters. 20 take away 4 is 16, but 20 divided by 4 is 5."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "6 × 4 = ?"
+        },
+        "seconds": 5,
+        "say": "6 times 4. 6 and 4 make 10, so it's 10! What is 6 times 4 really, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                6,
+                "×",
+                4,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 24,
+          "diagnose": [
+            {
+              "response": 10,
+              "key": "added_factors"
+            }
+          ],
+          "react": {
+            "correct": "Yes! The sign says times. 6 fours are 24.",
+            "added_factors": "That's what I did! I added. The sign says times: 6 fours are 24.",
+            "other": "6 times 2 is 12, and double 12 is 24. So 6 × 4 = 24."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "72 ÷ 8 = ?"
+        },
+        "seconds": 5,
+        "say": "Your turn. Read the sign first. What is 72 divided by 8?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                72,
+                "÷",
+                8,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 9,
+          "diagnose": [
+            {
+              "response": 576,
+              "key": "multiplied"
+            },
+            {
+              "response": 8,
+              "key": "gave_divisor"
+            }
+          ],
+          "react": {
+            "correct": "Yes! It says divide. 9 eights make 72, so 72 ÷ 8 = 9.",
+            "multiplied": "That's times. The sign says divide: 9 eights make 72.",
+            "gave_divisor": "8 is what we divide by. How many 8s make 72? 9.",
+            "other": "10 eights are 80. Take one 8 away: 72. That's 9 eights."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "md1-k7-reteach",
+    "title": "A bar in equal parts",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "bar_model",
+            "bars": [
+              {
+                "total": 24,
+                "parts": [
+                  {
+                    "value": 8
+                  },
+                  {
+                    "value": 8
+                  },
+                  {
+                    "value": 8
+                  }
+                ]
+              }
+            ]
+          },
+          "caption": "24 in 3 equal parts"
+        },
+        "seconds": 6,
+        "say": "A bar of 24 cut into 3 equal parts. Each part is 8."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "3 × 8 = 24",
+          "sub": "24 ÷ 3 = 8 and 24 ÷ 8 = 3"
+        },
+        "seconds": 6,
+        "say": "3 eights make 24. So 24 divided by 3 is 8, and 24 divided by 8 is 3."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": {
+            "choose": [
+              2,
+              3,
+              4,
+              5,
+              8,
+              10
+            ]
+          },
+          "lo": 1,
+          "hi": 12,
+          "r": {
+            "int": [
+              0,
+              9999
+            ]
+          },
+          "top": "t == 10 ? min(hi, 10) : hi",
+          "k": "lo + r % (top - lo + 1)",
+          "p": "k * t",
+          "flip": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "a": "flip == 1 ? t : k",
+          "b": "flip == 1 ? k : t",
+          "op": {
+            "choose": [
+              "x",
+              "d"
+            ]
+          },
+          "first": "op == 'x' ? a : p",
+          "second": "op == 'x' ? b : t",
+          "sign": "op == 'x' ? '×' : '÷'",
+          "word": "op == 'x' ? 'times' : 'divided by'",
+          "ans": "op == 'x' ? p : k"
+        },
+        "bands": {
+          "1": {
+            "hi": 5
+          },
+          "3": {
+            "lo": 6
+          }
+        },
+        "rep": "symbols",
+        "prompt": "{first} {sign} {second} = ?",
+        "say": "What is {first} {word} {second}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "equation",
+            "parts": [
+              "{first}",
+              "{sign}",
+              "{second}",
+              "=",
+              null
+            ]
+          }
+        },
+        "answer": "ans",
+        "answerText": "{first} {word} {second} is {ans}",
+        "explain": "{op == 'x' ? plural(k, 'lot') + ' of ' + t + ' is ' + p : k + ' × ' + t + ' = ' + p + ', so ' + p + ' ÷ ' + t + ' = ' + k}.",
+        "misconceptions": [
+          {
+            "id": "multiplied",
+            "when": "op == 'd' && response == p * t",
+            "example": "op == 'd' ? p * t : ans"
+          },
+          {
+            "id": "added_factors",
+            "when": "op == 'x' && abs(a + b - p) > 1 && response == a + b",
+            "example": "op == 'x' && abs(a + b - p) > 1 ? a + b : ans"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": {
+            "choose": [
+              2,
+              3,
+              4,
+              5,
+              8,
+              10
+            ]
+          },
+          "lo": 1,
+          "hi": 12,
+          "r": {
+            "int": [
+              0,
+              9999
+            ]
+          },
+          "top": "t == 10 ? min(hi, 10) : hi",
+          "k": "lo + r % (top - lo + 1)",
+          "p": "k * t",
+          "flip": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "a": "flip == 1 ? t : k",
+          "b": "flip == 1 ? k : t",
+          "op": {
+            "choose": [
+              "x",
+              "d"
+            ]
+          },
+          "first": "op == 'x' ? a : p",
+          "second": "op == 'x' ? b : t",
+          "sign": "op == 'x' ? '×' : '÷'",
+          "word": "op == 'x' ? 'times' : 'divided by'",
+          "ans": "op == 'x' ? p : k",
+          "kind": {
+            "choose": [
+              "true",
+              "false"
+            ]
+          },
+          "dir": {
+            "choose": [
+              1,
+              -1
+            ]
+          },
+          "shown": "kind == 'true' ? ans : (op == 'x' ? (k == 1 ? p + t : p + dir * t) : (k == 1 ? 2 : k + dir))"
+        },
+        "bands": {
+          "1": {
+            "hi": 5
+          },
+          "3": {
+            "lo": 6
+          }
+        },
+        "rep": "symbols",
+        "prompt": "True or false? {first} {sign} {second} = {shown}",
+        "say": "True or false? {first} {word} {second} equals {shown}.",
+        "widget": {
+          "type": "true-false",
+          "statement": "{first} {sign} {second} = {shown}"
+        },
+        "answer": "shown == ans ? 'true' : 'false'",
+        "answerText": "{shown == ans ? \"That's true: \" + first + ' ' + word + ' ' + second + ' is ' + ans : \"That's false: \" + first + ' ' + word + ' ' + second + ' is ' + ans + ', not ' + shown}",
+        "explain": "{(op == 'x' ? plural(k, 'lot') + ' of ' + t + ' is ' + p : k + ' × ' + t + ' = ' + p + ', so ' + p + ' ÷ ' + t + ' = ' + k)}{shown == ans ? '. It is true' : ', not ' + shown + '. It is false'}."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "op": {
+            "choose": [
+              "x",
+              "d",
+              "a",
+              "s"
+            ]
+          },
+          "t": {
+            "choose": [
+              2,
+              3,
+              4,
+              5,
+              8,
+              10
+            ]
+          },
+          "k": {
+            "int": [
+              2,
+              10
+            ]
+          },
+          "p": "k * t",
+          "first": "op == 'x' ? k : p",
+          "sign": "at(['×', '÷', '+', '−'], indexOf(['x', 'd', 'a', 's'], op))",
+          "word": "at(['times', 'divided by', 'add', 'take away'], indexOf(['x', 'd', 'a', 's'], op))",
+          "ans": "op == 'x' ? p : (op == 'd' ? k : (op == 'a' ? p + t : p - t))"
+        },
+        "bands": {
+          "1": {
+            "k": {
+              "int": [
+                2,
+                5
+              ]
+            }
+          },
+          "3": {
+            "k": {
+              "int": [
+                6,
+                10
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "{first} {sign} {t} = ?",
+        "say": "Read the sign. What is {first} {word} {t}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "equation",
+            "parts": [
+              "{first}",
+              "{sign}",
+              "{t}",
+              "=",
+              null
+            ]
+          }
+        },
+        "answer": "ans",
+        "answerText": "{first} {word} {t} is {ans}",
+        "explain": "The sign is {sign}. {op == 'x' ? plural(k, 'lot') + ' of ' + t + ' is ' + p : (op == 'd' ? k + ' × ' + t + ' = ' + p + ', so ' + p + ' ÷ ' + t + ' = ' + k : first + ' ' + word + ' ' + t + ' is ' + ans)}.",
+        "misconceptions": [
+          {
+            "id": "multiplied",
+            "when": "op == 'd' && response == p * t",
+            "example": "op == 'd' ? p * t : ans"
+          },
+          {
+            "id": "added_factors",
+            "when": "op == 'x' && abs(k + t - p) > 1 && response == k + t",
+            "example": "op == 'x' && abs(k + t - p) > 1 ? k + t : ans"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "r": {
+            "choose": [
+              2,
+              3,
+              4,
+              5,
+              8,
+              10
+            ]
+          },
+          "c": {
+            "choose": [
+              3,
+              4,
+              5,
+              8
+            ]
+          },
+          "p": "r * c"
+        },
+        "bands": {
+          "1": {
+            "r": {
+              "choose": [
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "3": {
+            "r": {
+              "choose": [
+                5,
+                8,
+                10
+              ]
+            },
+            "c": {
+              "choose": [
+                4,
+                8
+              ]
+            }
+          }
+        },
+        "where": [
+          "r != c"
+        ],
+        "rep": "array",
+        "prompt": "Fill in the four facts for the array.",
+        "say": "The array has {r} rows of {c}. Fill in the two times facts and the two divide facts.",
+        "widget": {
+          "type": "fill-blanks",
+          "show": {
+            "kind": "array",
+            "rows": "{r}",
+            "cols": "{c}"
+          },
+          "text": "{r} × {c} = {{0}}   {c} × {r} = {{1}}   {p} ÷ {c} = {{2}}   {p} ÷ {r} = {{3}}",
+          "blanks": [
+            {
+              "input": "number"
+            },
+            {
+              "input": "number"
+            },
+            {
+              "input": "number"
+            },
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[p, p, r, c]",
+        "answerText": "{p}, {p}, {r} and {c}",
+        "explain": "{r} rows of {c} make {p}. So {r} × {c} = {p}, {c} × {r} = {p}, {p} ÷ {c} = {r} and {p} ÷ {r} = {c}."
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "added_factors",
+      "description": "Adds the two numbers when the sign says times (6 × 4 → 10)",
+      "reaction": "That's adding the two numbers. Times means lots of, so {answer}.",
+      "hint": "How many lots? How many in each lot?"
+    },
+    {
+      "id": "multiplied",
+      "description": "Multiplies when the sign says divide (72 ÷ 8 → 576)",
+      "reaction": "That's times, but the sign says divide, so {answer}.",
+      "hint": "Look at the sign. How many of the second number make the first?"
+    },
+    {
+      "id": "gave_divisor",
+      "description": "Answers a division fact with the number it divides by (72 ÷ 8 → 8)",
+      "reaction": "That's the number we divide by. The answer is how many of them: {answer}.",
+      "hint": "Say the times fact. Which number is missing from the division?"
+    }
+  ]
+}

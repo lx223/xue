@@ -1,0 +1,377 @@
+{
+  "unit": "MA.Y1.NPV.1.k3",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y1 batch A",
+  "sources": [
+    "NC Y1 maths statutory text (OGL): count to and across 100, forwards and backwards, beginning with 0 or 1, or from any given number",
+    "KP description MA.Y1.NPV.1.k3"
+  ],
+  "meta": {
+    "title": "Before, after, between"
+  },
+  "intro": "Today: find the numbers just before, just after and in between.",
+  "win": "You can find numbers before, after and in between, up to 20, {name}!",
+  "parentTip": "point to a house number. Ask which numbers come just before it and just after it.",
+  "episode": {
+    "id": "npv1-k3-main",
+    "title": "Next-door numbers",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 12
+          },
+          "caption": "12"
+        },
+        "say": "I have 12 {items}. Which numbers live next door to 12?",
+        "seconds": 5
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 20,
+          "start": 12,
+          "jumps": [
+            1
+          ],
+          "labelEvery": 5
+        },
+        "say": "Just after 12 is one step on: 13.",
+        "seconds": 6
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 20,
+          "start": 12,
+          "jumps": [
+            -1
+          ],
+          "labelEvery": 5
+        },
+        "say": "Just before 12 is one step back: 11.",
+        "seconds": 6
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "14, ?, 16",
+          "sub": "in between"
+        },
+        "say": "Between 14 and 16 is the number in the middle: 15.",
+        "seconds": 5
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "just before 17?"
+        },
+        "say": "What comes just before 17? Before… I think 18! Am I right, {name}?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "number_line",
+              "min": 0,
+              "max": 20,
+              "labelEvery": 5,
+              "marks": [
+                17
+              ]
+            }
+          },
+          "answer": 16,
+          "diagnose": [
+            {
+              "response": 18,
+              "key": "before_after_confused"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Just before 17 is one less: 16. 18 is just after.",
+            "before_after_confused": "That's what I said, but 18 comes after 17. Just before is one less: 16.",
+            "other": "Step back one from 17. That's 16."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "9, ?, 11"
+        },
+        "say": "Your turn. What number is between 9 and 11?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "9, ?, 11"
+            }
+          },
+          "answer": 10,
+          "react": {
+            "correct": "Yes! 9, 10, 11. 10 is in the middle.",
+            "other": "Count: 9, 10, 11. The middle one is 10."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv1-k3-reteach",
+    "title": "Before and after with dots",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 13,
+            "frames": 2
+          },
+          "caption": "13"
+        },
+        "say": "13 dots: one full ten frame and 3 more.",
+        "seconds": 5
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 14,
+            "frames": 2
+          },
+          "caption": "after 13: 14"
+        },
+        "say": "Add one dot. Just after 13 is 14.",
+        "seconds": 5
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 12,
+            "frames": 2
+          },
+          "caption": "before 13: 12"
+        },
+        "say": "Take one away from 13. Just before 13 is 12.",
+        "seconds": 5
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "q": {
+            "choose": [
+              "after",
+              "before"
+            ]
+          },
+          "n": {
+            "int": [
+              1,
+              19
+            ]
+          },
+          "qq": "n == 20 ? 'before' : q",
+          "ans": "qq == 'after' ? n + 1 : n - 1",
+          "opp": "qq == 'after' ? n - 1 : n + 1"
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                1,
+                10
+              ]
+            },
+            "q": {
+              "choose": [
+                "after"
+              ]
+            }
+          },
+          "3": {
+            "q": {
+              "choose": [
+                "before",
+                "before",
+                "after"
+              ]
+            },
+            "n": {
+              "choose": [
+                9,
+                10,
+                11,
+                19,
+                20
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "What number comes just {qq} {n}?",
+        "say": "What number comes just {qq} {n}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "number",
+            "n": "{n}"
+          }
+        },
+        "answer": "ans",
+        "explain": "{qq == 'after' ? 'Just after ' + n + ' is one more: ' + ans : 'Just before ' + n + ' is one less: ' + ans}.",
+        "misconceptions": [
+          {
+            "id": "before_after_confused",
+            "when": "response == opp",
+            "example": "opp"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "a": {
+            "int": [
+              0,
+              18
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "a": {
+              "int": [
+                0,
+                8
+              ]
+            }
+          },
+          "3": {
+            "a": {
+              "choose": [
+                8,
+                9,
+                17,
+                18
+              ]
+            }
+          }
+        },
+        "rep": "number-line",
+        "prompt": "What number is between {a} and {a + 2}?",
+        "say": "Look at the number line. What number is between {a} and {a + 2}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 20,
+            "labelEvery": "{band == 1 ? 5 : 20}",
+            "marks": [
+              "{a}",
+              "{a + 2}"
+            ]
+          }
+        },
+        "answer": "a + 1",
+        "explain": "{a}, {a + 1}, {a + 2}. The number in the middle is {a + 1}."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "q": {
+            "choose": [
+              "after",
+              "before"
+            ]
+          },
+          "n": {
+            "int": [
+              2,
+              18
+            ]
+          },
+          "ans": "q == 'after' ? n + 1 : n - 1",
+          "opp": "q == 'after' ? n - 1 : n + 1"
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                2,
+                9
+              ]
+            }
+          },
+          "3": {
+            "q": {
+              "choose": [
+                "before",
+                "before",
+                "after"
+              ]
+            },
+            "n": {
+              "choose": [
+                10,
+                11,
+                18,
+                9
+              ]
+            }
+          }
+        },
+        "rep": "number-line",
+        "prompt": "The arrow is on {n}. What is just {q} it?",
+        "say": "The arrow points to {n}. What number is just {q} it?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 20,
+            "labelEvery": "{band == 1 ? 1 : 20}",
+            "arrow": "{n}"
+          }
+        },
+        "answer": "ans",
+        "explain": "{q == 'after' ? 'One step on from ' + n + ' is ' + ans : 'One step back from ' + n + ' is ' + ans}.",
+        "misconceptions": [
+          {
+            "id": "before_after_confused",
+            "when": "response == opp",
+            "example": "opp"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "before_after_confused",
+      "description": "Mixes up before and after (asked for the number just before 17, says 18)",
+      "reaction": "That's on the other side. Before is one less, after is one more: {answer}.",
+      "hint": "Before or after? Which way do you step on the line?"
+    }
+  ]
+}

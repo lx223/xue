@@ -1,0 +1,190 @@
+{
+  "unit": "MA.Y2.AS.1.k8",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch B; review-lint clean-up 2026-12-15",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): solve problems with addition and subtraction using concrete objects and pictorial representations",
+    "KP description MA.Y2.AS.1.k8"
+  ],
+  "meta": { "title": "Jump back or find the gap" },
+  "intro": "Today: subtract on a number line, by jumping back or finding the gap.",
+  "win": "Jump back, or count the gap. You can subtract on a number line, {name}!",
+  "parentTip": "on a tape measure or a ruler, put a finger on 14 and hop back 5. Then find the gap between two numbers by counting the hops from one to the other.",
+  "episode": {
+    "id": "as1-k8-main",
+    "title": "Back and gap",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "number_line", "min": 0, "max": 20, "labelEvery": 2, "marks": [13] }, "caption": "13" },
+        "seconds": 5,
+        "say": "I have 13 {items}. I give 5 away. Let's use the number line."
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": { "min": 0, "max": 20, "start": 13, "jumps": [-1, -1, -1, -1, -1], "labelEvery": 2 },
+        "seconds": 7,
+        "say": "Start at 13. Jump back 5: 12, 11, 10, 9, 8. We land on 8."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "13 − 5 = 8", "sub": "jump back to take away" },
+        "seconds": 4,
+        "say": "13 − 5 = 8. Taking away is jumping back."
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": { "min": 0, "max": 20, "start": 11, "jumps": [1, 1], "labelEvery": 2 },
+        "seconds": 6,
+        "say": "Now 13 − 11. 11 and 13 are close. Count the gap from 11 to 13: 2 jumps. So 13 − 11 = 2."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "15 − 4 = ?" },
+        "seconds": 6,
+        "say": "15 − 4. I start at 15 and say 15, 14, 13, 12. I land on 12! Where do we land, {name}?",
+        "yourTurn": {
+          "widget": { "type": "number-entry", "show": { "kind": "number_line", "min": 0, "max": 20, "labelEvery": 2, "marks": [15] } },
+          "answer": 11,
+          "diagnose": [
+            { "response": 12, "key": "off_by_one" },
+            { "response": 19, "key": "added" }
+          ],
+          "react": {
+            "correct": "Yes, 11! I counted 15 as a jump. The jumps land on 14, 13, 12, 11.",
+            "off_by_one": "That's what I got! But standing on 15 isn't a jump. Jump 4 times: 14, 13, 12, 11.",
+            "added": "19 is jumping forwards. Taking away jumps back: 15 − 4 = 11.",
+            "other": "Start on 15 and jump back 4: 14, 13, 12, 11. It's 11."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "number_line", "min": 10, "max": 20, "marks": [14, 17] }, "caption": "14 and 17" },
+        "seconds": 5,
+        "say": "Your turn. Find the gap between 14 and 17. Write it as a subtraction.",
+        "yourTurn": {
+          "widget": { "type": "equation-entry", "show": { "kind": "number_line", "min": 10, "max": 20, "marks": [14, 17] } },
+          "answer": "17 - 14 = 3",
+          "check": { "kind": "equation", "operation": "-" },
+          "react": {
+            "correct": "Yes! From 14 to 17 is 3 jumps: 15, 16, 17. 17 − 14 = 3.",
+            "other": "Count from 14 to 17: 15, 16, 17. That's 3, so 17 − 14 = 3."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as1-k8-reteach",
+    "title": "Take them away",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "ten_frame", "filled": 13, "frames": 2 }, "caption": "13 take away 5" },
+        "seconds": 6,
+        "say": "13 counters: a full ten and 3 more. Take away 5, one by one: 12, 11, 10, 9, 8."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "ten_frame", "filled": 8 }, "caption": "8 left" },
+        "seconds": 5,
+        "say": "8 are left. Each counter we took away is one jump back on the line: 13 − 5 = 8."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": { "k": { "int": [1, 4] }, "b": { "int": [2, 9] }, "a": { "int": [8, 20] } },
+        "bands": { "1": { "a": { "int": [5, 12] }, "b": { "int": [1, 4] } }, "3": { "b": { "int": [5, 9] }, "a": "10 - k + b" } },
+        "where": ["b < a"],
+        "rep": "number-line",
+        "prompt": "Start at the arrow. Jump back {b}. Where do you land?",
+        "say": "The arrow is on {a}. Jump back {b}. Where do you land?",
+        "widget": { "type": "number-line-read", "line": { "min": 0, "max": 20, "labelEvery": 2, "arrow": "{a}" } },
+        "answer": "a - b",
+        "explain": "From {a}, {b == 1 ? '1 jump back lands' : b + ' jumps back land'} on {a - b}. So {a} − {b} = {a - b}.",
+        "misconceptions": [
+          { "id": "off_by_one", "when": "response == a - b + 1", "example": "a - b + 1", "overlapOk": "counting the start number again is the misconception (the fencepost); one direction only" },
+          { "id": "added", "when": "response == a + b", "example": "a + b", "overlapOk": "adding the two numbers is the misconception, even when the sum is the end of the line" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": { "k": { "int": [1, 4] }, "b": { "int": [2, 9] }, "a": { "int": [8, 20] } },
+        "bands": { "1": { "a": { "int": [5, 12] }, "b": { "int": [1, 4] } }, "3": { "b": { "int": [5, 9] }, "a": "10 - k + b" } },
+        "where": ["b < a"],
+        "rep": "number-line",
+        "prompt": "Put {a} − {b} on the line.",
+        "say": "Start at {a} and jump back {b}. Put a mark where you land.",
+        "widget": { "type": "number-line-place", "show": { "kind": "equation", "parts": ["{a}", "−", "{b}", "=", null] }, "min": 0, "max": 20, "labelEvery": 2 },
+        "answer": "a - b",
+        "explain": "{b == 1 ? '1 jump back from ' + a + ' lands' : b + ' jumps back from ' + a + ' land'} on {a - b}.",
+        "misconceptions": [
+          { "id": "off_by_one", "when": "response == a - b + 1", "example": "a - b + 1", "overlapOk": "counting the start number again is the misconception (the fencepost); one direction only" },
+          { "id": "added", "when": "response == a + b", "example": "a + b", "overlapOk": "adding the two numbers is the misconception, even when the sum is the end of the line" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": { "j": { "int": [1, 3] }, "e": { "int": [1, 2] }, "s": { "int": [6, 17] }, "d": { "int": [1, 4] }, "L": "s + d" },
+        "bands": { "1": { "s": { "int": [4, 10] }, "d": { "int": [1, 3] } }, "3": { "s": "10 - j", "d": "j + e" } },
+        "where": ["L <= 20"],
+        "rep": "symbols",
+        "prompt": "{L} − {s} = ?",
+        "say": "{L} take away {s}. The numbers are close, so find the gap.",
+        "widget": { "type": "number-entry", "show": { "kind": "equation", "parts": ["{L}", "−", "{s}", "=", null] } },
+        "answer": "d",
+        "explain": "From {s} to {L} is {d} jump{d == 1 ? '' : 's'}, so {L} − {s} = {d}.",
+        "misconceptions": [
+          { "id": "off_by_one", "when": "response == d + 1", "example": "d + 1", "overlapOk": "counting the start number again is the misconception (the fencepost); one direction only" },
+          { "id": "gave_end_number", "when": "response == L", "example": "L", "overlapOk": "giving the end number shown is the misconception" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": { "j": { "int": [1, 3] }, "e": { "int": [1, 2] }, "s": { "int": [5, 16] }, "d": { "int": [2, 5] }, "L": "s + d" },
+        "bands": { "3": { "s": "10 - j", "d": "j + e" } },
+        "band3Trap": { "reason": "the gap crosses 10 (9 to 13), so counting on passes a ten", "when": "s < 10 && L > 10" },
+        "where": ["L <= 20"],
+        "rep": "number-line",
+        "prompt": "Find the gap from {s} to {L}. Write the subtraction.",
+        "say": "Count the jumps from {s} to {L}. Write it as a subtraction.",
+        "widget": { "type": "equation-entry", "show": { "kind": "number_line", "min": 0, "max": 20, "labelEvery": 2, "marks": ["{s}", "{L}"] } },
+        "answer": "L + ' - ' + s + ' = ' + d",
+        "check": { "kind": "equation", "operation": "-" },
+        "answerText": "{L} − {s} = {d}",
+        "explain": "From {s} to {L} is {d} jumps: {L} − {s} = {d}."
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "off_by_one",
+      "description": "Counts the starting number as the first jump back, or counts both ends of a gap (15 − 4: says 15, 14, 13, 12 → 12)",
+      "reaction": "The start isn't a jump. Count the hops, not the numbers. It's {answer}.",
+      "hint": "Where does your first jump land?"
+    },
+    {
+      "id": "added",
+      "description": "Jumps forwards (adds) instead of back when subtracting (13 − 5: jumps on and lands on 18)",
+      "reaction": "Taking away jumps back, to smaller numbers. It's {answer}.",
+      "hint": "Which way do we jump to take away?"
+    },
+    {
+      "id": "gave_end_number",
+      "description": "When counting on to find a gap, gives the number landed on instead of the number of jumps (17 − 14: counts 15, 16, 17 and answers 17)",
+      "reaction": "That's where you landed. The answer is how many jumps it took: {answer}.",
+      "hint": "Count your jumps, not where you stopped."
+    }
+  ]
+}

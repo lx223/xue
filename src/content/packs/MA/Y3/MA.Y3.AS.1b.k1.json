@@ -1,0 +1,331 @@
+{
+  "unit": "MA.Y3.AS.1b.k1",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b03",
+  "sources": [
+    "NC Y3 maths statutory text (OGL): add and subtract numbers mentally, including: a three-digit number and tens",
+    "KP description MA.Y3.AS.1b.k1"
+  ],
+  "meta": {
+    "title": "Use facts to add tens"
+  },
+  "intro": "Today: use facts you know to add and take away tens, like 50 add 70.",
+  "win": "5 add 7 helps with 50 add 70. You can use facts with tens now, {name}.",
+  "parentTip": "use 10p coins. Put down 5 and then 7 more. Count them in tens: 120p is £1 and 20p.",
+  "episode": {
+    "id": "as1b-k1-main",
+    "title": "Facts in tens",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "blocks",
+                "tens": 5,
+                "ones": 0
+              },
+              {
+                "kind": "blocks",
+                "tens": 7,
+                "ones": 0
+              }
+            ]
+          },
+          "caption": "50 and 70"
+        },
+        "seconds": 5,
+        "say": "Here are 50 {items} in bags of ten, and 70 more. How many altogether?"
+      },
+      {
+        "scene": "Regroup",
+        "props": {
+          "tens": 5,
+          "ones": 0,
+          "steps": [
+            {
+              "do": "add",
+              "tens": 7
+            },
+            {
+              "do": "make-hundred"
+            }
+          ],
+          "caption": "total"
+        },
+        "seconds": 8,
+        "say": "5 tens and 7 tens make 12 tens. Ten of the tens make a hundred. 120."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "50 + 70 = 120",
+          "sub": "5 + 7 = 12, so 12 tens"
+        },
+        "seconds": 6,
+        "say": "5 add 7 is 12, so 5 tens add 7 tens is 12 tens. Take away works the same way, in tens."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "80 + 60 = ?"
+        },
+        "seconds": 6,
+        "say": "80 add 60. 8 add 6 is 14. So it's 14! What do you get, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                80,
+                "+",
+                60,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 140,
+          "diagnose": [
+            {
+              "response": 14,
+              "key": "face_value"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 8 tens add 6 tens is 14 tens, and 14 tens is 140.",
+            "face_value": "That's what I did! But these are tens. 8 tens add 6 tens is 14 tens: 140.",
+            "other": "8 add 6 is 14, so 8 tens add 6 tens is 14 tens. That's 140."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "130 − 60 = ?"
+        },
+        "seconds": 5,
+        "say": "Your turn. 130 take away 60.",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                130,
+                "−",
+                60,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 70,
+          "diagnose": [
+            {
+              "response": 7,
+              "key": "face_value"
+            },
+            {
+              "response": 190,
+              "key": "added"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 130 is 13 tens. 13 tens take away 6 tens is 7 tens: 70.",
+            "face_value": "13 take away 6 is 7, and these are tens. 7 tens is 70.",
+            "added": "This one takes away, so the answer is smaller than 130. 13 tens take away 6 tens: 70.",
+            "other": "130 is 13 tens. 13 take away 6 is 7, so 7 tens are left: 70."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as1b-k1-reteach",
+    "title": "Jumps of ten",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 40,
+          "max": 130,
+          "start": 50,
+          "jumps": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "step": 10,
+          "labelEvery": 10
+        },
+        "seconds": 9,
+        "say": "50 add 70 is seven jumps of ten: 60, 70, 80, 90, 100, 110, 120."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "50 + 70 = 120",
+          "sub": "7 jumps of ten"
+        },
+        "seconds": 5,
+        "say": "Seven jumps of ten from 50 land on 120, just like 5 add 7 is 12."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "op": {
+            "choose": [
+              "add",
+              "sub"
+            ]
+          },
+          "x": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "y": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "s": "x + y",
+          "a": "op == 'add' ? 10 * x : 10 * s",
+          "b": "10 * y"
+        },
+        "where": [
+          "band != 1 || x + y <= 9",
+          "band != 3 || x + y >= 10"
+        ],
+        "rep": "symbols",
+        "prompt": "{a} {op == 'add' ? '+' : '−'} {b} = ?",
+        "say": "What is {a} {op == 'add' ? 'add' : 'take away'} {b}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "equation",
+            "parts": [
+              "{a}",
+              "{op == 'add' ? '+' : '−'}",
+              "{b}",
+              "=",
+              null
+            ]
+          }
+        },
+        "answer": "op == 'add' ? a + b : a - b",
+        "explain": "{op == 'add' ? x + ' add ' + y + ' is ' + s + ', so ' + plural(x, 'ten') + ' add ' + plural(y, 'ten') + ' is ' + s + ' tens. ' + s + ' tens is ' + (10 * s) + '.' : s + ' take away ' + y + ' is ' + x + ', so ' + s + ' tens take away ' + plural(y, 'ten') + ' is ' + plural(x, 'ten') + '. That is ' + (10 * x) + '.'}",
+        "misconceptions": [
+          {
+            "id": "face_value",
+            "when": "((true) && (op == 'add' ? s : x) != null && (op == 'add' ? s : x) >= 0 && !has([a, b], op == 'add' ? s : x) && abs((op == 'add' ? s : x) - (answer)) > 1) && (response == (op == 'add' ? s : x))",
+            "example": "((true) && (op == 'add' ? s : x) != null && (op == 'add' ? s : x) >= 0 && !has([a, b], op == 'add' ? s : x) && abs((op == 'add' ? s : x) - (answer)) > 1) ? (op == 'add' ? s : x) : answer"
+          },
+          {
+            "id": "added",
+            "when": "((op == 'sub') && (a + b) != null && (a + b) >= 0 && !has([a, b], a + b) && abs((a + b) - (answer)) > 1 && (a + b) != (op == 'add' ? s : x)) && (response == (a + b))",
+            "example": "((op == 'sub') && (a + b) != null && (a + b) >= 0 && !has([a, b], a + b) && abs((a + b) - (answer)) > 1 && (a + b) != (op == 'add' ? s : x)) ? (a + b) : answer"
+          },
+          {
+            "id": "subtracted",
+            "when": "((op == 'add' && x != y) && (a - b) != null && (a - b) >= 0 && !has([a, b], a - b) && abs((a - b) - (answer)) > 1 && (a - b) != (op == 'add' ? s : x) && (a - b) != (a + b)) && (response == (a - b))",
+            "example": "((op == 'add' && x != y) && (a - b) != null && (a - b) >= 0 && !has([a, b], a - b) && abs((a - b) - (answer)) > 1 && (a - b) != (op == 'add' ? s : x) && (a - b) != (a + b)) ? (a - b) : answer"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "op": {
+            "choose": [
+              "add",
+              "sub"
+            ]
+          },
+          "x": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "y": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "s": "x + y",
+          "a": "op == 'add' ? 10 * x : 10 * s",
+          "b": "10 * y"
+        },
+        "where": [
+          "band != 1 || x + y <= 9",
+          "band != 3 || x + y >= 10"
+        ],
+        "rep": "base-10",
+        "prompt": "{a} {op == 'add' ? '+' : '−'} {b} = ?",
+        "say": "{op == 'add' ? 'Put ' + plural(x, 'ten') + ' and ' + plural(y, 'ten') + ' together. How many is that?' : 'Here are ' + s + ' tens. Take away ' + b + '. How many are left?'}",
+        "widget": {
+          "type": "number-entry",
+          "show": "{{kind: 'row', items: op == 'add' ? [{kind: 'blocks', tens: x, ones: 0}, {kind: 'text', text: '+'}, {kind: 'blocks', tens: y, ones: 0}] : [{kind: 'blocks', tens: s, ones: 0}, {kind: 'text', text: '− ' + b}]}}"
+        },
+        "answer": "op == 'add' ? a + b : a - b",
+        "explain": "{op == 'add' ? x + ' add ' + y + ' is ' + s + ', so ' + plural(x, 'ten') + ' add ' + plural(y, 'ten') + ' is ' + s + ' tens. ' + s + ' tens is ' + (10 * s) + '.' : s + ' take away ' + y + ' is ' + x + ', so ' + s + ' tens take away ' + plural(y, 'ten') + ' is ' + plural(x, 'ten') + '. That is ' + (10 * x) + '.'}",
+        "misconceptions": [
+          {
+            "id": "face_value",
+            "when": "((true) && (op == 'add' ? s : x) != null && (op == 'add' ? s : x) >= 0 && !has([a, b, op == 'add' ? x : s, op == 'add' ? y : s], op == 'add' ? s : x) && abs((op == 'add' ? s : x) - (answer)) > 1) && (response == (op == 'add' ? s : x))",
+            "example": "((true) && (op == 'add' ? s : x) != null && (op == 'add' ? s : x) >= 0 && !has([a, b, op == 'add' ? x : s, op == 'add' ? y : s], op == 'add' ? s : x) && abs((op == 'add' ? s : x) - (answer)) > 1) ? (op == 'add' ? s : x) : answer"
+          },
+          {
+            "id": "added",
+            "when": "((op == 'sub') && (a + b) != null && (a + b) >= 0 && !has([a, b, op == 'add' ? x : s, op == 'add' ? y : s], a + b) && abs((a + b) - (answer)) > 1 && (a + b) != (op == 'add' ? s : x)) && (response == (a + b))",
+            "example": "((op == 'sub') && (a + b) != null && (a + b) >= 0 && !has([a, b, op == 'add' ? x : s, op == 'add' ? y : s], a + b) && abs((a + b) - (answer)) > 1 && (a + b) != (op == 'add' ? s : x)) ? (a + b) : answer"
+          },
+          {
+            "id": "subtracted",
+            "when": "((op == 'add' && x != y) && (a - b) != null && (a - b) >= 0 && !has([a, b, op == 'add' ? x : s, op == 'add' ? y : s], a - b) && abs((a - b) - (answer)) > 1 && (a - b) != (op == 'add' ? s : x) && (a - b) != (a + b)) && (response == (a - b))",
+            "example": "((op == 'add' && x != y) && (a - b) != null && (a - b) >= 0 && !has([a, b, op == 'add' ? x : s, op == 'add' ? y : s], a - b) && abs((a - b) - (answer)) > 1 && (a - b) != (op == 'add' ? s : x) && (a - b) != (a + b)) ? (a - b) : answer"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "face_value",
+      "description": "Uses the one-digit fact but forgets the numbers are tens (80 + 60 answered 14; 130 − 60 answered 7)",
+      "reaction": "The fact is right, but these are tens. Say it in tens. It's {answer}.",
+      "hint": "How many tens is that? What number is that many tens?"
+    },
+    {
+      "id": "added",
+      "description": "Adds when the question is take away (130 − 60 → 190)",
+      "reaction": "This one takes away, so the answer is smaller than the first number. It's {answer}.",
+      "hint": "Look at the sign. Is it add or take away?"
+    },
+    {
+      "id": "subtracted",
+      "description": "Takes away when the question adds (50 + 70 → 20)",
+      "reaction": "This one adds, so the answer is bigger than both numbers. It's {answer}.",
+      "hint": "Look at the sign. Is it add or take away?"
+    }
+  ]
+}

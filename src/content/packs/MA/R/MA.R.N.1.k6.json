@@ -1,0 +1,336 @@
+{
+  "unit": "MA.R.N.1.k6",
+  "version": "0.1.2",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Reception batch A",
+  "sources": [
+    "EYFS statutory framework, ELG Number (OGL): have a deep understanding of number to 10, including the composition of each number",
+    "KP description MA.R.N.1.k6"
+  ],
+  "meta": {
+    "title": "Ten frames"
+  },
+  "intro": "Today: we use a ten frame.",
+  "win": "You can read and fill ten frames, {name}!",
+  "parentTip": "draw a ten frame (2 rows of 5 boxes) on paper. Take turns putting pasta in it to show a number, top row first.",
+  "episode": {
+    "id": "n1-k6-main",
+    "title": "Five and some more",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 7,
+            "shape": "star"
+          }
+        },
+        "seconds": 4,
+        "say": "I have 7 {items}. Let's use a frame."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 0
+          },
+          "caption": "10 spaces"
+        },
+        "seconds": 5,
+        "say": "A ten frame has 10 spaces. 5 on top, 5 below."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 7
+          },
+          "caption": "5 and 2 more"
+        },
+        "seconds": 7,
+        "say": "Fill from the left. The top row is 5. Then 2 more. 7!"
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 8
+          }
+        },
+        "seconds": 6,
+        "say": "I count the empty spaces. 1, 2. So 2! How many counters are there?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "ten_frame",
+              "filled": 8
+            }
+          },
+          "answer": 8,
+          "diagnose": [
+            {
+              "response": 2,
+              "key": "counted_empty_spaces"
+            }
+          ],
+          "react": {
+            "correct": "Yes, 8! I counted the empty spaces.",
+            "counted_empty_spaces": "That's what I did! 2 spaces are empty. There are 8 counters.",
+            "other": "5 on top and 3 more. That's 8."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number",
+            "n": 6
+          }
+        },
+        "seconds": 4,
+        "say": "Your turn. Show 6 on the frame.",
+        "yourTurn": {
+          "widget": {
+            "type": "place-objects",
+            "zones": [
+              {
+                "kind": "ten-frame"
+              }
+            ],
+            "pool": 10,
+            "shape": "dot"
+          },
+          "answer": 6,
+          "react": {
+            "correct": "Yes! 5 on top and 1 more. That's 6.",
+            "other": "Fill the top row: 5. Then 1 more makes 6."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "n1-k6-reteach",
+    "title": "Five, then more",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "objects",
+                "count": 5,
+                "shape": "ball"
+              },
+              {
+                "kind": "objects",
+                "count": 2,
+                "shape": "ball"
+              }
+            ]
+          },
+          "caption": "5 and 2 more"
+        },
+        "seconds": 6,
+        "say": "5 balls here. 2 more there."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 10,
+            "labelEvery": 1,
+            "marks": [
+              5,
+              7
+            ]
+          }
+        },
+        "seconds": 6,
+        "say": "Start at 5. 2 more: 6, 7. That's 7."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              1,
+              10
+            ]
+          },
+          "ex": "n == 0 ? 'The frame is empty' : (n <= 5 ? 'The top row has ' + n : 'The top row is 5, then ' + (n - 5) + ' more')"
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                1,
+                5
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "choose": [
+                0,
+                6,
+                7,
+                8,
+                9,
+                10
+              ]
+            }
+          }
+        },
+        "rep": "ten-frame",
+        "prompt": "How many?",
+        "say": "How many counters are there?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "ten_frame",
+            "filled": "{n}"
+          }
+        },
+        "answer": "n",
+        "explain": "{ex}. It's {n}.",
+        "misconceptions": [
+          {
+            "id": "counted_empty_spaces",
+            "when": "abs(10 - 2 * n) > 2 && response == 10 - n",
+            "example": "abs(10 - 2 * n) > 2 ? 10 - n : n"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              1,
+              10
+            ]
+          },
+          "ex": "n == 0 ? 'The frame is empty' : (n <= 5 ? 'The top row has ' + n : 'The top row is 5, then ' + (n - 5) + ' more')"
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                1,
+                5
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "choose": [
+                6,
+                7,
+                8,
+                9,
+                10
+              ]
+            }
+          }
+        },
+        "band3Trap": {
+          "reason": "numbers above 5: fill the top row, then start the second",
+          "when": "n > 5"
+        },
+        "rep": "ten-frame",
+        "prompt": "Show {n}.",
+        "say": "Show {n} on the ten frame.",
+        "widget": {
+          "type": "place-objects",
+          "zones": [
+            {
+              "kind": "ten-frame"
+            }
+          ],
+          "pool": 10,
+          "shape": "dot"
+        },
+        "answer": "n",
+        "explain": "{ex}. It's {n}."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              2,
+              10
+            ]
+          },
+          "ex": "n == 0 ? 'The frame is empty' : (n <= 5 ? 'The top row has ' + n : 'The top row is 5, then ' + (n - 5) + ' more')"
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                2,
+                5
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "choose": [
+                7,
+                8,
+                9,
+                10
+              ]
+            }
+          }
+        },
+        "band3Trap": {
+          "reason": "7 to 10 in a line: fill the top row, then start the second",
+          "when": "n >= 7"
+        },
+        "rep": "objects",
+        "prompt": "Put these in the frame.",
+        "say": "Put this many in the ten frame.",
+        "widget": {
+          "type": "place-objects",
+          "zones": [
+            {
+              "kind": "ten-frame"
+            }
+          ],
+          "pool": 10,
+          "shape": "dot"
+        },
+        "answer": "n",
+        "explain": "{ex}. It's {n}."
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "counted_empty_spaces",
+      "description": "Counts the empty spaces in a ten frame instead of the counters (8 counters, says 2)",
+      "reaction": "You counted the empty spaces. Count the counters: {answer}.",
+      "hint": "Count only the spaces with a counter."
+    }
+  ]
+}

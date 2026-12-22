@@ -1,0 +1,440 @@
+{
+  "unit": "MA.Y3.NPV.4.k5",
+  "version": "0.3.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b01",
+  "sources": [
+    "NC Y3 maths statutory text (OGL): identify, represent and estimate numbers using different representations",
+    "KP description MA.Y3.NPV.4.k5"
+  ],
+  "meta": {
+    "title": "Swap a ten for ten ones"
+  },
+  "intro": "Today: make the same number in a new way by exchanging a ten for ten ones.",
+  "win": "You can exchange a ten for ten ones and keep the number the same, {name}!",
+  "parentTip": "make 42p with four 10p coins and two 1p coins. Swap one 10p for ten 1p coins. Count it again: is it still 42p?",
+  "episode": {
+    "id": "npv4-k5-main",
+    "title": "Same number, new blocks",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "tens": 4,
+            "ones": 2
+          },
+          "caption": "4 tens and 2 ones"
+        },
+        "seconds": 5,
+        "say": "We have 42 {items}: 4 tens and 2 ones."
+      },
+      {
+        "scene": "Regroup",
+        "props": {
+          "tens": 4,
+          "ones": 2,
+          "steps": [
+            {
+              "do": "break-ten"
+            }
+          ],
+          "caption": "blocks"
+        },
+        "seconds": 7,
+        "say": "Exchange one ten for ten ones. Now there are 3 tens and 12 ones. It is still 42!"
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "part_whole",
+            "whole": 42,
+            "parts": [
+              30,
+              12
+            ]
+          },
+          "caption": "42 = 30 + 12"
+        },
+        "seconds": 6,
+        "say": "So 42 is 40 and 2. It is also 30 and 12. Same number, made a new way."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "tens": 5,
+            "ones": 6
+          },
+          "caption": "56"
+        },
+        "seconds": 6,
+        "say": "56 is 5 tens and 6 ones. If I use only 4 tens, one ten becomes one more one. So 7 ones! How many ones are there really?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "56 = 4 tens and ? ones"
+            },
+            "maxDigits": 2
+          },
+          "answer": 16,
+          "diagnose": [
+            {
+              "response": 7,
+              "key": "ten_swapped_for_one"
+            },
+            {
+              "response": 6,
+              "key": "rigid_partition"
+            }
+          ],
+          "react": {
+            "correct": "Yes! One ten is worth ten ones, not one. 6 ones and 10 more make 16 ones.",
+            "ten_swapped_for_one": "That's what I did! But a ten is worth ten ones. 6 and 10 more make 16 ones.",
+            "rigid_partition": "With only 4 tens, one ten is left over. It becomes ten ones: 6 + 10 = 16.",
+            "other": "Exchange one ten for ten ones: 4 tens and 16 ones still make 56."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "35 with 2 tens"
+        },
+        "seconds": 5,
+        "say": "Your turn. Here is 35. Exchange a ten so there are only 2 tens. Keep it 35.",
+        "yourTurn": {
+          "widget": {
+            "type": "base-10-build",
+            "start": 35,
+            "target": 35,
+            "exchange": true,
+            "answer": "blocks"
+          },
+          "answer": 35,
+          "blocks": {
+            "tens": 2,
+            "ones": 15
+          },
+          "diagnose": [
+            {
+              "response": {
+                "tens": 3,
+                "ones": 5
+              },
+              "key": "rigid_partition"
+            }
+          ],
+          "react": {
+            "correct": "Yes! The ten became ten ones: 5 and 10 make 15. 2 tens and 15 ones is still 35.",
+            "rigid_partition": "That's still 3 tens. Break one ten into ten ones, so only 2 tens are left.",
+            "other": "Break one ten into ten ones. 2 tens and 15 ones make 35."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv4-k5-reteach",
+    "title": "Swap a coin",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "coins",
+            "coins": [
+              10,
+              10,
+              10,
+              10,
+              1,
+              1
+            ]
+          },
+          "caption": "42p"
+        },
+        "seconds": 6,
+        "say": "Four 10p coins and two 1p coins make 42p."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "coins",
+            "coins": [
+              10,
+              10,
+              10,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "caption": "still 42p"
+        },
+        "seconds": 7,
+        "say": "Swap one 10p for ten 1p coins. Now three 10p coins and twelve 1p coins. Still 42p."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "o": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "n": "10 * t + o",
+          "tt": "t - 1",
+          "rest": "o + 10"
+        },
+        "bands": {
+          "1": {
+            "t": {
+              "int": [
+                2,
+                5
+              ]
+            },
+            "o": {
+              "int": [
+                1,
+                5
+              ]
+            }
+          },
+          "3": {
+            "o": {
+              "choose": [
+                0,
+                8,
+                9
+              ]
+            }
+          }
+        },
+        "rep": "part-whole",
+        "prompt": "Fill in the missing part.",
+        "say": "{n} is split into {10 * tt} and another part. What is the missing part?",
+        "widget": {
+          "type": "fill-blanks",
+          "show": {
+            "kind": "part_whole",
+            "whole": "{n}",
+            "parts": [
+              "{10 * tt}",
+              null
+            ]
+          },
+          "text": "{n} = {10 * tt} + {{0}}",
+          "blanks": [
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[rest]",
+        "answerText": "{rest}",
+        "explain": "{n} is {plural(t, 'ten')} and {o == 0 ? 'no ones' : plural(o, 'one')}. {10 * tt} uses {plural(tt, 'ten')}, so one ten is left{o == 0 ? ': the missing part is 10' : ': 10 and ' + o + ' make ' + rest}.",
+        "misconceptions": [
+          {
+            "id": "rigid_partition",
+            "when": "o != 0 && str(response) == str([o])",
+            "example": "o != 0 ? [o] : [rest]"
+          }
+        ],
+        "band3Trap": {
+          "reason": "no ones (60 = 50 + 10) or 8 to 9 ones, so the missing part is 18 or 19",
+          "when": "o == 0 || o >= 8",
+          "rules": [
+            "rigid_partition"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "dir": {
+            "choose": [
+              "split",
+              "split"
+            ]
+          },
+          "t": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "o": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "n": "10 * t + o",
+          "tt": "t - 1",
+          "oo": "o + 10"
+        },
+        "bands": {
+          "1": {
+            "t": {
+              "int": [
+                2,
+                5
+              ]
+            }
+          },
+          "3": {
+            "dir": {
+              "choose": [
+                "split",
+                "join",
+                "join"
+              ]
+            }
+          }
+        },
+        "rep": "base-10",
+        "prompt": "{dir == 'split' ? n + ' = ' + plural(tt, 'ten') + ' and ? ones' : plural(tt, 'ten') + ' and ' + oo + ' ones = ?'}",
+        "say": "{dir == 'split' ? n + ' is ' + plural(tt, 'ten') + ' and how many ones?' : plural(tt, 'ten') + ' and ' + oo + ' ones. What number is that?'}",
+        "widget": {
+          "type": "number-entry",
+          "show": "{{kind: 'row', items: [{kind: 'blocks', tens: dir == 'split' ? t : tt, ones: dir == 'split' ? o : oo}, {kind: 'text', text: dir == 'split' ? '= ' + plural(tt, 'ten') + ' and ? ones' : '= ?'}]}}",
+          "maxDigits": 3
+        },
+        "answer": "dir == 'split' ? oo : n",
+        "explain": "{dir == 'split' ? 'Exchange one ten for ten ones: ' + o + ' ones and 10 more make ' + oo + '. So ' + n + ' is ' + plural(tt, 'ten') + ' and ' + oo + ' ones' : oo + ' ones is a ten and ' + plural(o, 'one') + '. So ' + plural(tt, 'ten') + ' and ' + oo + ' ones make ' + n}.",
+        "misconceptions": [
+          {
+            "id": "ten_swapped_for_one",
+            "when": "dir == 'split' && o + 1 != t && o + 1 != tt && response == o + 1",
+            "example": "dir == 'split' && o + 1 != t && o + 1 != tt ? o + 1 : (dir == 'split' ? oo : n)"
+          },
+          {
+            "id": "rigid_partition",
+            "when": "dir == 'split' && response == o",
+            "example": "dir == 'split' ? o : n",
+            "overlapOk": "copying the ones count shown, not adding the exchanged ten, is the rigid-partition error"
+          },
+          {
+            "id": "ignore_extra_ten",
+            "when": "dir == 'join' && t > 2 && response == n - 10",
+            "example": "dir == 'join' && t > 2 ? n - 10 : (dir == 'split' ? oo : n)"
+          }
+        ],
+        "band3Trap": {
+          "reason": "most questions go the other way: 3 tens and 15 ones, where a ten hides in the ones",
+          "when": "dir == 'join'",
+          "rules": [
+            "ignore_extra_ten"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "o": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "n": "10 * t + o",
+          "tt": "t - 1"
+        },
+        "bands": {
+          "1": {
+            "t": {
+              "int": [
+                2,
+                5
+              ]
+            }
+          },
+          "3": {
+            "o": {
+              "choose": [
+                0,
+                0,
+                9
+              ]
+            }
+          }
+        },
+        "rep": "base-10",
+        "prompt": "Make {n} with only {plural(tt, 'ten')}.",
+        "say": "Here is {n}. Exchange blocks so there {tt == 1 ? 'is' : 'are'} only {plural(tt, 'ten')}. Keep it {n}.",
+        "widget": {
+          "type": "base-10-build",
+          "start": "{n}",
+          "target": "{n}",
+          "exchange": true,
+          "answer": "blocks"
+        },
+        "answer": "{tens: tt, ones: o + 10}",
+        "answerText": "{plural(tt, 'ten')} and {o + 10} ones",
+        "explain": "Exchange one ten for ten ones: {plural(tt, 'ten')} and {o + 10} ones still make {n}.",
+        "band3Trap": {
+          "reason": "no ones to start with in most items, so all the ones come from the exchanged ten",
+          "when": "o == 0"
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "rigid_partition",
+      "description": "Only knows the standard split and keeps just the ones digit (42 = 30 + 2, or 56 = 4 tens and 6 ones)",
+      "reaction": "One ten is left over, and it becomes ten ones. It's {answer}.",
+      "hint": "How many tens did you use? Where did the other ten go?"
+    },
+    {
+      "id": "ten_swapped_for_one",
+      "description": "When exchanging, swaps a ten for just one one (56 = 4 tens and 7 ones)",
+      "reaction": "A ten is worth ten ones, not one. It's {answer}.",
+      "hint": "How many ones is one ten worth?"
+    },
+    {
+      "id": "ignore_extra_ten",
+      "description": "Misses the ten hiding in 10 or more ones (3 tens and 15 ones → 35, not 45)",
+      "reaction": "There's a ten hiding in those ones! It's {answer}.",
+      "hint": "Can you make a ten out of the ones?"
+    }
+  ]
+}

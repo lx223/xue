@@ -1,0 +1,199 @@
+{
+  "unit": "MA.Y2.NPV.2.k6",
+  "meta": {
+    "schoolStep": "Use zero to hold the ones place"
+  },
+  "parentTip": "say a 'ty' number (forty) and a 'teen' number (fourteen) and ask which is bigger.",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content-agent (Claude), 2026-11-21",
+  "sources": [
+    "DfE Y2 NPV statutory requirements",
+    "KP description MA.Y2.NPV.2.k6"
+  ],
+  "intro": "Today: the zero that holds a place!",
+  "win": "Forty, fourteen, four — you can tell them apart, {name}!",
+  "episode": {
+    "id": "npv2-u6-main",
+    "title": "The hero zero",
+    "beats": [
+      {
+        "scene": "ZeroPlaceholder",
+        "props": {
+          "t": 4,
+          "stage": "ones"
+        },
+        "seconds": 4,
+        "say": "Four little cubes. That's four."
+      },
+      {
+        "scene": "ZeroPlaceholder",
+        "props": {
+          "t": 4,
+          "stage": "tens"
+        },
+        "seconds": 6,
+        "say": "Four tens! That's forty. We write 4 for the tens… and a zero to hold the ones place. Hero zero!"
+      },
+      {
+        "scene": "ZeroPlaceholder",
+        "props": {
+          "t": 4,
+          "stage": "teen"
+        },
+        "seconds": 6,
+        "say": "And fourteen is one ten and four ones. Forty. Fourteen. They sound alike, but they're very different!"
+      },
+      {
+        "scene": "ZeroPlaceholder",
+        "props": {
+          "t": 6,
+          "stage": "tens"
+        },
+        "seconds": 2,
+        "say": "Your turn. Which number is sixty?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "words",
+              "text": "sixty"
+            },
+            "options": [
+              {
+                "label": "6",
+                "value": "6"
+              },
+              {
+                "label": "16",
+                "value": "16"
+              },
+              {
+                "label": "60",
+                "value": "60"
+              }
+            ]
+          },
+          "answer": "60",
+          "diagnose": [
+            {
+              "response": "6",
+              "key": "drop_zero"
+            },
+            {
+              "response": "16",
+              "key": "teen_ty"
+            }
+          ],
+          "react": {
+            "correct": "Sixty! 6 tens and a hero zero.",
+            "drop_zero": "That's six ones! Sixty is 6 tens — it needs the zero: 60.",
+            "teen_ty": "That's sixteen — a 'teen'. Sixty is a 'ty': 6 tens. 60!",
+            "other": "Sixty is 60."
+          }
+        }
+      },
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "tens": 7,
+          "ones": 0,
+          "digits": false
+        },
+        "seconds": 3,
+        "say": "Seven tens… so I write 7! Right, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "blocks",
+              "tens": 7,
+              "ones": 0
+            },
+            "options": [
+              {
+                "label": "Yes, 7",
+                "value": "7"
+              },
+              {
+                "label": "No, 70",
+                "value": "70"
+              }
+            ]
+          },
+          "answer": "70",
+          "diagnose": [
+            {
+              "response": "7",
+              "key": "drop_zero"
+            }
+          ],
+          "react": {
+            "correct": "Seventy! I forgot my hero zero. Thank you!",
+            "drop_zero": "Hmm, 7 would be seven little ones. These are tens! We need a zero: 70.",
+            "other": "It's seventy: 70."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv2-u6-reteach",
+    "title": "Teen or ty?",
+    "beats": [
+      {
+        "scene": "ZeroPlaceholder",
+        "props": {
+          "t": 3,
+          "stage": "tens"
+        },
+        "seconds": 5,
+        "say": "Thir-TY is 3 tens. We write 3 and a zero: 30."
+      },
+      {
+        "scene": "ZeroPlaceholder",
+        "props": {
+          "t": 3,
+          "stage": "teen"
+        },
+        "seconds": 5,
+        "say": "Thir-TEEN is 1 ten and 3 ones: 13. Teen numbers always start with 1."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "zero_choice",
+      "params": {
+        "target": "ty"
+      }
+    },
+    {
+      "generator": "zero_choice",
+      "params": {
+        "target": "teen"
+      }
+    },
+    {
+      "generator": "read_number",
+      "params": {
+        "zeroOnes": true,
+        "visual": "blocks"
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "drop_zero",
+      "description": "Leaves out the zero (writes 4 for forty)",
+      "reaction": "Without the zero it's just ones! It's {answer}.",
+      "hint": "Tens but no ones? Write a zero in the ones place."
+    },
+    {
+      "id": "teen_ty",
+      "description": "Mixes up 'teen' and 'ty' numbers (fourteen and forty)",
+      "reaction": "Teen and ty sound alike! It's {answer}.",
+      "hint": "'Teen' numbers start with 1. 'Ty' numbers end with 0."
+    }
+  ]
+}

@@ -1,0 +1,369 @@
+{
+  "unit": "MA.Y1.NPV.5.k3",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y1 batch B",
+  "sources": [
+    "NC Y1 maths statutory text (OGL): read and write numbers from 1 to 20 in numerals and words",
+    "KP description MA.Y1.NPV.5.k3"
+  ],
+  "meta": {
+    "title": "Spell the words to ten"
+  },
+  "intro": "Today: we spell the number words from one to ten.",
+  "win": "You can spell number words to ten, {name}!",
+  "parentTip": "write a number word on a sticky note each day. Read it together and spell it out loud.",
+  "episode": {
+    "id": "npv5-k3-main",
+    "title": "Every letter counts",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 4
+          },
+          "caption": "4"
+        },
+        "seconds": 5,
+        "say": "I've got 4 {items}. Let's write 4 as a word."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "number",
+                "n": 4
+              },
+              {
+                "kind": "words",
+                "text": "four"
+              }
+            ]
+          }
+        },
+        "seconds": 5,
+        "say": "4 is four. We spell it f, o, u, r."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "four",
+          "sub": "f, o, u, r"
+        },
+        "seconds": 5,
+        "say": "Say the letters as you write them: f, o, u, r."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number",
+            "n": 8
+          }
+        },
+        "seconds": 6,
+        "say": "Eight sounds like ate. So I'll spell it a, t, e! Right, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "number",
+              "n": 8
+            },
+            "options": [
+              {
+                "label": "ate",
+                "value": "ate"
+              },
+              {
+                "label": "eihgt",
+                "value": "eihgt"
+              },
+              {
+                "label": "eight",
+                "value": "eight"
+              }
+            ]
+          },
+          "answer": "eight",
+          "diagnose": [
+            {
+              "response": "ate",
+              "key": "spelled_as_it_sounds"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Eight has letters we don't hear: e, i, g, h, t.",
+            "spelled_as_it_sounds": "That's what I did! But ate is a different word. Eight is e, i, g, h, t.",
+            "other": "Eight is spelled e, i, g, h, t."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number",
+            "n": 6
+          }
+        },
+        "seconds": 5,
+        "say": "Your turn. Write 6 as a word.",
+        "yourTurn": {
+          "widget": {
+            "type": "text-entry",
+            "show": {
+              "kind": "number",
+              "n": 6
+            },
+            "placeholder": "type the word"
+          },
+          "answer": "six",
+          "react": {
+            "correct": "Yes! s, i, x spells six.",
+            "other": "6 is six: s, i, x."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv5-k3-reteach",
+    "title": "Count, then spell",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "objects",
+                "count": 9
+              },
+              {
+                "kind": "words",
+                "text": "nine"
+              }
+            ]
+          },
+          "caption": "9"
+        },
+        "seconds": 5,
+        "say": "Count: 9. The word is nine: n, i, n, e."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "ten_frame",
+                "filled": 10
+              },
+              {
+                "kind": "words",
+                "text": "ten"
+              }
+            ]
+          },
+          "caption": "10"
+        },
+        "seconds": 5,
+        "say": "A full ten frame is 10. The word is ten: t, e, n."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              1,
+              10
+            ]
+          },
+          "m": "n == 2 || n == 3 ? 10 : (n == 10 ? 2 : -1)"
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                1,
+                5
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "int": [
+                6,
+                10
+              ]
+            }
+          }
+        },
+        "rep": "text-passage",
+        "prompt": "Write this word as a number.",
+        "say": "Read the word. Type the number it says.",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "words",
+            "text": "{words(n)}"
+          },
+          "maxDigits": 2
+        },
+        "answer": "n",
+        "answerText": "{n} is {words(n)}",
+        "explain": "The letters spell {words(n)}. That's {n}.",
+        "misconceptions": [
+          {
+            "id": "first_letter_guess",
+            "when": "m >= 0 && response == m",
+            "example": "m >= 0 ? m : n"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              1,
+              10
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                1,
+                5
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "int": [
+                6,
+                10
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "Write {n} as a word.",
+        "say": "Write this number as a word.",
+        "widget": {
+          "type": "text-entry",
+          "show": {
+            "kind": "number",
+            "n": "{n}"
+          },
+          "placeholder": "type the word"
+        },
+        "answer": "words(n)",
+        "check": {
+          "kind": "text",
+          "accept": "{[words(n)]}"
+        },
+        "answerText": "{n} is {words(n)}",
+        "explain": "{n} is {words(n)}: {join(map(range(0, len(words(n)) - 1), slice(words(n), it, it + 1)), ', ')}."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              1,
+              10
+            ]
+          },
+          "LA": "['', 'nine', 'ten', 'two', 'five', 'four', 'seven', 'six', 'three', 'one', 'two']",
+          "LB": "['', 'won', 'too', 'ten', 'for', 'nine', 'nine', 'ten', 'ate', 'six', 'three']",
+          "PH": "['', 'wun', 'too', 'thri', 'for', 'fiv', 'siks', 'sevun', 'ate', 'nyn', 'tenn']",
+          "la": "at(LA, n)",
+          "o2": "band == 3 ? at(PH, n) : at(LB, n)",
+          "hs": "band == 3 || n == 1 || n == 2 || n == 4 || n == 8",
+          "fl": "slice(la, 0, 1) == slice(words(n), 0, 1)"
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                1,
+                5
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "choose": [
+                3,
+                5,
+                6,
+                7,
+                9
+              ]
+            }
+          }
+        },
+        "rep": "text-passage",
+        "prompt": "Which word is {n}?",
+        "say": "Look at the number. Which word is it?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "number",
+            "n": "{n}"
+          },
+          "options": "{[words(n), la, o2]}"
+        },
+        "answer": "words(n)",
+        "answerText": "{n} is spelled {words(n)}",
+        "explain": "{n} is {words(n)}: {join(map(range(0, len(words(n)) - 1), slice(words(n), it, it + 1)), ', ')}.",
+        "misconceptions": [
+          {
+            "id": "spelled_as_it_sounds",
+            "when": "hs && response == o2",
+            "example": "hs ? o2 : words(n)"
+          },
+          {
+            "id": "first_letter_guess",
+            "when": "fl && response == la",
+            "example": "fl ? la : words(n)"
+          }
+        ],
+        "band3Trap": "one made-up sound spelling (fiv, siks, sevun) beside the real word"
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "first_letter_guess",
+      "description": "Reads only the first letter of a number word and takes another number that starts the same way (reads ten as 2; picks five for 4)",
+      "reaction": "Both words start the same way. Read every letter: {answer}.",
+      "hint": "Look past the first letter. What do the other letters say?"
+    },
+    {
+      "id": "spelled_as_it_sounds",
+      "description": "Spells a number word the way it sounds (ate for eight, for for four, wun for one)",
+      "reaction": "That's how it sounds, but not how we spell it. {answer}.",
+      "hint": "A sound can be spelled more than one way. Which is the number word?"
+    }
+  ]
+}

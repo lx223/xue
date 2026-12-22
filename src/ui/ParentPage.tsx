@@ -1,0 +1,350 @@
+// Grown-ups area: progress with retention proof, content review, settings and testing tools. Built from UI SDK parts.
+import { Accordion, AccordionHeader, AccordionItem, AccordionPanel, AccordionTrigger } from "@ui-sdk/react/accordion";
+import {
+  AlertDialog,
+  AlertDialogBackdrop,
+  AlertDialogClose,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@ui-sdk/react/alert-dialog";
+import { Button } from "@ui-sdk/react/button";
+import { Meter, MeterIndicator, MeterLabel, MeterTrack } from "@ui-sdk/react/meter";
+import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
+import { toast } from "@ui-sdk/react/toast";
+import { useMemo, useState } from "react";
+import type { MasteryState } from "../core/learner/mastery";
+import { parentReport } from "../core/parent/summary";
+import { DAY } from "../core/util/clock";
+import { THEMES } from "../content";
+import { Gallery } from "../widgets/Gallery";
+import { EpisodePlayer } from "./EpisodePlayer";
+import { ProfileForm, YearSelect, yearLabel } from "./Setup";
+import { DEFAULT_YEAR } from "../core/planner/scope";
+import { type Profile, services } from "./services";
+
+const STATE: Record<MasteryState, { label: string; tone: string }> = {
+  unknown: { label: "Not started", tone: "muted" },
+  learning: { label: "Learning", tone: "amber" },
+  secure: { label: "Learnt — re-check to come", tone: "blue" },
+  learnt: { label: "Learnt ✓ remembered", tone: "green" },
+  needs_review: { label: "Got wobbly", tone: "red" },
+};
+
+const fmt = (t?: number) => (t ? new Date(t).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }) : "—");
+
+export function ParentPage({ profile, onProfile, onClose }: { profile: Profile; onProfile: (p: Profile) => void; onClose: () => void }) {
+  const [tab, setTab] = useState("progress");
+  const [version, setVersion] = useState(0);
+  const bump = () => setVersion((v) => v + 1);
+  const now = services.clock.now();
+  const report = useMemo(
+    () => parentReport(services.log.all(), services.curriculum, services.packs, now, profile.name),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [version, now, profile.name],
+  );
+
+  const shiftClock = (days: number | null) => {
+    services.clock.offset = days === null ? 0 : services.clock.offset + days * DAY;
+    bump();
+    toast(days === null ? "Clock reset to today" : `Jumped ${days} day${days > 1 ? "s" : ""} ahead`, {
+      description: `App date is now ${fmt(services.clock.now())}.`,
+    });
+  };
+
+  return (
+    <div className="gu-page">
+      <Tabs value={tab} onValueChange={(v) => setTab(String(v))} className="gu-tabs">
+        <header className="gu-head">
+          <h1>Grown-ups</h1>
+          <TabsList aria-label="Grown-ups sections" className="gu-tablist">
+            <TabsTab value="progress">Progress</TabsTab>
+            <TabsTab value="content">Content</TabsTab>
+            <TabsTab value="widgets">Widgets</TabsTab>
+            <TabsTab value="settings">Settings</TabsTab>
+          </TabsList>
+          <Button className="gu-button" onClick={onClose}>
+            Back to Pip
+          </Button>
+        </header>
+
+        <TabsPanel value="progress">
+          {!profile.year && <AskYear profile={profile} onProfile={onProfile} />}
+          <section className="gu-card">
+            <h2>This week</h2>
+            <p className="gu-note">{report.weeklyNote}</p>
+            <p className="gu-fine">
+              {report.sessionsThisWeek} session{report.sessionsThisWeek === 1 ? "" : "s"} · {report.minutesThisWeek} min
+            </p>
+            {profile.reward && (
+              <Meter value={Math.min(report.learntCount, profile.reward.goal)} max={profile.reward.goal} className="gu-meter">
+                <div className="gu-meter-head">
+                  <MeterLabel>Towards {profile.reward.text}</MeterLabel>
+                  <span className="gu-fine">
+                    {report.learntCount} of {profile.reward.goal}
+                  </span>
+                </div>
+                <MeterTrack>
+                  <MeterIndicator />
+                </MeterTrack>
+              </Meter>
+            )}
+          </section>
+
+          <section className="gu-card">
+            <h2>Tens and ones (Year 2 place value)</h2>
+            <div className="gu-table-wrap">
+              <table className="gu-table">
+                <thead>
+                  <tr>
+                    <th>Step</th>
+                    <th>Status</th>
+                    <th>Learnt</th>
+                    <th>Re-checked</th>
+                    <th>Next re-check</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {report.units.map((u) => (
+                    <tr key={u.unit}>
+                      <td>
+                        <strong>{u.title}</strong>
+                        <div className="gu-fine">{u.goal}</div>
+                      </td>
+                      <td>
+                        <span className="gu-badge" data-tone={STATE[u.state].tone}>
+                          {STATE[u.state].label}
+                        </span>
+                        {u.flagged && <div className="gu-fine gu-warn">Found this hard twice — worth doing together.</div>}
+                      </td>
+                      <td>{fmt(u.securedAt)}</td>
+                      <td>{u.lastRevisitAt ? `${fmt(u.lastRevisitAt)} ${u.stillKnew ? "✓ still knew it" : "✗ forgot"}` : "—"}</td>
+                      <td>{fmt(u.nextReview)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section className="gu-card">
+            <h2>Tricky bits</h2>
+            {report.hardSpots.length === 0 ? (
+              <p className="gu-fine">Nothing yet.</p>
+            ) : (
+              <ul className="gu-list">
+                {report.hardSpots.slice(0, 5).map((h) => (
+                  <li key={h.unit + h.misconception}>
+                    {h.description} <span className="gu-fine">({h.count}×)</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        </TabsPanel>
+
+        <TabsPanel value="content">
+          <ContentReview profile={profile} />
+        </TabsPanel>
+
+        <TabsPanel value="widgets">
+          <p className="gu-lead">Every activity type, with a demo question. Answers are checked the same way as in a session.</p>
+          {tab === "widgets" && <Gallery embedded />}
+        </TabsPanel>
+
+        <TabsPanel value="settings">
+          <section className="gu-card">
+            <h2>Child</h2>
+            <ProfileForm
+              initial={profile}
+              showSubjects
+              saveLabel="Save"
+              onSave={(p) => {
+                onProfile(p);
+                toast("Saved", { description: `Pip will call them ${p.name}.` });
+              }}
+            />
+          </section>
+
+          <section className="gu-card">
+            <h2>Testing</h2>
+            <p className="gu-fine">
+              Jump the clock forward to see re-checks come due. App date: <strong>{fmt(now)}</strong>
+              {services.clock.offset ? ` (shifted ${Math.round(services.clock.offset / DAY)} days)` : ""}
+            </p>
+            <div className="gu-row">
+              {[1, 2, 7].map((d) => (
+                <Button key={d} className="gu-button" onClick={() => shiftClock(d)}>
+                  +{d} day{d > 1 ? "s" : ""}
+                </Button>
+              ))}
+              <Button className="gu-button" onClick={() => shiftClock(null)}>
+                Reset clock
+              </Button>
+              <AlertDialog>
+                <AlertDialogTrigger className="gu-button gu-danger">Reset progress</AlertDialogTrigger>
+                <AlertDialogBackdrop className="gu-backdrop" />
+                <AlertDialogContent className="gu-dialog">
+                  <AlertDialogTitle>Delete all of {profile.name}'s progress?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    Everything Pip knows about what {profile.name} has learnt on this device will be deleted. This can't be undone.
+                  </AlertDialogDescription>
+                  <div className="gu-row gu-dialog-actions">
+                    <AlertDialogClose className="gu-button">Cancel</AlertDialogClose>
+                    <AlertDialogClose
+                      value="confirm"
+                      className="gu-button gu-danger-solid"
+                      onClick={() => {
+                        services.log.clear();
+                        services.clock.offset = 0;
+                        bump();
+                        toast("Progress deleted");
+                      }}
+                    >
+                      Delete progress
+                    </AlertDialogClose>
+                  </div>
+                </AlertDialogContent>
+              </AlertDialog>
+            </div>
+          </section>
+        </TabsPanel>
+      </Tabs>
+    </div>
+  );
+}
+
+function ContentReview({ profile }: { profile: Profile }) {
+  const [preview, setPreview] = useState<{ unit: string; reteach: boolean } | null>(null);
+  if (preview) {
+    const pack = services.packs[preview.unit];
+    return (
+      <section className="gu-preview">
+        <Button className="gu-button" onClick={() => setPreview(null)}>
+          ← Back to content
+        </Button>
+        <EpisodePlayer
+          episode={preview.reteach ? pack.reteach : pack.episode}
+          theme={THEMES[profile.theme]}
+          childName={profile.name}
+          onDone={() => setPreview(null)}
+        />
+      </section>
+    );
+  }
+  return (
+    <section>
+      <p className="gu-lead">Drafted by the content agent. Each pack needs a person to review it before children use it.</p>
+      <ContentStatus />
+      <Accordion multiple className="gu-accordion">
+        {services.curriculum.units
+          .filter((u) => services.packs[u.id])
+          .map((u) => {
+          const p = services.packs[u.id];
+          return (
+            <AccordionItem key={u.id} value={u.id}>
+              <AccordionHeader>
+                <AccordionTrigger>
+                  <span>
+                    <strong>{u.title}</strong> <span className="gu-fine">{u.id} · v{p.version}</span>
+                  </span>
+                  <span className="gu-badge" data-tone={p.reviewed ? "green" : "red"}>
+                    {p.reviewed ? "Reviewed" : "Not reviewed"}
+                  </span>
+                </AccordionTrigger>
+              </AccordionHeader>
+              <AccordionPanel>
+                <div className="gu-panel-body">
+                  <p className="gu-fine">
+                    {u.goal} School step: {u.schoolStep ?? "—"}. Drafted by {p.draftedBy}.
+                  </p>
+                  <div className="gu-row">
+                    <Button className="gu-button" onClick={() => setPreview({ unit: u.id, reteach: false })}>
+                      ▶ Watch episode
+                    </Button>
+                    <Button className="gu-button" onClick={() => setPreview({ unit: u.id, reteach: true })}>
+                      ▶ Watch re-teach
+                    </Button>
+                    <a className="gu-button" href={`?storyboard=${encodeURIComponent(u.id)}`} target="_blank" rel="noreferrer">
+                      Storyboard
+                    </a>
+                  </div>
+                  <h3>Episode: {p.episode.title}</h3>
+                  <ol>
+                    {p.episode.beats.map((b, i) => (
+                      <li key={i}>
+                        <code>{b.scene}</code> {b.say} {b.yourTurn && <em>— your turn ({b.yourTurn.widget.type})</em>}
+                      </li>
+                    ))}
+                  </ol>
+                  <h3>Questions</h3>
+                  <p className="gu-fine">{p.items.map((s) => `${s.generator}${s.params ? ` ${JSON.stringify(s.params)}` : ""}`).join(" · ")}</p>
+                  <h3>Misconceptions Pip reacts to</h3>
+                  <ul className="gu-list">
+                    {p.misconceptions.map((m) => (
+                      <li key={m.id}>
+                        <strong>{m.description}.</strong> Pip: “{m.reaction}” Hint: “{m.hint}”
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </AccordionPanel>
+            </AccordionItem>
+          );
+        })}
+      </Accordion>
+    </section>
+  );
+}
+
+/** What the app loaded: curriculum size, packs, and anything rejected or not yet buildable. */
+function ContentStatus() {
+  const r = services.report;
+  const warnings = r.packs.flatMap((p) => p.warnings.map((w) => `${p.unit}: ${w}`));
+  return (
+    <div className="gu-panel-body">
+      <p className="gu-fine">
+        Curriculum: {services.curriculum.objectives.length} objectives, {services.curriculum.units.length} knowledge points from{" "}
+        {r.curriculumFiles.length} file(s). Taught: {r.taught.length}. Not yet taught (no content): {r.untaughtCount}.
+      </p>
+      {r.rejected.length > 0 && (
+        <ul className="gu-list">
+          {r.rejected.map((p) => (
+            <li key={p.file}>
+              <strong>Pack not loaded: {p.file}</strong> — {p.problems.slice(0, 3).join("; ")}
+            </li>
+          ))}
+        </ul>
+      )}
+      {(r.curriculumProblems.length > 0 || warnings.length > 0) && (
+        <p className="gu-fine">
+          {r.curriculumProblems.length} curriculum problem(s), {warnings.length} content warning(s) — see the browser console.
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** Profiles made before school years existed: ask once (Pip uses Year 2 until then). */
+function AskYear({ profile, onProfile }: { profile: Profile; onProfile: (p: Profile) => void }) {
+  const [year, setYear] = useState(DEFAULT_YEAR);
+  return (
+    <section className="gu-card gu-ask-year">
+      <h2>Which school year is {profile.name} in?</h2>
+      <p className="gu-fine">Pip teaches that year's maths, after a short warm-up to spot gaps. Until you choose, Pip uses Year 2.</p>
+      <div className="gu-row">
+        <YearSelect value={year} onChange={setYear} />
+        <Button
+          className="gu-button gu-primary"
+          onClick={() => {
+            onProfile({ ...profile, year });
+            toast("Saved", { description: `${profile.name} is in ${yearLabel(year)}.` });
+          }}
+        >
+          Save
+        </Button>
+      </div>
+    </section>
+  );
+}

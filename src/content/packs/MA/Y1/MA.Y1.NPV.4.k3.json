@@ -1,0 +1,355 @@
+{
+  "unit": "MA.Y1.NPV.4.k3",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y1 batch B",
+  "sources": [
+    "NC Y1 maths statutory text (OGL): identify and represent numbers using objects and pictorial representations including the number line, and use the language of: equal to, more than, less than (fewer), most, least",
+    "KP description MA.Y1.NPV.4.k3"
+  ],
+  "meta": {
+    "title": "Fill a ten frame"
+  },
+  "intro": "Today: we show numbers with counters on ten frames.",
+  "win": "You can show numbers on ten frames, {name}!",
+  "parentTip": "draw a ten frame on paper: 2 rows of 5 boxes. Fill it with buttons to show a number.",
+  "episode": {
+    "id": "npv4-k3-main",
+    "title": "Fill the frame",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 8
+          },
+          "caption": "8"
+        },
+        "seconds": 5,
+        "say": "I've got 8 {items}. Let's put them on a ten frame."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 8
+          },
+          "caption": "5 and 3 more"
+        },
+        "seconds": 5,
+        "say": "Fill the top row first: that's 5. Then 3 more on the bottom row."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 13,
+            "frames": 2
+          },
+          "caption": "10 and 3 more"
+        },
+        "seconds": 5,
+        "say": "For 13, fill one frame: that's 10. Then put 3 more in the next frame."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 7
+          }
+        },
+        "seconds": 6,
+        "say": "I count the empty squares: 1, 2, 3. So this frame shows 3! Am I right, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "ten_frame",
+              "filled": 7
+            }
+          },
+          "answer": 7,
+          "diagnose": [
+            {
+              "response": 3,
+              "key": "counted_empty_spaces"
+            }
+          ],
+          "react": {
+            "correct": "Yes! We count the counters, not the empty squares. There are 7.",
+            "counted_empty_spaces": "That's what I did! But 3 is the empty squares. Count the counters: 7.",
+            "other": "Count the counters: 5 on top, then 6, 7. There are 7."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 0,
+            "frames": 2
+          }
+        },
+        "seconds": 5,
+        "say": "Your turn. Put 12 counters on the ten frames.",
+        "yourTurn": {
+          "widget": {
+            "type": "place-objects",
+            "zones": [
+              {
+                "kind": "ten-frame",
+                "capacity": 20
+              }
+            ]
+          },
+          "answer": 12,
+          "react": {
+            "correct": "Yes! One full frame is 10, and 2 more make 12.",
+            "other": "Fill one frame with 10. Then put 2 more: 12."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv4-k3-reteach",
+    "title": "Cubes in a line",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "tens": 0,
+            "ones": 9
+          },
+          "caption": "9 cubes"
+        },
+        "seconds": 5,
+        "say": "Here are 9 cubes. Count them: 1, 2, 3, 4, 5, 6, 7, 8, 9."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "tens": 1,
+            "ones": 4
+          },
+          "caption": "10 and 4 more"
+        },
+        "seconds": 5,
+        "say": "Snap 10 cubes into a stick. The stick and 4 more cubes make 14."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              1,
+              20
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                1,
+                10
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "int": [
+                11,
+                20
+              ]
+            }
+          }
+        },
+        "rep": "ten-frame",
+        "prompt": "Put {plural(n, 'counter')} on the ten frames.",
+        "say": "Put {plural(n, 'counter')} on the ten frames.{n > 10 ? ' Fill one frame first.' : ''}",
+        "widget": {
+          "type": "place-objects",
+          "zones": [
+            {
+              "kind": "ten-frame",
+              "capacity": 20
+            }
+          ]
+        },
+        "answer": "n",
+        "explain": "{n < 5 ? 'Put ' + plural(n, 'counter') + ' in the top row' : (n == 5 ? 'Fill the top row: 5' : (n < 10 ? 'Fill the top row with 5, then put ' + (n - 5) + ' more below: ' + n : (n == 10 ? 'Fill the whole frame: 10' : (n == 20 ? 'Fill both frames: 20' : 'Fill one frame with 10, then put ' + (n - 10) + ' more: ' + n))))}."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              1,
+              19
+            ],
+            "not": [
+              5,
+              10
+            ]
+          },
+          "c": "n <= 10 ? 10 - n : 20 - n",
+          "e": "n + 2 != c && n + 2 <= 19 ? n + 2 : n - 2",
+          "pos": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "vals": "insertAt([c, e], pos, n)",
+          "fr": "n > 8 ? 2 : 1",
+          "AB": "['A', 'B', 'C']"
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                1,
+                9
+              ],
+              "not": [
+                5
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "int": [
+                11,
+                19
+              ]
+            }
+          }
+        },
+        "rep": "objects",
+        "prompt": "Which ten frame shows the same number?",
+        "say": "Count the dots. Which ten frame shows the same number?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "objects",
+            "count": "{n}",
+            "shape": "dot"
+          },
+          "options": [
+            {
+              "value": "A",
+              "alt": "a ten frame",
+              "visual": "{{kind: 'ten_frame', filled: vals[0], frames: fr}}"
+            },
+            {
+              "value": "B",
+              "alt": "a ten frame",
+              "visual": "{{kind: 'ten_frame', filled: vals[1], frames: fr}}"
+            },
+            {
+              "value": "C",
+              "alt": "a ten frame",
+              "visual": "{{kind: 'ten_frame', filled: vals[2], frames: fr}}"
+            }
+          ]
+        },
+        "answer": "at(AB, pos)",
+        "answerText": "the frame with {plural(n, 'counter')}",
+        "explain": "There are {plural(n, 'dot')}. The matching frame has {plural(n, 'counter')}.",
+        "misconceptions": [
+          {
+            "id": "counted_empty_spaces",
+            "when": "response == at(AB, indexOf(vals, c))",
+            "example": "at(AB, indexOf(vals, c))"
+          }
+        ],
+        "band3Trap": "teen numbers on two frames, with the empty squares as a wrong choice"
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              1,
+              19
+            ],
+            "not": [
+              5,
+              10
+            ]
+          },
+          "c": "n <= 10 ? 10 - n : 20 - n",
+          "fr": "n > 10 ? 2 : 1"
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                1,
+                9
+              ],
+              "not": [
+                5
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "int": [
+                11,
+                19
+              ]
+            }
+          }
+        },
+        "rep": "ten-frame",
+        "prompt": "How many counters?",
+        "say": "How many counters are on the ten {fr == 2 ? 'frames' : 'frame'}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "ten_frame",
+            "filled": "{n}",
+            "frames": "{fr}"
+          },
+          "maxDigits": 2
+        },
+        "answer": "n",
+        "explain": "{n > 10 ? 'One full frame is 10, and ' + (n - 10) + ' more make ' + n : 'Count the counters, not the empty squares: ' + n}.",
+        "misconceptions": [
+          {
+            "id": "counted_empty_spaces",
+            "when": "response == c",
+            "example": "c"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "counted_empty_spaces",
+      "description": "Counts the empty squares of a ten frame instead of the counters (says 3 for a frame with 7 counters)",
+      "reaction": "That's the empty squares. Count the counters: {answer}.",
+      "hint": "Are you counting the counters or the gaps?"
+    }
+  ]
+}

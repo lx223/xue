@@ -1,0 +1,336 @@
+{
+  "unit": "MA.Y2.M.1.k8",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch G; review-lint clean-up 2026-12-15",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): choose and use appropriate standard units to estimate and measure length/height in any direction (m/cm); mass (kg/g); temperature (°C); capacity (litres/ml) to the nearest appropriate unit, using rulers, scales, thermometers and measuring vessels",
+    "KP description MA.Y2.M.1.k8"
+  ],
+  "meta": {
+    "title": "Read a thermometer"
+  },
+  "intro": "Today: read a thermometer in degrees Celsius.",
+  "win": "You can read a thermometer in degrees Celsius, {name}!",
+  "parentTip": "look at a thermometer together, indoors or out. What does each mark count in? What does it say today?",
+  "episode": {
+    "id": "m1-k8-main",
+    "title": "How warm is it?",
+    "beats": [
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "How warm?",
+          "sub": "use a thermometer"
+        },
+        "seconds": 5,
+        "say": "At {setting}, I want to know how warm it is. We use a thermometer."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "thermometer",
+            "max": 40,
+            "major": 10,
+            "value": 20
+          },
+          "caption": "20 °C"
+        },
+        "seconds": 6,
+        "say": "The liquid in the tube goes up when it's warm. Its top is level with 20. That's 20 degrees Celsius. We write 20 °C."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "°C",
+          "sub": "degrees Celsius"
+        },
+        "seconds": 5,
+        "say": "We say degrees Celsius. A warm summer day is about 25 degrees. Ice melts at 0 degrees."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "thermometer",
+            "max": 40,
+            "major": 10,
+            "minor": 2,
+            "value": 26
+          },
+          "caption": "3 marks past 20"
+        },
+        "seconds": 6,
+        "say": "The top of the line is 3 marks past 20. So it's 23 degrees. What temperature is it really, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "measure-read",
+            "instrument": {
+              "kind": "thermometer",
+              "max": 40,
+              "major": 10,
+              "minor": 2,
+              "value": 26
+            },
+            "unit": "°C"
+          },
+          "answer": 26,
+          "diagnose": [
+            {
+              "response": 23,
+              "key": "scale_by_ones"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Each mark is worth 2. 20, 22, 24, 26. It's 26 degrees Celsius.",
+            "scale_by_ones": "That's what I said! But each mark is worth 2. Count 22, 24, 26: it's 26 degrees.",
+            "other": "There are 5 spaces from 20 to 30, so each mark is 2. Count 22, 24, 26: 26 degrees Celsius."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "thermometer",
+            "max": 40,
+            "major": 10,
+            "minor": 5,
+            "value": 15
+          }
+        },
+        "seconds": 5,
+        "say": "Your turn. What temperature does this thermometer show?",
+        "yourTurn": {
+          "widget": {
+            "type": "measure-read",
+            "instrument": {
+              "kind": "thermometer",
+              "max": 40,
+              "major": 10,
+              "minor": 5,
+              "value": 15
+            },
+            "unit": "°C"
+          },
+          "answer": 15,
+          "diagnose": [
+            {
+              "response": 11,
+              "key": "scale_by_ones"
+            }
+          ],
+          "react": {
+            "correct": "Yes, 15 degrees Celsius. The mark halfway between 10 and 20 is 15.",
+            "scale_by_ones": "Each mark here is worth 5, not 1. One mark past 10 is 15 degrees.",
+            "other": "The mark halfway between 10 and 20 is 15. It's 15 degrees Celsius."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "m1-k8-reteach",
+    "title": "Thermometer on its side",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 40,
+          "start": 20,
+          "jumps": [
+            2,
+            2,
+            2
+          ],
+          "step": 2,
+          "labelEvery": 10
+        },
+        "seconds": 7,
+        "say": "A thermometer is a number line standing up. Here it is lying down. From 20, jump in twos: 22, 24, 26."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "26 °C",
+          "sub": "count in the steps"
+        },
+        "seconds": 5,
+        "say": "So the thermometer showed 26 degrees Celsius. Find what one mark is worth, then count on."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "c": {
+            "choose": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "M": "at([30, 40, 40, 30], c)",
+          "J": "at([5, 10, 10, 10], c)",
+          "m": "at([1, 2, 5, 1], c)",
+          "q": "J / m",
+          "r1": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "r2": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "t": "r1 % (M / J)",
+          "o": "1 + r2 % (q - 1)",
+          "v": "t * J + o * m"
+        },
+        "bands": {
+          "1": {
+            "c": {
+              "choose": [
+                0,
+                2
+              ]
+            }
+          },
+          "3": {
+            "c": {
+              "choose": [
+                1,
+                2,
+                3
+              ]
+            }
+          }
+        },
+        "rep": "thermometer",
+        "prompt": "What temperature does it show?",
+        "say": "Read the thermometer. How many degrees Celsius?",
+        "widget": {
+          "type": "measure-read",
+          "instrument": {
+            "kind": "thermometer",
+            "max": "{M}",
+            "major": "{J}",
+            "minor": "{m}",
+            "value": "{v}"
+          },
+          "unit": "°C"
+        },
+        "answer": "v",
+        "answerText": "{plural(v, 'degree')} Celsius",
+        "explain": "The labels go up in {J}s and each mark is {m}. Count on from {v - v % J}: the top of the line is at {v}, so it's {plural(v, 'degree')} Celsius.",
+        "misconceptions": [
+          {
+            "id": "scale_by_ones",
+            "when": "v >= J && m != 1 && abs(response - v) > 1 && response == floor(v / J) * J + (v % J) / m",
+            "example": "v >= J && m != 1 && abs(floor(v / J) * J + (v % J) / m - v) > 1 ? floor(v / J) * J + (v % J) / m : v"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "c": {
+            "choose": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "M": "at([30, 40, 40, 30], c)",
+          "J": "at([5, 10, 10, 10], c)",
+          "m": "at([1, 2, 5, 1], c)",
+          "q": "J / m",
+          "r1": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "r2": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "t": "r1 % (M / J)",
+          "o": "1 + r2 % (q - 1)",
+          "v": "t * J + o * m"
+        },
+        "bands": {
+          "1": {
+            "c": {
+              "choose": [
+                0,
+                2
+              ]
+            }
+          },
+          "3": {
+            "c": {
+              "choose": [
+                1,
+                2,
+                3
+              ]
+            }
+          }
+        },
+        "rep": "number-line",
+        "prompt": "A thermometer lying down. What is the arrow at?",
+        "say": "This is a thermometer's scale lying on its side. What temperature is the arrow at?",
+        "widget": {
+          "type": "number-line-read",
+          "line": {
+            "min": 0,
+            "max": "{M}",
+            "step": "{m}",
+            "labelEvery": "{J}",
+            "arrow": "{v}"
+          },
+          "unit": "°C"
+        },
+        "answer": "v",
+        "answerText": "{plural(v, 'degree')} Celsius",
+        "explain": "Each mark is {m}. Count on from {v - v % J}: the arrow is at {plural(v, 'degree')} Celsius.",
+        "misconceptions": [
+          {
+            "id": "scale_by_ones",
+            "when": "v >= J && m != 1 && abs(response - v) > 1 && response == floor(v / J) * J + (v % J) / m",
+            "example": "v >= J && m != 1 && abs(floor(v / J) * J + (v % J) / m - v) > 1 ? floor(v / J) * J + (v % J) / m : v"
+          }
+        ],
+        "band3Trap": {
+          "reason": "marks in 2s and 5s, and 9 unlabelled marks between labels",
+          "when": "m == 2 || m == 5 || J / m == 10",
+          "rules": [
+            "scale_by_ones"
+          ]
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "scale_by_ones",
+      "description": "Counts each unlabelled mark as 1 when the marks go up in 2s or 5s (reads 26 °C as 23 °C on a thermometer marked in 2s)",
+      "reaction": "Each small mark is worth more than 1 here. It's {answer}.",
+      "hint": "What are the labels counting in? So what is one small mark worth?"
+    }
+  ]
+}

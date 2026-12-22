@@ -1,0 +1,241 @@
+{
+  "unit": "MA.Y2.S.2.k2",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch K",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): ask and answer simple questions by counting the number of objects in each category and sorting the categories by quantity",
+    "KP description MA.Y2.S.2.k2"
+  ],
+  "meta": { "title": "One symbol, more than one", "schoolStep": "Reading a pictogram whose key is worth more than 1" },
+  "intro": "Today: read pictograms where one symbol stands for 2, 5 or 10.",
+  "win": "Check the key, then count in 2s, 5s or 10s. You can read a scaled pictogram, {name}!",
+  "parentTip": "put socks in pairs and line up the pairs. Count the pairs in 2s together: 2, 4, 6…",
+  "episode": {
+    "id": "s2-k2-main",
+    "title": "Read the key first",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "objects", "count": 10, "shape": "dot", "groups": 5 }, "caption": "5 pairs of socks" },
+        "seconds": 5,
+        "say": "At {setting}, we count socks. Socks come in pairs, so one symbol can stand for 2 socks."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "pictogram", "title": "Socks", "categories": ["Red", "Blue", "Green"], "values": [8, 4, 10], "key": 2, "symbol": "circle" }, "caption": "key: 1 circle = 2" },
+        "seconds": 8,
+        "say": "Look at the key first: one circle stands for 2. Red has 4 circles. Count in 2s: 2, 4, 6, 8. That's 8 red socks."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "count in 2s", "sub": "key: 1 symbol = 2" },
+        "seconds": 5,
+        "say": "When one symbol is 2, count each row in 2s. Blue has 2 circles: 2, 4. Green has 5 circles: 10."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "pictogram", "title": "Books read", "categories": ["Kofi", "Isla", "Mateo"], "values": [15, 10, 25], "key": 5, "symbol": "star" } },
+        "seconds": 6,
+        "say": "This key says one star is 5. Kofi has 3 stars, so Kofi read 3 books! Am I right, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": { "kind": "pictogram", "title": "Books read", "categories": ["Kofi", "Isla", "Mateo"], "values": [15, 10, 25], "key": 5, "symbol": "star" }
+          },
+          "answer": 15,
+          "diagnose": [{ "response": 3, "key": "key_ignored" }],
+          "react": {
+            "correct": "Yes! Each star is 5. Count in 5s: 5, 10, 15. Kofi read 15 books.",
+            "key_ignored": "That's what I said! But I forgot the key. Each star is 5: 5, 10, 15. Kofi read 15.",
+            "other": "Kofi has 3 stars, and each star is 5. Count in 5s: 5, 10, 15."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "pictogram", "title": "Books read", "categories": ["Kofi", "Isla", "Mateo"], "values": [15, 10, 25], "key": 5, "symbol": "star" } },
+        "seconds": 4,
+        "say": "Your turn. How many books did Mateo read?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": { "kind": "pictogram", "title": "Books read", "categories": ["Kofi", "Isla", "Mateo"], "values": [15, 10, 25], "key": 5, "symbol": "star" }
+          },
+          "answer": 25,
+          "diagnose": [{ "response": 5, "key": "key_ignored" }],
+          "react": {
+            "correct": "Yes! 5 stars, counting in 5s: 5, 10, 15, 20, 25. Mateo read 25.",
+            "key_ignored": "There are 5 stars, but each one is 5 books. Count in 5s: 25.",
+            "other": "Mateo has 5 stars. Count in 5s: 5, 10, 15, 20, 25."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "s2-k2-reteach",
+    "title": "Jumps of the key",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": { "min": 0, "max": 30, "start": 0, "jumps": [5, 5, 5], "step": 5, "labelEvery": 5 },
+        "seconds": 7,
+        "say": "Each symbol is one jump the size of the key. 3 stars, each worth 5: 3 jumps of 5 lands on 15."
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": { "min": 0, "max": 10, "start": 0, "jumps": [2, 2, 2, 2], "step": 1, "labelEvery": 2 },
+        "seconds": 6,
+        "say": "If the key is 2, each jump is 2. 4 symbols: 2, 4, 6, 8."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "key first!", "sub": "then count in that step" },
+        "seconds": 4,
+        "say": "So always read the key first. Then count in that step."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": { "int": [0, 3] },
+          "cats": "at([['Red', 'Blue', 'Green'], ['Cat', 'Dog', 'Fish'], ['Sun', 'Rain', 'Snow'], ['Apple', 'Pear', 'Plum']], t)",
+          "head": "at(['Favourite colours', 'Favourite pets', 'Days of weather', 'Fruit picked'], t)",
+          "s": { "choose": [2, 5, 10] },
+          "x": { "int": [1, 8] },
+          "y": { "int": [1, 8] },
+          "z": { "int": [1, 8] },
+          "q": { "int": [0, 2] },
+          "half": 0,
+          "vals": "[s * x, s * y, s * z]",
+          "v": "at(vals, q) + (half == 1 && q == 0 ? s / 2 : 0)",
+          "shown": "[at(vals, 0) + (half == 1 ? s / 2 : 0), at(vals, 1), at(vals, 2)]",
+          "sym": "at([x, y, z], q) + (half == 1 && q == 0 ? 1 : 0)"
+        },
+        "bands": {
+          "1": { "s": { "choose": [2] }, "x": { "int": [1, 5] }, "y": { "int": [1, 5] }, "z": { "int": [1, 5] } },
+          "3": { "s": { "choose": [2, 10] }, "half": { "choose": [1] }, "q": { "choose": [0, 0, 1, 2] } }
+        },
+        "where": ["x != y", "y != z", "x != z"],
+        "rep": "pictogram",
+        "prompt": "How many for {at(cats, q)}?",
+        "say": "Read the key first. How many does the {at(cats, q)} row show?",
+        "widget": {
+          "type": "chart-read",
+          "chart": { "kind": "pictogram", "title": "{head}", "categories": "{cats}", "values": "{shown}", "key": "{s}", "symbol": "circle" }
+        },
+        "answer": "v",
+        "explain": "Each symbol stands for {s}. {half == 1 && q == 0 ? 'Count in ' + s + 's for the whole symbols: ' + (v - s / 2) + '. Half a symbol is ' + (s / 2) + ', so ' + v : 'Count in ' + s + 's along the row: ' + v}.",
+        "misconceptions": [
+          { "id": "key_ignored", "when": "abs(response - v) > 1 && sym != s && !has(shown, sym) && response == sym", "example": "abs(sym - v) > 1 && sym != s && !has(shown, sym) ? sym : v" },
+          { "id": "half_symbol_whole", "when": "half == 1 && q == 0 && s > 2 && !has(shown, v + s / 2) && response == v + s / 2", "example": "half == 1 && q == 0 && s > 2 && !has(shown, v + s / 2) ? v + s / 2 : v" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": { "int": [0, 3] },
+          "cats": "at([['Red', 'Blue', 'Green'], ['Cat', 'Dog', 'Fish'], ['Sun', 'Rain', 'Snow'], ['Apple', 'Pear', 'Plum']], t)",
+          "head": "at(['Colour', 'Pet', 'Weather', 'Fruit'], t)",
+          "s": { "choose": [2, 5, 10] },
+          "x": { "int": [1, 8] },
+          "y": { "int": [1, 8] },
+          "z": { "int": [1, 8] },
+          "half": 0,
+          "va": "s * x + half * s / 2",
+          "da": "half == 1 ? x + ' and a half symbols' : plural(x, 'symbol')"
+        },
+        "bands": {
+          "1": { "s": { "choose": [2] }, "x": { "int": [1, 5] }, "y": { "int": [1, 5] }, "z": { "int": [1, 5] } },
+          "3": { "s": { "choose": [2, 10] }, "half": { "choose": [1] } }
+        },
+        "band3Trap": "the first row ends in a half symbol",
+        "where": ["x != y", "y != z", "x != z", "va != s * y", "va != s * z"],
+        "rep": "table",
+        "prompt": "Use the key. Fill in the table.",
+        "say": "One symbol stands for {s}. Work out each row and write the numbers in the table.",
+        "widget": {
+          "type": "table-fill",
+          "show": { "kind": "pictogram", "categories": "{cats}", "values": "{[va, s * y, s * z]}", "key": "{s}", "symbol": "star" },
+          "header": ["{head}", "How many"],
+          "rows": [["{at(cats, 0)}", null], ["{at(cats, 1)}", null], ["{at(cats, 2)}", null]],
+          "input": "number"
+        },
+        "answer": "[va, s * y, s * z]",
+        "answerText": "{at(cats, 0)} {va}, {at(cats, 1)} {s * y}, {at(cats, 2)} {s * z}",
+        "explain": "Count in {s}s: {at(cats, 0)} has {da}, so {va}. {at(cats, 1)} has {y}, so {s * y}. {at(cats, 2)} has {z}, so {s * z}.",
+        "misconceptions": [
+          { "id": "category_mixup", "when": "response != answer && sorted(response) == sorted(answer)", "example": "[s * y, va, s * z]" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": { "int": [0, 3] },
+          "cats": "at([['Red', 'Blue', 'Green'], ['Cat', 'Dog', 'Fish'], ['Sun', 'Rain', 'Snow'], ['Apple', 'Pear', 'Plum']], t)",
+          "head": "at(['Favourite colours', 'Favourite pets', 'Days of weather', 'Fruit picked'], t)",
+          "s": { "choose": [2, 2, 5, 10] },
+          "x4": { "int": [1, 4] },
+          "x": { "int": [1, 6] },
+          "v": "s * x",
+          "kind": { "choose": ["trap", "plain"] },
+          "yr": { "int": [1, 8] },
+          "y": "kind == 'trap' && v <= 8 ? v : yr",
+          "z": { "int": [1, 8] },
+          "pos": { "int": [0, 2] },
+          "syms": "pos == 0 ? [x, y, z] : (pos == 1 ? [z, x, y] : [y, z, x])",
+          "tr": "(pos + 1) % 3"
+        },
+        "bands": {
+          "1": { "s": { "choose": [2, 10] }, "x": { "int": [1, 4] }, "kind": { "choose": ["plain"] } },
+          "3": { "s": { "choose": [2, 2, 5] }, "x": "s == 2 ? x4 : 1", "kind": { "choose": ["trap"] } }
+        },
+        "band3Trap": "another row has exactly as many symbols as the number asked for",
+        "where": ["x != y", "y != z", "x != z"],
+        "rep": "pictogram",
+        "prompt": "Which row shows {v}?",
+        "say": "Read the key first. Which row of the pictogram shows {v}?",
+        "widget": {
+          "type": "single-choice",
+          "show": { "kind": "pictogram", "title": "{head}", "categories": "{cats}", "values": "{map(syms, it * s)}", "key": "{s}", "symbol": "circle" },
+          "options": "{cats}"
+        },
+        "shuffle": false,
+        "answer": "at(cats, pos)",
+        "answerText": "{at(cats, pos)}: {plural(x, 'symbol')} of {s} {x == 1 ? 'makes' : 'make'} {v}",
+        "explain": "Each symbol stands for {s}. {at(cats, pos)} has {plural(x, 'symbol')}{x > 1 ? ': ' + join(range(s, v, s), ', ') : ''}. That's {v}.",
+        "misconceptions": [
+          { "id": "key_ignored", "when": "y == v && response == at(cats, tr)", "example": "y == v ? at(cats, tr) : answer" }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "key_ignored",
+      "description": "Ignores the key and counts each symbol as 1 (reads Kofi's 3 stars as 3 books when one star stands for 5)",
+      "reaction": "Check the key: each symbol stands for more than 1. It's {answer}.",
+      "hint": "What does one symbol stand for? Count in that step."
+    },
+    {
+      "id": "half_symbol_whole",
+      "description": "Counts a half symbol as a whole one (with 1 symbol = 10, reads 2 and a half symbols as 30 instead of 25)",
+      "reaction": "The last symbol is only half, so it's worth half the key. It's {answer}.",
+      "hint": "Is the last symbol whole? What is half of the key?"
+    },
+    {
+      "id": "category_mixup",
+      "description": "Writes a row's value against the wrong category (writes Red 8 and Blue 6 for a pictogram showing Red 6, Blue 8)",
+      "reaction": "The numbers are right, but some are in the wrong row. It's {answer}.",
+      "hint": "Point to a name in the table. Find the same row in the pictogram."
+    }
+  ]
+}
