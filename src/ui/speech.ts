@@ -4,18 +4,33 @@ let voice: SpeechSynthesisVoice | undefined;
 // ?mute=1 turns speech off (for silent testing / automated checks).
 let muted = typeof location !== "undefined" && new URLSearchParams(location.search).get("mute") === "1";
 
-function pickVoice() {
-  if (typeof speechSynthesis === "undefined") return;
-  const voices = speechSynthesis.getVoices();
-  const prefer = ["Serena", "Kate", "Martha", "Daniel", "Google UK English Female", "Stephanie"];
-  voice =
-    prefer.map((n) => voices.find((v) => v.name.includes(n) && v.lang.startsWith("en-GB"))).find(Boolean) ??
-    voices.find((v) => v.lang === "en-GB") ??
-    voices.find((v) => v.lang.startsWith("en"));
+/**
+ * Pip's voice: British if there is one, else any English. Only voices that run on the device: an online voice
+ * (localService false, such as Chrome's "Google UK English Female") sends the text, child's name included, to a company.
+ */
+export function pickVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | undefined {
+  const local = voices.filter((v) => v.localService);
+  const lang = (v: SpeechSynthesisVoice) => v.lang.replace("_", "-"); // Android writes en_GB
+  const prefer = ["Serena", "Kate", "Martha", "Daniel", "Stephanie"];
+  return (
+    prefer.map((n) => local.find((v) => v.name.includes(n) && lang(v).startsWith("en-GB"))).find(Boolean) ??
+    local.find((v) => lang(v) === "en-GB") ??
+    local.find((v) => lang(v).startsWith("en"))
+  );
+}
+
+function refreshVoice() {
+  voice = pickVoice(speechSynthesis.getVoices());
 }
 if (typeof speechSynthesis !== "undefined") {
-  pickVoice();
-  speechSynthesis.onvoiceschanged = pickVoice;
+  refreshVoice();
+  speechSynthesis.onvoiceschanged = refreshVoice;
+}
+
+/** Browsers may list their voices a moment after the page loads. Give them up to a second. */
+async function voicesListed() {
+  for (let i = 0; i < 10 && !speechSynthesis.getVoices().length; i++) await new Promise((r) => setTimeout(r, 100));
+  refreshVoice();
 }
 
 /** Make maths symbols speakable. */
@@ -34,7 +49,9 @@ export function setMuted(m: boolean) {
 }
 export const isMuted = () => muted;
 
+let stoppedAt = -1; // the generation that was stopped, so a line still waiting for a voice stays unsaid
 export function stopSpeaking() {
+  stoppedAt = generation;
   if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
 }
 
@@ -82,13 +99,21 @@ export function speak(text: string): Promise<void> {
   return current;
 }
 
-function speakNow(text: string): Promise<void> {
+async function speakNow(text: string): Promise<void> {
+  const mine = generation;
   const estimate = Math.min(9000, 600 + text.split(/\s+/).length * 330);
-  if (muted || typeof speechSynthesis === "undefined") return new Promise((r) => setTimeout(r, muted ? 300 : estimate));
-  stopSpeaking();
+  const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+  if (muted || typeof speechSynthesis === "undefined") return wait(muted ? 300 : estimate);
+  speechSynthesis.cancel();
+  // Only wait when there is no voice yet: iOS needs the first speak() to happen inside the tap.
+  if (!voice) await voicesListed();
+  if (generation !== mine || stoppedAt === mine) return; // spoken over or stopped while we waited
+  // Never speak without a voice: the browser would choose one itself, and it may be an online one.
+  const chosen = voice;
+  if (!chosen || muted) return wait(muted ? 300 : estimate);
   return new Promise((resolve) => {
     const u = new SpeechSynthesisUtterance(speakable(text));
-    if (voice) u.voice = voice;
+    u.voice = chosen;
     u.lang = "en-GB";
     u.rate = 0.92;
     u.pitch = 1.15;
