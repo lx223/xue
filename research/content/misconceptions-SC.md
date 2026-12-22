@@ -67,3 +67,38 @@ Ids for science packs. The rules and format are in `misconceptions.md`. An id is
 | `chain_arrow_backwards` | Points food chain arrows at the food, meaning 'eats' |
 | `strongest_material_best` | Chooses the strongest or shiniest material, not the one that suits the job |
 | `all_solids_same_change` | Thinks any solid can be bent or stretched, or that none can |
+
+## Y3
+
+| id | meaning |
+|---|---|
+| `untestable_question` | Chooses a question about opinion or taste as one a test could answer |
+| `always_fair_test` | Thinks every question needs a fair test |
+| `control_change_mixup` | Mixes up what to change and what to keep the same |
+| `thermometer_scale_misread` | Reads the nearest labelled number, or counts each small mark as 1 when it is not |
+| `unit_mismatch` | Picks a unit for the wrong kind of measure, or a poor size (length in grams) |
+| `result_vs_opinion` | Gives an opinion or a guess instead of what the results show |
+| `pattern_ignored` | Predicts by picking a number from the table rather than following the pattern |
+| `bar_scale_misread` | Reads a bar chart as if each line were 1 |
+| `roots_feed_plant` | Thinks roots suck up ready-made food from the soil |
+| `light_not_food` | Thinks light is the plant's food |
+| `pollination_dispersal_swap` | Mixes up pollination and seed dispersal |
+| `germination_flowering_swap` | Mixes up germination with flowering or growing |
+| `one_nutrient_enough` | Thinks one kind of nutrient does every job |
+| `muscles_push` | Thinks muscles push bones |
+| `shell_is_backbone` | Thinks a shell or a hard outside is a backbone, or a bendy animal has none (a snake) |
+| `all_rocks_same_hard` | Thinks all rocks are equally hard, or that heavy means hard |
+| `rock_types_swapped` | Mixes up igneous, sedimentary and metamorphic |
+| `fossil_is_bone` | Thinks a fossil is the real animal or bone, or forms in a few days |
+| `soil_just_dirt` | Thinks soil is only bits of rock, or only dirt with nothing in it |
+| `eyes_adjust_total_dark` | Thinks we can see a little in total darkness once our eyes adjust |
+| `eye_beam` | Thinks light comes out of our eyes when we look at something |
+| `moon_makes_light` | Thinks shiny things, mirrors or the Moon make their own light |
+| `sunglasses_safe_sun` | Thinks sunglasses or clouds make it safe to look at the Sun |
+| `shadow_is_reflection` | Thinks a shadow is a reflection, or something that comes out of the object |
+| `shadow_closer_smaller` | Thinks a shadow gets smaller as the object moves nearer to the light |
+| `smooth_slower` | Thinks things slide further on rough surfaces |
+| `force_only_when_moving` | Thinks there is a force only when something moves, or only when a person pushes |
+| `all_metal_magnetic` | Thinks every metal sticks to a magnet |
+| `like_poles_attract` | Thinks the same poles attract |
+| `magnet_must_touch` | Thinks a magnet works only when it touches something |
