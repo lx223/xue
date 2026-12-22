@@ -54,6 +54,8 @@ src/core/stages       check, teach, practise, quiz, reflect, revisit (one interf
 src/core/session      flows (stage lists + branch rules), the session runner, placement.ts (quick check)
 src/core/buddy        scripted lines with slots
 src/core/parent       parent report and weekly note
+src/core/tables       times tables, 1 × 1 to 9 × 9: facts.ts (facts, tricks, hints), memory.ts (how well each fact is known),
+                      round.ts (one round, as a generator of steps); screens in src/ui/tables
 src/content/packs     content packs, JSON only: packs/<SUBJECT>/<YEAR>/<knowledge-point id>.json (npv2/ = the original six)
 src/visuals           shared SVG views used by scenes AND widgets: blocks (H/T/O), place-value chart (H/T/O),
                       part-whole, number line, ten frame, objects, array, equation, number, words, text
@@ -131,6 +133,14 @@ In the app (and in `npm test`) a pack with problems is dropped and reported in G
   - `meta.schoolStep`
   - `meta.mastery` (overrides the mastery rule)
   - `parentTip` ("Try together: …" in the weekly note)
+
+## Times tables
+
+The **Times tables** button on the home screen opens practice that any child can use, whatever their year. A round shows up to three new facts as rows of things, asks each one, then asks again mixed in with facts already known. A wrong answer gets a hint and the picture, then the worked answer, and the fact comes back later in the round. Nothing is timed.
+
+- **Facts, not questions.** 3 × 4 and 4 × 3 share one memory, so the 81 questions are 45 facts.
+- **Memory** is folded from `fact_answered` events (`src/core/tables/memory.ts`). Two right answers make a fact learnt. It then comes back after 2, 7, 21 and 60 days, and only an answer on or after that day moves it up a step. These events have no `unit`, so they don't affect lesson mastery or the reward.
+- **To go to 12 × 12,** raise `MAX_FACTOR` in `src/core/tables/facts.ts`, add the new tables to `LEARN_ORDER`, `TRICKS` and `hintText`, and allow 3-digit answers in `src/ui/tables/TableRound.tsx`.
 
 To change the flow, edit `src/core/session/flows.ts`.
 

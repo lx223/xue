@@ -10,10 +10,12 @@ import { loadProfile, loadServices, type Profile, saveProfile, services, subject
 // Downloaded after the home screen is showing, so a phone gets something to look at first.
 const importSession = () => import("./SessionScreen");
 const importParent = () => import("./ParentPage");
+const importTables = () => import("./tables/TablesScreen");
 const SessionScreen = lazy(() => importSession().then((m) => ({ default: m.SessionScreen })));
 const ParentPage = lazy(() => importParent().then((m) => ({ default: m.ParentPage })));
+const TablesScreen = lazy(() => importTables().then((m) => ({ default: m.TablesScreen })));
 
-type Screen = "home" | "session" | "parent";
+type Screen = "home" | "session" | "tables" | "parent";
 
 export function App() {
   return (
@@ -72,9 +74,11 @@ function Screens() {
       <Home
         name={profile.name}
         onStart={() => setScreen("session")}
+        onTables={() => void importTables().then(() => setScreen("tables"), failed)}
         onGrownUps={() => void importParent().then(() => setScreen("parent"), failed)}
       />
     );
+  if (screen === "tables") return <TablesScreen profile={profile} onExit={() => setScreen("home")} />; // needs no lessons
   if (loaded !== subjects) return <Loading />;
 
   if (screen === "session")

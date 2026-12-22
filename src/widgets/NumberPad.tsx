@@ -2,8 +2,15 @@ import { Button } from "@ui-sdk/react/button";
 import { useState } from "react";
 import { useKeys } from "./keys";
 
-/** 0–9 keypad. `extra` keys (e.g. "−", ".") fill the bottom-right slot and a further row. */
-export function Keypad({ onKey, onDelete, extra = [] }: { onKey: (d: string) => void; onDelete: () => void; extra?: string[] }) {
+interface KeypadProps {
+  onKey: (d: string) => void;
+  onDelete: () => void;
+  extra?: string[];
+  children?: React.ReactNode;
+}
+
+/** 0–9 keypad. `extra` keys (e.g. "−", ".") fill the bottom-right slot and a further row; without them, `children` go there. */
+export function Keypad({ onKey, onDelete, extra = [], children = <span /> }: KeypadProps) {
   return (
     <div className="keypad">
       {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((d) => (
@@ -24,7 +31,7 @@ export function Keypad({ onKey, onDelete, extra = [] }: { onKey: (d: string) => 
           </Button>
         ))
       ) : (
-        <span />
+        children
       )}
     </div>
   );
