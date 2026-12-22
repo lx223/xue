@@ -68,10 +68,9 @@ describe("start-up validation agrees with content:check", () => {
 });
 
 describe("difficulty bands progress through a session", () => {
-  it("practise climbs 1 → 2, the quiz mixes 2 and 3, the re-check asks band 3", () => {
+  it("practise climbs 1 → 2, the quiz mixes 2 and 3", () => {
     expect([0, 1, 2, 3].map((i) => BAND_PLAN.practise(i, 4))).toEqual([1, 1, 2, 2]);
     expect([0, 1, 2, 3, 4].map((i) => BAND_PLAN.quiz(i, 5))).toEqual([2, 3, 2, 3, 2]);
-    expect(BAND_PLAN.revisit(0, 3)).toBe(3);
   });
   it("items are generated at the planned band (demo item 0: band 1 uses 11–19)", () => {
     const one = { ...pack, items: [pack.items[0]] };

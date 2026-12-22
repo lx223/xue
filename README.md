@@ -51,8 +51,9 @@ src/core/items        registry.ts + generators/*.ts (code generators and the dat
                       expr.ts (safe expression language), words.ts (number words)
 src/core/grader       answer checks: number (±tolerance), text (normalised), choice, set, list, pairs, point, tens/ones, blanks
 src/core/content      pack types, schemas (visuals, widget specs), validate.ts (pack checks at load)
-src/core/stages       check, teach, practise, quiz, reflect, revisit (one interface, generator-based)
-src/core/session      flows (stage lists + branch rules), the session runner, placement.ts (quick check)
+src/core/stages       check, teach, practise, quiz, reflect (one interface, generator-based)
+src/core/session      flows (stage lists + branch rules), the session runner, placement.ts (quick check),
+                      mixed-review.ts (due re-checks)
 src/core/buddy        scripted lines with slots
 src/core/parent       parent report and weekly note
 src/core/tables       times tables, 1 × 1 to 9 × 9: facts.ts (facts, tricks, hints), memory.ts (how well each fact is known),
@@ -77,6 +78,16 @@ src/ui                screens: home, choose (topics and lessons), session, episo
 **First load.** The home and setup screens don't import the engine, widgets or packs. Those download behind them (`src/ui/App.tsx`), with packs in one file per subject and year (`vite.config.ts`). Keep `src/ui/services.ts` and `Home.tsx` free of static imports from `src/catalog.ts`, `src/widgets` and `src/scenes`.
 
 **Lesson animation:** [Motion](https://motion.dev) (`motion`, MIT) runs the playback clock and supplies the springs. A scene keeps no animation state: it reads the current frame from `useTimeline()` and draws that moment, using `springAt()` for movement. That is what lets the storyboard and the tests show any moment of a lesson. Timings are in frames, 30 to a second, but playback draws at the screen's own rate, so `frame` can be fractional: never compare it with `===`.
+
+## Remembering what was learnt
+
+A lesson the child has learnt is re-checked after 2 days, then 7, 21 and 60 days after each re-check it passes. Re-checks that are due open the next session as one **mixed review** (`src/core/session/mixed-review.ts`):
+
+- Up to six lessons, most overdue first, asked in mixed order with one middle-difficulty question each. Anything over six waits for the next session.
+- After a miss, Pip explains the answer and asks a second question on the same lesson. If that is right, the lesson stays on schedule. If it is wrong too, the lesson is taught again next time and its gaps start again from 2 days.
+- A lesson the child chose themselves also starts with the mixed review.
+
+Times tables keep their own review schedule for each fact (`src/core/tables/memory.ts`).
 
 ## Importing the knowledge-point map
 

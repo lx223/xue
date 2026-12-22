@@ -14,7 +14,7 @@ export interface Mastery {
   learntAt?: number; // first passed re-check
   lastRevisitAt?: number;
   lastRevisitPassed?: boolean;
-  revisitPasses: number;
+  revisitPasses: number; // since it was last (re)learnt
   nextReview?: number;
   quizFails: number;
   misconceptions: Record<string, number>;
@@ -51,6 +51,7 @@ export function computeMastery(events: TutorEvent[], curriculum: Curriculum): Ma
     if (e.type !== "stage_result") continue;
 
     const secure = (at: number) => {
+      m.revisitPasses = 0; // newly learnt, or learnt again after forgetting: the gaps start from the shortest
       m.gap = undefined;
       m.state = "secure";
       m.securedAt = at;

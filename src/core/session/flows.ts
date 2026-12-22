@@ -1,14 +1,14 @@
 // Flows are config: an ordered list of stages plus branch rules. Change the flow here, not in the stages.
-import type { StageName } from "../events/types";
 import type { FlowName } from "../planner/planner";
 import { line } from "../buddy/lines";
 import { STAGES } from "../stages/stages";
 import type { StageContext, Step, StepResponse } from "../stages/types";
 
+type StageName = keyof typeof STAGES;
+
 export const FLOWS: Record<FlowName, StageName[]> = {
   learn: ["check", "teach", "practise", "quiz", "reflect"],
   relearn: ["teach", "practise", "quiz", "reflect"],
-  review: ["revisit"],
   again: ["teach", "practise"],
 };
 
@@ -30,7 +30,7 @@ export const BRANCHES: Partial<Record<StageName, Record<string, BranchAction>>> 
   },
 };
 
-export type FlowResult = "known" | "step_back" | "secure" | "struggling" | "pass" | "fail" | "done";
+export type FlowResult = "known" | "step_back" | "secure" | "struggling" | "done";
 
 /** Run a flow for one unit, applying branch rules. */
 export function* runFlow(flow: FlowName, ctx: StageContext): Generator<Step, FlowResult, StepResponse> {
@@ -38,7 +38,6 @@ export function* runFlow(flow: FlowName, ctx: StageContext): Generator<Step, Flo
   for (const name of FLOWS[flow]) {
     const outcome = yield* STAGES[name].run(ctx);
     if (name === "quiz") quizOutcome = outcome;
-    if (name === "revisit") return outcome as "pass" | "fail";
 
     const rule = BRANCHES[name]?.[outcome] ?? { do: "next" };
     if (rule.do === "end") return outcome as FlowResult;

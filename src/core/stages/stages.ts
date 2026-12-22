@@ -8,13 +8,13 @@ import type { Stage, StageContext } from "./types";
 const vars = (ctx: StageContext) => ({ name: ctx.child.name, unitTitle: ctx.unit.title.toLowerCase() });
 /**
  * Difficulty bands by stage (template `bands` overrides; item specs with a fixed `band` keep it):
- * check probes at band 2, practise climbs 1 → 2, the quiz mixes 2 and 3, the spaced re-check asks band 3.
+ * check probes at band 2, practise climbs 1 → 2, the quiz mixes 2 and 3.
+ * The mixed review has its own (REVIEW_BAND in session/mixed-review.ts).
  */
-export const BAND_PLAN: Record<"check" | "practise" | "quiz" | "revisit", (i: number, n: number) => number> = {
+export const BAND_PLAN: Record<"check" | "practise" | "quiz", (i: number, n: number) => number> = {
   check: () => 2,
   practise: (i, n) => (i < n / 2 ? 1 : 2),
   quiz: (i) => (i % 2 ? 3 : 2),
-  revisit: () => 3,
 };
 const pick = (ctx: StageContext, n: number, stage: keyof typeof BAND_PLAN) =>
   selectItems(ctx.pack, n, ctx.rng, new Set(), { band: ctx.unit.band, bandFor: (i) => BAND_PLAN[stage](i, n), canRender: ctx.canRender });
@@ -113,27 +113,4 @@ export const reflect: Stage = {
   },
 };
 
-/** Spaced re-check, days later. Short, unaided. */
-export const revisit: Stage = {
-  name: "revisit",
-  *run(ctx) {
-    const rule = masteryRule(ctx.unit);
-    yield { kind: "say", mood: "thinking", line: line(ctx.lines, "review_intro", ctx.rng, vars(ctx)) };
-    const items = pick(ctx, rule.revisitItems, "revisit");
-    let correct = 0;
-    for (const [i, item] of items.entries()) {
-      if (yield* askItem(ctx, item, { stage: "revisit", attempts: 1, progress: [i + 1, items.length], revealOnMiss: false }))
-        correct++;
-    }
-    const outcome = correct >= rule.revisitPass ? "pass" : "fail";
-    ctx.log({ type: "stage_result", unit: ctx.unit.id, stage: "revisit", outcome, correct, total: items.length });
-    yield {
-      kind: "say",
-      mood: outcome === "pass" ? "wow" : "happy",
-      line: line(ctx.lines, outcome === "pass" ? "review_pass" : "review_fail", ctx.rng, vars(ctx)),
-    };
-    return outcome;
-  },
-};
-
-export const STAGES = { check, teach, practise, quiz, reflect, revisit } satisfies Record<string, Stage>;
+export const STAGES = { check, teach, practise, quiz, reflect } satisfies Record<string, Stage>;

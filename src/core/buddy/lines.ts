@@ -5,8 +5,9 @@ export type LineKey =
   | "greet_first"
   | "greet_back"
   | "review_intro"
-  | "review_pass"
-  | "review_fail"
+  | "review_all"
+  | "review_some"
+  | "review_none"
   | "check_intro"
   | "check_known"
   | "practise_intro"
@@ -40,9 +41,10 @@ export const BUDDY = {
 export const LINES: LineBank = {
   greet_first: ["Hi {name}! I'm Pip. I love counting things. Want to learn some maths with me?"],
   greet_back: ["Hi {name}! Last time you learnt {lastWin}. Ready for more?", "You're back, {name}! Yay! Remember {lastWin}? You were brilliant."],
-  review_intro: ["First, a quick one. Do you still remember {unitTitle}?", "Let's see if your brain kept {unitTitle} safe!"],
-  review_pass: ["You still remember {unitTitle}! It's stuck in your brain for good.", "Yes! {unitTitle} is still there. Brilliant memory, {name}!"],
-  review_fail: ["Hmm, {unitTitle} got a bit wobbly. That's OK — we'll practise it again soon."],
+  review_intro: ["First, let's see what you remember from before.", "Let's see what your brain kept safe, {name}! These are all things you've learnt."],
+  review_all: ["You still remembered! Brilliant, {name}!", "It's all still in your brain. Well remembered, {name}!"],
+  review_some: ["Good remembering, {name}! We'll have another go at {unitTitle} soon."],
+  review_none: ["That was a bit wobbly. That's OK, {name}. We'll practise it again soon."],
   check_intro: ["Let me see what you already know. Have a go — it's fine if you're not sure!"],
   check_known: ["Wow, you already know this! Let's skip ahead."],
   practise_intro: ["Now let's practise together. I'll help if you get stuck."],
