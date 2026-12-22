@@ -56,6 +56,7 @@ export function shownNumbers(item: Item): number[] {
 
 /** The answer as one number where it is one: 47, "47", {tens: 4, ones: 7} → 47. */
 function answerNumber(item: Item): number | undefined {
+  if (item.widget.type === "code-read" && item.widget.tap === "block") return undefined; // "1" is a place in the program
   const a = item.answer as unknown;
   if (a && typeof a === "object" && !Array.isArray(a) && "tens" in a && "ones" in a) {
     const x = a as { hundreds?: number; tens: number; ones: number };
