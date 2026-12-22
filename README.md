@@ -14,6 +14,7 @@ Platform changes and open decisions: `research/platform/CHANGES.md`. Curriculum 
 npm install
 npm run dev                 # http://localhost:5173. On an iPad on the same Wi-Fi, use the Network URL
 npm test                    # engine, content, curriculum, migration, widget and simulated-session tests
+npm run test:e2e            # the built app in real browsers (see "End-to-end tests")
 npm run typecheck
 npm run build               # static build in dist/ (relative URLs: host at any address, such as GitHub Pages)
 npm run curriculum:import   # copy the knowledge-point map into the app (see below)
@@ -138,6 +139,22 @@ To change the flow, edit `src/core/session/flows.ts`.
 - **Dependencies** (pull requests only): no new package with a known serious vulnerability
 
 A push to `main` that passes Test, Build and Content is deployed to https://lx223.github.io/xue/.
+
+## End-to-end tests
+
+`npm run test:e2e` builds the app, serves it and uses it in real browsers, the way a child or a grown-up would. The tests are in `e2e/`, and run on every pull request.
+
+```bash
+npx playwright install                                  # once, to download the browsers
+npm run test:e2e                                        # everything
+npm run test:e2e -- --project=ipad lesson               # one device, one file
+npm run test:e2e -- --project=chrome --headed           # watch it happen
+```
+
+- Projects (`playwright.config.ts`): `chrome`, `safari`, `firefox`, `android-phone`, `iphone`, `ipad`.
+- Any browser error, or a file that fails to load, fails the test.
+- `play()` in `e2e/pip.ts` works through a session step by step. It reads the expected answer from `window.__step`, then enters it by tapping the widget. That hook and `?seed=` (the same questions every run) exist only in dev and in the tests' own build (`src/ui/checks.ts`), not in the real one.
+- If a test meets a widget it can't answer yet, it says so: add the widget to `enterAnswer()`.
 
 ## Known gaps
 

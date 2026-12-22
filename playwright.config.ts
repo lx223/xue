@@ -1,5 +1,5 @@
 // End-to-end tests: the built app, driven in a real browser the way a child or grown-up would use it.
-// `npm run test:e2e` builds the app, serves it and runs e2e/*.spec.ts. See e2e/README.md.
+// `npm run test:e2e` builds the app, serves it and runs e2e/*.spec.ts. See "End-to-end tests" in README.md.
 /// <reference types="node" />
 import { defineConfig, devices } from "@playwright/test";
 
