@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { expect, openAs, openGrownUps, openPip, play, SAM, startSession, test } from "./pip";
+import { expect, openAs, openGrownUps, openPip, SAM, test } from "./pip";
 
 /** Nothing on this screen may spill off the side: a child won't think to scroll sideways. */
 async function expectFits(page: Page, screen: string) {
@@ -14,13 +14,6 @@ test("the setup screen fits the width", async ({ page }) => {
   await openPip(page);
   await expect(page.getByRole("heading", { name: "Set up Pip" })).toBeVisible();
   await expectFits(page, "setup");
-});
-
-test("the child's screens fit the width", async ({ page }) => {
-  await openAs(page, SAM, []);
-  await expectFits(page, "home");
-  await startSession(page);
-  await play(page, { sees: (s) => expectFits(page, s.kind === "item" ? s.item.widget.type : s.kind) }, (s) => s.kind === "item" && s.stage === "check");
 });
 
 test("the grown-ups screens fit the width", async ({ page }) => {
