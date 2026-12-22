@@ -95,8 +95,9 @@ describe("year-qualified scheduling", () => {
 describe("placement quick check", () => {
   it("starts at the year's entry points", () => {
     expect(entryUnits(C, Y2_MATHS, teachable).map((u) => u.id)).toEqual([K1]);
-    // A year with no content yet: start from the nearest earlier year that has some.
-    expect(entryUnits(C, { year: "Y5", subjects: ["MA"] }, teachable).map((u) => u.id)).toEqual([K1]);
+    // A year with no content yet: nothing to probe in primary school, the nearest earlier year after it.
+    expect(entryUnits(C, { year: "Y5", subjects: ["MA"] }, teachable)).toEqual([]);
+    expect(entryUnits(C, { year: "Y8", subjects: ["MA"] }, teachable).map((u) => u.id)).toEqual([Y7]);
   });
 
   it("all right: no gaps, stops early, then teaches the child's year", () => {

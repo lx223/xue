@@ -6,7 +6,7 @@ import type { ContentPack } from "../content/types";
 import type { EventLog } from "../events/store";
 import type { TutorEventBody } from "../events/types";
 import { computeMastery } from "../learner/mastery";
-import { chosenCandidate, eligible } from "../planner/planner";
+import { chosenCandidate, eligible, takeTurns } from "../planner/planner";
 import type { Picker } from "../planner/picker";
 import { validatePlan } from "../planner/picker";
 import type { LineBank } from "../buddy/lines";
@@ -16,7 +16,7 @@ import type { Rng } from "../util/rng";
 import type { ChildProfile, StageContext, Step, StepResponse } from "../stages/types";
 import { runFlow } from "./flows";
 import { runMixedReview } from "./mixed-review";
-import { placementDone, runPlacement } from "./placement";
+import { placementDone, placementScope, runPlacement } from "./placement";
 import type { LearnerScope } from "../planner/scope";
 
 export interface Reward {
@@ -77,17 +77,19 @@ export function* runSession(d: SessionDeps): Generator<Step, SessionSummary, Ste
 
   // First session for this school year: a short quick check to find gaps in earlier years.
   let planFrom = before;
-  if (d.scope && !d.chosen && !placementDone(d.log.all(), d.scope)) {
+  const placement = d.scope && placementScope(d.scope);
+  if (placement?.subjects.length && !d.chosen && !placementDone(d.log.all(), placement)) {
     yield* runPlacement({
       curriculum: d.curriculum,
       packs: d.packs,
-      scope: d.scope,
+      scope: placement,
       ctx: { child: d.child, rng: d.rng, lines: d.lines, log, canRender: d.canRender },
     });
     planFrom = computeMastery(d.log.all(), d.curriculum);
   }
 
   const elig = eligible(d.curriculum, planFrom, d.clock.now(), { teachable, scope: d.scope });
+  elig.learn = takeTurns(elig.learn, d.curriculum, d.log.all());
   let plan = d.picker.plan(elig);
   if (!validatePlan(plan, elig)) plan = { reviews: [], main: elig.learn[0], options: [] }; // picker went off-piste
   if (d.chosen) {

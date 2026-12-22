@@ -1,6 +1,6 @@
 # Misconception registry (maths)
 
-**This file is the registry.** `npm run content:check` reads it: every misconception id a pack uses must be listed here, and an id may be listed only once in the whole file, with one meaning. Reuse an id only when its meaning matches; if a pack's error is different (even the mirror image, e.g. tens added to the ones vs ones added to the tens), give it a new id. Format the checker reads: any Markdown table row whose first cell is a `backticked_id`; the cell under the column headed "meaning" is its meaning. Other columns are notes.
+**This file is the registry**, with one more file per other subject (`misconceptions-EN.md`, `-SC`, `-CO`). `npm run content:check` reads them together: every misconception id a pack uses must be listed in one of them, and an id may be listed only once across all of them, with one meaning. Reuse an id only when its meaning matches; if a pack's error is different (even the mirror image, e.g. tens added to the ones vs ones added to the tens), give it a new id. Format the checker reads: any Markdown table row whose first cell is a `backticked_id`; the cell under the column headed "meaning" is its meaning. Other columns are notes.
 
 Year coordinators add new ids under a `## <YEAR>` section at the end (table `| id | meaning |`), merging only within their own section. Ids are lower_snake_case.
 

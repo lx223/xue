@@ -6,7 +6,7 @@
 //   plus-minus-one a named rule fires on both answer + 1 and answer − 1 (that's a slip, not a misconception)
 //   band3-easy     band 3 isn't measurably harder than band 2 (see `difficulty`)
 //   blocked-phrase text copies a known publisher small-step title (research/content/blocked-phrases.txt)
-//   misconception-id a pack uses a misconception id the registry (research/content/misconceptions.md) doesn't list
+//   misconception-id a pack uses a misconception id the registry (research/content/misconceptions*.md) doesn't list
 import { toNumber } from "../grader/grade";
 import type { Item } from "../items/types";
 import type { ContentPack } from "./types";
@@ -260,7 +260,7 @@ export function blockedPhraseHits(pack: ContentPack, phrases: string[]): string[
 }
 
 /**
- * The misconception registry: research/content/misconceptions.md. Every Markdown table row whose first cell is a
+ * The misconception registry: research/content/misconceptions.md and a file per other subject, joined. Every Markdown table row whose first cell is a
  * `backticked_id` defines that id; the cell under the column headed "meaning…" is its meaning. An id listed twice is a
  * registry problem (one id, one meaning).
  */

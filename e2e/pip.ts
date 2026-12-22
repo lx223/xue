@@ -70,6 +70,7 @@ export async function startSession(page: Page) {
 
 export async function openTimesTables(page: Page) {
   await page.getByRole("button", { name: "Choose what to learn" }).click();
+  await page.getByRole("button", { name: /^Maths/ }).click();
   await page.getByRole("button", { name: /^Times tables/ }).click();
   await expect(page.getByRole("heading", { name: "Times tables", exact: true })).toBeVisible();
 }

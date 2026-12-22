@@ -1,4 +1,4 @@
-import { expect, history, openAs, openPip, play, SAM, startSession, test } from "./pip";
+import { expect, history, openAs, openGrownUps, openPip, play, SAM, startSession, test } from "./pip";
 
 test("a grown-up sets up Pip, and it is remembered next time", async ({ page }) => {
   await openPip(page);
@@ -17,6 +17,24 @@ test("a grown-up sets up Pip, and it is remembered next time", async ({ page }) 
   await expect(page.getByRole("heading", { name: "Hi Amina!" })).toBeVisible();
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("tutor.profile.v1")!));
   expect(saved).toMatchObject({ name: "Amina", year: "Y3", reward: { goal: 3, text: "a swim" } });
+});
+
+test("a grown-up can turn subjects off, but not all of them", async ({ page }) => {
+  await openAs(page, SAM);
+  await openGrownUps(page);
+  await page.getByRole("tab", { name: "Settings" }).click();
+  const subject = (name: string) => page.getByRole("switch", { name });
+  await expect(subject("English")).toBeChecked();
+  for (const name of ["Maths", "Science", "Computing"]) await subject(name).click();
+  await expect(subject("English")).toBeDisabled();
+  await subject("Maths").click();
+  await subject("English").click();
+  await page.getByRole("button", { name: "Save" }).click();
+  await page.getByRole("button", { name: "Back to Pip" }).click();
+
+  // With one subject there is nothing to choose first.
+  await page.getByRole("button", { name: "Choose what to learn" }).click();
+  await expect(page.getByRole("button", { name: /^Times tables/ })).toBeVisible();
 });
 
 test("the first session starts with a quick check of what the child knows", async ({ page }) => {

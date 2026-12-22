@@ -5,13 +5,13 @@ import { loadCatalog } from "../src/catalog";
 import { LINT_CODES, parseBlockedPhrases, parseMisconceptionRegistry } from "../src/core/content/lint";
 import { REVIEW_CODES } from "../src/core/content/lint-review";
 import blockedText from "../research/content/blocked-phrases.txt?raw";
-import registryText from "../research/content/misconceptions.md?raw";
 import { validateCurriculum } from "../src/core/curriculum/graph";
 import { GENERATOR_DEFS, generate } from "../src/core/items/registry";
 import { answersEqual } from "../src/core/grader/grade";
 import { makeRng } from "../src/core/util/rng";
 import type { Visual } from "../src/core/content/types";
 import { BEAT_SLOTS } from "../src/core/content/validate";
+import { SUBJECTS } from "../src/core/curriculum/ids";
 import aliases from "../src/curriculum/aliases.json";
 
 /** Number shown by a visual, where it fully determines one. */
@@ -22,15 +22,17 @@ const STRICT = !!import.meta.env.VITE_CONTENT_STRICT;
 const LINT_REPORT: string | undefined = import.meta.env.VITE_LINT_REPORT;
 /** content:check --strict-review: the round-9 review findings fail too. */
 const REVIEW_STRICT = !!import.meta.env.VITE_REVIEW_STRICT;
-const REGISTRY = parseMisconceptionRegistry(registryText);
+// misconceptions.md (maths, and ids any subject may use), then a file per subject: misconceptions-EN.md …
+const registryFiles = import.meta.glob<string>("../research/content/misconceptions*.md", { eager: true, query: "?raw", import: "default" });
+const REGISTRY = parseMisconceptionRegistry(Object.values(registryFiles).join("\n\n"));
 // Every subject, and more samples per item spec than the app uses at startup. Lints only in content:check.
-const { curriculum: CURRICULUM, packs: PACKS, report: LOAD_REPORT } = await loadCatalog(["MA", "EN", "SC"], STRICT ? 60 : 25, {
+const { curriculum: CURRICULUM, packs: PACKS, report: LOAD_REPORT } = await loadCatalog(Object.keys(SUBJECTS), STRICT ? 60 : 25, {
   lint: STRICT,
   blockedPhrases: parseBlockedPhrases(blockedText),
   misconceptionIds: new Set(REGISTRY.meanings.keys()),
 });
 
-describe("misconception registry (research/content/misconceptions.md)", () => {
+describe("misconception registry (research/content/misconceptions*.md)", () => {
   it("lists each id once, with a meaning", () => {
     expect(REGISTRY.problems).toEqual([]);
     expect(REGISTRY.meanings.size).toBeGreaterThan(100);
@@ -59,7 +61,7 @@ if (LINT_REPORT) {
         const p = byCode.get(c);
         return `| ${c} | ${p?.size ?? 0} | ${p ? [...p.values()].reduce((n, xs) => n + xs.length, 0) : 0} |`;
       }),
-      `| registry problems (misconceptions.md) | – | ${REGISTRY.problems.length} |`,
+      `| registry problems (misconceptions*.md) | – | ${REGISTRY.problems.length} |`,
       `| problems (pack rejected) | ${LOAD_REPORT.rejected.length} | ${LOAD_REPORT.rejected.reduce((n, r) => n + r.problems.length, 0)} |`,
       "",
     ];

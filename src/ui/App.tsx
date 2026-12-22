@@ -6,7 +6,7 @@ import type { SessionSummary } from "../core/session/session";
 import { Buddy } from "./Buddy";
 import { Home } from "./Home";
 import { Setup } from "./Setup";
-import { loadProfile, loadServices, type Profile, saveProfile, services, subjectsFor } from "./services";
+import { lessonsKey, loadProfile, loadServices, type Profile, saveProfile, services } from "./services";
 
 // Downloaded after the home screen is showing, so a phone gets something to look at first.
 const importSession = () => import("./SessionScreen");
@@ -43,14 +43,14 @@ function Screens() {
   const [profile, setProfile] = useState<Profile | null>(loadProfile);
   const [screen, setScreen] = useState<Screen>("home");
 
-  const [topic, setTopic] = useState<string | null>(null); // open in the chooser
+  const [place, setPlace] = useState<string | null>(null); // open in the chooser: a subject ("EN") or a topic ("EN.WR")
   const [chosen, setChosen] = useState<UnitId | undefined>(); // the lesson picked there; none = Pip picks
 
   const [loaded, setLoaded] = useState<string | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
-  const subjects = subjectsFor(profile).join(",");
+  const lessons = lessonsKey(profile);
 
-  // Curriculum + packs load lazily per subject, behind the setup and home screens; reload when the Grown-ups subject toggle changes.
+  // Curriculum + packs load behind the setup and home screens; load again when the child's year or subjects change.
   const failed = (e: unknown) => {
     console.error("Could not load lessons", e);
     setLoadFailed(true);
@@ -59,14 +59,14 @@ function Screens() {
     let live = true;
     setLoadFailed(false);
     Promise.all([loadServices(profile), importSession()]).then(
-      () => live && setLoaded(subjects),
+      () => live && setLoaded(lessons),
       (e: unknown) => live && failed(e),
     );
     return () => {
       live = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [subjects]);
+  }, [lessons]);
 
   const updateProfile = (p: Profile) => {
     saveProfile(p);
@@ -84,7 +84,7 @@ function Screens() {
           setScreen("session");
         }}
         onChoose={() => {
-          setTopic(null);
+          setPlace(null);
           void importChoose().then(() => setScreen("choose"), failed);
         }}
         onGrownUps={() => void importParent().then(() => setScreen("parent"), failed)}
@@ -94,9 +94,9 @@ function Screens() {
     return (
       <ChooseScreen
         profile={profile}
-        ready={loaded === subjects}
-        topic={topic}
-        onTopic={setTopic}
+        ready={loaded === lessons}
+        place={place}
+        onPlace={setPlace}
         onLesson={(unit) => {
           setChosen(unit);
           setScreen("session");
@@ -106,7 +106,7 @@ function Screens() {
       />
     );
   if (screen === "tables") return <TablesScreen profile={profile} onExit={() => setScreen("choose")} />; // needs no lessons
-  if (loaded !== subjects) return <Loading />;
+  if (loaded !== lessons) return <Loading />;
 
   if (screen === "session")
     return (

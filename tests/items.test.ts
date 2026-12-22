@@ -6,7 +6,7 @@ import { check } from "../src/core/schema";
 import { numberToWords } from "../src/core/items/words";
 import { makeRng } from "../src/core/util/rng";
 
-const { packs: PACKS } = await loadCatalog(["MA", "EN", "SC"]);
+const { packs: PACKS } = await loadCatalog(["MA", "EN", "SC", "CO"]);
 
 const make = (name: string, params: Record<string, unknown> = {}, seed = 7) =>
   generate(name, { rng: makeRng(seed), unit: "MA.Y2.NPV.2.k1", params, seq: 0 });
