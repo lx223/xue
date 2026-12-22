@@ -1,8 +1,11 @@
 // Draws the representation visuals added with the widget set (see MoreVisual in core/content/types.ts),
 // plus tables, sets (Venn, Carroll), reading passages, data-drawn diagrams, pictures and spoken audio.
 import { UnitMeasureSVG } from "./measure-units";
+import { useContext, useEffect, useRef, useState } from "react";
+import { markedLines, splitText } from "../core/content/text";
 import type { DiagramElement, MoreVisual, Visual } from "../core/content/types";
-import { speak } from "../ui/speech";
+import { readInTurn, speak, stopSpeaking } from "../ui/speech";
+import { AutoRead } from "./auto-read";
 import { Pic } from "./pictures";
 import type { IconName } from "../core/content/icon-names";
 import type { PictureName } from "../core/content/picture-names";
@@ -166,15 +169,70 @@ export function CarrollView({ cols, rows, cells }: { cols: [string, string]; row
   );
 }
 
+const paragraphs = (text: string) => text.split(/\n\s*\n/);
+
 /** A reading passage: paragraphs split on blank lines, comfortable line length. */
-export function PassageView({ text, title }: { text: string; title?: string }) {
+export function PassageView({ text, title, read }: { text: string; title?: string; read?: boolean }) {
+  if (read) return <SpokenPassage text={text} title={title} />;
   return (
     <article className="visual v-passage">
       {title && <h3>{title}</h3>}
-      {text.split(/\n\s*\n/).map((p, i) => (
+      {paragraphs(text).map((p, i) => (
         <p key={i}>{p}</p>
       ))}
     </article>
+  );
+}
+
+/** A passage Pip reads aloud, a sentence at a time (speech engines cut off long texts), with that sentence lit up. */
+function SpokenPassage({ text, title }: { text: string; title?: string }) {
+  const [at, setAt] = useState(-1);
+  const auto = useContext(AutoRead);
+  const paras = paragraphs(text).map((p) => splitText(p, "sentence"));
+  const lines = paras.flatMap((p) => p.units);
+  const stop = useRef<() => void>(undefined);
+  useEffect(() => {
+    if (auto) stop.current = readInTurn(lines, setAt);
+    return () => stop.current?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once for each text
+  }, [text, auto]);
+  const starts = paras.map((_, i) => paras.slice(0, i).reduce((n, p) => n + p.units.length, 0));
+  return (
+    <article className="visual v-passage">
+      {title && <h3>{title}</h3>}
+      {paras.map((p, i) => (
+        <p key={i}>
+          {p.pieces.map((x, k) => (
+            <span key={k} className={x.unit !== undefined && starts[i] + x.unit === at ? "v-reading" : undefined}>
+              {x.text}
+            </span>
+          ))}
+        </p>
+      ))}
+      <button
+        type="button"
+        className="btn btn-soft v-audio"
+        onClick={() => {
+          stop.current?.();
+          stopSpeaking();
+          stop.current = readInTurn(lines, setAt);
+        }}
+      >
+        <span aria-hidden>🔊</span> Read it to me
+      </button>
+    </article>
+  );
+}
+
+/** Words with some parts coloured and underlined (colour is never the only cue). */
+export function MarkedView({ text, label }: { text: string; label?: string }) {
+  return (
+    <figure className="visual v-marked">
+      {markedLines(text).map((parts, i) => (
+        <p key={i}>{parts.map((x, k) => (x.tone ? <mark key={k} data-tone={x.tone}>{x.text}</mark> : <span key={k}>{x.text}</span>))}</p>
+      ))}
+      {label && <figcaption>{label}</figcaption>}
+    </figure>
   );
 }
 
@@ -244,7 +302,11 @@ export function DiagramSVG({ w, h, elements, label }: { w: number; h: number; el
 }
 
 /** A speaker button that reads `say` aloud (browser speech synthesis). */
-export function AudioButton({ say, label = "Listen", big = false }: { say: string; label?: string; big?: boolean }) {
+export function AudioButton({ say, label = "Listen", big = false, auto = false }: { say: string; label?: string; big?: boolean; auto?: boolean }) {
+  const inWidget = useContext(AutoRead);
+  useEffect(() => {
+    if (auto && inWidget) return readInTurn([say], () => {});
+  }, [say, auto, inWidget]);
   return (
     <button
       type="button"
@@ -354,7 +416,9 @@ export function MoreVisualView({ visual, render }: { visual: MoreVisual; render:
         </div>
       );
     case "passage":
-      return <PassageView text={v.text} title={v.title} />;
+      return <PassageView text={v.text} title={v.title} read={v.read} />;
+    case "marked":
+      return <MarkedView text={v.text} label={v.label} />;
     case "diagram":
       return (
         <div className="visual v-diagram" style={{ aspectRatio: `${v.w} / ${v.h}` }}>
@@ -399,7 +463,7 @@ export function MoreVisualView({ visual, render }: { visual: MoreVisual; render:
         </figure>
       );
     case "audio":
-      return <AudioButton say={v.say} label={v.label} big />;
+      return <AudioButton say={v.say} label={v.label} auto={v.auto} big />;
     case "row":
       return <div className="v-row">{v.items.map((x, i) => <div key={i}>{render(x)}</div>)}</div>;
     case "pictures":

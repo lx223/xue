@@ -3,8 +3,9 @@ import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ICON_NAMES } from "../src/core/content/icon-names";
 import { VISUAL_SCHEMA, widgetProblems } from "../src/core/content/schemas";
-import type { WidgetSpec } from "../src/core/content/types";
+import type { ContentPack, WidgetSpec } from "../src/core/content/types";
 import { grade } from "../src/core/grader/grade";
+import { selectItems } from "../src/core/items/select";
 import { GENERATOR_DEFS } from "../src/core/items/registry";
 import type { Item } from "../src/core/items/types";
 import { check } from "../src/core/schema";
@@ -149,5 +150,28 @@ describe("Animate scene", () => {
     const quarter = at({ orbit: { x: 50, y: 30 } }, 0.25);
     expect([quarter.x, quarter.y].map(Math.round)).toEqual([-30, -30]); // to the top: anticlockwise
     expect(at({ orbit: { x: 50, y: 30 } }, 1).x).toBeCloseTo(0);
+  });
+});
+
+describe("a session asks each question once while it can", () => {
+  const questions = [1, 2, 3].flatMap((band) => ["a", "b", "c", "d"].map((x) => ({ band, prompt: "Which is it?", options: [x, `${x}1`, `${x}2`], answer: x, explain: "It is." })));
+  const pack = { unit: "EN.Y1.WR.1.k1", items: [{ generator: "question-bank", params: { rep: "word-card", questions } }] } as unknown as ContentPack;
+  const canRender = () => true;
+
+  it("tells questions apart by what they ask, not by the order of the options", () => {
+    for (let seed = 1; seed < 30; seed++) {
+      const items = selectItems(pack, 4, makeRng(seed), new Set(), { band: 2, canRender });
+      expect(new Set(items.map((i) => i.answer)).size).toBe(4);
+    }
+  });
+  it("saves the unasked questions for the next stage", () => {
+    const asked = new Set<string>();
+    const rng = makeRng(3);
+    const first = selectItems(pack, 2, rng, new Set(), { band: 2, canRender, asked });
+    const second = selectItems(pack, 2, rng, new Set(), { band: 2, canRender, asked });
+    expect(new Set([...first, ...second].map((i) => i.answer)).size).toBe(4);
+  });
+  it("repeats one rather than running short", () => {
+    expect(selectItems(pack, 6, makeRng(3), new Set(), { band: 2, canRender })).toHaveLength(6);
   });
 });
