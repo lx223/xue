@@ -1,3 +1,4 @@
+import { Button } from "@ui-sdk/react/button";
 import { Toast, ToastClose, ToastDescription, ToastRegion, ToastTitle } from "@ui-sdk/react/toast";
 import { useEffect, useState } from "react";
 import type { SessionSummary } from "../core/session/session";
@@ -31,12 +32,20 @@ function Screens() {
   const [screen, setScreen] = useState<Screen>("home");
 
   const [loaded, setLoaded] = useState<string | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
   const subjects = subjectsFor(profile).join(",");
 
   // Curriculum + packs load lazily per subject; reload when the Grown-ups subject toggle changes.
   useEffect(() => {
     let live = true;
-    loadServices(profile).then(() => live && setLoaded(subjects));
+    setLoadFailed(false);
+    loadServices(profile).then(
+      () => live && setLoaded(subjects),
+      (e: unknown) => {
+        console.error("Could not load lessons", e);
+        if (live) setLoadFailed(true);
+      },
+    );
     return () => {
       live = false;
     };
@@ -49,6 +58,7 @@ function Screens() {
   };
 
   if (!profile) return <Setup onDone={updateProfile} />;
+  if (loadFailed) return <LoadFailed />;
   if (loaded !== subjects) return <div className="screen-center loading">Loading…</div>;
 
   if (screen === "session")
@@ -65,4 +75,16 @@ function Screens() {
   if (screen === "parent") return <ParentPage profile={profile} onProfile={updateProfile} onClose={() => setScreen("home")} />;
 
   return <Home name={profile.name} onStart={() => setScreen("session")} onGrownUps={() => setScreen("parent")} />;
+}
+
+/** Lessons didn't download (offline, or the site was updated while open). Browsers remember a failed import, so reload the page. */
+function LoadFailed() {
+  return (
+    <div className="home" role="alert">
+      <p className="prompt">Oops! Pip couldn't get your lessons.</p>
+      <Button className="btn btn-go" onClick={() => location.reload()}>
+        Try again
+      </Button>
+    </div>
+  );
 }

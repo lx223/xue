@@ -126,6 +126,9 @@ export function EpisodePlayer({
             moveToBeginningWhenEnded={false}
             style={{ width: "100%", aspectRatio: `${SCENE_W} / ${SCENE_H}` }}
             autoPlay
+            // Scenes have no sound (Pip's voice is separate). Unmuted, the player waits for the browser's audio to
+            // start before it moves, and never moves if that fails.
+            initiallyMuted
           />
         </div>
       )}
