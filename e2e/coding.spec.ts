@@ -3,7 +3,7 @@
 // as data.
 import type { Page } from "@playwright/test";
 import type { CodeBlock } from "../src/core/code/program";
-import { expect, expectFits, openAs, play, SAM, test } from "./pip";
+import { expect, expectFits, openAs, play, SAM, skipDressUp, test } from "./pip";
 
 test("a Year 1 child chooses a computing lesson and drives the robot", async ({ page }) => {
   await openAs(page, { ...SAM, year: "Y1" }, []);
@@ -21,6 +21,7 @@ test("a Year 1 child chooses a computing lesson and drives the robot", async ({ 
     },
   });
   expect([...widgets].sort()).toEqual(["code-build", "single-choice"]);
+  await skipDressUp(page);
   await expect(page.getByRole("button", { name: /Move the robot forwards and backwards.*learnt/ })).toBeVisible();
 });
 
