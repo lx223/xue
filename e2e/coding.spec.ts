@@ -16,7 +16,7 @@ const result = (page: Page) => page.locator(".gallery-result > p");
 test("a child reads a program and taps where the robot stops", async ({ page }) => {
   const { x, y } = (await openDemo(page, "code-read")).answer as { x: number; y: number };
   await page.getByRole("button", { name: `column ${x + 1}, row ${y + 1}` }).click();
-  await page.getByRole("button", { name: "Check" }).click();
+  await page.getByRole("button", { name: "Check ✓" }).click();
   await expect(result(page)).toContainText("✓ Correct");
 });
 
@@ -32,7 +32,7 @@ test("a child builds a loop, runs it and hands it in", async ({ page }) => {
   await program.getByRole("button", { name: "move 1" }).click();
   for (let n = 1; n < side; n++) await page.getByRole("button", { name: "bigger number" }).click();
   await page.getByRole("button", { name: "Run" }).click();
-  await page.getByRole("button", { name: "Check" }).click();
+  await page.getByRole("button", { name: "Check ✓" }).click();
   await expect(result(page), "two sides are not a square").toContainText("✗ Not right");
   await expectFits(page, "a built program");
 });
@@ -47,6 +47,6 @@ test("a finished loop is marked right", async ({ page }) => {
   await blocks.getByRole("button", { name: "add turn right" }).click();
   await program.getByRole("button", { name: "repeat 2 times" }).click();
   for (let n = 2; n < 4; n++) await page.getByRole("button", { name: "bigger number" }).click();
-  await page.getByRole("button", { name: "Check" }).click();
+  await page.getByRole("button", { name: "Check ✓" }).click();
   await expect(result(page), "any program that draws the square is right").toContainText("✓ Correct");
 });
