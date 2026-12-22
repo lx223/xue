@@ -3,6 +3,7 @@
 // always entered through the real widget and marked by the app.
 import { gunzipSync } from "node:zlib";
 import { expect, type Page, type Request, test as base } from "@playwright/test";
+import type { CodeBlock } from "../src/core/code/program";
 import type { Answer, WidgetSpec } from "../src/core/content/types";
 import type { TutorEvent, TutorEventBody } from "../src/core/events/types";
 import type { Step } from "../src/core/stages/types";
@@ -136,6 +137,15 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
     case "sentence-build":
       for (const tile of answer as string[]) await root.locator(".w-tile-pool .w-tile:enabled").getByText(tile, { exact: true }).first().click();
       return check.click();
+    case "code-build": {
+      // the palette's blocks move one step, so "move 3" is three taps
+      const blocks = root.getByRole("group", { name: "blocks to use" }).getByRole("button");
+      for (const b of answer as CodeBlock[]) {
+        const at = widget.palette.findIndex((p) => p.do === b.do);
+        for (let n = 0; n < Number("steps" in b ? (b.steps ?? 1) : 1); n++) await blocks.nth(at).click();
+      }
+      return check.click();
+    }
     default:
       throw new Error(`e2e/pip.ts can't answer a "${widget.type}" widget yet: add it to enterAnswer`);
   }

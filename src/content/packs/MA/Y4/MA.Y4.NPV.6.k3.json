@@ -1,0 +1,397 @@
+{
+  "unit": "MA.Y4.NPV.6.k3",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y4 maths statutory text (OGL): identify, represent and estimate numbers using different representations",
+    "KP description MA.Y4.NPV.6.k3"
+  ],
+  "meta": {
+    "title": "Same number, new groups"
+  },
+  "intro": "Today: swap thousands, hundreds and tens to name one number in different ways.",
+  "win": "You can rename a number in hundreds or tens, {name}!",
+  "parentTip": "use 10p coins as tens. Make £2.40 in 10p coins and count them. How many tens are in 240?",
+  "episode": {
+    "id": "npv6-k3-main",
+    "title": "Ten of these make one of those",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "hundreds": 9,
+            "tens": 0,
+            "ones": 0
+          },
+          "caption": "9 hundreds"
+        },
+        "say": "{items} come in boxes of 100. Here are 9 boxes. One more box makes ten hundreds.",
+        "seconds": 8
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "10 hundreds = 1000"
+        },
+        "say": "Ten hundreds make one thousand. So 34 hundreds is 30 hundreds and 4 hundreds.",
+        "seconds": 7
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                3,
+                4,
+                0,
+                0
+              ]
+            ],
+            "header": [
+              "Th",
+              "H",
+              "T",
+              "O"
+            ]
+          },
+          "caption": "34 hundreds = 3400"
+        },
+        "say": "30 hundreds is 3 thousands. So 34 hundreds is 3 thousands and 4 hundreds: 3400.",
+        "seconds": 7
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "26 hundreds"
+        },
+        "say": "26 hundreds. I'd write 260, because it is 26 with a zero. What number is 26 hundreds?",
+        "seconds": 8,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry"
+          },
+          "answer": 2600,
+          "diagnose": [
+            {
+              "response": 260,
+              "key": "tens_for_hundreds"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 20 hundreds is 2000 and 6 hundreds is 600: 2600.",
+            "tens_for_hundreds": "That's what I did! But that is 26 tens. 26 hundreds is 2600.",
+            "other": "20 hundreds is 2000 and 6 hundreds is 600. That makes 2600."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "1500 = ? hundreds"
+        },
+        "say": "Your turn. How many hundreds make 1500?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                1500,
+                "=",
+                null,
+                "hundreds"
+              ]
+            }
+          },
+          "answer": 15,
+          "diagnose": [
+            {
+              "response": 5,
+              "key": "gave_place_digit"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 1000 is 10 hundreds, and 500 is 5 more: 15 hundreds.",
+            "gave_place_digit": "5 is the hundreds digit. The thousand holds 10 more hundreds: 15.",
+            "other": "1000 is 10 hundreds and 500 is 5 hundreds. That is 15 hundreds."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv6-k3-reteach",
+    "title": "Bundles on a bar",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "bar_model",
+            "bars": [
+              {
+                "parts": [
+                  {
+                    "value": 1000,
+                    "size": 10,
+                    "label": "10 hundreds"
+                  },
+                  {
+                    "value": 500,
+                    "size": 5,
+                    "label": "5 hundreds"
+                  }
+                ],
+                "total": 1500
+              }
+            ]
+          }
+        },
+        "say": "1500 splits into 1000 and 500. The 1000 is 10 hundreds. The 500 is 5 hundreds.",
+        "seconds": 8
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "10 + 5 = 15 hundreds"
+        },
+        "say": "So 1500 is 15 hundreds. It is the same number with a new name.",
+        "seconds": 7
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "u": {
+            "choose": [
+              100,
+              10
+            ]
+          },
+          "q": {
+            "int": [
+              11,
+              99
+            ]
+          },
+          "U": "u == 100 ? 'hundreds' : 'tens'",
+          "n": "q * u"
+        },
+        "bands": {
+          "1": {
+            "q": {
+              "int": [
+                11,
+                19
+              ]
+            }
+          },
+          "3": {
+            "q": {
+              "int": [
+                110,
+                999
+              ]
+            },
+            "u": 10
+          }
+        },
+        "where": [
+          "q % 10 != 0"
+        ],
+        "rep": "place-value-chart",
+        "prompt": "{q} {U} = ?",
+        "say": "What number is {q} {U}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "equation",
+            "parts": [
+              "{q}",
+              "{U}",
+              "=",
+              null
+            ]
+          }
+        },
+        "answer": "n",
+        "explain": "Ten {U} make {10 * u}. So {q} {U} is {n}.",
+        "misconceptions": [
+          {
+            "id": "tens_for_hundreds",
+            "when": "response == (q * 10) && (u == 100) && (abs(num(q * 10) - num(answer)) != 1) && response != answer",
+            "example": "!(u == 100) || !(abs(num(q * 10) - num(answer)) != 1) ? answer : (q * 10)"
+          },
+          {
+            "id": "hundreds_for_tens",
+            "when": "response == (q * 100) && (u == 10) && (abs(num(q * 100) - num(answer)) != 1) && response != answer",
+            "example": "((q * 100) == (q * 10) && (u == 100) && (abs(num(q * 10) - num(answer)) != 1)) || !(u == 10) || !(abs(num(q * 100) - num(answer)) != 1) ? answer : (q * 100)"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "u": {
+            "choose": [
+              100,
+              10
+            ]
+          },
+          "m": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "r": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "U": "u == 100 ? 'hundreds' : 'tens'",
+          "U1": "u == 100 ? 'hundred' : 'ten'",
+          "big": "m * 10 * u",
+          "n": "big + r * u",
+          "q": "10 * m + r"
+        },
+        "bands": {
+          "1": {
+            "m": {
+              "int": [
+                1,
+                3
+              ]
+            }
+          },
+          "3": {
+            "u": 10,
+            "m": {
+              "int": [
+                12,
+                98
+              ]
+            }
+          }
+        },
+        "where": [
+          "m % 10 != 0"
+        ],
+        "rep": "symbols",
+        "prompt": "How many {U} make {n}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "equation",
+            "parts": [
+              "{n}",
+              "=",
+              null,
+              "{U}"
+            ]
+          }
+        },
+        "answer": "q",
+        "explain": "{big} is {big / u} {U} and {n - big} is {plural((n - big) / u, U1)}. That is {q} {U}.",
+        "misconceptions": [
+          {
+            "id": "gave_place_digit",
+            "when": "response == (r) && response != answer",
+            "example": "r",
+            "overlapOk": "giving only the digit in that column is the misconception"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "band": 3,
+      "params": {
+        "vars": {
+          "th": {
+            "int": [
+              3,
+              9
+            ]
+          },
+          "b": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "k": {
+            "choose": [
+              1,
+              2
+            ]
+          },
+          "a": "th - k",
+          "n": "1000 * th + 100 * b",
+          "h": "10 * k + b"
+        },
+        "where": [
+          "a >= 2"
+        ],
+        "rep": "symbols",
+        "prompt": "{n} = {a} thousands and how many hundreds?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "equation",
+            "parts": [
+              "{n}",
+              "=",
+              "{a}",
+              "thousands +",
+              null,
+              "hundreds"
+            ]
+          }
+        },
+        "answer": "h",
+        "explain": "{a} thousands is {1000 * a}. That leaves {n - 1000 * a}, which is {h} hundreds.",
+        "misconceptions": [
+          {
+            "id": "gave_place_digit",
+            "when": "response == (b) && response != answer",
+            "example": "b",
+            "overlapOk": "giving only the hundreds digit is the misconception"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "tens_for_hundreds",
+      "description": "Writes one zero for hundreds, so gives that many tens (26 hundreds → 260)",
+      "reaction": "That would be tens. Each hundred is worth 100, so it is {answer}.",
+      "hint": "What is just one hundred worth? What are ten of them worth?"
+    },
+    {
+      "id": "hundreds_for_tens",
+      "description": "Writes two zeros for tens, so gives that many hundreds (26 tens → 2600)",
+      "reaction": "That would be hundreds. Each ten is worth 10, so it is {answer}.",
+      "hint": "What are ten tens worth?"
+    },
+    {
+      "id": "gave_place_digit",
+      "description": "Gives only the digit in the column, forgetting the ones packed into bigger places (1500 is 5 hundreds)",
+      "reaction": "That is just the digit in that column. The bigger places hold more: {answer} altogether.",
+      "hint": "How many are packed inside each thousand?"
+    }
+  ]
+}

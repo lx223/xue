@@ -14,7 +14,7 @@ test("settings are saved and progress can be reset", async ({ page }) => {
   await page.getByRole("tab", { name: "Settings" }).click();
   await page.getByLabel("Child's first name").fill("Samira");
   await page.getByRole("button", { name: "Save" }).click();
-  await expect(page.getByText("Pip will call them Samira.")).toBeVisible();
+  await expect(page.getByText("Pip will call them Samira.", { exact: true })).toBeVisible();
 
   expect((await history(page)).length).toBeGreaterThan(0);
   await page.getByRole("button", { name: "Reset progress" }).click();

@@ -1,0 +1,374 @@
+{
+  "unit": "MA.Y4.M.1.k3",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y4 maths statutory text (OGL): convert between different units of measure [for example, kilometre to metre; hour to minute]",
+    "KP description MA.Y4.M.1.k3"
+  ],
+  "meta": {
+    "title": "Grams and kilograms"
+  },
+  "intro": "Today: change between kilograms and grams.",
+  "win": "You can swap kilograms and grams, {name}!",
+  "parentTip": "find some packets. Say each mass in grams, then in kilograms if it is over 1000 g.",
+  "episode": {
+    "id": "m1-k3-main",
+    "title": "1000 grams",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "scale",
+            "max": 1000,
+            "major": 200,
+            "minor": 100,
+            "unit": "g",
+            "value": 1000
+          },
+          "caption": "1 kg = 1000 g"
+        },
+        "say": "This box of {items} balances one kilogram. The needle points to 1000 grams.",
+        "seconds": 6
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "3 kg = 3000 g"
+        },
+        "say": "Kilograms to grams: each kilogram is 1000 grams, so multiply by 1000.",
+        "seconds": 6
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "2 kg 400 g = 2400 g"
+        },
+        "say": "2 kilograms is 2000 grams. Then add on the 400.",
+        "seconds": 5
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "4 kg 50 g"
+        },
+        "say": "4 kg 50 g. I put the numbers together: 450 g! How many grams is it really?",
+        "seconds": 8,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "unit": "g"
+          },
+          "answer": 4050,
+          "diagnose": [
+            {
+              "response": 450,
+              "key": "parts_joined"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 4 kg is 4000 g, and 50 g more is 4050 g.",
+            "parts_joined": "That's what I did! But 4 kg alone is 4000 g. So it is 4050 g.",
+            "other": "4 kg is 4000 g. Add 50 g: 4050 g."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "7000 g"
+        },
+        "say": "Your turn. Change 7000 g to kilograms.",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "unit": "kg"
+          },
+          "answer": 7,
+          "diagnose": [
+            {
+              "response": 7000000,
+              "key": "converted_wrong_way"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 7000 ÷ 1000 = 7.",
+            "converted_wrong_way": "That got much bigger. Kilograms are bigger, so we need fewer: 7.",
+            "other": "Every 1000 g is 1 kg, so 7 kg."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "m1-k3-reteach",
+    "title": "Bars of 1000",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "bar_model",
+            "bars": [
+              {
+                "parts": [
+                  {
+                    "value": 1000
+                  },
+                  {
+                    "value": 1000
+                  },
+                  {
+                    "value": 500,
+                    "size": 500,
+                    "label": "half"
+                  }
+                ],
+                "total": 2500,
+                "label": "g"
+              }
+            ]
+          }
+        },
+        "say": "Two and a half kilograms. Each whole one is 1000 g. Half of 1000 is 500.",
+        "seconds": 8
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "2.5 kg = 2500 g"
+        },
+        "say": "So the half is 500 g, not 5 g.",
+        "seconds": 5
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "k": {
+            "choose": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "a": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "h": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "half": {
+            "choose": [
+              250,
+              500,
+              750
+            ]
+          },
+          "r": "k == 2 ? h * 100 : 0",
+          "q": "at(['Change ' + a + ' kg to g.', 'Change ' + a * 1000 + ' g to kg.', 'Change ' + a + ' kg ' + r + ' g to g.', 'Change ' + (a + 0.5) + ' kg to g.'], k)",
+          "ans": "at([a * 1000, a, a * 1000 + r, a * 1000 + 500], k)",
+          "u2": "k == 1 ? 'kg' : 'g'",
+          "W": "at([a + ' × 1000 = ' + a * 1000 + '.', a * 1000 + ' ÷ 1000 = ' + a + '.', a + ' kg is ' + a * 1000 + ' g. Add ' + r + ' g: ' + (a * 1000 + r) + ' g.', a + ' kg is ' + a * 1000 + ' g, and half a kilogram is 500 g: ' + (a * 1000 + 500) + ' g.'], k)"
+        },
+        "bands": {
+          "1": {
+            "k": {
+              "choose": [
+                0,
+                1
+              ]
+            }
+          },
+          "2": {
+            "k": {
+              "choose": [
+                0,
+                1,
+                2
+              ]
+            }
+          },
+          "3": {
+            "k": {
+              "choose": [
+                0,
+                1,
+                2,
+                2,
+                3,
+                3
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "{q}",
+        "widget": {
+          "type": "number-entry",
+          "unit": "{u2}",
+          "allowDecimal": true
+        },
+        "answer": "ans",
+        "answerText": "{ans} {u2}",
+        "explain": "1 kg = 1000 g. {W}",
+        "misconceptions": [
+          {
+            "id": "wrong_factor",
+            "when": "response == (a * 100) && (k == 0) && (abs(num(a * 100) - num(answer)) != 1) && response != answer",
+            "example": "!(k == 0) || !(abs(num(a * 100) - num(answer)) != 1) ? answer : (a * 100)"
+          },
+          {
+            "id": "converted_wrong_way",
+            "when": "response == (a * 1000 * 1000) && (k == 1) && (abs(num(a * 1000 * 1000) - num(answer)) != 1) && response != answer",
+            "example": "((a * 1000 * 1000) == (a * 100) && (k == 0) && (abs(num(a * 100) - num(answer)) != 1)) || !(k == 1) || !(abs(num(a * 1000 * 1000) - num(answer)) != 1) ? answer : (a * 1000 * 1000)"
+          },
+          {
+            "id": "parts_joined",
+            "when": "response == (a + r) && (k == 2) && (abs(num(a + r) - num(answer)) != 1) && response != answer",
+            "example": "((a + r) == (a * 100) && (k == 0) && (abs(num(a * 100) - num(answer)) != 1)) || ((a + r) == (a * 1000 * 1000) && (k == 1) && (abs(num(a * 1000 * 1000) - num(answer)) != 1)) || !(k == 2) || !(abs(num(a + r) - num(answer)) != 1) ? answer : (a + r)"
+          },
+          {
+            "id": "half_as_five",
+            "when": "response == (a * 1000 + 5) && (k == 3) && (abs(num(a * 1000 + 5) - num(answer)) != 1) && response != answer",
+            "example": "((a * 1000 + 5) == (a * 100) && (k == 0) && (abs(num(a * 100) - num(answer)) != 1)) || ((a * 1000 + 5) == (a * 1000 * 1000) && (k == 1) && (abs(num(a * 1000 * 1000) - num(answer)) != 1)) || ((a * 1000 + 5) == (a + r) && (k == 2) && (abs(num(a + r) - num(answer)) != 1)) || !(k == 3) || !(abs(num(a * 1000 + 5) - num(answer)) != 1) ? answer : (a * 1000 + 5)"
+          }
+        ],
+        "band3Trap": {
+          "reason": "a leftover part or a half, not just whole units",
+          "when": "k >= 2"
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "x": "n * 1000",
+          "d": {
+            "choose": [
+              100,
+              200,
+              500,
+              -100,
+              -200,
+              -500
+            ]
+          },
+          "z": {
+            "choose": [
+              0,
+              1
+            ]
+          },
+          "y": "z == 1 ? n * 100 : x + d",
+          "A": "n + ' kg'",
+          "B": "y + ' g'",
+          "more": {
+            "choose": [
+              1,
+              0
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "z": 1,
+            "more": 1
+          },
+          "2": {
+            "z": {
+              "choose": [
+                0,
+                1
+              ]
+            }
+          },
+          "3": {
+            "z": 0,
+            "more": {
+              "choose": [
+                0,
+                0,
+                1
+              ]
+            }
+          }
+        },
+        "where": [
+          "y > 0",
+          "y != n"
+        ],
+        "rep": "bar-model",
+        "prompt": "Which is {more == 1 ? 'more' : 'less'}?",
+        "say": "Which is {more == 1 ? 'more' : 'less'}: {n} kilograms, or {y} grams?",
+        "widget": {
+          "type": "single-choice",
+          "options": "{[A, B]}"
+        },
+        "answer": "(x > y) == (more == 1) ? A : B",
+        "answerText": "{(x > y) == (more == 1) ? A : B}",
+        "explain": "{n} kg is {x} g. {(x > y) == (more == 1) ? A : B} is {more == 1 ? 'more' : 'less'}.",
+        "isRight": "((option == A ? x : y) - (option == A ? y : x)) * (more == 1 ? 1 : 0 - 1) > 0",
+        "misconceptions": [
+          {
+            "id": "compared_numbers_only",
+            "when": "response == (y > n ? (more == 1 ? B : A) : (more == 1 ? A : B)) && (((x > y) != (y < n))) && (abs(num(y > n ? (more == 1 ? B : A) : (more == 1 ? A : B)) - num(answer)) != 1) && response != answer",
+            "example": "!(((x > y) != (y < n))) || !(abs(num(y > n ? (more == 1 ? B : A) : (more == 1 ? A : B)) - num(answer)) != 1) ? answer : (y > n ? (more == 1 ? B : A) : (more == 1 ? A : B))"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "wrong_factor",
+      "description": "Uses the wrong number to change units (3 m → 3000 cm)",
+      "reaction": "Check how many make one of the bigger unit. It is {answer}.",
+      "hint": "How many of the small units make one big unit?"
+    },
+    {
+      "id": "converted_wrong_way",
+      "description": "Multiplies when it should divide, or divides when it should multiply",
+      "reaction": "Smaller units need more of them. Bigger units need fewer: {answer}.",
+      "hint": "Will you need more of them, or fewer?"
+    },
+    {
+      "id": "parts_joined",
+      "description": "Joins the two numbers without changing the unit (2 m 5 cm → 25 cm)",
+      "reaction": "Change the bigger unit first, then add the rest: {answer}.",
+      "hint": "How many small units is the first part worth?"
+    },
+    {
+      "id": "half_as_five",
+      "description": "Reads .5 as 5 small units instead of half of the big one (2.5 m → 205 cm)",
+      "reaction": "The .5 means half of a whole one. It is {answer}.",
+      "hint": "How many small units are in half of the big one?"
+    },
+    {
+      "id": "compared_numbers_only",
+      "description": "Compares the numbers and ignores the units (thinks 5 m is less than 200 cm)",
+      "reaction": "The units are different. Change them to match first: {answer}.",
+      "hint": "What happens if you write both in the same unit?"
+    }
+  ]
+}

@@ -1,0 +1,470 @@
+{
+  "unit": "MA.Y4.M.1.k2",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y4 maths statutory text (OGL): convert between different units of measure [for example, kilometre to metre; hour to minute]",
+    "KP description MA.Y4.M.1.k2"
+  ],
+  "meta": {
+    "title": "Changing lengths"
+  },
+  "intro": "Today: change between mm, cm, m and km.",
+  "win": "You can change any length into another unit, {name}!",
+  "parentTip": "measure a table in centimetres. How many millimetres is that? How many metres and centimetres?",
+  "episode": {
+    "id": "m1-k2-main",
+    "title": "How many fit?",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ruler",
+            "max": 5,
+            "major": 1,
+            "unit": "cm",
+            "minor": 0.1,
+            "value": 1
+          },
+          "caption": "1 cm = 10 mm"
+        },
+        "say": "Look closely at a ruler. Each centimetre is split into 10 millimetres.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "10 mm",
+                "100 cm",
+                "1000 m"
+              ]
+            ],
+            "header": [
+              "1 cm",
+              "1 m",
+              "1 km"
+            ]
+          }
+        },
+        "say": "Learn these three facts. They change any length.",
+        "seconds": 5
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "4 m = 400 cm"
+        },
+        "say": "A rope for {setting} is 4 metres long. Each metre is 100 cm, so multiply: 4 × 100.",
+        "seconds": 8
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "6 km"
+        },
+        "say": "6 km. I times by 100, so it's 600 m! How many metres is 6 km?",
+        "seconds": 8,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "unit": "m"
+          },
+          "answer": 6000,
+          "diagnose": [
+            {
+              "response": 600,
+              "key": "wrong_factor"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 1 km is 1000 m, so 6 km is 6000 m.",
+            "wrong_factor": "That's what I did! But 100 is for metres to centimetres. 1 km is 1000 m.",
+            "other": "Kilo means a thousand: 6 × 1000 = 6000 m."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "70 mm"
+        },
+        "say": "Your turn. Change 70 mm to centimetres.",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "ruler",
+              "max": 8,
+              "major": 1,
+              "unit": "cm",
+              "minor": 0.1,
+              "value": 7
+            },
+            "unit": "cm"
+          },
+          "answer": 7,
+          "diagnose": [
+            {
+              "response": 700,
+              "key": "converted_wrong_way"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Every 10 mm is 1 cm: 70 ÷ 10 = 7.",
+            "converted_wrong_way": "That made more of them. Centimetres are bigger, so we need fewer: 7.",
+            "other": "10 mm make 1 cm, so 70 mm is 7 cm."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "m1-k2-reteach",
+    "title": "Bars of 100",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "bar_model",
+            "bars": [
+              {
+                "parts": [
+                  {
+                    "value": 100
+                  },
+                  {
+                    "value": 100
+                  },
+                  {
+                    "value": 100
+                  },
+                  {
+                    "value": 45,
+                    "size": 70
+                  }
+                ],
+                "total": 345,
+                "label": "cm"
+              }
+            ]
+          }
+        },
+        "say": "3 metres and 45 centimetres. Each metre is 100 cm.",
+        "seconds": 5
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "3 m 45 cm = 345 cm"
+        },
+        "say": "300 cm and 45 cm more.",
+        "seconds": 5
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "j": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "B": "at(['cm', 'm', 'km'], j)",
+          "S": "at(['mm', 'cm', 'm'], j)",
+          "f": "at([10, 100, 1000], j)",
+          "k": {
+            "choose": [
+              0,
+              1,
+              2
+            ]
+          },
+          "a": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "h": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "r": "at([h, h * 5, h * 50], j)",
+          "q": "at(['Change ' + a + ' ' + B + ' to ' + S + '.', 'Change ' + a * f + ' ' + S + ' to ' + B + '.', 'Change ' + a + ' ' + B + ' ' + r + ' ' + S + ' to ' + S + '.'], k)",
+          "ans": "at([a * f, a, a * f + r], k)",
+          "u2": "k == 1 ? B : S",
+          "W": "at([a + ' × ' + f + ' = ' + a * f + '.', a * f + ' ÷ ' + f + ' = ' + a + '.', a + ' ' + B + ' is ' + a * f + ' ' + S + '. Add ' + r + ' ' + S + ': ' + (a * f + r) + ' ' + S + '.'], k)"
+        },
+        "bands": {
+          "1": {
+            "k": {
+              "choose": [
+                0,
+                1
+              ]
+            }
+          },
+          "2": {
+            "k": {
+              "choose": [
+                0,
+                1,
+                2
+              ]
+            },
+            "a": {
+              "int": [
+                2,
+                12
+              ]
+            }
+          },
+          "3": {
+            "k": 2,
+            "a": {
+              "int": [
+                2,
+                12
+              ]
+            },
+            "h": {
+              "choose": [
+                1,
+                1,
+                3,
+                7
+              ]
+            }
+          }
+        },
+        "where": [
+          "a * f < 10000"
+        ],
+        "rep": "symbols",
+        "prompt": "{q}",
+        "widget": {
+          "type": "number-entry",
+          "unit": "{u2}"
+        },
+        "answer": "ans",
+        "answerText": "{ans} {u2}",
+        "explain": "1 {B} = {f} {S}. {W}",
+        "misconceptions": [
+          {
+            "id": "wrong_factor",
+            "when": "response == (a * (j == 1 ? 1000 : 100)) && (k == 0) && (abs(num(a * (j == 1 ? 1000 : 100)) - num(answer)) != 1) && response != answer",
+            "example": "!(k == 0) || !(abs(num(a * (j == 1 ? 1000 : 100)) - num(answer)) != 1) ? answer : (a * (j == 1 ? 1000 : 100))"
+          },
+          {
+            "id": "converted_wrong_way",
+            "when": "response == (a * f * f) && (k == 1) && (abs(num(a * f * f) - num(answer)) != 1) && response != answer",
+            "example": "((a * f * f) == (a * (j == 1 ? 1000 : 100)) && (k == 0) && (abs(num(a * (j == 1 ? 1000 : 100)) - num(answer)) != 1)) || !(k == 1) || !(abs(num(a * f * f) - num(answer)) != 1) ? answer : (a * f * f)"
+          },
+          {
+            "id": "parts_joined",
+            "when": "response == (a + r) && (k == 2) && (abs(num(a + r) - num(answer)) != 1) && response != answer",
+            "example": "((a + r) == (a * (j == 1 ? 1000 : 100)) && (k == 0) && (abs(num(a * (j == 1 ? 1000 : 100)) - num(answer)) != 1)) || ((a + r) == (a * f * f) && (k == 1) && (abs(num(a * f * f) - num(answer)) != 1)) || !(k == 2) || !(abs(num(a + r) - num(answer)) != 1) ? answer : (a + r)"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "w": {
+            "int": [
+              2,
+              11
+            ]
+          },
+          "t": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "v": "band == 1 ? w : round(w + t / 10, 1)"
+        },
+        "bands": {
+          "3": {
+            "t": {
+              "choose": [
+                1,
+                3,
+                7,
+                9
+              ]
+            }
+          }
+        },
+        "rep": "ruler",
+        "prompt": "How many millimetres long is the pencil?",
+        "say": "The pencil starts at zero. How many millimetres long is it?",
+        "widget": {
+          "type": "measure-read",
+          "instrument": {
+            "kind": "ruler",
+            "max": 12,
+            "major": 1,
+            "unit": "cm",
+            "minor": 0.1,
+            "value": "{v}"
+          },
+          "unit": "mm"
+        },
+        "answer": "round(v * 10, 0)",
+        "answerText": "{round(v * 10, 0)} mm",
+        "explain": "It reaches {v} cm. Each centimetre is 10 mm: {round(v * 10, 0)} mm.",
+        "misconceptions": [
+          {
+            "id": "read_in_cm",
+            "when": "response == (v) && (abs(num(v) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(v) - num(answer)) != 1) ? answer : (v)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          },
+          {
+            "id": "wrong_factor",
+            "when": "response == (round(v * 100, 0)) && (abs(num(round(v * 100, 0)) - num(answer)) != 1) && response != answer",
+            "example": "((round(v * 100, 0)) == (v) && (abs(num(v) - num(answer)) != 1)) || !(abs(num(round(v * 100, 0)) - num(answer)) != 1) ? answer : (round(v * 100, 0))"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the end is just past or just before a whole centimetre",
+          "when": "t < 4 || t > 6"
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "x": "n * 100",
+          "d": {
+            "choose": [
+              10,
+              20,
+              50,
+              -10,
+              -20,
+              -50
+            ]
+          },
+          "z": {
+            "choose": [
+              0,
+              1
+            ]
+          },
+          "y": "z == 1 ? n * 10 : x + d",
+          "A": "n + ' m'",
+          "B": "y + ' cm'",
+          "more": {
+            "choose": [
+              1,
+              0
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "z": 1,
+            "more": 1
+          },
+          "2": {
+            "z": {
+              "choose": [
+                0,
+                1
+              ]
+            }
+          },
+          "3": {
+            "z": 0,
+            "more": {
+              "choose": [
+                0,
+                0,
+                1
+              ]
+            }
+          }
+        },
+        "where": [
+          "y > 0",
+          "y != n"
+        ],
+        "rep": "symbols",
+        "prompt": "Which is {more == 1 ? 'more' : 'less'}?",
+        "say": "Which is {more == 1 ? 'more' : 'less'}: {n} metres, or {y} centimetres?",
+        "widget": {
+          "type": "single-choice",
+          "options": "{[A, B]}"
+        },
+        "answer": "(x > y) == (more == 1) ? A : B",
+        "answerText": "{(x > y) == (more == 1) ? A : B}",
+        "explain": "{n} m is {x} cm. {(x > y) == (more == 1) ? A : B} is {more == 1 ? 'more' : 'less'}.",
+        "isRight": "((option == A ? x : y) - (option == A ? y : x)) * (more == 1 ? 1 : 0 - 1) > 0",
+        "misconceptions": [
+          {
+            "id": "compared_numbers_only",
+            "when": "response == (y > n ? (more == 1 ? B : A) : (more == 1 ? A : B)) && (((x > y) != (y < n))) && (abs(num(y > n ? (more == 1 ? B : A) : (more == 1 ? A : B)) - num(answer)) != 1) && response != answer",
+            "example": "!(((x > y) != (y < n))) || !(abs(num(y > n ? (more == 1 ? B : A) : (more == 1 ? A : B)) - num(answer)) != 1) ? answer : (y > n ? (more == 1 ? B : A) : (more == 1 ? A : B))"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "wrong_factor",
+      "description": "Uses the wrong number to change units (3 m → 3000 cm)",
+      "reaction": "Check how many make one of the bigger unit. It is {answer}.",
+      "hint": "How many of the small units make one big unit?"
+    },
+    {
+      "id": "converted_wrong_way",
+      "description": "Multiplies when it should divide, or divides when it should multiply",
+      "reaction": "Smaller units need more of them. Bigger units need fewer: {answer}.",
+      "hint": "Will you need more of them, or fewer?"
+    },
+    {
+      "id": "parts_joined",
+      "description": "Joins the two numbers without changing the unit (2 m 5 cm → 25 cm)",
+      "reaction": "Change the bigger unit first, then add the rest: {answer}.",
+      "hint": "How many small units is the first part worth?"
+    },
+    {
+      "id": "compared_numbers_only",
+      "description": "Compares the numbers and ignores the units (thinks 5 m is less than 200 cm)",
+      "reaction": "The units are different. Change them to match first: {answer}.",
+      "hint": "What happens if you write both in the same unit?"
+    },
+    {
+      "id": "read_in_cm",
+      "description": "Reads the centimetres when asked for millimetres",
+      "reaction": "That is in centimetres. In millimetres it is {answer}.",
+      "hint": "How many millimetres are in each centimetre?"
+    }
+  ]
+}

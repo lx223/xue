@@ -1,0 +1,375 @@
+{
+  "unit": "MA.Y4.NPV.7.k4",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y4 maths statutory text (OGL): round any number to the nearest 10, 100 or 1000",
+    "KP description MA.Y4.NPV.7.k4"
+  ],
+  "meta": {
+    "title": "What could it have been?"
+  },
+  "intro": "Today: work backwards from a rounded number to find what it was.",
+  "win": "You can find every number that rounds to a given one, {name}!",
+  "parentTip": "say: 'I'm thinking of a number that rounds to 50 to the nearest 10.' Take turns to list what it could be.",
+  "episode": {
+    "id": "npv7-k4-main",
+    "title": "Rounding in reverse",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 30,
+            "max": 50,
+            "step": 1,
+            "labelEvery": 5,
+            "marks": [
+              40
+            ]
+          }
+        },
+        "say": "A sign says about 40 {items}, to the nearest ten. How many could there really be?",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 30,
+            "max": 50,
+            "step": 1,
+            "labelEvery": 5,
+            "marks": [
+              35,
+              44
+            ]
+          },
+          "caption": "35 to 44"
+        },
+        "say": "35 is the smallest number that rounds up to 40. 44 is the largest that rounds down.",
+        "seconds": 8
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "35, 36, 37 … 43, 44"
+        },
+        "say": "That is ten different numbers. 45 is not one of them, because it rounds up to 50.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 200,
+            "max": 400,
+            "step": 10,
+            "labelEvery": 50,
+            "marks": [
+              300
+            ]
+          }
+        },
+        "say": "To the nearest 100, it rounds to 300. The smallest is 295, I think. What is the smallest it could be?",
+        "seconds": 10,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "number_line",
+              "min": 200,
+              "max": 400,
+              "step": 10,
+              "labelEvery": 50,
+              "marks": [
+                300
+              ]
+            }
+          },
+          "answer": 250,
+          "diagnose": [
+            {
+              "response": 295,
+              "key": "used_ten_range"
+            },
+            {
+              "response": 300,
+              "key": "range_from_multiple"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 250 is halfway between 200 and 300, and halfway rounds up.",
+            "used_ten_range": "That's what I did! 295 works, but hundreds reach further. 250 rounds to 300 too.",
+            "range_from_multiple": "300 works, but smaller numbers do too. 250 is halfway, and it rounds up.",
+            "other": "Halfway between 200 and 300 is 250, and it rounds up. So 250 is the smallest."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "rounds to 70"
+        },
+        "say": "Your turn. What is the largest whole number that rounds to 70, to the nearest 10?",
+        "seconds": 8,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "number_line",
+              "min": 60,
+              "max": 80,
+              "step": 1,
+              "labelEvery": 5,
+              "marks": [
+                70
+              ]
+            }
+          },
+          "answer": 74,
+          "diagnose": [
+            {
+              "response": 75,
+              "key": "halfway_included"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 74 rounds down to 70, but 75 rounds up to 80. So it is 74.",
+            "halfway_included": "75 is halfway, so it rounds up to 80. One less, 74, is the largest.",
+            "other": "75 rounds up to 80, so the largest is 74."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv7-k4-reteach",
+    "title": "Which ones belong?",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                34,
+                30
+              ],
+              [
+                35,
+                40
+              ],
+              [
+                44,
+                40
+              ],
+              [
+                45,
+                50
+              ]
+            ],
+            "header": [
+              "Number",
+              "To the nearest 10"
+            ]
+          }
+        },
+        "say": "Test the numbers near the edges. 34 is too small and 45 is too big.",
+        "seconds": 7
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "35 to 44"
+        },
+        "say": "So 35 is the smallest and 44 is the largest that round to 40.",
+        "seconds": 7
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "u": {
+            "choose": [
+              10,
+              100
+            ]
+          },
+          "k": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "n": "u * k",
+          "big": {
+            "choose": [
+              0,
+              1
+            ]
+          },
+          "ans": "big == 1 ? n + u / 2 - 1 : n - u / 2"
+        },
+        "bands": {
+          "1": {
+            "u": 10
+          },
+          "3": {
+            "u": {
+              "choose": [
+                100,
+                1000,
+                1000
+              ]
+            },
+            "big": {
+              "choose": [
+                1,
+                1,
+                0
+              ]
+            }
+          }
+        },
+        "rep": "number-line",
+        "prompt": "To the nearest {u}, a whole number rounds to {n}. What is the {big == 1 ? 'largest' : 'smallest'} it could be?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "number_line",
+            "min": "{n - u}",
+            "max": "{n + u}",
+            "step": "{u / 10}",
+            "labelEvery": "{u / 2}",
+            "marks": [
+              "{n}"
+            ]
+          }
+        },
+        "answer": "ans",
+        "explain": "{big == 1 ? n + u / 2 + ' is halfway and rounds up, so the largest is one less: ' + ans : n - u / 2 + ' is halfway and rounds up to ' + n + ', so the smallest is ' + ans}.",
+        "misconceptions": [
+          {
+            "id": "halfway_included",
+            "when": "response == (n + u / 2) && (big == 1) && response != answer",
+            "example": "!(big == 1) ? answer : (n + u / 2)",
+            "overlapOk": "including the halfway number is always one too many; that is the error"
+          },
+          {
+            "id": "used_ten_range",
+            "when": "response == (big == 1 ? n + 4 : n - 5) && (u > 10) && (abs(num(big == 1 ? n + 4 : n - 5) - num(answer)) != 1) && response != answer",
+            "example": "((big == 1 ? n + 4 : n - 5) == (n + u / 2) && (big == 1)) || !(u > 10) || !(abs(num(big == 1 ? n + 4 : n - 5) - num(answer)) != 1) ? answer : (big == 1 ? n + 4 : n - 5)"
+          },
+          {
+            "id": "range_from_multiple",
+            "when": "response == (n) && response != answer",
+            "example": "((n) == (n + u / 2) && (big == 1)) || ((n) == (big == 1 ? n + 4 : n - 5) && (u > 10) && (abs(num(big == 1 ? n + 4 : n - 5) - num(answer)) != 1)) ? answer : (n)",
+            "overlapOk": "giving the rounded number itself is the error"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the nearest 1000 reaches 500 each way",
+          "when": "u >= 1000",
+          "rules": [
+            "used_ten_range"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "u": {
+            "choose": [
+              10,
+              100
+            ]
+          },
+          "k": {
+            "int": [
+              3,
+              9
+            ]
+          },
+          "n": "u * k",
+          "a": {
+            "int": [
+              1,
+              4
+            ]
+          },
+          "b": {
+            "int": [
+              1,
+              4
+            ]
+          },
+          "m": "u / 10",
+          "opts": "[n - m * a, n + m * b, n - u / 2, n + u / 2, n + m * 6]"
+        },
+        "bands": {
+          "1": {
+            "u": 10,
+            "opts": "[n - a, n + b, n + 6, n - 7]"
+          },
+          "3": {
+            "u": {
+              "choose": [
+                100
+              ]
+            },
+            "opts": "[n - 5 * a, n - u / 2, n + u / 2, n + u / 2 - 1, n - u / 2 - 1]"
+          }
+        },
+        "where": [
+          "len(unique(opts)) == len(opts)"
+        ],
+        "rep": "symbols",
+        "prompt": "Which numbers round to {n}, to the nearest {u}?",
+        "say": "Touch all the numbers that round to {n}, to the nearest {u}.",
+        "widget": {
+          "type": "multi-choice",
+          "options": "{opts}"
+        },
+        "answer": "map(filter(opts, u * floor((it + u / 2) / u) == n), str(it))",
+        "answerText": "{join(sorted(filter(opts, u * floor((it + u / 2) / u) == n)), ', ')}",
+        "explain": "They must be from {n - u / 2} up to {n + u / 2 - 1}. So: {join(sorted(filter(opts, u * floor((it + u / 2) / u) == n)), ', ')}.",
+        "isRight": "u * floor((option + u / 2) / u) == n",
+        "band3Trap": {
+          "reason": "numbers right at the edges: 249, 250, 349 and 350",
+          "when": "u == 100"
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "halfway_included",
+      "description": "Includes the upper halfway number, which really rounds up (says 75 is the largest that rounds to 70)",
+      "reaction": "The halfway number rounds up, so the largest is one less: {answer}.",
+      "hint": "What does the halfway number round to?"
+    },
+    {
+      "id": "used_ten_range",
+      "description": "Uses the 5 below and 4 above for tens when rounding to 100 or 1000 (says 295 is the smallest that rounds to 300)",
+      "reaction": "That works for tens. Bigger steps reach further each way: {answer}.",
+      "hint": "What is halfway to the next one?"
+    },
+    {
+      "id": "range_from_multiple",
+      "description": "Thinks the rounded number itself is the smallest or largest it could have been (300 for 300)",
+      "reaction": "That one works, but you can go further. It could be {answer}.",
+      "hint": "Try a number a bit further away. Does it still round the same?"
+    }
+  ]
+}

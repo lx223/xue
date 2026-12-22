@@ -1,0 +1,380 @@
+{
+  "unit": "MA.Y4.F.1.k4",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y4 maths statutory text (OGL): recognise and show, using diagrams, families of common equivalent fractions",
+    "KP description MA.Y4.F.1.k4"
+  ],
+  "meta": {
+    "title": "The simplest name"
+  },
+  "intro": "Today: write a fraction with the smallest numbers possible.",
+  "win": "You can write any fraction in its simplest form, {name}!",
+  "parentTip": "look for fractions on packets, like 4/8 or 2/6. Can you say them with smaller numbers?",
+  "episode": {
+    "id": "f1-k4-main",
+    "title": "Divide until you can't",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "fraction",
+            "shape": "rect",
+            "parts": 12,
+            "shaded": 8,
+            "rows": 2
+          },
+          "caption": "8/12"
+        },
+        "say": "8 of 12 {items} are shiny. That is 8/12. Can we say it with smaller numbers?",
+        "seconds": 8
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "8/12 = 4/6 = 2/3"
+        },
+        "say": "Divide both numbers by 2: 4/6. Divide by 2 again: 2/3.",
+        "seconds": 6
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "2/3",
+          "sub": "simplest form"
+        },
+        "say": "Only 1 divides both 2 and 3, so 2/3 is the simplest form. Dividing 8 and 12 by 4 gets there in one go.",
+        "seconds": 11
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "6/12"
+        },
+        "say": "6/12. I divide by 2 and get 3/6. Done! What is the simplest form of 6/12?",
+        "seconds": 8,
+        "yourTurn": {
+          "widget": {
+            "type": "exact-entry",
+            "format": "fraction",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                "6/12",
+                "=",
+                null
+              ]
+            },
+            "simplest": true
+          },
+          "answer": {
+            "n": 1,
+            "d": 2
+          },
+          "check": {
+            "kind": "fraction",
+            "simplest": true
+          },
+          "diagnose": [
+            {
+              "response": {
+                "n": 3,
+                "d": 6
+              },
+              "key": "not_simplest"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 6 divides both: 6 ÷ 6 = 1 and 12 ÷ 6 = 2.",
+            "not_simplest": "That's what I did! But 3 still divides both 3 and 6. Go on to 1/2.",
+            "other": "3 still divides 3 and 6. So keep going: 1/2."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "9/12"
+        },
+        "say": "Your turn. Write 9/12 in its simplest form.",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "exact-entry",
+            "format": "fraction",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                "9/12",
+                "=",
+                null
+              ]
+            },
+            "simplest": true
+          },
+          "answer": {
+            "n": 3,
+            "d": 4
+          },
+          "check": {
+            "kind": "fraction",
+            "simplest": true
+          },
+          "diagnose": [
+            {
+              "response": {
+                "n": 6,
+                "d": 9
+              },
+              "key": "subtracted_same"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Divide both by 3: 9/12 = 3/4.",
+            "subtracted_same": "Taking 3 from each changes the amount. Divide both by 3: 3/4.",
+            "other": "3 divides both 9 and 12: 3/4."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "f1-k4-reteach",
+    "title": "Bigger pieces, same amount",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "fraction",
+            "shape": "rect",
+            "parts": 12,
+            "shaded": 6,
+            "rows": 2
+          }
+        },
+        "say": "6 twelfths are shaded. Join the pieces into bigger ones.",
+        "seconds": 5
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "fraction",
+            "shape": "rect",
+            "parts": 2,
+            "shaded": 1,
+            "rows": 2
+          },
+          "caption": "6/12 = 1/2"
+        },
+        "say": "Two big pieces, and one is shaded. So 6/12 is the same as 1/2.",
+        "seconds": 7
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "DS": "['', 'whole', 'half', 'third', 'quarter', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth']",
+          "d": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "n": {
+            "int": [
+              1,
+              8
+            ]
+          },
+          "k": {
+            "int": [
+              2,
+              6
+            ]
+          },
+          "A": "n * k",
+          "B": "d * k",
+          "fa": "(words(n) + ' ' + (n == 1 ? (d == 100 ? 'hundredth' : at(DS, d)) : (d == 2 ? 'halves' : (d == 100 ? 'hundredth' : at(DS, d)) + 's')))",
+          "q": "k == 4 || k == 6 ? 2 : k"
+        },
+        "bands": {
+          "1": {
+            "d": {
+              "int": [
+                2,
+                5
+              ]
+            },
+            "k": 2
+          },
+          "2": {
+            "k": {
+              "choose": [
+                2,
+                3,
+                5
+              ]
+            }
+          },
+          "3": {
+            "k": {
+              "choose": [
+                4,
+                6,
+                6
+              ]
+            }
+          }
+        },
+        "where": [
+          "n < d",
+          "gcd(n, d) == 1",
+          "B <= (band == 3 ? 36 : 20)"
+        ],
+        "rep": "symbols",
+        "prompt": "Write {A}/{B} in its simplest form.",
+        "say": "Write this fraction in its simplest form.",
+        "widget": {
+          "type": "exact-entry",
+          "format": "fraction",
+          "show": {
+            "kind": "equation",
+            "parts": [
+              "{A}/{B}",
+              "=",
+              null
+            ]
+          },
+          "simplest": true
+        },
+        "answer": "frac(n, d)",
+        "answerText": "{fa}",
+        "explain": "Divide both by {k}: {A} ÷ {k} = {n} and {B} ÷ {k} = {d}. So it is {n}/{d}.",
+        "misconceptions": [
+          {
+            "id": "not_simplest",
+            "when": "response == (frac(A / q, B / q)) && (q != k) && (abs(num(frac(A / q, B / q)) - num(answer)) != 1) && response != answer",
+            "example": "!(q != k) || !(abs(num(frac(A / q, B / q)) - num(answer)) != 1) ? answer : (frac(A / q, B / q))"
+          },
+          {
+            "id": "subtracted_same",
+            "when": "response == (frac(A - k, B - k)) && (A > k) && (abs(num(frac(A - k, B - k)) - num(answer)) != 1) && response != answer",
+            "example": "((frac(A - k, B - k)) == (frac(A / q, B / q)) && (q != k) && (abs(num(frac(A / q, B / q)) - num(answer)) != 1)) || !(A > k) || !(abs(num(frac(A - k, B - k)) - num(answer)) != 1) ? answer : (frac(A - k, B - k))"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "DS": "['', 'whole', 'half', 'third', 'quarter', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth']",
+          "d": {
+            "int": [
+              2,
+              6
+            ]
+          },
+          "n": {
+            "int": [
+              1,
+              5
+            ]
+          },
+          "k": {
+            "int": [
+              2,
+              4
+            ]
+          },
+          "A": "n * k",
+          "B": "d * k",
+          "fa": "(words(n) + ' ' + (n == 1 ? (d == 100 ? 'hundredth' : at(DS, d)) : (d == 2 ? 'halves' : (d == 100 ? 'hundredth' : at(DS, d)) + 's')))"
+        },
+        "bands": {
+          "1": {
+            "k": 2,
+            "d": {
+              "int": [
+                2,
+                4
+              ]
+            }
+          },
+          "3": {
+            "k": {
+              "choose": [
+                3,
+                4,
+                5
+              ]
+            }
+          }
+        },
+        "where": [
+          "n < d",
+          "gcd(n, d) == 1",
+          "B <= 12 || B == 15",
+          "B % 2 == 0"
+        ],
+        "rep": "fraction-shape",
+        "prompt": "What fraction is shaded, in its simplest form?",
+        "widget": {
+          "type": "exact-entry",
+          "format": "fraction",
+          "show": {
+            "kind": "fraction",
+            "shape": "rect",
+            "parts": "{B}",
+            "shaded": "{A}",
+            "rows": "{B > 6 ? 2 : 1}"
+          },
+          "simplest": true
+        },
+        "answer": "frac(n, d)",
+        "answerText": "{fa}",
+        "explain": "{A} of {B} parts are shaded: {A}/{B}. Divide both by {k}: {n}/{d}.",
+        "misconceptions": [
+          {
+            "id": "not_simplest",
+            "when": "response == (frac(A, B)) && (abs(num(frac(A, B)) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(frac(A, B)) - num(answer)) != 1) ? answer : (frac(A, B))"
+          },
+          {
+            "id": "shaded_over_unshaded",
+            "when": "response == (simplest(A, B - A)) && (abs(num(simplest(A, B - A)) - num(answer)) != 1) && response != answer",
+            "example": "((simplest(A, B - A)) == (frac(A, B)) && (abs(num(frac(A, B)) - num(answer)) != 1)) || !(abs(num(simplest(A, B - A)) - num(answer)) != 1) ? answer : (simplest(A, B - A))"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "not_simplest",
+      "description": "Stops before the fraction is fully simplified (6/12 → 3/6)",
+      "reaction": "It is equal, but both numbers can still be divided. The simplest form is {answer}.",
+      "hint": "Does any number bigger than 1 divide both?"
+    },
+    {
+      "id": "subtracted_same",
+      "description": "Takes the same number from the top and the bottom instead of dividing (9/12 → 6/9)",
+      "reaction": "Taking away changes the amount. Divide both by the same number: {answer}.",
+      "hint": "Which number divides exactly into both?"
+    },
+    {
+      "id": "shaded_over_unshaded",
+      "description": "Compares the shaded parts with the unshaded parts instead of all the parts",
+      "reaction": "The denominator counts all the parts, shaded or not: {answer}.",
+      "hint": "How many parts are there altogether?"
+    }
+  ]
+}

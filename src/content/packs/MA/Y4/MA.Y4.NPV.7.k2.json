@@ -1,0 +1,395 @@
+{
+  "unit": "MA.Y4.NPV.7.k2",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y4 maths statutory text (OGL): round any number to the nearest 10, 100 or 1000",
+    "KP description MA.Y4.NPV.7.k2"
+  ],
+  "meta": {
+    "title": "Which thousand is nearest?"
+  },
+  "intro": "Today: round numbers to the nearest 1000, 100 or 10.",
+  "win": "You can round four-digit numbers three different ways, {name}!",
+  "parentTip": "find how many people live in a village or watched a match. Round it to the nearest thousand.",
+  "episode": {
+    "id": "npv7-k2-main",
+    "title": "One number, three answers",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 6000,
+            "max": 7000,
+            "step": 100,
+            "labelEvery": 500,
+            "arrow": 6382
+          }
+        },
+        "say": "6382 people came to {setting}. The nearest thousands are 6000 and 7000.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 6000,
+            "max": 7000,
+            "step": 100,
+            "labelEvery": 500,
+            "arrow": 6382
+          },
+          "caption": "nearest 1000: 6000"
+        },
+        "say": "The middle is 6500. 6382 is before the middle, so it rounds to 6000.",
+        "seconds": 7
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                10,
+                6380
+              ],
+              [
+                100,
+                6400
+              ],
+              [
+                1000,
+                6000
+              ]
+            ],
+            "header": [
+              "Round 6382 to the nearest",
+              "Answer"
+            ]
+          }
+        },
+        "say": "The same number can round to three answers. It depends which place we ask for.",
+        "seconds": 7
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "7450 to the nearest 1000"
+        },
+        "say": "I round 7450 to 7500, then to 8000. What is 7450 to the nearest 1000?",
+        "seconds": 7,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "number",
+              "n": 7450
+            }
+          },
+          "answer": 7000,
+          "diagnose": [
+            {
+              "response": 8000,
+              "key": "rounded_twice"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Look only at the hundreds digit. 4 is less than 5, so it stays at 7000.",
+            "rounded_twice": "That's what I did! Round once, from the start. 7450 is below 7500, so it is 7000.",
+            "other": "The middle is 7500. 7450 is below it, so it rounds to 7000."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "4719"
+        },
+        "say": "Your turn. Round 4719 to the nearest 1000.",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "number_line",
+              "min": 4000,
+              "max": 5000,
+              "step": 100,
+              "labelEvery": 500,
+              "arrow": 4719
+            }
+          },
+          "answer": 5000,
+          "diagnose": [
+            {
+              "response": 4700,
+              "key": "rounded_wrong_place"
+            },
+            {
+              "response": 4000,
+              "key": "truncated_not_rounded"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 4719 is past 4500, so it is nearer to 5000.",
+            "rounded_wrong_place": "4700 is the nearest hundred. The nearest thousand is 5000.",
+            "truncated_not_rounded": "4719 is past the middle, 4500. So it rounds up to 5000.",
+            "other": "The hundreds digit is 7, so round up to 5000."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv7-k2-reteach",
+    "title": "Check one digit",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                7,
+                4,
+                5,
+                0
+              ]
+            ],
+            "header": [
+              "Th",
+              "H",
+              "T",
+              "O"
+            ]
+          }
+        },
+        "say": "To the nearest thousand, look at the hundreds digit only. It is 4.",
+        "seconds": 6
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "0, 1, 2, 3, 4 stay",
+          "sub": "5, 6, 7, 8, 9 go up"
+        },
+        "say": "5, 6, 7, 8 and 9 go up. A 4 stays, so 7450 rounds to 7000.",
+        "seconds": 8
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "a": {
+            "int": [
+              1,
+              8
+            ]
+          },
+          "h": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "r": {
+            "int": [
+              1,
+              99
+            ]
+          },
+          "L": "1000 * a",
+          "H": "L + 1000",
+          "n": "L + 100 * h + r",
+          "ans": "h >= 5 ? H : L",
+          "hh": "100 * round(n / 100)"
+        },
+        "bands": {
+          "1": {
+            "h": {
+              "choose": [
+                1,
+                2,
+                3,
+                7,
+                8,
+                9
+              ]
+            }
+          },
+          "3": {
+            "h": {
+              "choose": [
+                4,
+                4,
+                5
+              ]
+            },
+            "r": {
+              "int": [
+                50,
+                95
+              ]
+            }
+          }
+        },
+        "where": [
+          "hh != ans"
+        ],
+        "rep": "number-line",
+        "prompt": "Round {n} to the nearest 1000.",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "number_line",
+            "min": "{L}",
+            "max": "{H}",
+            "step": 100,
+            "labelEvery": 500,
+            "arrow": "{n}"
+          }
+        },
+        "answer": "ans",
+        "explain": "The middle is {L + 500}. {n} is {n >= L + 500 ? (n == L + 500 ? 'exactly halfway, so it rounds up' : 'past it, so it rounds up') : 'before it, so it stays'}: {ans}.",
+        "misconceptions": [
+          {
+            "id": "rounded_wrong_place",
+            "when": "response == (hh) && (abs(num(hh) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(hh) - num(answer)) != 1) ? answer : (hh)"
+          },
+          {
+            "id": "rounded_twice",
+            "when": "response == (H) && (h == 4 && r >= 50) && response != answer",
+            "example": "((H) == (hh) && (abs(num(hh) - num(answer)) != 1)) || !(h == 4 && r >= 50) ? answer : (H)",
+            "overlapOk": "rounding twice gives the labelled thousand above; that is the error"
+          },
+          {
+            "id": "truncated_not_rounded",
+            "when": "response == (L) && (h >= 5) && response != answer",
+            "example": "((L) == (hh) && (abs(num(hh) - num(answer)) != 1)) || ((L) == (H) && (h == 4 && r >= 50)) || !(h >= 5) ? answer : (L)",
+            "overlapOk": "keeping the thousands digit gives the labelled thousand below; that is the error"
+          }
+        ],
+        "band3Trap": {
+          "reason": "close to the middle, where rounding twice goes wrong",
+          "when": "h == 4 || h == 5",
+          "rules": [
+            "rounded_twice"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "u": {
+            "choose": [
+              10,
+              100,
+              1000
+            ]
+          },
+          "n": {
+            "int": [
+              1111,
+              9899
+            ]
+          },
+          "dg": "digit(n, u == 10 ? 0 : (u == 100 ? 1 : 2))",
+          "ans": "u * floor((n + u / 2) / u)",
+          "L": "u * floor(n / u)",
+          "o1": "u == 1000 ? 100 : 10 * u",
+          "wp": "o1 * floor((n + o1 / 2) / o1)",
+          "cA": "(ans >= 1000000 ? str(floor(ans / 1000000)) + ',' + slice(str(1000 + floor(ans / 1000) % 1000), 1) + ',' + slice(str(1000 + ans % 1000), 1) : (ans >= 10000 ? str(floor(ans / 1000)) + ',' + slice(str(1000 + ans % 1000), 1) : str(ans)))"
+        },
+        "bands": {
+          "1": {
+            "u": {
+              "choose": [
+                10,
+                100
+              ]
+            }
+          },
+          "3": {
+            "u": {
+              "choose": [
+                100,
+                1000
+              ]
+            },
+            "dg": "digit(n, u == 100 ? 1 : 2)"
+          }
+        },
+        "where": [
+          "n % 10 != 0",
+          "wp != ans",
+          "band != 3 || dg == 9 || dg == 4 || dg == 5"
+        ],
+        "rep": "symbols",
+        "prompt": "Round {n} to the nearest {u}.",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "number",
+            "n": "{n}"
+          }
+        },
+        "answer": "ans",
+        "answerText": "{cA}",
+        "explain": "Look at the {u == 10 ? 'ones' : (u == 100 ? 'tens' : 'hundreds')} digit, {dg}. It is {dg >= 5 ? '5 or more, so round up' : 'less than 5, so round down'}: {cA}.",
+        "misconceptions": [
+          {
+            "id": "rounded_wrong_place",
+            "when": "response == (wp) && (abs(num(wp) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(wp) - num(answer)) != 1) ? answer : (wp)"
+          },
+          {
+            "id": "truncated_not_rounded",
+            "when": "response == (L) && (dg >= 5) && (abs(num(L) - num(answer)) != 1) && response != answer",
+            "example": "((L) == (wp) && (abs(num(wp) - num(answer)) != 1)) || !(dg >= 5) || !(abs(num(L) - num(answer)) != 1) ? answer : (L)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the deciding digit is close to the middle, or a 9 rolls over",
+          "when": "dg == 9 || dg == 4 || dg == 5",
+          "rules": [
+            "rounded_wrong_place",
+            "truncated_not_rounded"
+          ]
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "rounded_twice",
+      "description": "Rounds to the nearest hundred first, then rounds that answer (7450 → 7500 → 8000)",
+      "reaction": "Round just once, from the number you started with. It is {answer}.",
+      "hint": "Is the starting number past the middle of the two thousands?"
+    },
+    {
+      "id": "rounded_wrong_place",
+      "description": "Rounds to a different place from the one asked (4719 to the nearest 1000 → 4700)",
+      "reaction": "That is rounded to a different place. This question gives {answer}.",
+      "hint": "Read the question again: nearest 10, 100 or 1000?"
+    },
+    {
+      "id": "truncated_not_rounded",
+      "description": "Keeps the digit and drops the rest, even when the next one up is nearer (4719 → 4000)",
+      "reaction": "It is past the middle, so it goes up to {answer}.",
+      "hint": "Is the next digit 5 or more?"
+    }
+  ]
+}

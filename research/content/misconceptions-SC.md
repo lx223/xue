@@ -18,3 +18,52 @@ Ids for science packs. The rules and format are in `misconceptions.md`. An id is
 | `plant_eats_our_food` | Thinks plants need the food people eat (gives a plant a sandwich) |
 | `desert_wet` | Thinks a hot place is a wet place (puts rain and puddles in the desert) |
 | `snow_every_winter` | Thinks a season is only one kind of weather (it must snow in winter) |
+
+## Y1
+
+| id | meaning |
+|---|---|
+| `test_not_fair_two_changes` | Changes two things at once in a test, so cannot tell which one mattered |
+| `guess_not_look` | Answers a science question by guessing, not by looking or testing |
+| `bigger_is_heavier` | Thinks the bigger thing is always the heavier thing |
+| `only_moving_is_alive` | Thinks things are alive only if they move, or that all moving things are alive |
+| `sort_wrong_property` | Sorts by a different property from the one asked for (by colour when asked for shape) |
+| `furthest_nearest_swapped` | Reads a result back to front (picks the shortest distance for furthest) |
+| `plant_flower_tree_split` | Thinks trees, grass or weeds are not plants, only garden flowers are |
+| `all_trees_lose_leaves` | Thinks every tree loses its leaves in winter, or that evergreen means it has no change at all |
+| `stem_root_swapped` | Mixes up plant parts (calls the stem the root, or the petals the leaves) |
+| `habitat_makes_group` | Puts an animal in a group by where it lives (a dolphin or whale is a fish, a penguin is a fish) |
+| `bat_is_bird` | Thinks anything that flies is a bird (says a bat is a bird) |
+| `amphibian_reptile_swapped` | Swaps amphibians and reptiles (calls a frog a reptile, or a lizard an amphibian) |
+| `herbivore_carnivore_swapped` | Swaps herbivore and carnivore |
+| `people_not_animals` | Thinks people are not animals |
+| `body_part_mixup` | Mixes up joints and nearby parts (calls an elbow a knee, or a hand an arm) |
+| `sense_part_mixup` | Links a sense to the wrong body part (tasting with the nose) |
+| `object_is_material` | Mixes up the object and the material (says a spoon is made of spoon, or calls metal the object) |
+| `material_one_object` | Thinks an object is always made of one material (all spoons are metal) |
+| `shiny_means_metal` | Decides something is metal only because it is shiny or grey |
+| `see_through_colour` | Thinks see-through things must have no colour, or that thin things are always see-through |
+| `property_not_object_name` | Gives the object's name or use when asked to describe how it feels or looks |
+| `season_order_mix` | Puts the seasons in the wrong order (winter straight after summer) |
+| `days_shorter_in_time` | Thinks a winter day has fewer hours, rather than fewer light hours |
+| `hail_sleet_swap` | Mixes up sleet and hail |
+
+## Y2
+
+| id | meaning |
+|---|---|
+| `colour_changes_result` | Thinks something that doesn't matter, such as colour, changed the result of a test |
+| `same_shape_different_size` | Thinks shapes of different sizes or turned round can't be in the same group |
+| `dead_never_alive_swap` | Says something dead was never alive, or something never alive is dead (a stone is dead) |
+| `seed_is_dead` | Thinks a seed is dead or not living because it is dry and still |
+| `seed_needs_light` | Thinks a seed needs light to start growing |
+| `plant_food_from_soil` | Thinks plants eat soil or that soil is their food |
+| `change_all_things` | Changes more than one thing between the plants in a test |
+| `baby_never_changes` | Thinks animals only get bigger as they grow and never change shape |
+| `plants_animals_need_same_food` | Thinks air, or water, is not a real need because we can't see it or don't feel it |
+| `never_eat_treats` | Sorts foods into good and bad, or thinks one food group is enough |
+| `clean_looks_no_germs` | Thinks hands that look clean have no germs |
+| `habitat_is_a_home_only` | Thinks a habitat is only a nest or house, not a place that gives food, water and shelter |
+| `chain_arrow_backwards` | Points food chain arrows at the food, meaning 'eats' |
+| `strongest_material_best` | Chooses the strongest or shiniest material, not the one that suits the job |
+| `all_solids_same_change` | Thinks any solid can be bent or stretched, or that none can |
