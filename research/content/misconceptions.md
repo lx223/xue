@@ -480,6 +480,105 @@ Ids added with the Year 4 packs (2026-12-22).
 | `first_row_ignored` | Counts one week too many when finding the second or third of a day in a month | MA.Y4.M.6.k4 |
 | `end_date_as_gap` | Gives the end date instead of how many days pass | MA.Y4.M.6.k4 |
 | `steps_not_years` | Counts the steps on a timeline but not how many years each is worth | MA.Y4.M.6.k4 |
+| `small_angles_only` | Calls a triangle acute-angled because it has some acute angles, without checking the biggest one | MA.Y4.GS.1.k1 |
+| `shape_look` | Judges a triangle by how it looks or which way up it is, not by its side lengths | MA.Y4.GS.1.k2 |
+| `two_not_three` | Stops after finding two equal sides and doesn't check the third | MA.Y4.GS.1.k2 |
+| `not_touching_is_parallel` | Thinks lines are parallel because they don't touch in the picture, even when they get closer | MA.Y4.GS.1.k3 |
+| `tilted_not_special` | Doesn't see a right angle or parallel lines when they are tilted | MA.Y4.GS.1.k3 |
+| `sides_not_pairs` | Counts the parallel sides one by one instead of in pairs | MA.Y4.GS.1.k3 |
+| `one_pair_missed` | Finds some of the parallel pairs but misses another | MA.Y4.GS.1.k3 |
+| `line_words_mixed` | Mixes up line, line segment, ray, parallel and perpendicular | MA.Y4.GS.1.k3 |
+| `parallel_pairs_mixed` | Mixes up shapes with one pair of parallel sides and shapes with two | MA.Y4.GS.1.k4 |
+| `equal_or_right_mixed` | Mixes up having equal sides with having right angles (calls a rectangle a rhombus) | MA.Y4.GS.1.k4 |
+| `overlap_ignored` | Counts only the outer part of a Venn circle and forgets the overlap | MA.Y4.GS.1.k5 |
+| `one_rule_only` | Checks only one rule when placing a shape in a Venn diagram | MA.Y4.GS.1.k5 |
+| `whole_diagram` | Counts everything inside either circle instead of one circle | MA.Y4.GS.1.k5 |
+| `straight_up_corner` | Puts the last corner of a parallelogram straight above the first, so opposite sides aren't parallel | MA.Y4.GS.1.k6 |
+| `two_pairs_drawn` | Draws a shape with two pairs of parallel sides when asked for a trapezium | MA.Y4.GS.1.k6 |
+| `equal_sides_is_regular` | Calls a polygon regular when only its sides (or only its angles) are equal | MA.Y4.GS.1.k7 |
+| `curves_allowed` | Thinks a shape with a curved side is a polygon | MA.Y4.GS.1.k7 |
+| `five_six_seven_mixed` | Mixes up pentagon, hexagon, heptagon and octagon | MA.Y4.GS.1.k7 |
+| `visible_only` | Counts only the faces you can see in the drawing | MA.Y4.GS.1.k8 |
+| `edges_for_vertices` | Mixes up edges (lines) and vertices (corners) | MA.Y4.GS.1.k8 |
+| `solids_mixed` | Mixes up solids that look alike, such as cones and pyramids or prisms and pyramids | MA.Y4.GS.1.k8 |
+| `arm_length` | Thinks an angle is bigger because its lines are drawn longer | MA.Y4.GS.2.k1 |
+| `right_angle_100` | Thinks a right angle is 100° instead of 90° | MA.Y4.GS.2.k1 |
+| `direction_not_opening` | Names an angle by the way it points instead of how far it opens | MA.Y4.GS.2.k2 |
+| `near_90_is_right` | Calls an angle near 90° a right angle | MA.Y4.GS.2.k2 |
+| `whole_turn_100` | Thinks a whole turn is 100° | MA.Y4.GS.2.k3 |
+| `fraction_top_number` | Uses the top number of the fraction as the number of right angles | MA.Y4.GS.2.k3 |
+| `turn_as_percent` | Uses 25, 50, 75, 100 for quarter turns instead of multiples of 90 | MA.Y4.GS.2.k3 |
+| `other_way_turn` | Gives the size of the rest of the turn, not the part shown by the curve | MA.Y4.GS.2.k3 |
+| `largest_first` | Puts the items from largest to smallest when asked for smallest first | MA.Y4.GS.2.k4 |
+| `slanted_line_no` | Thinks a line of symmetry must be upright or level, so says no to a slanted one | MA.Y4.GS.3.k1 |
+| `sides_rule_everywhere` | Uses 'as many lines as sides' for a shape that isn't regular | MA.Y4.GS.3.k3 |
+| `half_the_sides` | Counts only the lines through opposite corners of a regular polygon | MA.Y4.GS.3.k3 |
+| `slid_not_flipped` | Slides the shape across the mirror line instead of flipping it | MA.Y4.GS.4.k1 |
+| `half_turned` | Turns the half upside down instead of reflecting it | MA.Y4.GS.4.k1 |
+| `mirror_distance_wrong` | Flips the shape but puts it the wrong distance from the mirror line | MA.Y4.GS.4.k2 |
+| `coords_swapped` | Writes or reads coordinates the wrong way round (up first, so (3, 5) becomes (5, 3)) | MA.Y4.GP.1.k1 |
+| `counted_the_gap` | Counts the empty squares between the two shapes instead of how far a corner moves | MA.Y4.GP.2.k1 |
+| `translation_reversed` | Describes the move from the end back to the start | MA.Y4.GP.2.k1 |
+| `across_up_swapped` | Mixes up the left/right part and the up/down part of a move | MA.Y4.GP.2.k1 |
+| `counted_the_points` | Counts the points on the way, including the start, instead of the steps between them | MA.Y4.GP.2.k2 |
+| `one_direction_only` | Counts only the across part or only the up part of a route | MA.Y4.GP.2.k2 |
+| `only_one_turned` | Turns round only one part of a route when going back | MA.Y4.GP.2.k2 |
+| `same_way_again` | Gives the same directions again instead of the way back | MA.Y4.GP.2.k2 |
+| `added_coordinates` | Adds the two coordinates instead of finding the difference | MA.Y4.GP.2.k2 |
+| `rounded_to_line` | Draws a bar to the nearest line on the scale when the number is between two lines | MA.Y4.S.1.k1 |
+| `axes_swapped` | Plots the time up the side and the amount along the bottom | MA.Y4.S.1.k2 |
+| `key_subtracted` | Takes the key away from the number instead of dividing by it | MA.Y4.S.1.k3 |
+| `total_for_difference` | Adds two amounts when asked for the difference (how many more) | MA.Y4.S.2.k1 |
+| `read_one_row_only` | Gives the value of one row instead of using it to work out the answer | MA.Y4.S.2.k1 |
+| `counted_categories` | Counts the rows of a table instead of adding the frequencies | MA.Y4.S.2.k1 |
+| `difference_for_total` | Subtracts when asked for the total | MA.Y4.S.2.k2 |
+| `half_symbol_as_one` | Counts half a symbol as 1 instead of half the key | MA.Y4.S.2.k3 |
+| `end_value_for_change` | Gives the last reading instead of how much it changed | MA.Y4.S.2.k4 |
+| `latest_is_highest` | Picks the last point on a time graph as the highest or lowest | MA.Y4.S.2.k4 |
+| `read_label_not_dots` | Reads the number under the pile instead of counting the dots above it | MA.Y4.S.2.k5 |
+| `one_pile_only` | Counts only one pile when the question says 'or more' | MA.Y4.S.2.k5 |
+| `biggest_number_most_common` | Picks the biggest number on the line as the most common | MA.Y4.S.2.k5 |
+| `read_dots_not_label` | Gives the height of the tallest pile instead of the number under it | MA.Y4.S.2.k5 |
+| `missed_a_row` | Misses out one of the rows when finding a total | MA.Y4.S.2.k6 |
+| `order_of_mention` | Puts people in the order the clue names them, without using the words | MA.Y4.EXT.1.k1 |
+| `other_end` | Gives the item at the wrong end of the order | MA.Y4.EXT.1.k1 |
+| `only_one_ages` | Forgets that everyone gets older, so changes only one person's age | MA.Y4.EXT.1.k2 |
+| `wrong_way_in_time` | Goes back in time instead of forward, or the other way round | MA.Y4.EXT.1.k2 |
+| `gap_grows` | Thinks the difference between two ages changes as time goes by | MA.Y4.EXT.1.k2 |
+| `times_after_adding` | Multiplies the future age instead of today's age | MA.Y4.EXT.1.k2 |
+| `gap_not_shared` | Takes the difference off the total but forgets to halve what is left | MA.Y4.EXT.1.k3 |
+| `other_number` | Finds the right pair but gives the wrong one of the two | MA.Y4.EXT.1.k3 |
+| `guessed_start` | Always starts the unit again, even when it isn't finished | MA.Y4.EXT.2.k1 |
+| `position_miscounted` | Counts one place too far or too few when finding a shape by its number | MA.Y4.EXT.2.k1 |
+| `same_jump_again` | Adds the last jump again when the jumps are growing | MA.Y4.EXT.2.k2 |
+| `multiplied_first_step` | Multiplies the first step instead of adding the same amount each time | MA.Y4.EXT.2.k2 |
+| `next_step_only` | Stops at the next step when asked for a later one | MA.Y4.EXT.2.k2 |
+| `equals_must_be_last` | Thinks an equation must end with '= answer', so doesn't accept 7 = n + 2 | MA.Y4.EXT.4.k1 |
+| `letter_means_equation` | Thinks anything with a letter in it is an equation | MA.Y4.EXT.4.k1 |
+| `same_operation_again` | Uses the same operation again instead of undoing it (n − 6 = 10, so 10 − 6 = 4) | MA.Y4.EXT.4.k2 |
+| `words_in_order` | Writes the symbols in the order of the words (6 less than x as 6 − x) | MA.Y4.EXT.4.k3 |
+| `times_for_plus` | Mixes up 4n (4 times n) and n + 4 (4 more than n) | MA.Y4.EXT.4.k3 |
+| `tested_one_pair` | Finds a rule that works for the first pair and doesn't test it on the others | MA.Y4.EXT.4.k4 |
+| `part_to_part` | Compares shaded parts with unshaded parts instead of with all the parts (3 shaded, 5 not → 3/5) | MA.Y4.EXT.6.k1 |
+| `top_unchanged` | Keeps the same top number when the parts get smaller | MA.Y4.EXT.6.k1 |
+| `counted_marks` | Counts the marks on a number line, including 0, instead of the gaps | MA.Y4.EXT.6.k2 |
+| `counted_all_marks` | Counts all the marks on the line, including both ends, for the bottom number | MA.Y4.EXT.6.k2 |
+| `symbol_reversed` | Knows which number is bigger but writes the < or > sign the wrong way round | MA.Y4.EXT.7.k2 |
+| `unit_wrong_kind` | Chooses a unit for a different kind of measure, such as pounds for length | MA.Y4.EXT.8.k1 |
+| `metric_ten` | Thinks every unit swaps at 10, as if imperial units were metric | MA.Y4.EXT.8.k2 |
+| `multiplied_not_divided` | Multiplies when changing to a bigger unit instead of dividing | MA.Y4.EXT.8.k2 |
+| `bigger_number_more` | Compares the numbers and ignores the different units | MA.Y4.EXT.8.k2 |
+| `area_as_volume` | Thinks a flat shape has volume because it is big or has area | MA.Y4.EXT.9.k1 |
+| `only_boxes_have_volume` | Thinks only boxes have volume, so not balls, cones or cylinders | MA.Y4.EXT.9.k1 |
+| `hidden_cubes_missed` | Counts only the cubes you can see in the picture | MA.Y4.EXT.9.k2 |
+| `front_face_only` | Counts only the cubes on the front | MA.Y4.EXT.9.k2 |
+| `one_layer_only` | Finds one layer and forgets to multiply by the number of layers | MA.Y4.EXT.9.k2 |
+| `added_dimensions` | Adds the numbers of rows, cubes and layers instead of multiplying | MA.Y4.EXT.9.k2 |
+| `likely_as_certain` | Calls an outcome that will probably happen 'certain' | MA.Y4.EXT.10.k1 |
+| `stopped_at_total` | Finds the total but doesn't divide to get the mean | MA.Y4.EXT.10.k2 |
+| `mean_range_swapped` | Mixes up the mean (fair share) and the range (biggest take away smallest) | MA.Y4.EXT.10.k2 |
+| `first_and_last` | Uses the first and last numbers for the range instead of the biggest and smallest | MA.Y4.EXT.10.k2 |
+| `tallest_as_mean` | Gives the biggest value as the mean | MA.Y4.EXT.10.k2 |
 
 ## Y5
 

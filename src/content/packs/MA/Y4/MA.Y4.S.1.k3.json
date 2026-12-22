@@ -1,0 +1,456 @@
+{
+  "unit": "MA.Y4.S.1.k3",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y4 maths statutory text (OGL): interpret and present discrete and continuous data using appropriate graphical methods, including bar charts and time graphs",
+    "KP description MA.Y4.S.1.k3"
+  ],
+  "meta": {
+    "title": "Tables and pictograms"
+  },
+  "intro": "Today: turn a list into a table or a pictogram.",
+  "win": "You can organise data, {name}!",
+  "parentTip": "list the pets of ten people you know. Make a frequency table, then a pictogram.",
+  "episode": {
+    "id": "s1-k3-main",
+    "title": "Count, then draw",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "passage",
+            "text": "red, blue, red, green, red, blue"
+          }
+        },
+        "say": "Pip wrote down the colours of flags at {setting}. It's a muddle! How many of each?",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "red",
+                "3"
+              ],
+              [
+                "blue",
+                "2"
+              ],
+              [
+                "green",
+                "1"
+              ]
+            ],
+            "header": [
+              "Colour",
+              "Frequency"
+            ]
+          },
+          "caption": "frequency table"
+        },
+        "say": "Count each colour. Frequency means how many times something comes up.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "pictogram",
+            "categories": [
+              "red",
+              "blue",
+              "green"
+            ],
+            "values": [
+              12,
+              8,
+              6
+            ],
+            "key": 4
+          }
+        },
+        "say": "A pictogram uses symbols. Here 1 symbol means 4. So half a symbol means 2.",
+        "seconds": 7
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "1 symbol = 5"
+        },
+        "say": "20 votes for cake. I'll draw 20 symbols! How many symbols do I really need?",
+        "seconds": 7,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "1 symbol = 5"
+            }
+          },
+          "answer": 4,
+          "diagnose": [
+            {
+              "response": 20,
+              "key": "key_ignored"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 4 symbols, because 4 × 5 = 20.",
+            "key_ignored": "That's what I'd do! But each symbol is worth 5. 20 ÷ 5 = 4.",
+            "other": "Count in 5s to 20: 5, 10, 15, 20. That's 4 symbols."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "passage",
+            "text": "cat, dog, cat, fish, dog, cat, cat"
+          }
+        },
+        "say": "Your turn. Fill in the frequency table.",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "table-fill",
+            "show": {
+              "kind": "passage",
+              "text": "cat, dog, cat, fish, dog, cat, cat"
+            },
+            "header": [
+              "Pet",
+              "Frequency"
+            ],
+            "rows": [
+              [
+                "cat",
+                null
+              ],
+              [
+                "dog",
+                null
+              ],
+              [
+                "fish",
+                null
+              ]
+            ]
+          },
+          "answer": [
+            4,
+            2,
+            1
+          ],
+          "react": {
+            "correct": "Yes! 4 cats, 2 dogs and 1 fish.",
+            "other": "Count one kind at a time. 4 cats, 2 dogs, 1 fish."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "s1-k3-reteach",
+    "title": "Tally as you go",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "tally_chart",
+            "categories": [
+              "cat",
+              "dog",
+              "fish"
+            ],
+            "values": [
+              4,
+              2,
+              1
+            ]
+          }
+        },
+        "say": "Go through the list once. Make one tally mark each time.",
+        "seconds": 6
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "4 + 2 + 1 = 7"
+        },
+        "say": "Then check. The total should match the number of things in the list.",
+        "seconds": 6
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "k": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "cats": "at([['cat', 'dog', 'fish'], ['red', 'blue', 'green'], ['bus', 'car', 'bike']], k)",
+          "a": {
+            "int": [
+              2,
+              4
+            ]
+          },
+          "b": {
+            "int": [
+              1,
+              4
+            ]
+          },
+          "c": {
+            "int": [
+              1,
+              3
+            ]
+          },
+          "V": "[a, b, c]",
+          "p": {
+            "choose": [
+              2,
+              3,
+              5
+            ]
+          },
+          "L0": "concat(repeat(at(cats, 0), a), repeat(at(cats, 1), b), repeat(at(cats, 2), c))",
+          "n": "a + b + c",
+          "q": "at([7, 5, 3], indexOf([2, 3, 5], p))",
+          "step": "n % 2 == 1 ? 2 : (n % 3 != 0 ? 3 : 5)",
+          "L": "map(range(0, n - 1), at(L0, (it * step) % n))"
+        },
+        "bands": {
+          "1": {
+            "a": {
+              "int": [
+                2,
+                3
+              ]
+            },
+            "b": {
+              "int": [
+                1,
+                2
+              ]
+            },
+            "c": 1
+          },
+          "3": {
+            "a": {
+              "int": [
+                4,
+                6
+              ]
+            },
+            "b": {
+              "int": [
+                3,
+                5
+              ]
+            },
+            "c": {
+              "int": [
+                2,
+                4
+              ]
+            }
+          }
+        },
+        "where": [
+          "n % 2 == 1 || n % 3 != 0 || n % 5 != 0",
+          "n >= 5"
+        ],
+        "rep": "table",
+        "prompt": "Fill in the frequency table.",
+        "say": "Count how many times each one comes up. Fill in the table.",
+        "widget": {
+          "type": "table-fill",
+          "show": {
+            "kind": "passage",
+            "text": "{join(L, ', ')}"
+          },
+          "header": "{['Item', 'Frequency']}",
+          "rows": "{map(cats, [it, null])}"
+        },
+        "answer": "V",
+        "answerText": "{join(map(cats, it + ' ' + at(V, i)), ', ')}",
+        "explain": "Count one kind at a time, then check the total. {join(V, ' + ')} = {sum(V)}."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "TT": "['Ice creams sold', 'Birds seen', 'Books borrowed', 'Trees in the park', 'Badges won', 'Cars counted']",
+          "HD": "['Flavour', 'Bird', 'Type', 'Tree', 'Team', 'Day']",
+          "CT": "[['Mint', 'Plum', 'Toffee', 'Lemon'], ['Robin', 'Crow', 'Gull', 'Wren'], ['Comics', 'Facts', 'Poems', 'Stories'], ['Oak', 'Ash', 'Birch', 'Holly'], ['Red', 'Blue', 'Green', 'Gold'], ['Mon', 'Tue', 'Wed', 'Thu']]",
+          "t": {
+            "int": [
+              0,
+              5
+            ]
+          },
+          "cats": "at(CT, t)",
+          "ttl": "at(TT, t)",
+          "hd": "at(HD, t)",
+          "ky": {
+            "choose": [
+              2,
+              4,
+              5,
+              10
+            ]
+          },
+          "h": 0,
+          "a": {
+            "int": [
+              1,
+              7
+            ]
+          },
+          "b": {
+            "int": [
+              1,
+              7
+            ]
+          },
+          "c": {
+            "int": [
+              1,
+              7
+            ]
+          },
+          "d": {
+            "int": [
+              1,
+              7
+            ]
+          },
+          "V": "[a * ky + h * ky / 2, b * ky, c * ky + h * ky / 2, d * ky]"
+        },
+        "bands": {
+          "1": {
+            "ky": {
+              "choose": [
+                2,
+                5
+              ]
+            }
+          },
+          "3": {
+            "ky": {
+              "choose": [
+                4,
+                10,
+                20
+              ]
+            },
+            "h": 1
+          }
+        },
+        "where": [
+          "len(unique(V)) >= 3"
+        ],
+        "rep": "pictogram",
+        "prompt": "Make a pictogram. 1 symbol = {ky}.",
+        "say": "Make a pictogram of the table. Each symbol stands for {ky}.",
+        "widget": {
+          "type": "chart-build",
+          "show": {
+            "kind": "table",
+            "header": [
+              "{hd}",
+              "Number"
+            ],
+            "rows": "{map(cats, [it, at(V, i)])}"
+          },
+          "chart": "pictogram",
+          "categories": "{cats}",
+          "max": "{8 * ky}",
+          "key": "{ky}",
+          "step": "{h == 1 ? ky / 2 : ky}"
+        },
+        "answer": "V",
+        "answerText": "{join(map(cats, it + ' ' + at(V, i)), ', ')}",
+        "explain": "Divide each number by {ky} to find the symbols. {h == 1 ? 'Half a symbol means ' + ky / 2 : at(V, 0) + ' ÷ ' + ky + ' = ' + at(V, 0) / ky}.",
+        "band3Trap": {
+          "reason": "two rows need half a symbol",
+          "when": "h == 1"
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "band": 1,
+      "params": {
+        "vars": {
+          "cats": "['tea', 'milk', 'juice', 'water']",
+          "ky": {
+            "choose": [
+              2,
+              4,
+              5,
+              10
+            ]
+          },
+          "q": {
+            "int": [
+              3,
+              9
+            ]
+          },
+          "n": "ky * q"
+        },
+        "rep": "table",
+        "prompt": "{n} people chose {at(cats, 0)}. 1 symbol = {ky}. How many symbols?",
+        "widget": {
+          "type": "number-entry"
+        },
+        "answer": "n / ky",
+        "explain": "{n} ÷ {ky} = {n / ky}, so draw {plural(n / ky, 'symbol')}.",
+        "misconceptions": [
+          {
+            "id": "key_ignored",
+            "when": "response == (n) && (abs(num(n) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(n) - num(answer)) != 1) ? answer : (n)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          },
+          {
+            "id": "key_subtracted",
+            "when": "response == (n - ky) && (ky > 1) && (abs(num(n - ky) - num(answer)) != 1) && response != answer",
+            "example": "((n - ky) == (n) && (abs(num(n) - num(answer)) != 1)) || !(ky > 1) || !(abs(num(n - ky) - num(answer)) != 1) ? answer : (n - ky)"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "key_ignored",
+      "description": "Ignores the key and treats each symbol as 1 (reads 4 symbols of 2 as 4, or draws 6 symbols for 6)",
+      "reaction": "Each symbol is worth more than 1. You need {answer}.",
+      "hint": "What is one symbol worth?"
+    },
+    {
+      "id": "key_subtracted",
+      "description": "Takes the key away from the number instead of dividing by it",
+      "reaction": "Don't take away. Ask how many groups there are: {answer}.",
+      "hint": "How many times does the key fit into the number?"
+    }
+  ]
+}
