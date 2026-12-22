@@ -19,6 +19,7 @@ import { Buddy } from "./Buddy";
 import { EpisodePlayer } from "./EpisodePlayer";
 import { BuddySays } from "./SpeechBubble";
 import { StepDots } from "./StepDots";
+import { UI_CHECKS } from "./checks";
 import type { Profile } from "./services";
 import { sessionDeps } from "./session-deps";
 import { stopSpeaking } from "./speech";
@@ -60,12 +61,12 @@ export function SessionScreen({ profile, onExit }: { profile: Profile; onExit: (
     advance({ type: "continue" });
     return () => {
       stopSpeaking();
-      if (import.meta.env.DEV) (window as unknown as { __step?: Step | null }).__step = null;
+      if (UI_CHECKS) (window as unknown as { __step?: Step | null }).__step = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  if (import.meta.env.DEV) (window as unknown as { __step?: Step | null }).__step = step; // for automated UI checks
+  if (UI_CHECKS) (window as unknown as { __step?: Step | null }).__step = step; // for automated UI checks
   if (!step) return null;
   const cont = () => advance({ type: "continue" });
 

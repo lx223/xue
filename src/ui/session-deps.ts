@@ -4,12 +4,13 @@ import type { SessionDeps } from "../core/session/session";
 import { makeRng } from "../core/util/rng";
 import { THEMES } from "../content/themes";
 import { canRender } from "../widgets/registry";
+import { sessionSeed } from "./checks";
 import { type Profile, scopeFor, services } from "./services";
 
 export function sessionDeps(p: Profile): SessionDeps {
   return {
     ...services,
-    rng: makeRng(Date.now() & 0xffffffff),
+    rng: makeRng(sessionSeed()),
     child: { name: p.name, theme: THEMES[p.theme] },
     reward: p.reward,
     canRender,
