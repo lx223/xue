@@ -8,8 +8,13 @@ export default defineConfig({
   plugins: [react()],
   // Says which release a problem was reported from (src/analytics). GitHub Actions sets the commit.
   define: { __APP_VERSION__: JSON.stringify(process.env.GITHUB_SHA?.slice(0, 7) ?? "local") },
+  // phonon-tts loads its own worker and WebAssembly files, by their place in the package.
+  worker: { format: "es" },
+  optimizeDeps: { exclude: ["phonon-tts"] },
   build: {
     rolldownOptions: {
+      // The app, and a page for grown-ups to try a new voice for Pip (src/voice-trial).
+      input: ["index.html", "voice-trial.html"],
       output: {
         // Lesson packs: one file per subject and year (packs/MA/Y2/*.json → packs-MA-Y2), not one per knowledge point.
         codeSplitting: {

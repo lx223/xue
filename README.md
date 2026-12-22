@@ -30,6 +30,7 @@ npm run content:coverage -- --year Y3   # which knowledge points of a year have 
   - settings
   - testing tools that jump the clock forward so re-checks come due
 - `?mute=1` turns speech off.
+- `voice-trial.html` lets a grown-up try a more natural voice (Phonon, about 70 MB) on their own device, and time it. Pip doesn't use it yet. The code is in `src/voice-trial/`, and nothing in the app links to it.
 - `?storyboard=<kp id>[,<kp id>…]` shows a pack's episode and re-teach beats as stills, with Pip's lines and the your-turn widgets. It is meant for reviewers, and is also linked from Grown-ups → Content.
 
 ## Architecture
