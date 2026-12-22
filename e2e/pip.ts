@@ -127,9 +127,16 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
       return check.click();
     }
     case "single-choice":
-      await root.locator(".btn-choice").nth(widget.options.findIndex((o) => o.value === answer)).click();
-      if (await check.isVisible()) await check.click(); // options that are read aloud wait for Check
+    case "audio-choice": {
+      const chosen = widget.options!.findIndex((o) => o.value === answer);
+      await root.locator(".btn-choice").nth(chosen).click();
+      if (await check.isVisible()) await check.click(); // options that are read aloud: a tap picks, Check answers
       return;
+    }
+    case "word-build":
+    case "sentence-build":
+      for (const tile of answer as string[]) await root.locator(".w-tile-pool .w-tile:enabled").getByText(tile, { exact: true }).first().click();
+      return check.click();
     case "code-build": {
       // the palette's blocks move one step, so "move 3" is three taps
       const blocks = root.getByRole("group", { name: "blocks to use" }).getByRole("button");
@@ -145,7 +152,9 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
 }
 
 /** A wrong answer of the right shape. */
-export function wrongAnswer(a: Answer): Answer {
+export function wrongAnswer(a: Answer, widget: WidgetSpec): Answer {
+  if (widget.type === "single-choice" || widget.type === "audio-choice") return widget.options!.find((o) => o.value !== a)!.value;
+  if (widget.type === "word-build" || widget.type === "sentence-build") return [...(a as string[])].reverse();
   if (typeof a === "number") return a + 1;
   if (Array.isArray(a) && a.every((x) => typeof x === "number")) return a.map((x) => x + 1);
   throw new Error(`e2e/pip.ts can't make a wrong answer from ${JSON.stringify(a)} yet`);
@@ -205,7 +214,7 @@ export async function play(page: Page, child: Child = {}, until?: (s: Step) => b
       switch (step.kind) {
         case "item": {
           const right = child.knows?.(step) ?? true;
-          return enterAnswer(page, step.item.widget, right ? step.item.answer : wrongAnswer(step.item.answer));
+          return enterAnswer(page, step.item.widget, right ? step.item.answer : wrongAnswer(step.item.answer, step.item.widget));
         }
         case "episode":
           return watchEpisode(page);

@@ -15,7 +15,7 @@ import type { UnitId } from "../core/curriculum/types";
 import { runSession, type SessionSummary } from "../core/session/session";
 import type { Step, StepResponse } from "../core/stages/types";
 import { THEMES } from "../content/themes";
-import { levelForUnit, Widget } from "../widgets/Widget";
+import { letterClass, levelForUnit, Widget } from "../widgets/Widget";
 import { Buddy } from "./Buddy";
 import { EpisodePlayer } from "./EpisodePlayer";
 import { BuddySays } from "./SpeechBubble";
@@ -79,7 +79,7 @@ export function SessionScreen({ profile, chosen, onExit }: SessionProps) {
   const cont = () => advance({ type: "continue" });
 
   return (
-    <div className="session">
+    <div className={`session ${step.kind === "item" ? letterClass(step.item.unit) : step.kind === "episode" ? letterClass(step.unit.id) : ""}`}>
       <AlertDialog>
         <AlertDialogTrigger className="btn-exit" aria-label="stop">
           ✕

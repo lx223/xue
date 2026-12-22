@@ -126,7 +126,10 @@ describe("content packs", () => {
       it("covers at least two representations", () => {
         const rng = makeRng(1);
         const reps = new Set(
-          pack.items.map((s) => generate(s.generator, { rng, unit: pack.unit, params: s.params ?? {}, seq: 0, band: s.band }).rep),
+          pack.items.flatMap((s) => {
+            const all = GENERATOR_DEFS[s.generator].reps?.(s.params ?? {}); // a bank's questions can each have their own
+            return all ?? generate(s.generator, { rng, unit: pack.unit, params: s.params ?? {}, seq: 0, band: s.band }).rep;
+          }),
         );
         expect(reps.size).toBeGreaterThanOrEqual(2);
       });

@@ -1,7 +1,7 @@
 import type { AskStage } from "../events/types";
 import { grade } from "../grader/grade";
 import type { Item } from "../items/types";
-import { line } from "../buddy/lines";
+import { fill, line } from "../buddy/lines";
 import type { StageContext, Step, StepResponse } from "./types";
 
 export interface AskOptions {
@@ -53,13 +53,13 @@ export function* askItem(ctx: StageContext, item: Item, opts: AskOptions): Gener
     const m = g.misconception ? ctx.pack.misconceptions.find((x) => x.id === g.misconception) : undefined;
     const last = attempt === opts.attempts;
     let say: string;
-    if (m) say = m.reaction.replace("{answer}", item.answerText);
+    if (m) say = fill(m.reaction, vars);
     else if (g.nearMiss && !last) say = line(ctx.lines, "near_miss", ctx.rng, vars);
     else if (!last) say = line(ctx.lines, "try_again", ctx.rng, vars);
     else say = "";
 
     if (last && opts.revealOnMiss) say = `${say} ${line(ctx.lines, "show_answer", ctx.rng, vars)}`.trim();
-    else if (last && !say) say = `The answer is ${item.answerText}.`;
+    else if (last && !say) say = fill("The answer is {answer}.", vars);
 
     yield { kind: "feedback", correct: false, mood: "oops", line: say };
     hint = m?.hint;
