@@ -1,0 +1,402 @@
+{
+  "unit": "MA.Y4.F.6.k1",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y4 maths statutory text (OGL): recognise and write decimal equivalents to 1/4, 1/2, 3/4",
+    "KP description MA.Y4.F.6.k1"
+  ],
+  "meta": {
+    "title": "Halves and quarters as decimals"
+  },
+  "intro": "Today: learn the decimals for one quarter, one half and three quarters.",
+  "win": "You know the decimals for halves and quarters by heart, {name}!",
+  "parentTip": "say a price such as £1.50 or £2.25. What fraction of a pound are the pence?",
+  "episode": {
+    "id": "f6-k1-main",
+    "title": "Quarter the square",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "fraction",
+            "shape": "grid",
+            "parts": 100,
+            "shaded": 50,
+            "rows": 10
+          },
+          "caption": "1/2 = 50/100 = 0.5"
+        },
+        "say": "Half of this window for {items} is shaded. That is 50 hundredths, or 5 tenths.",
+        "seconds": 7
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "fraction",
+            "shape": "grid",
+            "parts": 100,
+            "shaded": 25,
+            "rows": 10
+          },
+          "caption": "1/4 = 25/100 = 0.25"
+        },
+        "say": "One quarter of 100 squares is 25 squares. 25 hundredths is 0.25.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "fraction",
+            "shape": "grid",
+            "parts": 100,
+            "shaded": 75,
+            "rows": 10
+          },
+          "caption": "3/4 = 75/100 = 0.75"
+        },
+        "say": "Three quarters is three lots of 25: 75 hundredths.",
+        "seconds": 5
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "1/4 = ?"
+        },
+        "say": "One quarter has a 1 and a 4, so it's 1.4! What is 1/4 as a decimal?",
+        "seconds": 8,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "fraction",
+              "shape": "rect",
+              "parts": 4,
+              "shaded": 1
+            },
+            "allowDecimal": true
+          },
+          "answer": 0.25,
+          "diagnose": [
+            {
+              "response": 1.4,
+              "key": "digits_as_decimal"
+            }
+          ],
+          "react": {
+            "correct": "Yes! A quarter of 100 hundredths is 25 hundredths: 0.25.",
+            "digits_as_decimal": "That's what I did! But 1.4 is more than one whole. A quarter is 0.25.",
+            "other": "100 ÷ 4 = 25, so one quarter is 0.25."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 1,
+            "step": 0.25,
+            "labelEvery": 1
+          }
+        },
+        "say": "Your turn. Mark three quarters on this line.",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-line-place",
+            "min": 0,
+            "max": 1,
+            "step": 0.05,
+            "labelEvery": 0.5
+          },
+          "answer": 0.75,
+          "diagnose": [
+            {
+              "response": 0.25,
+              "key": "quarter_mixup"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Three quarters is 0.75, halfway between 0.5 and 1.",
+            "quarter_mixup": "That's one quarter. Three quarters is 0.75.",
+            "other": "It is halfway between 0.5 and 1: 0.75."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "f6-k1-reteach",
+    "title": "Cut the line",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 1,
+            "step": 0.25,
+            "labelEvery": 0.25
+          },
+          "caption": "0.25, 0.5, 0.75, 1"
+        },
+        "say": "Cut the line from 0 to 1 into 4 equal jumps. Each is 0.25.",
+        "seconds": 7
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "2/4 = 1/2 = 0.5"
+        },
+        "say": "Two quarters is one half, and 0.25 + 0.25 = 0.5. It all fits.",
+        "seconds": 7
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "i": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "w0": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "w": "band == 1 ? 0 : w0",
+          "two": {
+            "choose": [
+              0,
+              1
+            ]
+          },
+          "g": "at(['1/4', two == 1 ? '2/4' : '1/2', '3/4'], i)",
+          "f": "w == 0 ? g : w + ' ' + g",
+          "x": "w + at([0.25, 0.5, 0.75], i)",
+          "E": "['One quarter is 25 hundredths, 0.25.', 'One half is 5 tenths, 0.5.', 'Three quarters is 75 hundredths, 0.75.']",
+          "s": "(w == 0 ? '' : words(w) + ' and ') + at(['one quarter', two == 1 ? 'two quarters' : 'one half', 'three quarters'], i)"
+        },
+        "bands": {
+          "1": {
+            "i": {
+              "int": [
+                0,
+                2
+              ]
+            }
+          },
+          "2": {
+            "w0": {
+              "int": [
+                0,
+                3
+              ]
+            }
+          },
+          "3": {
+            "w0": {
+              "int": [
+                2,
+                9
+              ]
+            },
+            "two": 1
+          }
+        },
+        "rep": "symbols",
+        "prompt": "Write {f} as a decimal.",
+        "say": "Write {s} as a decimal.",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "equation",
+            "parts": [
+              "{f}",
+              "=",
+              null
+            ]
+          },
+          "allowDecimal": true
+        },
+        "answer": "x",
+        "explain": "{at(E, i)} So {f} = {x}.",
+        "misconceptions": [
+          {
+            "id": "digits_as_decimal",
+            "when": "response == (w + at([1.4, 1.2, 3.4], i)) && (band < 3 || w == 0) && (abs(num(w + at([1.4, 1.2, 3.4], i)) - num(answer)) != 1) && response != answer",
+            "example": "!(band < 3 || w == 0) || !(abs(num(w + at([1.4, 1.2, 3.4], i)) - num(answer)) != 1) ? answer : (w + at([1.4, 1.2, 3.4], i))"
+          },
+          {
+            "id": "quarter_mixup",
+            "when": "response == (w + at([0.75, 0.25, 0.25], i)) && (abs(num(w + at([0.75, 0.25, 0.25], i)) - num(answer)) != 1) && response != answer",
+            "example": "((w + at([0.75, 0.25, 0.25], i)) == (w + at([1.4, 1.2, 3.4], i)) && (band < 3 || w == 0) && (abs(num(w + at([1.4, 1.2, 3.4], i)) - num(answer)) != 1)) || !(abs(num(w + at([0.75, 0.25, 0.25], i)) - num(answer)) != 1) ? answer : (w + at([0.75, 0.25, 0.25], i))"
+          },
+          {
+            "id": "denominator_as_decimal",
+            "when": "response == (round(w + at([0.4, 0.2, 0.4], i), 2)) && (abs(num(round(w + at([0.4, 0.2, 0.4], i), 2)) - num(answer)) != 1) && response != answer",
+            "example": "((round(w + at([0.4, 0.2, 0.4], i), 2)) == (w + at([1.4, 1.2, 3.4], i)) && (band < 3 || w == 0) && (abs(num(w + at([1.4, 1.2, 3.4], i)) - num(answer)) != 1)) || ((round(w + at([0.4, 0.2, 0.4], i), 2)) == (w + at([0.75, 0.25, 0.25], i)) && (abs(num(w + at([0.75, 0.25, 0.25], i)) - num(answer)) != 1)) || !(abs(num(round(w + at([0.4, 0.2, 0.4], i), 2)) - num(answer)) != 1) ? answer : (round(w + at([0.4, 0.2, 0.4], i), 2))"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "band": 1,
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              1,
+              3
+            ]
+          },
+          "sh": {
+            "choose": [
+              "rect",
+              "circle"
+            ]
+          }
+        },
+        "rep": "grid",
+        "prompt": "Which decimal matches the shaded part?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "fraction",
+            "shape": "{sh}",
+            "parts": 4,
+            "shaded": "{n}"
+          },
+          "options": "{[0.25, 0.5, 0.75, 0.4]}"
+        },
+        "answer": "n * 0.25",
+        "explain": "{n} of 4 equal parts {n == 1 ? 'is' : 'are'} shaded. Each quarter is 0.25, so it is {n * 0.25}.",
+        "misconceptions": [
+          {
+            "id": "quarter_mixup",
+            "when": "response == (1 - n * 0.25) && (n != 2) && (abs(num(1 - n * 0.25) - num(answer)) != 1) && response != answer",
+            "example": "!(n != 2) || !(abs(num(1 - n * 0.25) - num(answer)) != 1) ? answer : (1 - n * 0.25)"
+          },
+          {
+            "id": "denominator_as_decimal",
+            "when": "response == (0.4) && (abs(num(0.4) - num(answer)) != 1) && response != answer",
+            "example": "((0.4) == (1 - n * 0.25) && (n != 2) && (abs(num(1 - n * 0.25) - num(answer)) != 1)) || !(abs(num(0.4) - num(answer)) != 1) ? answer : (0.4)"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "hi": {
+            "choose": [
+              2,
+              3
+            ]
+          },
+          "i": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "w": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "f": "(w == 0 ? '' : w + ' ') + at(['1/4', '1/2', '3/4'], i)",
+          "x": "w + at([0.25, 0.5, 0.75], i)",
+          "s": "(w == 0 ? '' : words(w) + ' and ') + at(['one quarter', 'one half', 'three quarters'], i)"
+        },
+        "bands": {
+          "1": {
+            "w": 0,
+            "hi": 1,
+            "i": {
+              "int": [
+                0,
+                2
+              ]
+            }
+          },
+          "3": {
+            "w": {
+              "int": [
+                1,
+                2
+              ]
+            },
+            "hi": 3,
+            "i": {
+              "choose": [
+                0,
+                2
+              ]
+            }
+          }
+        },
+        "where": [
+          "w < hi"
+        ],
+        "rep": "number-line",
+        "prompt": "Mark {f} on the line.",
+        "say": "Mark {s} on the line.",
+        "widget": {
+          "type": "number-line-place",
+          "min": 0,
+          "max": "{hi}",
+          "step": 0.25,
+          "labelEvery": 1,
+          "readout": false
+        },
+        "answer": "x",
+        "answerText": "{x}",
+        "explain": "{f} is {x}. Each small step is one quarter, 0.25.",
+        "misconceptions": [
+          {
+            "id": "quarter_mixup",
+            "when": "response == (w + at([0.75, 0.25, 0.25], i)) && (abs(num(w + at([0.75, 0.25, 0.25], i)) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(w + at([0.75, 0.25, 0.25], i)) - num(answer)) != 1) ? answer : (w + at([0.75, 0.25, 0.25], i))"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "digits_as_decimal",
+      "description": "Writes the numerator and denominator as the digits of a decimal (1/4 → 1.4)",
+      "reaction": "A fraction bar is not a decimal point. It is {answer}.",
+      "hint": "How many hundredths are in one quarter of 100?"
+    },
+    {
+      "id": "quarter_mixup",
+      "description": "Mixes up the decimals for one quarter, one half and three quarters",
+      "reaction": "That belongs to a different fraction. This one is {answer}.",
+      "hint": "Is it less than half, exactly half, or more than half?"
+    },
+    {
+      "id": "denominator_as_decimal",
+      "description": "Uses the denominator as the tenths digit (1/4 → 0.4)",
+      "reaction": "The denominator counts equal parts, not tenths. It is {answer}.",
+      "hint": "What is 100 hundredths shared into that many parts?"
+    }
+  ]
+}

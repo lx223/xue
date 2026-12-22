@@ -1,0 +1,363 @@
+{
+  "unit": "MA.Y4.F.5.k4",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y4 maths statutory text (OGL): recognise and write decimal equivalents of any number of tenths or hundredths",
+    "KP description MA.Y4.F.5.k4"
+  ],
+  "meta": {
+    "title": "Fractions on a decimal line"
+  },
+  "intro": "Today: find where tenths and hundredths go on a decimal line.",
+  "win": "You can place fractions on a decimal line, {name}!",
+  "parentTip": "on a metre ruler, find 7/10 of a metre, then 73/100 of a metre.",
+  "episode": {
+    "id": "f5-k4-main",
+    "title": "Turn it into a decimal",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 1,
+            "step": 0.1,
+            "labelEvery": 0.5,
+            "marks": [
+              0.7
+            ]
+          },
+          "caption": "7/10 = 0.7"
+        },
+        "say": "Hide the {items} 7/10 of the way along. 7/10 is 0.7, so go to the seventh mark.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 0.7,
+            "max": 0.8,
+            "step": 0.01,
+            "labelEvery": 0.1,
+            "marks": [
+              0.73
+            ]
+          },
+          "caption": "73/100 = 0.73"
+        },
+        "say": "What about 73/100? That is 0.73. Zoom in between 0.7 and 0.8, then count 3 small steps.",
+        "seconds": 8
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "First, a decimal"
+        },
+        "say": "Change the fraction to a decimal first. Then find it on the line.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 0.1,
+            "step": 0.01,
+            "labelEvery": 0.1
+          }
+        },
+        "say": "I need 4/100. That's 0.4, so it isn't on this line! Where should 4/100 go?",
+        "seconds": 7,
+        "yourTurn": {
+          "widget": {
+            "type": "number-line-place",
+            "min": 0,
+            "max": 0.1,
+            "step": 0.01,
+            "labelEvery": 0.1
+          },
+          "answer": 0.04,
+          "diagnose": [
+            {
+              "response": 0.06,
+              "key": "reversed"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 4/100 is 0.04, four small steps past 0.",
+            "reversed": "That's 4 steps back from the end. Count from 0: 0.04.",
+            "other": "4/100 is 0.04. Each step is one hundredth, so count 4 steps."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 1,
+            "step": 0.1,
+            "labelEvery": 1
+          }
+        },
+        "say": "Your turn. Mark 3/10 on this line.",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-line-place",
+            "min": 0,
+            "max": 1,
+            "step": 0.1,
+            "labelEvery": 1
+          },
+          "answer": 0.3,
+          "diagnose": [
+            {
+              "response": 0.7,
+              "key": "reversed"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 3/10 is 0.3, three steps along.",
+            "reversed": "That's 3 steps back from 1. Count from 0: 0.3.",
+            "other": "3/10 is 0.3. Count 3 steps from 0."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "f5-k4-reteach",
+    "title": "Grid and line",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "fraction",
+            "shape": "grid",
+            "parts": 100,
+            "shaded": 73,
+            "rows": 10
+          }
+        },
+        "say": "73/100 is 7 rows and 3 squares: 0.73.",
+        "seconds": 5
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 1,
+            "step": 0.1,
+            "labelEvery": 0.5,
+            "marks": [
+              0.73
+            ]
+          }
+        },
+        "say": "On a line from 0 to 1 it sits a little past 0.7.",
+        "seconds": 6
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "d": {
+            "choose": [
+              10,
+              100
+            ]
+          },
+          "k": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "t": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "w": {
+            "choose": [
+              0,
+              0,
+              1
+            ]
+          },
+          "n": "d == 10 ? 10 * w + k : 10 * t + k",
+          "x": "n / d",
+          "st": "1 / d",
+          "lo": "round((n - k) / d, 2)",
+          "hi": "round((n - k + 10) / d, 2)",
+          "ev": "round(st * (band == 1 ? 5 : 10), 2)",
+          "fa": "words(n) + (d == 10 ? (n == 1 ? ' tenth' : ' tenths') : (n == 1 ? ' hundredth' : ' hundredths'))"
+        },
+        "bands": {
+          "1": {
+            "d": 10,
+            "w": 0
+          },
+          "3": {
+            "d": {
+              "choose": [
+                100,
+                100,
+                10
+              ]
+            },
+            "w": 1
+          }
+        },
+        "where": [
+          "k != 5"
+        ],
+        "rep": "number-line",
+        "prompt": "Mark {n}/{d} on the line.",
+        "say": "Mark {fa} on the line.",
+        "widget": {
+          "type": "number-line-place",
+          "min": "{lo}",
+          "max": "{hi}",
+          "step": "{st}",
+          "labelEvery": "{ev}",
+          "readout": false
+        },
+        "answer": "x",
+        "answerText": "{x}",
+        "explain": "{n}/{d} = {x}. Each step is {st}, so go {plural(k, 'step')} past {lo}.",
+        "misconceptions": [
+          {
+            "id": "reversed",
+            "when": "response == (round(hi - k / d, 2)) && (k != 5) && (abs(num(round(hi - k / d, 2)) - num(answer)) != 1) && response != answer",
+            "example": "!(k != 5) || !(abs(num(round(hi - k / d, 2)) - num(answer)) != 1) ? answer : (round(hi - k / d, 2))"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "d": {
+            "choose": [
+              10,
+              100
+            ]
+          },
+          "k": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "t": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "n": "d == 10 ? k : 10 * t + k",
+          "x": "n / d",
+          "st": "1 / d",
+          "lo": "round((n - k) / d, 2)",
+          "hi": "round((n - k + 10) / d, 2)",
+          "ev": "round(st * 5, 2)"
+        },
+        "bands": {
+          "1": {
+            "d": 10
+          },
+          "3": {
+            "d": 100,
+            "t": {
+              "choose": [
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "The arrow points to {x}. What fraction is that?",
+        "say": "The arrow points to {x}. How many {d == 10 ? 'tenths' : 'hundredths'} is that?",
+        "widget": {
+          "type": "fill-blanks",
+          "show": {
+            "kind": "number_line",
+            "min": "{lo}",
+            "max": "{hi}",
+            "step": "{st}",
+            "labelEvery": "{ev}",
+            "arrow": "{x}"
+          },
+          "text": "{x} = {{0}}/{d}",
+          "blanks": [
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[n]",
+        "answerText": "{n}/{d}",
+        "explain": "{x} is {plural(n, d == 10 ? 'tenth' : 'hundredth')}, so it is {n}/{d}.",
+        "misconceptions": [
+          {
+            "id": "last_digit_only",
+            "when": "response == ([k]) && (d == 100 && t > 0) && (abs(num([k]) - num(answer)) != 1) && response != answer",
+            "example": "!(d == 100 && t > 0) || !(abs(num([k]) - num(answer)) != 1) ? answer : ([k])"
+          },
+          {
+            "id": "ten_times_too_many",
+            "when": "response == ([k * 10]) && (d == 100 && t == 0) && (abs(num([k * 10]) - num(answer)) != 1) && response != answer",
+            "example": "(([k * 10]) == ([k]) && (d == 100 && t > 0) && (abs(num([k]) - num(answer)) != 1)) || !(d == 100 && t == 0) || !(abs(num([k * 10]) - num(answer)) != 1) ? answer : ([k * 10])"
+          }
+        ],
+        "band3Trap": {
+          "reason": "a 0 in the tenths place",
+          "when": "t == 0",
+          "rules": [
+            "ten_times_too_many"
+          ]
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "reversed",
+      "description": "Counts the steps from the wrong end of the line",
+      "reaction": "Count from the left end, where the smaller number is: {answer}.",
+      "hint": "Which end is the smaller number?"
+    },
+    {
+      "id": "last_digit_only",
+      "description": "Counts only the hundredths digit and forgets that each tenth is ten hundredths (0.53 → 3/100)",
+      "reaction": "The tenths digit counts as well. Altogether it is {answer}.",
+      "hint": "How many hundredths are in the tenths digit?"
+    },
+    {
+      "id": "ten_times_too_many",
+      "description": "Reads hundredths as tens of hundredths (0.06 → 60/100)",
+      "reaction": "That is ten times too many. These are single hundredths: {answer}.",
+      "hint": "Which place is the digit in: tenths or hundredths?"
+    }
+  ]
+}

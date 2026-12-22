@@ -3,6 +3,7 @@
 // always entered through the real widget and marked by the app.
 import { gunzipSync } from "node:zlib";
 import { expect, type Page, type Request, test as base } from "@playwright/test";
+import type { CodeBlock } from "../src/core/code/program";
 import type { Answer, WidgetSpec } from "../src/core/content/types";
 import type { TutorEvent, TutorEventBody } from "../src/core/events/types";
 import type { Step } from "../src/core/stages/types";
@@ -158,6 +159,19 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
       await type(tens);
       await root.locator(".answer-box.ones").click();
       await type(ones);
+      return check.click();
+    }
+    case "single-choice":
+      await root.locator(".btn-choice").nth(widget.options.findIndex((o) => o.value === answer)).click();
+      if (await check.isVisible()) await check.click(); // options that are read aloud wait for Check
+      return;
+    case "code-build": {
+      // the palette's blocks move one step, so "move 3" is three taps
+      const blocks = root.getByRole("group", { name: "blocks to use" }).getByRole("button");
+      for (const b of answer as CodeBlock[]) {
+        const at = widget.palette.findIndex((p) => p.do === b.do);
+        for (let n = 0; n < Number("steps" in b ? (b.steps ?? 1) : 1); n++) await blocks.nth(at).click();
+      }
       return check.click();
     }
     default:

@@ -871,6 +871,26 @@ In templates: `codeEnd(code, world)` gives the last square, `codeRun(code, world
 - `pictures` also has: tablet, laptop, phone, desktop, keyboard, mouse, camera, printer, robot, headphones, microphone, speaker, television, washer, microwave, remote, trafficlight, till, torch, padlock, envelope, folder, router, server.
 - Representation tags: `code-blocks` and `screen`.
 
+### What each year covers
+Written from the national curriculum (key stages 1 and 2 only; it doesn't split computing by year). Reception isn't part of it.
+
+| Year | Programs | Not yet |
+|---|---|---|
+| R | arrows that point the way to go (`go`), up to 3 | turns, numbers over 3, words on options |
+| Y1 | `move`, `back`, `left`, `right`, up to 5 blocks | loops, `when`, `say` |
+| Y2 | + `when`, `say`, stars to collect, up to 7 blocks | loops |
+| Y3 | + `repeat` a number of times, the pen | `until`, `if`, variables |
+| Y4 | + loops inside loops, `until` with `wall_ahead` or `at_goal` | `if`, variables |
+| Y5 | + `if`, `if … else`, inputs, `ask` (its answer is the only variable) | `set`, `change` |
+| Y6 | + `set`, `change`, variables in conditions and text | |
+
+Online safety, every year:
+- Say who can help (a trusted grown-up at home or school) and that it's never the child's fault. Nothing scary, no real cases.
+- Don't state a minimum age for an app or for social media: the rules are changing. Say "check the age rule with a grown-up".
+- Childline (0800 1111) is free and for any worry, from Year 5. Children under 18 can report sexual abuse or grooming to the CEOP Safety Centre; say "a grown-up can help you report it", and nothing more about what it's for.
+- Passwords: three random words, a different one for each account, never shared with friends.
+- AI: it can make mistakes and it doesn't think or feel.
+
 ## 17. English
 
 ### Pictures for words

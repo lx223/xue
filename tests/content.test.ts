@@ -5,6 +5,7 @@ import { loadCatalog } from "../src/catalog";
 import { LINT_CODES, parseBlockedPhrases, parseMisconceptionRegistry } from "../src/core/content/lint";
 import { REVIEW_CODES } from "../src/core/content/lint-review";
 import blockedText from "../research/content/blocked-phrases.txt?raw";
+import { defaultCheck } from "../src/core/content/schemas";
 import { validateCurriculum } from "../src/core/curriculum/graph";
 import { GENERATOR_DEFS, generate } from "../src/core/items/registry";
 import { answersEqual } from "../src/core/grader/grade";
@@ -143,7 +144,7 @@ describe("content packs", () => {
           if (w.type === "number-entry" && shown(w.show) !== undefined) expect(yt.answer).toBe(shown(w.show));
           for (const d of yt.diagnose ?? []) {
             expect(yt.react[d.key], `${pack.unit} reaction for ${d.key}`).toBeTruthy();
-            expect(answersEqual(yt.answer, d.response, yt.check)).toBe(false);
+            expect(answersEqual(yt.answer, d.response, yt.check ?? defaultCheck(yt.widget))).toBe(false); // as EpisodePlayer grades it
           }
         }
       });

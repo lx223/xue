@@ -1,0 +1,399 @@
+{
+  "unit": "CO.Y1.PRG.1.k1",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22, computing",
+  "sources": [
+    "NC computing statutory text (OGL): create and debug simple programs",
+    "KP description CO.Y1.PRG.1.k1"
+  ],
+  "intro": "Today: we drive the robot forwards and backwards.",
+  "win": "You drove the robot, {name}!",
+  "parentTip": "play robots on the floor: forward 3, back 1. Count the hops.",
+  "episode": {
+    "id": "prg1-k1-main",
+    "title": "Move the robot forwards and backwards",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "world": {
+              "cols": 5,
+              "rows": 1,
+              "start": [
+                1,
+                0
+              ],
+              "dir": "right"
+            }
+          }
+        },
+        "seconds": 5,
+        "say": "The beak shows the front. Move goes that way."
+      },
+      {
+        "scene": "CodeRun",
+        "props": {
+          "code": [
+            {
+              "do": "move",
+              "steps": 3
+            }
+          ],
+          "world": {
+            "cols": 5,
+            "rows": 1,
+            "start": [
+              0,
+              0
+            ],
+            "dir": "right"
+          }
+        },
+        "seconds": 6,
+        "say": "Move 3. One, two, three hops."
+      },
+      {
+        "scene": "CodeRun",
+        "props": {
+          "code": [
+            {
+              "do": "back",
+              "steps": 2
+            }
+          ],
+          "world": {
+            "cols": 5,
+            "rows": 1,
+            "start": [
+              3,
+              0
+            ],
+            "dir": "right"
+          }
+        },
+        "seconds": 6,
+        "say": "Back 2 goes the other way. It still faces the front."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "world": {
+              "cols": 5,
+              "rows": 1,
+              "start": [
+                0,
+                0
+              ],
+              "dir": "right",
+              "goal": [
+                3,
+                0
+              ]
+            }
+          }
+        },
+        "seconds": 9,
+        "say": "I counted the robot's own square as 1. I was one short! What gets it to the flag?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "code",
+              "world": {
+                "cols": 5,
+                "rows": 1,
+                "start": [
+                  0,
+                  0
+                ],
+                "dir": "right",
+                "goal": [
+                  3,
+                  0
+                ]
+              }
+            },
+            "options": [
+              {
+                "label": "move 2",
+                "value": "move 2"
+              },
+              {
+                "label": "move 3",
+                "value": "move 3"
+              }
+            ],
+            "readOptions": true
+          },
+          "answer": "move 3",
+          "diagnose": [
+            {
+              "response": "move 2",
+              "key": "counts_start_square"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 3 hops to the flag.",
+            "other": "Start on the robot. Hop 1, 2, 3. So move 3.",
+            "counts_start_square": "That's what I did! Don't count the start."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "world": {
+              "cols": 5,
+              "rows": 1,
+              "start": [
+                3,
+                0
+              ],
+              "dir": "right",
+              "goal": [
+                1,
+                0
+              ]
+            }
+          }
+        },
+        "seconds": 5,
+        "say": "Your turn. The flag is behind. Get the robot there.",
+        "yourTurn": {
+          "widget": {
+            "type": "code-build",
+            "palette": [
+              {
+                "do": "move"
+              },
+              {
+                "do": "back"
+              }
+            ],
+            "world": {
+              "cols": 5,
+              "rows": 1,
+              "start": [
+                3,
+                0
+              ],
+              "dir": "right",
+              "goal": [
+                1,
+                0
+              ]
+            }
+          },
+          "answer": [
+            {
+              "do": "back"
+            },
+            {
+              "do": "back"
+            }
+          ],
+          "diagnose": [
+            {
+              "response": [
+                {
+                  "do": "move"
+                },
+                {
+                  "do": "move"
+                }
+              ],
+              "key": "forward_back_mixed"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Back 2 to the flag.",
+            "other": "The flag is behind. Use back 2.",
+            "forward_back_mixed": "Bump! Forward goes the other way."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "prg1-k1-reteach",
+    "title": "Another way to see it",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "world": {
+              "cols": 4,
+              "rows": 1,
+              "start": [
+                0,
+                0
+              ],
+              "dir": "right",
+              "goal": [
+                2,
+                0
+              ]
+            }
+          }
+        },
+        "seconds": 5,
+        "say": "Use your finger. Hop to the flag. Count the hops."
+      },
+      {
+        "scene": "CodeRun",
+        "props": {
+          "code": [
+            {
+              "do": "move",
+              "steps": 2
+            }
+          ],
+          "world": {
+            "cols": 4,
+            "rows": 1,
+            "start": [
+              0,
+              0
+            ],
+            "dir": "right",
+            "goal": [
+              2,
+              0
+            ]
+          }
+        },
+        "seconds": 6,
+        "say": "Two hops. So move 2."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "s": {
+            "int": [
+              0,
+              5
+            ]
+          },
+          "g": {
+            "int": [
+              0,
+              5
+            ]
+          },
+          "w": "{cols: 6, rows: 1, start: [s, 0], dir: 'right', goal: [g, 0]}",
+          "ans": "[{do: g > s ? 'move' : 'back', steps: abs(g - s)}]"
+        },
+        "where": [
+          "g != s",
+          "band != 1 || g > s && g - s <= 3",
+          "band != 3 || s > g && s - g >= 2"
+        ],
+        "rep": "code-blocks",
+        "prompt": "Get the robot to the flag.",
+        "widget": {
+          "type": "code-build",
+          "palette": [
+            {
+              "do": "move"
+            },
+            {
+              "do": "back"
+            }
+          ],
+          "world": "{w}"
+        },
+        "answer": "ans",
+        "answerText": "{g > s ? 'move' : 'back'} {abs(g - s)}",
+        "explain": "The flag is {plural(abs(g - s), 'hop')} {g > s ? 'in front' : 'behind'}.",
+        "band3Trap": {
+          "reason": "the flag is behind the robot",
+          "when": "s > g"
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "d": {
+            "int": [
+              1,
+              4
+            ]
+          },
+          "f": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "s": "f == 1 ? 0 : 5",
+          "g": "f == 1 ? d : 5 - d",
+          "w": "{cols: 6, rows: 1, start: [s, 0], dir: 'right', goal: [g, 0]}"
+        },
+        "bands": {
+          "1": {
+            "f": 1,
+            "d": {
+              "int": [
+                1,
+                3
+              ]
+            }
+          },
+          "3": {
+            "f": 0,
+            "d": {
+              "int": [
+                2,
+                4
+              ]
+            }
+          }
+        },
+        "rep": "grid",
+        "prompt": "What gets the robot to the flag?",
+        "widget": {
+          "type": "single-choice",
+          "show": "{{kind: 'code', world: w}}",
+          "options": "{[(f == 1 ? 'move ' : 'back ') + d, (f == 1 ? 'back ' : 'move ') + d, (f == 1 ? 'move ' : 'back ') + (d + 1)]}",
+          "readOptions": true
+        },
+        "answer": "(f == 1 ? 'move ' : 'back ') + d",
+        "explain": "Count the hops: {d}. The flag is {f == 1 ? 'in front' : 'behind'}.",
+        "misconceptions": [
+          {
+            "id": "forward_back_mixed",
+            "when": "response == (f == 1 ? 'back ' : 'move ') + d",
+            "example": "(f == 1 ? 'back ' : 'move ') + d"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the flag is behind the robot",
+          "when": "f == 0"
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "forward_back_mixed",
+      "description": "Uses back when the flag is in front",
+      "reaction": "Forward and back got swapped.",
+      "hint": "Which way does the robot's beak point?"
+    }
+  ]
+}

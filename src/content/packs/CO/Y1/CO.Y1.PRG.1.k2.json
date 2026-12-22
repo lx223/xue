@@ -1,0 +1,376 @@
+{
+  "unit": "CO.Y1.PRG.1.k2",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22, computing",
+  "sources": [
+    "NC computing statutory text (OGL): create and debug simple programs",
+    "KP description CO.Y1.PRG.1.k2"
+  ],
+  "intro": "Today: the robot learns to turn.",
+  "win": "You can turn the robot, {name}!",
+  "parentTip": "stand up and play: turn left, turn right. Stay on the spot!",
+  "episode": {
+    "id": "prg1-k2-main",
+    "title": "Turn left and right",
+    "beats": [
+      {
+        "scene": "CodeRun",
+        "props": {
+          "code": [
+            {
+              "do": "right"
+            }
+          ],
+          "world": {
+            "cols": 3,
+            "rows": 3,
+            "start": [
+              1,
+              1
+            ],
+            "dir": "up"
+          }
+        },
+        "seconds": 6,
+        "say": "Turn right. Watch the beak. It stays on its square."
+      },
+      {
+        "scene": "CodeRun",
+        "props": {
+          "code": [
+            {
+              "do": "left"
+            }
+          ],
+          "world": {
+            "cols": 3,
+            "rows": 3,
+            "start": [
+              1,
+              1
+            ],
+            "dir": "up"
+          }
+        },
+        "seconds": 6,
+        "say": "Turn left goes the other way."
+      },
+      {
+        "scene": "CodeRun",
+        "props": {
+          "code": [
+            {
+              "do": "right"
+            },
+            {
+              "do": "move"
+            }
+          ],
+          "world": {
+            "cols": 3,
+            "rows": 3,
+            "start": [
+              1,
+              1
+            ],
+            "dir": "up"
+          }
+        },
+        "seconds": 6,
+        "say": "Turn. Then move. Now it goes the new way."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "right"
+              }
+            ],
+            "world": {
+              "cols": 3,
+              "rows": 3,
+              "start": [
+                1,
+                1
+              ],
+              "dir": "up"
+            }
+          }
+        },
+        "seconds": 8,
+        "say": "I thought turn right would move it one square. Where is the robot after turn right?",
+        "yourTurn": {
+          "widget": {
+            "type": "code-read",
+            "code": [
+              {
+                "do": "right"
+              }
+            ],
+            "world": {
+              "cols": 3,
+              "rows": 3,
+              "start": [
+                1,
+                1
+              ],
+              "dir": "up"
+            },
+            "tap": "cell"
+          },
+          "answer": {
+            "x": 1,
+            "y": 1
+          },
+          "diagnose": [
+            {
+              "response": {
+                "x": 2,
+                "y": 1
+              },
+              "key": "turn_moves"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Same square. It only turned.",
+            "other": "It is on the same square. Turning doesn't move it.",
+            "turn_moves": "I thought so too! But a turn stays still."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "world": {
+              "cols": 3,
+              "rows": 3,
+              "start": [
+                1,
+                2
+              ],
+              "dir": "up",
+              "goal": [
+                2,
+                2
+              ]
+            }
+          }
+        },
+        "seconds": 4,
+        "say": "Your turn. Get the robot to the flag.",
+        "yourTurn": {
+          "widget": {
+            "type": "code-build",
+            "palette": [
+              {
+                "do": "move"
+              },
+              {
+                "do": "left"
+              },
+              {
+                "do": "right"
+              }
+            ],
+            "world": {
+              "cols": 3,
+              "rows": 3,
+              "start": [
+                1,
+                2
+              ],
+              "dir": "up",
+              "goal": [
+                2,
+                2
+              ]
+            }
+          },
+          "answer": [
+            {
+              "do": "right"
+            },
+            {
+              "do": "move"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Turn first. Then move.",
+            "other": "Turn right. Then move 1."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "prg1-k2-reteach",
+    "title": "Another way to see it",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "world": {
+              "cols": 3,
+              "rows": 1,
+              "start": [
+                1,
+                0
+              ],
+              "dir": "right"
+            }
+          }
+        },
+        "seconds": 6,
+        "say": "Stand like the robot. Point your nose the way it faces."
+      },
+      {
+        "scene": "CodeRun",
+        "props": {
+          "code": [
+            {
+              "do": "right"
+            },
+            {
+              "do": "right"
+            }
+          ],
+          "world": {
+            "cols": 3,
+            "rows": 1,
+            "start": [
+              1,
+              0
+            ],
+            "dir": "right"
+          }
+        },
+        "seconds": 6,
+        "say": "Two turns right. Now it looks the other way!"
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "r": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "u": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "n": {
+            "int": [
+              1,
+              2
+            ]
+          },
+          "w": "{cols: 5, rows: 3, start: [2, 2], dir: 'up', goal: [r == 1 ? 2 + n : 2 - n, 2 - u]}",
+          "ans": "(u > 0 ? [{do: 'move', steps: u}] : []) + [{do: r == 1 ? 'right' : 'left'}, {do: 'move', steps: n}]"
+        },
+        "bands": {
+          "1": {
+            "u": 0,
+            "n": 1
+          },
+          "3": {
+            "u": {
+              "int": [
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "rep": "code-blocks",
+        "prompt": "Get the robot to the flag.",
+        "widget": {
+          "type": "code-build",
+          "palette": [
+            {
+              "do": "move"
+            },
+            {
+              "do": "left"
+            },
+            {
+              "do": "right"
+            }
+          ],
+          "world": "{w}"
+        },
+        "answer": "ans",
+        "answerText": "turn {r == 1 ? 'right' : 'left'} and move {n}{u > 0 ? ', after moving up' : ''}",
+        "explain": "{u > 0 ? 'Move up first. ' : ''}Turn {r == 1 ? 'right' : 'left'}. Then move {n}.",
+        "band3Trap": {
+          "reason": "move first, then turn",
+          "when": "u > 0"
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "d": {
+            "int": [
+              0,
+              3
+            ]
+          },
+          "r": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "dirs": "['up', 'right', 'down', 'left']",
+          "t": "(d + (r == 1 ? 1 : 3)) % 4",
+          "w": "{cols: 3, rows: 3, start: [1, 1], dir: at(dirs, d), goal: at([[1, 0], [2, 1], [1, 2], [0, 1]], t)}"
+        },
+        "bands": {
+          "1": {
+            "d": 0
+          },
+          "3": {
+            "d": 2
+          }
+        },
+        "rep": "grid",
+        "prompt": "Which turn makes it face the flag?",
+        "widget": {
+          "type": "single-choice",
+          "show": "{{kind: 'code', world: w}}",
+          "options": [
+            "turn left",
+            "turn right"
+          ],
+          "readOptions": true
+        },
+        "answer": "r == 1 ? 'turn right' : 'turn left'",
+        "explain": "Stand like the robot. The flag is on your {r == 1 ? 'right' : 'left'}.",
+        "band3Trap": {
+          "reason": "the robot faces down, so its left and right look swapped",
+          "when": "d == 2"
+        },
+        "shuffle": false
+      }
+    }
+  ],
+  "misconceptions": []
+}

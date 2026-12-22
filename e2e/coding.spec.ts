@@ -1,8 +1,28 @@
-// Block coding, in the widget gallery: read a program, and build one with a loop. What is right depends on the
-// numbers the demo picked, so the test reads them from the item the gallery shows as data.
+// Block coding: a computing lesson from the chooser, then reading a program and building a loop in the widget gallery.
+// What is right in the gallery depends on the numbers the demo picked, so the tests read them from the item it shows
+// as data.
 import type { Page } from "@playwright/test";
 import type { CodeBlock } from "../src/core/code/program";
-import { expect, expectFits, test } from "./pip";
+import { expect, expectFits, openAs, play, SAM, test } from "./pip";
+
+test("a Year 1 child chooses a computing lesson and drives the robot", async ({ page }) => {
+  await openAs(page, { ...SAM, year: "Y1" }, []);
+  await page.getByRole("button", { name: "Choose what to learn" }).click();
+  await page.getByRole("button", { name: /^Computing/ }).click();
+  await page.getByRole("button", { name: /^Making programs, 0 of/ }).click({ timeout: 30_000 });
+  await page.getByRole("button", { name: "Move the robot forwards and backwards" }).click();
+  await expect(page.locator(".session")).toBeVisible();
+  const widgets = new Set<string>();
+  await play(page, {
+    sees: async (s) => {
+      if (s.kind !== "item") return;
+      widgets.add(s.item.widget.type);
+      await expectFits(page, s.item.widget.type);
+    },
+  });
+  expect([...widgets].sort()).toEqual(["code-build", "single-choice"]);
+  await expect(page.getByRole("button", { name: /Move the robot forwards and backwards.*learnt/ })).toBeVisible();
+});
 
 async function openDemo(page: Page, key: string) {
   await page.goto(`?gallery&w=${key}`);
