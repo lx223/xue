@@ -16,7 +16,7 @@ npm run dev                 # http://localhost:5173. On an iPad on the same Wi-F
 npm test                    # engine, content, curriculum, migration, widget and simulated-session tests
 npm run typecheck
 npm run lint                # a few rules for mistakes that type-check but don't work (.oxlintrc.json)
-npm run build               # static build in dist/ (host anywhere)
+npm run build               # static build in dist/ (relative URLs: host at any address, such as GitHub Pages)
 npm run curriculum:import   # copy the knowledge-point map into the app (see below)
 npm run content:check       # validate every pack strictly, lints included (for content authors)
 npm run content:coverage -- --year Y3   # which knowledge points of a year have packs, missing, extras
@@ -66,7 +66,7 @@ src/ui                screens: home, session, episode player, grown-ups, setup
 
 **Order and prerequisites.** Units are ordered by year, then subject (MA, EN, SC), then file order. If a prerequisite has no content, the planner looks through it to that unit's own prerequisites, so a gap in content never blocks a child. Prerequisites that point into files that aren't loaded are kept as `externalPrereqs` and give a warning, not an error. A unit with no pack is never offered. The planner reports it in `eligible().noContent`.
 
-**UI components:** [UI SDK](https://github.com/vercel-labs/ui) (`@ui-sdk/react`, Vercel Labs, beta `0.1.0-beta.13`). It provides unstyled, accessible parts that are styled through `data-slot` and state attributes. `src/ui/styles.css` gives the child screens Pip's look, and `src/ui/grownups.css` (scoped to `.gu-*`) gives the grown-up pages theirs. The bundled docs are in `node_modules/@ui-sdk/react/docs`. Versions are pinned.
+**UI components:** [UI SDK](https://github.com/vercel-labs/ui) (`@ui-sdk/react`, Vercel Labs, beta `0.1.0-beta.26`). It provides unstyled, accessible parts that are styled through `data-slot` and state attributes. `src/ui/styles.css` gives the child screens Pip's look, and `src/ui/grownups.css` (scoped to `.gu-*`) gives the grown-up pages theirs. The bundled docs are in `node_modules/@ui-sdk/react/docs`. Versions are pinned.
 
 ## Importing the knowledge-point map
 
