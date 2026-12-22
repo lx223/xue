@@ -1,11 +1,12 @@
 // A session: greet → due re-checks → one learn flow → celebrate → goodbye.
+// When the child chose the lesson themselves, there's no placement and no small talk around it.
 import type { Curriculum, UnitId } from "../curriculum/types";
 import { effectivePrereqs, getUnit } from "../curriculum/graph";
 import type { ContentPack } from "../content/types";
 import type { EventLog } from "../events/store";
 import type { TutorEventBody } from "../events/types";
 import { computeMastery } from "../learner/mastery";
-import { eligible } from "../planner/planner";
+import { chosenCandidate, eligible } from "../planner/planner";
 import type { Picker } from "../planner/picker";
 import { validatePlan } from "../planner/picker";
 import type { LineBank } from "../buddy/lines";
@@ -36,6 +37,8 @@ export interface SessionDeps {
   canRender?: (widgetType: string) => boolean;
   /** Child's school year and enabled subjects. With it: placement quick check once, year-qualified planning. */
   scope?: LearnerScope;
+  /** The lesson the child chose. Without it, Pip picks. */
+  chosen?: UnitId;
 }
 
 export interface SessionSummary {
@@ -59,19 +62,21 @@ export function* runSession(d: SessionDeps): Generator<Step, SessionSummary, Ste
     .sort((a, b) => (b.securedAt ?? 0) - (a.securedAt ?? 0))[0];
   const name = d.child.name;
   const greet = firstTime || !lastWin ? "greet_first" : "greet_back";
-  yield {
-    kind: "say",
-    mood: "wave",
-    cta: "Let's go!",
-    line: line(d.lines, greet, d.rng, {
-      name,
-      lastWin: lastWin ? getUnit(d.curriculum, lastWin.unit).title.toLowerCase() : undefined,
-    }),
-  };
+  if (firstTime || !d.chosen) {
+    yield {
+      kind: "say",
+      mood: "wave",
+      cta: "Let's go!",
+      line: line(d.lines, greet, d.rng, {
+        name,
+        lastWin: lastWin ? getUnit(d.curriculum, lastWin.unit).title.toLowerCase() : undefined,
+      }),
+    };
+  }
 
   // First session for this school year: a short quick check to find gaps in earlier years.
   let planFrom = before;
-  if (d.scope && !placementDone(d.log.all(), d.scope)) {
+  if (d.scope && !d.chosen && !placementDone(d.log.all(), d.scope)) {
     yield* runPlacement({
       curriculum: d.curriculum,
       packs: d.packs,
@@ -84,13 +89,18 @@ export function* runSession(d: SessionDeps): Generator<Step, SessionSummary, Ste
   const elig = eligible(d.curriculum, planFrom, d.clock.now(), { teachable, scope: d.scope });
   let plan = d.picker.plan(elig);
   if (!validatePlan(plan, elig)) plan = { reviews: [], main: elig.learn[0], options: [] }; // picker went off-piste
+  if (d.chosen) {
+    const chosen = d.chosen;
+    plan = { reviews: plan.reviews.filter((r) => r.unit !== chosen), main: chosenCandidate(chosen, planFrom.get(chosen)), options: [] };
+  }
 
   // The planner only offers units with packs, so a missing pack here means a picker bug: skip, don't crash.
   const ctxFor = (unit: UnitId): StageContext | undefined => {
     const pack = d.packs[unit];
     if (!pack) return undefined;
     const u = getUnit(d.curriculum, unit);
-    const prereqsTaught = effectivePrereqs(d.curriculum, u, teachable);
+    // A chosen lesson is always taught: a poor warm-up doesn't send the child back to something else.
+    const prereqsTaught = unit === d.chosen ? [] : effectivePrereqs(d.curriculum, u, teachable);
     return { unit: u, pack, child: d.child, rng: d.rng, lines: d.lines, log, canRender: d.canRender, prereqsTaught };
   };
 
@@ -112,6 +122,8 @@ export function* runSession(d: SessionDeps): Generator<Step, SessionSummary, Ste
     summary.result = result;
     if (result === "secure" || result === "known") {
       yield { kind: "celebrate", stars: 1, line: pack.win.replace("{name}", name) };
+    } else if (plan.main.flow === "again") {
+      yield { kind: "say", mood: "happy", line: line(d.lines, "again_done", d.rng, { name, unitTitle: u.title.toLowerCase() }) };
     }
   } else if (plan.reviews.length === 0) {
     yield { kind: "say", mood: "wow", line: line(d.lines, "all_done", d.rng, { name }) };
@@ -129,7 +141,7 @@ export function* runSession(d: SessionDeps): Generator<Step, SessionSummary, Ste
     }
   }
 
-  yield { kind: "say", mood: "wave", cta: "Bye!", line: line(d.lines, "goodbye", d.rng, { name }) };
+  if (!d.chosen) yield { kind: "say", mood: "wave", cta: "Bye!", line: line(d.lines, "goodbye", d.rng, { name }) };
   log({ type: "session_ended" });
   return summary;
 }

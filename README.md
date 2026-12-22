@@ -4,7 +4,7 @@ A web app a 6–7 year old opens on their own. Pip, the buddy, finds something t
 
 The app loads the full knowledge-point map (Maths, English and Science, Reception to Year 13: 4,946 knowledge points). It is lazy-loaded per subject, and units without content are skipped. Content today is maths: Reception to Year 3 have a pack for every knowledge point, and Years 4–6 are about a third written. Packs are drafts (`meta.reviewed: false`): no teacher has reviewed them yet.
 
-The parent picks the child's school year at setup. On the first session for that year, a short adaptive quick check (at most 10 items) looks for gaps in earlier years. After that the child is taught their own year. Earlier years are offered only where a gap was found, and later years only once everything taught up to them is secure. The child flow is maths-only for now: English and science load only when "Show English and science" is switched on in Grown-ups → Settings (it is off by default).
+The parent picks the child's school year at setup. On the first session for that year, a short adaptive quick check (at most 10 items) looks for gaps in earlier years. The quick check can be skipped at any point with **Skip warm-up**, and isn't offered again for that year. After that the child is taught their own year. Earlier years are offered only where a gap was found, and later years only once everything taught up to them is secure. The child flow is maths-only for now: English and science load only when "Show English and science" is switched on in Grown-ups → Settings (it is off by default).
 
 Platform changes and open decisions: `research/platform/CHANGES.md`. Curriculum statements quoted in the map come from the National Curriculum, the EYFS framework and DfE subject content: contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
 
@@ -62,7 +62,7 @@ src/visuals           shared SVG views used by scenes AND widgets: blocks (H/T/O
                       part-whole, number line, ten frame, objects, array, equation, number, words, text
 src/scenes            registry.ts + library/*.tsx: each scene = Remotion component + param schema
 src/widgets           registry.ts + kinds/<interaction>.tsx: one widget per SPEC interaction type, Placeholder fallback
-src/ui                screens: home, session, episode player, grown-ups, setup
+src/ui                screens: home, choose (topics and lessons), session, episode player, grown-ups, setup
 ```
 
 **IDs.** A teachable unit is a knowledge point, so its id is the knowledge point's id, for example `MA.Y2.NPV.2.k1`. Old ids (`NPV.2-u1`…) are listed in `src/curriculum/aliases.json`. On load, the browser log (`tutor.events.v1`) is copied to `tutor.events.v2` with the ids rewritten. v1 is kept as a backup. Aliases are applied again on every load, so later renames in the map carry a child's progress forward.
@@ -135,9 +135,19 @@ In the app (and in `npm test`) a pack with problems is dropped and reported in G
   - `meta.mastery` (overrides the mastery rule)
   - `parentTip` ("Try together: …" in the weekly note)
 
+## Choosing what to learn
+
+**Let's learn!** lets Pip pick the lesson. **Choose what to learn** opens times tables and every topic with lessons in the child's year (`src/core/planner/topics.ts`, `src/ui/choose`). A topic is a curriculum strand. Give a new strand its child-facing name in `TOPIC_LABELS`.
+
+A chosen lesson (`SessionDeps.chosen`) differs from one Pip picks:
+- There is no quick check first. It is still offered the next time Pip picks.
+- Any lesson can be chosen, ready or not, and it is always taught. A poor warm-up doesn't send the child back to an earlier lesson.
+- A lesson already learnt is taught and practised again without a quiz (the `again` flow), so its mastery and re-check date don't change.
+- Re-checks that are due still come first, at most two.
+
 ## Times tables
 
-The **Times tables** button on the home screen opens practice that any child can use, whatever their year. A round shows up to three new facts as rows of things, asks each one, then asks again mixed in with facts already known. A wrong answer gets a hint and the picture, then the worked answer, and the fact comes back later in the round. Nothing is timed.
+**Times tables**, under **Choose what to learn**, opens practice that any child can use, whatever their year. A round shows up to three new facts as rows of things, asks each one, then asks again mixed in with facts already known. A wrong answer gets a hint and the picture, then the worked answer, and the fact comes back later in the round. Nothing is timed.
 
 - **Facts, not questions.** 3 × 4 and 4 × 3 share one memory, so the 81 questions are 45 facts.
 - **Memory** is folded from `fact_answered` events (`src/core/tables/memory.ts`). Two right answers make a fact learnt. It then comes back after 2, 7, 21 and 60 days, and only an answer on or after that day moves it up a step. These events have no `unit`, so they don't affect lesson mastery or the reward.
