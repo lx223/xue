@@ -50,6 +50,13 @@ export async function openAs(page: Page, profile: Profile, events?: TutorEventBo
   await expect(page.getByRole("heading", { name: `Hi ${profile.name}!` })).toBeVisible();
 }
 
+/** After learning something, Pip offers a new decoration (unless this browser can't draw 3D). Leave it for later. */
+export async function skipDressUp(page: Page) {
+  const dressUp = page.getByRole("heading", { name: "Dress up Pip" });
+  await expect(dressUp.or(page.locator(".home:not(.loading), .ch-page"))).toBeVisible();
+  if (await dressUp.isVisible()) await page.getByRole("button", { name: "back", exact: true }).click();
+}
+
 /** Nothing on this screen may spill off the side: a child won't think to scroll sideways. */
 export async function expectFits(page: Page, screen: string) {
   const { content, width } = await page.evaluate(() => ({
@@ -72,6 +79,31 @@ export async function openTimesTables(page: Page) {
   await page.getByRole("button", { name: "Choose what to learn" }).click();
   await page.getByRole("button", { name: /^Times tables/ }).click();
   await expect(page.getByRole("heading", { name: "Times tables", exact: true })).toBeVisible();
+}
+
+/** Answer times-table questions from what is on screen until the round ends. `slipOn` gets one "added instead" answer. */
+export async function playRound(page: Page, slipOn?: string) {
+  const done = page.getByRole("button", { name: "All done" });
+  const sum = page.locator(".tt-question .tt-equation");
+  const next = page.locator(".tt-round .btn-go");
+  let slipped = false;
+  for (;;) {
+    await expect(sum.or(next)).toBeVisible();
+    if (await done.isVisible()) return;
+    if (!(await sum.isVisible())) {
+      await next.click();
+      continue;
+    }
+    const [a, b] = (await sum.innerText()).match(/\d+/g)!.map(Number);
+    const slip = !slipped && slipOn === `${a} × ${b}`;
+    for (const d of String(slip ? a + b : a * b)) await page.locator(".tt-question .key", { hasText: d }).click();
+    await page.getByRole("button", { name: "check", exact: true }).click();
+    if (slip) {
+      slipped = true;
+      await expect(page.locator(".bubble")).toContainText(`That's ${a} add ${b}.`);
+      await expect(page.getByRole("img", { name: `${a} rows of ${b}` })).toBeVisible();
+    }
+  }
 }
 
 export async function openGrownUps(page: Page) {

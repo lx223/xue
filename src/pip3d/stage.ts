@@ -1,0 +1,235 @@
+// Draws Pip into any number of canvases with one WebGL context: phones allow only a few, and each Pip on screen
+// would otherwise need its own. Each picture is drawn off screen, then copied to the canvas that wants it.
+import { Box3, DirectionalLight, HemisphereLight, PCFShadowMap, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from "three";
+import { type DecorationId, findDecoration, type Look, PLAIN } from "../core/pip/decorations";
+import type { Mood } from "../core/stages/types";
+import { buildPip, type Pip, type Pose } from "./body";
+import { buildDecoration } from "./decorations";
+
+/** The part of the scene a view shows, in Pip's units (see parts.ts). Matched by .buddy-3d in src/ui/styles.css. */
+const VIEW = { size: 3.42, centreY: 0.36 };
+const FPS = 30;
+const HOP_S = 0.45;
+const MAX_DPR = 2;
+const PICTURE_PX = 208;
+const AT_REST: Pose = { mood: "happy", talking: false, t: 0, since: Infinity, turn: 0, hop: 1 };
+
+interface Shown {
+  mood: Mood;
+  talking: boolean;
+  look: Look;
+}
+
+export interface PipView {
+  show(next: Partial<Shown>): void;
+  /** Turn Pip by hand, in radians. */
+  turnBy(angle: number): void;
+  /** Turn smoothly by this much more. */
+  spin(angle: number): void;
+  hop(): void;
+  dispose(): void;
+}
+
+interface View extends Shown {
+  canvas: HTMLCanvasElement;
+  started: number;
+  moodSince: number;
+  hopSince: number;
+  turn: number;
+  turnTo: number;
+  dirty: boolean;
+}
+
+export class Stage {
+  private scene = new Scene();
+  private camera = camera();
+  private pip: Pip;
+  private dressed?: Look;
+  private views = new Set<View>();
+  private pictures = new Map<DecorationId, HTMLCanvasElement>();
+  private frame = 0;
+  private last = 0;
+
+  /** `still`: no animation, one picture for each change. For slow devices, and people who prefer less motion. */
+  private constructor(
+    private renderer: WebGLRenderer,
+    readonly still: boolean,
+  ) {
+    renderer.setPixelRatio(1);
+    renderer.setClearColor("#000000", 0);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = PCFShadowMap;
+    renderer.autoClear = false;
+    lights(this.scene, true);
+    this.pip = buildPip();
+    this.scene.add(this.pip.root);
+    // The browser can take the context back, for example while the tab is in the background.
+    renderer.domElement.addEventListener("webglcontextrestored", () => this.redraw());
+  }
+
+  /** Null when this browser can't do WebGL: use the flat Pip. */
+  static create(calm: boolean): Stage | null {
+    const canvas = document.createElement("canvas");
+    const wants = { alpha: true, antialias: true, powerPreference: "low-power" } as const;
+    try {
+      const quick = webgl(canvas, { ...wants, failIfMajorPerformanceCaveat: true });
+      // No graphics chip: a fresh canvas is needed after a refusal, and only stills are quick enough.
+      const slow = quick ? null : document.createElement("canvas");
+      const context = quick ?? (slow && webgl(slow, wants));
+      if (!context) return null;
+      return new Stage(new WebGLRenderer({ canvas: slow ?? canvas, context, ...wants }), calm || !quick);
+    } catch (e) {
+      console.warn("3D is unavailable, so Pip is drawn flat", e);
+      return null;
+    }
+  }
+
+  view(canvas: HTMLCanvasElement, shown: Partial<Shown> = {}): PipView {
+    const now = performance.now();
+    const v: View = { mood: "happy", talking: false, look: PLAIN, ...shown, canvas, started: now, moodSince: now, hopSince: -Infinity, turn: 0, turnTo: 0, dirty: true };
+    this.views.add(v);
+    this.drawPip(v, now); // now, not on the next frame, so there's no blink as it takes the flat Pip's place
+    const resized = new ResizeObserver(() => {
+      v.dirty = true;
+      this.wake();
+    });
+    resized.observe(canvas);
+    this.wake();
+    const change = (f: () => void) => {
+      f();
+      v.dirty = true;
+      this.wake();
+    };
+    return {
+      show: (next) =>
+        change(() => {
+          if (next.mood && next.mood !== v.mood) v.moodSince = performance.now();
+          Object.assign(v, next);
+        }),
+      turnBy: (a) => change(() => (v.turn = v.turnTo = v.turn + a)),
+      spin: (a) => change(() => (v.turnTo += a)),
+      hop: () => change(() => (v.hopSince = performance.now())),
+      dispose: () => {
+        resized.disconnect();
+        this.views.delete(v);
+      },
+    };
+  }
+
+  /** A picture of one decoration for its button. Things for Pip's back are shown on Pip: alone, they are hard to make out. */
+  picture(id: DecorationId): HTMLCanvasElement {
+    const done = this.pictures.get(id);
+    if (done) return done;
+    const canvas = document.createElement("canvas");
+    this.pictures.set(id, canvas);
+    if (findDecoration(id)?.slot === "back") {
+      this.pip.dress({ ...PLAIN, worn: { back: id } });
+      this.dressed = undefined;
+      this.pip.pose({ ...AT_REST, turn: ANGLE[id] ?? 0 });
+      this.draw(this.scene, camera(3.1, new Vector3(0, 0.18, 0)), canvas, PICTURE_PX);
+      return canvas;
+    }
+    const scene = new Scene();
+    lights(scene, false);
+    const item = buildDecoration(id);
+    item.rotation.y += ANGLE[id] ?? -0.35;
+    scene.add(item);
+    const box = new Box3().setFromObject(item);
+    const size = box.getSize(new Vector3());
+    this.draw(scene, camera(Math.max(size.x, size.y) * 1.14, box.getCenter(new Vector3())), canvas, PICTURE_PX);
+    return canvas;
+  }
+
+  private redraw() {
+    for (const v of this.views) v.dirty = true;
+    this.wake();
+  }
+
+  private wake() {
+    if (!this.frame) this.frame = requestAnimationFrame(this.tick);
+  }
+
+  private tick = (now: number) => {
+    this.frame = 0;
+    if (!this.views.size) return;
+    const turning = [...this.views].some((v) => v.turn !== v.turnTo);
+    if (!this.still) this.wake();
+    // Idle breathing doesn't need every frame; turning does. The 4 ms allows for frames that come slightly early.
+    const due = now - this.last >= 1000 / FPS - 4 || turning;
+    if (!due) return this.wake();
+    const dt = Math.min(0.1, (now - this.last) / 1000);
+    this.last = now;
+    for (const v of this.views) {
+      if (this.still) v.turn = v.turnTo;
+      else {
+        v.turn += (v.turnTo - v.turn) * (1 - Math.exp(-dt * 7));
+        if (Math.abs(v.turnTo - v.turn) < 0.002) v.turn = v.turnTo = v.turnTo % (2 * Math.PI);
+      }
+      if (this.still && !v.dirty) continue;
+      this.drawPip(v, now);
+      v.dirty = false;
+    }
+  };
+
+  private drawPip(v: View, now: number) {
+    if (this.dressed !== v.look) {
+      this.pip.dress(v.look);
+      this.dressed = v.look;
+    }
+    const s = (from: number) => (now - from) / 1000;
+    this.pip.pose(
+      this.still
+        ? { ...AT_REST, mood: v.mood, turn: v.turn }
+        : { mood: v.mood, talking: v.talking, t: s(v.started), since: s(v.moodSince), turn: v.turn, hop: Math.min(1, s(v.hopSince) / HOP_S) },
+    );
+    const { canvas } = v;
+    this.draw(this.scene, this.camera, canvas, Math.round(canvas.clientWidth * Math.min(devicePixelRatio || 1, MAX_DPR)));
+  }
+
+  private draw(scene: Scene, cam: PerspectiveCamera, to: HTMLCanvasElement, size: number) {
+    if (!size) return; // hidden
+    if (to.width !== size || to.height !== size) to.width = to.height = size;
+    const gl = this.renderer;
+    // One drawing area, as big as the biggest canvas so far: resizing it for each picture would be slow.
+    if (Math.min(gl.domElement.width, gl.domElement.height) < size) gl.setSize(size, size, false);
+    const area = gl.domElement.height;
+    gl.setViewport(0, 0, size, size);
+    gl.setScissor(0, 0, size, size);
+    gl.setScissorTest(true);
+    gl.clear();
+    gl.render(scene, cam);
+    const paint = to.getContext("2d")!;
+    paint.clearRect(0, 0, size, size);
+    paint.drawImage(gl.domElement, 0, area - size, size, size, 0, 0, size, size);
+  }
+}
+
+const webgl = (canvas: HTMLCanvasElement, options: WebGLContextAttributes) => canvas.getContext("webgl2", options) as WebGL2RenderingContext | null;
+
+/** How far to turn each decoration for its picture. */
+const ANGLE: Partial<Record<DecorationId, number>> = { cape: Math.PI - 0.6, "dino-spikes": Math.PI / 2 + 0.55, "rocket-pack": 0.45, "round-glasses": -0.25, "star-glasses": -0.25, "hero-mask": -0.2, "butterfly-wings": 0.2, "space-helmet": -0.2, "pirate-hat": -0.2, "bow-tie": 0 };
+
+/** A camera that sees `size` units, from slightly above. */
+function camera(size = VIEW.size, look = new Vector3(0, VIEW.centreY, 0)) {
+  const fov = 24;
+  const away = size / 2 / Math.tan((fov / 2) * (Math.PI / 180));
+  const c = new PerspectiveCamera(fov, 1, 0.1, away * 3);
+  c.position.set(look.x, look.y + away * 0.13, look.z + away);
+  c.lookAt(look);
+  return c;
+}
+
+function lights(scene: Scene, shadows: boolean) {
+  const sky = new HemisphereLight("#ffffff", "#ffe9d2", 2.1);
+  const sun = new DirectionalLight("#fff6e8", 2.1);
+  sun.position.set(-2.2, 4.2, 4.5);
+  const rim = new DirectionalLight("#dff1ff", 0.9);
+  rim.position.set(3, 2, -3);
+  scene.add(sky, sun, rim);
+  if (!shadows) return;
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024);
+  sun.shadow.radius = 5;
+  sun.shadow.normalBias = 0.03;
+  Object.assign(sun.shadow.camera, { left: -2, right: 2, top: 2, bottom: -2, near: 1, far: 12 });
+}

@@ -12,7 +12,14 @@ import { ArrayPicture } from "./ArrayPicture";
 import { NumberSquare, SquareKey } from "./NumberSquare";
 import { TableRound } from "./TableRound";
 
-export function TablesScreen({ profile, onExit }: { profile: Profile; onExit: () => void }) {
+interface TablesProps {
+  profile: Profile;
+  /** The child earned a decoration for Pip and wants to choose it now. */
+  onDress: () => void;
+  onExit: () => void;
+}
+
+export function TablesScreen({ profile, onDress, onExit }: TablesProps) {
   const [round, setRound] = useState<{ plan: RoundPlan; id: number } | null>(null);
   const start = (plan: RoundPlan) => setRound((r) => ({ plan, id: (r?.id ?? 0) + 1 }));
 
@@ -22,6 +29,7 @@ export function TablesScreen({ profile, onExit }: { profile: Profile; onExit: ()
         key={round.id}
         plan={round.plan}
         profile={profile}
+        onDress={onDress}
         onExit={() => setRound(null)}
         onAgain={() => start(nextUp(computeFacts(services.log.all()), services.clock.now()))}
       />

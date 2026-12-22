@@ -3,6 +3,7 @@ import { Button } from "@ui-sdk/react/button";
 import { useEffect, useState } from "react";
 import { THEMES } from "../../content/themes";
 import { answerOf, factKey, factText, type Question } from "../../core/tables/facts";
+import { wardrobe } from "../../core/pip/wardrobe";
 import type { RoundPlan } from "../../core/tables/memory";
 import { type RoundResult, runTableRound, type TableReply, type TableStep } from "../../core/tables/round";
 import { makeRng } from "../../core/util/rng";
@@ -11,6 +12,7 @@ import { Keypad, pressKey } from "../../widgets/NumberPad";
 import { BuddySays } from "../SpeechBubble";
 import { StepDots } from "../StepDots";
 import { sessionSeed } from "../checks";
+import { canDressUp } from "../pip-look";
 import { type Profile, services } from "../services";
 import { stopSpeaking } from "../speech";
 import { ArrayPicture } from "./ArrayPicture";
@@ -22,7 +24,18 @@ function newRound(plan: RoundPlan, profile: Profile) {
   return { gen, first: gen.next({ type: "next" }).value as TableStep };
 }
 
-export function TableRound({ plan, profile, onExit, onAgain }: { plan: RoundPlan; profile: Profile; onExit: () => void; onAgain: () => void }) {
+interface RoundProps {
+  plan: RoundPlan;
+  profile: Profile;
+  onDress: () => void;
+  onExit: () => void;
+  onAgain: () => void;
+}
+
+const choicesNow = () => wardrobe(services.log.all()).choices;
+
+export function TableRound({ plan, profile, onDress, onExit, onAgain }: RoundProps) {
+  const [choicesBefore] = useState(choicesNow);
   const [{ gen, first }] = useState(() => newRound(plan, profile));
   const [{ step, n }, setShown] = useState({ step: first, n: 0 });
   useEffect(() => stopSpeaking, []);
@@ -87,6 +100,11 @@ export function TableRound({ plan, profile, onExit, onAgain }: { plan: RoundPlan
         <div className="screen-center celebrate" key={n}>
           <BuddySays line={step.line} mood="wow" size={170} />
           <Won result={step.result} />
+          {canDressUp() && choicesNow() > choicesBefore && (
+            <Button className="btn btn-choice" onClick={onDress}>
+              🎁 Choose something for Pip
+            </Button>
+          )}
           <div className="tt-actions">
             <NextButton onNext={onExit}>All done ✓</NextButton>
             <Button className="btn btn-soft" onClick={onAgain}>

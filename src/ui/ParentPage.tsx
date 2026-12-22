@@ -16,12 +16,14 @@ import { toast } from "@ui-sdk/react/toast";
 import { useMemo, useState } from "react";
 import type { MasteryState } from "../core/learner/mastery";
 import { parentReport } from "../core/parent/summary";
+import { PLAIN } from "../core/pip/decorations";
 import { DAY } from "../core/util/clock";
 import { THEMES } from "../content/themes";
 import { Gallery } from "../widgets/Gallery";
 import { EpisodePlayer } from "./EpisodePlayer";
 import { ProfileForm, YearSelect, yearLabel } from "./Setup";
 import { DEFAULT_YEAR } from "../core/planner/scope";
+import { setLook } from "./pip-look";
 import { type Profile, services } from "./services";
 import { TablesReport } from "./tables/TablesReport";
 
@@ -201,6 +203,7 @@ export function ParentPage({ profile, onProfile, onClose }: { profile: Profile; 
                       onClick={() => {
                         services.log.clear();
                         services.clock.offset = 0;
+                        setLook(PLAIN);
                         bump();
                         toast("Progress deleted");
                       }}

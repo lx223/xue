@@ -1,0 +1,85 @@
+import type { Page } from "@playwright/test";
+import type { TutorEventBody } from "../src/core/events/types";
+import { expect, expectFits, history, openAs, openGrownUps, openTimesTables, play, playRound, SAM, startSession, test } from "./pip";
+
+const PLACED: TutorEventBody = { type: "placement_done", year: "Y2", subjects: ["MA"], probed: 0, gaps: [] };
+const home = (page: Page) => page.getByRole("heading", { name: "Hi Sam!" });
+const dressUp = (page: Page) => page.getByRole("button", { name: /^Dress up Pip/ });
+const saved = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem("tutor.pip.v1") ?? "null") as unknown);
+
+/** Pip stays flat, with nothing to dress up, in a browser that can't draw 3D. True if this one can. */
+async function in3D(page: Page) {
+  const can = await page.evaluate(() => !!document.createElement("canvas").getContext("webgl2"));
+  if (can) await expect(page.locator(".buddy-3d")).toBeVisible();
+  else await expect(dressUp(page)).toHaveCount(0);
+  return can;
+}
+
+test("a child chooses a decoration, and Pip still has it on after a reload", async ({ page }) => {
+  await openAs(page, SAM);
+  if (!(await in3D(page))) return;
+  await page.getByRole("button", { name: "Dress up Pip, 1 to choose" }).click();
+  await expect(page.locator(".bubble")).toContainText("You can choose a new thing");
+  await expectFits(page, "dress up");
+
+  // Trying on is free; only what is kept is saved.
+  await page.getByRole("button", { name: /^Wizard hat/ }).click();
+  await expect(page.locator(".bubble")).toContainText("Wizard hat! Shall I keep it?");
+  expect(await saved(page)).toBeNull();
+  await page.getByRole("button", { name: "Keep it" }).click();
+  await expect(page.locator(".bubble")).toContainText("I love my wizard hat!");
+
+  // That was the only choice, so the next one can be tried on but not kept.
+  await page.getByRole("tab", { name: "Neck" }).click();
+  await page.getByRole("button", { name: /^Stripy scarf/ }).click();
+  await expect(page.locator(".bubble")).toContainText("Learn something new");
+  await expect(page.getByRole("button", { name: "Keep it" })).toHaveCount(0);
+
+  await page.getByRole("tab", { name: "Colour" }).click();
+  await page.getByRole("button", { name: "Purple" }).click();
+  await page.getByRole("button", { name: "Turn Pip round" }).click();
+  await page.getByRole("button", { name: "back", exact: true }).click();
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Dress up Pip", exact: true })).toBeVisible();
+  expect(await saved(page)).toEqual({ colour: "purple", worn: { hat: "wizard-hat" } });
+});
+
+test("learning a lesson earns a choice straight away", async ({ page }) => {
+  await openAs(page, SAM, [PLACED, { type: "decoration_chosen", decoration: "crown" }]);
+  if (!(await in3D(page))) return;
+  await startSession(page);
+  await play(page);
+  await expect(page.locator(".bubble")).toContainText("You learnt something new!");
+  await page.getByRole("button", { name: /^Party hat/ }).click();
+  await page.getByRole("button", { name: "Keep it" }).click();
+  await page.getByRole("button", { name: "All done" }).click();
+  await expect(home(page)).toBeVisible();
+  expect((await history(page)).filter((e) => e.type === "decoration_chosen").map((e) => e.decoration)).toEqual(["crown", "party-hat"]);
+});
+
+test("times tables earn a choice for every five facts", async ({ page }) => {
+  const learnt = (b: number): TutorEventBody => ({ type: "fact_answered", a: 2, b, form: "product", attempt: 1, correct: true, ms: 1, response: 2 * b });
+  await openAs(page, SAM, [PLACED, { type: "decoration_chosen", decoration: "crown" }, learnt(2), learnt(2), learnt(3), learnt(3)]);
+  if (!(await in3D(page))) return;
+  await openTimesTables(page);
+  await page.getByRole("button", { name: /^9 times table/ }).click();
+  await playRound(page); // three more
+  await page.getByRole("button", { name: "Choose something for Pip" }).click();
+  await expect(page.locator(".bubble")).toContainText("You learnt something new!");
+  await page.getByRole("button", { name: "back", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Times tables", exact: true })).toBeVisible();
+});
+
+test("deleting progress also undresses Pip", async ({ page }) => {
+  await openAs(page, SAM, [PLACED, { type: "decoration_chosen", decoration: "crown" }]);
+  if (!(await in3D(page))) return;
+  await dressUp(page).click();
+  await page.getByRole("button", { name: "Crown" }).click();
+  await page.getByRole("button", { name: "back", exact: true }).click();
+  expect(await saved(page)).toEqual({ colour: "teal", worn: { hat: "crown" } });
+  await openGrownUps(page);
+  await page.getByRole("tab", { name: "Settings" }).click();
+  await page.getByRole("button", { name: "Reset progress" }).click();
+  await page.getByRole("button", { name: "Delete progress" }).click();
+  expect(await saved(page)).toEqual({ colour: "teal", worn: {} });
+});

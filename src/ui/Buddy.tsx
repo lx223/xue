@@ -1,48 +1,47 @@
-// Pip: an original, simple character. Mood changes face; "talking" animates the mouth.
+// Pip, wherever Pip appears: in 3D with the child's colour and decorations, or flat until (or unless) 3D is ready.
+import { type CSSProperties, type RefObject, useLayoutEffect, useRef } from "react";
+import type { Look } from "../core/pip/decorations";
 import type { Mood } from "../core/stages/types";
-import { C } from "../visuals/palette";
+import type { PipView, Stage } from "../pip3d/stage";
+import { FlatPip } from "./FlatPip";
+import { useLook, useStage } from "./pip-look";
 
-export function Buddy({ mood = "happy", talking = false, size = 140 }: { mood?: Mood; talking?: boolean; size?: number }) {
-  const eyeY = mood === "thinking" ? 70 : 78;
-  const mouth = {
-    happy: "M 72 112 Q 100 134 128 112",
-    wave: "M 72 112 Q 100 134 128 112",
-    wow: "M 78 108 Q 100 148 122 108 Z",
-    thinking: "M 82 118 Q 100 112 118 118",
-    oops: "M 76 120 Q 88 110 100 120 Q 112 130 124 118",
-  }[mood];
+interface BuddyProps {
+  mood?: Mood;
+  talking?: boolean;
+  size?: number;
+  /** Instead of what the child has dressed Pip in. */
+  look?: Look;
+  /** To turn Pip, or make Pip hop. Empty while Pip is flat. */
+  viewRef?: RefObject<PipView | null>;
+}
+
+export function Buddy({ mood = "happy", talking = false, size = 140, look, viewRef }: BuddyProps) {
+  const stage = useStage();
+  const saved = useLook();
+  const shown = look ?? saved;
+  if (!stage) return <FlatPip mood={mood} talking={talking} size={size} colour={shown.colour} />;
+  return <Pip3D stage={stage} mood={mood} talking={talking} size={size} look={shown} viewRef={viewRef} />;
+}
+
+function Pip3D({ stage, mood, talking, size, look, viewRef }: Required<Omit<BuddyProps, "viewRef">> & Pick<BuddyProps, "viewRef"> & { stage: Stage }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const view = useRef<PipView | null>(null);
+  useLayoutEffect(() => {
+    const v = stage.view(canvas.current!, { mood, talking, look });
+    view.current = v;
+    if (viewRef) viewRef.current = v;
+    return () => {
+      v.dispose();
+      view.current = null;
+      if (viewRef) viewRef.current = null;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- how Pip looks at first; the effect below keeps it up to date
+  }, [stage, viewRef]);
+  useLayoutEffect(() => view.current?.show({ mood, talking, look }), [mood, talking, look]);
   return (
-    <svg viewBox="0 0 200 200" width={size} height={size} className={`buddy mood-${mood} ${talking ? "talking" : ""}`} aria-label="Pip">
-      <g className="buddy-body">
-        {/* ears */}
-        <ellipse cx={52} cy={40} rx={16} ry={26} fill={C.pip} transform="rotate(-20 52 40)" />
-        <ellipse cx={148} cy={40} rx={16} ry={26} fill={C.pip} transform="rotate(20 148 40)" />
-        <ellipse cx={52} cy={42} rx={7} ry={14} fill="#99f6e4" transform="rotate(-20 52 42)" />
-        <ellipse cx={148} cy={42} rx={7} ry={14} fill="#99f6e4" transform="rotate(20 148 42)" />
-        {/* body */}
-        <ellipse cx={100} cy={110} rx={76} ry={72} fill={C.pip} />
-        <ellipse cx={100} cy={128} rx={46} ry={38} fill="#ccfbf1" />
-        {/* eyes */}
-        <circle cx={74} cy={eyeY} r={17} fill="#fff" />
-        <circle cx={126} cy={eyeY} r={17} fill="#fff" />
-        <circle cx={mood === "thinking" ? 80 : 76} cy={eyeY - (mood === "thinking" ? 5 : 0)} r={8} fill={C.ink} />
-        <circle cx={mood === "thinking" ? 132 : 128} cy={eyeY - (mood === "thinking" ? 5 : 0)} r={8} fill={C.ink} />
-        <circle cx={79} cy={eyeY - 4} r={3} fill="#fff" />
-        <circle cx={131} cy={eyeY - 4} r={3} fill="#fff" />
-        {/* cheeks */}
-        <circle cx={56} cy={104} r={9} fill="#fda4af" opacity={0.7} />
-        <circle cx={144} cy={104} r={9} fill="#fda4af" opacity={0.7} />
-        {/* mouth */}
-        <path className="buddy-mouth" d={mouth} fill={mood === "wow" ? "#7f1d1d" : "none"} stroke={C.ink} strokeWidth={6} strokeLinecap="round" />
-        {/* waving arm */}
-        {mood === "wave" && <ellipse className="buddy-arm" cx={178} cy={110} rx={12} ry={24} fill={C.pipDark} />}
-        {mood === "wow" && (
-          <g fill={C.gold}>
-            <path d="M 20 40 l 5 12 l 12 5 l -12 5 l -5 12 l -5 -12 l -12 -5 l 12 -5 z" />
-            <path d="M 176 150 l 4 9 l 9 4 l -9 4 l -4 9 l -4 -9 l -9 -4 l 9 -4 z" />
-          </g>
-        )}
-      </g>
-    </svg>
+    <span className="buddy buddy-3d" role="img" aria-label="Pip" style={{ "--size": `${size}px` } as CSSProperties}>
+      <canvas ref={canvas} />
+    </span>
   );
 }
