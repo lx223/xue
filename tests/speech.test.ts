@@ -73,3 +73,60 @@ describe("speak", () => {
     expect(said).toEqual([{ text: "new", voice: "Daniel" }]);
   });
 });
+
+describe("readInTurn", () => {
+  let said: string[];
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.resetModules();
+    said = [];
+    vi.stubGlobal("SpeechSynthesisUtterance", class { onend?: () => void; constructor(public text: string) {} });
+    let end: (() => void) | undefined;
+    vi.stubGlobal("speechSynthesis", {
+      getVoices: () => [v("Daniel", "en-GB")],
+      cancel: () => end?.(),
+      speak: (u: { text: string; onend?: () => void }) => {
+        said.push(u.text);
+        end = u.onend;
+        setTimeout(() => u.onend?.(), 1000);
+      },
+    });
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+  const start = async () => {
+    const { readInTurn, speak } = await import("../src/ui/speech");
+    const stops = [readInTurn(["The fox ran.", "It hid."], () => {}), readInTurn(["fox", "dog"], () => {})]; // a passage, then its options
+    void speak("Who ran?"); // Pip's question starts after both are on screen
+    return { readInTurn, speak, stops };
+  };
+
+  it("reads the question, then the passage, then the options", async () => {
+    await start();
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(said).toEqual(["Who ran?", "The fox ran.", "It hid.", "fox", "dog"]);
+  });
+  it("falls silent when a child taps something, and starts afresh at the next question", async () => {
+    const { readInTurn, speak, stops } = await start();
+    await vi.advanceTimersByTimeAsync(1500); // in the first sentence
+    void speak("dog");
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(said).toEqual(["Who ran?", "The fox ran.", "dog"]);
+    stops.forEach((stop) => stop());
+    void speak("Where did it hide?");
+    readInTurn(["log"], () => {});
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(said.slice(3)).toEqual(["Where did it hide?", "log"]);
+  });
+  it("lets the next question's readings through when a child answers in the middle of one", async () => {
+    const { readInTurn, speak, stops } = await start();
+    await vi.advanceTimersByTimeAsync(1500);
+    stops.forEach((stop) => stop());
+    readInTurn(["log"], () => {});
+    void speak("Where did it hide?");
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(said).toEqual(["Who ran?", "The fox ran.", "Where did it hide?", "log"]);
+  });
+});

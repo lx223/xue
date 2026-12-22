@@ -8,6 +8,20 @@ export interface TextPiece {
   unit?: number; // index of the selectable unit; undefined = plain text (spaces, punctuation)
 }
 
+export interface MarkedPart {
+  text: string;
+  tone?: "a" | "b";
+}
+
+/** "un[happy]" → un, happy (tone a). "<The dog> ran" → The dog (tone b), ran. One list of parts per line ("/"). */
+export function markedLines(text: string): MarkedPart[][] {
+  return text.split(/\s*\/\s*/).map((line) =>
+    [...line.matchAll(/\[([^\]]*)\]|<([^>]*)>|[^[<]+/g)].map((m): MarkedPart =>
+      m[1] !== undefined ? { text: m[1], tone: "a" } : m[2] !== undefined ? { text: m[2], tone: "b" } : { text: m[0] },
+    ),
+  );
+}
+
 const LEAD = /^[“"‘'(\[]+/;
 const TRAIL = /[.,!?;:”"’')\]…]+$/;
 
