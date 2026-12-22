@@ -1,0 +1,373 @@
+{
+  "unit": "MA.Y4.EXT.6.k1",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y4 maths guidance (OGL): fraction foundations: fractions of shapes and fractions as numbers on a number line (review of Y3)",
+    "KP description MA.Y4.EXT.6.k1"
+  ],
+  "meta": {
+    "title": "Fractions you can see"
+  },
+  "intro": "Today: name and show fractions of shapes.",
+  "win": "You can name and show fractions, {name}!",
+  "parentTip": "cut toast into equal pieces. What fraction is each piece? What fraction have you eaten?",
+  "episode": {
+    "id": "ext6-k1-main",
+    "title": "Equal parts first",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "fraction",
+            "shape": "rect",
+            "parts": 6,
+            "shaded": 4
+          }
+        },
+        "say": "The {items} come in a tray with 6 equal parts. 4 parts are full.",
+        "seconds": 7
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "4/6"
+        },
+        "say": "The bottom number counts all the equal parts: 6. The top number counts the full ones: 4.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "fraction_wall",
+            "rows": [
+              1,
+              2,
+              4
+            ]
+          }
+        },
+        "say": "A fraction wall shows equal parts of one whole. 2 quarters are as long as 1 half.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "fraction",
+            "shape": "rect",
+            "parts": 8,
+            "shaded": 3
+          }
+        },
+        "say": "3 are shaded and 5 are not, so 3/5! What fraction is really shaded?",
+        "seconds": 7,
+        "yourTurn": {
+          "widget": {
+            "type": "exact-entry",
+            "format": "fraction",
+            "show": {
+              "kind": "fraction",
+              "shape": "rect",
+              "parts": 8,
+              "shaded": 3
+            }
+          },
+          "answer": {
+            "n": 3,
+            "d": 8
+          },
+          "diagnose": [
+            {
+              "response": {
+                "n": 3,
+                "d": 5
+              },
+              "key": "shaded_over_unshaded"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 3 out of 8 equal parts.",
+            "shaded_over_unshaded": "That's what I said! But the bottom number counts all the parts: 3/8.",
+            "other": "Count all the parts for the bottom number: 8. So 3/8."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "3/4"
+          }
+        },
+        "say": "Your turn. Shade three quarters.",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "shade-fraction",
+            "shape": "rect",
+            "parts": 8,
+            "rows": 2
+          },
+          "answer": {
+            "n": 3,
+            "d": 4
+          },
+          "react": {
+            "correct": "Yes! 6 out of 8 parts is the same as three quarters.",
+            "other": "Split the 8 parts into 4 equal groups of 2. Shade 3 groups: 6 parts."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "ext6-k1-reteach",
+    "title": "Count, then count again",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "shaded parts",
+                "3"
+              ],
+              [
+                "all the parts",
+                "8"
+              ]
+            ],
+            "header": [
+              "Count",
+              "Number"
+            ]
+          }
+        },
+        "say": "Count the shaded parts. Then count all of them.",
+        "seconds": 5
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "shaded over all"
+        },
+        "say": "Three over eight: 3/8.",
+        "seconds": 5
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "d": {
+            "int": [
+              3,
+              10
+            ]
+          },
+          "n": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "sh": {
+            "choose": [
+              "rect",
+              "circle"
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "d": {
+              "int": [
+                3,
+                6
+              ]
+            }
+          },
+          "3": {
+            "d": {
+              "choose": [
+                7,
+                9,
+                11,
+                12
+              ]
+            },
+            "n": {
+              "int": [
+                2,
+                11
+              ]
+            }
+          }
+        },
+        "where": [
+          "n < d"
+        ],
+        "rep": "fraction-shape",
+        "prompt": "What fraction is shaded?",
+        "widget": {
+          "type": "exact-entry",
+          "format": "fraction",
+          "show": {
+            "kind": "fraction",
+            "shape": "{sh}",
+            "parts": "{d}",
+            "shaded": "{n}"
+          }
+        },
+        "answer": "frac(n, d)",
+        "answerText": "{n}/{d}",
+        "explain": "{n} of the {d} equal parts are shaded, so it is {n}/{d}.",
+        "misconceptions": [
+          {
+            "id": "shaded_over_unshaded",
+            "when": "response == frac(n, d - n) && 2 * n != d",
+            "example": "2 * n == d || d - n < 2 ? answer : frac(n, d - n)"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "DS": "['', 'whole', 'half', 'third', 'quarter', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth']",
+          "d": {
+            "int": [
+              2,
+              6
+            ]
+          },
+          "n": {
+            "int": [
+              1,
+              5
+            ]
+          },
+          "k": 1,
+          "r": 1
+        },
+        "bands": {
+          "2": {
+            "k": {
+              "choose": [
+                1,
+                2
+              ]
+            },
+            "r": "k"
+          },
+          "3": {
+            "k": {
+              "choose": [
+                2,
+                3
+              ]
+            },
+            "r": "k"
+          }
+        },
+        "where": [
+          "n < d"
+        ],
+        "rep": "fraction-shape",
+        "prompt": "Shade {n}/{d} of the shape.",
+        "say": "Shade {(words(n) + ' ' + (n == 1 ? (d == 100 ? 'hundredth' : at(DS, d)) : (d == 2 ? 'halves' : (d == 100 ? 'hundredth' : at(DS, d)) + 's')))} of the shape.",
+        "widget": {
+          "type": "shade-fraction",
+          "shape": "rect",
+          "parts": "{d * k}",
+          "rows": "{r}"
+        },
+        "answer": "frac(n, d)",
+        "answerText": "{n * k} of the {d * k} parts",
+        "explain": "There are {d * k} parts. {k == 1 ? 'Shade ' + n + ' of them' : 'Each ' + at(DS, d) + ' is ' + k + ' parts, so shade ' + n * k}."
+      }
+    },
+    {
+      "generator": "template",
+      "band": 2,
+      "params": {
+        "vars": {
+          "DS": "['', 'whole', 'half', 'third', 'quarter', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth']",
+          "d": {
+            "int": [
+              2,
+              5
+            ]
+          },
+          "n": {
+            "int": [
+              1,
+              4
+            ]
+          },
+          "k": {
+            "int": [
+              2,
+              3
+            ]
+          }
+        },
+        "where": [
+          "n < d",
+          "d * k <= 12"
+        ],
+        "rep": "fraction-wall",
+        "prompt": "{n}/{d} is the same length as how many {at(['', '', 'halves', 'thirds', 'quarters', 'fifths', 'sixths', '', 'eighths', 'ninths', 'tenths', '', 'twelfths'], d * k)}?",
+        "say": "Look at the wall. How many {at(['', '', 'halves', 'thirds', 'quarters', 'fifths', 'sixths', '', 'eighths', 'ninths', 'tenths', '', 'twelfths'], d * k)} are the same length as {(words(n) + ' ' + (n == 1 ? (d == 100 ? 'hundredth' : at(DS, d)) : (d == 2 ? 'halves' : (d == 100 ? 'hundredth' : at(DS, d)) + 's')))}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "fraction_wall",
+            "rows": [
+              "{d}",
+              "{d * k}"
+            ],
+            "shaded": [
+              "{n}",
+              0
+            ]
+          }
+        },
+        "answer": "n * k",
+        "explain": "Each {at(DS, d)} is as long as {k} {at(DS, d * k)}s. {n} × {k} = {n * k}.",
+        "misconceptions": [
+          {
+            "id": "top_unchanged",
+            "when": "response == (n) && (abs(num(n) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(n) - num(answer)) != 1) ? answer : (n)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "shaded_over_unshaded",
+      "description": "Compares shaded parts with unshaded parts instead of with all the parts (3 shaded, 5 not → 3/5)",
+      "reaction": "The bottom number counts all the parts. It is {answer}.",
+      "hint": "How many equal parts are there altogether?"
+    },
+    {
+      "id": "top_unchanged",
+      "description": "Keeps the same top number when the parts get smaller",
+      "reaction": "The parts are smaller, so you need more of them: {answer}.",
+      "hint": "How many small parts fit in one big part?"
+    }
+  ]
+}

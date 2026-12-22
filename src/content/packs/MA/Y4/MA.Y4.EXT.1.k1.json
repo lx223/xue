@@ -1,0 +1,424 @@
+{
+  "unit": "MA.Y4.EXT.1.k1",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y4 maths guidance (OGL): logic puzzles: ordering clues, age puzzles and finding numbers from combined clues (extension, no Y4 statement)",
+    "KP description MA.Y4.EXT.1.k1"
+  ],
+  "meta": {
+    "title": "Clue by clue"
+  },
+  "intro": "Today: use clues to put people in order.",
+  "win": "You can solve an order puzzle, {name}!",
+  "parentTip": "line up three toys and hide them. Give clues such as 'the bear is left of the car'.",
+  "episode": {
+    "id": "ext1-k1-main",
+    "title": "One clue at a time",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "passage",
+            "text": "Ruby is taller than Kofi. Kofi is taller than Mei."
+          }
+        },
+        "say": "Three friends queue for {setting}. Who is the tallest? Let's use the clues.",
+        "seconds": 6
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "Ruby > Kofi"
+        },
+        "say": "The first clue: Ruby is taller than Kofi. So write Ruby first.",
+        "seconds": 6
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "Ruby > Kofi > Mei"
+        },
+        "say": "Kofi is taller than Mei. So Mei goes last. Now the order is clear.",
+        "seconds": 7
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "passage",
+            "text": "Ana is older than Rhys. Isla is older than Ana."
+          }
+        },
+        "say": "Ana is named first, so Ana is the oldest! Who is really the oldest?",
+        "seconds": 7,
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "passage",
+              "text": "Ana is older than Rhys. Isla is older than Ana."
+            },
+            "options": [
+              {
+                "label": "Ana",
+                "value": "Ana"
+              },
+              {
+                "label": "Rhys",
+                "value": "Rhys"
+              },
+              {
+                "label": "Isla",
+                "value": "Isla"
+              }
+            ]
+          },
+          "answer": "Isla",
+          "diagnose": [
+            {
+              "response": "Ana",
+              "key": "order_of_mention"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Isla is older than Ana, and Ana is older than Rhys.",
+            "order_of_mention": "That's what I said! But the second clue says Isla is older than Ana.",
+            "other": "Isla is older than Ana. Ana is older than Rhys. So Isla is the oldest."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "passage",
+            "text": "Noah came after Grace. Grace came after Harry."
+          }
+        },
+        "say": "Your turn. Put them in order. Who finished first?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "drag-order",
+            "show": {
+              "kind": "passage",
+              "text": "Noah came after Grace. Grace came after Harry."
+            },
+            "items": [
+              {
+                "label": "Noah",
+                "value": "Noah"
+              },
+              {
+                "label": "Grace",
+                "value": "Grace"
+              },
+              {
+                "label": "Harry",
+                "value": "Harry"
+              }
+            ],
+            "ends": [
+              "first",
+              "last"
+            ]
+          },
+          "answer": [
+            "Harry",
+            "Grace",
+            "Noah"
+          ],
+          "diagnose": [
+            {
+              "response": [
+                "Noah",
+                "Grace",
+                "Harry"
+              ],
+              "key": "order_of_mention"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Harry, then Grace, then Noah.",
+            "order_of_mention": "That's the order of the names in the clue. After means later: Harry, Grace, Noah.",
+            "other": "Grace came after Harry, and Noah came after Grace. So Harry, Grace, Noah."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "ext1-k1-reteach",
+    "title": "Draw a line",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 3,
+            "step": 1,
+            "labelEvery": 1,
+            "marks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        "say": "Draw a line for the order. Put each name on it, one clue at a time.",
+        "seconds": 8
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "Check every clue"
+        },
+        "say": "When you finish, read each clue again. Does your order fit all of them?",
+        "seconds": 7
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "CAST": "['Amara', 'Kwame', 'Mei', 'Jun', 'Oliwia', 'Tomasz', 'Siobhan', 'Ciaran', 'Priya', 'Arjun', 'Zainab', 'Yusuf', 'Chloe', 'Harry', 'Ruby', 'Alfie', 'Isla', 'Noah', 'Grace', 'Kofi', 'Ana', 'Mateo', 'Ffion', 'Rhys']",
+          "who": {
+            "int": [
+              0,
+              23
+            ]
+          },
+          "nm": "at(CAST, who)",
+          "i2": {
+            "int": [
+              1,
+              8
+            ]
+          },
+          "i3": {
+            "int": [
+              9,
+              20
+            ]
+          },
+          "x": "at(CAST, who)",
+          "y": "at(CAST, (who + i2) % 24)",
+          "z": "at(CAST, (who + i3) % 24)",
+          "k": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "W": "at(['taller', 'older', 'faster'], k)",
+          "L": "at(['shorter', 'younger', 'slower'], k)",
+          "p": {
+            "int": [
+              0,
+              3
+            ]
+          },
+          "TX": "at([x + ' is ' + W + ' than ' + y + '. ' + y + ' is ' + W + ' than ' + z + '.', y + ' is ' + W + ' than ' + z + '. ' + x + ' is ' + W + ' than ' + y + '.', z + ' is ' + L + ' than ' + y + '. ' + y + ' is ' + L + ' than ' + x + '.', y + ' is ' + L + ' than ' + x + '. ' + z + ' is ' + L + ' than ' + y + '.'], p)",
+          "N": "at([[x, y, z], [y, z, x], [z, y, x], [y, x, z]], p)"
+        },
+        "bands": {
+          "1": {
+            "p": {
+              "choose": [
+                0,
+                1
+              ]
+            }
+          },
+          "2": {
+            "p": {
+              "int": [
+                0,
+                2
+              ]
+            }
+          },
+          "3": {
+            "p": {
+              "choose": [
+                1,
+                2,
+                3
+              ]
+            }
+          }
+        },
+        "rep": "text-passage",
+        "prompt": "Put them in order, {at(['tallest', 'oldest', 'fastest'], k)} first.",
+        "say": "{TX} Put them in order, {at(['tallest', 'oldest', 'fastest'], k)} first.",
+        "widget": {
+          "type": "drag-order",
+          "show": {
+            "kind": "passage",
+            "text": "{TX}"
+          },
+          "items": "{[at(N, 0), at(N, 1), at(N, 2)]}",
+          "ends": [
+            "{at(['tallest', 'oldest', 'fastest'], k)}",
+            "{at(['shortest', 'youngest', 'slowest'], k)}"
+          ]
+        },
+        "answer": "[x, y, z]",
+        "answerText": "{x}, {y}, {z}",
+        "explain": "{x} comes before {y}, and {y} comes before {z}.",
+        "band3Trap": {
+          "reason": "the clues name people in a different order from the answer",
+          "when": "p > 0"
+        },
+        "misconceptions": [
+          {
+            "id": "order_of_mention",
+            "when": "response == N && N != answer",
+            "example": "N"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "band": 1,
+      "params": {
+        "vars": {
+          "CAST": "['Amara', 'Kwame', 'Mei', 'Jun', 'Oliwia', 'Tomasz', 'Siobhan', 'Ciaran', 'Priya', 'Arjun', 'Zainab', 'Yusuf', 'Chloe', 'Harry', 'Ruby', 'Alfie', 'Isla', 'Noah', 'Grace', 'Kofi', 'Ana', 'Mateo', 'Ffion', 'Rhys']",
+          "who": {
+            "int": [
+              0,
+              23
+            ]
+          },
+          "nm": "at(CAST, who)",
+          "i2": {
+            "int": [
+              1,
+              8
+            ]
+          },
+          "i3": {
+            "int": [
+              9,
+              20
+            ]
+          },
+          "x": "at(CAST, who)",
+          "y": "at(CAST, (who + i2) % 24)",
+          "z": "at(CAST, (who + i3) % 24)",
+          "q": {
+            "int": [
+              0,
+              1
+            ]
+          }
+        },
+        "rep": "symbols",
+        "prompt": "{x} > {y} and {y} > {z}. Who is {q == 0 ? 'smallest' : 'biggest'}?",
+        "say": "{x} is bigger than {y}, and {y} is bigger than {z}. Who is {q == 0 ? 'smallest' : 'biggest'}?",
+        "widget": {
+          "type": "single-choice",
+          "options": "{[x, y, z]}"
+        },
+        "answer": "q == 0 ? z : x",
+        "explain": "{x} is bigger than {y}, and {y} is bigger than {z}. So {answer} is {q == 0 ? 'smallest' : 'biggest'}.",
+        "misconceptions": [
+          {
+            "id": "other_end",
+            "when": "response == (q == 0 ? x : z) && (abs(num(q == 0 ? x : z) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(q == 0 ? x : z) - num(answer)) != 1) ? answer : (q == 0 ? x : z)"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "band": 3,
+      "params": {
+        "vars": {
+          "CAST": "['Amara', 'Kwame', 'Mei', 'Jun', 'Oliwia', 'Tomasz', 'Siobhan', 'Ciaran', 'Priya', 'Arjun', 'Zainab', 'Yusuf', 'Chloe', 'Harry', 'Ruby', 'Alfie', 'Isla', 'Noah', 'Grace', 'Kofi', 'Ana', 'Mateo', 'Ffion', 'Rhys']",
+          "who": {
+            "int": [
+              0,
+              23
+            ]
+          },
+          "nm": "at(CAST, who)",
+          "i2": {
+            "int": [
+              1,
+              8
+            ]
+          },
+          "i3": {
+            "int": [
+              9,
+              20
+            ]
+          },
+          "x": "at(CAST, who)",
+          "y": "at(CAST, (who + i2) % 24)",
+          "z": "at(CAST, (who + i3) % 24)",
+          "a": {
+            "int": [
+              2,
+              20
+            ]
+          },
+          "b": {
+            "int": [
+              2,
+              20
+            ]
+          }
+        },
+        "where": [
+          "a != b"
+        ],
+        "rep": "text-passage",
+        "prompt": "{x} has {a} more than {y}. {z} has {b} more than {y}. Put them in order, most first.",
+        "widget": {
+          "type": "drag-order",
+          "items": "{[x, y, z]}",
+          "ends": [
+            "most",
+            "least"
+          ]
+        },
+        "answer": "a > b ? [x, z, y] : [z, x, y]",
+        "answerText": "{join(answer, ', ')}",
+        "explain": "Both have more than {y}, so {y} is last. {max(a, b)} more beats {min(a, b)} more.",
+        "misconceptions": [
+          {
+            "id": "order_of_mention",
+            "when": "response == [x, y, z]",
+            "example": "[x, y, z]"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "order_of_mention",
+      "description": "Puts people in the order the clue names them, without using the words",
+      "reaction": "That's the order of the names in the clue. Read what each clue says.",
+      "hint": "Which clue tells you who comes first?"
+    },
+    {
+      "id": "other_end",
+      "description": "Gives the item at the wrong end of the order",
+      "reaction": "That's the other end of the order. It is {answer}.",
+      "hint": "Does the question want the biggest or the smallest?"
+    }
+  ]
+}
