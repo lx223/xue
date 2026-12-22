@@ -5,13 +5,9 @@ import type { Curriculum, UnitId } from "../core/curriculum/types";
 import { LocalStorageEventLog } from "../core/events/store";
 import { rulesPicker } from "../core/planner/picker";
 import { DEFAULT_YEAR, type LearnerScope } from "../core/planner/scope";
-import type { Reward, SessionDeps } from "../core/session/session";
+import type { Reward } from "../core/session/session";
 import { OffsetClock } from "../core/util/clock";
-import { makeRng } from "../core/util/rng";
-import { canRender } from "../widgets/registry";
-import { THEMES } from "../content";
-import { sessionSeed } from "./checks";
-import { loadCatalog, type LoadReport } from "../catalog";
+import type { LoadReport } from "../catalog";
 import { ALIASES } from "../curriculum";
 
 export interface Profile {
@@ -47,6 +43,8 @@ export const services = (g.__pipServices ??= fresh());
 
 /** Load the curriculum and packs for the profile's subjects (lazy per subject) into `services`. */
 export async function loadServices(p: Profile | null): Promise<void> {
+  // Imported here, not at the top: the catalog pulls in every scene and generator, which the home screen doesn't need.
+  const { loadCatalog } = await import("../catalog");
   const cat = await loadCatalog(subjectsFor(p));
   services.curriculum = cat.curriculum;
   services.packs = cat.packs;
@@ -68,15 +66,4 @@ export function saveProfile(p: Profile) {
   } catch {
     /* ignore */
   }
-}
-
-export function sessionDeps(p: Profile): SessionDeps {
-  return {
-    ...services,
-    rng: makeRng(sessionSeed()),
-    child: { name: p.name, theme: THEMES[p.theme] },
-    reward: p.reward,
-    canRender,
-    scope: scopeFor(p),
-  };
 }

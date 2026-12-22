@@ -1,7 +1,7 @@
 // The app's content catalog: curriculum (knowledge-point map, loaded per subject) + validated packs + a load report.
 // Engine code takes these as plain data; this is the one place that wires the discovered registries together.
 import { CURRICULUM_FILES, loadCurriculum } from "./curriculum";
-import { PACK_FILES } from "./content";
+import { loadPackFiles } from "./content";
 import { findUnit, validateCurriculum } from "./core/curriculum/graph";
 import { parseId } from "./core/curriculum/ids";
 import type { Curriculum, UnitId } from "./core/curriculum/types";
@@ -93,8 +93,8 @@ export function loadCatalog(subjects: string[] = ["MA"], samples = 0, check: Che
   let p = cache.get(key);
   if (!p) {
     p = (async () => {
-      const load = await loadCurriculum(subjects);
-      const built = buildCatalog(PACK_FILES, load.curriculum, samples, subjects, check);
+      const [load, packFiles] = await Promise.all([loadCurriculum(subjects), loadPackFiles()]);
+      const built = buildCatalog(packFiles, load.curriculum, samples, subjects, check);
       const report: LoadReport = {
         subjects,
         curriculumFiles: load.files,

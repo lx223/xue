@@ -1,19 +1,26 @@
 import { Button } from "@ui-sdk/react/button";
 import { Toast, ToastClose, ToastDescription, ToastRegion, ToastTitle } from "@ui-sdk/react/toast";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import type { SessionSummary } from "../core/session/session";
+import { Buddy } from "./Buddy";
 import { Home } from "./Home";
-import { ParentPage } from "./ParentPage";
-import { SessionScreen } from "./SessionScreen";
 import { Setup } from "./Setup";
 import { loadProfile, loadServices, type Profile, saveProfile, services, subjectsFor } from "./services";
+
+// Downloaded after the home screen is showing, so a phone gets something to look at first.
+const importSession = () => import("./SessionScreen");
+const importParent = () => import("./ParentPage");
+const SessionScreen = lazy(() => importSession().then((m) => ({ default: m.SessionScreen })));
+const ParentPage = lazy(() => importParent().then((m) => ({ default: m.ParentPage })));
 
 type Screen = "home" | "session" | "parent";
 
 export function App() {
   return (
     <>
-      <Screens />
+      <Suspense fallback={<Loading />}>
+        <Screens />
+      </Suspense>
       <ToastRegion className="gu-toasts">
         {() => (
           <Toast className="gu-toast">
@@ -35,16 +42,17 @@ function Screens() {
   const [loadFailed, setLoadFailed] = useState(false);
   const subjects = subjectsFor(profile).join(",");
 
-  // Curriculum + packs load lazily per subject; reload when the Grown-ups subject toggle changes.
+  // Curriculum + packs load lazily per subject, behind the setup and home screens; reload when the Grown-ups subject toggle changes.
+  const failed = (e: unknown) => {
+    console.error("Could not load lessons", e);
+    setLoadFailed(true);
+  };
   useEffect(() => {
     let live = true;
     setLoadFailed(false);
-    loadServices(profile).then(
+    Promise.all([loadServices(profile), importSession()]).then(
       () => live && setLoaded(subjects),
-      (e: unknown) => {
-        console.error("Could not load lessons", e);
-        if (live) setLoadFailed(true);
-      },
+      (e: unknown) => live && failed(e),
     );
     return () => {
       live = false;
@@ -59,7 +67,15 @@ function Screens() {
 
   if (!profile) return <Setup onDone={updateProfile} />;
   if (loadFailed) return <LoadFailed />;
-  if (loaded !== subjects) return <div className="screen-center loading">Loading…</div>;
+  if (screen === "home")
+    return (
+      <Home
+        name={profile.name}
+        onStart={() => setScreen("session")}
+        onGrownUps={() => void importParent().then(() => setScreen("parent"), failed)}
+      />
+    );
+  if (loaded !== subjects) return <Loading />;
 
   if (screen === "session")
     return (
@@ -72,9 +88,17 @@ function Screens() {
       />
     );
 
-  if (screen === "parent") return <ParentPage profile={profile} onProfile={updateProfile} onClose={() => setScreen("home")} />;
+  return <ParentPage profile={profile} onProfile={updateProfile} onClose={() => setScreen("home")} />;
+}
 
-  return <Home name={profile.name} onStart={() => setScreen("session")} onGrownUps={() => setScreen("parent")} />;
+/** Shown when a child taps Start before the lessons have finished downloading. */
+function Loading() {
+  return (
+    <div className="home loading" role="status">
+      <Buddy mood="thinking" size={180} />
+      <p className="prompt">Getting your lessons ready…</p>
+    </div>
+  );
 }
 
 /** Lessons didn't download (offline, or the site was updated while open). Browsers remember a failed import, so reload the page. */

@@ -56,7 +56,7 @@ export const history = (page: Page) =>
 
 export async function startSession(page: Page) {
   await page.getByRole("button", { name: "Let's learn!" }).click();
-  await expect(page.locator(".session")).toBeVisible();
+  await expect(page.locator(".session")).toBeVisible({ timeout: 30_000 }); // the lessons may still be downloading
 }
 
 export async function openGrownUps(page: Page) {

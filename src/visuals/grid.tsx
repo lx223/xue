@@ -2,6 +2,7 @@
 // polygons; with `onPick` it becomes the input surface for plot-point, graph-draw and shape-draw.
 import { useId, useRef } from "react";
 import type { GridSpec } from "../core/content/types";
+import { svgPoint } from "./layout";
 import { C } from "./palette";
 import { compileFn, samplePieces, strips } from "./plot";
 
@@ -54,20 +55,22 @@ function extendLine(g: GridSpec, a: { x: number; y: number }, b: { x: number; y:
 export function GridSVG({
   grid: g,
   onPick,
+  onAim,
   cursor,
   children,
   label,
 }: {
   grid: GridSpec;
-  /** Pointer position in grid units (unsnapped) when the child taps. */
+  /** Pointer position in grid units (unsnapped) when the child lifts their finger. */
   onPick?: (p: { x: number; y: number }) => void;
+  /** Position while the finger is down (undefined when it lifts), so a child can slide to the right spot first. */
+  onAim?: (p: { x: number; y: number } | undefined) => void;
   cursor?: { x: number; y: number };
   children?: (geo: GridGeo) => React.ReactNode;
   label?: string;
 }) {
   const geo = gridGeo(g);
   const { W, H, X, Y } = geo;
-  const ref = useRef<SVGSVGElement>(null);
   const step = g.step ?? 1;
   const [x0, x1] = [Math.min(...g.x), Math.max(...g.x)];
   const [y0, y1] = [Math.min(...g.y), Math.max(...g.y)];
@@ -85,23 +88,44 @@ export function GridSVG({
   const ax = x0 <= 0 && x1 >= 0 ? 0 : x0;
   const ay = y0 <= 0 && y1 >= 0 ? 0 : y0;
   const isLabel = (v: number, every = labelEvery) => Math.abs(v / every - Math.round(v / every)) < 1e-6;
-  const pick = (e: React.PointerEvent<SVGSVGElement>) => {
-    if (!onPick || !ref.current) return;
-    const ctm = ref.current.getScreenCTM();
-    if (!ctm) return;
-    const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(ctm.inverse());
-    onPick(geo.invert(pt.x, pt.y));
+  const aiming = useRef<number | undefined>(undefined); // the pointer that is down; a second finger is ignored
+  const at = (e: React.PointerEvent<SVGSVGElement>) => {
+    const p = svgPoint(e.currentTarget, e);
+    return geo.invert(p.x, p.y);
   };
+  const input: React.SVGProps<SVGSVGElement> = onPick
+    ? {
+        style: { cursor: "crosshair", touchAction: "none" },
+        onPointerDown: (e) => {
+          if (aiming.current !== undefined || e.button !== 0) return;
+          aiming.current = e.pointerId;
+          e.currentTarget.setPointerCapture(e.pointerId);
+          onAim?.(at(e));
+        },
+        onPointerMove: (e) => {
+          if (e.pointerId === aiming.current) onAim?.(at(e));
+        },
+        onPointerUp: (e) => {
+          if (e.pointerId !== aiming.current) return;
+          aiming.current = undefined;
+          onAim?.(undefined);
+          onPick(at(e));
+        },
+        onPointerCancel: (e) => {
+          if (e.pointerId !== aiming.current) return;
+          aiming.current = undefined;
+          onAim?.(undefined);
+        },
+      }
+    : {};
   return (
     <svg
-      ref={ref}
       viewBox={`0 0 ${W} ${H}`}
       width="100%"
       height="100%"
       role={onPick ? "application" : "img"}
       aria-label={label ?? (axes ? `coordinate grid, x from ${x0} to ${x1}, y from ${y0} to ${y1}` : "grid")}
-      onPointerDown={pick}
-      style={onPick ? { cursor: "crosshair", touchAction: "none" } : undefined}
+      {...input}
     >
       <rect x={0} y={0} width={W} height={H} fill="#fff" />
       {g.dots

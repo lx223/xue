@@ -3,6 +3,7 @@ import { expect, test } from "./pip";
 test("every widget in the gallery draws", async ({ page }) => {
   await page.goto("./?gallery&mute=1");
   const demos = page.getByLabel("widgets").getByRole("listitem").getByRole("button");
+  await expect(demos.first()).toBeVisible();
   const count = await demos.count();
   expect(count).toBeGreaterThan(30);
   for (let i = 0; i < count; i++) {

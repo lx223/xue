@@ -13,17 +13,19 @@ import { useEffect, useRef, useState } from "react";
 import type { Answer } from "../core/content/types";
 import { runSession, type SessionSummary } from "../core/session/session";
 import type { Step, StepResponse } from "../core/stages/types";
-import { THEMES } from "../content";
+import { THEMES } from "../content/themes";
 import { levelForUnit, Widget } from "../widgets/Widget";
 import { Buddy } from "./Buddy";
 import { EpisodePlayer } from "./EpisodePlayer";
 import { BuddySays } from "./SpeechBubble";
 import { StepDots } from "./StepDots";
 import { UI_CHECKS } from "./checks";
-import { type Profile, sessionDeps } from "./services";
+import type { Profile } from "./services";
+import { sessionDeps } from "./session-deps";
 import { stopSpeaking } from "./speech";
 
 const STAGE_LABEL: Record<string, string> = {
+  placement: "Warm-up",
   check: "Warm-up",
   practise: "Practice",
   quiz: "Show me!",

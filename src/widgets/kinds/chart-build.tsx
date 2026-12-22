@@ -44,7 +44,7 @@ export const widget = defineWidget("chart-build", ({ spec, onAnswer }) => {
               return (
                 <g key={i}>
                   {marks}
-                  <rect x={x(i)} y={Y(axis.max)} width={band} height={base - Y(axis.max)} fill="transparent" style={{ cursor: "pointer", touchAction: "none" }} onPointerDown={pick} />
+                  <rect x={x(i)} y={Y(axis.max)} width={band} height={base - Y(axis.max)} fill="transparent" style={{ cursor: "pointer", touchAction: "none" }} onPointerDown={pick} onPointerMove={(e) => e.buttons === 1 && pick(e)} />
                 </g>
               );
             })
