@@ -60,6 +60,7 @@ function toCard(c: BankCard): Card & ChoiceOption {
 
 export const listWords = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
 const capital = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+const noStop = (t: string) => t.replace(/\.$/, ""); // a sentence inside a longer one
 const endStop = (t: string) => (/[.!?]$/.test(t) ? t : `${t}.`);
 
 /** Rows a band may use: its own, and those with no band. */
@@ -169,7 +170,7 @@ function buildQuestion(q: BankQuestion, p: QuestionBankParams, i: GeneratorInput
   if (q.order) {
     const cards = q.order.map(toCard);
     const items = shuffleAway(cards, i.rng);
-    return { widget: { type: "drag-order", ...show, items, ...(q.ends ? { ends: q.ends } : {}) } as WidgetSpec, answer: cards.map((c) => c.value), text: q.order.map(nameOf).join(", then ") };
+    return { widget: { type: "drag-order", ...show, items, ...(q.ends ? { ends: q.ends } : {}) } as WidgetSpec, answer: cards.map((c) => c.value), text: q.order.map((c) => noStop(nameOf(c))).join(", then ") };
   }
   if (q.options) {
     const many = Array.isArray(q.answer);
@@ -259,7 +260,7 @@ const grouped = (buckets: BankCard[], cards: SortCard[]) =>
   buckets
     .map((b) => ({ b, xs: cards.filter((c) => c.bucket === valueOf(b)).map(nameOf) }))
     .filter((g) => g.xs.length)
-    .map((g) => `${capital(nameOf(g.b))}: ${listWords(g.xs)}`)
+    .map((g) => `${capital(nameOf(g.b))}: ${listWords(g.xs.map(noStop))}`)
     .join(". ");
 
 function sortBank(i: GeneratorInput): Item {

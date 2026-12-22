@@ -41,9 +41,12 @@ export function choicesOf(w: WidgetSpec): Opt[] | undefined {
 export function plainNumber(label: string): number | undefined {
   return /^\s*-?[\d,]*\.?\d+\s*$/.test(label) ? toNumber(label) : undefined;
 }
-const text = (o: Opt) => (o.label ?? o.value).toLowerCase().replace(/\s+/g, " ").trim();
-const same = (a: Opt, b: Opt) => {
-  if (text(a) === text(b) && !a.visual && !b.visual) return true;
+const text = (o: Opt, cased = false) => {
+  const t = (o.label ?? o.value).replace(/\s+/g, " ").trim();
+  return cased ? t : t.toLowerCase();
+};
+const same = (a: Opt, b: Opt, cased: boolean) => {
+  if (text(a, cased) === text(b, cased) && !a.visual && !b.visual) return true;
   const x = plainNumber(a.label ?? a.value);
   const y = plainNumber(b.label ?? b.value);
   return x !== undefined && y !== undefined && x === y && !a.visual && !b.visual;
@@ -55,15 +58,16 @@ export function answerSetIssues(item: Item, isRight?: string): string[] {
   const opts = choicesOf(item.widget);
   if (!opts?.length) return [];
   const out: string[] = [];
+  const cased = item.unit.startsWith("EN."); // in English "We had fun." and "we had fun." can be the whole question
   const right = new Set(answers(item.answer));
   const correct = opts.filter((o) => right.has(o.value));
   const wrong = opts.filter((o) => !right.has(o.value));
   for (const w of wrong) {
-    const twin = correct.find((c) => same(c, w));
+    const twin = correct.find((c) => same(c, w, cased));
     if (twin) out.push(`option "${w.label ?? w.value}" is the same as the answer "${twin.label ?? twin.value}"`);
   }
   for (let i = 0; i < wrong.length; i++)
-    for (let j = i + 1; j < wrong.length; j++) if (same(wrong[i], wrong[j])) out.push(`options "${wrong[i].label ?? wrong[i].value}" and "${wrong[j].label ?? wrong[j].value}" are the same`);
+    for (let j = i + 1; j < wrong.length; j++) if (same(wrong[i], wrong[j], cased)) out.push(`options "${wrong[i].label ?? wrong[i].value}" and "${wrong[j].label ?? wrong[j].value}" are the same`);
   if (item.optionsAuthored !== undefined && item.optionsAuthored > opts.length)
     out.push(`options collapse to ${opts.length} of ${item.optionsAuthored} (a distractor equals another option or the answer)`);
   if (isRight) {

@@ -28,7 +28,7 @@ import { Widget } from "../src/widgets/Widget";
 import { demoItem } from "../src/widgets/Gallery";
 import { ALL_DEMOS, FEATURE_DEMOS } from "../src/widgets/gallery-demos";
 
-const item = (widget: object, answer: unknown, extra: Partial<Item> = {}) => ({ prompt: "Q", say: "Q", widget, answer, ...extra }) as unknown as Item;
+const item = (widget: object, answer: unknown, extra: Partial<Item> = {}) => ({ unit: "MA.Y4.F.1.k1", prompt: "Q", say: "Q", widget, answer, ...extra }) as unknown as Item;
 const opts = (...labels: string[]) => labels.map((l) => ({ label: l, value: l }));
 const render = (spec: object) => renderToStaticMarkup(h(Widget, { spec: spec as WidgetSpec, onAnswer: () => {}, onSkip: () => {} }));
 const show = (v: object) => renderToStaticMarkup(h(ShowContent, { visual: v as Visual, t: 1 }));
@@ -42,6 +42,10 @@ describe("answer sets", () => {
     // forms are the point: 5 vs 5p, 1/2 vs 2/4 are not "the same"
     expect(answerSetIssues(item({ type: "single-choice", options: opts("5p", "5", "£5") }, "5p"))).toEqual([]);
     expect(answerSetIssues(item({ type: "single-choice", options: opts("1/2", "2/4", "1/4") }, "1/2"))).toEqual([]);
+    // a capital letter can be the point of an English question, but not of a maths one
+    const capital = { type: "single-choice", options: opts("We had fun.", "we had fun.") };
+    expect(answerSetIssues(item(capital, "We had fun.", { unit: "EN.Y1.GRM.3.k3" }))).toEqual([]);
+    expect(answerSetIssues(item(capital, "We had fun.")).join()).toMatch(/same as the answer/);
     expect(plainNumber("1,000")).toBe(1000);
     expect(plainNumber("5p")).toBeUndefined();
   });
