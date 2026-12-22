@@ -110,6 +110,35 @@ jobs:
           name: playwright-report-${{ matrix.project }}
           path: playwright-report
 
+  # The same tests on a Mac and on Windows. Safari's engine is closest to the real thing on a Mac, above all for sound.
+  e2e-desktop:
+    name: E2E (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: safari on Mac, os: macos-latest, project: safari, browser: webkit }
+          - { name: chrome on Windows, os: windows-latest, project: chrome, browser: chromium }
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install ${{ matrix.browser }}
+      - run: npm run test:e2e -- --project=${{ matrix.project }}
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report-${{ matrix.project }}-${{ runner.os }}
+          path: playwright-report
+
   dependencies:
     name: Dependencies
     if: github.event_name == 'pull_request'
@@ -123,7 +152,7 @@ jobs:
 
   deploy:
     name: Deploy to GitHub Pages
-    needs: [test, build, content, e2e]
+    needs: [test, build, content, e2e, e2e-desktop]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
