@@ -618,14 +618,46 @@ export const GALLERY: GalleryDemo[] = [
     },
     note: "Every method (add, sub, short-mul, long-mul, short-div, long-div) is in the KS2 section below.",
   },
+  {
+    type: "code-read",
+    title: "Read a program",
+    unit: "CO.Y1.PRG.2.k1",
+    params: {
+      vars: { a: { int: [1, 3] }, b: { int: [1, 2] }, w: "{cols: 5, rows: 3, start: [0, 0], dir: 'right'}", p: "[{do: 'move', steps: a}, {do: 'right'}, {do: 'move', steps: b}]" },
+      rep: "code-blocks",
+      prompt: "Where will the robot stop?",
+      widget: { type: "code-read", code: "{p}", world: "{w}", tap: "cell" },
+      answer: "codeEnd(p, w)",
+      answerText: "the square {a} along and {b} down",
+      explain: "Move {a}, turn right, then move {b}.",
+    },
+  },
+  {
+    type: "code-build",
+    title: "Build a program",
+    unit: "CO.Y2.PRG.1.k2",
+    params: {
+      vars: { a: { int: [2, 4] }, b: { int: [1, 2] } },
+      rep: "code-blocks",
+      prompt: "Get the robot to the flag.",
+      widget: {
+        type: "code-build",
+        world: "{{cols: 5, rows: 3, start: [0, 0], dir: 'right', goal: [a, b]}}",
+        palette: [{ do: "move" }, { do: "left" }, { do: "right" }],
+      },
+      answer: "[{do: 'move', steps: a}, {do: 'right'}, {do: 'move', steps: b}]",
+      answerText: "move {a}, turn right, move {b}",
+      explain: "The flag is {a} along and {b} down.",
+    },
+  },
 ];
 
 // ---- Round 6: secondary maths features, shown with existing widgets (and exact-entry's other formats) ------
 // Not one-per-widget like GALLERY: each demonstrates a feature. tests/round6-gallery.test.ts checks them the same way.
 export interface FeatureDemo extends GalleryDemo {
   key: string;
-  /** Gallery section: "early" (Round 7, Reception/KS1 tools), "early2" (Round 9), "ks2" (Round 8, written methods etc.) or "secondary" (Round 6). */
-  section?: "early" | "early2" | "ks2" | "secondary";
+  /** Gallery section: "early" (Round 7, Reception/KS1 tools), "early2" (Round 9), "ks2" (Round 8, written methods etc.) "secondary" (Round 6) or "computing". */
+  section?: "early" | "early2" | "ks2" | "secondary" | "computing";
 }
 
 // ---- Round 7: early-years features (spoken and picture-only options, pictures, balance, flash, colour) ---------
@@ -1713,6 +1745,98 @@ export const FEATURE_DEMOS: FeatureDemo[] = [
       explain: "Points where equal arcs from A and B cross are the same distance from A and B, so the line through them is the perpendicular bisector.",
     },
     note: "Constructions are offered as understanding checks (the figure draws the arcs), not as on-screen compass work.",
+  },
+  // ---- computing ----------------------------------------------------------------------------
+  {
+    section: "computing",
+    key: "code-debug",
+    type: "code-read",
+    title: "Find the bug (tap a block)",
+    unit: "CO.Y2.PRG.1.k3",
+    params: {
+      vars: { k: { int: [2, 3] }, w: "{cols: 5, rows: 4, start: [0, 3], dir: 'right', goal: [k, 1]}", p: "[{do: 'move', steps: k}, {do: 'right'}, {do: 'move', steps: 2}]" },
+      rep: "code-blocks",
+      prompt: "The robot should reach the flag. Which block is wrong?",
+      widget: { type: "code-read", code: "{p}", world: "{w}", tap: "block" },
+      answer: "'1'",
+      answerText: "turn right",
+      explain: "The flag is up the grid, so the robot must turn left.",
+    },
+  },
+  {
+    section: "computing",
+    key: "code-loop",
+    type: "code-build",
+    title: "Build a loop that draws a square",
+    unit: "CO.Y3.PRG.2.k1",
+    params: {
+      vars: { n: { int: [2, 3] } },
+      rep: "code-blocks",
+      prompt: "Draw a square with sides of {n}. Use a repeat.",
+      widget: {
+        type: "code-build",
+        world: "{{cols: 5, rows: 5, start: [1, 3], dir: 'up', pen: true}}",
+        palette: "{[{do: 'repeat', times: 2, body: []}, {do: 'move', steps: 1}, {do: 'right'}]}",
+        uses: ["repeat"],
+      },
+      answer: "[{do: 'repeat', times: 4, body: [{do: 'move', steps: n}, {do: 'right'}]}]",
+      answerText: "repeat 4 times: move {n}, turn right",
+      explain: "A square has 4 equal sides, so repeat move {n} and turn right 4 times.",
+    },
+  },
+  {
+    section: "computing",
+    key: "code-if",
+    type: "code-build",
+    title: "Build with if and else",
+    unit: "CO.Y5.PRG.1.k2",
+    params: {
+      vars: { t: { int: [16, 19] } },
+      rep: "code-blocks",
+      prompt: "Heater on below {t} degrees. Heater off otherwise.",
+      widget: {
+        type: "code-build",
+        palette: "{[{do: 'if', cond: 'temperature < ' + t, then: [], else: []}, {do: 'act', text: 'turn the heater on'}, {do: 'act', text: 'turn the heater off'}]}",
+        cases: "{[{inputs: {temperature: t - 5}}, {inputs: {temperature: t}}, {inputs: {temperature: t + 5}}]}",
+      },
+      answer: "[{do: 'if', cond: 'temperature < ' + t, then: [{do: 'act', text: 'turn the heater on'}], else: [{do: 'act', text: 'turn the heater off'}]}]",
+      answerText: "if it is below {t}, heater on, else heater off",
+      explain: "The heater goes on only when the temperature is less than {t}.",
+    },
+  },
+  {
+    section: "computing",
+    key: "code-variables",
+    type: "code-read",
+    title: "Trace a variable",
+    unit: "CO.Y6.PRG.3.k1",
+    params: {
+      vars: { a: { int: [2, 5] }, n: { int: [2, 4] }, p: "[{do: 'set', var: 'score', to: a}, {do: 'repeat', times: n, body: [{do: 'change', var: 'score', by: 2}]}, {do: 'say', text: 'Score: {score}'}]" },
+      rep: "code-blocks",
+      prompt: "What is the score at the end?",
+      widget: { type: "code-read", code: "{p}" },
+      answer: "codeRun(p).vars.score",
+      explain: "It starts at {a} and goes up by 2, {n} times: {a + 2 * n}.",
+    },
+  },
+  {
+    section: "computing",
+    key: "screen-search",
+    type: "single-choice",
+    title: "A pretend screen: search results",
+    unit: "CO.Y4.SYS.2.k2",
+    params: {
+      vars: { i: { int: [0, 2] } },
+      rep: "screen",
+      prompt: "Which result is an advert?",
+      widget: {
+        type: "single-choice",
+        show: { kind: "screen", app: "web", address: "search: roller skates", rows: [{ t: "Buy skates today", as: "ad", sub: "Half price this week" }, { t: "How to skate safely", as: "result", sub: "A guide for beginners" }, { t: "The history of roller skates", as: "result", sub: "From a museum" }] },
+        options: ["Buy skates today", "How to skate safely", "The history of roller skates"],
+      },
+      answer: "'Buy skates today'",
+      explain: "The word Ad shows that someone paid to put it there.",
+    },
   },
 ];
 

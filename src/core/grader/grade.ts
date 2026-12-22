@@ -8,6 +8,7 @@ import { fractionsEqual, ratiosEqual, standardEqual, surdsEqual } from "./exact"
 import { sameInequality, sameSolutions } from "./solutions";
 import { coinsTotal, fewestCoins } from "./money";
 import { evaluate, type Value } from "../items/expr";
+import { isProgram, programProblem } from "../code/program";
 import { clean, sf as roundSf } from "../items/maths";
 
 export interface Grade {
@@ -33,6 +34,7 @@ export function inferCheck(expected: Answer): AnswerCheck {
   if (typeof expected === "number") return { kind: "number" };
   if (typeof expected === "string") return { kind: "choice" };
   if (isPointList(expected)) return { kind: "points" };
+  if (isProgram(expected) && expected.length) return { kind: "program" };
   if (Array.isArray(expected)) return expected.every(Array.isArray) && expected.length ? { kind: "pairs" } : { kind: "list" };
   if (isTensOnes(expected)) return { kind: "tens_ones" };
   if (isPoint(expected)) return { kind: "point" };
@@ -108,6 +110,8 @@ function equalUnder(check: AnswerCheck, expected: unknown, response: unknown): b
       return sameSolutions(expected, response, check);
     case "inequality":
       return sameInequality(expected, response, check);
+    case "program":
+      return isProgram(expected) && !programProblem(expected, response, check);
     case "rule":
       try {
         return !!evaluate(check.when, { response: response as Value, answer: expected as Value });

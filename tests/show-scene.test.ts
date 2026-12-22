@@ -38,6 +38,9 @@ const EXTRA: Visual[] = [
   { kind: "written", method: "long-div", a: 432, b: 15 },
   { kind: "written", method: "add", a: 347, b: 285, show: "question" },
   { kind: "number_line", min: 0, max: 2, denominator: 4, marks: ["3/4", "1 1/2"], mixed: true },
+  // Computing: block programs and pretend screens
+  { kind: "code", code: [{ do: "repeat", times: 2, body: [{ do: "move" }] }], world: { cols: 4, rows: 2, start: [0, 0] }, ran: true },
+  { kind: "screen", app: "chat", rows: [{ t: "Hello!", as: "them", from: "Mei" }] },
   // Round 6 (secondary maths)
   { kind: "tree", branches: [{ label: "H", p: "1/2", children: [{ label: "H", p: "1/2" }, { label: "T", p: null }] }, { label: "T", p: "1/2" }] },
   { kind: "box_plot", min: 0, max: 20, rows: [{ min: 2, q1: 5, med: 8, q3: 12, max: 18 }] },

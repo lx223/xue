@@ -3,6 +3,8 @@
 import type { LengthObject, UnitMeasureProps } from "./measure-units";
 import type { IconName } from "./icon-names";
 import type { ColourName, PictureName } from "./picture-names";
+import type { CodeBlock, ProgramCheck, World } from "../code/program";
+import type { Env } from "../items/expr";
 import type { MasteryRule, Rep, UnitId } from "../curriculum/types";
 import type { WrittenMethod } from "../items/written";
 
@@ -237,10 +239,23 @@ export type MoreVisual =
   | { kind: "written"; method: WrittenMethod; a: number; b: number; show?: "question" | "answer"; upTo?: number }
   // round 9: an object measured with non-standard units (cubes, paperclips, hands, straws); plant = height, a tower
   | ({ kind: "unit_measure" } & UnitMeasureProps)
+  /** A block program, the robot's grid, or both side by side. `ran`: the robot where the program leaves it, with its
+   * path; `highlight`: the row to pick out (a path from codeRows, "1.0"). */
+  | { kind: "code"; code?: CodeBlock[]; world?: World; ran?: boolean; inputs?: Env; highlight?: string; label?: string }
+  /** A pretend screen: a web page, search results, a chat, a message box. Rows are read top to bottom. */
+  | { kind: "screen"; app?: "web" | "chat" | "popup" | "plain"; title?: string; address?: string; rows: ScreenRow[] }
   /** Two hands showing 0–10 fingers. */
   | { kind: "fingers"; n: number }
   /** Show a visual briefly, then hide it (subitising: "how many, without counting"). */
   | { kind: "flash"; visual: Visual; ms: number; start?: "tap" | "auto"; again?: boolean };
+
+export interface ScreenRow {
+  t: string;
+  /** How it looks (default "text"). me / them: chat bubbles; result: a search result; ad: one marked as an advert. */
+  as?: "heading" | "text" | "small" | "button" | "link" | "input" | "result" | "ad" | "me" | "them" | "image";
+  from?: string; // them: who it is from
+  sub?: string; // result, ad: the line under the title
+}
 
 export interface PictureSetSpec {
   pic: PictureName;
@@ -390,6 +405,16 @@ export type MoreWidgetSpec =
       /** Also fill the working rows (long-mul partial products, long-div take-aways). */
       working?: boolean;
     }
+  /** Read a program and answer: tap the square where the robot stops, tap a block, or respond as chart-read does. */
+  | ({ type: "code-read"; show?: Visual; code: CodeBlock[]; world?: World; inputs?: Env; tap?: "cell" | "block" } & Respond)
+  /** Put a program together from the blocks given, run it, and hand it in. Right when it does what the answer does. */
+  | ({
+      type: "code-build";
+      show?: Visual;
+      palette: CodeBlock[];
+      /** Blocks already in place (to finish or to debug). */
+      start?: CodeBlock[];
+    } & ProgramCheck)
   | ({
       type: "touch-count";
       show?: Visual;
@@ -464,7 +489,7 @@ export interface Dims {
 }
 
 /** What a child submits (and what a perfect child would submit, for `Item.answer`). */
-export type Answer = number | string | TensOnes | Point | Time | Fraction | Dims | (string | number)[] | [string, string][] | Point[] | MixedNumber | StdForm | Surd;
+export type Answer = number | string | TensOnes | Point | Time | Fraction | Dims | (string | number)[] | [string, string][] | Point[] | MixedNumber | StdForm | Surd | CodeBlock[];
 
 /** How to compare a response with the expected answer. Inferred from the answer's shape when absent. */
 export type AnswerCheck =
@@ -505,6 +530,8 @@ export type AnswerCheck =
       notSameAs?: string[];
     }
   | { kind: "joined"; sep?: string; caseSensitive?: boolean; keepPunctuation?: boolean; accept?: string[] } // tiles joined into text
+  /** A block program: right when it does what the expected program does, in every case (core/code/program.ts). */
+  | ({ kind: "program" } & ProgramCheck)
   /** Any response that makes `when` true is right ("give an example of…", counterexamples). `when` sees `response` and `answer`. */
   | { kind: "rule"; when: string }
   /** Several solutions: "x = 3 or x = −2", "x = ±√5", "none". Expected: a list of numbers or the same text. */

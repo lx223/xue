@@ -796,3 +796,44 @@ The `Animate` scene takes a diagram (`w`, `h`, `elements`) whose elements may al
 - **Anything to try away from the screen must be safe for a young child**: no tasting unknown things, no looking at the Sun, no mains electricity, no flames or hot water, no wild fungi or berries, nothing small enough to choke on for Reception. Say "with a grown-up" for water, scissors, kitchens and going outside, and "wash your hands" after soil and animals.
 - **Bodies, growing up and health**: factual and kind. No comparing bodies, no "good" and "bad" foods, no blame. Puberty and reproduction stay at the level of the statutory text.
 - Real names of species are common British ones first (oak, robin, hedgehog); numbers and records are given only when the lesson needs them, and rounded.
+
+## 16. Computing: block programs and pretend screens
+
+Gallery demos under "Computing" (`?gallery`; key in brackets). Programs really run (`src/core/code/program.ts`), so answers are worked out or checked by running them, never typed in on trust.
+
+### Programs
+A program is a list of blocks, `{"do": …}`:
+
+| Block | Reads as |
+|---|---|
+| `{do: "when", event: "green flag tapped"}` | when green flag tapped (first block only) |
+| `move`, `back` (+ `steps?`, default 1), `left`, `right` | move 2, back 1, turn left, turn right (quarter turns) |
+| `{do: "go", dir: "up", steps?}` | one arrow step, whichever way the robot faces (Reception, Year 1) |
+| `{do: "say", text}`, `{do: "act", text}` | say "Hi", or any action ("turn the heater on"). `{score}` in the text is filled from a variable |
+| `{do: "set", var, to}`, `{do: "change", var, by}` | set score to 0, change score by 1 |
+| `{do: "ask", text, var}` | ask "How old are you?" and keep the answer in `age` |
+| `{do: "repeat", times, body: []}`, `{do: "until", cond, body: []}` | repeat 4 times, repeat until |
+| `{do: "if", cond, then: [], else?: []}` | if, if … else |
+
+`steps`, `to`, `by`, `times` and `cond` can be expressions over variables and inputs (`"score > 3"`, `"temperature < 18"`). Two conditions look at the robot's grid: `wall_ahead` and `at_goal`. A program that runs over 500 blocks counts as never stopping.
+
+A **world** is the robot's grid: `{cols, rows, start: [x, y], dir?, goal?, walls?, stars?, pen?}`. Squares count from 0 at the top left. `pen: true` draws the robot's path.
+
+### Widgets
+| Widget | Params | Answer |
+|---|---|---|
+| `code-read` | `code`, `world?`, `inputs?`, `tap?` | `tap: "cell"`: the square the robot stops on, `{x, y}`. `tap: "block"`: the block's path, `"1"` for the second block, `"1.0"` for the first block inside it, `"1.e0"` inside its else [`code-debug`]. No `tap`: `options` or a number, as in `measure-read` [`code-variables`] |
+| `code-build` | `palette` (1–8 blocks), `start?` (a program to fix), `world?`, `cases?` (`[{inputs?, answers?}]`), `uses?` (blocks that must appear), `maxBlocks?`, `facing?` (the last direction matters) | one right program [`code-loop`, `code-if`] |
+
+`code-build` marks what a program **does**, so any program that works is right. It is right when the robot reaches the goal with every star and no bump; with `pen`, when the drawing is the same; without a world, when it says and does the same as the answer in every case. Give an `if` at least one case each side of the condition, and one on the boundary. Children can press Run as often as they like before Check.
+
+Content check refuses a `code-read` answer that isn't where the robot stops, a `code-build` answer that doesn't work or bumps, and a `start` that already works.
+
+In templates: `codeEnd(code, world)` gives the last square, `codeRun(code, world?, inputs?, answers?)` gives `{x, y, dir, vars, out, bumped, stars}`, and `codeCount(code)` the number of blocks.
+
+### Pictures and scenes
+- `{"kind": "code", "code"?, "world"?, "ran"?, "inputs"?, "highlight"?}` draws a program, a grid or both; `ran: true` shows the robot where it stops.
+- `{"kind": "screen", "app": "web" | "chat" | "popup" | "plain", "title"?, "address"?, "rows": [{"t", "as"?, "from"?, "sub"?}]}` is a pretend web page, chat or pop-up [`screen-search`]. Always invented: no real sites, brands, usernames or addresses. Web addresses end in `.example`.
+- The `CodeRun` scene runs a program one block at a time: `{code, world?, inputs?, answers?, caption?}`. Give it about a second for each block that runs.
+- `pictures` also has: tablet, laptop, phone, desktop, keyboard, mouse, camera, printer, robot, headphones, microphone, speaker, television, washer, microwave, remote, trafficlight, till, torch, padlock, envelope, folder, router, server.
+- Representation tags: `code-blocks` and `screen`.
