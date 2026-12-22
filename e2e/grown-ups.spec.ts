@@ -19,10 +19,12 @@ test("settings are saved and progress can be reset", async ({ page }) => {
   expect((await history(page)).length).toBeGreaterThan(0);
   await page.getByRole("button", { name: "Reset progress" }).click();
   await page.getByRole("button", { name: "Cancel" }).click();
+  await expect(page.getByRole("alertdialog")).toBeHidden();
   expect((await history(page)).length).toBeGreaterThan(0);
   await page.getByRole("button", { name: "Reset progress" }).click();
   await page.getByRole("button", { name: "Delete progress" }).click();
   await expect(page.getByText("Progress deleted")).toBeVisible();
+  await expect(page.getByRole("alertdialog")).toBeHidden();
   expect(await history(page)).toEqual([]);
 
   await page.getByRole("button", { name: "Back to Pip" }).click();

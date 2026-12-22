@@ -61,6 +61,7 @@ export async function startSession(page: Page) {
 
 export async function openGrownUps(page: Page) {
   const button = page.getByRole("button", { name: /Grown-ups|Keep holding/ });
+  await expect(page.locator(".gu-toast")).toHaveCount(0); // a notice can cover the button for its 5 seconds
   await button.hover();
   await page.mouse.down();
   await expect(page.getByRole("heading", { name: "Grown-ups" })).toBeVisible();
@@ -81,6 +82,14 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
     case "fill-blanks":
       for (const [i, v] of (answer as (string | number)[]).entries()) await root.getByLabel(`blank ${i + 1}`).fill(String(v));
       return check.click();
+    case "tens-ones": {
+      const { tens, ones } = answer as { tens: number; ones: number };
+      await root.locator(".answer-box.tens").click();
+      await type(tens);
+      await root.locator(".answer-box.ones").click();
+      await type(ones);
+      return check.click();
+    }
     default:
       throw new Error(`e2e/pip.ts can't answer a "${widget.type}" widget yet: add it to enterAnswer`);
   }

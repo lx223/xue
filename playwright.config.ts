@@ -1,9 +1,12 @@
 // End-to-end tests: the built app, driven in a real browser the way a child or grown-up would use it.
 // `npm run test:e2e` builds the app, serves it and runs e2e/*.spec.ts. See e2e/README.md.
+/// <reference types="node" />
 import { defineConfig, devices } from "@playwright/test";
 
 const PORT = 4273;
 const CI = !!process.env.CI;
+// For machines with their own Chromium, where `npx playwright install` isn't possible.
+const launchOptions = { executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH || undefined };
 
 export default defineConfig({
   testDir: "e2e",
@@ -20,16 +23,13 @@ export default defineConfig({
     locale: "en-GB",
     timezoneId: "Europe/London",
   },
+  // Chrome, Safari (WebKit) and Firefox, plus the phones and tablets children use.
   projects: [
-    {
-      name: "chrome",
-      use: {
-        ...devices["Desktop Chrome"],
-        // For machines with their own Chromium, where `npx playwright install` isn't possible.
-        launchOptions: { executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH || undefined },
-      },
-    },
-    // Children mostly use Pip on an iPad.
+    { name: "chrome", use: { ...devices["Desktop Chrome"], launchOptions } },
+    { name: "safari", use: { ...devices["Desktop Safari"] } },
+    { name: "firefox", use: { ...devices["Desktop Firefox"] } },
+    { name: "android-phone", use: { ...devices["Pixel 7"], launchOptions } },
+    { name: "iphone", use: { ...devices["iPhone 15"] } },
     { name: "ipad", use: { ...devices["iPad (gen 11)"] } },
   ],
   webServer: {
