@@ -1,5 +1,6 @@
 // Tap-to-place points on a grid, shared by plot-point, graph-draw and shape-draw.
-// Pointer: tap snaps to the nearest grid point; tapping a placed point removes it.
+// Pointer: tap snaps to the nearest grid point; tapping a placed point removes it. Hold and slide to aim: crosshairs
+// show the point under the finger, and lifting places it.
 // Keyboard: focus the grid, arrows move a cursor, Enter/Space places or removes, Backspace undoes.
 import { useState } from "react";
 import type { GridSpec } from "../core/content/types";
@@ -41,6 +42,7 @@ export function GridInput({
 }) {
   const where = (p: Pt) => (coords ? `(${p.x}, ${p.y})` : `${p.x - grid.x[0] + 1} across, ${p.y - grid.y[0] + 1} up`);
   const [cursor, setCursor] = useState<Pt | undefined>(undefined);
+  const [aim, setAim] = useState<Pt | undefined>(undefined);
   const snapPt = (p: Pt): Pt => ({ x: clampTo(snapTo(p.x, snap), grid.x), y: clampTo(snapTo(p.y, snap), grid.y) });
   const tap = (p: Pt) => onChange(togglePoint(points, snapPt(p), max));
   const start = (): Pt => ({ x: clampTo(0, grid.x), y: clampTo(0, grid.y) });
@@ -67,9 +69,16 @@ export function GridInput({
       }}
       onBlur={() => setCursor(undefined)}
     >
-      <GridSVG grid={grid} onPick={tap} cursor={cursor}>
+      <GridSVG grid={grid} onPick={tap} onAim={(p) => setAim(p && snapPt(p))} cursor={cursor}>
         {({ X, Y }) => (
           <g pointerEvents="none">
+            {aim && (
+              <g className="grid-aim" stroke={C.gold} strokeWidth={4}>
+                <line x1={X(aim.x)} x2={X(aim.x)} y1={Y(grid.y[0])} y2={Y(grid.y[1])} />
+                <line x1={X(grid.x[0])} x2={X(grid.x[1])} y1={Y(aim.y)} y2={Y(aim.y)} />
+                <circle cx={X(aim.x)} cy={Y(aim.y)} r={12} fill="none" />
+              </g>
+            )}
             {draw === "line" && points.length >= 2 && (() => {
               const [a, b] = extendLine(grid, points[0], points[1]);
               return <line x1={X(a.x)} y1={Y(a.y)} x2={X(b.x)} y2={Y(b.y)} stroke={C.oneDark} strokeWidth={4} />;

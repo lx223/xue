@@ -1,6 +1,7 @@
 // Representations as SVG views. Scenes animate them by passing `pop`/`fade`; widgets render them static.
 import type { NumberLineInterval, PlaceName, ThemeShape, Visual } from "../core/content/types";
 import { MoreVisualView } from "./more";
+import { svgPoint } from "./layout";
 import { C } from "./palette";
 import { fractionLabel, fractionText, lineNum, type FractionLabel, type LineValue } from "../core/content/line-values";
 import { Cube, HundredFlat, TenStick, ThemeItem } from "./shapes";
@@ -341,15 +342,13 @@ export function NumberLineSVG({
   const isLabel = (v: number) => unmarked || Math.abs(((v - min) / every) % 1) < 1e-6 || Math.abs(((v - min) / every) % 1) > 1 - 1e-6;
   const pick = (e: React.PointerEvent<SVGSVGElement>) => {
     if (!onPick) return;
-    const svg = e.currentTarget;
-    const rect = svg.getBoundingClientRect();
-    const px = ((e.clientX - rect.left) / rect.width) * W;
+    const px = svgPoint(e.currentTarget, e).x; // not the element's box: the line is letterboxed on small screens
     const raw = min + ((px - x0) / (x1 - x0)) * span;
     const snapped = Math.round((raw - min) / st) * st + min;
     onPick(Math.min(max, Math.max(min, Math.round(snapped * 1e6) / 1e6)));
   };
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" role="img" aria-label={`number line from ${min} to ${max}${unmarked ? ", marked only at the ends" : frac ? `, in steps of 1/${frac}` : ""}`} onPointerDown={pick} style={onPick ? { cursor: "pointer", touchAction: "none" } : undefined}>
+    <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" role="img" aria-label={`number line from ${min} to ${max}${unmarked ? ", marked only at the ends" : frac ? `, in steps of 1/${frac}` : ""}`} onPointerDown={pick} onPointerMove={(e) => e.buttons === 1 && pick(e)} style={onPick ? { cursor: "pointer", touchAction: "none" } : undefined}>
       {onPick && <rect x={0} y={0} width={W} height={H} fill="transparent" />}
       <line x1={x0 - 20} x2={x1 + 20} y1={y} y2={y} stroke={C.ink} strokeWidth={6} strokeLinecap="round" />
       {drawn.map((v) => (

@@ -34,3 +34,11 @@ export function tidyLayout(tens: number, ones: number, origin: Pt, s: number, on
   }));
   return { sticks, ones: onesPts, width: onesX - origin.x + Math.min(ones, onesCols) * (s + gap * 0.4) };
 }
+
+/** Convert a pointer event to SVG user coordinates (respects viewBox scaling). */
+export function svgPoint(svg: SVGSVGElement, e: { clientX: number; clientY: number }) {
+  const ctm = svg.getScreenCTM();
+  if (!ctm) return { x: 0, y: 0 };
+  const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(ctm.inverse());
+  return { x: p.x, y: p.y };
+}
