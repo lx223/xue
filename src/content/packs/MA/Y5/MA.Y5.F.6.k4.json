@@ -1,0 +1,469 @@
+{
+  "unit": "MA.Y5.F.6.k4",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y5 maths statutory text (OGL): read and write decimal numbers as fractions [for example, 0.71 = 71/100]",
+    "KP description MA.Y5.F.6.k4"
+  ],
+  "meta": {
+    "title": "Down to thousandths"
+  },
+  "intro": "Today: write three-place decimals as fractions.",
+  "win": "You can write thousandths as fractions, {name}!",
+  "parentTip": "look at a kitchen scale. 1 gram is one thousandth of a kilogram. How would you write 250 g in kilograms?",
+  "episode": {
+    "id": "f6-k4-main",
+    "title": "Three places, three zeros",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "0",
+                ".",
+                "3",
+                "7",
+                "5"
+              ]
+            ],
+            "header": [
+              "O",
+              ".",
+              "t",
+              "h",
+              "th"
+            ]
+          }
+        },
+        "say": "A parrot at {setting} weighs 0.375 kilograms. The last digit is in the thousandths place.",
+        "seconds": 7
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "0.375 = 375/1000"
+          }
+        },
+        "say": "Three places after the point means the bottom number is 1000.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "0.4",
+                "4/10"
+              ],
+              [
+                "0.04",
+                "4/100"
+              ],
+              [
+                "0.004",
+                "4/1000"
+              ]
+            ],
+            "header": [
+              "Decimal",
+              "Fraction"
+            ]
+          }
+        },
+        "say": "Count the places. One place is tenths, two is hundredths, three is thousandths.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "52/1000"
+          }
+        },
+        "say": "52, so 0.52! What decimal is it really?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "52/1000"
+            },
+            "allowDecimal": true
+          },
+          "answer": 0.052,
+          "diagnose": [
+            {
+              "response": 0.52,
+              "key": "too_few_places"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 52 thousandths needs three places: 0.052.",
+            "too_few_places": "That's what I said! But 0.52 is 52 hundredths. It's 0.052.",
+            "other": "There must be three places after the point: 0.052."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "1.209"
+          }
+        },
+        "say": "Your turn. 1.209 is 1 whole and how many thousandths?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "1.209 = 1 ?/1000"
+            }
+          },
+          "answer": 209,
+          "diagnose": [
+            {
+              "response": 9,
+              "key": "last_digit_only"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 1.209 is 1 209/1000.",
+            "last_digit_only": "Read all three places: 209 thousandths.",
+            "other": "Read the three places after the point: 209."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "f6-k4-reteach",
+    "title": "Fill the columns",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "0",
+                "5",
+                "2"
+              ]
+            ],
+            "header": [
+              "t",
+              "h",
+              "th"
+            ]
+          }
+        },
+        "say": "52 thousandths. The last digit goes in the thousandths column. Then work back.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "0.052"
+          }
+        },
+        "say": "A 0 fills the empty tenths column.",
+        "seconds": 5
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              1,
+              999
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                101,
+                999
+              ]
+            }
+          },
+          "2": {
+            "n": {
+              "int": [
+                11,
+                999
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "choose": [
+                3,
+                7,
+                8,
+                12,
+                19,
+                24,
+                36,
+                45,
+                58,
+                63,
+                71,
+                87,
+                92,
+                96
+              ]
+            }
+          }
+        },
+        "where": [
+          "n % 10 != 0"
+        ],
+        "rep": "symbols",
+        "prompt": "Write {n}/1000 as a decimal.",
+        "say": "Write {(n == 1 ? 'one thousandth' : n + ' thousandths')} as a decimal.",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "text",
+            "text": "{n}/1000"
+          },
+          "allowDecimal": true
+        },
+        "answer": "n / 1000",
+        "answerText": "{n / 1000}",
+        "explain": "Thousandths need three places after the point: {n / 1000}.",
+        "misconceptions": [
+          {
+            "id": "too_few_places",
+            "when": "response == (n / 100) && (n < 100) && (abs(num(n / 100) - num(answer)) != 1) && response != answer",
+            "example": "!(n < 100) || !(abs(num(n / 100) - num(answer)) != 1) ? answer : (n / 100)"
+          },
+          {
+            "id": "no_zero_placeholder",
+            "when": "response == (n / 10) && (n < 10) && (abs(num(n / 10) - num(answer)) != 1) && response != answer",
+            "example": "((n / 10) == (n / 100) && (n < 100) && (abs(num(n / 100) - num(answer)) != 1)) || !(n < 10) || !(abs(num(n / 10) - num(answer)) != 1) ? answer : (n / 10)"
+          }
+        ],
+        "band3Trap": {
+          "reason": "zeros must hold the empty places",
+          "when": "n < 100",
+          "rules": [
+            "too_few_places"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "w": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "n": {
+            "int": [
+              1,
+              999
+            ]
+          },
+          "x": "round(w + n / 1000, 3)"
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                101,
+                999
+              ]
+            }
+          },
+          "2": {
+            "n": {
+              "int": [
+                11,
+                999
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "choose": [
+                4,
+                6,
+                9,
+                13,
+                28,
+                37,
+                49,
+                54,
+                68,
+                72,
+                85,
+                91
+              ]
+            },
+            "w": {
+              "int": [
+                10,
+                60
+              ]
+            }
+          }
+        },
+        "where": [
+          "n % 10 != 0"
+        ],
+        "rep": "symbols",
+        "prompt": "Fill in the missing number.",
+        "say": "{x} is {w} and how many thousandths?",
+        "widget": {
+          "type": "fill-blanks",
+          "text": "{x} = {w} {{0}}/1000",
+          "blanks": [
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[n]",
+        "answerText": "{n}",
+        "explain": "{x} has three places after the point, so it is {w} {n}/1000.",
+        "misconceptions": [
+          {
+            "id": "last_digit_only",
+            "when": "response == ([n % 10]) && (n > 9) && (abs(num([n % 10]) - num(answer)) != 1) && response != answer",
+            "example": "!(n > 9) || !(abs(num([n % 10]) - num(answer)) != 1) ? answer : ([n % 10])"
+          },
+          {
+            "id": "zeros_miscounted",
+            "when": "response == ([n * 10]) && (n < 100) && (abs(num([n * 10]) - num(answer)) != 1) && response != answer",
+            "example": "(([n * 10]) == ([n % 10]) && (n > 9) && (abs(num([n % 10]) - num(answer)) != 1)) || !(n < 100) || !(abs(num([n * 10]) - num(answer)) != 1) ? answer : ([n * 10])"
+          }
+        ],
+        "band3Trap": {
+          "reason": "a 0 straight after the point",
+          "when": "n < 100",
+          "rules": [
+            "zeros_miscounted"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "band": 1,
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              11,
+              99
+            ]
+          }
+        },
+        "where": [
+          "n % 10 != 0"
+        ],
+        "rep": "place-value-chart",
+        "prompt": "What fraction does this chart show?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "table",
+            "rows": [
+              [
+                "0",
+                ".",
+                "{digit(n, 2)}",
+                "{digit(n, 1)}",
+                "{digit(n, 0)}"
+              ]
+            ],
+            "header": [
+              "O",
+              ".",
+              "t",
+              "h",
+              "th"
+            ]
+          },
+          "options": [
+            {
+              "label": "{n}/1000",
+              "value": "{n}/1000"
+            },
+            {
+              "label": "{n}/100",
+              "value": "{n}/100"
+            },
+            {
+              "label": "{n * 10}/1000",
+              "value": "{n * 10}/1000"
+            }
+          ]
+        },
+        "answer": "n + '/1000'",
+        "explain": "The last digit is in the thousandths place, so {answer}.",
+        "misconceptions": [
+          {
+            "id": "too_few_places",
+            "when": "response == (n + '/100') && (abs(num(n + '/100') - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(n + '/100') - num(answer)) != 1) ? answer : (n + '/100')"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "too_few_places",
+      "description": "Writes thousandths with only two places (52/1000 → 0.52)",
+      "reaction": "Thousandths need three places after the point: {answer}.",
+      "hint": "How many places do thousandths need?"
+    },
+    {
+      "id": "no_zero_placeholder",
+      "description": "Leaves out the 0 that holds the tenths place (4/100 → 0.4)",
+      "reaction": "Zeros must hold the empty places: {answer}.",
+      "hint": "Which places are empty?"
+    },
+    {
+      "id": "last_digit_only",
+      "description": "Counts only the hundredths digit and forgets that each tenth is ten hundredths (0.53 → 3/100)",
+      "reaction": "Read all three places: {answer}.",
+      "hint": "How many thousandths are there altogether?"
+    },
+    {
+      "id": "zeros_miscounted",
+      "description": "Uses the times-table fact but ends with too many or too few zeros (400 × 30 → 1200; 500 × 40 → 2000, missing the 0 in 5 × 4 = 20; 48,000 ÷ 60 → 80)",
+      "reaction": "That's ten times too many. It is {answer}.",
+      "hint": "What does the 0 after the point tell you?"
+    }
+  ]
+}

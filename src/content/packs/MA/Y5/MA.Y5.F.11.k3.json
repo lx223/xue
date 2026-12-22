@@ -1,0 +1,375 @@
+{
+  "unit": "MA.Y5.F.11.k3",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y5 maths statutory text (OGL): recognise the per cent symbol (%) and understand that per cent relates to 'number of parts per hundred', and write percentages as a fraction with denominator 100, and as a decimal",
+    "KP description MA.Y5.F.11.k3"
+  ],
+  "meta": {
+    "title": "Per cent, fraction, decimal"
+  },
+  "intro": "Today: write a percentage as a fraction and a decimal.",
+  "win": "You can write a percentage three ways, {name}!",
+  "parentTip": "find a % on a label. Write it as a fraction and as a decimal.",
+  "episode": {
+    "id": "f11-k3-main",
+    "title": "Three ways to write it",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "fraction",
+            "shape": "grid",
+            "parts": 100,
+            "shaded": 45,
+            "rows": 10
+          }
+        },
+        "say": "45% of the lights at {setting} are on. That's 45 out of 100.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "45% = 45/100 = 0.45"
+          }
+        },
+        "say": "As a fraction, write it over 100. As a decimal, it's 45 hundredths.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "80% = 80/100 = 0.8"
+          }
+        },
+        "say": "80 hundredths is 0.80, and that's the same as 0.8.",
+        "seconds": 5
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "6%"
+          }
+        },
+        "say": "6 per cent, so 0.6! What decimal is it really?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "6%"
+            },
+            "allowDecimal": true
+          },
+          "answer": 0.06,
+          "diagnose": [
+            {
+              "response": 0.6,
+              "key": "no_zero_placeholder"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 6 hundredths is 0.06.",
+            "no_zero_placeholder": "That's what I wrote! But 0.6 is 60%. 6% is 0.06.",
+            "other": "6% is 6/100, which is 0.06."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "0.3"
+          }
+        },
+        "say": "Your turn. What per cent is 0.3?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "0.3 = ?%"
+            },
+            "unit": "%"
+          },
+          "answer": 30,
+          "diagnose": [
+            {
+              "response": 3,
+              "key": "tenths_as_percent"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 0.3 is 30 hundredths.",
+            "tenths_as_percent": "0.3 is 3 tenths, and that's 30 hundredths: 30%.",
+            "other": "0.3 = 0.30 = 30/100, so 30%."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "f11-k3-reteach",
+    "title": "Look at the places",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "0",
+                ".",
+                "4",
+                "5"
+              ],
+              [
+                "0",
+                ".",
+                "0",
+                "6"
+              ],
+              [
+                "0",
+                ".",
+                "3",
+                "0"
+              ]
+            ],
+            "header": [
+              "O",
+              ".",
+              "t",
+              "h"
+            ]
+          }
+        },
+        "say": "Read two places after the point. That tells you how many per cent.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "0.45 → 45%,  0.06 → 6%,  0.30 → 30%"
+          }
+        },
+        "say": "If there's only one place, put a zero on the end first.",
+        "seconds": 6
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              1,
+              99
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                11,
+                99
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "choose": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                9,
+                40,
+                70
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "Write {n}% as a decimal.",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "text",
+            "text": "{n}%"
+          },
+          "allowDecimal": true
+        },
+        "answer": "n / 100",
+        "answerText": "{n / 100}",
+        "explain": "{n}% is {n}/100, which is {n / 100}.",
+        "misconceptions": [
+          {
+            "id": "no_zero_placeholder",
+            "when": "response == (n / 10) && (n < 10) && (abs(num(n / 10) - num(answer)) != 1) && response != answer",
+            "example": "!(n < 10) || !(abs(num(n / 10) - num(answer)) != 1) ? answer : (n / 10)"
+          },
+          {
+            "id": "point_left_out",
+            "when": "response == (n) && (abs(num(n) - num(answer)) != 1) && response != answer",
+            "example": "((n) == (n / 10) && (n < 10) && (abs(num(n / 10) - num(answer)) != 1)) || !(abs(num(n) - num(answer)) != 1) ? answer : (n)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          }
+        ],
+        "band3Trap": {
+          "reason": "less than 10 per cent needs a 0 in the tenths place",
+          "when": "n < 10"
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              1,
+              99
+            ]
+          },
+          "x": "n / 100"
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                11,
+                99
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "choose": [
+                10,
+                20,
+                30,
+                40,
+                60,
+                70,
+                80,
+                90,
+                2,
+                3,
+                5,
+                7,
+                8
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "Write {x} as a percentage.",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "text",
+            "text": "{x} = ?%"
+          },
+          "unit": "%"
+        },
+        "answer": "n",
+        "explain": "{x} is {plural(n, 'hundredth')}, so it is {n}%.",
+        "misconceptions": [
+          {
+            "id": "tenths_as_percent",
+            "when": "response == (n % 10 == 0 ? n / 10 : n * 10) && (n % 10 == 0 || n < 10) && (abs(num(n % 10 == 0 ? n / 10 : n * 10) - num(answer)) != 1) && response != answer",
+            "example": "!(n % 10 == 0 || n < 10) || !(abs(num(n % 10 == 0 ? n / 10 : n * 10) - num(answer)) != 1) ? answer : (n % 10 == 0 ? n / 10 : n * 10)"
+          }
+        ],
+        "band3Trap": {
+          "reason": "there is only one place, or a 0 after the point",
+          "when": "n % 10 == 0 || n < 10"
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "band": 1,
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              2,
+              99
+            ]
+          }
+        },
+        "rep": "grid",
+        "prompt": "Fill in the missing numbers.",
+        "say": "Write {n} per cent as a fraction.",
+        "widget": {
+          "type": "fill-blanks",
+          "show": {
+            "kind": "fraction",
+            "shape": "grid",
+            "parts": 100,
+            "shaded": "{n}",
+            "rows": 10
+          },
+          "text": "{n}% = {{0}}/{{1}}",
+          "blanks": [
+            {
+              "input": "number"
+            },
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[n, 100]",
+        "answerText": "{n}/100",
+        "explain": "Per cent means out of 100: {n}/100."
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "no_zero_placeholder",
+      "description": "Leaves out the 0 that holds the tenths place (4/100 → 0.4)",
+      "reaction": "There are no tenths, so a 0 goes first: {answer}.",
+      "hint": "Is it more or less than 10 per cent?"
+    },
+    {
+      "id": "point_left_out",
+      "description": "Writes how many squares are shaded without making it a decimal (37 squares → 37)",
+      "reaction": "A percentage less than 100 is less than 1 whole: {answer}.",
+      "hint": "Is it more or less than one whole?"
+    },
+    {
+      "id": "tenths_as_percent",
+      "description": "Reads the decimal digits as the percentage without thinking of hundredths (0.3 → 3%)",
+      "reaction": "Think in hundredths. It is {answer}%.",
+      "hint": "How many hundredths is it?"
+    }
+  ]
+}

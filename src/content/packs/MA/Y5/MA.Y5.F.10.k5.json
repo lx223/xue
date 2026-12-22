@@ -1,0 +1,331 @@
+{
+  "unit": "MA.Y5.F.10.k5",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y5 maths statutory text (OGL): solve problems involving numbers up to three decimal places",
+    "KP description MA.Y5.F.10.k5"
+  ],
+  "meta": {
+    "title": "About how much?"
+  },
+  "intro": "Today: estimate sums with decimals.",
+  "win": "You can estimate with decimals, {name}!",
+  "parentTip": "round each price in a shopping basket to the nearest pound. About how much is it all?",
+  "episode": {
+    "id": "f10-k5-main",
+    "title": "Round to something easy",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "6.85 + 3.2"
+          }
+        },
+        "say": "Two parcels for {setting} weigh 6.85 kg and 3.2 kg. About how heavy are they together?",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "7 + 3 = 10"
+          }
+        },
+        "say": "6.85 is nearly 7 and 3.2 is about 3. So about 10 kg.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "6.85 + 3.2 = 10.05"
+          }
+        },
+        "say": "The exact answer is close to 10, so it makes sense.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "9.75 − 4.1"
+          }
+        },
+        "say": "9 take away 4 is 5, so about 5! What is the best estimate, to the nearest whole number?",
+        "seconds": 9,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "9.75 − 4.1"
+            }
+          },
+          "answer": 6,
+          "diagnose": [
+            {
+              "response": 5,
+              "key": "truncated_estimate"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 9.75 is nearly 10. 10 − 4 = 6.",
+            "truncated_estimate": "That's what I said! But 9.75 is nearly 10. So 10 − 4 = 6.",
+            "other": "9.75 rounds up to 10. 10 − 4 = 6."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "2.94 + 5.08"
+          }
+        },
+        "say": "Your turn. Estimate to the nearest whole number.",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "2.94 + 5.08"
+            },
+            "allowDecimal": true
+          },
+          "answer": 8,
+          "diagnose": [
+            {
+              "response": 7,
+              "key": "truncated_estimate"
+            },
+            {
+              "response": 8.02,
+              "key": "exact_not_estimate"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 3 + 5 = 8.",
+            "truncated_estimate": "2.94 is nearly 3, so round it up: 3 + 5 = 8.",
+            "exact_not_estimate": "That's exact! Round first: 3 + 5 = 8.",
+            "other": "2.94 is nearly 3 and 5.08 is about 5. 3 + 5 = 8."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "f10-k5-reteach",
+    "title": "Find the nearest whole",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 9,
+            "max": 10,
+            "step": 0.1,
+            "labelEvery": 10,
+            "arrow": 9.75
+          }
+        },
+        "say": "9.75 is past halfway, so it's nearer to 10.",
+        "seconds": 5
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "10 − 4 = 6"
+          }
+        },
+        "say": "Swap each number for the nearest whole. Then the sum is easy.",
+        "seconds": 6
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "o": {
+            "choose": [
+              1,
+              -1
+            ]
+          },
+          "p": {
+            "int": [
+              310,
+              1990
+            ]
+          },
+          "q": {
+            "int": [
+              110,
+              990
+            ]
+          },
+          "a": "p / 100",
+          "b": "q / 100",
+          "ra": "floor(a + 0.5)",
+          "rb": "floor(b + 0.5)"
+        },
+        "bands": {
+          "1": {
+            "o": 1,
+            "p": {
+              "int": [
+                310,
+                990
+              ]
+            }
+          },
+          "3": {
+            "p": {
+              "int": [
+                2010,
+                9990
+              ]
+            },
+            "q": {
+              "int": [
+                1110,
+                1990
+              ]
+            }
+          }
+        },
+        "where": [
+          "p % 100 > 9",
+          "q % 100 > 9",
+          "p % 100 != 50",
+          "q % 100 != 50",
+          "ra - rb > 1"
+        ],
+        "rep": "symbols",
+        "prompt": "Round to whole numbers to estimate {a} {o == 1 ? '+' : '−'} {b}.",
+        "widget": {
+          "type": "number-entry",
+          "allowDecimal": true
+        },
+        "answer": "ra + o * rb",
+        "answerText": "{((answer) >= 1000000 ? str(floor((answer) / 1000000)) + ',' + slice(str(1000 + floor((answer) / 1000) % 1000), 1) + ',' + slice(str(1000 + (answer) % 1000), 1) : ((answer) >= 10000 ? str(floor((answer) / 1000)) + ',' + slice(str(1000 + (answer) % 1000), 1) : str((answer))))}",
+        "explain": "{a} is about {ra} and {b} is about {rb}. {ra} {o == 1 ? '+' : '−'} {rb} = {ra + o * rb}.",
+        "misconceptions": [
+          {
+            "id": "truncated_estimate",
+            "when": "response == (floor(a) + o * floor(b)) && (floor(a) + o * floor(b) != ra + o * rb) && response != answer",
+            "example": "!(floor(a) + o * floor(b) != ra + o * rb) ? answer : (floor(a) + o * floor(b))",
+            "overlapOk": "cutting a number short is often 1 away, and it is the error itself"
+          },
+          {
+            "id": "exact_not_estimate",
+            "when": "response == (round(a + o * b, 2)) && (abs(num(round(a + o * b, 2)) - num(answer)) != 1) && response != answer",
+            "example": "((round(a + o * b, 2)) == (floor(a) + o * floor(b)) && (floor(a) + o * floor(b) != ra + o * rb)) || !(abs(num(round(a + o * b, 2)) - num(answer)) != 1) ? answer : (round(a + o * b, 2))"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "band": 2,
+      "params": {
+        "vars": {
+          "p": {
+            "int": [
+              260,
+              990
+            ]
+          },
+          "q": {
+            "int": [
+              260,
+              990
+            ]
+          },
+          "a": "p / 100",
+          "b": "q / 100",
+          "ra": "floor(a + 0.5)",
+          "rb": "floor(b + 0.5)"
+        },
+        "where": [
+          "p % 100 > 9",
+          "q % 100 > 9",
+          "p % 100 != 50",
+          "q % 100 != 50"
+        ],
+        "rep": "text-passage",
+        "prompt": "A ribbon is {a} m and a rope is {b} m. Which is the best estimate of the total length?",
+        "widget": {
+          "type": "single-choice",
+          "options": [
+            {
+              "label": "{ra + rb} m",
+              "value": "{ra + rb} m"
+            },
+            {
+              "label": "{ra + rb - 2} m",
+              "value": "{ra + rb - 2} m"
+            },
+            {
+              "label": "{(ra + rb) * 10} m",
+              "value": "{(ra + rb) * 10} m"
+            }
+          ]
+        },
+        "answer": "(ra + rb) + ' m'",
+        "explain": "{a} is about {ra} and {b} is about {rb}. Together, about {answer}.",
+        "misconceptions": [
+          {
+            "id": "estimate_too_small",
+            "when": "response == ((ra + rb - 2) + ' m') && (abs(num((ra + rb - 2) + ' m') - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num((ra + rb - 2) + ' m') - num(answer)) != 1) ? answer : ((ra + rb - 2) + ' m')"
+          },
+          {
+            "id": "zeros_miscounted",
+            "when": "response == (((ra + rb) * 10) + ' m') && (abs(num(((ra + rb) * 10) + ' m') - num(answer)) != 1) && response != answer",
+            "example": "((((ra + rb) * 10) + ' m') == ((ra + rb - 2) + ' m') && (abs(num((ra + rb - 2) + ' m') - num(answer)) != 1)) || !(abs(num(((ra + rb) * 10) + ' m') - num(answer)) != 1) ? answer : (((ra + rb) * 10) + ' m')"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "truncated_estimate",
+      "description": "Keeps only the leading digits instead of rounding to the nearest (5,870 + 3,240 ≈ 5,000 + 3,000)",
+      "reaction": "You cut the numbers short. Round to the nearest: {answer}.",
+      "hint": "Is each number nearer to the one above or below?"
+    },
+    {
+      "id": "exact_not_estimate",
+      "description": "Works out the exact answer when asked for an estimate from rounded numbers (gives 28.2 for \"round 4.7, then multiply by 6\")",
+      "reaction": "That's the exact answer. An estimate rounds first: {answer}.",
+      "hint": "Did you round first?"
+    },
+    {
+      "id": "estimate_too_small",
+      "description": "Gives an estimate far smaller than the real thing (a lamp post 50 cm high)",
+      "reaction": "That's too small. Round each number: {answer}.",
+      "hint": "What does each one round to?"
+    },
+    {
+      "id": "zeros_miscounted",
+      "description": "Uses the times-table fact but ends with too many or too few zeros (400 × 30 → 1200; 500 × 40 → 2000, missing the 0 in 5 × 4 = 20; 48,000 ÷ 60 → 80)",
+      "reaction": "That's ten times too big. About {answer}.",
+      "hint": "What does each one round to?"
+    }
+  ]
+}

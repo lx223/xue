@@ -1,0 +1,420 @@
+{
+  "unit": "MA.Y5.F.8.k1",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y5 maths statutory text (OGL): round decimals with two decimal places to the nearest whole number and to one decimal place",
+    "KP description MA.Y5.F.8.k1"
+  ],
+  "meta": {
+    "title": "Round a decimal"
+  },
+  "intro": "Today: round to the nearest whole number or tenth.",
+  "win": "You can round decimals, {name}!",
+  "parentTip": "round the prices on a receipt to the nearest pound. Is the total close?",
+  "episode": {
+    "id": "f8-k1-main",
+    "title": "Which one is nearer?",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 3,
+            "max": 4,
+            "step": 0.1,
+            "labelEvery": 10,
+            "arrow": 3.72
+          }
+        },
+        "say": "A fish at {setting} weighs 3.72 kg. Is that nearer to 3 or 4?",
+        "seconds": 7
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "3.72 → 4"
+          }
+        },
+        "say": "For a whole number, look at the tenths. 7 is 5 or more, so go up to 4.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 3.7,
+            "max": 3.8,
+            "step": 0.01,
+            "labelEvery": 10,
+            "arrow": 3.72
+          }
+        },
+        "say": "For one decimal place, look at the hundredths. 2 is less than 5, so it stays at 3.7.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "6.48 to the nearest whole number"
+          }
+        },
+        "say": "8 rounds 6.48 up to 6.5. Then 6.5 rounds up to 7! What should it be?",
+        "seconds": 8,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "6.48 to the nearest whole number"
+            },
+            "allowDecimal": true
+          },
+          "answer": 6,
+          "diagnose": [
+            {
+              "response": 7,
+              "key": "rounded_twice"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 6.48 is less than 6.5, so it's nearer to 6.",
+            "rounded_twice": "That's what I did! But don't round twice. 6.48 is nearer to 6.",
+            "other": "Just look at the tenths. 4 is less than 5, so 6."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "2.95 to one decimal place"
+          }
+        },
+        "say": "Your turn. Round it to the nearest tenth.",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "2.95 to one decimal place"
+            },
+            "allowDecimal": true
+          },
+          "answer": 3,
+          "diagnose": [
+            {
+              "response": 2.9,
+              "key": "rounded_down_always_place"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 5 hundredths rounds up: 9 tenths becomes 10 tenths, so 3.0.",
+            "rounded_down_always_place": "5 rounds up, so the 9 tenths goes up to 3.0.",
+            "other": "The 5 rounds up. 2.9 and one more tenth is 3.0, which is 3."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "f8-k1-reteach",
+    "title": "Find the halfway mark",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 6,
+            "max": 7,
+            "step": 0.1,
+            "labelEvery": 10,
+            "marks": [
+              6.5
+            ],
+            "arrow": 6.48
+          }
+        },
+        "say": "Halfway between 6 and 7 is 6.5. 6.48 is just before it.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "before halfway → down"
+          }
+        },
+        "say": "Halfway or more goes up. Before halfway goes down.",
+        "seconds": 5
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "k": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "w": {
+            "int": [
+              1,
+              19
+            ]
+          },
+          "t": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "h": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "x": "round(w + t / 10 + h / 100, 2)",
+          "lo": "k == 0 ? w : round(w + t / 10, 1)",
+          "hi": "k == 0 ? w + 1 : round(w + t / 10 + 0.1, 1)",
+          "R": "(k == 0 ? t : h) >= 5 ? hi : lo"
+        },
+        "bands": {
+          "1": {
+            "k": 0
+          },
+          "3": {
+            "k": {
+              "choose": [
+                0,
+                1
+              ]
+            },
+            "t": {
+              "choose": [
+                4,
+                9
+              ]
+            },
+            "h": {
+              "int": [
+                5,
+                9
+              ]
+            }
+          }
+        },
+        "rep": "number-line",
+        "prompt": "Round {x} to the nearest {k == 0 ? 'whole number' : 'tenth'}.",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "number_line",
+            "min": "{lo}",
+            "max": "{hi}",
+            "step": "{k == 0 ? 0.1 : 0.01}",
+            "labelEvery": 10,
+            "arrow": "{x}"
+          },
+          "allowDecimal": true
+        },
+        "answer": "R",
+        "answerText": "{R}",
+        "explain": "{x} is between {lo} and {hi}. Halfway is {round((lo + hi) / 2, 2)}, so it rounds to {R}.",
+        "misconceptions": [
+          {
+            "id": "rounded_twice",
+            "when": "response == (hi) && (k == 0 && t == 4 && h >= 5) && response != answer",
+            "example": "!(k == 0 && t == 4 && h >= 5) ? answer : (hi)",
+            "overlapOk": "one too many is the error itself, however close it is"
+          },
+          {
+            "id": "rounded_down_always_place",
+            "when": "response == (lo) && (R == hi) && response != answer",
+            "example": "((lo) == (hi) && (k == 0 && t == 4 && h >= 5)) || !(R == hi) ? answer : (lo)",
+            "overlapOk": "one too few is the error itself, however close it is"
+          },
+          {
+            "id": "rounded_wrong_place",
+            "when": "response == (k == 0 ? round(floor(x * 10 + 0.5) / 10, 1) : floor(x + 0.5)) && (abs(num(k == 0 ? round(floor(x * 10 + 0.5) / 10, 1) : floor(x + 0.5)) - num(answer)) != 1) && response != answer",
+            "example": "((k == 0 ? round(floor(x * 10 + 0.5) / 10, 1) : floor(x + 0.5)) == (hi) && (k == 0 && t == 4 && h >= 5)) || ((k == 0 ? round(floor(x * 10 + 0.5) / 10, 1) : floor(x + 0.5)) == (lo) && (R == hi)) || !(abs(num(k == 0 ? round(floor(x * 10 + 0.5) / 10, 1) : floor(x + 0.5)) - num(answer)) != 1) ? answer : (k == 0 ? round(floor(x * 10 + 0.5) / 10, 1) : floor(x + 0.5))"
+          }
+        ],
+        "band3Trap": {
+          "reason": "it is tempting to round twice, or a 9 rounds up",
+          "when": "t == 4 || t == 9"
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "band": 3,
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              2,
+              30
+            ]
+          },
+          "p": {
+            "int": [
+              50,
+              99
+            ]
+          },
+          "q": {
+            "int": [
+              1,
+              49
+            ]
+          },
+          "r": {
+            "int": [
+              50,
+              99
+            ]
+          },
+          "s": {
+            "int": [
+              1,
+              49
+            ]
+          },
+          "a": "round(n - 1 + p / 100, 2)",
+          "b": "round(n + q / 100, 2)",
+          "c": "round(n + r / 100, 2)",
+          "d": "round(n - 1 + s / 100, 2)"
+        },
+        "where": [
+          "q > 40 || p < 60"
+        ],
+        "rep": "symbols",
+        "prompt": "Which numbers round to {n} to the nearest whole number? Choose all of them.",
+        "widget": {
+          "type": "multi-choice",
+          "options": [
+            {
+              "label": "{a}",
+              "value": "{a}"
+            },
+            {
+              "label": "{b}",
+              "value": "{b}"
+            },
+            {
+              "label": "{c}",
+              "value": "{c}"
+            },
+            {
+              "label": "{d}",
+              "value": "{d}"
+            }
+          ]
+        },
+        "answer": "[str(a), str(b)]",
+        "explain": "From {n - 1}.5 up to just below {n}.5 rounds to {n}. So {a} and {b}."
+      }
+    },
+    {
+      "generator": "template",
+      "band": 2,
+      "params": {
+        "vars": {
+          "k": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "w": {
+            "int": [
+              1,
+              60
+            ]
+          },
+          "t": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "h": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "x": "round(w + t / 10 + h / 100, 2)",
+          "lo": "k == 0 ? w : round(w + t / 10, 1)",
+          "hi": "k == 0 ? w + 1 : round(w + t / 10 + 0.1, 1)",
+          "R": "(k == 0 ? t : h) >= 5 ? hi : lo"
+        },
+        "rep": "symbols",
+        "prompt": "Round {x} to {k == 0 ? 'the nearest whole number' : 'one decimal place'}.",
+        "widget": {
+          "type": "number-entry",
+          "allowDecimal": true
+        },
+        "answer": "R",
+        "answerText": "{R}",
+        "explain": "Look at the {k == 0 ? 'tenths' : 'hundredths'} digit, {k == 0 ? t : h}. {(k == 0 ? t : h) >= 5 ? 'It is 5 or more, so go up' : 'It is less than 5, so stay'}: {R}.",
+        "misconceptions": [
+          {
+            "id": "rounded_twice",
+            "when": "response == (hi) && (k == 0 && t == 4 && h >= 5) && response != answer",
+            "example": "!(k == 0 && t == 4 && h >= 5) ? answer : (hi)",
+            "overlapOk": "one too many is the error itself, however close it is"
+          },
+          {
+            "id": "rounded_down_always_place",
+            "when": "response == (lo) && (R == hi) && response != answer",
+            "example": "((lo) == (hi) && (k == 0 && t == 4 && h >= 5)) || !(R == hi) ? answer : (lo)",
+            "overlapOk": "one too few is the error itself, however close it is"
+          },
+          {
+            "id": "rounded_wrong_place",
+            "when": "response == (k == 0 ? round(floor(x * 10 + 0.5) / 10, 1) : floor(x + 0.5)) && (abs(num(k == 0 ? round(floor(x * 10 + 0.5) / 10, 1) : floor(x + 0.5)) - num(answer)) != 1) && response != answer",
+            "example": "((k == 0 ? round(floor(x * 10 + 0.5) / 10, 1) : floor(x + 0.5)) == (hi) && (k == 0 && t == 4 && h >= 5)) || ((k == 0 ? round(floor(x * 10 + 0.5) / 10, 1) : floor(x + 0.5)) == (lo) && (R == hi)) || !(abs(num(k == 0 ? round(floor(x * 10 + 0.5) / 10, 1) : floor(x + 0.5)) - num(answer)) != 1) ? answer : (k == 0 ? round(floor(x * 10 + 0.5) / 10, 1) : floor(x + 0.5))"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "rounded_twice",
+      "description": "Rounds to the nearest hundred first, then rounds that answer (7450 → 7500 → 8000)",
+      "reaction": "Round once, not twice. It is {answer}.",
+      "hint": "Look at just one digit. Which one?"
+    },
+    {
+      "id": "rounded_down_always_place",
+      "description": "Always keeps the lower number when rounding, even when the higher one is nearer (3,850 → 3,000)",
+      "reaction": "It is halfway or more, so it goes up to {answer}.",
+      "hint": "Is it before or after halfway?"
+    },
+    {
+      "id": "rounded_wrong_place",
+      "description": "Rounds to a different place from the one asked (asked for the nearest million, rounds 7,248,516 to 7,200,000)",
+      "reaction": "That's a different place. It should be {answer}.",
+      "hint": "Does it ask for a whole number or a tenth?"
+    }
+  ]
+}

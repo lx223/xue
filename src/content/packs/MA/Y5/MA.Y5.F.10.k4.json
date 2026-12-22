@@ -1,0 +1,378 @@
+{
+  "unit": "MA.Y5.F.10.k4",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y5 maths statutory text (OGL): solve problems involving numbers up to three decimal places",
+    "KP description MA.Y5.F.10.k4"
+  ],
+  "meta": {
+    "title": "Find the missing decimal"
+  },
+  "intro": "Today: find missing numbers in decimal sums.",
+  "win": "You can fill in missing decimals, {name}!",
+  "parentTip": "say a decimal less than 1. Can someone say what to add to make 1?",
+  "episode": {
+    "id": "f10-k4-main",
+    "title": "Work backwards",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "? + 0.35 = 1"
+          }
+        },
+        "say": "A jug for {setting} needs 1 litre. It has 0.35 litres. How much more?",
+        "seconds": 7
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "1 − 0.35 = 0.65"
+          }
+        },
+        "say": "Take what you know from the whole. 100 − 35 is 65 hundredths.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "0.35 + 0.65 = 1.00"
+          }
+        },
+        "say": "Check: 5 and 5 make 10 hundredths, then 1 + 3 + 6 makes 10 tenths.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "0.28 + ? = 1"
+          }
+        },
+        "say": "2 and 8 make 10, 8 and 2 make 10. So 0.82! What is it really?",
+        "seconds": 8,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "0.28 + ? = 1"
+            },
+            "allowDecimal": true
+          },
+          "answer": 0.72,
+          "diagnose": [
+            {
+              "response": 0.82,
+              "key": "next_ten_up"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 28 and 72 make 100.",
+            "next_ten_up": "That's what I did! But 0.28 + 0.82 is 1.10. The tenths need only 9: 0.72.",
+            "other": "100 − 28 = 72, so 0.72."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "4.5 − ? = 3.75"
+          }
+        },
+        "say": "Your turn. What was taken away?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "4.5 − ? = 3.75"
+            },
+            "allowDecimal": true
+          },
+          "answer": 0.75,
+          "diagnose": [
+            {
+              "response": 8.25,
+              "key": "wrong_inverse"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 4.50 − 3.75 = 0.75.",
+            "wrong_inverse": "That adds them. Find the gap instead: 4.50 − 3.75 = 0.75.",
+            "other": "Find the gap: 4.50 − 3.75 = 0.75."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "f10-k4-reteach",
+    "title": "Use a line",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 1,
+          "start": 0.28,
+          "jumps": [
+            0.02,
+            0.7
+          ],
+          "step": 0.1
+        },
+        "say": "Jump from 0.28 to 0.3. Then jump to 1.",
+        "seconds": 5
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "0.02 + 0.7 = 0.72"
+          }
+        },
+        "say": "Add the jumps to find what's missing.",
+        "seconds": 5
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "u": {
+            "choose": [
+              1,
+              1,
+              2,
+              5
+            ]
+          },
+          "g": {
+            "choose": [
+              100,
+              1000
+            ]
+          },
+          "p": {
+            "int": [
+              11,
+              99
+            ]
+          },
+          "t": "u",
+          "a": "p / g",
+          "m": "round(t - a, 3)"
+        },
+        "bands": {
+          "1": {
+            "u": 1,
+            "g": 100
+          },
+          "2": {
+            "g": 100
+          },
+          "3": {
+            "g": 1000,
+            "p": {
+              "int": [
+                101,
+                999
+              ]
+            }
+          }
+        },
+        "where": [
+          "p % 10 != 0"
+        ],
+        "rep": "symbols",
+        "prompt": "{a} + ☐ = {t}",
+        "say": "{a} plus what makes {t}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "text",
+            "text": "{a} + ? = {t}"
+          },
+          "allowDecimal": true
+        },
+        "answer": "m",
+        "answerText": "{m}",
+        "explain": "{t} − {a} = {m}.",
+        "misconceptions": [
+          {
+            "id": "next_ten_up",
+            "when": "response == (round(m + 0.1, 3)) && (abs(num(round(m + 0.1, 3)) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(round(m + 0.1, 3)) - num(answer)) != 1) ? answer : (round(m + 0.1, 3))",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the number has three places, so it takes two exchanges",
+          "when": "g == 1000"
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "band": 2,
+      "params": {
+        "vars": {
+          "t": {
+            "choose": [
+              1,
+              2,
+              5
+            ]
+          },
+          "p": {
+            "int": [
+              11,
+              49
+            ]
+          },
+          "a": "p / 100",
+          "b": "round(t - a, 2)",
+          "c": "round(b + 0.1, 2)",
+          "d": "round(a + 0.05, 2)"
+        },
+        "where": [
+          "p % 10 != 0",
+          "c != d"
+        ],
+        "rep": "number-line",
+        "prompt": "Which two make {t}? Choose both.",
+        "say": "Which two numbers add up to {t}? Choose both.",
+        "widget": {
+          "type": "multi-choice",
+          "show": {
+            "kind": "number_line",
+            "min": 0,
+            "max": "{t}",
+            "step": "{t / 10}",
+            "labelEvery": 10
+          },
+          "options": [
+            {
+              "label": "{a}",
+              "value": "{a}"
+            },
+            {
+              "label": "{b}",
+              "value": "{b}"
+            },
+            {
+              "label": "{c}",
+              "value": "{c}"
+            },
+            {
+              "label": "{d}",
+              "value": "{d}"
+            }
+          ]
+        },
+        "answer": "[str(a), str(b)]",
+        "explain": "{a} + {b} = {t}."
+      }
+    },
+    {
+      "generator": "template",
+      "band": 3,
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "p": {
+            "int": [
+              110,
+              480
+            ]
+          },
+          "off": {
+            "choose": [
+              -10,
+              -1,
+              0,
+              1,
+              10
+            ]
+          },
+          "a": "p / 100",
+          "b": "round(n - a + off / 100, 2)"
+        },
+        "where": [
+          "p % 10 != 0",
+          "b > 0.2"
+        ],
+        "rep": "symbols",
+        "prompt": "Which is true?",
+        "widget": {
+          "type": "single-choice",
+          "options": [
+            {
+              "label": "{a} + {b} > {n}",
+              "value": "{a} + {b} > {n}"
+            },
+            {
+              "label": "{a} + {b} < {n}",
+              "value": "{a} + {b} < {n}"
+            },
+            {
+              "label": "{a} + {b} = {n}",
+              "value": "{a} + {b} = {n}"
+            }
+          ]
+        },
+        "answer": "round(a + b, 2) > n ? a + ' + ' + b + ' > ' + n : round(a + b, 2) < n ? a + ' + ' + b + ' < ' + n : a + ' + ' + b + ' = ' + n",
+        "explain": "{a} + {b} = {round(a + b, 2)}. So {answer}.",
+        "shuffle": false,
+        "misconceptions": [
+          {
+            "id": "not_checked_estimate",
+            "when": "response == (a + ' + ' + b + ' = ' + n) && (off != 0) && (abs(num(a + ' + ' + b + ' = ' + n) - num(answer)) != 1) && response != answer",
+            "example": "!(off != 0) || !(abs(num(a + ' + ' + b + ' = ' + n) - num(answer)) != 1) ? answer : (a + ' + ' + b + ' = ' + n)"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "next_ten_up",
+      "description": "Always goes to the next ten up, even when the ten below is nearer (72 → 80)",
+      "reaction": "That makes too much. The hundredths already make a tenth: {answer}.",
+      "hint": "Add your answer on. Do you get the right total?"
+    },
+    {
+      "id": "wrong_inverse",
+      "description": "Uses the wrong inverse to find a missing number: undoes a subtraction by subtracting again (? − 2500 = 4100 → 1600)",
+      "reaction": "Find the gap between them: {answer}.",
+      "hint": "Is the missing number bigger or smaller than the total?"
+    },
+    {
+      "id": "not_checked_estimate",
+      "description": "Accepts an answer without checking it against an estimate (calls 412,760 a sensible total for 38,120 + 4987, when the estimate is about 43,000)",
+      "reaction": "It's close, but not equal. {answer}.",
+      "hint": "What is the exact total?"
+    }
+  ]
+}
