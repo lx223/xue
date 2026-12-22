@@ -70,25 +70,40 @@ export async function whenQuiet(): Promise<void> {
   } while (g !== generation);
 }
 
+// The last readInTurn still going, so that a passage and then its options are read in the order they appear on
+// screen. Resolves to false if someone spoke over it: whatever was waiting behind it stays unread.
+let lastReading: Promise<boolean> | undefined;
+
 /**
- * Read lines one after another once the current speech (e.g. Pip's question) has finished, calling onLine(i)
- * as each starts and onLine(-1) at the end. Stops if anything else is spoken meanwhile (a tap on an option,
- * the replay button) or when the returned function is called.
+ * Read lines one after another once the current speech (e.g. Pip's question) and any earlier reading have finished,
+ * calling onLine(i) as each starts and onLine(-1) at the end. Stops if anything else is spoken meanwhile (a tap on an
+ * option, the replay button) or when the returned function is called.
  */
 export function readInTurn(lines: string[], onLine: (i: number) => void, delayMs = 60): () => void {
   let stopped = false;
-  void (async () => {
+  const before = lastReading;
+  const mine = (async () => {
     await new Promise((r) => setTimeout(r, delayMs)); // let the question start first (parents speak after children mount)
+    if (before && !(await before)) return false;
+    if (stopped) return true;
     await whenQuiet();
+    let over = false;
     for (let i = 0; i < lines.length && !stopped; i++) {
       onLine(i);
-      const mine = generation + 1;
+      const ours = generation + 1;
       await speak(lines[i]);
-      if (generation !== mine) break; // someone spoke over us
+      if (generation !== ours) {
+        over = !stopped; // someone spoke over us
+        break;
+      }
     }
     if (!stopped) onLine(-1);
     stopped = true;
-  })();
+    return !over;
+  })().finally(() => {
+    if (lastReading === mine) lastReading = undefined;
+  });
+  lastReading = mine;
   return () => {
     stopped = true;
   };

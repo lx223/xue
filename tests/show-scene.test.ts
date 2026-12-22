@@ -24,6 +24,8 @@ const EXTRA: Visual[] = [
   { kind: "picture", src: "/icon.svg", alt: "Pip" },
   { kind: "icon", icon: "hedgehog", label: "hedgehog" },
   { kind: "audio", say: "cat" },
+  { kind: "marked", text: "un[happy]" },
+  { kind: "passage", title: "The fox", text: "A fox ran. It hid.", read: true },
   { kind: "bar_chart", categories: ["a", "b"], values: [3, 5] },
   { kind: "venn", sets: ["even", "> 5"], regions: { "0": [2, 4], "1": [7], "01": [6, 8] } },
   // Round 9 (early years): non-standard units, picture labels, sizes, unmarked lines

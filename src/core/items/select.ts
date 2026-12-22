@@ -11,7 +11,12 @@ export interface SelectOptions {
   /** Band for the i-th item of this selection (stage progression); wins over `band`. Specs with a fixed band keep it. */
   bandFor?: (i: number) => number;
   canRender?: (widgetType: string) => boolean; // defaults to "has a built widget"
+  /** Questions already asked this session: not asked again while the pack has others to ask. Added to here. */
+  asked?: Set<string>;
 }
+
+/** Tries at finding a question that hasn't been asked before one is asked again. */
+const FRESH_TRIES = 12;
 
 /** Make one item from a pack spec, with widget names normalised to the SPEC vocabulary. */
 export function makeItem(pack: ContentPack, specIndex: number, rng: Rng, opts: SelectOptions = {}, position = 0): Item {
@@ -24,14 +29,15 @@ export function makeItem(pack: ContentPack, specIndex: number, rng: Rng, opts: S
 
 /**
  * Pick n fresh items for a unit, cycling through the pack's item specs so representations are mixed.
- * Avoids repeating the same prompt within one selection, and skips items whose widget isn't built.
+ * Avoids repeating a question within one selection (a small bank may run out, and then it does), and skips items whose widget isn't built.
  */
 export function selectItems(pack: ContentPack, n: number, rng: Rng, avoid: Set<string> = new Set(), opts: SelectOptions = {}): Item[] {
   const canRender = opts.canRender ?? isBuiltWidget;
   let order = rng.shuffle(pack.items.map((_, i) => i));
   const out: Item[] = [];
-  for (let k = 0; out.length < n && k < n * 10 && order.length; k++) {
-    const specIndex = order[out.length % order.length];
+  let repeats = 0; // for this place in the selection: each one moves on to the next spec
+  for (let k = 0; out.length < n && k < n * (FRESH_TRIES + 10) && order.length; k++) {
+    const specIndex = order[(out.length + repeats) % order.length];
     let item: Item;
     try {
       item = makeItem(pack, specIndex, rng, opts, out.length);
@@ -43,9 +49,11 @@ export function selectItems(pack: ContentPack, n: number, rng: Rng, avoid: Set<s
       order = order.filter((x) => x !== specIndex); // this spec needs a widget we don't have yet
       continue;
     }
-    const key = `${item.kind}|${item.prompt}|${JSON.stringify(item.widget)}`;
-    if (avoid.has(key)) continue;
+    const key = item.key ?? `${item.kind}|${item.prompt}|${JSON.stringify(item.widget)}`;
+    if ((avoid.has(key) || opts.asked?.has(key)) && repeats++ < FRESH_TRIES) continue;
+    repeats = 0;
     avoid.add(key);
+    opts.asked?.add(key);
     out.push(item);
   }
   return out;
