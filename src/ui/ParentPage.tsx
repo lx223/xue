@@ -14,6 +14,7 @@ import { Meter, MeterIndicator, MeterLabel, MeterTrack } from "@ui-sdk/react/met
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
 import { toast } from "@ui-sdk/react/toast";
 import { useEffect, useMemo, useState } from "react";
+import { CAN_SHARE } from "../analytics";
 import type { MasteryState } from "../core/learner/mastery";
 import type { Curriculum } from "../core/curriculum/types";
 import { SUBJECTS } from "../core/curriculum/ids";
@@ -26,6 +27,7 @@ import { EpisodePlayer } from "./EpisodePlayer";
 import { ProfileForm, YearSelect, yearLabel } from "./Setup";
 import { DEFAULT_YEAR } from "../core/planner/scope";
 import { type Profile, services, subjectsFor } from "./services";
+import { SharingNotice, SharingSwitch } from "./Sharing";
 import { TablesReport } from "./tables/TablesReport";
 
 const STATE: Record<MasteryState, { label: string; tone: string }> = {
@@ -72,6 +74,8 @@ export function ParentPage({ profile, onProfile, onClose }: { profile: Profile; 
             Back to Pip
           </Button>
         </header>
+
+        {CAN_SHARE && profile.sharing === undefined && <SharingNotice onDone={(sharing) => onProfile({ ...profile, sharing })} />}
 
         <TabsPanel value="progress">
           {!profile.year && <AskYear profile={profile} onProfile={onProfile} />}
@@ -140,6 +144,13 @@ export function ParentPage({ profile, onProfile, onClose }: { profile: Profile; 
               }}
             />
           </section>
+
+          {CAN_SHARE && (
+            <section className="gu-card">
+              <h2>Sharing</h2>
+              <SharingSwitch checked={profile.sharing ?? false} onChange={(sharing) => onProfile({ ...profile, sharing })} />
+            </section>
+          )}
 
           <section className="gu-card">
             <h2>Testing</h2>

@@ -8,7 +8,7 @@ test("a grown-up sets up Pip, and it is remembered next time", async ({ page }) 
 
   await page.getByLabel("Child's first name").fill("Amina");
   await page.getByLabel("School year").selectOption({ label: "Year 3" });
-  await page.getByRole("switch").click();
+  await page.getByRole("switch", { name: "Set a real-world reward" }).click();
   await page.getByLabel("The reward").fill("a swim");
   await start.click();
   await expect(page.getByRole("heading", { name: "Hi Amina!" })).toBeVisible();
