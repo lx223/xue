@@ -129,6 +129,16 @@ In the app (and in `npm test`) a pack with problems is dropped and reported in G
 
 To change the flow, edit `src/core/session/flows.ts`.
 
+## Checks and deploys
+
+`.github/workflows/ci.yml` runs on every pull request and on every push to `main`:
+- **Test**: the full `npm test`
+- **Build**: `npm run build`, type check included
+- **Content**: Reception to Year 3 still have a pack for every knowledge point. On a pull request, every pack it adds or changes must also pass the strict `content:check`.
+- **Dependencies** (pull requests only): no new package with a known serious vulnerability
+
+A push to `main` that passes Test, Build and Content is deployed to https://lx223.github.io/xue/.
+
 ## Known gaps
 
 - Content needs review by a person. White Rose step names are approximate.
