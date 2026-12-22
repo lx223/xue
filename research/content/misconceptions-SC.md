@@ -47,3 +47,23 @@ Ids for science packs. The rules and format are in `misconceptions.md`. An id is
 | `season_order_mix` | Puts the seasons in the wrong order (winter straight after summer) |
 | `days_shorter_in_time` | Thinks a winter day has fewer hours, rather than fewer light hours |
 | `hail_sleet_swap` | Mixes up sleet and hail |
+
+## Y2
+
+| id | meaning |
+|---|---|
+| `colour_changes_result` | Thinks something that doesn't matter, such as colour, changed the result of a test |
+| `same_shape_different_size` | Thinks shapes of different sizes or turned round can't be in the same group |
+| `dead_never_alive_swap` | Says something dead was never alive, or something never alive is dead (a stone is dead) |
+| `seed_is_dead` | Thinks a seed is dead or not living because it is dry and still |
+| `seed_needs_light` | Thinks a seed needs light to start growing |
+| `plant_food_from_soil` | Thinks plants eat soil or that soil is their food |
+| `change_all_things` | Changes more than one thing between the plants in a test |
+| `baby_never_changes` | Thinks animals only get bigger as they grow and never change shape |
+| `plants_animals_need_same_food` | Thinks air, or water, is not a real need because we can't see it or don't feel it |
+| `never_eat_treats` | Sorts foods into good and bad, or thinks one food group is enough |
+| `clean_looks_no_germs` | Thinks hands that look clean have no germs |
+| `habitat_is_a_home_only` | Thinks a habitat is only a nest or house, not a place that gives food, water and shelter |
+| `chain_arrow_backwards` | Points food chain arrows at the food, meaning 'eats' |
+| `strongest_material_best` | Chooses the strongest or shiniest material, not the one that suits the job |
+| `all_solids_same_change` | Thinks any solid can be bent or stretched, or that none can |
