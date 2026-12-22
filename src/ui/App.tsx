@@ -1,12 +1,13 @@
 import { Button } from "@ui-sdk/react/button";
 import { Toast, ToastClose, ToastDescription, ToastRegion, ToastTitle } from "@ui-sdk/react/toast";
 import { lazy, Suspense, useEffect, useState } from "react";
+import { configureSharing, reportGrownUps, reportProblem, reportSetup, watchForCrashes } from "../analytics";
 import type { UnitId } from "../core/curriculum/types";
 import type { SessionSummary } from "../core/session/session";
 import { Buddy } from "./Buddy";
 import { Home } from "./Home";
 import { Setup } from "./Setup";
-import { loadProfile, loadServices, type Profile, saveProfile, services, subjectsFor } from "./services";
+import { loadProfile, loadServices, type Profile, saveProfile, scopeFor, services, subjectsFor } from "./services";
 
 // Downloaded after the home screen is showing, so a phone gets something to look at first.
 const importSession = () => import("./SessionScreen");
@@ -17,6 +18,8 @@ const SessionScreen = lazy(() => importSession().then((m) => ({ default: m.Sessi
 const ParentPage = lazy(() => importParent().then((m) => ({ default: m.ParentPage })));
 const ChooseScreen = lazy(() => importChoose().then((m) => ({ default: m.ChooseScreen })));
 const TablesScreen = lazy(() => importTables().then((m) => ({ default: m.TablesScreen })));
+
+const shareAs = (p: Profile | null) => configureSharing(p && { sharing: p.sharing, year: scopeFor(p).year });
 
 type Screen = "home" | "choose" | "session" | "tables" | "parent";
 
@@ -40,7 +43,12 @@ export function App() {
 }
 
 function Screens() {
-  const [profile, setProfile] = useState<Profile | null>(loadProfile);
+  const [profile, setProfile] = useState<Profile | null>(() => {
+    const p = loadProfile();
+    shareAs(p);
+    return p;
+  });
+  useEffect(watchForCrashes, []);
   const [screen, setScreen] = useState<Screen>("home");
 
   const [topic, setTopic] = useState<string | null>(null); // open in the chooser
@@ -54,6 +62,7 @@ function Screens() {
   const failed = (e: unknown) => {
     console.error("Could not load lessons", e);
     setLoadFailed(true);
+    reportProblem("lessons_not_loaded");
   };
   useEffect(() => {
     let live = true;
@@ -70,10 +79,19 @@ function Screens() {
 
   const updateProfile = (p: Profile) => {
     saveProfile(p);
+    shareAs(p);
     setProfile(p);
   };
 
-  if (!profile) return <Setup onDone={updateProfile} />;
+  if (!profile)
+    return (
+      <Setup
+        onDone={(p) => {
+          updateProfile(p);
+          reportSetup({ year: scopeFor(p).year, reward: p.reward });
+        }}
+      />
+    );
   if (loadFailed) return <LoadFailed />;
   if (screen === "home")
     return (
@@ -87,7 +105,10 @@ function Screens() {
           setTopic(null);
           void importChoose().then(() => setScreen("choose"), failed);
         }}
-        onGrownUps={() => void importParent().then(() => setScreen("parent"), failed)}
+        onGrownUps={() => void importParent().then(() => {
+          setScreen("parent");
+          reportGrownUps();
+        }, failed)}
       />
     );
   if (screen === "choose")
@@ -114,7 +135,7 @@ function Screens() {
         profile={profile}
         chosen={chosen}
         onExit={(summary?: SessionSummary) => {
-          if (!summary) services.log.append({ type: "session_ended" }, services.clock.now()); // stopped early
+          if (!summary) services.log.append({ type: "session_ended", stopped: true }, services.clock.now());
           setScreen(chosen ? "choose" : "home");
         }}
       />

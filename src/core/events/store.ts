@@ -28,6 +28,20 @@ export class MemoryEventLog implements EventLog {
   }
 }
 
+/** The same log, telling `seen` about each new event and what was in the log before it. */
+export function observe(log: EventLog, seen: (e: TutorEvent, before: TutorEvent[]) => void): EventLog {
+  return {
+    append(body, at) {
+      const before = log.all();
+      const e = log.append(body, at);
+      seen(e, before);
+      return e;
+    },
+    all: () => log.all(),
+    clear: () => log.clear(),
+  };
+}
+
 export const EVENTS_KEY = "tutor.events.v2";
 export const LEGACY_EVENTS_KEYS = ["tutor.events.v1"];
 

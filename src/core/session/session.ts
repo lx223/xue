@@ -54,7 +54,7 @@ export function* runSession(d: SessionDeps): Generator<Step, SessionSummary, Ste
   const log = (e: TutorEventBody) => d.log.append(e, d.clock.now());
   const priorEvents = d.log.all();
   const firstTime = !priorEvents.some((e) => e.type === "session_started");
-  log({ type: "session_started" });
+  log({ type: "session_started", ...(d.chosen ? { chosen: true } : {}) });
 
   const teachable = (u: UnitId) => d.packs[u] !== undefined;
   const before = computeMastery(d.log.all(), d.curriculum);
@@ -113,7 +113,9 @@ export function* runSession(d: SessionDeps): Generator<Step, SessionSummary, Ste
     const u = mainCtx.unit;
     const pack = mainCtx.pack;
     yield { kind: "say", mood: "happy", cta: "OK!", line: pack.intro.replace("{name}", name) };
+    log({ type: "lesson_started", unit: u.id, flow: plan.main.flow });
     const result = yield* runFlow(plan.main.flow, mainCtx);
+    log({ type: "lesson_ended", unit: u.id, result });
     summary.learnt = u.id;
     summary.result = result;
     if (result === "secure" || result === "known") {
