@@ -26,6 +26,7 @@ export const TOPIC_LABELS: Record<string, { title: string; icon: string }> = {
   "EN.CMP": { title: "Writing", icon: "📝" },
   "EN.GRM": { title: "Sentences and punctuation", icon: "!?" },
   "EN.EXT": { title: "Extra adventures", icon: "🚀" },
+  "SC.NW": { title: "The world around us", icon: "🌍" },
   "SC.WS": { title: "Being a scientist", icon: "🔎" },
   "SC.PLT": { title: "Plants", icon: "🌱" },
   "SC.ANM": { title: "Animals and us", icon: "🦊" },
