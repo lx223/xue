@@ -122,7 +122,7 @@ const Caption: React.FC<SceneInput<CaptionP>> = ({ props }) => {
   return (
     <Stage>
       <g textAnchor="middle" fontWeight={900}>
-        <text x={SCENE_W / 2} y={330} fontSize={props.text.length > 16 ? 96 : 150} fill={C.ink} opacity={t}>
+        <text x={SCENE_W / 2} y={330} fontSize={Math.min(150, 1960 / props.text.length)} fill={C.ink} opacity={t}>
           {props.text}
         </text>
         {props.sub && (
