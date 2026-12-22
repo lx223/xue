@@ -87,7 +87,7 @@ src/ui                screens: home, choose (topics and lessons), dress (dressin
 **Pip:** use `<Buddy>` (`src/ui/Buddy.tsx`) wherever Pip appears. It draws Pip in 3D with [three.js](https://threejs.org) (MIT), wearing whatever the child chose. Everything is built from code, so there are no model files and no artwork licences to track. three.js is about 140 KB compressed and downloads after the home screen shows.
 - Until it arrives, or in a browser without WebGL 2, `FlatPip.tsx` draws the same Pip as an SVG, with the child's colour but no decorations, and dressing up isn't offered.
 - One WebGL context serves every Pip on the page, because phones allow only a few.
-- With no graphics chip, or when the device asks for reduced motion, Pip is a still picture that changes only when something does.
+- With no graphics chip, on a device too slow to keep up, or when the device asks for reduced motion, Pip is a still picture that changes only when something does.
 
 ## Dressing up Pip
 

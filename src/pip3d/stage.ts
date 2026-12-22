@@ -11,6 +11,10 @@ const VIEW = { size: 3.42, centreY: 0.36 };
 const FPS = 30;
 const HOP_S = 0.45;
 const MAX_DPR = 2;
+/** Slower than this between frames, on average, and Pip stops moving so the lesson gets the time instead. */
+const SLOW_FRAME_MS = 50;
+/** Drawing done by the processor, not a graphics chip. Browsers don't reliably say so when asked not to. */
+const SOFTWARE = /swiftshader|llvmpipe|softpipe|software|basic render/i;
 const PICTURE_PX = 208;
 const AT_REST: Pose = { mood: "happy", talking: false, t: 0, since: Infinity, turn: 0, hop: 1 };
 
@@ -49,11 +53,13 @@ export class Stage {
   private pictures = new Map<DecorationId, HTMLCanvasElement>();
   private frame = 0;
   private last = 0;
+  private ticked = 0;
+  private frameMs = 1000 / 60;
 
   /** `still`: no animation, one picture for each change. For slow devices, and people who prefer less motion. */
   private constructor(
     private renderer: WebGLRenderer,
-    readonly still: boolean,
+    private still: boolean,
   ) {
     renderer.setPixelRatio(1);
     renderer.setClearColor("#000000", 0);
@@ -73,11 +79,12 @@ export class Stage {
     const wants = { alpha: true, antialias: true, powerPreference: "low-power" } as const;
     try {
       const quick = webgl(canvas, { ...wants, failIfMajorPerformanceCaveat: true });
-      // No graphics chip: a fresh canvas is needed after a refusal, and only stills are quick enough.
+      // Refused for want of a graphics chip: ask again on a fresh canvas, as the refusal sticks to the first.
       const slow = quick ? null : document.createElement("canvas");
       const context = quick ?? (slow && webgl(slow, wants));
       if (!context) return null;
-      return new Stage(new WebGLRenderer({ canvas: slow ?? canvas, context, ...wants }), calm || !quick);
+      const still = calm || !quick || SOFTWARE.test(rendererName(context));
+      return new Stage(new WebGLRenderer({ canvas: slow ?? canvas, context, ...wants }), still);
     } catch (e) {
       console.warn("3D is unavailable, so Pip is drawn flat", e);
       return null;
@@ -152,6 +159,7 @@ export class Stage {
   private tick = (now: number) => {
     this.frame = 0;
     if (!this.views.size) return;
+    this.watchSpeed(now);
     const turning = [...this.views].some((v) => v.turn !== v.turnTo);
     if (!this.still) this.wake();
     // Idle breathing doesn't need every frame; turning does. The 4 ms allows for frames that come slightly early.
@@ -170,6 +178,16 @@ export class Stage {
       v.dirty = false;
     }
   };
+
+  private watchSpeed(now: number) {
+    const ms = now - this.ticked;
+    this.ticked = now;
+    if (this.still || ms > 500) return; // the first frame, or back from another tab
+    this.frameMs += (ms - this.frameMs) * 0.03;
+    if (this.frameMs < SLOW_FRAME_MS) return;
+    this.still = true;
+    this.redraw();
+  }
 
   private drawPip(v: View, now: number) {
     if (this.dressed !== v.look) {
@@ -205,6 +223,12 @@ export class Stage {
 }
 
 const webgl = (canvas: HTMLCanvasElement, options: WebGLContextAttributes) => canvas.getContext("webgl2", options) as WebGL2RenderingContext | null;
+
+/** The plain name is hidden in some browsers, and the detailed one in others. */
+function rendererName(gl: WebGL2RenderingContext): string {
+  const detail = gl.getExtension("WEBGL_debug_renderer_info");
+  return `${gl.getParameter(gl.RENDERER)} ${detail ? gl.getParameter(detail.UNMASKED_RENDERER_WEBGL) : ""}`;
+}
 
 /** How far to turn each decoration for its picture. */
 const ANGLE: Partial<Record<DecorationId, number>> = { cape: Math.PI - 0.6, "dino-spikes": Math.PI / 2 + 0.55, "rocket-pack": 0.45, "round-glasses": -0.25, "star-glasses": -0.25, "hero-mask": -0.2, "butterfly-wings": 0.2, "space-helmet": -0.2, "pirate-hat": -0.2, "bow-tie": 0 };
