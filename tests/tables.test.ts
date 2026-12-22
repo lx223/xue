@@ -59,7 +59,8 @@ describe("times-table facts", () => {
       // The answer may appear only as one of the numbers in the question (for example 1 × 6, or 5 × 1).
       const given = q.form === "product" ? [q.a, q.b, 5, 10] : [q.a];
       if (!given.includes(answerOf(q))) expect(hint.match(/\d+/g)?.map(Number) ?? [], hint).not.toContain(answerOf(q));
-      for (const [, x, y, z] of hint.matchAll(/(\d+) lots of (\d+) is (\d+)/g)) expect(Number(x) * Number(y)).toBe(Number(z));
+      expect(hint).toMatch(/^[A-Z]/);
+      for (const [, x, y, z] of hint.matchAll(/Start with (\d+) lots of (\d+)\. That's (\d+)/g)) expect(Number(x) * Number(y)).toBe(Number(z));
       for (const [, x, y] of hint.matchAll(/^Double (\d+) is (\d+)/g)) expect(2 * Number(x)).toBe(Number(y));
     }
   });

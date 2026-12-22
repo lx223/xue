@@ -59,7 +59,8 @@ export const TRICKS: Record<number, string> = {
   9: "For times 9, do 10 lots, then take one lot away.",
 };
 
-/** A way to work the fact out, without giving the answer. Uses whichever of the two numbers has the easier trick. */
+/** A way to work the fact out, without giving the answer. Uses whichever of the two numbers has the easier trick.
+ * Starts with a word: after "We want 6 rows of 7." a digit would read as 7.5. */
 export function hintText(q: Question): string {
   if (q.form === "missing") return `There ${q.a === 1 ? "is 1 row" : `are ${q.a} rows`}. How many are in each row?`;
   const has = (n: number) => q.a === n || q.b === n;
@@ -67,12 +68,12 @@ export function hintText(q: Question): string {
   if (has(1)) return `It's one row of ${other(1)}. How many is that?`;
   if (has(2)) return `Double ${other(2)}. What is ${other(2)} add ${other(2)}?`;
   if (has(5)) return `Count in 5s, ${other(5)} times. 5, 10…`;
-  if (has(9)) return `10 lots of ${other(9)} is ${10 * other(9)}. Now take one ${other(9)} away.`;
+  if (has(9)) return `Start with 10 lots of ${other(9)}. That's ${10 * other(9)}. Now take one ${other(9)} away.`;
   if (has(4)) return `Double ${other(4)} is ${2 * other(4)}. Now double again.`;
   if (has(3)) return `Double ${other(3)} is ${2 * other(3)}. Now add one more ${other(3)}.`;
-  if (has(6)) return `5 lots of ${other(6)} is ${5 * other(6)}. Now add one more ${other(6)}.`;
+  if (has(6)) return `Start with 5 lots of ${other(6)}. That's ${5 * other(6)}. Now add one more ${other(6)}.`;
   if (has(8)) return `Double ${other(8)} is ${2 * other(8)}. Double again is ${4 * other(8)}. Now double once more.`;
-  return `5 lots of 7 is 35, and 2 lots of 7 is 14. Put them together.`;
+  return `Start with 5 lots of 7. That's 35, and 2 lots of 7 is 14. Put them together.`;
 }
 
 /** Pip's reaction to a wrong answer: say what the child's answer would be right for, when we can tell. */
