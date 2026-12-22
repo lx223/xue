@@ -70,11 +70,14 @@ function Screens() {
   useEffect(() => void loadStage(), []); // Pip is flat until this is ready
 
   // Curriculum + packs load behind the setup and home screens; load again when the child's year or subjects change.
-  const failed = (e: unknown) => {
-    console.error("Could not load lessons", e);
-    setLoadFailed(true);
-    reportProblem("lessons_not_loaded");
-  };
+  // Reloading or closing the page also fails its downloads, and Safari says so just before the page goes. Nothing is wrong
+  // then, so wait a moment: if the page is going, this never runs.
+  const failed = (e: unknown) =>
+    void setTimeout(() => {
+      console.error("Could not load lessons", e);
+      setLoadFailed(true);
+      reportProblem("lessons_not_loaded");
+    }, 500);
   useEffect(() => {
     let live = true;
     setLoadFailed(false);
@@ -90,8 +93,17 @@ function Screens() {
 
   const startSession = (unit?: UnitId) => {
     choicesBefore.current = choicesNow();
+    importDress().catch(() => {}); // ready for the end of the session; if it fails, endSession copes
     setChosen(unit);
     setScreen("session");
+  };
+  const endSession = (summary?: SessionSummary) => {
+    if (!summary) services.log.append({ type: "session_ended", stopped: true }, services.clock.now());
+    const back = chosen ? "choose" : "home";
+    if (!summary || !canDressUp() || choicesNow() <= choicesBefore.current) return setScreen(back);
+    // Straight to the new decoration, without a glimpse of the screen in between.
+    setDressing({ earned: true, back });
+    importDress().then(() => setScreen("dress"), () => setScreen(back));
   };
   const dressUp = (earned: boolean, back: Screen) => {
     setDressing({ earned, back });
@@ -151,12 +163,7 @@ function Screens() {
       <SessionScreen
         profile={profile}
         chosen={chosen}
-        onExit={(summary?: SessionSummary) => {
-          if (!summary) services.log.append({ type: "session_ended", stopped: true }, services.clock.now());
-          const back = chosen ? "choose" : "home";
-          setScreen(back);
-          if (summary && canDressUp() && choicesNow() > choicesBefore.current) dressUp(true, back);
-        }}
+        onExit={endSession}
       />
     );
 
