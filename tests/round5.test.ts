@@ -84,19 +84,11 @@ describe("Regroup scene", () => {
     expect(states.at(-1)).toEqual({ hundreds: 0, tens: 6, ones: 3 });
   });
   it("renders at every stage of the animation", async () => {
-    const { Thumbnail } = await import("@remotion/player");
+    const { SceneStill } = await import("../src/scenes/ScenePlayer");
     const props = { tens: 4, ones: 2, steps: [{ do: "break-ten" }, { do: "remove", tens: 1, ones: 7 }] };
     for (const frame of [0, 30, 60, 149]) {
       const html = renderToStaticMarkup(
-        h(Thumbnail, {
-          component: SCENE_DEFS.Regroup.component as never,
-          inputProps: { props, shape: "star" },
-          compositionWidth: 1280,
-          compositionHeight: 720,
-          durationInFrames: 150,
-          frameToDisplay: frame,
-          fps: 30,
-        }),
+        h(SceneStill, { scene: "Regroup", props, shape: "star", frames: 150, frame }),
       );
       expect(html).toMatch(/<svg/);
     }

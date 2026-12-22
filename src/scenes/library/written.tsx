@@ -1,11 +1,12 @@
 // Written: a written method worked step by step (round 8) — column addition and subtraction with exchanges, short
 // and long multiplication, short (bus stop) and long division. Each column (or division step) appears in turn with
 // its exchange marks; the caption gives the whole calculation once it is done.
-import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { transform } from "motion";
 import { writtenLayout, writtenProblems, type WrittenMethod } from "../../core/items/written";
 import { s } from "../../core/schema";
 import { WrittenSVG } from "../../visuals/written";
 import { defineScene, SCENE_H, SCENE_W, Stage, type SceneInput } from "../common";
+import { useTimeline } from "../timeline";
 
 type WrittenP = { method: WrittenMethod; a: number; b: number; caption?: "sum" | "none" };
 
@@ -15,10 +16,9 @@ const SIGN: Record<WrittenMethod, string> = { add: "+", sub: "−", "short-mul":
 export const framesPerStep = (steps: number, duration: number) => Math.max(8, (duration - 30) / (steps + 1));
 
 const Written: React.FC<SceneInput<WrittenP>> = ({ props }) => {
-  const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
+  const { frame, frames } = useTimeline();
   const layout = writtenLayout(props.method, props.a, props.b);
-  const per = framesPerStep(layout.steps, durationInFrames);
+  const per = framesPerStep(layout.steps, frames);
   const at = (step: number) => 10 + step * per;
   const upTo = Math.floor((frame - 10) / per);
   const done = upTo >= layout.steps;
@@ -26,7 +26,7 @@ const Written: React.FC<SceneInput<WrittenP>> = ({ props }) => {
   return (
     <Stage caption={caption}>
       <svg x={140} y={20} width={SCENE_W - 280} height={SCENE_H - 140}>
-        <WrittenSVG layout={layout} upTo={Math.max(0, upTo)} fade={(st) => interpolate(frame, [at(st), at(st) + 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />
+        <WrittenSVG layout={layout} upTo={Math.max(0, upTo)} fade={(st) => transform(frame, [at(st), at(st) + 10], [0, 1])} />
       </svg>
     </Stage>
   );

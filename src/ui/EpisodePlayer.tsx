@@ -1,5 +1,4 @@
 // Plays an episode beat by beat: animation + spoken line, with "your turn" pauses that react to what the child did.
-import { Player, type PlayerRef } from "@remotion/player";
 import { Button } from "@ui-sdk/react/button";
 import { useEffect, useRef, useState } from "react";
 import type { Answer, Beat, Episode, Theme } from "../core/content/types";
@@ -9,7 +8,8 @@ import { expectedAnswer } from "../core/content/your-turn";
 import { fill } from "../core/buddy/lines";
 import { playProps } from "../core/content/flash-beat";
 import type { Mood } from "../core/stages/types";
-import { FPS, sceneComponent, SCENE_H, SCENE_W } from "../scenes/registry";
+import { ScenePlayer } from "../scenes/ScenePlayer";
+import { FPS } from "../scenes/timeline";
 import { Widget } from "../widgets/Widget";
 import { UI_CHECKS } from "./checks";
 import { BuddySays } from "./SpeechBubble";
@@ -45,7 +45,6 @@ export function EpisodePlayer({
   const [replay, setReplay] = useState(0);
   const turns = useRef<YourTurnResult[]>([]);
   const flags = useRef({ anim: false, speech: false });
-  const playerRef = useRef<PlayerRef>(null);
   const beat = episode.beats[i];
   const vars = { name: childName, item: theme.item, items: theme.items, setting: theme.setting };
   const line = fill(beat.say, vars);
@@ -67,17 +66,6 @@ export function EpisodePlayer({
 
   useEffect(() => {
     flags.current = { anim: false, speech: false };
-    const p = playerRef.current;
-    if (!p) return;
-    const onEnded = () => {
-      flags.current.anim = true;
-      maybeAdvance();
-    };
-    p.addEventListener("ended", onEnded);
-    p.seekTo(0);
-    p.play();
-    return () => p.removeEventListener("ended", onEnded);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [i, replay]);
 
   const answer = (a: Answer) => {
@@ -114,21 +102,17 @@ export function EpisodePlayer({
         </div>
       ) : (
         <div className="episode-stage">
-          <Player
+          <ScenePlayer
             key={`p${i}-${replay}`}
-            ref={playerRef}
-            component={sceneComponent(beat.scene)}
-            inputProps={{ props: { ...playProps(beat) }, shape: theme.shape }}
-            durationInFrames={frames}
-            fps={FPS}
-            compositionWidth={SCENE_W}
-            compositionHeight={SCENE_H}
-            moveToBeginningWhenEnded={false}
-            style={{ width: "100%", aspectRatio: `${SCENE_W} / ${SCENE_H}` }}
-            autoPlay
-            // Scenes have no sound (Pip's voice is separate). Unmuted, the player waits for the browser's audio to
-            // start before it moves, and never moves if that fails.
-            initiallyMuted
+            scene={beat.scene}
+            props={{ ...playProps(beat) }}
+            shape={theme.shape}
+            frames={frames}
+            onEnded={() => {
+              if (phase !== "play") return; // it plays again behind Pip's reaction, which waits for Next
+              flags.current.anim = true;
+              maybeAdvance();
+            }}
           />
         </div>
       )}

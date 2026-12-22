@@ -1,12 +1,12 @@
-// Storyboard: every beat of a pack's episode and re-teach as a still (Remotion Thumbnail at the beat's last frame),
+// Storyboard: every beat of a pack's episode and re-teach as a still (the scene at the beat's last frame),
 // with Pip's line and any your-turn widget. For reviewers (and quick "does anything render blank?" checks).
 // Open from Grown-ups → Content → Storyboard, or directly: ?storyboard=MA.Y2.M.3.k1 (several: comma-separated).
-import { Thumbnail } from "@remotion/player";
 import { useEffect, useState } from "react";
 import type { ContentPack, Episode, Theme } from "../core/content/types";
 import { fill } from "../core/buddy/lines";
 import { playProps } from "../core/content/flash-beat";
-import { FPS, sceneComponent, SCENE_H, SCENE_W } from "../scenes/registry";
+import { SceneStill } from "../scenes/ScenePlayer";
+import { FPS } from "../scenes/timeline";
 import { Widget } from "../widgets/Widget";
 import { THEMES } from "../content/themes";
 import { loadCatalog } from "../catalog";
@@ -23,16 +23,7 @@ function EpisodeBoard({ episode, theme, label }: { episode: Episode; theme: Them
           const frames = Math.max(1, Math.round((b.seconds ?? 5) * FPS));
           return (
             <li key={i} className="sb-beat" data-scene={b.scene}>
-              <Thumbnail
-                component={sceneComponent(b.scene)}
-                inputProps={{ props: { ...playProps(b) }, shape: theme.shape }}
-                compositionWidth={SCENE_W}
-                compositionHeight={SCENE_H}
-                durationInFrames={frames}
-                frameToDisplay={frames - 1}
-                fps={FPS}
-                style={{ width: "100%", aspectRatio: `${SCENE_W} / ${SCENE_H}` }}
-              />
+              <SceneStill scene={b.scene} props={{ ...playProps(b) }} shape={theme.shape} frames={frames} frame={frames} />
               <p className="sb-say">
                 <code>{b.scene}</code> {fill(b.say, vars)}
               </p>

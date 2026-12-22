@@ -60,7 +60,8 @@ src/core/tables       times tables, 1 × 1 to 9 × 9: facts.ts (facts, tricks, h
 src/content/packs     content packs, JSON only: packs/<SUBJECT>/<YEAR>/<knowledge-point id>.json (npv2/ = the original six)
 src/visuals           shared SVG views used by scenes AND widgets: blocks (H/T/O), place-value chart (H/T/O),
                       part-whole, number line, ten frame, objects, array, equation, number, words, text
-src/scenes            registry.ts + library/*.tsx: each scene = Remotion component + param schema
+src/scenes            registry.ts + library/*.tsx: each scene = component + param schema; timeline.ts (the clock scenes draw from),
+                      ScenePlayer.tsx (plays a scene, or shows it stopped at one frame)
 src/widgets           registry.ts + kinds/<interaction>.tsx: one widget per SPEC interaction type, Placeholder fallback
 src/ui                screens: home, choose (topics and lessons), session, episode player, grown-ups, setup
 ```
@@ -74,6 +75,8 @@ src/ui                screens: home, choose (topics and lessons), session, episo
 **Phones and tablets.** `src/ui/touch.css` is loaded last and holds every small-screen rule: phone upright (≤ 600px wide), phone on its side (≤ 500px high), tablet upright, and landscape. The aim is that the question and its Check button are on screen together, nothing scrolls sideways, and touch targets are at least 44px. Check new widgets in `?gallery` at 360×640 and 740×360. On grids, a child can hold and slide to aim, and lifting places the point.
 
 **First load.** The home and setup screens don't import the engine, widgets or packs. Those download behind them (`src/ui/App.tsx`), with packs in one file per subject and year (`vite.config.ts`). Keep `src/ui/services.ts` and `Home.tsx` free of static imports from `src/catalog.ts`, `src/widgets` and `src/scenes`.
+
+**Lesson animation:** [Motion](https://motion.dev) (`motion`, MIT) runs the playback clock and supplies the springs. A scene keeps no animation state: it reads the current frame from `useTimeline()` and draws that moment, using `springAt()` for movement. That is what lets the storyboard and the tests show any moment of a lesson. Timings are in frames, 30 to a second, but playback draws at the screen's own rate, so `frame` can be fractional: never compare it with `===`.
 
 ## Importing the knowledge-point map
 
@@ -188,4 +191,3 @@ npm run test:e2e -- --project=chrome --headed           # watch it happen
 - Pip only uses voices that run on the device, because online ones send the text (and the child's name) to a company. A device with no English voice of its own shows the words without sound.
 - A session stopped half-way restarts that unit's flow next time.
 - The tap-cubes bundling widget is custom SVG, not a UI SDK part (there's no ready-made equivalent).
-- Remotion licence: free for individuals and small companies, paid above that. Check the terms before a company uses it.
