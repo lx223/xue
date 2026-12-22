@@ -159,7 +159,7 @@ Items are `{ "generator": "template", "band"?: n, "params": {…} }` — exactly
 
 ### Difficulty bands
 
-The item's band is the spec's `band` if it has one; otherwise the **stage** sets it (round 3): the check probes at band 2, practice climbs 1 → 2 (first half band 1), the quiz alternates 2 and 3, and the spaced re-check asks band 3. The checker generates **every band (1–3)** for specs without a fixed band, so a template must work in all three.
+The item's band is the spec's `band` if it has one; otherwise the **stage** sets it (round 3): the check probes at band 2, practice climbs 1 → 2 (first half band 1), the quiz alternates 2 and 3, and the mixed review (spaced re-checks) asks band 2. The checker generates **every band (1–3)** for specs without a fixed band, so a template must work in all three.
 
 | Band | Meaning | Typical change |
 |---|---|---|
@@ -169,7 +169,7 @@ The item's band is the spec's `band` if it has one; otherwise the **stage** sets
 
 `bands` keys are `"1"`, `"2"`, `"3"` only, and may override only vars that `vars` defines (round 5: anything else fails the pack). Use `bands` for range changes; use a separate spec with `"band": 3` for a different *kind* of question (missing number, "explain which is wrong"). A spec with a fixed `band` is asked at that band in every stage.
 
-**Band 3 must be harder** (the quiz uses it half the time and the re-check always). Every spec without a fixed band gets a `bands.3` override that forces this KP's trap case: crossing or exchanging a ten, zero (in a digit or as an answer), boundary values (exactly 10, 100, 0), same tens, digit swaps (47/74), reversed questions, close distractors. Write the trap with `band3Trap` when the lint's difficulty measure can't see it (shapes, words, option labels). Code generators must read `band` too.
+**Band 3 must be harder** (the quiz uses it half the time). Every spec without a fixed band gets a `bands.3` override that forces this KP's trap case: crossing or exchanging a ten, zero (in a digit or as an answer), boundary values (exactly 10, 100, 0), same tens, digit swaps (47/74), reversed questions, close distractors. Write the trap with `band3Trap` when the lint's difficulty measure can't see it (shapes, words, option labels). Code generators must read `band` too.
 
 **`band3Trap` is a claim the reviewer checks, not an opt-out.** Before writing the string, generate and read 10 band-3 items. Band 3 must:
 - contain the named trap in at least half its items;

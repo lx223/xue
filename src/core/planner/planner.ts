@@ -4,7 +4,7 @@ import { assumedKnown, unitRankFor, yearCeilings, type LearnerScope } from "./sc
 import type { Mastery } from "../learner/mastery";
 import { isSecureOrBetter } from "../learner/mastery";
 
-export type FlowName = "learn" | "review" | "relearn" | "again";
+export type FlowName = "learn" | "relearn" | "again";
 
 export interface Candidate {
   unit: UnitId;
@@ -12,8 +12,14 @@ export interface Candidate {
   reason: string;
 }
 
+/** A spaced re-check that is due. */
+export interface Review {
+  unit: UnitId;
+  dueAt: number;
+}
+
 export interface Eligible {
-  reviews: Candidate[]; // spaced re-checks that are due
+  reviews: Review[]; // most overdue first
   learn: Candidate[]; // relearn (failed re-check) first, then new units whose prereqs are secure
   /** Units that would be up next but have no content yet — skipped, reported for grown-ups/authors. */
   noContent: UnitId[];
@@ -42,7 +48,7 @@ export function chosenCandidate(unit: UnitId, m: Mastery | undefined): Candidate
  */
 export function eligible(c: Curriculum, mastery: Map<UnitId, Mastery>, now: number, opts: EligibleOptions = {}): Eligible {
   const teachable = opts.teachable ?? (() => true);
-  const reviews: Candidate[] = [];
+  const reviews: Review[] = [];
   const relearn: Candidate[] = [];
   const learn: Candidate[] = [];
   const noContent: UnitId[] = [];
@@ -67,7 +73,7 @@ export function eligible(c: Curriculum, mastery: Map<UnitId, Mastery>, now: numb
     const canTeach = teachable(u.id);
     if (isSecureOrBetter(m)) {
       if (canTeach && m.nextReview !== undefined && m.nextReview <= now) {
-        reviews.push({ unit: u.id, flow: "review", reason: "re-check due" });
+        reviews.push({ unit: u.id, dueAt: m.nextReview });
       }
       continue;
     }
@@ -82,5 +88,6 @@ export function eligible(c: Curriculum, mastery: Map<UnitId, Mastery>, now: numb
     }
     if (ready) learn.push({ unit: u.id, flow: "learn", reason: m.state === "learning" ? "in progress" : "next up" });
   }
+  reviews.sort((a, b) => a.dueAt - b.dueAt);
   return { reviews, learn: [...relearn, ...learn], noContent };
 }

@@ -25,8 +25,6 @@ export interface MasteryRule {
   quizPass: number; // correct needed to be "secure"
   minReps: number; // distinct representations among correct quiz answers
   revisitAfterDays: number; // first spaced re-check
-  revisitItems: number;
-  revisitPass: number;
 }
 
 /** A teachable unit = one knowledge point. */
@@ -65,8 +63,6 @@ export const DEFAULT_MASTERY: MasteryRule = {
   quizPass: 4,
   minReps: 2,
   revisitAfterDays: 2,
-  revisitItems: 3,
-  revisitPass: 2,
 };
 
 export function masteryRule(unit: Unit): MasteryRule {

@@ -1,4 +1,4 @@
-// A session: greet → due re-checks → one learn flow → celebrate → goodbye.
+// A session: greet → mixed review of what is due → one learn flow → celebrate → goodbye.
 // When the child chose the lesson themselves, there's no placement and no small talk around it.
 import type { Curriculum, UnitId } from "../curriculum/types";
 import { effectivePrereqs, getUnit } from "../curriculum/graph";
@@ -15,6 +15,7 @@ import type { Clock } from "../util/clock";
 import type { Rng } from "../util/rng";
 import type { ChildProfile, StageContext, Step, StepResponse } from "../stages/types";
 import { runFlow } from "./flows";
+import { runMixedReview } from "./mixed-review";
 import { placementDone, runPlacement } from "./placement";
 import type { LearnerScope } from "../planner/scope";
 
@@ -104,13 +105,8 @@ export function* runSession(d: SessionDeps): Generator<Step, SessionSummary, Ste
     return { unit: u, pack, child: d.child, rng: d.rng, lines: d.lines, log, canRender: d.canRender, prereqsTaught };
   };
 
-  const summary: SessionSummary = { reviewed: [], noContent: elig.noContent };
-  for (const r of plan.reviews) {
-    const ctx = ctxFor(r.unit);
-    if (!ctx) continue;
-    yield* runFlow("review", ctx);
-    summary.reviewed.push(r.unit);
-  }
+  const reviewed = yield* runMixedReview(plan.reviews.map((r) => ctxFor(r.unit)).filter((ctx) => ctx !== undefined));
+  const summary: SessionSummary = { reviewed, noContent: elig.noContent };
 
   const mainCtx = plan.main ? ctxFor(plan.main.unit) : undefined;
   if (plan.main && mainCtx) {
