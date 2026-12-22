@@ -1,0 +1,386 @@
+{
+  "unit": "MA.Y4.NPV.6.k4",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y4 maths statutory text (OGL): identify, represent and estimate numbers using different representations",
+    "KP description MA.Y4.NPV.6.k4"
+  ],
+  "meta": {
+    "title": "Big numbers in words"
+  },
+  "intro": "Today: read and write numbers up to 10,000 in words and digits.",
+  "win": "You can write big numbers in words and in digits, {name}!",
+  "parentTip": "say a four-digit number, like three thousand and six. Ask your child to write it in digits, then swap.",
+  "episode": {
+    "id": "npv6-k4-main",
+    "title": "Say it, write it",
+    "beats": [
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "2745",
+          "sub": "two thousand seven hundred and forty-five"
+        },
+        "say": "A shop sold 2745 {items}. Say the thousands first: two thousand.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                2,
+                7,
+                4,
+                5
+              ]
+            ],
+            "header": [
+              "Th",
+              "H",
+              "T",
+              "O"
+            ]
+          },
+          "caption": "2745"
+        },
+        "say": "Then the hundreds: seven hundred. Then and forty-five.",
+        "seconds": 5
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "3006",
+          "sub": "three thousand and six"
+        },
+        "say": "When a place is empty we don't say it. 3006 is three thousand and six.",
+        "seconds": 7
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "four thousand and fifty"
+        },
+        "say": "Four thousand and fifty. I write 4000, then 50: 400050. How do you write it in digits?",
+        "seconds": 8,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry"
+          },
+          "answer": 4050,
+          "diagnose": [
+            {
+              "response": 400050,
+              "key": "wrote_parts_separately"
+            },
+            {
+              "response": 450,
+              "key": "zero_place_skipped"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 4 thousands, no hundreds, 5 tens and no ones: 4050.",
+            "wrote_parts_separately": "That's what I did! But 50 fits inside the zeros of 4000. It is 4050.",
+            "zero_place_skipped": "That is four hundred and fifty. Four thousand needs four digits: 4050.",
+            "other": "4 thousands, 0 hundreds, 5 tens, 0 ones: 4050."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "7208"
+        },
+        "say": "Your turn. Which words say 7208?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "number",
+              "n": 7208
+            },
+            "options": [
+              {
+                "label": "seven thousand two hundred and eight",
+                "value": "seven thousand two hundred and eight"
+              },
+              {
+                "label": "seven thousand two hundred and eighty",
+                "value": "seven thousand two hundred and eighty"
+              },
+              {
+                "label": "seven thousand and twenty-eight",
+                "value": "seven thousand and twenty-eight"
+              }
+            ]
+          },
+          "answer": "seven thousand two hundred and eight",
+          "diagnose": [
+            {
+              "response": "seven thousand two hundred and eighty",
+              "key": "zero_place_skipped"
+            }
+          ],
+          "react": {
+            "correct": "Yes! No tens, so it is seven thousand two hundred and eight.",
+            "zero_place_skipped": "Eighty would be 8 tens. The 8 is in the ones place: seven thousand two hundred and eight.",
+            "other": "7 thousands, 2 hundreds, 0 tens, 8 ones: seven thousand two hundred and eight."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv6-k4-reteach",
+    "title": "Slots for the digits",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                4,
+                0,
+                0,
+                0
+              ]
+            ],
+            "header": [
+              "Th",
+              "H",
+              "T",
+              "O"
+            ]
+          }
+        },
+        "say": "Four thousand fills the first column. Three columns are still waiting.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                4,
+                0,
+                5,
+                0
+              ]
+            ],
+            "header": [
+              "Th",
+              "H",
+              "T",
+              "O"
+            ]
+          },
+          "caption": "4050"
+        },
+        "say": "Fifty is 5 tens, so 5 goes in the tens column. The number is 4050.",
+        "seconds": 7
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "a": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "h": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "t": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "o": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "z": {
+            "choose": [
+              9
+            ]
+          },
+          "n": "1000 * a + (z == 2 || z == 21 || z == 20 ? 0 : 100 * h) + (z == 1 || z == 21 ? 0 : 10 * t) + (z == 20 || z == 0 ? 0 : o)",
+          "w": "words(n)",
+          "sk": "num(join(filter(digits(n), it > 0), ''))",
+          "sep": "num(str(1000 * a) + str(n % 1000))"
+        },
+        "bands": {
+          "1": {
+            "z": {
+              "choose": [
+                9,
+                9,
+                0
+              ]
+            }
+          },
+          "3": {
+            "z": {
+              "choose": [
+                1,
+                2,
+                21,
+                20
+              ]
+            }
+          }
+        },
+        "rep": "text-passage",
+        "prompt": "Write this number in digits: {w}.",
+        "say": "Write {w} in digits.",
+        "widget": {
+          "type": "number-entry"
+        },
+        "answer": "n",
+        "explain": "It has {plural(thousands(n), 'thousand')}, {hundreds(n) == 0 ? 'no hundreds' : plural(hundreds(n), 'hundred')}, {tens(n) == 0 ? 'no tens' : plural(tens(n), 'ten')} and {ones(n) == 0 ? 'no ones' : plural(ones(n), 'one')}: {n}.",
+        "misconceptions": [
+          {
+            "id": "zero_place_skipped",
+            "when": "response == (sk) && (sk != n) && (abs(num(sk) - num(answer)) != 1) && response != answer",
+            "example": "!(sk != n) || !(abs(num(sk) - num(answer)) != 1) ? answer : (sk)"
+          },
+          {
+            "id": "wrote_parts_separately",
+            "when": "response == (sep) && (abs(num(sep) - num(answer)) != 1) && response != answer",
+            "example": "((sep) == (sk) && (sk != n) && (abs(num(sk) - num(answer)) != 1)) || !(abs(num(sep) - num(answer)) != 1) ? answer : (sep)"
+          }
+        ],
+        "band3Trap": {
+          "reason": "empty places that need zeros",
+          "when": "z < 9 || z > 9",
+          "rules": [
+            "zero_place_skipped"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "a": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "h": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "t": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "o": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "z": {
+            "choose": [
+              9
+            ]
+          },
+          "n": "1000 * a + 100 * h + (z == 1 ? 0 : 10 * t) + (z == 0 ? 0 : o)",
+          "x1": "z == 1 ? 1000 * a + 100 * h + 10 * o : (z == 0 ? 1000 * a + 100 * h + t : 1000 * a + 100 * t + 10 * h + o)",
+          "x2": "z == 1 ? 1000 * a + 10 * h + o : (z == 0 ? 1000 * a + 100 * t + 10 * h : 1000 * h + 100 * a + 10 * t + o)"
+        },
+        "bands": {
+          "1": {
+            "t": {
+              "int": [
+                3,
+                9
+              ]
+            }
+          },
+          "3": {
+            "z": {
+              "choose": [
+                0,
+                1,
+                1
+              ]
+            }
+          }
+        },
+        "where": [
+          "len(unique([n, x1, x2])) == 3"
+        ],
+        "rep": "symbols",
+        "prompt": "Which words say {n}?",
+        "say": "Which words say the number on the screen?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "number",
+            "n": "{n}"
+          },
+          "options": "{map([n, x1, x2], words(it))}"
+        },
+        "answer": "words(n)",
+        "explain": "{n} is {words(n)}.",
+        "isRight": "label == words(n)",
+        "misconceptions": [
+          {
+            "id": "zero_place_skipped",
+            "when": "response == (words(x1)) && (z < 2) && (abs(num(words(x1)) - num(answer)) != 1) && response != answer",
+            "example": "!(z < 2) || !(abs(num(words(x1)) - num(answer)) != 1) ? answer : (words(x1))"
+          }
+        ],
+        "band3Trap": {
+          "reason": "a 0 inside or at the end changes the words",
+          "when": "z < 9",
+          "rules": [
+            "zero_place_skipped"
+          ]
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "zero_place_skipped",
+      "description": "Loses or moves a 0, so digits land in the wrong place (three thousand and six → 36 or 306)",
+      "reaction": "An empty place needs its own 0. It is {answer}.",
+      "hint": "Which places are not said? Each one needs a 0."
+    },
+    {
+      "id": "wrote_parts_separately",
+      "description": "Writes each part in full, side by side (four thousand and fifty → 400050)",
+      "reaction": "The parts fit together in the same four columns. It is {answer}.",
+      "hint": "Draw Th, H, T, O. Which digit goes in each column?"
+    }
+  ]
+}

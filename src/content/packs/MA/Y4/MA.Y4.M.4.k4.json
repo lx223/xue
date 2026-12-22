@@ -1,0 +1,401 @@
+{
+  "unit": "MA.Y4.M.4.k4",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y4 maths statutory text (OGL): estimate, compare and calculate different measures, including money in pounds and pence",
+    "KP description MA.Y4.M.4.k4"
+  ],
+  "meta": {
+    "title": "Read the ruler"
+  },
+  "intro": "Today: measure lengths with a ruler and pick the right tool.",
+  "win": "You can measure lengths with care, {name}!",
+  "parentTip": "measure three things to the nearest millimetre. Write each one in centimetres too.",
+  "episode": {
+    "id": "m4-k4-main",
+    "title": "Start at zero",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ruler",
+            "max": 10,
+            "major": 1,
+            "unit": "cm",
+            "minor": 0.1,
+            "value": 6
+          }
+        },
+        "say": "This strip for the {items} starts at 0. It ends at 6, so it is 6 cm long.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ruler",
+            "max": 10,
+            "major": 1,
+            "unit": "cm",
+            "minor": 0.1,
+            "value": 6.4
+          },
+          "caption": "6 cm 4 mm = 6.4 cm"
+        },
+        "say": "Now it ends 4 small marks past 6. Each small mark is one millimetre: 6.4 cm.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ruler",
+            "max": 10,
+            "major": 1,
+            "unit": "cm",
+            "value": 7,
+            "start": 2
+          },
+          "caption": "7 − 2 = 5 cm"
+        },
+        "say": "This one starts at 2, not 0. Count the gaps from 2 to 7: 5 cm.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ruler",
+            "max": 10,
+            "major": 1,
+            "unit": "cm",
+            "value": 8,
+            "start": 3
+          }
+        },
+        "say": "It ends at 8, so it's 8 cm long! How long is it really?",
+        "seconds": 7,
+        "yourTurn": {
+          "widget": {
+            "type": "measure-read",
+            "instrument": {
+              "kind": "ruler",
+              "max": 10,
+              "major": 1,
+              "unit": "cm",
+              "value": 8,
+              "start": 3
+            },
+            "unit": "cm"
+          },
+          "answer": 5,
+          "diagnose": [
+            {
+              "response": 8,
+              "key": "start_ignored"
+            }
+          ],
+          "react": {
+            "correct": "Yes! From 3 to 8 is 5 cm.",
+            "start_ignored": "That's what I did! But it starts at 3. From 3 to 8 is 5 cm.",
+            "other": "It starts at 3, not 0. 8 − 3 = 5 cm."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "The length of a hall"
+        },
+        "say": "Your turn. What would you use to measure a school hall?",
+        "seconds": 6,
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "options": [
+              {
+                "label": "a 30 cm ruler",
+                "value": "a 30 cm ruler"
+              },
+              {
+                "label": "a long tape measure",
+                "value": "a long tape measure"
+              },
+              {
+                "label": "a jug",
+                "value": "a jug"
+              }
+            ]
+          },
+          "answer": "a long tape measure",
+          "diagnose": [
+            {
+              "response": "a 30 cm ruler",
+              "key": "tool_too_small"
+            }
+          ],
+          "react": {
+            "correct": "Yes! A long tape measure reaches much further.",
+            "tool_too_small": "A 30 cm ruler would take ages. A long tape measure is better.",
+            "other": "A hall is many metres long, so use a long tape measure."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "m4-k4-reteach",
+    "title": "Count the gaps",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 10,
+            "step": 1,
+            "labelEvery": 1,
+            "marks": [
+              3,
+              8
+            ]
+          }
+        },
+        "say": "The ends are at 3 and 8. Jump along: 1, 2, 3, 4, 5 gaps.",
+        "seconds": 7
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "8 − 3 = 5"
+        },
+        "say": "The length is the difference between the two ends.",
+        "seconds": 5
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "s": {
+            "int": [
+              0,
+              4
+            ]
+          },
+          "l": {
+            "int": [
+              3,
+              7
+            ]
+          },
+          "t": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "e": "band == 3 ? round(s + l + t / 10, 1) : s + l"
+        },
+        "bands": {
+          "1": {
+            "s": 0
+          },
+          "2": {
+            "s": {
+              "int": [
+                1,
+                4
+              ]
+            }
+          },
+          "3": {
+            "s": {
+              "int": [
+                1,
+                4
+              ]
+            }
+          }
+        },
+        "rep": "ruler",
+        "prompt": "How long is the strip?",
+        "say": "How long is the strip in centimetres?",
+        "widget": {
+          "type": "measure-read",
+          "instrument": {
+            "kind": "ruler",
+            "max": 12,
+            "major": 1,
+            "unit": "cm",
+            "minor": "{band == 3 ? 0.1 : 1}",
+            "value": "{e}",
+            "start": "{s}"
+          },
+          "unit": "cm",
+          "allowDecimal": true
+        },
+        "answer": "round(e - s, 1)",
+        "answerText": "{round(e - s, 1)} cm",
+        "explain": "It goes from {s} to {e}. {e} − {s} = {round(e - s, 1)} cm.",
+        "misconceptions": [
+          {
+            "id": "start_ignored",
+            "when": "response == (e) && (s > 0) && (abs(num(e) - num(answer)) != 1) && response != answer",
+            "example": "!(s > 0) || !(abs(num(e) - num(answer)) != 1) ? answer : (e)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the strip starts past 0 and ends between two whole centimetres",
+          "when": "s > 0",
+          "rules": [
+            "start_ignored"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "band": 1,
+      "params": {
+        "vars": {
+          "i": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "T": "['the width of a book', 'the length of a classroom', 'the length of a park path', 'the length of a pencil', 'the height of a door', 'the distance across a playground', 'the length of a leaf', 'the length of a bed', 'the length of a street', 'the width of a phone']",
+          "A": "['a 30 cm ruler', 'a long tape measure', 'a trundle wheel', 'a 30 cm ruler', 'a long tape measure', 'a trundle wheel', 'a 30 cm ruler', 'a long tape measure', 'a trundle wheel', 'a 30 cm ruler']",
+          "W": "['A book is less than 30 cm wide.', 'A classroom is several metres long.', 'A path can be hundreds of metres long.', 'A pencil is less than 30 cm long.', 'A door is about 2 metres high.', 'A playground is very wide.', 'Most leaves are quite small.', 'A bed is about 2 metres long.', 'A street is very long.', 'A phone is only a few centimetres wide.']"
+        },
+        "rep": "symbols",
+        "prompt": "Best tool to measure {at(T, i)}?",
+        "say": "What is the best tool to measure {at(T, i)}?",
+        "widget": {
+          "type": "single-choice",
+          "options": [
+            {
+              "label": "a 30 cm ruler",
+              "value": "a 30 cm ruler"
+            },
+            {
+              "label": "a long tape measure",
+              "value": "a long tape measure"
+            },
+            {
+              "label": "a trundle wheel",
+              "value": "a trundle wheel"
+            }
+          ]
+        },
+        "answer": "at(A, i)",
+        "explain": "{at(W, i)} So use {at(A, i)}.",
+        "shuffle": false,
+        "misconceptions": [
+          {
+            "id": "tool_too_small",
+            "when": "response == (at(A, i) == 'a trundle wheel' ? 'a long tape measure' : 'a 30 cm ruler') && (at(A, i) != 'a 30 cm ruler') && (abs(num(at(A, i) == 'a trundle wheel' ? 'a long tape measure' : 'a 30 cm ruler') - num(answer)) != 1) && response != answer",
+            "example": "!(at(A, i) != 'a 30 cm ruler') || !(abs(num(at(A, i) == 'a trundle wheel' ? 'a long tape measure' : 'a 30 cm ruler') - num(answer)) != 1) ? answer : (at(A, i) == 'a trundle wheel' ? 'a long tape measure' : 'a 30 cm ruler')"
+          },
+          {
+            "id": "tool_too_big",
+            "when": "response == ('a trundle wheel') && (at(A, i) == 'a 30 cm ruler') && (abs(num('a trundle wheel') - num(answer)) != 1) && response != answer",
+            "example": "(('a trundle wheel') == (at(A, i) == 'a trundle wheel' ? 'a long tape measure' : 'a 30 cm ruler') && (at(A, i) != 'a 30 cm ruler') && (abs(num(at(A, i) == 'a trundle wheel' ? 'a long tape measure' : 'a 30 cm ruler') - num(answer)) != 1)) || !(at(A, i) == 'a 30 cm ruler') || !(abs(num('a trundle wheel') - num(answer)) != 1) ? answer : ('a trundle wheel')"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "band": 3,
+      "params": {
+        "vars": {
+          "w": {
+            "int": [
+              2,
+              11
+            ]
+          },
+          "t": {
+            "int": [
+              1,
+              9
+            ]
+          }
+        },
+        "rep": "ruler",
+        "prompt": "How many millimetres is it?",
+        "say": "The strip starts at zero. How long is it in millimetres?",
+        "widget": {
+          "type": "measure-read",
+          "instrument": {
+            "kind": "ruler",
+            "max": 12,
+            "major": 1,
+            "unit": "cm",
+            "minor": 0.1,
+            "value": "{w + t / 10}"
+          },
+          "unit": "mm"
+        },
+        "answer": "10 * w + t",
+        "answerText": "{10 * w + t} mm",
+        "explain": "It reaches {w} cm and {t} small marks. {w} cm is {10 * w} mm, so {10 * w + t} mm.",
+        "misconceptions": [
+          {
+            "id": "ones_not_added",
+            "when": "response == (t) && (abs(num(t) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(t) - num(answer)) != 1) ? answer : (t)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          },
+          {
+            "id": "read_in_cm",
+            "when": "response == (w) && (abs(num(w) - num(answer)) != 1) && response != answer",
+            "example": "((w) == (t) && (abs(num(t) - num(answer)) != 1)) || !(abs(num(w) - num(answer)) != 1) ? answer : (w)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "start_ignored",
+      "description": "Reads the number at the end of the object without noticing that it doesn't start at 0",
+      "reaction": "It doesn't start at 0. The length is {answer}.",
+      "hint": "Where does it start? How many gaps to the end?"
+    },
+    {
+      "id": "tool_too_small",
+      "description": "Chooses a tool much too small for the length",
+      "reaction": "That would take a very long time. Use {answer}.",
+      "hint": "How many times would you have to move that tool?"
+    },
+    {
+      "id": "tool_too_big",
+      "description": "Chooses a tool much too big for a small object",
+      "reaction": "That is far too big for something this small. Use {answer}.",
+      "hint": "Is the object longer or shorter than your tool?"
+    },
+    {
+      "id": "ones_not_added",
+      "description": "Counts only the small marks after the last centimetre",
+      "reaction": "The whole centimetres count as well: {answer}.",
+      "hint": "How many millimetres are in each whole centimetre?"
+    },
+    {
+      "id": "read_in_cm",
+      "description": "Reads the centimetres when asked for millimetres",
+      "reaction": "That is in centimetres. In millimetres it is {answer}.",
+      "hint": "How many millimetres are in each centimetre?"
+    }
+  ]
+}

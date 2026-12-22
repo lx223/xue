@@ -1,0 +1,387 @@
+{
+  "unit": "MA.Y4.M.5.k1",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y4 maths statutory text (OGL): read, write and convert time between analogue and digital 12- and 24-hour clocks",
+    "KP description MA.Y4.M.5.k1"
+  ],
+  "meta": {
+    "title": "Two kinds of clock"
+  },
+  "intro": "Today: match clock faces with digital times.",
+  "win": "You can match any clock face to a digital time, {name}!",
+  "parentTip": "look at two clocks at home, one with hands and one digital. Do they match?",
+  "episode": {
+    "id": "m5-k1-main",
+    "title": "Hour, then minutes",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "clock",
+            "h": 4,
+            "m": 25
+          }
+        },
+        "say": "The bus to the {items} leaves now. The short hand has just gone past 4. So the hour is 4.",
+        "seconds": 9
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "clock",
+            "h": 4,
+            "m": 25,
+            "style": "both"
+          },
+          "caption": "4:25"
+        },
+        "say": "The long hand is on 5. Count in fives: 5, 10, 15, 20, 25 minutes. The digital clock shows 4:25.",
+        "seconds": 9
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "clock",
+            "h": 7,
+            "m": 50
+          },
+          "caption": "7:50"
+        },
+        "say": "The short hand is nearly at 8, but not there yet. So it is still 7 something: 7:50.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "clock",
+            "h": 2,
+            "m": 55
+          }
+        },
+        "say": "The short hand is by the 3 and the long hand is on 11. So 3:55! What time is it?",
+        "seconds": 9,
+        "yourTurn": {
+          "widget": {
+            "type": "clock-read",
+            "time": {
+              "h": 2,
+              "m": 55
+            },
+            "options": [
+              {
+                "label": "2:55",
+                "value": "2:55"
+              },
+              {
+                "label": "3:55",
+                "value": "3:55"
+              },
+              {
+                "label": "11:15",
+                "value": "11:15"
+              }
+            ]
+          },
+          "answer": "2:55",
+          "diagnose": [
+            {
+              "response": "3:55",
+              "key": "hour_hand_ignores_minutes"
+            },
+            {
+              "response": "11:15",
+              "key": "hour_minute_swap"
+            }
+          ],
+          "react": {
+            "correct": "Yes! The short hand hasn't reached 3 yet, so it is 2:55.",
+            "hour_hand_ignores_minutes": "That's what I did! But in 5 minutes it will be 3 o'clock. Now it is 2:55.",
+            "hour_minute_swap": "The short hand shows the hour. It is just before 3: 2:55.",
+            "other": "The hour hand is just before 3, so it's still 2 something: 2:55."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "clock",
+            "h": 9,
+            "m": 40
+          }
+        },
+        "say": "Your turn. Match this clock.",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "clock-read",
+            "time": {
+              "h": 9,
+              "m": 40
+            },
+            "options": [
+              {
+                "label": "9:40",
+                "value": "9:40"
+              },
+              {
+                "label": "10:40",
+                "value": "10:40"
+              },
+              {
+                "label": "9:08",
+                "value": "9:08"
+              }
+            ]
+          },
+          "answer": "9:40",
+          "diagnose": [
+            {
+              "response": "9:08",
+              "key": "minute_number_as_minutes"
+            },
+            {
+              "response": "10:40",
+              "key": "hour_hand_ignores_minutes"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Past 9, and the long hand on 8 is 40 minutes.",
+            "minute_number_as_minutes": "The long hand on 8 means 8 fives, 40 minutes.",
+            "hour_hand_ignores_minutes": "It hasn't reached 10 yet. It is 9:40.",
+            "other": "The hour hand has passed 9. The long hand on 8 is 40 minutes: 9:40."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "m5-k1-reteach",
+    "title": "Unroll the clock",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 60,
+            "step": 5,
+            "labelEvery": 15,
+            "marks": [
+              25
+            ]
+          }
+        },
+        "say": "Unroll the minutes into a line. Each number on the clock is 5 more minutes.",
+        "seconds": 7
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "5 × 5 = 25"
+        },
+        "say": "Long hand on 5: five jumps of 5 minutes make 25.",
+        "seconds": 6
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "h": {
+            "int": [
+              1,
+              12
+            ]
+          },
+          "k": {
+            "int": [
+              1,
+              11
+            ]
+          },
+          "o": {
+            "int": [
+              0,
+              4
+            ]
+          },
+          "m": "band == 3 ? k * 5 + o : k * 5",
+          "nh": "h % 12 + 1",
+          "A": "(h + ':' + (m < 10 ? '0' : '') + m)",
+          "B": "(nh + ':' + (m < 10 ? '0' : '') + m)",
+          "C": "(h + ':' + (k < 10 ? '0' : '') + k)"
+        },
+        "bands": {
+          "1": {
+            "k": {
+              "int": [
+                1,
+                5
+              ]
+            }
+          },
+          "3": {
+            "k": {
+              "int": [
+                7,
+                11
+              ]
+            },
+            "o": {
+              "int": [
+                1,
+                4
+              ]
+            }
+          }
+        },
+        "where": [
+          "m != k",
+          "band != 3 || (m > 30 && o > 0)",
+          "m != 30"
+        ],
+        "rep": "clock",
+        "prompt": "Which digital time matches?",
+        "say": "Which digital time matches this clock?",
+        "widget": {
+          "type": "clock-read",
+          "time": {
+            "h": "{h}",
+            "m": "{m}"
+          },
+          "options": "{[A, B, C]}"
+        },
+        "answer": "A",
+        "answerText": "{A}",
+        "explain": "The short hand has passed {h}. The long hand shows {m} minutes. So it is {A}.",
+        "isRight": "option == A",
+        "misconceptions": [
+          {
+            "id": "hour_hand_ignores_minutes",
+            "when": "response == (B) && (abs(num(B) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(B) - num(answer)) != 1) ? answer : (B)"
+          },
+          {
+            "id": "minute_number_as_minutes",
+            "when": "response == (C) && (abs(num(C) - num(answer)) != 1) && response != answer",
+            "example": "((C) == (B) && (abs(num(B) - num(answer)) != 1)) || !(abs(num(C) - num(answer)) != 1) ? answer : (C)"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "h": {
+            "int": [
+              1,
+              12
+            ]
+          },
+          "k": {
+            "int": [
+              1,
+              11
+            ]
+          },
+          "o": {
+            "int": [
+              0,
+              4
+            ]
+          },
+          "m": "band == 3 ? k * 5 + o : k * 5",
+          "A": "(h + ':' + (m < 10 ? '0' : '') + m)"
+        },
+        "bands": {
+          "1": {
+            "k": {
+              "int": [
+                1,
+                5
+              ]
+            }
+          },
+          "3": {
+            "o": {
+              "int": [
+                1,
+                4
+              ]
+            },
+            "k": {
+              "int": [
+                6,
+                11
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "Set the clock to {A}.",
+        "say": "Set the clock to match {A}.",
+        "widget": {
+          "type": "clock-set",
+          "step": "{band == 3 ? 1 : 5}",
+          "show": {
+            "kind": "text",
+            "text": "{A}"
+          }
+        },
+        "answer": "time(h, m)",
+        "answerText": "{A}",
+        "explain": "The long hand goes to {m} minutes. The short hand is {m < 30 ? 'just past ' + h : 'on its way from ' + h + ' to ' + (h % 12 + 1)}.",
+        "misconceptions": [
+          {
+            "id": "hour_minute_swap",
+            "when": "response == (time(k == 0 ? 12 : k, (h * 5) % 60)) && (k != h) && (abs(num(time(k == 0 ? 12 : k, (h * 5) % 60)) - num(answer)) != 1) && response != answer",
+            "example": "!(k != h) || !(abs(num(time(k == 0 ? 12 : k, (h * 5) % 60)) - num(answer)) != 1) ? answer : (time(k == 0 ? 12 : k, (h * 5) % 60))"
+          },
+          {
+            "id": "minutes_mirrored",
+            "when": "response == (time(h, 60 - m)) && (m != 30) && (abs(num(time(h, 60 - m)) - num(answer)) != 1) && response != answer",
+            "example": "((time(h, 60 - m)) == (time(k == 0 ? 12 : k, (h * 5) % 60)) && (k != h) && (abs(num(time(k == 0 ? 12 : k, (h * 5) % 60)) - num(answer)) != 1)) || !(m != 30) || !(abs(num(time(h, 60 - m)) - num(answer)) != 1) ? answer : (time(h, 60 - m))"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hour_hand_ignores_minutes",
+      "description": "Reads the hour from the number the hour hand is nearest, not the one it has just passed (reads 4:50 as 5:50)",
+      "reaction": "The hour hand has not reached the next number yet. It is {answer}.",
+      "hint": "Which number has the hour hand just gone past?"
+    },
+    {
+      "id": "minute_number_as_minutes",
+      "description": "Reads the number the minute hand points to as the minutes (hand on 7 read as 7 minutes, writes 6:07 for 6:35)",
+      "reaction": "Each number on the clock is 5 minutes for the long hand. It is {answer}.",
+      "hint": "Count in fives round to the long hand. Where do you get to?"
+    },
+    {
+      "id": "hour_minute_swap",
+      "description": "Reads the hands the wrong way round, taking the short hand for minutes and the long hand for hours (reads 4:15 as 3:20)",
+      "reaction": "The short hand shows the hour. The time is {answer}.",
+      "hint": "Which hand is the short one? What does it tell you?"
+    },
+    {
+      "id": "minutes_mirrored",
+      "description": "Counts the minutes round the wrong way from 12 (20 past shown as 40)",
+      "reaction": "The minutes go clockwise from 12. It is {answer}.",
+      "hint": "Which way do the hands move?"
+    }
+  ]
+}

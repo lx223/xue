@@ -1,0 +1,341 @@
+{
+  "unit": "MA.Y4.M.6.k3",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y4 maths statutory text (OGL): solve problems involving converting from hours to minutes; minutes to seconds; years to months; weeks to days",
+    "KP description MA.Y4.M.6.k3"
+  ],
+  "meta": {
+    "title": "When does it finish?"
+  },
+  "intro": "Today: work out how long things take and when they end.",
+  "win": "You can work out finish times, {name}!",
+  "parentTip": "look at the time now. When will it be 45 minutes later?",
+  "episode": {
+    "id": "m6-k3-main",
+    "title": "Jump to the hour",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "clock",
+            "h": 2,
+            "m": 40
+          }
+        },
+        "say": "A show about {items} starts at 2:40 and lasts 35 minutes. When does it finish?",
+        "seconds": 7
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 40,
+          "max": 80,
+          "start": 40,
+          "jumps": [
+            20,
+            15
+          ],
+          "step": 5,
+          "labelEvery": 20
+        },
+        "say": "First jump to the next hour. 20 minutes takes us from 2:40 to 3:00. There are 15 left, so 3:15.",
+        "seconds": 9
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "10:50 → 11:25"
+        },
+        "say": "To find how long, do the same. 10 minutes to 11:00, then 25 more. That is 35 minutes.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "clock",
+            "h": 3,
+            "m": 45
+          }
+        },
+        "say": "3:45 and 30 minutes more. 45 and 30 is 75, so 3:75! What time is it really?",
+        "seconds": 8,
+        "yourTurn": {
+          "widget": {
+            "type": "clock-set",
+            "step": 5,
+            "start": {
+              "h": 3,
+              "m": 45
+            }
+          },
+          "answer": {
+            "h": 4,
+            "m": 15
+          },
+          "diagnose": [
+            {
+              "response": {
+                "h": 3,
+                "m": 15
+              },
+              "key": "hour_not_changed"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 15 minutes gets to 4:00, then 15 more: 4:15.",
+            "hour_not_changed": "The hour goes up when you pass 12. It is 4:15.",
+            "other": "15 minutes to 4 o'clock, then 15 more is 4:15."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "9:35 → 10:20"
+        },
+        "say": "Your turn. How many minutes is it from 9:35 to 10:20?",
+        "seconds": 6,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "unit": "minutes"
+          },
+          "answer": 45,
+          "diagnose": [
+            {
+              "response": 85,
+              "key": "time_as_decimal"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 25 minutes to 10:00, then 20 more: 45.",
+            "time_as_decimal": "An hour is 60 minutes, not 100. 25 + 20 = 45 minutes.",
+            "other": "25 minutes to 10:00, then 20 more makes 45."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "m6-k3-reteach",
+    "title": "Round the clock",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "clock",
+                "h": 9,
+                "m": 35
+              },
+              {
+                "kind": "clock",
+                "h": 10,
+                "m": 0
+              },
+              {
+                "kind": "clock",
+                "h": 10,
+                "m": 20
+              }
+            ]
+          }
+        },
+        "say": "Watch the long hand. 25 minutes to the top, then 20 minutes past.",
+        "seconds": 6
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "25 + 20 = 45"
+        },
+        "say": "Add the two jumps.",
+        "seconds": 5
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "h": {
+            "int": [
+              1,
+              11
+            ]
+          },
+          "m": {
+            "int": [
+              5,
+              55
+            ],
+            "step": 5
+          },
+          "d": {
+            "int": [
+              10,
+              55
+            ],
+            "step": 5
+          },
+          "A": "(h + ':' + (m < 10 ? '0' : '') + m)",
+          "E": "(((floor((60 * h + m + d) / 60)) % 12 == 0 ? 12 : (floor((60 * h + m + d) / 60)) % 12) + ':' + ((((60 * h + m + d) % 60)) < 10 ? '0' : '') + (((60 * h + m + d) % 60)))"
+        },
+        "bands": {
+          "3": {
+            "d": {
+              "int": [
+                60,
+                115
+              ],
+              "step": 5
+            }
+          }
+        },
+        "where": [
+          "band != 1 || m + d < 60",
+          "band == 1 || m + d >= 60"
+        ],
+        "rep": "clock",
+        "prompt": "It starts at {A} and lasts {d} minutes. Set the end time.",
+        "say": "It starts at {A} and lasts {d} minutes. Set the clock to the time it ends.",
+        "widget": {
+          "type": "clock-set",
+          "step": 5,
+          "show": {
+            "kind": "clock",
+            "h": "{h}",
+            "m": "{m}"
+          }
+        },
+        "answer": "time((floor((60 * h + m + d) / 60) + 11) % 12 + 1, (m + d) % 60)",
+        "answerText": "{E}",
+        "explain": "{m + d >= 60 ? (60 - m) + ' minutes gets to ' + (h % 12 + 1) + ' o’clock. ' + (d + m - 60) + ' more makes ' + E : m + ' + ' + d + ' = ' + (m + d) + ', so ' + E}.",
+        "misconceptions": [
+          {
+            "id": "hour_not_changed",
+            "when": "response == (time(h, (m + d) % 60)) && (m + d >= 60) && (abs(num(time(h, (m + d) % 60)) - num(answer)) != 1) && response != answer",
+            "example": "!(m + d >= 60) || !(abs(num(time(h, (m + d) % 60)) - num(answer)) != 1) ? answer : (time(h, (m + d) % 60))"
+          },
+          {
+            "id": "went_back_in_time",
+            "when": "response == (time((floor((60 * h + m - d + 720) / 60) + 11) % 12 + 1, (60 * h + m - d + 720) % 60)) && (abs(num(time((floor((60 * h + m - d + 720) / 60) + 11) % 12 + 1, (60 * h + m - d + 720) % 60)) - num(answer)) != 1) && response != answer",
+            "example": "((time((floor((60 * h + m - d + 720) / 60) + 11) % 12 + 1, (60 * h + m - d + 720) % 60)) == (time(h, (m + d) % 60)) && (m + d >= 60) && (abs(num(time(h, (m + d) % 60)) - num(answer)) != 1)) || !(abs(num(time((floor((60 * h + m - d + 720) / 60) + 11) % 12 + 1, (60 * h + m - d + 720) % 60)) - num(answer)) != 1) ? answer : (time((floor((60 * h + m - d + 720) / 60) + 11) % 12 + 1, (60 * h + m - d + 720) % 60))"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "h": {
+            "int": [
+              1,
+              11
+            ]
+          },
+          "m": {
+            "int": [
+              5,
+              55
+            ],
+            "step": 5
+          },
+          "d": {
+            "int": [
+              10,
+              55
+            ],
+            "step": 5
+          },
+          "A": "(h + ':' + (m < 10 ? '0' : '') + m)",
+          "E": "(((floor((60 * h + m + d) / 60)) % 12 == 0 ? 12 : (floor((60 * h + m + d) / 60)) % 12) + ':' + ((((60 * h + m + d) % 60)) < 10 ? '0' : '') + (((60 * h + m + d) % 60)))"
+        },
+        "bands": {
+          "2": {
+            "m": {
+              "int": [
+                20,
+                55
+              ],
+              "step": 5
+            }
+          },
+          "3": {
+            "d": {
+              "int": [
+                65,
+                110
+              ],
+              "step": 5
+            }
+          }
+        },
+        "where": [
+          "band != 1 || m + d < 60",
+          "band == 1 || m + d >= 65"
+        ],
+        "rep": "number-line",
+        "prompt": "How long is it from {A} to {E}?",
+        "say": "How many minutes is it from {A} to {E}?",
+        "widget": {
+          "type": "number-entry",
+          "unit": "minutes"
+        },
+        "answer": "d",
+        "answerText": "{d} minutes",
+        "explain": "{m + d >= 60 ? (60 - m) + ' minutes to the hour, then ' + (m + d - 60) + ' more: ' + d : (m + d) + ' − ' + m + ' = ' + d} minutes.",
+        "misconceptions": [
+          {
+            "id": "time_as_decimal",
+            "when": "response == (d + 40) && (m + d >= 60 && m + d < 120) && (abs(num(d + 40) - num(answer)) != 1) && response != answer",
+            "example": "!(m + d >= 60 && m + d < 120) || !(abs(num(d + 40) - num(answer)) != 1) ? answer : (d + 40)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          },
+          {
+            "id": "gave_end_minutes",
+            "when": "response == ((m + d) % 60) && ((m + d) % 60 > 0) && (abs(num((m + d) % 60) - num(answer)) != 1) && response != answer",
+            "example": "(((m + d) % 60) == (d + 40) && (m + d >= 60 && m + d < 120) && (abs(num(d + 40) - num(answer)) != 1)) || !((m + d) % 60 > 0) || !(abs(num((m + d) % 60) - num(answer)) != 1) ? answer : ((m + d) % 60)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hour_not_changed",
+      "description": "Moves the minutes past an o'clock but leaves the hour as it was (after 3:50 going up in tens writes 3:00; 10 minutes before 7:05 sets 7:55)",
+      "reaction": "The long hand passed 12, so the hour changes: {answer}.",
+      "hint": "Did the long hand go past 12?"
+    },
+    {
+      "id": "went_back_in_time",
+      "description": "Counts back from the start time instead of on to the end",
+      "reaction": "The end comes after the start: {answer}.",
+      "hint": "Is the finish time before or after the start?"
+    },
+    {
+      "id": "time_as_decimal",
+      "description": "Treats an hour as 100 minutes (from 3:45 to 4:15 says 70 minutes)",
+      "reaction": "An hour has 60 minutes, not 100. It is {answer}.",
+      "hint": "How many minutes until the next o'clock?"
+    },
+    {
+      "id": "gave_end_minutes",
+      "description": "Reads the minutes of the finish time instead of finding how long passed",
+      "reaction": "That is only the minutes on the end time. How long it took is {answer}.",
+      "hint": "Start at the first time. How far do you jump?"
+    }
+  ]
+}

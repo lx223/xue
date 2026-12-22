@@ -1,0 +1,377 @@
+{
+  "unit": "MA.Y4.NPV.7.k3",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y4 maths statutory text (OGL): round any number to the nearest 10, 100 or 1000",
+    "KP description MA.Y4.NPV.7.k3"
+  ],
+  "meta": {
+    "title": "About how many pounds?"
+  },
+  "intro": "Today: round prices to the nearest pound or ten pence.",
+  "win": "You can round prices in your head, {name}!",
+  "parentTip": "look at a receipt together. Round each price to the nearest pound and add them up.",
+  "episode": {
+    "id": "npv7-k3-main",
+    "title": "Easy prices",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "coins",
+            "coins": [
+              200,
+              100,
+              50,
+              20
+            ],
+            "total": "decimal"
+          }
+        },
+        "say": "A bag of {items} costs £3.70. About how many pounds is that?",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 300,
+            "max": 400,
+            "step": 10,
+            "labelEvery": 50,
+            "arrow": 370
+          },
+          "caption": "about £4"
+        },
+        "say": "£3.70 is 370p. The middle of 300p and 400p is 350p. 370p is past it, so it is about £4.",
+        "seconds": 9
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "£2.46 is about £2.50"
+        },
+        "say": "To the nearest 10p, look at the last digit of the pence. 6 is 5 or more, so go up.",
+        "seconds": 9
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "£6.29"
+        },
+        "say": "£6.29. The 9 is 5 or more, so I go up to £7. What is £6.29 to the nearest pound?",
+        "seconds": 9,
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "options": [
+              {
+                "label": "£6",
+                "value": "£6"
+              },
+              {
+                "label": "£7",
+                "value": "£7"
+              },
+              {
+                "label": "£6.30",
+                "value": "£6.30"
+              }
+            ]
+          },
+          "answer": "£6",
+          "diagnose": [
+            {
+              "response": "£7",
+              "key": "looked_at_last_digit"
+            },
+            {
+              "response": "£6.30",
+              "key": "rounded_wrong_place"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 29p is less than 50p, so the nearest pound is £6.",
+            "looked_at_last_digit": "That's what I did! But look at all the pence. 29p is less than 50p, so it is £6.",
+            "rounded_wrong_place": "£6.30 is the nearest ten pence. The nearest pound is £6.",
+            "other": "Compare 29p with 50p. It is less, so the nearest pound is £6."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "£4.83 to the nearest 10p"
+        },
+        "say": "Your turn. What is £4.83 to the nearest ten pence?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "money-entry",
+            "unit": "£p"
+          },
+          "answer": 480,
+          "diagnose": [
+            {
+              "response": 500,
+              "key": "rounded_wrong_place"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 3p is less than 5p, so it goes down to £4.80.",
+            "rounded_wrong_place": "£5 is the nearest pound. The nearest ten pence is £4.80.",
+            "other": "83p is between 80p and 90p, and nearer to 80p. That is £4.80."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv7-k3-reteach",
+    "title": "Pounds on a line",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 600,
+            "max": 700,
+            "step": 10,
+            "labelEvery": 50,
+            "arrow": 629
+          }
+        },
+        "say": "Think in pence. £6.29 is 629p. It sits between 600p and 700p.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 600,
+            "max": 700,
+            "step": 10,
+            "labelEvery": 50,
+            "marks": [
+              629,
+              650
+            ]
+          }
+        },
+        "say": "The middle is 650p. 629p is before the middle, so £6.29 is about £6.",
+        "seconds": 7
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "l": {
+            "int": [
+              1,
+              18
+            ]
+          },
+          "t": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "o": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "p": "100 * l + 10 * t + o",
+          "ans": "t >= 5 ? l + 1 : l",
+          "oth": "t >= 5 ? l : l + 1",
+          "tp": "10 * floor((p + 5) / 10)",
+          "opts": "['£' + ans, '£' + oth, money(tp)]"
+        },
+        "bands": {
+          "1": {
+            "t": {
+              "choose": [
+                1,
+                2,
+                8,
+                9
+              ]
+            }
+          },
+          "3": {
+            "t": 4,
+            "o": {
+              "int": [
+                5,
+                8
+              ]
+            }
+          }
+        },
+        "where": [
+          "tp % 100 != 0"
+        ],
+        "rep": "symbols",
+        "prompt": "Round {money(p)} to the nearest pound.",
+        "say": "What is {money(p, 'and')} to the nearest pound?",
+        "widget": {
+          "type": "single-choice",
+          "options": "{opts}"
+        },
+        "answer": "'£' + ans",
+        "explain": "{p % 100}p is {p % 100 >= 50 ? '50p or more, so go up' : 'less than 50p, so stay'}: £{ans}.",
+        "isRight": "option == '£' + (p % 100 >= 50 ? l + 1 : l)",
+        "misconceptions": [
+          {
+            "id": "rounded_wrong_place",
+            "when": "response == (money(tp)) && (abs(num(money(tp)) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(money(tp)) - num(answer)) != 1) ? answer : (money(tp))"
+          },
+          {
+            "id": "looked_at_last_digit",
+            "when": "response == ('£' + (l + 1)) && (t < 5 && o >= 5) && (abs(num('£' + (l + 1)) - num(answer)) != 1) && response != answer",
+            "example": "(('£' + (l + 1)) == (money(tp)) && (abs(num(money(tp)) - num(answer)) != 1)) || !(t < 5 && o >= 5) || !(abs(num('£' + (l + 1)) - num(answer)) != 1) ? answer : ('£' + (l + 1))"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the last digit says up, but the pence are under 50",
+          "when": "t < 5 && o >= 5",
+          "rules": [
+            "looked_at_last_digit"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "i": {
+            "int": [
+              0,
+              5
+            ]
+          },
+          "thing": "at(['A kite', 'A puzzle', 'A torch', 'A book', 'A ball', 'A paint set'], i)",
+          "l": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "t": {
+            "int": [
+              1,
+              8
+            ]
+          },
+          "o": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "p": "100 * l + 10 * t + o",
+          "ans": "10 * floor((p + 5) / 10)",
+          "pd": "100 * floor((p + 50) / 100)"
+        },
+        "bands": {
+          "1": {
+            "o": {
+              "choose": [
+                1,
+                2,
+                8,
+                9
+              ]
+            }
+          },
+          "3": {
+            "t": {
+              "choose": [
+                9,
+                9,
+                9,
+                8,
+                7
+              ]
+            },
+            "o": {
+              "int": [
+                5,
+                9
+              ]
+            }
+          }
+        },
+        "where": [
+          "band != 3 || o >= 5"
+        ],
+        "rep": "coins",
+        "prompt": "{thing} costs {money(p)}. What is that to the nearest 10p?",
+        "widget": {
+          "type": "money-entry",
+          "unit": "£p",
+          "show": {
+            "kind": "coins",
+            "coins": "{coinsFor(p)}"
+          }
+        },
+        "answer": "ans",
+        "answerText": "{money(ans)}",
+        "explain": "The last digit is {o}, which is {o >= 5 ? '5 or more, so round up' : 'less than 5, so round down'}: {money(ans)}.",
+        "misconceptions": [
+          {
+            "id": "rounded_wrong_place",
+            "when": "response == (pd) && (pd != ans) && (abs(num(pd) - num(answer)) != 1) && response != answer",
+            "example": "!(pd != ans) || !(abs(num(pd) - num(answer)) != 1) ? answer : (pd)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          },
+          {
+            "id": "truncated_not_rounded",
+            "when": "response == (p - o) && (o >= 5) && (abs(num(p - o) - num(answer)) != 1) && response != answer",
+            "example": "((p - o) == (pd) && (pd != ans) && (abs(num(pd) - num(answer)) != 1)) || !(o >= 5) || !(abs(num(p - o) - num(answer)) != 1) ? answer : (p - o)"
+          }
+        ],
+        "band3Trap": {
+          "reason": "rolls over into the next pound, as in £3.97 → £4.00",
+          "when": "t == 9 && o >= 5",
+          "rules": [
+            "truncated_not_rounded"
+          ]
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "looked_at_last_digit",
+      "description": "Rounds to the nearest pound by looking at the last pence digit, not all the pence (£6.29 → £7)",
+      "reaction": "Look at all the pence, not just the last digit. Compare them with 50p: {answer}.",
+      "hint": "Are the pence more or less than 50p?"
+    },
+    {
+      "id": "rounded_wrong_place",
+      "description": "Rounds to the nearest pound for the nearest 10p, or the other way round (£6.29 to the nearest pound → £6.30)",
+      "reaction": "That is rounded to a different amount. This question asks for {answer}.",
+      "hint": "Does the question ask for whole pounds or for tens of pence?"
+    },
+    {
+      "id": "truncated_not_rounded",
+      "description": "Drops the last digit even when it is 5 or more (£4.87 → £4.80)",
+      "reaction": "The last digit is 5 or more, so go up: {answer}.",
+      "hint": "Which ten pence is nearer, the one below or the one above?"
+    }
+  ]
+}

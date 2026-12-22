@@ -1,0 +1,381 @@
+{
+  "unit": "MA.Y4.M.4.k1",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y4 maths statutory text (OGL): estimate, compare and calculate different measures, including money in pounds and pence",
+    "KP description MA.Y4.M.4.k1"
+  ],
+  "meta": {
+    "title": "Count the cash"
+  },
+  "intro": "Today: count notes and coins, and compare the totals.",
+  "win": "You can count any handful of money, {name}!",
+  "parentTip": "tip out some coins. Sort them, then count the biggest ones first.",
+  "episode": {
+    "id": "m4-k1-main",
+    "title": "Biggest first",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "coins",
+            "coins": [
+              500,
+              200,
+              50,
+              20,
+              5
+            ]
+          }
+        },
+        "say": "Here is the money for the {items}. Start with the biggest: £5 and £2 make £7.",
+        "seconds": 8
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "£7 + 50p + 20p + 5p",
+          "sub": "= £7.75"
+        },
+        "say": "Then add the pence: 50, 70, 75. Altogether it is £7.75.",
+        "seconds": 6
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "£7.75 > £7.57"
+        },
+        "say": "To compare money, look at the pounds first. If they match, look at the pence.",
+        "seconds": 7
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "coins",
+            "coins": [
+              200,
+              100,
+              10,
+              5,
+              2
+            ]
+          }
+        },
+        "say": "Five coins! So that's £5. How much money is it really?",
+        "seconds": 6,
+        "yourTurn": {
+          "widget": {
+            "type": "money-entry",
+            "unit": "£p",
+            "show": {
+              "kind": "coins",
+              "coins": [
+                200,
+                100,
+                10,
+                5,
+                2
+              ]
+            }
+          },
+          "answer": 317,
+          "diagnose": [
+            {
+              "response": 500,
+              "key": "counted_coins_not_value"
+            }
+          ],
+          "react": {
+            "correct": "Yes! £3 and 17p: £3.17.",
+            "counted_coins_not_value": "That's what I did! But I counted how many coins. They are worth £3.17.",
+            "other": "£2 and £1 make £3. 10p, 5p and 2p make 17p: £3.17."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "Make £2.35"
+        },
+        "say": "Your turn. Tap coins to make £2.35.",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "coin-select",
+            "coins": [
+              200,
+              100,
+              50,
+              20,
+              10,
+              5,
+              2,
+              1
+            ],
+            "unlimited": true,
+            "showTotal": "decimal"
+          },
+          "answer": 235,
+          "react": {
+            "correct": "Yes! One way is £2, 20p, 10p and 5p.",
+            "other": "Start with £2, then make 35p: 20p, 10p and 5p."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "m4-k1-reteach",
+    "title": "Pounds and pence piles",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "coins",
+                "coins": [
+                  200,
+                  100
+                ]
+              },
+              {
+                "kind": "coins",
+                "coins": [
+                  50,
+                  20,
+                  20
+                ]
+              }
+            ]
+          }
+        },
+        "say": "Make two piles: pounds and pence. £3 in one, 90p in the other.",
+        "seconds": 6
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "£3 + 90p = £3.90"
+        },
+        "say": "Then put the two totals together.",
+        "seconds": 5
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n5": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "n2": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "n1": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "q5": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "q2": {
+            "int": [
+              0,
+              3
+            ]
+          },
+          "q1": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "f": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "w": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "P": "concat(repeat(500, n5), repeat(200, n2), repeat(100, n1))",
+          "Q": "concat(repeat(50, q5), repeat(20, q2), repeat(10, q1), repeat(5, f), repeat(2, w))",
+          "c": "concat(P, Q)"
+        },
+        "bands": {
+          "1": {
+            "n5": 0,
+            "w": 0,
+            "q2": {
+              "int": [
+                0,
+                1
+              ]
+            }
+          },
+          "3": {
+            "n5": 1,
+            "w": 2,
+            "q2": {
+              "int": [
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "where": [
+          "len(P) > 0",
+          "len(Q) > 0",
+          "sum(Q) < 100",
+          "len(c) <= 9",
+          "band != 3 || len(c) >= 6"
+        ],
+        "rep": "coins",
+        "prompt": "How much money is this?",
+        "widget": {
+          "type": "money-entry",
+          "unit": "£p",
+          "show": {
+            "kind": "coins",
+            "coins": "{c}"
+          }
+        },
+        "answer": "sum(c)",
+        "answerText": "{money(sum(c))}",
+        "explain": "Pounds first: {money(sum(P))}. Then pence: {sum(Q)}p. Altogether {money(sum(c))}.",
+        "misconceptions": [
+          {
+            "id": "counted_coins_not_value",
+            "when": "response == (len(c) * 100) && (abs(num(len(c) * 100) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(len(c) * 100) - num(answer)) != 1) ? answer : (len(c) * 100)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          },
+          {
+            "id": "pounds_pence_swapped",
+            "when": "response == (sum(Q) * 100 + sum(P) / 100) && (sum(Q) != sum(P) / 100) && (abs(num(sum(Q) * 100 + sum(P) / 100) - num(answer)) != 1) && response != answer",
+            "example": "((sum(Q) * 100 + sum(P) / 100) == (len(c) * 100) && (abs(num(len(c) * 100) - num(answer)) != 1)) || !(sum(Q) != sum(P) / 100) || !(abs(num(sum(Q) * 100 + sum(P) / 100) - num(answer)) != 1) ? answer : (sum(Q) * 100 + sum(P) / 100)"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "a": {
+            "int": [
+              1,
+              8
+            ]
+          },
+          "b": {
+            "int": [
+              11,
+              98
+            ]
+          },
+          "d": {
+            "int": [
+              105,
+              995
+            ]
+          },
+          "up": {
+            "choose": [
+              1,
+              0
+            ]
+          },
+          "n": "[100 * a + b, 100 * a + 10 * ones(b) + tens(b), 100 * (a + 1) + tens(b), d]",
+          "T": "sorted(n)",
+          "S": "map(T, money(it))",
+          "R": "reversed(S)",
+          "cards": "map([2, 0, 3, 1], money(at(n, it)))"
+        },
+        "bands": {
+          "1": {
+            "up": 1
+          },
+          "3": {
+            "d": "100 * a + ones(b)"
+          }
+        },
+        "where": [
+          "len(unique(n)) == 4",
+          "ones(b) > 0",
+          "join(cards, ',') != join(up == 1 ? S : R, ',')"
+        ],
+        "rep": "symbols",
+        "prompt": "Put these in order, {up == 1 ? 'least' : 'most'} first.",
+        "say": "Put these amounts in order. Start with the {up == 1 ? 'least' : 'most'} money.",
+        "widget": {
+          "type": "drag-order",
+          "items": "{cards}",
+          "ends": [
+            "{up == 1 ? 'least' : 'most'}",
+            "{up == 1 ? 'most' : 'least'}"
+          ]
+        },
+        "answer": "up == 1 ? S : R",
+        "answerText": "{join(up == 1 ? S : R, ', ')}",
+        "explain": "Compare the pounds first, then the pence: {join(up == 1 ? S : R, ', ')}.",
+        "misconceptions": [
+          {
+            "id": "order_reversed",
+            "when": "response == (up == 1 ? R : S) && (abs(num(up == 1 ? R : S) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(up == 1 ? R : S) - num(answer)) != 1) ? answer : (up == 1 ? R : S)"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the same digits in different places, with a 0 in the pence",
+          "when": "d < 1000"
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "counted_coins_not_value",
+      "description": "Counts how many coins there are instead of what they are worth (says 4p for 20p, 20p, 5p, 2p)",
+      "reaction": "That is how many coins there are. They are worth {answer}.",
+      "hint": "How much is each coin worth?"
+    },
+    {
+      "id": "pounds_pence_swapped",
+      "description": "Writes the pence as pounds and the pounds as pence (£3 and 17p → £17.03)",
+      "reaction": "The pounds go before the point: {answer}.",
+      "hint": "Which coins are pounds, and which are pence?"
+    },
+    {
+      "id": "order_reversed",
+      "description": "Puts the numbers in order, but from the wrong end",
+      "reaction": "That's in order, but it starts at the wrong end. It should be {answer}.",
+      "hint": "Which one should go first?"
+    }
+  ]
+}

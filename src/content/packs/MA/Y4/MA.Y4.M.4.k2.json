@@ -1,0 +1,422 @@
+{
+  "unit": "MA.Y4.M.4.k2",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y4 maths statutory text (OGL): estimate, compare and calculate different measures, including money in pounds and pence",
+    "KP description MA.Y4.M.4.k2"
+  ],
+  "meta": {
+    "title": "Enough money?"
+  },
+  "intro": "Today: decide if you have enough money, and work out the change.",
+  "win": "You know if you can afford it, and the change you'll get, {name}!",
+  "parentTip": "at the shop, say a price and a note. Is it enough? How much change?",
+  "episode": {
+    "id": "m4-k2-main",
+    "title": "Compare, then count up",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "passage",
+            "text": "A bag of {items} costs £3.65. {name} has these coins. Is it enough?"
+          }
+        },
+        "say": "First count the money. Then compare it with the price.",
+        "seconds": 5
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "coins",
+            "coins": [
+              200,
+              100,
+              50,
+              20
+            ],
+            "total": "decimal"
+          }
+        },
+        "say": "£3.70 is a little more than £3.65. So yes, there is enough.",
+        "seconds": 6
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "£3.65 + 5p = £3.70"
+        },
+        "say": "Change is the difference. Count up from the price: 5p more makes £3.70, so the change is 5p.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "passage",
+            "text": "A torch costs £6.25. Pip pays with a £10 note."
+          }
+        },
+        "say": "£10 take away £6 is £4. Then 75p more to fill up the pence. So £4.75 change! How much change should there be?",
+        "seconds": 10,
+        "yourTurn": {
+          "widget": {
+            "type": "money-entry",
+            "unit": "£p"
+          },
+          "answer": 375,
+          "diagnose": [
+            {
+              "response": 475,
+              "key": "pounds_to_ten"
+            }
+          ],
+          "react": {
+            "correct": "Yes! £6.25 and 75p is £7. Then £3 more is £10: £3.75.",
+            "pounds_to_ten": "That's what I did! But the 75p already used up one of the pounds. It is £3.75.",
+            "other": "75p makes £7, then £3 more makes £10: £3.75."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "coins",
+                "coins": [
+                  100,
+                  50,
+                  20,
+                  20
+                ]
+              },
+              {
+                "kind": "text",
+                "text": "Price £1.95"
+              }
+            ]
+          }
+        },
+        "say": "Your turn. Is there enough money to pay £1.95?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "coins",
+              "coins": [
+                100,
+                50,
+                20,
+                20
+              ]
+            },
+            "options": [
+              {
+                "label": "Yes, there is enough",
+                "value": "Yes, there is enough"
+              },
+              {
+                "label": "No, it is not enough",
+                "value": "No, it is not enough"
+              }
+            ]
+          },
+          "answer": "No, it is not enough",
+          "diagnose": [
+            {
+              "response": "Yes, there is enough",
+              "key": "not_compared"
+            }
+          ],
+          "react": {
+            "correct": "Yes, that's right! No, it is not enough: there is only £1.90.",
+            "not_compared": "Count again: £1.90 is less than £1.95. It is 5p short.",
+            "other": "£1 + 50p + 20p + 20p = £1.90. That is 5p too little."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "m4-k2-reteach",
+    "title": "A line of money",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 6,
+            "max": 10,
+            "step": 0.25,
+            "labelEvery": 1,
+            "marks": [
+              6.25,
+              7
+            ]
+          }
+        },
+        "say": "Start at the price, £6.25. Jump 75p to £7, then £3 to £10.",
+        "seconds": 6
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "75p + £3 = £3.75"
+        },
+        "say": "The jumps are the change.",
+        "seconds": 5
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n2": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "n1": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "q5": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "q2": {
+            "int": [
+              1,
+              3
+            ]
+          },
+          "q1": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "f": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "c": "concat(repeat(200, n2), repeat(100, n1), repeat(50, q5), repeat(20, q2), repeat(10, q1), repeat(5, f))",
+          "e": {
+            "choose": [
+              1,
+              0
+            ]
+          },
+          "d": {
+            "int": [
+              5,
+              80
+            ],
+            "step": 5
+          },
+          "p": "e == 1 ? sum(c) - d : sum(c) + d"
+        },
+        "bands": {
+          "1": {
+            "d": {
+              "int": [
+                30,
+                80
+              ],
+              "step": 5
+            }
+          },
+          "3": {
+            "d": {
+              "choose": [
+                5,
+                10,
+                10,
+                15
+              ]
+            }
+          }
+        },
+        "where": [
+          "n2 + n1 > 0",
+          "p > 50",
+          "len(c) >= 4"
+        ],
+        "rep": "coins",
+        "prompt": "Can you pay {money(p)} with these coins?",
+        "say": "Can you pay {money(p)} with these coins?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "coins",
+            "coins": "{c}"
+          },
+          "options": [
+            {
+              "label": "Yes, there is enough",
+              "value": "Yes, there is enough"
+            },
+            {
+              "label": "No, it is not enough",
+              "value": "No, it is not enough"
+            }
+          ]
+        },
+        "answer": "sum(c) >= p ? 'Yes, there is enough' : 'No, it is not enough'",
+        "explain": "The coins make {money(sum(c))}. That is {sum(c) >= p ? (sum(c) == p ? 'exactly the price' : money(sum(c) - p) + ' more than the price') : money(p - sum(c)) + ' too little'}.",
+        "isRight": "(option == 'Yes, there is enough') == (sum(c) >= p)",
+        "shuffle": false,
+        "misconceptions": [
+          {
+            "id": "not_compared",
+            "when": "response == (sum(c) >= p ? 'No, it is not enough' : 'Yes, there is enough') && (abs(num(sum(c) >= p ? 'No, it is not enough' : 'Yes, there is enough') - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(sum(c) >= p ? 'No, it is not enough' : 'Yes, there is enough') - num(answer)) != 1) ? answer : (sum(c) >= p ? 'No, it is not enough' : 'Yes, there is enough')"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the total is only a few pence away from the price",
+          "when": "d <= 15",
+          "rules": [
+            "not_compared"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "CAST": "['Amara', 'Kwame', 'Mei', 'Jun', 'Oliwia', 'Tomasz', 'Siobhan', 'Ciaran', 'Priya', 'Arjun', 'Zainab', 'Yusuf', 'Chloe', 'Harry', 'Ruby', 'Alfie', 'Isla', 'Noah', 'Grace', 'Kofi', 'Ana', 'Mateo', 'Ffion', 'Rhys']",
+          "who": {
+            "int": [
+              0,
+              23
+            ]
+          },
+          "nm": "at(CAST, who)",
+          "x": {
+            "choose": [
+              "a ball",
+              "a book",
+              "a plant",
+              "a hat",
+              "a mug"
+            ]
+          },
+          "n": {
+            "choose": [
+              500,
+              1000,
+              2000
+            ]
+          },
+          "p": {
+            "int": [
+              105,
+              1895
+            ],
+            "step": 5
+          }
+        },
+        "bands": {
+          "1": {
+            "n": 500,
+            "p": {
+              "int": [
+                110,
+                390
+              ],
+              "step": 10
+            }
+          },
+          "3": {
+            "n": {
+              "choose": [
+                2000,
+                2000,
+                1000
+              ]
+            },
+            "p": {
+              "int": [
+                205,
+                1595
+              ],
+              "step": 5
+            }
+          }
+        },
+        "where": [
+          "p % 100 > 0",
+          "n - p > 105",
+          "n - p < 1500"
+        ],
+        "rep": "text-passage",
+        "prompt": "How much change?",
+        "say": "{nm} buys {x} for {money(p)} and pays with a {n / 100} pound note. How much change is there?",
+        "widget": {
+          "type": "money-entry",
+          "unit": "£p",
+          "show": {
+            "kind": "passage",
+            "text": "{nm} buys {x} for {money(p)} and pays with a £{n / 100} note."
+          }
+        },
+        "answer": "n - p",
+        "answerText": "{money(n - p)}",
+        "explain": "Count up: {money(p)} + {money(100 - p % 100)} = {money(p + 100 - p % 100)}, then {money(n - p - (100 - p % 100))} more. The change is {money(n - p)}.",
+        "misconceptions": [
+          {
+            "id": "pounds_to_ten",
+            "when": "response == (n - p + 100) && (abs(num(n - p + 100) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(n - p + 100) - num(answer)) != 1) ? answer : (n - p + 100)"
+          },
+          {
+            "id": "price_as_change",
+            "when": "response == (p) && (abs(num(p) - num(answer)) != 1) && response != answer",
+            "example": "((p) == (n - p + 100) && (abs(num(n - p + 100) - num(answer)) != 1)) || !(abs(num(p) - num(answer)) != 1) ? answer : (p)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "pounds_to_ten",
+      "description": "Finding change from £10, makes the pounds add to 10 and the pence add to 100, so the change is £1 too much (price £7 and 20p, says the change is £3 and 80p)",
+      "reaction": "Check by adding the change to the price. It should be {answer}.",
+      "hint": "When the pence make another pound, how many pounds are left to fill?"
+    },
+    {
+      "id": "not_compared",
+      "description": "Decides without comparing the total of the coins with the price",
+      "reaction": "Count the coins, then compare with the price: {answer}.",
+      "hint": "What do the coins add up to? Is that more or less than the price?"
+    },
+    {
+      "id": "price_as_change",
+      "description": "Gives the price instead of the change",
+      "reaction": "That is what it costs. The change is {answer}.",
+      "hint": "How much more than the price was paid?"
+    }
+  ]
+}

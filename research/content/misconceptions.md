@@ -327,6 +327,160 @@ Ids added by the Y1 coordinator (2026-12-15) from the Y1 maths packs (`src/conte
 | `grew_by_one` | Adds 1 each step whatever the pattern grows by (towers of 2, 4, 6: says 7 next) | EXT.1.k3 |
 | `longer_covers_more` | Judges which shape covers more by its longest side, not the space inside (a strip 7 squares long vs a 3 by 3 square: picks the strip) | EXT.6.k1 |
 
+## Y4
+
+Ids added with the Year 4 packs (2026-12-22).
+
+| id | meaning | first used in |
+|---|---|---|
+| `ignored_thousands` | Reads only the hundreds, tens and ones blocks and leaves out the thousands (2 thousands and 345 → 345) | MA.Y4.NPV.6.k1 |
+| `value_one_place_down` | Gives the value one place too small (says the 4 in 6418 is worth 40) | MA.Y4.NPV.6.k2 |
+| `tens_for_hundreds` | Writes one zero for hundreds, so gives that many tens (26 hundreds → 260) | MA.Y4.NPV.6.k3 |
+| `hundreds_for_tens` | Writes two zeros for tens, so gives that many hundreds (26 tens → 2600) | MA.Y4.NPV.6.k3 |
+| `position_as_count_before` | Thinks the 24th person has 24 people in front, forgetting that the position counts the person too | MA.Y4.NPV.6.k5 |
+| `rounded_twice` | Rounds to the nearest hundred first, then rounds that answer (7450 → 7500 → 8000) | MA.Y4.NPV.7.k2 |
+| `looked_at_last_digit` | Rounds to the nearest pound by looking at the last pence digit, not all the pence (£6.29 → £7) | MA.Y4.NPV.7.k3 |
+| `halfway_included` | Includes the upper halfway number, which really rounds up (says 75 is the largest that rounds to 70) | MA.Y4.NPV.7.k4 |
+| `used_ten_range` | Uses the 5 below and 4 above for tens when rounding to 100 or 1000 (says 295 is the smallest that rounds to 300) | MA.Y4.NPV.7.k4 |
+| `range_from_multiple` | Thinks the rounded number itself is the smallest or largest it could have been (300 for 300) | MA.Y4.NPV.7.k4 |
+| `start_not_added` | Works out the steps but forgets where the count started (from 50, 4 steps of 7 → 28) | MA.Y4.NPV.8.k1 |
+| `one_step_short` | Counts the starting number as the first step, so stops one step early | MA.Y4.NPV.8.k1 |
+| `opposite_extreme` | Makes the smallest number when asked for the largest, or the other way round | MA.Y4.NPV.8.k3 |
+| `same_first_digit_closest` | Thinks the closest number must have the same thousands digit (picks 5400 over 4950 as closest to 5000) | MA.Y4.NPV.8.k3 |
+| `one_clue_only` | Uses only one of the clues, so the number fails another one | MA.Y4.NPV.8.k4 |
+| `keyword_not_story` | Picks the operation from one word such as 'more' or 'fewer' without thinking who has more (465 is 120 fewer than Zainab → 465 − 120) | MA.Y4.AS.3.k1 |
+| `gave_total_not_left` | Gives the total of the known parts, not what is left (spends £18 and £15 from £50 → £33) | MA.Y4.AS.3.k2 |
+| `halved_total_first` | Halves the total before taking off the difference (total 30, difference 4 → 15 and 19) | MA.Y4.AS.3.k3 |
+| `gave_other_number` | Finds both numbers but answers with the other one | MA.Y4.AS.3.k3 |
+| `subtracted_same` | Takes the same number from the top and the bottom instead of dividing (9/12 → 6/9) | MA.Y4.F.1.k4 |
+| `no_exchange_in_count` | Counts 1.8, 1.9, 1.10, without making a new whole (or a new tenth) from ten steps | MA.Y4.F.2.k1 |
+| `tenths_as_hundredths` | Counts tenths (full rows) as if each were one hundredth (4 rows → 4 hundredths) | MA.Y4.F.2.k2 |
+| `digits_added` | Adds the number of tenths to the number of hundredths (3 tenths and 5 hundredths → 8 hundredths) | MA.Y4.F.2.k2 |
+| `ten_for_hundred` | Thinks ten hundredths make a whole (1 whole and 3 hundredths → 13 hundredths) | MA.Y4.F.2.k2 |
+| `scale_wrong_place` | Counts each small step as a tenth when it is a hundredth, or the other way round (3.2 and 7 steps → 3.9) | MA.Y4.F.2.k3 |
+| `read_as_whole_number` | Names the places as if there were no decimal point (says the 6 in 5.26 is ones) | MA.Y4.F.2.k4 |
+| `decimal_place_too_low` | Puts a tenths digit in the hundredths (the 4 in 3.47 → 0.04) | MA.Y4.F.2.k4 |
+| `subtracted_denominator` | Takes the denominator away from the amount instead of dividing by it (1/3 of 18 → 15) | MA.Y4.F.3.k1 |
+| `wrong_fact` | Knows to divide but slips by one group in the division fact | MA.Y4.F.3.k1 |
+| `denominator_as_answer` | Gives the denominator, the number of parts, instead of the size of one part | MA.Y4.F.3.k1 |
+| `left_over_part` | Finds the parts that are left instead of the fraction asked for (3/4 of 24 → 6 left) | MA.Y4.F.3.k2 |
+| `counted_parts` | Counts the parts along the line but not what each part is worth | MA.Y4.F.3.k3 |
+| `answered_other_part` | Answers with the other part of the whole, such as how many were given away instead of how many are left | MA.Y4.F.3.k4 |
+| `found_part_of_part` | Divides the known part again when it should be multiplied to find the whole (1/3 is 6, so whole → 2) | MA.Y4.F.3.k4 |
+| `counted_all_as_d` | Adds the denominator to the part instead of multiplying (1/4 is 5, so whole → 9) | MA.Y4.F.3.k4 |
+| `repeated_total` | Writes the total, or makes the empty gaps alone equal the total, ignoring the part already there | MA.Y4.F.4.k1 |
+| `whole_not_total` | Makes the parts add to one whole instead of the fraction asked for (7/8 = 5/8 + 3/8) | MA.Y4.F.4.k1 |
+| `parts_added` | Adds the total and the part instead of finding the difference | MA.Y4.F.4.k1 |
+| `add_denominators` | Adds the denominators as well (1/6 + 3/6 → 4/12) | MA.Y4.F.4.k2 |
+| `counted_start` | Counts the starting mark as the first jump, so lands one part short | MA.Y4.F.4.k2 |
+| `wrong_operation` | Jumps the wrong way: back to add, or on to subtract | MA.Y4.F.4.k2 |
+| `subtract_denominators` | Subtracts the denominators too, so only the numerators' difference is left (5/8 − 2/8 → 3) | MA.Y4.F.4.k3 |
+| `missed_a_term` | Stops after the first two terms and leaves the third out | MA.Y4.F.4.k3 |
+| `all_one_operation` | Uses the first sign for every term (9 − 3 + 2 worked as 9 − 3 − 2) | MA.Y4.F.4.k3 |
+| `compared_first_only` | Picks the calculation with the biggest fraction in it without working them out | MA.Y4.F.4.k4 |
+| `missed_a_part` | Takes away only one of the parts already there (7/9 = 2/9 + ?/9 + 1/9 → 5/9) | MA.Y4.F.4.k1 |
+| `counted_unshaded` | Counts the parts that are not shaded | MA.Y4.F.4.k3 |
+| `no_zero_placeholder` | Leaves out the 0 that holds the tenths place (4/100 → 0.4) | MA.Y4.F.5.k1 |
+| `digits_swapped` | Writes the hundredths digit before the tenths digit (62 hundredths → 0.26) | MA.Y4.F.5.k1 |
+| `point_left_out` | Writes how many squares are shaded without making it a decimal (37 squares → 37) | MA.Y4.F.5.k1 |
+| `tenths_for_hundredths` | Shades a full row for each hundredth (0.04 → 4 rows) | MA.Y4.F.5.k1 |
+| `tenths_as_hundredths_written` | Writes tenths in the hundredths place (7/10 → 0.07) | MA.Y4.F.5.k2 |
+| `numerator_as_whole` | Writes the numerator as a whole number (7/10 → 7) | MA.Y4.F.5.k2 |
+| `last_digit_only` | Counts only the hundredths digit and forgets that each tenth is ten hundredths (0.53 → 3/100) | MA.Y4.F.5.k2 |
+| `ten_times_too_many` | Reads hundredths as tens of hundredths (0.06 → 60/100) | MA.Y4.F.5.k2 |
+| `reads_decimal_as_whole` | Reads the digits after the point as a whole number (0.46 → zero point forty-six) | MA.Y4.F.5.k3 |
+| `zero_not_said` | Skips the 0 after the point when reading (5.03 → five point three) | MA.Y4.F.5.k3 |
+| `point_ignored` | Writes all the digits with no decimal point (two and thirty-five hundredths → 235) | MA.Y4.F.5.k3 |
+| `digits_as_decimal` | Writes the numerator and denominator as the digits of a decimal (1/4 → 1.4) | MA.Y4.F.6.k1 |
+| `quarter_mixup` | Mixes up the decimals for one quarter, one half and three quarters | MA.Y4.F.6.k1 |
+| `denominator_as_decimal` | Uses the denominator as the tenths digit (1/4 → 0.4) | MA.Y4.F.6.k1 |
+| `shifted_wrong_places` | Moves the digits one place instead of two, or two instead of one (34 ÷ 100 → 3.4) | MA.Y4.F.7.k1 |
+| `shifted_wrong_way` | Moves the digits the wrong way, so the number gets bigger when dividing or smaller when multiplying | MA.Y4.F.7.k1 |
+| `rounds_down_past` | Takes one off when rounding down (6.2 → 5) | MA.Y4.F.8.k1 |
+| `half_rounds_down` | Rounds exactly halfway down (9.5 → 9) | MA.Y4.F.8.k1 |
+| `point_removed` | Takes away the decimal point instead of rounding (3.7 → 37) | MA.Y4.F.8.k1 |
+| `tenths_dropped` | Ignores the tenths and keeps the whole number (3.7 → 3) | MA.Y4.F.8.k1 |
+| `biggest_digit_wins` | Picks the decimal with the biggest digit in it, whatever its place (0.09 > 0.20) | MA.Y4.F.9.k1 |
+| `compared_wrong_way` | Picks the smaller when asked for the bigger, or the other way round | MA.Y4.F.9.k1 |
+| `compares_tenths_first` | Compares the tenths before the ones (6.18 < 5.92 because 1 tenth < 9 tenths) | MA.Y4.F.9.k2 |
+| `zeros_ignored` | Ignores zeros, so sees 0.70 and 0.07 as equal | MA.Y4.F.9.k2 |
+| `sign_reversed_decimals` | Knows which is bigger but points the sign the wrong way | MA.Y4.F.9.k2 |
+| `order_reversed` | Puts the numbers in order, but from the wrong end | MA.Y4.F.9.k3 |
+| `just_below` | Picks a number a little below the gap instead of inside it | MA.Y4.F.9.k3 |
+| `just_above` | Picks a number a little above the gap instead of inside it | MA.Y4.F.9.k3 |
+| `pence_as_two_parts` | Adds the pounds and the pence separately but never turns 100p into a pound (£2.80 + £1.50 → £3.130) | MA.Y4.F.10.k1 |
+| `wrong_operation_money` | Adds the amounts when asked to subtract, or the other way round | MA.Y4.F.10.k1 |
+| `smaller_pence_from_larger` | Takes the smaller number of pence from the larger, whichever is on top (£5.20 − £2.70 → £3.50) | MA.Y4.F.10.k1 |
+| `change_a_pound_out` | Subtracts the pounds and forgets that one pound was needed for the pence (£5 − £3.40 → £2.60 or £2.40) | MA.Y4.F.10.k2 |
+| `tenths_not_exchanged` | Writes 13 tenths after the point instead of making a whole (0.8 + 0.5 → 0.13) | MA.Y4.F.10.k3 |
+| `digits_misaligned` | Lines numbers up on the right instead of at the decimal point (2.5 + 1.34 → 1.59) | MA.Y4.F.10.k3 |
+| `point_ignored_total` | Gives the number of tenths as a whole number (4 tenths + 3 tenths → 7) | MA.Y4.F.10.k3 |
+| `decimals_dropped` | Cuts off the decimal part instead of rounding (9.7 → 9) | MA.Y4.F.10.k4 |
+| `wrong_kind_of_measure` | Mixes up length, mass and capacity units (water in kg, length in g) | MA.Y4.M.1.k1 |
+| `unit_wrong_size` | Accepts a sensible-looking number with a unit of the wrong size (a door 2 cm high) | MA.Y4.M.1.k1 |
+| `wrong_factor` | Uses the wrong number to change units (3 m → 3000 cm) | MA.Y4.M.1.k3 |
+| `parts_joined` | Joins the two numbers without changing the unit (2 m 5 cm → 25 cm) | MA.Y4.M.1.k3 |
+| `half_as_five` | Reads .5 as 5 small units instead of half of the big one (2.5 m → 205 cm) | MA.Y4.M.1.k3 |
+| `compared_numbers_only` | Compares the numbers and ignores the units (thinks 5 m is less than 200 cm) | MA.Y4.M.1.k3 |
+| `read_in_cm` | Reads the centimetres when asked for millimetres | MA.Y4.M.1.k2 |
+| `followed_the_column` | Follows the pattern down the column instead of the rule across (1000, 2000, 3000 for 1, 2, 4 kg) | MA.Y4.M.1.k5 |
+| `area_not_perimeter` | Multiplies the sides to get the area instead of adding round the edge (6 cm by 4 cm → 24 cm) | MA.Y4.M.2.k1 |
+| `one_side_missed` | Leaves out one of the sides, often an unlabelled one | MA.Y4.M.2.k1 |
+| `labels_only` | Adds only the lengths written on the shape and leaves out the missing edges | MA.Y4.M.2.k2 |
+| `added_edges` | Adds two edges to find a missing one when it should subtract | MA.Y4.M.2.k2 |
+| `wrong_direction_edge` | Uses the edges that go up to find one that goes across, or the other way round | MA.Y4.M.2.k2 |
+| `one_side_only` | Gives the length of one side of a regular shape instead of all of them | MA.Y4.M.2.k3 |
+| `added_side_count` | Adds the number of sides to the length instead of multiplying | MA.Y4.M.2.k3 |
+| `not_halved` | Takes off two known sides but forgets to share what is left between two sides (P = 24, side 5 → 14) | MA.Y4.M.2.k4 |
+| `took_one_side` | Takes one known side off the perimeter and stops | MA.Y4.M.2.k4 |
+| `halved_square` | Shares the perimeter by 2 instead of by the number of sides | MA.Y4.M.2.k4 |
+| `subtracted_sides` | Subtracts the number of sides from the perimeter instead of dividing | MA.Y4.M.2.k4 |
+| `missed_step` | Finds the distance once round but leaves out the next step (the gate, the number of laps or the cost) | MA.Y4.M.2.k5 |
+| `counted_whole_box` | Counts all the squares in the box round the shape, including the empty corner | MA.Y4.M.3.k1 |
+| `longest_is_biggest` | Thinks the longest shape, or the one with the longest edge, has the biggest area | MA.Y4.M.3.k1 |
+| `area_as_sum` | Chooses side lengths that add up to the area instead of multiplying to make it (area 8 → 4 by 4) | MA.Y4.M.3.k2 |
+| `subtracted_for_side` | Takes the side away from the area instead of dividing (12 squares, 4 long → 8) | MA.Y4.M.3.k2 |
+| `perimeter_not_area` | Adds round the edge when asked for the area (8 by 3 → 22) | MA.Y4.M.3.k3 |
+| `sides_added` | Adds the length and the width instead of multiplying (6 by 6 → 12) | MA.Y4.M.3.k3 |
+| `subtracted_side` | Takes the known side away from the area instead of dividing (area 35, side 5 → 30) | MA.Y4.M.3.k4 |
+| `area_treated_as_perimeter` | Works back as if the area were the perimeter | MA.Y4.M.3.k4 |
+| `pounds_pence_swapped` | Writes the pence as pounds and the pounds as pence (£3 and 17p → £17.03) | MA.Y4.M.4.k1 |
+| `not_compared` | Decides without comparing the total of the coins with the price | MA.Y4.M.4.k2 |
+| `price_as_change` | Gives the price instead of the change | MA.Y4.M.4.k2 |
+| `quantity_missed` | Counts something once when the story buys two or more of it | MA.Y4.M.4.k3 |
+| `step_missed_total` | Finds the total cost and stops, when the question asks for the change or what is left | MA.Y4.M.4.k3 |
+| `start_ignored` | Reads the number at the end of the object without noticing that it doesn't start at 0 | MA.Y4.M.4.k4 |
+| `tool_too_small` | Chooses a tool much too small for the length | MA.Y4.M.4.k4 |
+| `tool_too_big` | Chooses a tool much too big for a small object | MA.Y4.M.4.k4 |
+| `ones_not_added` | Counts only the small marks after the last centimetre | MA.Y4.M.4.k4 |
+| `estimate_too_small` | Gives an estimate far smaller than the real thing (a lamp post 50 cm high) | MA.Y4.M.4.k5 |
+| `estimate_too_big` | Gives an estimate far bigger than the real thing | MA.Y4.M.4.k5 |
+| `counted_units_only` | Counts how many times the known length fits but doesn't use how long it is | MA.Y4.M.4.k5 |
+| `same_as_known` | Gives the known length again instead of comparing the two | MA.Y4.M.4.k5 |
+| `nearest_label` | Reads the closest numbered mark instead of the exact level | MA.Y4.M.4.k6 |
+| `poured_not_left` | Gives how much was poured out instead of how much is left | MA.Y4.M.4.k6 |
+| `temperature_too_hot` | Chooses a temperature far too hot for the situation (15 °C for snow) | MA.Y4.M.4.k7 |
+| `temperature_too_cold` | Chooses a temperature far too cold for the situation (6 °C for hot tea) | MA.Y4.M.4.k7 |
+| `minutes_mirrored` | Counts the minutes round the wrong way from 12 (20 past shown as 40) | MA.Y4.M.5.k1 |
+| `number_plus_marks` | Adds the number on the clock to the extra marks (hand 3 marks past 7 → 10 minutes) | MA.Y4.M.5.k2 |
+| `half_day_not_changed` | Counts past 12 but keeps the same a.m. or p.m. | MA.Y4.M.5.k3 |
+| `added_ten` | Adds or takes away 10 instead of 12 when changing between 12-hour and 24-hour time (7 p.m. → 17:00) | MA.Y4.M.5.k4 |
+| `already_gone` | Picks a bus or train that has already left | MA.Y4.M.5.k5 |
+| `not_the_next` | Picks a later one, not the first one after the time given | MA.Y4.M.5.k5 |
+| `wrong_row_read` | Reads the wrong row or column of the timetable, so uses a different stop | MA.Y4.M.5.k5 |
+| `hour_is_100` | Uses 100 minutes in an hour or 100 seconds in a minute | MA.Y4.M.6.k1 |
+| `year_is_ten_months` | Uses 10 months in a year | MA.Y4.M.6.k1 |
+| `week_is_five_days` | Counts only school days in a week | MA.Y4.M.6.k1 |
+| `wrong_time_fact` | Uses the wrong number for the unit of time | MA.Y4.M.6.k1 |
+| `quarter_as_25` | Uses 25 for a quarter, as if an hour had 100 minutes | MA.Y4.M.6.k2 |
+| `part_hour_wrong` | Finds the whole hours but names the wrong part for the minutes left over | MA.Y4.M.6.k2 |
+| `went_back_in_time` | Counts back from the start time instead of on to the end | MA.Y4.M.6.k3 |
+| `gave_end_minutes` | Reads the minutes of the finish time instead of finding how long passed | MA.Y4.M.6.k3 |
+| `weeks_as_days` | Adds the number of weeks as if they were days (two weeks after the 7th → the 9th) | MA.Y4.M.6.k4 |
+| `first_row_ignored` | Counts one week too many when finding the second or third of a day in a month | MA.Y4.M.6.k4 |
+| `end_date_as_gap` | Gives the end date instead of how many days pass | MA.Y4.M.6.k4 |
+| `steps_not_years` | Counts the steps on a timeline but not how many years each is worth | MA.Y4.M.6.k4 |
+
 ## Y5
 
 Added by the Y5 coordinator (wave B) from authors' proposals; each checked against the registry for an existing meaning first.
