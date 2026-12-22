@@ -1,0 +1,686 @@
+{
+  "unit": "CO.Y5.PRG.2.k1",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22, computing",
+  "sources": [
+    "NC computing statutory text (OGL): design, write and debug programs that accomplish specific goals, including controlling or simulating physical systems; solve problems by decomposing them into smaller parts",
+    "KP description CO.Y5.PRG.2.k1"
+  ],
+  "intro": "Today: we program a greenhouse.",
+  "win": "You programmed a control system, {name}!",
+  "parentTip": "find something at home that controls itself, such as a fridge or a street light. What does it sense?",
+  "episode": {
+    "id": "prg2-k1-main",
+    "title": "Control things with sensors",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "icon",
+                "icon": "potted-plant",
+                "label": "plant",
+                "alt": "plant"
+              },
+              {
+                "kind": "icon",
+                "icon": "window",
+                "label": "window",
+                "alt": "window"
+              }
+            ]
+          }
+        },
+        "seconds": 6,
+        "say": "My plants get too hot. I want the window to open by itself."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "header": [
+              "Sense",
+              "Decide",
+              "Act"
+            ],
+            "rows": [
+              [
+                "heat",
+                "over 25?",
+                "open"
+              ]
+            ]
+          }
+        },
+        "seconds": 8,
+        "say": "Sense, decide, act. A sensor reads the heat. The program decides. A motor opens the window."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "repeat",
+                "times": 24,
+                "body": [
+                  {
+                    "do": "if",
+                    "cond": "temperature > 25",
+                    "then": [
+                      {
+                        "do": "act",
+                        "text": "open window"
+                      }
+                    ],
+                    "else": [
+                      {
+                        "do": "act",
+                        "text": "close window"
+                      }
+                    ]
+                  },
+                  {
+                    "do": "act",
+                    "text": "wait 1 hour"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "seconds": 6,
+        "say": "It must keep checking, so the if goes in a loop."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "if",
+                "cond": "temperature > 25",
+                "then": [
+                  {
+                    "do": "act",
+                    "text": "open window"
+                  }
+                ],
+                "else": [
+                  {
+                    "do": "act",
+                    "text": "close window"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "seconds": 8,
+        "say": "I checked the temperature once, at breakfast. By lunch my plants were cooked! What did I need?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "options": [
+              {
+                "label": "a loop, to keep checking",
+                "value": "a loop, to keep checking"
+              },
+              {
+                "label": "a bigger window",
+                "value": "a bigger window"
+              }
+            ]
+          },
+          "answer": "a loop, to keep checking",
+          "react": {
+            "correct": "Yes! Control systems check again and again.",
+            "other": "It must check all day. Put the if in a loop."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "icon",
+            "icon": "wastebasket"
+          }
+        },
+        "seconds": 8,
+        "say": "Your turn. A bin lid opens when a hand is near. What is the sensor's job?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "options": [
+              {
+                "label": "noticing the hand",
+                "value": "noticing the hand"
+              },
+              {
+                "label": "lifting the lid",
+                "value": "lifting the lid"
+              },
+              {
+                "label": "holding the rubbish",
+                "value": "holding the rubbish"
+              }
+            ]
+          },
+          "answer": "noticing the hand",
+          "react": {
+            "correct": "Yes! The motor does the lifting.",
+            "other": "The sensor notices the hand. Then a motor lifts the lid."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "prg2-k1-reteach",
+    "title": "Another way to see it",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "icon",
+                "icon": "cold-face"
+              },
+              {
+                "kind": "icon",
+                "icon": "brain"
+              },
+              {
+                "kind": "icon",
+                "icon": "coat"
+              }
+            ]
+          }
+        },
+        "seconds": 6,
+        "say": "Your body does this. Feel cold, decide, put on a jumper."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "header": [
+              "Test",
+              "Window"
+            ],
+            "rows": [
+              [
+                "30 °C",
+                "open"
+              ],
+              [
+                "15 °C",
+                "closed"
+              ],
+              [
+                "25 °C",
+                "closed"
+              ]
+            ]
+          }
+        },
+        "seconds": 6,
+        "say": "Test before you build: try hot, cold, and right on the edge."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "code-blocks",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Turn the fan on if the temperature is more than 25.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "if",
+                  "cond": "temperature > 25",
+                  "then": []
+                },
+                {
+                  "do": "act",
+                  "text": "fan on"
+                }
+              ],
+              "cases": [
+                {
+                  "inputs": {
+                    "temperature": 30
+                  }
+                },
+                {
+                  "inputs": {
+                    "temperature": 25
+                  }
+                },
+                {
+                  "inputs": {
+                    "temperature": 15
+                  }
+                }
+              ],
+              "uses": [
+                "if"
+              ]
+            },
+            "answer": [
+              {
+                "do": "if",
+                "cond": "temperature > 25",
+                "then": [
+                  {
+                    "do": "act",
+                    "text": "fan on"
+                  }
+                ]
+              }
+            ],
+            "explain": "The fan block goes inside the if.",
+            "answerText": "if temperature > 25: fan on"
+          },
+          {
+            "band": 1,
+            "prompt": "A night light: if it's dark, light on, else light off.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "if",
+                  "cond": "dark",
+                  "then": [],
+                  "else": []
+                },
+                {
+                  "do": "act",
+                  "text": "light on"
+                },
+                {
+                  "do": "act",
+                  "text": "light off"
+                }
+              ],
+              "cases": [
+                {
+                  "inputs": {
+                    "dark": true
+                  }
+                },
+                {
+                  "inputs": {
+                    "dark": false
+                  }
+                }
+              ]
+            },
+            "answer": [
+              {
+                "do": "if",
+                "cond": "dark",
+                "then": [
+                  {
+                    "do": "act",
+                    "text": "light on"
+                  }
+                ],
+                "else": [
+                  {
+                    "do": "act",
+                    "text": "light off"
+                  }
+                ]
+              }
+            ],
+            "explain": "Dark takes the first path.",
+            "answerText": "if dark: light on, else: light off"
+          },
+          {
+            "band": 2,
+            "prompt": "If the temperature is more than 25 open the window, else close the window. Then say Checked.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "if",
+                  "cond": "temperature > 25",
+                  "then": [],
+                  "else": []
+                },
+                {
+                  "do": "act",
+                  "text": "open window"
+                },
+                {
+                  "do": "act",
+                  "text": "close window"
+                },
+                {
+                  "do": "say",
+                  "text": "Checked"
+                }
+              ],
+              "cases": [
+                {
+                  "inputs": {
+                    "temperature": 30
+                  }
+                },
+                {
+                  "inputs": {
+                    "temperature": 25
+                  }
+                },
+                {
+                  "inputs": {
+                    "temperature": 15
+                  }
+                }
+              ]
+            },
+            "answer": [
+              {
+                "do": "if",
+                "cond": "temperature > 25",
+                "then": [
+                  {
+                    "do": "act",
+                    "text": "open window"
+                  }
+                ],
+                "else": [
+                  {
+                    "do": "act",
+                    "text": "close window"
+                  }
+                ]
+              },
+              {
+                "do": "say",
+                "text": "Checked"
+              }
+            ],
+            "explain": "Checked goes below, so it always happens.",
+            "answerText": "if temperature > 25: open, else: close. Then say Checked"
+          },
+          {
+            "band": 2,
+            "prompt": "The soil is at 60. What does the watering system do?",
+            "widget": {
+              "type": "code-read",
+              "code": [
+                {
+                  "do": "if",
+                  "cond": "soil_wetness < 30",
+                  "then": [
+                    {
+                      "do": "act",
+                      "text": "water the plants"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "do": "act",
+                      "text": "keep the tap shut"
+                    }
+                  ]
+                }
+              ],
+              "inputs": {
+                "soil_wetness": 60
+              },
+              "options": [
+                {
+                  "label": "keep the tap shut",
+                  "value": "keep the tap shut"
+                },
+                {
+                  "label": "water the plants",
+                  "value": "water the plants"
+                },
+                {
+                  "label": "both",
+                  "value": "both"
+                }
+              ]
+            },
+            "answer": "keep the tap shut",
+            "explain": "60 is not below 30, so it takes the else path.",
+            "wrong": [
+              {
+                "answer": "both",
+                "id": "both_branches_run"
+              },
+              {
+                "answer": "water the plants",
+                "id": "branches_swapped"
+              }
+            ]
+          },
+          {
+            "band": 3,
+            "prompt": "A car park shows Full when spaces = 0. How would it go wrong with spaces < 1 instead?",
+            "widget": {
+              "type": "code-read",
+              "code": [
+                {
+                  "do": "if",
+                  "cond": "spaces < 1",
+                  "then": [
+                    {
+                      "do": "say",
+                      "text": "Full"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "do": "say",
+                      "text": "Come in"
+                    }
+                  ]
+                }
+              ],
+              "inputs": {
+                "spaces": 0
+              },
+              "options": [
+                {
+                  "label": "it wouldn't: it does the same job",
+                  "value": "it wouldn't: it does the same job"
+                },
+                {
+                  "label": "it would always say Full",
+                  "value": "it would always say Full"
+                },
+                {
+                  "label": "it would never say Full",
+                  "value": "it would never say Full"
+                }
+              ]
+            },
+            "answer": "it wouldn't: it does the same job",
+            "explain": "Spaces are whole numbers, so less than 1 means 0."
+          },
+          {
+            "band": 3,
+            "prompt": "If someone is near, open the doors, else close the doors. Check 3 times.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "repeat",
+                  "times": 3,
+                  "body": []
+                },
+                {
+                  "do": "if",
+                  "cond": "someone_near",
+                  "then": [],
+                  "else": []
+                },
+                {
+                  "do": "act",
+                  "text": "open doors"
+                },
+                {
+                  "do": "act",
+                  "text": "close doors"
+                }
+              ],
+              "cases": [
+                {
+                  "inputs": {
+                    "someone_near": true
+                  }
+                },
+                {
+                  "inputs": {
+                    "someone_near": false
+                  }
+                }
+              ],
+              "uses": [
+                "repeat",
+                "if"
+              ]
+            },
+            "answer": [
+              {
+                "do": "repeat",
+                "times": 3,
+                "body": [
+                  {
+                    "do": "if",
+                    "cond": "someone_near",
+                    "then": [
+                      {
+                        "do": "act",
+                        "text": "open doors"
+                      }
+                    ],
+                    "else": [
+                      {
+                        "do": "act",
+                        "text": "close doors"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "explain": "The if and else go inside the loop, so it checks each time.",
+            "answerText": "repeat 3 times: if someone near: open, else: close"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "sort-bank",
+      "params": {
+        "rep": "table",
+        "prompt": "Which part of the system is each one?",
+        "buckets": [
+          "senses",
+          "decides",
+          "acts"
+        ],
+        "cards": [
+          {
+            "label": "a light sensor",
+            "bucket": "senses",
+            "band": 1
+          },
+          {
+            "label": "a button",
+            "bucket": "senses",
+            "band": 1
+          },
+          {
+            "label": "a heat sensor",
+            "bucket": "senses",
+            "band": 1
+          },
+          {
+            "label": "a camera that spots number plates",
+            "bucket": "senses",
+            "band": 3
+          },
+          {
+            "label": "if light < 20",
+            "bucket": "decides",
+            "band": 1
+          },
+          {
+            "label": "the program in the controller",
+            "bucket": "decides",
+            "band": 2
+          },
+          {
+            "label": "temperature > 25",
+            "bucket": "decides",
+            "band": 2
+          },
+          {
+            "label": "a motor that opens a gate",
+            "bucket": "acts",
+            "band": 1
+          },
+          {
+            "label": "a bell",
+            "bucket": "acts",
+            "band": 1
+          },
+          {
+            "label": "a pump",
+            "bucket": "acts",
+            "band": 2
+          },
+          {
+            "label": "a heater",
+            "bucket": "acts",
+            "band": 3,
+            "why": "It does something, so it's an output"
+          }
+        ],
+        "counts": [
+          3,
+          4,
+          5
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "both_branches_run",
+      "description": "Says it says 'Pass' and then 'Try again'",
+      "reaction": "Only one of the two paths runs.",
+      "hint": "Is the condition true? Then take only the first path."
+    },
+    {
+      "id": "branches_swapped",
+      "description": "Says 'Try again' for a right answer",
+      "reaction": "True means the first path. False means else.",
+      "hint": "Is it true or false? Which path is that?"
+    }
+  ]
+}

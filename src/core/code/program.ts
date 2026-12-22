@@ -257,7 +257,14 @@ export const exprText = (v: number | string) =>
     .replace(/'([^']*)'/g, "“$1”")
     .replace(/_/g, " ")
     .replace(/(\s)-(\s)/g, "$1−$2")
+    .replace(/(^|\s|\()-(?=\d)/g, "$1−")
     .replace(/(\s)\*(\s)/g, "$1×$2");
+
+/** What a program is given, in words: "temperature is 25, button pressed: yes". */
+export const inputsText = (inputs: Env = {}) =>
+  Object.entries(inputs)
+    .map(([k, v]) => (typeof v === "boolean" ? `${exprText(k)}: ${v ? "yes" : "no"}` : `${exprText(k)} is ${typeof v === "number" ? exprText(v) : v}`))
+    .join(", ");
 
 const steps = (v: number | string | undefined) => (v === undefined ? 1 : v);
 

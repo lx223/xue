@@ -1,0 +1,569 @@
+{
+  "unit": "CO.Y6.PRG.1.k3",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22, computing",
+  "sources": [
+    "NC computing statutory text (OGL): use sequence, selection, and repetition in programs; work with variables and various forms of input and output",
+    "KP description CO.Y6.PRG.1.k3"
+  ],
+  "intro": "Today: when does the game end?",
+  "win": "You used variables to make decisions, {name}!",
+  "parentTip": "invent a rule for a game: when score is ..., then .... Test it with three scores.",
+  "episode": {
+    "id": "prg1-k3-main",
+    "title": "Use variables in decisions",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "if",
+                "cond": "score >= 10",
+                "then": [
+                  {
+                    "do": "say",
+                    "text": "You win"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "seconds": 6,
+        "say": "Get 10 points and you win. My program must check the score."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "header": [
+              "score",
+              "score ≥ 10?"
+            ],
+            "rows": [
+              [
+                "9",
+                "false"
+              ],
+              [
+                "10",
+                "true"
+              ],
+              [
+                "11",
+                "true"
+              ]
+            ]
+          }
+        },
+        "seconds": 7,
+        "say": "≥ means more than, or equal to. So 10 wins, and so does 11."
+      },
+      {
+        "scene": "CodeRun",
+        "props": {
+          "code": [
+            {
+              "do": "set",
+              "var": "lives",
+              "to": 3
+            },
+            {
+              "do": "until",
+              "cond": "lives == 0",
+              "body": [
+                {
+                  "do": "say",
+                  "text": "Ouch!"
+                },
+                {
+                  "do": "change",
+                  "var": "lives",
+                  "by": -1
+                }
+              ]
+            },
+            {
+              "do": "say",
+              "text": "Game over"
+            }
+          ]
+        },
+        "seconds": 6,
+        "say": "Lives go down each time. The loop stops when lives = 0."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "if",
+                "cond": "score == 10",
+                "then": [
+                  {
+                    "do": "say",
+                    "text": "You win"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "seconds": 10,
+        "say": "I put: if score = 10, say You win. But a bonus took me from 9 to 11, and nothing happened! What should I use?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "options": [
+              {
+                "label": "score ≥ 10",
+                "value": "score ≥ 10"
+              },
+              {
+                "label": "score = 11",
+                "value": "score = 11"
+              }
+            ]
+          },
+          "answer": "score ≥ 10",
+          "react": {
+            "correct": "Yes! Now it doesn't matter if you jump past 10.",
+            "other": "Use ≥. Then 10 and anything over it wins."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "set",
+                "var": "lives",
+                "to": 4
+              },
+              {
+                "do": "until",
+                "cond": "lives == 0",
+                "body": [
+                  {
+                    "do": "say",
+                    "text": "Ouch!"
+                  },
+                  {
+                    "do": "change",
+                    "var": "lives",
+                    "by": -2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "seconds": 5,
+        "say": "Your turn. How many times does it say Ouch?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "code",
+              "code": [
+                {
+                  "do": "set",
+                  "var": "lives",
+                  "to": 4
+                },
+                {
+                  "do": "until",
+                  "cond": "lives == 0",
+                  "body": [
+                    {
+                      "do": "say",
+                      "text": "Ouch!"
+                    },
+                    {
+                      "do": "change",
+                      "var": "lives",
+                      "by": -2
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "answer": 2,
+          "diagnose": [
+            {
+              "response": 4,
+              "key": "old_value_kept"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 4, then 2, then 0.",
+            "other": "Lives go 4, 2, 0. That's 2 times round.",
+            "old_value_kept": "Look closely: it goes down by 2 each time."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "prg1-k3-reteach",
+    "title": "Another way to see it",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "change",
+                "var": "people",
+                "by": 1
+              },
+              {
+                "do": "if",
+                "cond": "people > 8",
+                "then": [
+                  {
+                    "do": "say",
+                    "text": "Too many"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "seconds": 9,
+        "say": "A lift holds 8 people. People goes up by 1 as each steps in. If people > 8, beep!"
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "remember",
+          "sub": "then decide"
+        },
+        "seconds": 4,
+        "say": "The variable remembers. The if decides."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "a": {
+            "int": [
+              1,
+              12
+            ]
+          },
+          "e": 0,
+          "b": {
+            "int": [
+              1,
+              6
+            ]
+          },
+          "w": 10,
+          "p": "[{do: 'set', var: 'score', to: a}, {do: 'change', var: 'score', by: b}, {do: 'if', cond: 'score >= ' + w, then: [{do: 'say', text: 'You win'}], else: [{do: 'say', text: 'Keep going'}]}]",
+          "s": "a + b"
+        },
+        "bands": {
+          "1": {
+            "a": {
+              "choose": [
+                1,
+                2,
+                3,
+                8,
+                9
+              ]
+            },
+            "b": {
+              "choose": [
+                2,
+                3
+              ]
+            }
+          },
+          "2": {
+            "a": {
+              "int": [
+                3,
+                9
+              ]
+            }
+          },
+          "3": {
+            "a": {
+              "int": [
+                4,
+                9
+              ]
+            },
+            "e": {
+              "choose": [
+                0,
+                1
+              ]
+            },
+            "b": "10 - a - e"
+          }
+        },
+        "where": [
+          "a < 10",
+          "b > 0"
+        ],
+        "rep": "code-blocks",
+        "prompt": "What does it say?",
+        "widget": {
+          "type": "code-read",
+          "code": "{p}",
+          "options": [
+            "You win",
+            "Keep going",
+            "You win, then Keep going"
+          ]
+        },
+        "answer": "s >= w ? 'You win' : 'Keep going'",
+        "explain": "score is {a} + {b} = {s}. That {s >= w ? 'is' : 'is not'} 10 or more.",
+        "misconceptions": [
+          {
+            "id": "old_value_kept",
+            "when": "s >= w && response == 'Keep going'",
+            "example": "'Keep going'"
+          },
+          {
+            "id": "both_branches_run",
+            "when": "response == 'You win, then Keep going'",
+            "example": "'You win, then Keep going'"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the score lands on 10 or just below it",
+          "when": "s == 10 || s == 9"
+        },
+        "shuffle": false
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "table",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Set lives to 0. If lives = 0, say Game over.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "set",
+                  "var": "lives",
+                  "to": 0
+                },
+                {
+                  "do": "if",
+                  "cond": "lives == 0",
+                  "then": []
+                },
+                {
+                  "do": "say",
+                  "text": "Game over"
+                }
+              ],
+              "uses": [
+                "if"
+              ]
+            },
+            "answer": [
+              {
+                "do": "set",
+                "var": "lives",
+                "to": 0
+              },
+              {
+                "do": "if",
+                "cond": "lives == 0",
+                "then": [
+                  {
+                    "do": "say",
+                    "text": "Game over"
+                  }
+                ]
+              }
+            ],
+            "explain": "Game over goes inside the if.",
+            "rep": "code-blocks",
+            "answerText": "set lives to 0, if lives = 0: say Game over"
+          },
+          {
+            "band": 1,
+            "prompt": "Which condition ends the game when you have no lives?",
+            "options": [
+              "lives = 0",
+              "lives > 3"
+            ],
+            "answer": "lives = 0",
+            "explain": "No lives left means lives is 0."
+          },
+          {
+            "band": 2,
+            "prompt": "Which scores win here?",
+            "options": [
+              "10 and 15",
+              "only 10",
+              "9 and 10"
+            ],
+            "answer": "10 and 15",
+            "explain": "≥ means 10 or more.",
+            "show": {
+              "kind": "code",
+              "code": [
+                {
+                  "do": "if",
+                  "cond": "score >= 10",
+                  "then": [
+                    {
+                      "do": "say",
+                      "text": "You win"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "band": 2,
+            "prompt": "Count down from 3. Say count, then take 1 away, until count = 0. Then say Lift off!",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "set",
+                  "var": "count",
+                  "to": 3
+                },
+                {
+                  "do": "until",
+                  "cond": "count == 0",
+                  "body": []
+                },
+                {
+                  "do": "say",
+                  "text": "{count}"
+                },
+                {
+                  "do": "change",
+                  "var": "count",
+                  "by": -1
+                },
+                {
+                  "do": "say",
+                  "text": "Lift off!"
+                }
+              ]
+            },
+            "answer": [
+              {
+                "do": "set",
+                "var": "count",
+                "to": 3
+              },
+              {
+                "do": "until",
+                "cond": "count == 0",
+                "body": [
+                  {
+                    "do": "say",
+                    "text": "{count}"
+                  },
+                  {
+                    "do": "change",
+                    "var": "count",
+                    "by": -1
+                  }
+                ]
+              },
+              {
+                "do": "say",
+                "text": "Lift off!"
+              }
+            ],
+            "explain": "Say and change go in the loop. Lift off! goes after it.",
+            "rep": "code-blocks",
+            "answerText": "set count to 3, repeat until count = 0: say count, change by −1. Then say Lift off!"
+          },
+          {
+            "band": 3,
+            "prompt": "This loop never ends. Why?",
+            "options": [
+              "count goes 5, 3, 1, −1 and never hits 0",
+              "it has no if",
+              "the number 5 is too big"
+            ],
+            "answer": "count goes 5, 3, 1, −1 and never hits 0",
+            "explain": "It jumps over 0. Use count ≤ 0, or go down by 1.",
+            "show": {
+              "kind": "code",
+              "code": [
+                {
+                  "do": "set",
+                  "var": "count",
+                  "to": 5
+                },
+                {
+                  "do": "until",
+                  "cond": "count == 0",
+                  "body": [
+                    {
+                      "do": "change",
+                      "var": "count",
+                      "by": -2
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "band": 3,
+            "prompt": "Speed up when score is over 20 AND lives is 3. score is 25 and lives is 2. What happens?",
+            "options": [
+              "no speed-up",
+              "it speeds up",
+              "the game ends"
+            ],
+            "answer": "no speed-up",
+            "explain": "AND needs both to be true. lives isn't 3."
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "both_branches_run",
+      "description": "Says it says 'Pass' and then 'Try again'",
+      "reaction": "Only one of the two paths runs.",
+      "hint": "Is the condition true? Then take only the first path."
+    },
+    {
+      "id": "old_value_kept",
+      "description": "Uses score = 0 all the way through",
+      "reaction": "The value has moved on since then.",
+      "hint": "What is the newest value?"
+    }
+  ]
+}

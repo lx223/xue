@@ -70,3 +70,18 @@ test("a finished loop is marked right", async ({ page }) => {
   await page.getByRole("button", { name: "Check ✓" }).click();
   await expect(result(page), "any program that draws the square is right").toContainText("✓ Correct");
 });
+
+test("each press of Run tries the program with the next number", async ({ page }) => {
+  await openDemo(page, "code-if");
+  const blocks = page.getByRole("group", { name: "blocks to use" });
+  await blocks.getByRole("button", { name: /^add if temperature/ }).click();
+  await blocks.getByRole("button", { name: "add turn the heater on" }).click(); // goes in the first path
+  const run = page.getByRole("button", { name: "Run" });
+  await run.click();
+  await expect(page.getByText(/^Test 1 of 3: temperature is \d+$/)).toBeVisible();
+  await expect(page.locator(".w-code-said")).toHaveText("turn the heater on");
+  await run.click();
+  await expect(page.getByText(/^Test 2 of 3: temperature is \d+$/)).toBeVisible();
+  await expect(page.locator(".w-code-said")).toHaveText("Nothing happens.");
+  await expectFits(page, "a tested program");
+});

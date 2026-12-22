@@ -1,0 +1,553 @@
+{
+  "unit": "CO.Y5.PRG.1.k3",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22, computing",
+  "sources": [
+    "NC computing statutory text (OGL): use sequence, selection, and repetition in programs; work with variables and various forms of input and output",
+    "KP description CO.Y5.PRG.1.k3"
+  ],
+  "intro": "Today: a loop that waits for the right answer.",
+  "win": "You used a condition in a loop, {name}!",
+  "parentTip": "play Guess My Number. The game is a loop. What ends it?",
+  "episode": {
+    "id": "prg1-k3-main",
+    "title": "Keep asking until it is right",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "ask",
+                "text": "Password?",
+                "var": "word"
+              },
+              {
+                "do": "until",
+                "cond": "word == 'otter'",
+                "body": [
+                  {
+                    "do": "say",
+                    "text": "Try again"
+                  },
+                  {
+                    "do": "ask",
+                    "text": "Password?",
+                    "var": "word"
+                  }
+                ]
+              },
+              {
+                "do": "say",
+                "text": "Come in"
+              }
+            ]
+          }
+        },
+        "seconds": 7,
+        "say": "My den needs a password. It asks again and again until you get it right."
+      },
+      {
+        "scene": "CodeRun",
+        "props": {
+          "code": [
+            {
+              "do": "ask",
+              "text": "Password?",
+              "var": "word"
+            },
+            {
+              "do": "until",
+              "cond": "word == 'otter'",
+              "body": [
+                {
+                  "do": "say",
+                  "text": "Try again"
+                },
+                {
+                  "do": "ask",
+                  "text": "Password?",
+                  "var": "word"
+                }
+              ]
+            },
+            {
+              "do": "say",
+              "text": "Come in"
+            }
+          ],
+          "answers": [
+            "cat",
+            "badger",
+            "otter"
+          ]
+        },
+        "seconds": 6,
+        "say": "Two wrong words, then the right one."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "header": [
+              "Word typed",
+              "word = otter?",
+              "What happens"
+            ],
+            "rows": [
+              [
+                "cat",
+                "false",
+                "Try again"
+              ],
+              [
+                "badger",
+                "false",
+                "Try again"
+              ],
+              [
+                "otter",
+                "true",
+                "Come in"
+              ]
+            ]
+          }
+        },
+        "seconds": 6,
+        "say": "The loop checks the condition each time. True? Stop. False? Go round again."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "ask",
+                "text": "Password?",
+                "var": "word"
+              },
+              {
+                "do": "until",
+                "cond": "word == 'otter'",
+                "body": [
+                  {
+                    "do": "say",
+                    "text": "Try again"
+                  },
+                  {
+                    "do": "ask",
+                    "text": "Password?",
+                    "var": "word"
+                  }
+                ]
+              },
+              {
+                "do": "say",
+                "text": "Come in"
+              }
+            ]
+          }
+        },
+        "seconds": 9,
+        "say": "I got it right the first time. I thought it would still say Try again once! What does it say?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "options": [
+              {
+                "label": "Try again, then Come in",
+                "value": "Try again, then Come in"
+              },
+              {
+                "label": "only Come in",
+                "value": "only Come in"
+              }
+            ]
+          },
+          "answer": "only Come in",
+          "diagnose": [
+            {
+              "response": "Try again, then Come in",
+              "key": "until_is_once"
+            }
+          ],
+          "react": {
+            "correct": "Yes! It was already true, so the loop never ran.",
+            "other": "The condition is true straight away. So it skips the loop and says Come in.",
+            "until_is_once": "I thought so too! But it checks before it goes in."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "ask",
+                "text": "Password?",
+                "var": "word"
+              },
+              {
+                "do": "until",
+                "cond": "word == 'otter'",
+                "body": [
+                  {
+                    "do": "say",
+                    "text": "Try again"
+                  },
+                  {
+                    "do": "ask",
+                    "text": "Password?",
+                    "var": "word"
+                  }
+                ]
+              },
+              {
+                "do": "say",
+                "text": "Come in"
+              }
+            ]
+          }
+        },
+        "seconds": 7,
+        "say": "Your turn. You type dog, then otter. How many times does it say Try again?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "code",
+              "code": [
+                {
+                  "do": "ask",
+                  "text": "Password?",
+                  "var": "word"
+                },
+                {
+                  "do": "until",
+                  "cond": "word == 'otter'",
+                  "body": [
+                    {
+                      "do": "say",
+                      "text": "Try again"
+                    },
+                    {
+                      "do": "ask",
+                      "text": "Password?",
+                      "var": "word"
+                    }
+                  ]
+                },
+                {
+                  "do": "say",
+                  "text": "Come in"
+                }
+              ]
+            }
+          },
+          "answer": 1,
+          "react": {
+            "correct": "Yes! Once, after dog.",
+            "other": "dog is wrong, so it says Try again once. otter is right, so it stops."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "prg1-k3-reteach",
+    "title": "Another way to see it",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "icon",
+            "icon": "cup-with-straw"
+          }
+        },
+        "seconds": 5,
+        "say": "Keep looking under cups until you find the ball."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "found it?",
+          "sub": "stop"
+        },
+        "seconds": 5,
+        "say": "Found it? Stop looking. Not yet? Try another cup."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              1,
+              3
+            ]
+          },
+          "z": 0,
+          "t": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "right": "at(['7', '12', '30'], t)",
+          "w1": "at(['5', '10', '20'], t)",
+          "w2": "at(['9', '14', '35'], t)",
+          "w3": "at(['6', '11', '25'], t)",
+          "ws": "z == 1 ? [right] : n == 1 ? [w1, right] : n == 2 ? [w1, w2, right] : [w1, w2, w3, right]",
+          "p": "[{do: 'ask', text: 'What is ' + at(['3 + 4', '6 × 2', '5 × 6'], t) + '?', var: 'answer'}, {do: 'until', cond: 'answer == ' + right, body: [{do: 'say', text: 'Try again'}, {do: 'ask', text: 'Have another go', var: 'answer'}]}, {do: 'say', text: 'Correct'}]"
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                1,
+                2
+              ]
+            }
+          },
+          "2": {
+            "n": {
+              "int": [
+                1,
+                3
+              ]
+            }
+          },
+          "3": {
+            "z": {
+              "choose": [
+                0,
+                1,
+                1
+              ]
+            },
+            "n": 3
+          }
+        },
+        "rep": "code-blocks",
+        "prompt": "The answers typed are {join(ws, ', ')}. How many times does it say Try again?",
+        "widget": {
+          "type": "code-read",
+          "code": "{p}"
+        },
+        "answer": "len(ws) - 1",
+        "explain": "{z == 1 ? 'The first answer is right, so the loop never runs.' : n + (n == 1 ? ' wrong answer comes' : ' wrong answers come') + ' before the right one, so it says it ' + n + (n == 1 ? ' time.' : ' times.')}",
+        "misconceptions": [
+          {
+            "id": "until_is_once",
+            "when": "response == len(ws)",
+            "example": "len(ws)",
+            "overlapOk": "counting the right answer too is the misconception"
+          }
+        ],
+        "band3Trap": {
+          "reason": "right the first time, so the loop never runs",
+          "when": "z == 1"
+        }
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "A game repeats until lives = 0. When does it stop?",
+            "options": [
+              "when you have no lives left",
+              "after one go"
+            ],
+            "answer": "when you have no lives left",
+            "explain": "That's when the condition is true.",
+            "wrong": [
+              {
+                "answer": "after one go",
+                "id": "until_is_once"
+              }
+            ]
+          },
+          {
+            "band": 1,
+            "prompt": "Which block checks if the password is right?",
+            "widget": {
+              "type": "code-read",
+              "code": [
+                {
+                  "do": "ask",
+                  "text": "Password?",
+                  "var": "word"
+                },
+                {
+                  "do": "until",
+                  "cond": "word == 'otter'",
+                  "body": [
+                    {
+                      "do": "say",
+                      "text": "Try again"
+                    },
+                    {
+                      "do": "ask",
+                      "text": "Password?",
+                      "var": "word"
+                    }
+                  ]
+                },
+                {
+                  "do": "say",
+                  "text": "Come in"
+                }
+              ],
+              "tap": "block"
+            },
+            "answer": "1",
+            "explain": "Repeat until compares the word with otter.",
+            "answerText": "repeat until word = otter"
+          },
+          {
+            "band": 2,
+            "prompt": "A tap fills a bath until depth = 30. Depth is 20. What happens?",
+            "options": [
+              "water keeps running",
+              "the tap stops",
+              "the bath empties"
+            ],
+            "answer": "water keeps running",
+            "explain": "20 isn't 30, so the condition is still false.",
+            "wrong": [
+              {
+                "answer": "the tap stops",
+                "id": "until_backwards"
+              }
+            ]
+          },
+          {
+            "band": 2,
+            "prompt": "What must be inside a password loop?",
+            "options": [
+              "a block that asks again",
+              "a block that turns left",
+              "nothing"
+            ],
+            "answer": "a block that asks again",
+            "explain": "Without a new answer, the loop can never end."
+          },
+          {
+            "band": 3,
+            "prompt": "Move until there's a wall ahead. Then say Stop.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "until",
+                  "cond": "wall_ahead",
+                  "body": []
+                },
+                {
+                  "do": "move"
+                },
+                {
+                  "do": "say",
+                  "text": "Stop"
+                }
+              ],
+              "world": {
+                "cols": 6,
+                "rows": 1,
+                "start": [
+                  0,
+                  0
+                ],
+                "dir": "right",
+                "walls": [
+                  [
+                    5,
+                    0
+                  ]
+                ]
+              }
+            },
+            "answer": [
+              {
+                "do": "until",
+                "cond": "wall_ahead",
+                "body": [
+                  {
+                    "do": "move"
+                  }
+                ]
+              },
+              {
+                "do": "say",
+                "text": "Stop"
+              }
+            ],
+            "explain": "Move goes in the loop. Stop goes below it.",
+            "rep": "code-blocks",
+            "answerText": "repeat until wall ahead: move 1. Then say Stop"
+          },
+          {
+            "band": 3,
+            "prompt": "This loop never ends. Why?",
+            "options": [
+              "it never asks for a new word",
+              "otter is spelt wrong",
+              "it has no if"
+            ],
+            "answer": "it never asks for a new word",
+            "explain": "The word stays the same, so the condition is never true.",
+            "show": {
+              "kind": "code",
+              "code": [
+                {
+                  "do": "ask",
+                  "text": "Password?",
+                  "var": "word"
+                },
+                {
+                  "do": "until",
+                  "cond": "word == 'otter'",
+                  "body": [
+                    {
+                      "do": "say",
+                      "text": "Try again"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "until_backwards",
+      "description": "Says 'repeat until wall ahead' only moves when there's a wall",
+      "reaction": "Until means stop when it's true.",
+      "hint": "Is it true yet? If not, go round again."
+    },
+    {
+      "id": "until_is_once",
+      "description": "Says the robot moves 1 square when it should move until the wall",
+      "reaction": "It keeps going round until the answer is yes.",
+      "hint": "What makes this loop stop?"
+    }
+  ]
+}
