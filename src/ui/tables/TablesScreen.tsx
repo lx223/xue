@@ -32,6 +32,7 @@ export function TablesScreen({ profile, onExit }: { profile: Profile; onExit: ()
 function TablesHome({ profile, onStart, onExit }: { profile: Profile; onStart: (p: RoundPlan) => void; onExit: () => void }) {
   const [facts] = useState(() => computeFacts(services.log.all()));
   const [picked, setPicked] = useState<Fact | null>(null);
+  const [showing, setShowing] = useState(false); // apart from `picked`, so the picture stays while the dialog fades out
   const [next] = useState(() => nextUp(facts, services.clock.now()));
   const met = ALL_FACTS.filter((f) => facts.has(factKey(f))).length;
 
@@ -68,11 +69,17 @@ function TablesHome({ profile, onStart, onExit }: { profile: Profile; onStart: (
           )}
         </div>
         <div className="tt-map">
-          <NumberSquare facts={facts} onPick={setPicked} />
+          <NumberSquare
+            facts={facts}
+            onPick={(f) => {
+              setPicked(f);
+              setShowing(true);
+            }}
+          />
           <SquareKey />
         </div>
       </div>
-      <FactDialog fact={picked} profile={profile} onClose={() => setPicked(null)} />
+      <FactDialog fact={picked} open={showing} onOpenChange={setShowing} profile={profile} />
     </div>
   );
 }
@@ -84,10 +91,17 @@ function suggestion(next: RoundPlan, facts: FactMemories, met: number): string {
   return learnt === 0 ? `Ready for the ${next.table} times table?` : `You've learnt ${learnt === 1 ? "1 fact" : `${learnt} facts`} in the ${next.table} times table. Ready for more?`;
 }
 
+interface FactDialogProps {
+  fact: Fact | null;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  profile: Profile;
+}
+
 /** Tap a square: see it as rows and hear it. */
-function FactDialog({ fact, profile, onClose }: { fact: Fact | null; profile: Profile; onClose: () => void }) {
+function FactDialog({ fact, open, onOpenChange, profile }: FactDialogProps) {
   return (
-    <Dialog open={fact !== null} onOpenChange={(open) => !open && onClose()}>
+    <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogBackdrop className="kid-backdrop" />
       <DialogContent className="kid-dialog tt-dialog">
         {fact && (
