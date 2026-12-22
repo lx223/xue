@@ -69,8 +69,14 @@ export const LINES: LineBank = {
   all_done: ["You've learnt everything I have so far, {name}! More is coming soon."],
 };
 
+/** Fill the slots. An answer that is a whole sentence keeps its own ending: "Yes! {answer}!" → "Yes! He jumped!" */
 export function fill(template: string, vars: Record<string, string | number | undefined>): string {
-  return template.replace(/\{(\w+)\}/g, (_, k: string) => (vars[k] !== undefined ? String(vars[k]) : `{${k}}`));
+  return template.replace(/\{(\w+)\}([.!]?)/g, (_, k: string, end: string) => {
+    if (vars[k] === undefined) return `{${k}}${end}`;
+    const text = String(vars[k]);
+    if (!end) return text;
+    return /[!?…]["”']?$/.test(text) ? text : text.replace(/\.$/, "") + end;
+  });
 }
 
 export function line(bank: LineBank, key: LineKey, rng: Rng, vars: Record<string, string | number | undefined> = {}): string {

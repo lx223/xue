@@ -108,6 +108,8 @@ export interface BankQuestion {
   wrong?: Wrong[];
   /** false keeps options and cards in the order written. */
   shuffle?: boolean;
+  /** Overrides the bank's `readOptions` for this question. */
+  readOptions?: boolean;
 }
 
 export interface QuestionBankParams {
@@ -133,6 +135,7 @@ const QUESTION = s.obj({
   explain: s.text(),
   wrong: s.opt(s.arr(s.obj({ answer: s.any(), id: s.text() }), 1)),
   shuffle: s.opt(s.bool()),
+  readOptions: s.opt(s.bool()),
 });
 
 const QUESTION_BANK = s.custom("question-bank params", (v, p) => {
@@ -170,7 +173,7 @@ function buildQuestion(q: BankQuestion, p: QuestionBankParams, i: GeneratorInput
   }
   if (q.options) {
     const many = Array.isArray(q.answer);
-    const read = p.readOptions ?? isEarlyYears(i.unit);
+    const read = q.readOptions ?? p.readOptions ?? isEarlyYears(i.unit);
     const options = mix(q.options).map(toCard);
     const answer = many ? (q.answer as unknown[]).map(String) : String(q.answer);
     const text = listWords(q.options.filter((o) => (Array.isArray(answer) ? answer.includes(valueOf(o)) : answer === valueOf(o))).map(nameOf));
