@@ -1,0 +1,546 @@
+{
+  "unit": "CO.Y5.PRG.1.k1",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22, computing",
+  "sources": [
+    "NC computing statutory text (OGL): use sequence, selection, and repetition in programs; work with variables and various forms of input and output",
+    "KP description CO.Y5.PRG.1.k1"
+  ],
+  "intro": "Today: programs that decide.",
+  "win": "You can use if, {name}!",
+  "parentTip": "make three if rules for your home. If it's raining, take a coat. What happens when it isn't raining?",
+  "episode": {
+    "id": "prg1-k1-main",
+    "title": "Make decisions with if",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "if",
+                "cond": "temperature < 18",
+                "then": [
+                  {
+                    "do": "act",
+                    "text": "heater on"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "seconds": 6,
+        "say": "If it's cold, put the heater on. My program needs to decide."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "header": [
+              "Temperature",
+              "Is it below 18?",
+              "Heater"
+            ],
+            "rows": [
+              [
+                "12",
+                "true",
+                "on"
+              ],
+              [
+                "25",
+                "false",
+                "stays off"
+              ]
+            ]
+          }
+        },
+        "seconds": 6,
+        "say": "Temperature < 18 is a condition. It's either true or false."
+      },
+      {
+        "scene": "CodeRun",
+        "props": {
+          "code": [
+            {
+              "do": "if",
+              "cond": "temperature < 18",
+              "then": [
+                {
+                  "do": "act",
+                  "text": "heater on"
+                }
+              ]
+            },
+            {
+              "do": "say",
+              "text": "Checked"
+            }
+          ],
+          "inputs": {
+            "temperature": 12
+          }
+        },
+        "seconds": 6,
+        "say": "It's 12 degrees. The condition is true, so the inside block runs."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "if",
+                "cond": "temperature < 18",
+                "then": [
+                  {
+                    "do": "act",
+                    "text": "heater on"
+                  }
+                ]
+              },
+              {
+                "do": "say",
+                "text": "Checked"
+              }
+            ],
+            "inputs": {
+              "temperature": 25
+            }
+          }
+        },
+        "seconds": 9,
+        "say": "Now it's 25 degrees. I thought the heater still comes on, because the block is there! What really happens?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "options": [
+              {
+                "label": "it says Checked, and the heater stays off",
+                "value": "it says Checked, and the heater stays off"
+              },
+              {
+                "label": "the heater comes on",
+                "value": "the heater comes on"
+              }
+            ]
+          },
+          "answer": "it says Checked, and the heater stays off",
+          "diagnose": [
+            {
+              "response": "the heater comes on",
+              "key": "if_always_runs"
+            }
+          ],
+          "react": {
+            "correct": "Yes! False means skip the inside, then carry on.",
+            "other": "25 is not below 18, so it skips the heater. Then it says Checked.",
+            "if_always_runs": "I thought so too! But the condition is false."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "if",
+                "cond": "score > 10",
+                "then": [
+                  {
+                    "do": "say",
+                    "text": "Bonus!"
+                  }
+                ]
+              }
+            ],
+            "inputs": {
+              "score": 10
+            }
+          }
+        },
+        "seconds": 7,
+        "say": "Your turn. If score > 10, say Bonus! Your score is 10. What happens?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "options": [
+              {
+                "label": "nothing",
+                "value": "nothing"
+              },
+              {
+                "label": "it says Bonus!",
+                "value": "it says Bonus!"
+              }
+            ]
+          },
+          "answer": "nothing",
+          "diagnose": [
+            {
+              "response": "it says Bonus!",
+              "key": "boundary_included"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 10 isn't more than 10.",
+            "other": "10 is equal to 10, not more than it. So nothing happens.",
+            "boundary_included": "So close! It must be more than 10, not equal."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "prg1-k1-reteach",
+    "title": "Another way to see it",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "icon",
+            "icon": "door"
+          }
+        },
+        "seconds": 8,
+        "say": "A gate with a guard. If you have a ticket, go in. No ticket? Walk past."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "if",
+                "cond": "have_ticket",
+                "then": [
+                  {
+                    "do": "act",
+                    "text": "see the show"
+                  }
+                ]
+              },
+              {
+                "do": "act",
+                "text": "go home"
+              }
+            ]
+          }
+        },
+        "seconds": 6,
+        "say": "The blocks inside are behind the gate. The blocks below are for everyone."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": {
+            "int": [
+              10,
+              20
+            ]
+          },
+          "g": {
+            "int": [
+              -6,
+              6
+            ]
+          },
+          "k": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "v": "t + g",
+          "nm": "k == 0 ? 'temperature' : 'score'",
+          "op": "k == 0 ? ' < ' : ' > '",
+          "a": "k == 0 ? 'heater on' : 'play a tune'",
+          "yes": "k == 0 ? v < t : v > t",
+          "p": "[{do: 'if', cond: nm + op + t, then: [{do: 'act', text: a}]}, {do: 'say', text: 'Done'}]",
+          "inp": "k == 0 ? {temperature: v} : {score: v}",
+          "o1": "a + ', then Done'",
+          "o2": "'Done'"
+        },
+        "bands": {
+          "1": {
+            "g": {
+              "choose": [
+                -6,
+                -5,
+                5,
+                6
+              ]
+            }
+          },
+          "2": {
+            "g": {
+              "choose": [
+                -3,
+                -2,
+                -1,
+                1,
+                2,
+                3
+              ]
+            }
+          },
+          "3": {
+            "g": {
+              "choose": [
+                0,
+                0,
+                0,
+                2,
+                -2
+              ]
+            }
+          }
+        },
+        "rep": "code-blocks",
+        "prompt": "What does the program do?",
+        "widget": {
+          "type": "code-read",
+          "code": "{p}",
+          "inputs": "{inp}",
+          "options": [
+            "{o1}",
+            "{o2}",
+            "{a}",
+            "nothing"
+          ]
+        },
+        "answer": "yes ? o1 : o2",
+        "explain": "{v} {k == 0 ? (yes ? 'is below ' : 'is not below ') : (yes ? 'is more than ' : 'is not more than ')}{t}, so it {yes ? 'runs' : 'skips'} the inside block. Then it says Done.",
+        "misconceptions": [
+          {
+            "id": "boundary_included",
+            "when": "g == 0 && response == o1",
+            "example": "g == 0 ? o1 : yes ? o1 : o2"
+          },
+          {
+            "id": "if_always_runs",
+            "when": "g != 0 && !yes && response == o1",
+            "example": "!yes && g != 0 ? o1 : yes ? o1 : o2"
+          },
+          {
+            "id": "if_stops_program",
+            "when": "!yes && response == 'nothing'",
+            "example": "yes ? o1 : 'nothing'"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the number is exactly on the edge",
+          "when": "g == 0"
+        },
+        "shuffle": false
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "If the button is pressed, turn the lamp on.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "if",
+                  "cond": "button_pressed",
+                  "then": []
+                },
+                {
+                  "do": "act",
+                  "text": "lamp on"
+                }
+              ],
+              "uses": [
+                "if"
+              ],
+              "cases": [
+                {
+                  "inputs": {
+                    "button_pressed": true
+                  }
+                },
+                {
+                  "inputs": {
+                    "button_pressed": false
+                  }
+                }
+              ]
+            },
+            "answer": [
+              {
+                "do": "if",
+                "cond": "button_pressed",
+                "then": [
+                  {
+                    "do": "act",
+                    "text": "lamp on"
+                  }
+                ]
+              }
+            ],
+            "explain": "Put lamp on inside the if.",
+            "rep": "code-blocks",
+            "answerText": "if button pressed: lamp on"
+          },
+          {
+            "band": 1,
+            "prompt": "What can a condition be?",
+            "options": [
+              "true or false",
+              "any colour"
+            ],
+            "answer": "true or false",
+            "explain": "The program checks it, then decides."
+          },
+          {
+            "band": 2,
+            "prompt": "If it rains, take an umbrella. It's sunny. What do you do?",
+            "options": [
+              "leave the umbrella",
+              "take the umbrella",
+              "stay in bed"
+            ],
+            "answer": "leave the umbrella",
+            "explain": "The condition is false, so you skip that step.",
+            "wrong": [
+              {
+                "answer": "take the umbrella",
+                "id": "if_always_runs"
+              }
+            ]
+          },
+          {
+            "band": 2,
+            "prompt": "If score is more than 5, say Well done. Then always say Bye.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "if",
+                  "cond": "score > 5",
+                  "then": []
+                },
+                {
+                  "do": "say",
+                  "text": "Well done"
+                },
+                {
+                  "do": "say",
+                  "text": "Bye"
+                }
+              ],
+              "cases": [
+                {
+                  "inputs": {
+                    "score": 8
+                  }
+                },
+                {
+                  "inputs": {
+                    "score": 5
+                  }
+                },
+                {
+                  "inputs": {
+                    "score": 2
+                  }
+                }
+              ]
+            },
+            "answer": [
+              {
+                "do": "if",
+                "cond": "score > 5",
+                "then": [
+                  {
+                    "do": "say",
+                    "text": "Well done"
+                  }
+                ]
+              },
+              {
+                "do": "say",
+                "text": "Bye"
+              }
+            ],
+            "explain": "Well done goes inside. Bye goes below, so it always runs.",
+            "rep": "code-blocks",
+            "answerText": "if score > 5: say Well done. Then say Bye"
+          },
+          {
+            "band": 3,
+            "prompt": "Which number makes this condition true: age > 9?",
+            "options": [
+              "10",
+              "9",
+              "8"
+            ],
+            "answer": "10",
+            "explain": "9 is equal to 9, not more than it."
+          },
+          {
+            "band": 3,
+            "prompt": "The condition is false. What happens to the blocks below the if?",
+            "options": [
+              "they still run",
+              "they are skipped too",
+              "the program stops"
+            ],
+            "answer": "they still run",
+            "explain": "Only the blocks inside the if are skipped.",
+            "wrong": [
+              {
+                "answer": "the program stops",
+                "id": "if_stops_program"
+              },
+              {
+                "answer": "they are skipped too",
+                "id": "if_stops_program"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "boundary_included",
+      "description": "Says 18 is less than 18",
+      "reaction": "Equal isn't less than or more than.",
+      "hint": "Is it smaller than the number, or the same?"
+    },
+    {
+      "id": "if_always_runs",
+      "description": "Says the heater turns on when it's 25 °C and the rule is below 18",
+      "reaction": "The condition isn't true, so those blocks are skipped.",
+      "hint": "Is the condition true or false with this number?"
+    },
+    {
+      "id": "if_stops_program",
+      "description": "Says nothing more happens after the if is skipped",
+      "reaction": "The program carries on with the next block.",
+      "hint": "What comes after the if?"
+    }
+  ]
+}

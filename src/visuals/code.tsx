@@ -1,7 +1,8 @@
 // Block programs and the robot's grid (computing). One drawing for the `code` visual, the CodeRun scene and the
 // code-read / code-build widgets. What a program does comes from src/core/code/program.ts, never from here.
-import { blockIcon, blockText, codeRows, programText, runProgram, worldText, type Cell, type CodeBlock, type CodeRow, type Dir, type World } from "../core/code/program";
+import { blockIcon, blockText, codeRows, inputsText, programText, runProgram, worldText, type Cell, type CodeBlock, type CodeRow, type Dir, type World } from "../core/code/program";
 import type { Visual } from "../core/content/types";
+import type { Env } from "../core/items/expr";
 import { C } from "./palette";
 import "./code.css";
 
@@ -34,14 +35,17 @@ export function CodeList({
   onTap,
   picked,
   label,
+  inputs,
 }: {
   code: CodeBlock[];
   highlight?: string;
   onTap?: (row: CodeRow) => void;
   picked?: string;
   label?: string;
+  /** What the program is given, written above it. */
+  inputs?: Env;
 }) {
-  return (
+  const list = (
     <ol className="cb-list" aria-label={label ?? `program: ${programText(code)}`}>
       {codeRows(code).map((r) => {
         const cls = `${r.block ? blockClass(r.block) : "cb cb-control cb-else"} ${highlight === r.path ? "cb-now" : ""} ${picked === r.path ? "cb-picked" : ""}`;
@@ -59,6 +63,13 @@ export function CodeList({
         );
       })}
     </ol>
+  );
+  if (!inputs || !Object.keys(inputs).length) return list;
+  return (
+    <div className="cb-given">
+      <p className="cb-in">{inputsText(inputs)}</p>
+      {list}
+    </div>
   );
 }
 
@@ -201,7 +212,7 @@ export function CodeView({ v }: { v: Extract<Visual, { kind: "code" }> }) {
   const run = v.ran && v.code && v.world ? runProgram(v.code, { world: v.world, inputs: v.inputs }) : undefined;
   return (
     <div className="visual v-code">
-      {v.code && v.code.length > 0 && <CodeList code={v.code} highlight={v.highlight} label={v.label} />}
+      {v.code && v.code.length > 0 && <CodeList code={v.code} highlight={v.highlight} label={v.label} inputs={v.inputs} />}
       {v.world && (
         <div className="v-world" style={{ width: worldWidth(v.world) }}>
           <WorldSVG world={v.world} robot={run && poseOf(run)} trail={run?.trail} taken={run?.stars} />

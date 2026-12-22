@@ -856,10 +856,10 @@ A **world** is the robot's grid: `{cols, rows, start: [x, y], dir?, goal?, walls
 ### Widgets
 | Widget | Params | Answer |
 |---|---|---|
-| `code-read` | `code`, `world?`, `inputs?`, `tap?` | `tap: "cell"`: the square the robot stops on, `{x, y}`. `tap: "block"`: the block's path, `"1"` for the second block, `"1.0"` for the first block inside it, `"1.e0"` inside its else [`code-debug`]. No `tap`: `options` or a number, as in `measure-read` [`code-variables`] |
+| `code-read` | `code`, `world?`, `inputs?`, `tap?` | `tap: "cell"`: the square the robot stops on, `{x, y}`. `tap: "block"`: the block's path, `"1"` for the second block, `"1.0"` for the first block inside it, `"1.e0"` inside its else [`code-debug`]. `inputs` are written above the program ("temperature is 25"), so don't repeat them in the prompt. No `tap`: `options` or a number, as in `measure-read` [`code-variables`] |
 | `code-build` | `palette` (1–8 blocks), `start?` (a program to fix), `world?`, `cases?` (`[{inputs?, answers?}]`), `uses?` (blocks that must appear), `maxBlocks?`, `facing?` (the last direction matters) | one right program [`code-loop`, `code-if`] |
 
-`code-build` marks what a program **does**, so any program that works is right. It is right when the robot reaches the goal with every star and no bump; with `pen`, when the drawing is the same; without a world, when it says and does the same as the answer in every case. Give an `if` at least one case each side of the condition, and one on the boundary. Children can press Run as often as they like before Check.
+`code-build` marks what a program **does**, so any program that works is right. It is right when the robot reaches the goal with every star and no bump; with `pen`, when the drawing is the same; without a world, when it says and does the same as the answer in every case. Give an `if` at least one case each side of the condition, and one on the boundary. Children can press Run as often as they like before Check. Each press tries the next case and says which ("Test 2 of 3: temperature is 15").
 
 Content check refuses a `code-read` answer that isn't where the robot stops, a `code-build` answer that doesn't work or bumps, and a `start` that already works.
 

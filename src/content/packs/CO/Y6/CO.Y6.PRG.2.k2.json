@@ -1,0 +1,559 @@
+{
+  "unit": "CO.Y6.PRG.2.k2",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22, computing",
+  "sources": [
+    "NC computing statutory text (OGL): design, write and debug programs that accomplish specific goals, including controlling or simulating physical systems; solve problems by decomposing them into smaller parts",
+    "KP description CO.Y6.PRG.2.k2"
+  ],
+  "intro": "Today: we program a step counter.",
+  "win": "You programmed a device, {name}!",
+  "parentTip": "design a device to solve a problem at home. What does it sense? What does it remember? What does it do?",
+  "episode": {
+    "id": "prg2-k2-main",
+    "title": "Program a device you can hold",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "icon",
+            "icon": "watch"
+          }
+        },
+        "seconds": 7,
+        "say": "A small computer on your wrist: a movement sensor, two buttons and a screen."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "when",
+                "event": "shaken"
+              },
+              {
+                "do": "change",
+                "var": "steps",
+                "by": 1
+              },
+              {
+                "do": "say",
+                "text": "{steps}"
+              }
+            ]
+          }
+        },
+        "seconds": 6,
+        "say": "Each shake is a step. So: when shaken, change steps by 1."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "header": [
+              "Sense",
+              "Remember",
+              "Act"
+            ],
+            "rows": [
+              [
+                "a shake",
+                "steps",
+                "show the number"
+              ]
+            ]
+          }
+        },
+        "seconds": 4,
+        "say": "Sense, remember, act. The variable is the memory."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "when",
+                "event": "button A pressed"
+              },
+              {
+                "do": "change",
+                "var": "steps",
+                "by": 0
+              }
+            ]
+          }
+        },
+        "seconds": 10,
+        "say": "I pressed button A to start again, but it said 5,001. I'd used change steps by 0! What should button A do?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "options": [
+              {
+                "label": "set steps to 0",
+                "value": "set steps to 0"
+              },
+              {
+                "label": "change steps by 1",
+                "value": "change steps by 1"
+              }
+            ]
+          },
+          "answer": "set steps to 0",
+          "diagnose": [
+            {
+              "response": "change steps by 1",
+              "key": "change_replaces"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Set wipes the old number.",
+            "other": "Set steps to 0. Change by 0 does nothing.",
+            "change_replaces": "That's what a shake does. Button A should start again."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "steps ≥ goal",
+          "sub": "say Well done!"
+        },
+        "seconds": 6,
+        "say": "Your turn. Make it cheer when you get to your goal.",
+        "yourTurn": {
+          "widget": {
+            "type": "code-build",
+            "palette": [
+              {
+                "do": "if",
+                "cond": "steps >= 100",
+                "then": [],
+                "else": []
+              },
+              {
+                "do": "say",
+                "text": "Well done!"
+              },
+              {
+                "do": "say",
+                "text": "Keep walking"
+              }
+            ],
+            "cases": [
+              {
+                "inputs": {
+                  "steps": 100
+                }
+              },
+              {
+                "inputs": {
+                  "steps": 40
+                }
+              },
+              {
+                "inputs": {
+                  "steps": 150
+                }
+              }
+            ]
+          },
+          "answer": [
+            {
+              "do": "if",
+              "cond": "steps >= 100",
+              "then": [
+                {
+                  "do": "say",
+                  "text": "Well done!"
+                }
+              ],
+              "else": [
+                {
+                  "do": "say",
+                  "text": "Keep walking"
+                }
+              ]
+            }
+          ],
+          "react": {
+            "correct": "Yes! It cheers at 100 or more.",
+            "other": "If steps ≥ 100, say Well done! Else, say Keep walking."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "prg2-k2-reteach",
+    "title": "Another way to see it",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "icon",
+                "icon": "running-shoe"
+              },
+              {
+                "kind": "icon",
+                "icon": "light-bulb"
+              },
+              {
+                "kind": "icon",
+                "icon": "potted-plant"
+              }
+            ]
+          }
+        },
+        "seconds": 7,
+        "say": "A pedometer, a nightlight, a plant alarm: all sense, remember or decide, then act."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "walk 10 steps",
+          "sub": "does it say 10?"
+        },
+        "seconds": 6,
+        "say": "Test it for real: walk 10 steps. Does it say 10?"
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "code-blocks",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Which program counts steps?",
+            "options": [
+              {
+                "visual": {
+                  "kind": "code",
+                  "code": [
+                    {
+                      "do": "when",
+                      "event": "shaken"
+                    },
+                    {
+                      "do": "change",
+                      "var": "steps",
+                      "by": 1
+                    }
+                  ]
+                },
+                "alt": "when shaken: change steps by 1",
+                "value": "change"
+              },
+              {
+                "visual": {
+                  "kind": "code",
+                  "code": [
+                    {
+                      "do": "when",
+                      "event": "shaken"
+                    },
+                    {
+                      "do": "set",
+                      "var": "steps",
+                      "to": 1
+                    }
+                  ]
+                },
+                "alt": "when shaken: set steps to 1",
+                "value": "set"
+              }
+            ],
+            "answer": "change",
+            "explain": "Set would make it 1 every time.",
+            "wrong": [
+              {
+                "answer": "set",
+                "id": "change_replaces"
+              }
+            ]
+          },
+          {
+            "band": 1,
+            "prompt": "Which event fits a doorbell?",
+            "options": [
+              "when button pressed",
+              "when it gets dark"
+            ],
+            "answer": "when button pressed",
+            "explain": "The visitor presses the button."
+          },
+          {
+            "band": 2,
+            "prompt": "If moisture is under 20, say Water me, else say I'm fine.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "if",
+                  "cond": "moisture < 20",
+                  "then": [],
+                  "else": []
+                },
+                {
+                  "do": "say",
+                  "text": "Water me"
+                },
+                {
+                  "do": "say",
+                  "text": "I'm fine"
+                }
+              ],
+              "cases": [
+                {
+                  "inputs": {
+                    "moisture": 10
+                  }
+                },
+                {
+                  "inputs": {
+                    "moisture": 20
+                  }
+                },
+                {
+                  "inputs": {
+                    "moisture": 60
+                  }
+                }
+              ]
+            },
+            "answer": [
+              {
+                "do": "if",
+                "cond": "moisture < 20",
+                "then": [
+                  {
+                    "do": "say",
+                    "text": "Water me"
+                  }
+                ],
+                "else": [
+                  {
+                    "do": "say",
+                    "text": "I'm fine"
+                  }
+                ]
+              }
+            ],
+            "explain": "Dry soil gives a low number, so Water me is the first path.",
+            "answerText": "if moisture < 20: Water me, else: I'm fine"
+          },
+          {
+            "band": 2,
+            "prompt": "What does the bike light do now?",
+            "widget": {
+              "type": "code-read",
+              "code": [
+                {
+                  "do": "if",
+                  "cond": "light < 40 && moving",
+                  "then": [
+                    {
+                      "do": "act",
+                      "text": "flash"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "do": "act",
+                      "text": "stay off"
+                    }
+                  ]
+                }
+              ],
+              "inputs": {
+                "light": 10,
+                "moving": false
+              },
+              "options": [
+                {
+                  "label": "stay off",
+                  "value": "stay off"
+                },
+                {
+                  "label": "flash",
+                  "value": "flash"
+                },
+                {
+                  "label": "both",
+                  "value": "both"
+                }
+              ]
+            },
+            "answer": "stay off",
+            "explain": "It's dark, but the bike isn't moving. AND needs both.",
+            "wrong": [
+              {
+                "answer": "both",
+                "id": "both_branches_run"
+              }
+            ]
+          },
+          {
+            "band": 3,
+            "prompt": "A people counter: set count to 0. Add 1, three times. If count is more than 2, say Full.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "set",
+                  "var": "count",
+                  "to": 0
+                },
+                {
+                  "do": "repeat",
+                  "times": 3,
+                  "body": []
+                },
+                {
+                  "do": "change",
+                  "var": "count",
+                  "by": 1
+                },
+                {
+                  "do": "if",
+                  "cond": "count > 2",
+                  "then": []
+                },
+                {
+                  "do": "say",
+                  "text": "Full"
+                }
+              ]
+            },
+            "answer": [
+              {
+                "do": "set",
+                "var": "count",
+                "to": 0
+              },
+              {
+                "do": "repeat",
+                "times": 3,
+                "body": [
+                  {
+                    "do": "change",
+                    "var": "count",
+                    "by": 1
+                  }
+                ]
+              },
+              {
+                "do": "if",
+                "cond": "count > 2",
+                "then": [
+                  {
+                    "do": "say",
+                    "text": "Full"
+                  }
+                ]
+              }
+            ],
+            "explain": "Only change goes in the loop. The if comes after.",
+            "answerText": "set count to 0, repeat 3: change by 1, if count > 2: say Full"
+          },
+          {
+            "band": 3,
+            "prompt": "The thermometer should show the hottest reading so far. Which block is wrong?",
+            "widget": {
+              "type": "code-read",
+              "code": [
+                {
+                  "do": "when",
+                  "event": "timer rings"
+                },
+                {
+                  "do": "if",
+                  "cond": "temperature < hottest",
+                  "then": [
+                    {
+                      "do": "set",
+                      "var": "hottest",
+                      "to": "temperature"
+                    }
+                  ]
+                },
+                {
+                  "do": "say",
+                  "text": "{hottest}"
+                }
+              ],
+              "tap": "block"
+            },
+            "answer": "1",
+            "explain": "It should keep the new reading if it is more than hottest.",
+            "answerText": "if temperature < hottest"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "match-bank",
+      "params": {
+        "rep": "table",
+        "prompt": "Match the device to the variable it needs.",
+        "pairs": [
+          {
+            "left": "step counter",
+            "right": "steps"
+          },
+          {
+            "left": "goal-scoring scoreboard",
+            "right": "score"
+          },
+          {
+            "left": "egg timer",
+            "right": "seconds left"
+          },
+          {
+            "left": "coin box",
+            "right": "total money",
+            "band": 2
+          },
+          {
+            "left": "a door that locks after 3 wrong codes",
+            "right": "wrong tries",
+            "band": 3
+          }
+        ],
+        "counts": [
+          3,
+          4,
+          4
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "both_branches_run",
+      "description": "Says it says 'Pass' and then 'Try again'",
+      "reaction": "Only one of the two paths runs.",
+      "hint": "Is the condition true? Then take only the first path."
+    },
+    {
+      "id": "change_replaces",
+      "description": "Says score is 2 after 'change score by 2' when it was 5",
+      "reaction": "Change adds to what is there already.",
+      "hint": "What was in the variable before?"
+    }
+  ]
+}

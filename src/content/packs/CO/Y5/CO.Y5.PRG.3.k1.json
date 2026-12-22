@@ -1,0 +1,671 @@
+{
+  "unit": "CO.Y5.PRG.3.k1",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22, computing",
+  "sources": [
+    "NC computing statutory text (OGL): use logical reasoning to explain how some simple algorithms work and to detect and correct errors in algorithms and programs",
+    "KP description CO.Y5.PRG.3.k1"
+  ],
+  "intro": "Today: we test programs on paper.",
+  "win": "You can trace a program with choices, {name}!",
+  "parentTip": "write an if and else about pets. Trace it for a dog, a fish and a cat.",
+  "episode": {
+    "id": "prg3-k1-main",
+    "title": "Trace a program with choices",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "if",
+                "cond": "number > 10",
+                "then": [
+                  {
+                    "do": "say",
+                    "text": "Big"
+                  }
+                ],
+                "else": [
+                  {
+                    "do": "say",
+                    "text": "Small"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "seconds": 6,
+        "say": "What will this say for 3, 10 and 15? I trace each one."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "header": [
+              "number",
+              "> 10?",
+              "It says"
+            ],
+            "rows": [
+              [
+                "3",
+                "false",
+                "Small"
+              ],
+              [
+                "15",
+                "true",
+                "Big"
+              ],
+              [
+                "10",
+                "false",
+                "Small"
+              ]
+            ]
+          }
+        },
+        "seconds": 6,
+        "say": "One row for each input. Is the condition true? Then which path?"
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "if",
+                "cond": "number > 10",
+                "then": [
+                  {
+                    "do": "say",
+                    "text": "Big"
+                  }
+                ]
+              },
+              {
+                "do": "if",
+                "cond": "number > 5",
+                "then": [
+                  {
+                    "do": "say",
+                    "text": "Medium"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "seconds": 6,
+        "say": "Two ifs, one after the other? Check both. They don't share an else."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "if",
+                "cond": "number > 10",
+                "then": [
+                  {
+                    "do": "say",
+                    "text": "Big"
+                  }
+                ]
+              },
+              {
+                "do": "if",
+                "cond": "number > 5",
+                "then": [
+                  {
+                    "do": "say",
+                    "text": "Medium"
+                  }
+                ]
+              }
+            ],
+            "inputs": {
+              "number": 15
+            }
+          }
+        },
+        "seconds": 6,
+        "say": "The number is 15. I stopped after Big. What did I miss?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "options": [
+              {
+                "label": "it says Medium as well",
+                "value": "it says Medium as well"
+              },
+              {
+                "label": "nothing, it only says Big",
+                "value": "nothing, it only says Big"
+              }
+            ]
+          },
+          "answer": "it says Medium as well",
+          "diagnose": [
+            {
+              "response": "nothing, it only says Big",
+              "key": "if_stops_program"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 15 is more than 5 too, so both run.",
+            "other": "The second if is separate. 15 > 5 is true, so it says Medium too.",
+            "if_stops_program": "I thought it stopped there too! But the next block still runs."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "until",
+                "cond": "wall_ahead",
+                "body": [
+                  {
+                    "do": "move",
+                    "steps": 1
+                  }
+                ]
+              },
+              {
+                "do": "right"
+              },
+              {
+                "do": "move",
+                "steps": 2
+              }
+            ],
+            "world": {
+              "cols": 5,
+              "rows": 3,
+              "start": [
+                0,
+                0
+              ],
+              "dir": "right",
+              "walls": [
+                [
+                  4,
+                  0
+                ]
+              ]
+            }
+          }
+        },
+        "seconds": 6,
+        "say": "Your turn. The robot turns if there's a wall. Where does it stop?",
+        "yourTurn": {
+          "widget": {
+            "type": "code-read",
+            "code": [
+              {
+                "do": "until",
+                "cond": "wall_ahead",
+                "body": [
+                  {
+                    "do": "move",
+                    "steps": 1
+                  }
+                ]
+              },
+              {
+                "do": "right"
+              },
+              {
+                "do": "move",
+                "steps": 2
+              }
+            ],
+            "world": {
+              "cols": 5,
+              "rows": 3,
+              "start": [
+                0,
+                0
+              ],
+              "dir": "right",
+              "walls": [
+                [
+                  4,
+                  0
+                ]
+              ]
+            },
+            "tap": "cell"
+          },
+          "answer": {
+            "x": 3,
+            "y": 2
+          },
+          "react": {
+            "correct": "Yes! Along, turn, down two.",
+            "other": "It stops before the wall, turns right, then goes down 2."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "prg3-k1-reteach",
+    "title": "Another way to see it",
+    "beats": [
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "one block",
+          "sub": "at a time"
+        },
+        "seconds": 6,
+        "say": "Cover the program with paper. Slide down one block at a time."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "is that true?",
+          "sub": "yes or no"
+        },
+        "seconds": 5,
+        "say": "At each if, say it aloud: is that true?"
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "v": {
+            "int": [
+              1,
+              20
+            ]
+          },
+          "a": {
+            "choose": [
+              10,
+              12
+            ]
+          },
+          "b": {
+            "choose": [
+              5,
+              6
+            ]
+          },
+          "k": 0,
+          "p": "k == 0 ? [{do: 'if', cond: 'number > ' + a, then: [{do: 'say', text: 'Big'}], else: [{do: 'say', text: 'Small'}]}, {do: 'say', text: 'Next'}] : [{do: 'if', cond: 'number > ' + a, then: [{do: 'say', text: 'Big'}]}, {do: 'if', cond: 'number > ' + b, then: [{do: 'say', text: 'Medium'}]}]",
+          "o": "k == 0 ? ['Big, then Next', 'Small, then Next', 'Big, Small, then Next', 'Small'] : ['Big, then Medium', 'Big', 'Medium', 'nothing']"
+        },
+        "bands": {
+          "1": {
+            "v": {
+              "choose": [
+                1,
+                2,
+                3,
+                18,
+                19,
+                20
+              ]
+            }
+          },
+          "3": {
+            "k": {
+              "choose": [
+                0,
+                1,
+                1
+              ]
+            },
+            "v": {
+              "int": [
+                7,
+                20
+              ]
+            }
+          }
+        },
+        "where": [
+          "v != a",
+          "v != b"
+        ],
+        "rep": "code-blocks",
+        "prompt": "What does it say?",
+        "widget": {
+          "type": "code-read",
+          "code": "{p}",
+          "inputs": "{{number: v}}",
+          "options": "{o}"
+        },
+        "answer": "k == 0 ? (v > a ? o[0] : o[1]) : v > a ? o[0] : v > b ? o[2] : o[3]",
+        "explain": "{k == 0 ? v + (v > a ? ' is' : ' is not') + ' more than ' + a + '. Then Next always runs.' : 'Check both ifs. ' + v + (v > a ? ' is' : ' is not') + ' more than ' + a + ', and ' + v + (v > b ? ' is' : ' is not') + ' more than ' + b + '.'}",
+        "misconceptions": [
+          {
+            "id": "both_branches_run",
+            "when": "k == 0 && response == o[2]",
+            "example": "k == 0 ? o[2] : v > a ? o[0] : v > b ? o[2] : o[3]"
+          },
+          {
+            "id": "if_stops_program",
+            "when": "k == 1 && v > a && response == o[1] || k == 0 && v <= a && response == o[3]",
+            "example": "k == 1 && v > a ? o[1] : k == 0 && v <= a ? o[3] : k == 0 ? o[0] : v > b ? o[2] : o[3]"
+          }
+        ],
+        "band3Trap": {
+          "reason": "two separate ifs",
+          "when": "k == 1"
+        },
+        "shuffle": false
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "table",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "What goes in the gap?",
+            "options": [
+              "Pass",
+              "Try again"
+            ],
+            "answer": "Pass",
+            "explain": "60 is more than 50, so it's Pass.",
+            "show": {
+              "kind": "row",
+              "items": [
+                {
+                  "kind": "code",
+                  "code": [
+                    {
+                      "do": "if",
+                      "cond": "mark > 50",
+                      "then": [
+                        {
+                          "do": "say",
+                          "text": "Pass"
+                        }
+                      ],
+                      "else": [
+                        {
+                          "do": "say",
+                          "text": "Try again"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "table",
+                  "header": [
+                    "mark",
+                    "It says"
+                  ],
+                  "rows": [
+                    [
+                      "40",
+                      "Try again"
+                    ],
+                    [
+                      "60",
+                      "?"
+                    ]
+                  ]
+                }
+              ]
+            },
+            "wrong": [
+              {
+                "answer": "Try again",
+                "id": "branches_swapped"
+              }
+            ]
+          },
+          {
+            "band": 1,
+            "prompt": "What goes in the gap?",
+            "options": [
+              "false",
+              "true"
+            ],
+            "answer": "false",
+            "explain": "3 is not more than 8.",
+            "show": {
+              "kind": "table",
+              "header": [
+                "number",
+                "number > 8?"
+              ],
+              "rows": [
+                [
+                  "9",
+                  "true"
+                ],
+                [
+                  "3",
+                  "?"
+                ]
+              ]
+            }
+          },
+          {
+            "band": 2,
+            "prompt": "Which mark is best for testing the edge?",
+            "options": [
+              "50",
+              "12",
+              "99"
+            ],
+            "answer": "50",
+            "explain": "50 shows whether equal counts as more than.",
+            "show": {
+              "kind": "code",
+              "code": [
+                {
+                  "do": "if",
+                  "cond": "mark > 50",
+                  "then": [
+                    {
+                      "do": "say",
+                      "text": "Pass"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "do": "say",
+                      "text": "Try again"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "band": 2,
+            "prompt": "What goes in the gap?",
+            "options": [
+              "Try again",
+              "Pass",
+              "nothing"
+            ],
+            "answer": "Try again",
+            "explain": "50 is not more than 50, so it takes the else path.",
+            "show": {
+              "kind": "row",
+              "items": [
+                {
+                  "kind": "code",
+                  "code": [
+                    {
+                      "do": "if",
+                      "cond": "mark > 50",
+                      "then": [
+                        {
+                          "do": "say",
+                          "text": "Pass"
+                        }
+                      ],
+                      "else": [
+                        {
+                          "do": "say",
+                          "text": "Try again"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "table",
+                  "header": [
+                    "mark",
+                    "It says"
+                  ],
+                  "rows": [
+                    [
+                      "51",
+                      "Pass"
+                    ],
+                    [
+                      "50",
+                      "?"
+                    ]
+                  ]
+                }
+              ]
+            },
+            "wrong": [
+              {
+                "answer": "Pass",
+                "id": "boundary_included"
+              },
+              {
+                "answer": "nothing",
+                "id": "if_stops_program"
+              }
+            ]
+          },
+          {
+            "band": 3,
+            "prompt": "Which age pays half price?",
+            "options": [
+              "10",
+              "3",
+              "20"
+            ],
+            "answer": "10",
+            "explain": "10 is not under 5 and not over 15, so it reaches the last else.",
+            "show": {
+              "kind": "code",
+              "code": [
+                {
+                  "do": "if",
+                  "cond": "age < 5",
+                  "then": [
+                    {
+                      "do": "say",
+                      "text": "Free"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "do": "if",
+                      "cond": "age > 15",
+                      "then": [
+                        {
+                          "do": "say",
+                          "text": "Full price"
+                        }
+                      ],
+                      "else": [
+                        {
+                          "do": "say",
+                          "text": "Half price"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "band": 3,
+            "prompt": "How many of 3, 8 and 12 say Big?",
+            "options": [
+              "1",
+              "2",
+              "3"
+            ],
+            "answer": "1",
+            "explain": "Only 12 is more than 10.",
+            "show": {
+              "kind": "code",
+              "code": [
+                {
+                  "do": "if",
+                  "cond": "number > 10",
+                  "then": [
+                    {
+                      "do": "say",
+                      "text": "Big"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "do": "say",
+                      "text": "Small"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "both_branches_run",
+      "description": "Says it says 'Pass' and then 'Try again'",
+      "reaction": "Only one of the two paths runs.",
+      "hint": "Is the condition true? Then take only the first path."
+    },
+    {
+      "id": "boundary_included",
+      "description": "Says 18 is less than 18",
+      "reaction": "Equal isn't less than or more than.",
+      "hint": "Is it smaller than the number, or the same?"
+    },
+    {
+      "id": "branches_swapped",
+      "description": "Says 'Try again' for a right answer",
+      "reaction": "True means the first path. False means else.",
+      "hint": "Is it true or false? Which path is that?"
+    },
+    {
+      "id": "if_stops_program",
+      "description": "Says nothing more happens after the if is skipped",
+      "reaction": "The program carries on with the next block.",
+      "hint": "What comes after the if?"
+    }
+  ]
+}

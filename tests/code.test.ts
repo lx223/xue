@@ -2,7 +2,7 @@
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { bump, insertAt, moveBlock, removeAt, slotOf } from "../src/core/code/edit";
-import { blockText, codeRows, countBlocks, exprText, programProblem, programText, runProgram, type CodeBlock, type World } from "../src/core/code/program";
+import { blockText, codeRows, countBlocks, exprText, inputsText, programProblem, programText, runProgram, type CodeBlock, type World } from "../src/core/code/program";
 import { PROGRAM_SCHEMA, WORLD_SCHEMA } from "../src/core/code/schema";
 import { widgetProblems, VISUAL_SCHEMA } from "../src/core/content/schemas";
 import { grade } from "../src/core/grader/grade";
@@ -51,6 +51,14 @@ describe("running a program", () => {
   it("goes until something is true, and gives up on a program that never ends", () => {
     expect(runProgram([{ do: "until", cond: "wall_ahead", body: [move()] }], { world: W })).toMatchObject({ x: 2, bumped: false, endless: false });
     expect(runProgram([{ do: "until", cond: "at_goal", body: [left] }], { world: W }).endless).toBe(true);
+  });
+});
+
+describe("what a program is given", () => {
+  it("is written in words", () => {
+    expect(inputsText({ temperature: 25, button_pressed: true, dark: false })).toBe("temperature is 25, button pressed: yes, dark: no");
+    expect(inputsText({ temperature: -4 })).toBe("temperature is −4");
+    expect(inputsText()).toBe("");
   });
 });
 
@@ -105,6 +113,7 @@ describe("words", () => {
   it("reads conditions and blocks as a child would", () => {
     expect(exprText("at_goal")).toBe("at goal");
     expect(exprText("age >= 7 && answer == 'cat'")).toBe("age ≥ 7 and answer = “cat”");
+    expect(blockText({ do: "change", var: "lives", by: -1 })).toBe("change lives by −1");
     expect(blockText({ do: "say", text: "Score: {score}" })).toBe("say “Score: [score]”");
     expect(programText([{ do: "repeat", times: 2, body: [move(), left] }])).toBe("repeat 2 times: move 1, then turn left, end repeat");
   });

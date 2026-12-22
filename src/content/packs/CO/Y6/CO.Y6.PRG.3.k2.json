@@ -1,0 +1,720 @@
+{
+  "unit": "CO.Y6.PRG.3.k2",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22, computing",
+  "sources": [
+    "NC computing statutory text (OGL): use logical reasoning to explain how some simple algorithms work and to detect and correct errors in algorithms and programs",
+    "KP description CO.Y6.PRG.3.k2"
+  ],
+  "intro": "Today: the score that wouldn't move.",
+  "win": "You fixed a variable bug, {name}!",
+  "parentTip": "think of a game with a scoreboard. What bug would be the funniest? How would you fix it?",
+  "episode": {
+    "id": "prg3-k2-main",
+    "title": "Debug programs with variables",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "set",
+                "var": "score",
+                "to": 0
+              },
+              {
+                "do": "repeat",
+                "times": 5,
+                "body": [
+                  {
+                    "do": "set",
+                    "var": "score",
+                    "to": 1
+                  }
+                ]
+              },
+              {
+                "do": "say",
+                "text": "{score}"
+              }
+            ]
+          }
+        },
+        "seconds": 4,
+        "say": "I scored 5 goals. My scoreboard says 1!"
+      },
+      {
+        "scene": "CodeRun",
+        "props": {
+          "code": [
+            {
+              "do": "set",
+              "var": "score",
+              "to": 0
+            },
+            {
+              "do": "repeat",
+              "times": 5,
+              "body": [
+                {
+                  "do": "set",
+                  "var": "score",
+                  "to": 1
+                }
+              ]
+            },
+            {
+              "do": "say",
+              "text": "{score}"
+            }
+          ]
+        },
+        "seconds": 6,
+        "say": "Watch score. It gets set to 1 every time."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "set",
+                "var": "score",
+                "to": 0
+              },
+              {
+                "do": "repeat",
+                "times": 5,
+                "body": [
+                  {
+                    "do": "change",
+                    "var": "score",
+                    "by": 1
+                  }
+                ]
+              },
+              {
+                "do": "say",
+                "text": "{score}"
+              }
+            ]
+          }
+        },
+        "seconds": 4,
+        "say": "Set should be change. Now it counts up."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "repeat",
+                "times": 5,
+                "body": [
+                  {
+                    "do": "set",
+                    "var": "score",
+                    "to": 0
+                  },
+                  {
+                    "do": "change",
+                    "var": "score",
+                    "by": 1
+                  }
+                ]
+              },
+              {
+                "do": "say",
+                "text": "{score}"
+              }
+            ]
+          }
+        },
+        "seconds": 6,
+        "say": "Now this says 1 as well! I'm using change. What's wrong?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "options": [
+              {
+                "label": "set score to 0 is inside the loop",
+                "value": "set score to 0 is inside the loop"
+              },
+              {
+                "label": "it needs more loops",
+                "value": "it needs more loops"
+              }
+            ]
+          },
+          "answer": "set score to 0 is inside the loop",
+          "react": {
+            "correct": "Yes! It wipes the score each time round.",
+            "other": "It goes back to 0 every time. Move it above the loop."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "set",
+                "var": "lives",
+                "to": 3
+              },
+              {
+                "do": "until",
+                "cond": "lives == 0",
+                "body": [
+                  {
+                    "do": "say",
+                    "text": "Ouch"
+                  },
+                  {
+                    "do": "change",
+                    "var": "lives",
+                    "by": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "seconds": 5,
+        "say": "Your turn. This never stops. Which block has the bug?",
+        "yourTurn": {
+          "widget": {
+            "type": "code-read",
+            "code": [
+              {
+                "do": "set",
+                "var": "lives",
+                "to": 3
+              },
+              {
+                "do": "until",
+                "cond": "lives == 0",
+                "body": [
+                  {
+                    "do": "say",
+                    "text": "Ouch"
+                  },
+                  {
+                    "do": "change",
+                    "var": "lives",
+                    "by": 1
+                  }
+                ]
+              }
+            ],
+            "tap": "block"
+          },
+          "answer": "1.1",
+          "react": {
+            "correct": "Yes! Lives go up, so they never reach 0.",
+            "other": "Lives go up: 4, 5, 6... It should be change lives by −1."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "prg3-k2-reteach",
+    "title": "Another way to see it",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "repeat",
+                "times": 5,
+                "body": [
+                  {
+                    "do": "change",
+                    "var": "score",
+                    "by": 1
+                  },
+                  {
+                    "do": "say",
+                    "text": "{score}"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "seconds": 8,
+        "say": "Add a say block to show the variable. Then you can see where it goes wrong."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "header": [
+              "Check the variable"
+            ],
+            "rows": [
+              [
+                "its start"
+              ],
+              [
+                "its change"
+              ],
+              [
+                "its place"
+              ]
+            ]
+          }
+        },
+        "seconds": 7,
+        "say": "Ask: does it start right? Does it change right? Is it in the right place?"
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "code-blocks",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "It should count to 4. Which block is wrong?",
+            "widget": {
+              "type": "code-read",
+              "code": [
+                {
+                  "do": "set",
+                  "var": "count",
+                  "to": 0
+                },
+                {
+                  "do": "repeat",
+                  "times": 4,
+                  "body": [
+                    {
+                      "do": "set",
+                      "var": "count",
+                      "to": 1
+                    }
+                  ]
+                },
+                {
+                  "do": "say",
+                  "text": "{count}"
+                }
+              ],
+              "tap": "block"
+            },
+            "answer": "1.0",
+            "explain": "It should be change count by 1.",
+            "answerText": "set count to 1"
+          },
+          {
+            "band": 1,
+            "prompt": "It should say 10. Fix it.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "set",
+                  "var": "score",
+                  "to": 0
+                },
+                {
+                  "do": "repeat",
+                  "times": 2,
+                  "body": []
+                },
+                {
+                  "do": "change",
+                  "var": "score",
+                  "by": 5
+                },
+                {
+                  "do": "say",
+                  "text": "{score}"
+                }
+              ],
+              "start": [
+                {
+                  "do": "set",
+                  "var": "score",
+                  "to": 0
+                },
+                {
+                  "do": "repeat",
+                  "times": 3,
+                  "body": [
+                    {
+                      "do": "change",
+                      "var": "score",
+                      "by": 5
+                    }
+                  ]
+                },
+                {
+                  "do": "say",
+                  "text": "{score}"
+                }
+              ]
+            },
+            "answer": [
+              {
+                "do": "set",
+                "var": "score",
+                "to": 0
+              },
+              {
+                "do": "repeat",
+                "times": 2,
+                "body": [
+                  {
+                    "do": "change",
+                    "var": "score",
+                    "by": 5
+                  }
+                ]
+              },
+              {
+                "do": "say",
+                "text": "{score}"
+              }
+            ],
+            "explain": "Two lots of 5 make 10. Repeat 2 times.",
+            "answerText": "repeat 2 times"
+          },
+          {
+            "band": 2,
+            "prompt": "It says 2 instead of 6. Fix it: add 2, three times.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "set",
+                  "var": "score",
+                  "to": 0
+                },
+                {
+                  "do": "repeat",
+                  "times": 3,
+                  "body": []
+                },
+                {
+                  "do": "change",
+                  "var": "score",
+                  "by": 2
+                },
+                {
+                  "do": "say",
+                  "text": "{score}"
+                }
+              ],
+              "start": [
+                {
+                  "do": "repeat",
+                  "times": 3,
+                  "body": [
+                    {
+                      "do": "set",
+                      "var": "score",
+                      "to": 0
+                    },
+                    {
+                      "do": "change",
+                      "var": "score",
+                      "by": 2
+                    }
+                  ]
+                },
+                {
+                  "do": "say",
+                  "text": "{score}"
+                }
+              ]
+            },
+            "answer": [
+              {
+                "do": "set",
+                "var": "score",
+                "to": 0
+              },
+              {
+                "do": "repeat",
+                "times": 3,
+                "body": [
+                  {
+                    "do": "change",
+                    "var": "score",
+                    "by": 2
+                  }
+                ]
+              },
+              {
+                "do": "say",
+                "text": "{score}"
+              }
+            ],
+            "explain": "Set score to 0 must be above the loop.",
+            "answerText": "move set score to 0 above the loop"
+          },
+          {
+            "band": 2,
+            "prompt": "A bonus should add 10. With score = 25 it shows 10. Which block is wrong?",
+            "widget": {
+              "type": "code-read",
+              "code": [
+                {
+                  "do": "set",
+                  "var": "score",
+                  "to": 25
+                },
+                {
+                  "do": "if",
+                  "cond": "bonus",
+                  "then": [
+                    {
+                      "do": "set",
+                      "var": "score",
+                      "to": 10
+                    }
+                  ]
+                },
+                {
+                  "do": "say",
+                  "text": "{score}"
+                }
+              ],
+              "tap": "block"
+            },
+            "answer": "1.0",
+            "explain": "Set throws away the 25. It should be change score by 10.",
+            "answerText": "set score to 10"
+          },
+          {
+            "band": 3,
+            "prompt": "It should add up 1 + 2 + 3 + 4. Which block is wrong?",
+            "widget": {
+              "type": "code-read",
+              "code": [
+                {
+                  "do": "set",
+                  "var": "total",
+                  "to": 0
+                },
+                {
+                  "do": "set",
+                  "var": "n",
+                  "to": 1
+                },
+                {
+                  "do": "repeat",
+                  "times": 4,
+                  "body": [
+                    {
+                      "do": "change",
+                      "var": "total",
+                      "by": 1
+                    },
+                    {
+                      "do": "change",
+                      "var": "n",
+                      "by": 1
+                    }
+                  ]
+                },
+                {
+                  "do": "say",
+                  "text": "{total}"
+                }
+              ],
+              "tap": "block"
+            },
+            "answer": "2.0",
+            "explain": "It should add n, which grows. It adds 1 each time.",
+            "answerText": "change total by 1"
+          },
+          {
+            "band": 3,
+            "prompt": "It should count 3, 2, 1, then say Go! It never stops. Fix it.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "set",
+                  "var": "count",
+                  "to": 3
+                },
+                {
+                  "do": "until",
+                  "cond": "count == 0",
+                  "body": []
+                },
+                {
+                  "do": "say",
+                  "text": "{count}"
+                },
+                {
+                  "do": "change",
+                  "var": "count",
+                  "by": -1
+                },
+                {
+                  "do": "say",
+                  "text": "Go!"
+                }
+              ],
+              "start": [
+                {
+                  "do": "set",
+                  "var": "count",
+                  "to": 3
+                },
+                {
+                  "do": "until",
+                  "cond": "count == 0",
+                  "body": [
+                    {
+                      "do": "say",
+                      "text": "{count}"
+                    }
+                  ]
+                },
+                {
+                  "do": "say",
+                  "text": "Go!"
+                }
+              ]
+            },
+            "answer": [
+              {
+                "do": "set",
+                "var": "count",
+                "to": 3
+              },
+              {
+                "do": "until",
+                "cond": "count == 0",
+                "body": [
+                  {
+                    "do": "say",
+                    "text": "{count}"
+                  },
+                  {
+                    "do": "change",
+                    "var": "count",
+                    "by": -1
+                  }
+                ]
+              },
+              {
+                "do": "say",
+                "text": "Go!"
+              }
+            ],
+            "explain": "count must go down, so it reaches 0.",
+            "answerText": "put change count by −1 in the loop"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "The score never moves. What do you check first?",
+            "options": [
+              "the block that changes score",
+              "the background picture"
+            ],
+            "answer": "the block that changes score",
+            "explain": "Is it there? Is it in the right place?"
+          },
+          {
+            "band": 1,
+            "prompt": "A new player starts with 40 points! What was forgotten?",
+            "options": [
+              "set score to 0 at the start",
+              "a louder sound"
+            ],
+            "answer": "set score to 0 at the start",
+            "explain": "The last player's score is still in the variable."
+          },
+          {
+            "band": 2,
+            "prompt": "What's a quick way to see what a variable is doing?",
+            "options": [
+              "say it after each change",
+              "guess",
+              "look at its name"
+            ],
+            "answer": "say it after each change",
+            "explain": "Then you can watch the value and spot where it goes wrong.",
+            "wrong": [
+              {
+                "answer": "look at its name",
+                "id": "variable_is_name"
+              }
+            ]
+          },
+          {
+            "band": 2,
+            "prompt": "Lives went from 1 to 0, but the game carried on. What is missing?",
+            "options": [
+              "a check for lives = 0",
+              "a bigger number",
+              "another life"
+            ],
+            "answer": "a check for lives = 0",
+            "explain": "The program must check the variable, or nothing happens."
+          },
+          {
+            "band": 3,
+            "prompt": "You use score in one block and Score in another. The program says Score is empty. Why?",
+            "options": [
+              "they are two different names",
+              "capitals are faster",
+              "score is a banned word"
+            ],
+            "answer": "they are two different names",
+            "explain": "To this program, score and Score are two boxes."
+          },
+          {
+            "band": 3,
+            "prompt": "The average of 3 marks comes out 3 times too big. What was forgotten?",
+            "options": [
+              "dividing the total by 3",
+              "adding the marks",
+              "setting total to 3"
+            ],
+            "answer": "dividing the total by 3",
+            "explain": "Add them up, then share by how many there are."
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "variable_is_name",
+      "description": "Says the program shows the word 'score' and not the number in it",
+      "reaction": "The name is the label on the box. The value is inside.",
+      "hint": "What is in the box right now?"
+    }
+  ]
+}
