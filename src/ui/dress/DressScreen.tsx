@@ -70,7 +70,18 @@ export function DressScreen({ earned, onExit }: DressProps) {
     puton(item);
   };
 
-  if (!stage) return <div className="home loading" role="status">{stage === null ? "Pip can't dress up on this device." : "Opening the dressing-up box…"}</div>;
+  if (!stage)
+    return (
+      <div className="home loading" role="status">
+        <Buddy mood="thinking" size={180} />
+        <p className="prompt">{stage === null ? "Pip can't dress up on this device." : "Opening the dressing-up box…"}</p>
+        {stage === null && (
+          <Button className="btn btn-go" onClick={onExit}>
+            Go back
+          </Button>
+        )}
+      </div>
+    );
   return (
     <div className="dr-page">
       <Button className="btn-exit" aria-label="back" onClick={onExit}>

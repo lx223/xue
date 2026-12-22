@@ -9,7 +9,11 @@ const saved = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getIte
 
 /** Pip stays flat, with nothing to dress up, in a browser that can't draw 3D. True if this one can. */
 async function in3D(page: Page) {
-  const can = await page.evaluate(() => !!document.createElement("canvas").getContext("webgl2"));
+  const can = await page.evaluate(async () => {
+    const gl = document.createElement("canvas").getContext("webgl2");
+    await new Promise((r) => setTimeout(r, 500)); // Safari on a machine without a graphics chip gives 3D, then takes it back
+    return !!gl && !gl.isContextLost();
+  });
   if (can) await expect(page.locator(".buddy-3d")).toBeVisible();
   else await expect(dressUp(page)).toHaveCount(0);
   return can;
@@ -68,6 +72,29 @@ test("times tables earn a choice for every five facts", async ({ page }) => {
   await expect(page.locator(".bubble")).toContainText("You learnt something new!");
   await page.getByRole("button", { name: "back", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Times tables", exact: true })).toBeVisible();
+});
+
+test("Pip goes flat if the browser takes 3D away", async ({ page }) => {
+  await page.addInitScript(() => {
+    const get = HTMLCanvasElement.prototype.getContext;
+    const all: WebGL2RenderingContext[] = [];
+    (window as unknown as { __all3D: typeof all }).__all3D = all;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, ...args: Parameters<typeof get>) {
+      const context = get.apply(this, args);
+      if (context instanceof WebGL2RenderingContext) all.push(context);
+      return context;
+    } as typeof get;
+  });
+  await openAs(page, SAM);
+  if (!(await in3D(page))) return;
+  await dressUp(page).click();
+  await expect(page.getByRole("tab", { name: "Hats" })).toBeVisible();
+  await page.evaluate(() => (window as unknown as { __all3D: WebGL2RenderingContext[] }).__all3D.forEach((gl) => gl.getExtension("WEBGL_lose_context")?.loseContext()));
+  await expect(page.getByText("Pip can't dress up on this device.")).toBeVisible();
+  await page.getByRole("button", { name: "Go back" }).click();
+  await expect(home(page)).toBeVisible();
+  await expect(dressUp(page)).toHaveCount(0);
+  await expect(page.locator("svg.buddy")).toBeVisible();
 });
 
 test("deleting progress also undresses Pip", async ({ page }) => {

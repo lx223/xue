@@ -85,7 +85,7 @@ src/ui                screens: home, choose (topics and lessons), dress (dressin
 **Lesson animation:** [Motion](https://motion.dev) (`motion`, MIT) runs the playback clock and supplies the springs. A scene keeps no animation state: it reads the current frame from `useTimeline()` and draws that moment, using `springAt()` for movement. That is what lets the storyboard and the tests show any moment of a lesson. Timings are in frames, 30 to a second, but playback draws at the screen's own rate, so `frame` can be fractional: never compare it with `===`.
 
 **Pip:** use `<Buddy>` (`src/ui/Buddy.tsx`) wherever Pip appears. It draws Pip in 3D with [three.js](https://threejs.org) (MIT), wearing whatever the child chose. Everything is built from code, so there are no model files and no artwork licences to track. three.js is about 140 KB compressed and downloads after the home screen shows.
-- Until it arrives, or in a browser without WebGL 2, `FlatPip.tsx` draws the same Pip as an SVG, with the child's colour but no decorations, and dressing up isn't offered.
+- Until it arrives, in a browser without WebGL 2, or if the browser takes 3D away, `FlatPip.tsx` draws the same Pip as an SVG, with the child's colour but no decorations, and dressing up isn't offered.
 - One WebGL context serves every Pip on the page, because phones allow only a few.
 - With no graphics chip, on a device too slow to keep up, or when the device asks for reduced motion, Pip is a still picture that changes only when something does.
 

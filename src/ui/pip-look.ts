@@ -65,7 +65,7 @@ export const canDressUp = () => !!stage.get();
 export async function loadStage() {
   try {
     const { Stage } = await import("../pip3d/stage");
-    stage.set(Stage.create(matchMedia("(prefers-reduced-motion: reduce)").matches));
+    stage.set(Stage.create(matchMedia("(prefers-reduced-motion: reduce)").matches, () => stage.set(null)));
   } catch (e) {
     console.warn("Pip's 3D code didn't download", e);
     stage.set(null);

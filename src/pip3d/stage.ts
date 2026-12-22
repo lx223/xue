@@ -11,6 +11,8 @@ const VIEW = { size: 3.42, centreY: 0.36 };
 const FPS = 30;
 const HOP_S = 0.45;
 const MAX_DPR = 2;
+/** How long to wait for a lost context to come back before giving up on 3D. */
+const LOST_MS = 2000;
 /** Slower than this between frames, on average, and Pip stops moving so the lesson gets the time instead. */
 const SLOW_FRAME_MS = 50;
 /** Drawing done by the processor, not a graphics chip. Browsers don't reliably say so when asked not to. */
@@ -53,6 +55,7 @@ export class Stage {
   private pictures = new Map<DecorationId, HTMLCanvasElement>();
   private frame = 0;
   private last = 0;
+  private lost = false; // keep the last picture meanwhile
   private ticked = 0;
   private frameMs = 1000 / 60;
 
@@ -60,6 +63,7 @@ export class Stage {
   private constructor(
     private renderer: WebGLRenderer,
     private still: boolean,
+    onGone: () => void,
   ) {
     renderer.setPixelRatio(1);
     renderer.setClearColor("#000000", 0);
@@ -69,12 +73,21 @@ export class Stage {
     lights(this.scene, true);
     this.pip = buildPip();
     this.scene.add(this.pip.root);
-    // The browser can take the context back, for example while the tab is in the background.
-    renderer.domElement.addEventListener("webglcontextrestored", () => this.redraw());
+    // The browser can take the context away, for example while the tab is in the background, and usually gives it back.
+    let waiting: number | undefined;
+    renderer.domElement.addEventListener("webglcontextlost", () => {
+      this.lost = true;
+      waiting = window.setTimeout(onGone, LOST_MS);
+    });
+    renderer.domElement.addEventListener("webglcontextrestored", () => {
+      this.lost = false;
+      clearTimeout(waiting);
+      this.redraw();
+    });
   }
 
-  /** Null when this browser can't do WebGL: use the flat Pip. */
-  static create(calm: boolean): Stage | null {
+  /** Null when this browser can't do WebGL: use the flat Pip. `onGone` is called if it stops being able to later. */
+  static create(calm: boolean, onGone: () => void): Stage | null {
     const canvas = document.createElement("canvas");
     const wants = { alpha: true, antialias: true, powerPreference: "low-power" } as const;
     try {
@@ -82,9 +95,9 @@ export class Stage {
       // Refused for want of a graphics chip: ask again on a fresh canvas, as the refusal sticks to the first.
       const slow = quick ? null : document.createElement("canvas");
       const context = quick ?? (slow && webgl(slow, wants));
-      if (!context) return null;
+      if (!context || context.isContextLost()) return null;
       const still = calm || !quick || SOFTWARE.test(rendererName(context));
-      return new Stage(new WebGLRenderer({ canvas: slow ?? canvas, context, ...wants }), still);
+      return new Stage(new WebGLRenderer({ canvas: slow ?? canvas, context, ...wants }), still, onGone);
     } catch (e) {
       console.warn("3D is unavailable, so Pip is drawn flat", e);
       return null;
@@ -205,7 +218,7 @@ export class Stage {
   }
 
   private draw(scene: Scene, cam: PerspectiveCamera, to: HTMLCanvasElement, size: number) {
-    if (!size) return; // hidden
+    if (!size || this.lost) return; // no size: hidden
     if (to.width !== size || to.height !== size) to.width = to.height = size;
     const gl = this.renderer;
     // One drawing area, as big as the biggest canvas so far: resizing it for each picture would be slow.
