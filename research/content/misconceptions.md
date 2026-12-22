@@ -354,7 +354,7 @@ Ids added with the Year 4 packs (2026-12-22).
 | `gave_other_number` | Finds both numbers but answers with the other one | MA.Y4.AS.3.k3 |
 | `subtracted_same` | Takes the same number from the top and the bottom instead of dividing (9/12 → 6/9) | MA.Y4.F.1.k4 |
 | `no_exchange_in_count` | Counts 1.8, 1.9, 1.10, without making a new whole (or a new tenth) from ten steps | MA.Y4.F.2.k1 |
-| `tenths_as_hundredths` | Counts tenths (full columns) as if each were one hundredth (4 columns → 4 hundredths) | MA.Y4.F.2.k2 |
+| `tenths_as_hundredths` | Counts tenths (full rows) as if each were one hundredth (4 rows → 4 hundredths) | MA.Y4.F.2.k2 |
 | `digits_added` | Adds the number of tenths to the number of hundredths (3 tenths and 5 hundredths → 8 hundredths) | MA.Y4.F.2.k2 |
 | `ten_for_hundred` | Thinks ten hundredths make a whole (1 whole and 3 hundredths → 13 hundredths) | MA.Y4.F.2.k2 |
 | `scale_wrong_place` | Counts each small step as a tenth when it is a hundredth, or the other way round (3.2 and 7 steps → 3.9) | MA.Y4.F.2.k3 |
@@ -383,7 +383,7 @@ Ids added with the Year 4 packs (2026-12-22).
 | `no_zero_placeholder` | Leaves out the 0 that holds the tenths place (4/100 → 0.4) | MA.Y4.F.5.k1 |
 | `digits_swapped` | Writes the hundredths digit before the tenths digit (62 hundredths → 0.26) | MA.Y4.F.5.k1 |
 | `point_left_out` | Writes how many squares are shaded without making it a decimal (37 squares → 37) | MA.Y4.F.5.k1 |
-| `tenths_for_hundredths` | Shades a full column for each hundredth (0.04 → 4 columns) | MA.Y4.F.5.k1 |
+| `tenths_for_hundredths` | Shades a full row for each hundredth (0.04 → 4 rows) | MA.Y4.F.5.k1 |
 | `tenths_as_hundredths_written` | Writes tenths in the hundredths place (7/10 → 0.07) | MA.Y4.F.5.k2 |
 | `numerator_as_whole` | Writes the numerator as a whole number (7/10 → 7) | MA.Y4.F.5.k2 |
 | `last_digit_only` | Counts only the hundredths digit and forgets that each tenth is ten hundredths (0.53 → 3/100) | MA.Y4.F.5.k2 |
