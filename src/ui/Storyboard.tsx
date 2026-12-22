@@ -8,7 +8,7 @@ import { fill } from "../core/buddy/lines";
 import { playProps } from "../core/content/flash-beat";
 import { FPS, sceneComponent, SCENE_H, SCENE_W } from "../scenes/registry";
 import { Widget } from "../widgets/Widget";
-import { THEMES } from "../content";
+import { THEMES } from "../content/themes";
 import { loadCatalog } from "../catalog";
 
 function EpisodeBoard({ episode, theme, label }: { episode: Episode; theme: Theme; label: string }) {

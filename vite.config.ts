@@ -6,6 +6,21 @@ export default defineConfig({
   // Relative URLs, so the build works at any address: github.io/xue/, a custom domain or a local preview.
   base: "./",
   plugins: [react()],
+  build: {
+    rolldownOptions: {
+      output: {
+        // Lesson packs: one file per subject and year (packs/MA/Y2/*.json → packs-MA-Y2), not one per knowledge point.
+        codeSplitting: {
+          groups: [
+            {
+              test: /[\\/]content[\\/]packs[\\/]/,
+              name: (id: string) => `packs-${/packs[\\/](.+)[\\/][^\\/]+$/.exec(id)?.[1].replace(/[\\/]/g, "-") ?? "other"}`,
+            },
+          ],
+        },
+      },
+    },
+  },
   test: {
     globals: true,
     environment: "node",

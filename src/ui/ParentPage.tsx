@@ -17,7 +17,7 @@ import { useMemo, useState } from "react";
 import type { MasteryState } from "../core/learner/mastery";
 import { parentReport } from "../core/parent/summary";
 import { DAY } from "../core/util/clock";
-import { THEMES } from "../content";
+import { THEMES } from "../content/themes";
 import { Gallery } from "../widgets/Gallery";
 import { EpisodePlayer } from "./EpisodePlayer";
 import { ProfileForm, YearSelect, yearLabel } from "./Setup";
@@ -118,9 +118,9 @@ export function ParentPage({ profile, onProfile, onClose }: { profile: Profile; 
                         </span>
                         {u.flagged && <div className="gu-fine gu-warn">Found this hard twice — worth doing together.</div>}
                       </td>
-                      <td>{fmt(u.securedAt)}</td>
-                      <td>{u.lastRevisitAt ? `${fmt(u.lastRevisitAt)} ${u.stillKnew ? "✓ still knew it" : "✗ forgot"}` : "—"}</td>
-                      <td>{fmt(u.nextReview)}</td>
+                      <td data-label="Learnt">{fmt(u.securedAt)}</td>
+                      <td data-label="Re-checked">{u.lastRevisitAt ? `${fmt(u.lastRevisitAt)} ${u.stillKnew ? "✓ still knew it" : "✗ forgot"}` : "—"}</td>
+                      <td data-label="Next re-check">{fmt(u.nextReview)}</td>
                     </tr>
                   ))}
                 </tbody>
