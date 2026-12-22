@@ -1,0 +1,466 @@
+{
+  "unit": "CO.Y4.PRG.3.k1",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22, computing",
+  "sources": [
+    "NC computing statutory text (OGL): use logical reasoning to explain how some simple algorithms work and to detect and correct errors in algorithms and programs",
+    "KP description CO.Y4.PRG.3.k1"
+  ],
+  "intro": "Today: we're loop detectives.",
+  "win": "You debugged a tricky loop, {name}!",
+  "parentTip": "tell a grown-up about a bug you fixed. Say what it should do, what it did, and what you changed.",
+  "episode": {
+    "id": "prg3-k1-main",
+    "title": "Debug programs with loops",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "header": [
+              "Detective questions"
+            ],
+            "rows": [
+              [
+                "What should it do?"
+              ],
+              [
+                "What does it do?"
+              ],
+              [
+                "Which block is the first to go wrong?"
+              ]
+            ]
+          }
+        },
+        "seconds": 4,
+        "say": "Three questions find most bugs."
+      },
+      {
+        "scene": "CodeRun",
+        "props": {
+          "code": [
+            {
+              "do": "until",
+              "cond": "wall_ahead",
+              "body": [
+                {
+                  "do": "move",
+                  "steps": 1
+                }
+              ]
+            }
+          ],
+          "world": {
+            "cols": 6,
+            "rows": 1,
+            "start": [
+              0,
+              0
+            ],
+            "dir": "right",
+            "goal": [
+              3,
+              0
+            ]
+          }
+        },
+        "seconds": 6,
+        "say": "It should stop at the flag. But it goes right past!"
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "until",
+                "cond": "at_goal",
+                "body": [
+                  {
+                    "do": "move",
+                    "steps": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "seconds": 8,
+        "say": "The loop stops at the wall, not the flag. I change wall ahead to at goal."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "until",
+                "cond": "at_goal",
+                "body": [
+                  {
+                    "do": "right"
+                  }
+                ]
+              }
+            ],
+            "world": {
+              "cols": 4,
+              "rows": 1,
+              "start": [
+                0,
+                0
+              ],
+              "dir": "right",
+              "goal": [
+                3,
+                0
+              ]
+            }
+          }
+        },
+        "seconds": 10,
+        "say": "This robot spins for ever! I put a turn in the loop, but it never gets nearer the flag. What's missing?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "options": [
+              {
+                "label": "a move inside the loop",
+                "value": "a move inside the loop"
+              },
+              {
+                "label": "another turn",
+                "value": "another turn"
+              }
+            ]
+          },
+          "answer": "a move inside the loop",
+          "react": {
+            "correct": "Yes! Something in the loop must help it finish.",
+            "other": "It needs to move, or it can never reach the flag."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "repeat",
+                "times": 2,
+                "body": [
+                  {
+                    "do": "repeat",
+                    "times": 4,
+                    "body": [
+                      {
+                        "do": "act",
+                        "text": "clap"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "seconds": 9,
+        "say": "Your turn. It should clap 3 times on each of 2 days: 6 claps. Which block is wrong?",
+        "yourTurn": {
+          "widget": {
+            "type": "code-read",
+            "code": [
+              {
+                "do": "repeat",
+                "times": 2,
+                "body": [
+                  {
+                    "do": "repeat",
+                    "times": 4,
+                    "body": [
+                      {
+                        "do": "act",
+                        "text": "clap"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tap": "block"
+          },
+          "answer": "0.0",
+          "react": {
+            "correct": "Yes! 2 × 4 is 8. It should be repeat 3.",
+            "other": "2 × 4 = 8 claps. The inside loop should be 3 times."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "prg3-k1-reteach",
+    "title": "Another way to see it",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "icon",
+            "icon": "teddy-bear"
+          }
+        },
+        "seconds": 6,
+        "say": "Act it out with a toy. Do exactly what each block says."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "find the first",
+          "sub": "wrong step"
+        },
+        "seconds": 5,
+        "say": "The first place the toy goes wrong is your bug."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "k": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "n": {
+            "int": [
+              2,
+              4
+            ]
+          },
+          "w": "k == 2 ? {cols: 5, rows: 5, start: [0, 0], dir: 'right', goal: [n, n]} : {cols: 6, rows: 1, start: [0, 0], dir: 'right', goal: [n, 0]}",
+          "ans": "k == 2 ? [{do: 'repeat', times: n, body: [{do: 'move'}, {do: 'right'}, {do: 'move'}, {do: 'left'}]}] : k == 1 ? [{do: 'until', cond: 'at_goal', body: [{do: 'move'}]}] : [{do: 'repeat', times: n, body: [{do: 'move'}]}]",
+          "s": "k == 2 ? [{do: 'repeat', times: n, body: [{do: 'move'}, {do: 'right'}, {do: 'move'}, {do: 'right'}]}] : k == 1 ? [{do: 'until', cond: 'wall_ahead', body: [{do: 'move'}]}] : [{do: 'repeat', times: n + 1, body: [{do: 'move'}]}]"
+        },
+        "bands": {
+          "1": {
+            "k": 0
+          },
+          "3": {
+            "k": 2,
+            "n": {
+              "int": [
+                2,
+                4
+              ]
+            }
+          }
+        },
+        "rep": "grid",
+        "prompt": "Fix it so the robot gets to the flag.",
+        "widget": {
+          "type": "code-build",
+          "palette": "{k == 2 ? [{do: 'repeat', times: 2, body: []}, {do: 'move', steps: 1}, {do: 'left'}, {do: 'right'}] : [{do: 'until', cond: 'at_goal', body: []}, {do: 'repeat', times: 2, body: []}, {do: 'move', steps: 1}]}",
+          "start": "{s}",
+          "world": "{w}"
+        },
+        "answer": "ans",
+        "answerText": "{k == 2 ? 'turn left at the end of the loop' : k == 1 ? 'repeat until at goal' : 'repeat ' + n + ' times'}",
+        "explain": "{k == 2 ? 'The last turn should be left, so the robot faces along again.' : k == 1 ? 'The loop should stop at the goal, not at the wall.' : 'The flag is ' + n + ' squares away, so repeat ' + n + ' times.'}",
+        "band3Trap": {
+          "reason": "a wrong turn inside the loop",
+          "when": "k == 2"
+        }
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "code-blocks",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "It should stop at the flag, not the wall. Which block is wrong?",
+            "widget": {
+              "type": "code-read",
+              "code": [
+                {
+                  "do": "until",
+                  "cond": "wall_ahead",
+                  "body": [
+                    {
+                      "do": "move",
+                      "steps": 1
+                    }
+                  ]
+                }
+              ],
+              "tap": "block"
+            },
+            "answer": "0",
+            "explain": "It should say repeat until at goal.",
+            "answerText": "repeat until wall ahead"
+          },
+          {
+            "band": 1,
+            "prompt": "It should say Hop 10 times. Which block is wrong?",
+            "widget": {
+              "type": "code-read",
+              "code": [
+                {
+                  "do": "repeat",
+                  "times": 5,
+                  "body": [
+                    {
+                      "do": "repeat",
+                      "times": 3,
+                      "body": [
+                        {
+                          "do": "say",
+                          "text": "Hop"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "tap": "block"
+            },
+            "answer": "0.0",
+            "explain": "5 × 2 = 10, so the inside loop should be 2 times.",
+            "answerText": "repeat 3 times"
+          },
+          {
+            "band": 2,
+            "prompt": "This loop never ends. Why?",
+            "options": [
+              "nothing in it moves the robot",
+              "the flag is too close",
+              "it has too many blocks"
+            ],
+            "answer": "nothing in it moves the robot",
+            "explain": "Turning alone never reaches the flag.",
+            "show": {
+              "kind": "code",
+              "code": [
+                {
+                  "do": "until",
+                  "cond": "at_goal",
+                  "body": [
+                    {
+                      "do": "left"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "band": 2,
+            "prompt": "It should beep 6 times, then say Done once. Which block is in the wrong place?",
+            "widget": {
+              "type": "code-read",
+              "code": [
+                {
+                  "do": "repeat",
+                  "times": 6,
+                  "body": [
+                    {
+                      "do": "act",
+                      "text": "beep"
+                    },
+                    {
+                      "do": "say",
+                      "text": "Done"
+                    }
+                  ]
+                }
+              ],
+              "tap": "block"
+            },
+            "answer": "0.1",
+            "explain": "Say Done must come after the loop, not in it.",
+            "answerText": "say Done"
+          },
+          {
+            "band": 3,
+            "prompt": "It should draw a row of 3 squares. Which block is wrong?",
+            "widget": {
+              "type": "code-read",
+              "code": [
+                {
+                  "do": "repeat",
+                  "times": 3,
+                  "body": [
+                    {
+                      "do": "repeat",
+                      "times": 3,
+                      "body": [
+                        {
+                          "do": "move",
+                          "steps": 1
+                        },
+                        {
+                          "do": "left"
+                        }
+                      ]
+                    },
+                    {
+                      "do": "move",
+                      "steps": 1
+                    }
+                  ]
+                }
+              ],
+              "tap": "block"
+            },
+            "answer": "0.0",
+            "explain": "A square has 4 sides, so the inside loop is 4 times.",
+            "answerText": "the inside repeat 3 times"
+          },
+          {
+            "band": 3,
+            "prompt": "It should say Hello once, then Tick 4 times. It says Hello 4 times. What do you do?",
+            "options": [
+              "move say Hello above the loop",
+              "change 4 to 1",
+              "add another loop"
+            ],
+            "answer": "move say Hello above the loop",
+            "explain": "Above the loop, it runs just once.",
+            "show": {
+              "kind": "code",
+              "code": [
+                {
+                  "do": "repeat",
+                  "times": 4,
+                  "body": [
+                    {
+                      "do": "say",
+                      "text": "Hello"
+                    },
+                    {
+                      "do": "say",
+                      "text": "Tick"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": []
+}

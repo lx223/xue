@@ -32,3 +32,56 @@ Ids for computing packs. The rules and format are in `misconceptions.md`. An id 
 | `shares_private_info` | Shares private information (full name, address, school, phone number) with people online |
 | `keeps_secret_or_replies` | Deals with a worrying message alone: replies, hides it or keeps it secret |
 | `screen_hides_feelings` | Thinks words on a screen do not hurt a real person |
+
+## Y2
+
+| id | meaning |
+|---|---|
+| `order_never_matters` | Thinks the steps of an algorithm can go in any order |
+| `picks_similar_program` | Matches an algorithm to a program with the right blocks but in the wrong order or with the wrong numbers |
+| `event_not_needed` | Thinks a program starts by itself, without an event |
+| `stars_missed` | Goes straight to the flag and leaves a star behind |
+| `only_one_right_program` | Thinks only one program can do a job |
+| `picture_counted_as_one` | Counts each picture as 1 even when the key says it stands for more |
+| `data_answers_anything` | Thinks a chart can answer questions it has no data about |
+| `changes_words_not_look` | Mixes up changing how text looks with changing what it says |
+| `crop_is_shrink` | Thinks cropping makes the whole picture smaller instead of cutting the edges off |
+| `any_name_will_do` | Thinks any file name or folder will do |
+| `password_for_friends` | Thinks it is fine to share a password with a friend |
+| `trusts_profile` | Believes an online person is who their picture or name says |
+| `online_means_true` | Thinks everything on a screen or website is true |
+
+## Y3
+
+| id | meaning |
+|---|---|
+| `loop_runs_once` | Runs the blocks inside a repeat only once |
+| `after_loop_repeated` | Repeats blocks that come after the loop as well as those inside it |
+| `pattern_wrong_length` | Picks a pattern that is too short or too long to repeat exactly |
+| `square_needs_three_turns` | Uses the number of blocks drawn or a guess, not the 4 equal sides, for the repeat number of a square |
+| `input_output_mixed` | Mixes up input (what goes in) and output (what comes out) |
+| `network_is_wifi` | Thinks a network is only wifi, or only the internet |
+| `long_question_search` | Types a whole chatty sentence into a search instead of the key words |
+| `question_not_yes_no` | Uses a question that can't be answered yes or no in a branching database |
+| `question_does_not_split` | Chooses a question with the same answer for everything in the group |
+| `big_jumps_smooth` | Thinks moving things a lot between frames makes animation smooth |
+| `personal_password` | Thinks a password made from personal facts or a common word is strong |
+| `delete_means_gone` | Thinks deleting a post means nobody has it any more |
+| `ignore_bad_behaviour` | Thinks unkind or upsetting behaviour online should be ignored or answered back |
+
+## Y4
+
+| id | meaning |
+|---|---|
+| `until_is_once` | Thinks 'repeat until' checks once, or does the inside just once |
+| `until_backwards` | Reads 'until' as 'while': thinks the loop runs when the condition is true |
+| `nested_adds` | Adds the two loop numbers instead of multiplying them |
+| `nested_outer_ignored` | Runs the inner loop only once and ignores the outer loop |
+| `web_is_internet` | Thinks the internet and the World Wide Web are the same thing |
+| `first_result_best` | Trusts the first result, or anything that looks professional |
+| `advert_is_result` | Does not notice that a result or link is an advert |
+| `sensor_needs_person` | Thinks someone must be there to take each reading |
+| `photo_is_proof` | Thinks a photo always shows what really happened |
+| `free_to_take` | Thinks anything online is free to use |
+| `footprint_only_posts` | Thinks a digital footprint is only what you post yourself |
+| `bullying_is_teasing` | Thinks repeated unkindness online is only joking, or the target should put up with it |

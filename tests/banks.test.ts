@@ -5,6 +5,7 @@ import { ICON_NAMES } from "../src/core/content/icon-names";
 import { VISUAL_SCHEMA, widgetProblems } from "../src/core/content/schemas";
 import type { ContentPack, WidgetSpec } from "../src/core/content/types";
 import { grade } from "../src/core/grader/grade";
+import { fill } from "../src/core/buddy/lines";
 import { selectItems } from "../src/core/items/select";
 import { GENERATOR_DEFS } from "../src/core/items/registry";
 import type { Item } from "../src/core/items/types";
@@ -173,5 +174,14 @@ describe("a session asks each question once while it can", () => {
   });
   it("repeats one rather than running short", () => {
     expect(selectItems(pack, 6, makeRng(3), new Set(), { band: 2, canRender })).toHaveLength(6);
+  });
+});
+
+describe("Pip's lines", () => {
+  it("end once, whatever the answer ends with", () => {
+    expect(fill("Yes! {answer}!", { answer: "4 tens" })).toBe("Yes! 4 tens!");
+    expect(fill("Yes! {answer}!", { answer: "He jumped." })).toBe("Yes! He jumped!");
+    expect(fill("Try: {answer}.", { answer: "What is a beak?" })).toBe("Try: What is a beak?");
+    expect(fill("{name} said {answer}", { answer: "Drip..." })).toBe("{name} said Drip...");
   });
 });

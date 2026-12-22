@@ -17,6 +17,9 @@ export function levelForUnit(unitId: string | undefined): WidgetLevel {
   return m && Number(m[1]) >= 7 ? "secondary" : "primary";
 }
 
+/** Children learning to read see letters drawn the way they are taught to write them (widgets.css). */
+export const letterClass = (unitId: string | undefined) => (/^EN\.(R|Y1|Y2)\./.test(unitId ?? "") ? "clear-letters" : "");
+
 export function Widget({
   spec,
   onAnswer,

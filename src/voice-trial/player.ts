@@ -1,5 +1,6 @@
 // Plays speech while it is still being made, and times it.
 import type { PhononTTS } from "phonon-tts";
+import { spoken } from "./spoken";
 
 export interface Timing {
   /** From the tap to the first sound being ready. */
@@ -45,7 +46,7 @@ export async function say(tts: PhononTTS, text: string, voice: string, { silent 
   let samples = 0;
   let playAt = 0;
   let lastEnds: Promise<void> = Promise.resolve();
-  for await (const pcm of tts.stream(text, { voice, signal: abort.signal })) {
+  for await (const pcm of tts.stream(spoken(text), { voice, signal: abort.signal })) {
     first ||= performance.now() - start;
     samples += pcm.length;
     if (silent || !ctx || abort.signal.aborted) continue;

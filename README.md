@@ -31,7 +31,7 @@ npm run content:coverage -- --year Y3   # which knowledge points of a year have 
   - testing tools that jump the clock forward so re-checks come due
 - `?mute=1` turns speech off.
 - `voice-trial.html` lets a grown-up try a more natural voice (Phonon, about 70 MB) on their own device, and time it. Pip doesn't use it yet. The code is in `src/voice-trial/`, and nothing in the app links to it.
-- `?storyboard=<kp id>[,<kp id>…]` shows a pack's episode and re-teach beats as stills, with Pip's lines and the your-turn widgets. It is meant for reviewers, and is also linked from Grown-ups → Content.
+- `?storyboard=<kp id>[,<kp id>…]` shows a pack's episode and re-teach beats as stills, with Pip's lines and the your-turn widgets, then its questions with their answers. It is meant for reviewers, and is also linked from Grown-ups → Content.
 
 ## Architecture
 
@@ -157,6 +157,7 @@ In the app (and in `npm test`) a pack with problems is dropped and reported in G
   - `CodeRun { code, world?, inputs? }` runs a block program one block at a time. Block programs are data that really runs (`src/core/code`): see `AUTHORING.md` §16.
   - To add a scene, add a file to `src/scenes/library/` that exports `scenes = [defineScene({ name, params, component })]`.
   - `Animate { w, h, elements }` draws a diagram whose parts appear, slide, circle or jiggle.
+- **Letters:** English lessons up to Year 2 are set in [Andika](https://software.sil.org/andika/) (SIL Open Font License, `public/licenses/andika-OFL.txt`), whose letters look the way children are taught to write them.
 - **Icons:** `{ "kind": "icon", "icon": "hedgehog" }` draws a flat picture from `public/icons`, copied from Microsoft's [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT, `public/icons/LICENSE`).
 - **Widgets** are keyed by the SPEC interaction vocabulary, and every SPEC interaction is built (41). Try them all at `?gallery` or in Grown-ups → Widgets. Params, answer shapes and limits: `research/platform/CHANGES.md` → "Widgets". Unknown `other:` types show a placeholder, and items that need it are skipped. Year 7+ items get the calmer "secondary" styling. To add a widget:
   1. Add its schema and default answer check to `MORE_WIDGET_SPECS` in `src/core/content/widget-specs.ts`.
