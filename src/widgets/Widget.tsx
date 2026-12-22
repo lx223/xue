@@ -3,6 +3,7 @@
 // "secondary" = calmer, denser styling for Year 7+ (targets stay ≥ 44px).
 import type { Answer, LegacyWidgetSpec, WidgetSpec } from "../core/content/types";
 import { normaliseWidget } from "../core/content/schemas";
+import { AutoRead } from "../visuals/auto-read";
 import { SpeakTiles } from "./CardFace";
 import { Placeholder } from "./Placeholder";
 import { WIDGETS } from "./registry";
@@ -32,7 +33,9 @@ export function Widget({
   return (
     <div className="wroot" data-level={level} data-widget={s.type}>
       <SpeakTiles.Provider value={level === "primary"}>
-        {def ? <def.Component spec={s} onAnswer={onAnswer} onSkip={onSkip} /> : <Placeholder spec={s} onAnswer={onAnswer} onSkip={onSkip} />}
+        <AutoRead.Provider value={true}>
+          {def ? <def.Component spec={s} onAnswer={onAnswer} onSkip={onSkip} /> : <Placeholder spec={s} onAnswer={onAnswer} onSkip={onSkip} />}
+        </AutoRead.Provider>
       </SpeakTiles.Provider>
     </div>
   );

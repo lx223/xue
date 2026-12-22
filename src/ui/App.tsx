@@ -59,11 +59,14 @@ function Screens() {
   const lessons = lessonsKey(profile);
 
   // Curriculum + packs load behind the setup and home screens; load again when the child's year or subjects change.
-  const failed = (e: unknown) => {
-    console.error("Could not load lessons", e);
-    setLoadFailed(true);
-    reportProblem("lessons_not_loaded");
-  };
+  // Reloading or closing the page also fails its downloads, and Safari says so just before the page goes. Nothing is wrong
+  // then, so wait a moment: if the page is going, this never runs.
+  const failed = (e: unknown) =>
+    void setTimeout(() => {
+      console.error("Could not load lessons", e);
+      setLoadFailed(true);
+      reportProblem("lessons_not_loaded");
+    }, 500);
   useEffect(() => {
     let live = true;
     setLoadFailed(false);

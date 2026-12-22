@@ -97,6 +97,7 @@ export function* runSession(d: SessionDeps): Generator<Step, SessionSummary, Ste
     plan = { reviews: plan.reviews.filter((r) => r.unit !== chosen), main: chosenCandidate(chosen, planFrom.get(chosen)), options: [] };
   }
 
+  const asked = new Set<string>();
   // The planner only offers units with packs, so a missing pack here means a picker bug: skip, don't crash.
   const ctxFor = (unit: UnitId): StageContext | undefined => {
     const pack = d.packs[unit];
@@ -104,7 +105,7 @@ export function* runSession(d: SessionDeps): Generator<Step, SessionSummary, Ste
     const u = getUnit(d.curriculum, unit);
     // A chosen lesson is always taught: a poor warm-up doesn't send the child back to something else.
     const prereqsTaught = unit === d.chosen ? [] : effectivePrereqs(d.curriculum, u, teachable);
-    return { unit: u, pack, child: d.child, rng: d.rng, lines: d.lines, log, canRender: d.canRender, prereqsTaught };
+    return { unit: u, pack, child: d.child, rng: d.rng, lines: d.lines, log, canRender: d.canRender, asked, prereqsTaught };
   };
 
   const reviewed = yield* runMixedReview(plan.reviews.map((r) => ctxFor(r.unit)).filter((ctx) => ctx !== undefined));

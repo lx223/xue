@@ -33,10 +33,10 @@ export function ScreenView({ v }: { v: Extract<Visual, { kind: "screen" }> }) {
   const app = v.app ?? "web";
   return (
     <div className={`visual v-screen v-screen-${app}`} role="group" aria-label={`a pretend ${{ web: "web page", chat: "chat", popup: "message box", plain: "screen" }[app]}${v.title ? `: ${v.title}` : ""}`}>
-      {(app === "web" || v.title) && (
+      {(app === "web" || app === "popup" || v.title) && (
         <div className="v-screen-bar">
           <i aria-hidden />
-          {app === "web" && v.address ? <span className="v-screen-address">{v.address}</span> : <span>{v.title}</span>}
+          {app === "web" && v.address ? <span className="v-screen-address">{v.address}</span> : <span>{v.title ?? "Message"}</span>}
         </div>
       )}
       <div className="v-screen-body">

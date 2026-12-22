@@ -200,7 +200,10 @@ export type MoreVisual =
   | { kind: "carroll"; cols: [string, string]; rows: [string, string]; cells: (string | number)[][][] }
   | ({ kind: "grid" } & GridSpec)
   | { kind: "shape"; shape: ShapeName; label?: string; rotate?: number; tone?: "a" | "b" | "c" | "none"; marks?: boolean }
-  | { kind: "passage"; text: string; title?: string }
+  /** `read` (inside a widget): Pip reads it aloud after the question, showing which sentence he is on, and again on a tap. */
+  | { kind: "passage"; text: string; title?: string; read?: boolean }
+  /** Words with parts picked out: "un[happy]" colours happy; "<The dog> [ran]" uses two colours. "/" starts a new line. */
+  | { kind: "marked"; text: string; label?: string }
   | { kind: "diagram"; w: number; h: number; elements: DiagramElement[]; label?: string }
   | ({ kind: "figure" } & FigureSpec)
   | { kind: "tree"; branches: TreeBranch[]; outcomes?: (string | null)[] }
@@ -209,7 +212,7 @@ export type MoreVisual =
   | { kind: "picture"; src: string; alt: string }
   /** One flat picture from public/icons (see icon-names.ts). `label` is written under it; `alt` is its accessible name. */
   | { kind: "icon"; icon: IconName; label?: string; alt?: string }
-  | { kind: "audio"; say: string; label?: string }
+  | { kind: "audio"; say: string; label?: string; auto?: boolean } // auto (inside a widget): also said once, after the question
   | { kind: "row"; items: Visual[] } // several visuals side by side
   // ---- Round 7: early-years pictures (src/visuals/pictures.tsx, early.tsx) ----
   /** Counted pictures: one kind (`pic` + `count`) or several `sets`, laid out; `crossed` = the last n crossed out. Or a `sequence` (patterns; null = "?"). */
