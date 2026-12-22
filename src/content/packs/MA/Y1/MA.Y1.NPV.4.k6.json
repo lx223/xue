@@ -1,0 +1,366 @@
+{
+  "unit": "MA.Y1.NPV.4.k6",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y1 batch B",
+  "sources": [
+    "NC Y1 maths statutory text (OGL): identify and represent numbers using objects and pictorial representations including the number line, and use the language of: equal to, more than, less than (fewer), most, least",
+    "KP description MA.Y1.NPV.4.k6"
+  ],
+  "meta": {
+    "title": "Numbers on a line to 30"
+  },
+  "intro": "Today: we find numbers on a number line up to 30.",
+  "win": "You can find numbers on a number line, {name}!",
+  "parentTip": "chalk a line of 30 steps on the ground, with 10, 20 and 30 marked. Call a number and stand on it.",
+  "episode": {
+    "id": "npv4-k6-main",
+    "title": "Find it on the line",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 17
+          },
+          "caption": "17"
+        },
+        "seconds": 5,
+        "say": "I've got 17 {items}. Where is 17 on a number line?"
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 30,
+          "start": 10,
+          "jumps": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "labelEvery": 10
+        },
+        "seconds": 7,
+        "say": "Start at the 10. Count on 7 marks: 11, 12, 13, 14, 15, 16, 17."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 30,
+            "labelEvery": 10,
+            "marks": [
+              15
+            ]
+          },
+          "caption": "15 is halfway"
+        },
+        "seconds": 5,
+        "say": "15 is halfway between 10 and 20."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 30,
+            "labelEvery": 10,
+            "arrow": 23
+          }
+        },
+        "seconds": 6,
+        "say": "I see 3 marks after a ten. So the arrow is on 13! Right, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-line-read",
+            "line": {
+              "min": 0,
+              "max": 30,
+              "step": 1,
+              "labelEvery": 10,
+              "arrow": 23
+            }
+          },
+          "answer": 23,
+          "diagnose": [
+            {
+              "response": 13,
+              "key": "wrong_ten"
+            }
+          ],
+          "react": {
+            "correct": "Yes! The arrow is 3 marks after 20, so it's 23.",
+            "wrong_ten": "That's what I did! But the ten before the arrow is 20, not 10. So it's 23.",
+            "other": "Find the ten before the arrow: 20. Count on 3: 21, 22, 23."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 30,
+            "labelEvery": 10
+          }
+        },
+        "seconds": 5,
+        "say": "Your turn. Put 28 on the line.",
+        "yourTurn": {
+          "widget": {
+            "type": "number-line-place",
+            "min": 0,
+            "max": 30,
+            "step": 1,
+            "labelEvery": 10
+          },
+          "answer": 28,
+          "react": {
+            "correct": "Yes! 28 is 2 marks before 30.",
+            "other": "28 is 2 marks before 30. Count back: 29, 28."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv4-k6-reteach",
+    "title": "Tens on ten frames",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 23,
+            "frames": 3
+          },
+          "caption": "20 and 3 more"
+        },
+        "seconds": 5,
+        "say": "2 full frames make 20. 3 more make 23."
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 30,
+          "start": 20,
+          "jumps": [
+            1,
+            1,
+            1
+          ],
+          "labelEvery": 10
+        },
+        "seconds": 6,
+        "say": "Find 20 on the line. Count on 3 marks: 21, 22, 23."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              1,
+              29
+            ],
+            "not": [
+              10,
+              20
+            ]
+          },
+          "le": 10
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                1,
+                19
+              ],
+              "not": [
+                10
+              ]
+            },
+            "le": 5
+          },
+          "3": {
+            "n": {
+              "int": [
+                21,
+                29
+              ]
+            }
+          }
+        },
+        "rep": "number-line",
+        "prompt": "What number is the arrow pointing to?",
+        "widget": {
+          "type": "number-line-read",
+          "line": {
+            "min": 0,
+            "max": 30,
+            "step": 1,
+            "labelEvery": "{le}",
+            "arrow": "{n}"
+          },
+          "maxDigits": 2
+        },
+        "answer": "n",
+        "explain": "{ones(n) <= 5 ? 'Count on ' + ones(n) + ' from ' + 10 * tens(n) : 'Count back ' + (10 - ones(n)) + ' from ' + (10 * tens(n) + 10)}: the arrow is on {n}.",
+        "misconceptions": [
+          {
+            "id": "wrong_ten",
+            "when": "(n > 10 && response == n - 10) || (n < 10 && response == n + 10)",
+            "example": "n > 10 ? n - 10 : n + 10"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              1,
+              29
+            ],
+            "not": [
+              10,
+              20
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                1,
+                19
+              ],
+              "not": [
+                10
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "choose": [
+                14,
+                15,
+                16,
+                24,
+                25,
+                26
+              ]
+            }
+          }
+        },
+        "rep": "number-line",
+        "prompt": "Where does {n} go? Tap the line.",
+        "widget": {
+          "type": "number-line-place",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "labelEvery": 10
+        },
+        "answer": "n",
+        "explain": "{ones(n) <= 5 ? 'Count on ' + ones(n) + ' from ' + 10 * tens(n) : 'Count back ' + (10 - ones(n)) + ' from ' + (10 * tens(n) + 10)}. That's where {n} goes.",
+        "misconceptions": [
+          {
+            "id": "wrong_ten",
+            "when": "(n > 10 && response == n - 10) || (n < 10 && response == n + 10)",
+            "example": "n > 10 ? n - 10 : n + 10"
+          }
+        ],
+        "band3Trap": "numbers near the middle (14, 15, 16), furthest from a labelled ten, so the most marks to count"
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              1,
+              29
+            ],
+            "not": [
+              10,
+              20
+            ]
+          },
+          "fr": "n > 20 ? 3 : (n > 10 ? 2 : 1)"
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                1,
+                19
+              ],
+              "not": [
+                10
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "int": [
+                21,
+                29
+              ]
+            }
+          }
+        },
+        "rep": "ten-frame",
+        "prompt": "Count the counters. Put that number on the line.",
+        "widget": {
+          "type": "number-line-place",
+          "show": {
+            "kind": "ten_frame",
+            "filled": "{n}",
+            "frames": "{fr}"
+          },
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "labelEvery": 10
+        },
+        "answer": "n",
+        "explain": "{n == 1 ? 'There is 1 counter' : 'There are ' + n + ' counters'}. So {n} goes {plural(ones(n), 'mark')} after {10 * tens(n)}.",
+        "misconceptions": [
+          {
+            "id": "wrong_ten",
+            "when": "(n > 10 && response == n - 10) || (n < 10 && response == n + 10)",
+            "example": "n > 10 ? n - 10 : n + 10"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "wrong_ten",
+      "description": "Counts the ones correctly but from the wrong ten (reads an arrow 3 marks after 20 as 13)",
+      "reaction": "Look at the labelled number just before it. It's {answer}.",
+      "hint": "Which labelled number is just before it on the line?"
+    }
+  ]
+}

@@ -1,0 +1,597 @@
+{
+  "unit": "MA.Y3.NPV.4.k8",
+  "version": "0.3.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b01",
+  "sources": [
+    "NC Y3 maths statutory text (OGL): identify, represent and estimate numbers using different representations",
+    "KP description MA.Y3.NPV.4.k8"
+  ],
+  "meta": {
+    "title": "Which ten is nearest?"
+  },
+  "intro": "Today: find which ten a number is nearest to, using a number line.",
+  "win": "You can find the nearest ten, even for numbers ending in 5, {name}!",
+  "parentTip": "look at prices or page numbers and ask: which ten is it nearest? 37 is nearer 40 than 30. What about 35? We agree to go up: 40.",
+  "episode": {
+    "id": "npv4-k8-main",
+    "title": "Nearer this ten or that one?",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 37,
+            "shape": "dot"
+          }
+        },
+        "seconds": 5,
+        "say": "There are 37 {items} here. Is that nearer to 30 or to 40?"
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 30,
+            "max": 40,
+            "labelEvery": 10,
+            "arrow": 37
+          },
+          "caption": "37 is nearer 40"
+        },
+        "seconds": 7,
+        "say": "On the line, 37 is 7 steps from 30 but only 3 steps from 40. So it is nearest to 40."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 30,
+            "max": 40,
+            "labelEvery": 10,
+            "arrow": 35
+          },
+          "caption": "35 → 40"
+        },
+        "seconds": 7,
+        "say": "35 is exactly halfway. When a number ends in 5, we agree to go up to the next ten: 40."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 60,
+            "max": 70,
+            "labelEvery": 10,
+            "arrow": 64
+          }
+        },
+        "seconds": 5,
+        "say": "64. I always go up to the next ten, so 64 is nearest to 70! Which ten is 64 really nearest to?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "number_line",
+              "min": 60,
+              "max": 70,
+              "labelEvery": 10,
+              "arrow": 64
+            },
+            "options": [
+              {
+                "label": "60",
+                "value": "60"
+              },
+              {
+                "label": "70",
+                "value": "70"
+              },
+              {
+                "label": "80",
+                "value": "80"
+              }
+            ]
+          },
+          "answer": "60",
+          "diagnose": [
+            {
+              "response": "70",
+              "key": "next_ten_up"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 64 is 4 steps from 60 and 6 steps from 70. 60 is nearer.",
+            "next_ten_up": "That's what I did! But 64 is only 4 steps from 60 and 6 from 70. So it's 60.",
+            "other": "Count the steps: 64 is 4 from 60 and 6 from 70. The nearest ten is 60."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "85: nearest ten?"
+        },
+        "seconds": 4,
+        "say": "Your turn. Which ten is 85 nearest to?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "number",
+              "n": 85
+            },
+            "options": [
+              {
+                "label": "80",
+                "value": "80"
+              },
+              {
+                "label": "90",
+                "value": "90"
+              },
+              {
+                "label": "100",
+                "value": "100"
+              }
+            ]
+          },
+          "answer": "90",
+          "diagnose": [
+            {
+              "response": "80",
+              "key": "half_rounded_down"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 85 is exactly halfway, so we go up to 90.",
+            "half_rounded_down": "85 is exactly halfway between 80 and 90. When it ends in 5, we go up: 90.",
+            "other": "85 sits halfway between 80 and 90. Halfway goes up: 90."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv4-k8-reteach",
+    "title": "Fill a ten frame",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 27,
+            "frames": 3
+          },
+          "caption": "27"
+        },
+        "seconds": 6,
+        "say": "27 fills 2 frames and 7 of the next. Only 3 more would make 30, so 27 is nearest to 30."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 22,
+            "frames": 3
+          },
+          "caption": "22"
+        },
+        "seconds": 6,
+        "say": "22 is just 2 past 20, and 8 short of 30. So 22 is nearest to 20."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "side": {
+            "choose": [
+              "down",
+              "up"
+            ]
+          },
+          "big": {
+            "choose": [
+              0,
+              0,
+              1
+            ]
+          },
+          "T": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "H": {
+            "int": [
+              1,
+              8
+            ]
+          },
+          "od": {
+            "int": [
+              1,
+              4
+            ]
+          },
+          "ou": {
+            "int": [
+              5,
+              9
+            ]
+          },
+          "o": "side == 'down' ? od : ou",
+          "base": "big == 1 ? 100 * H + 10 * T : 10 * T",
+          "n": "base + o",
+          "lo": "base",
+          "hi": "base + 10",
+          "right": "side == 'down' ? lo : hi",
+          "k": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "opts": "k == 0 ? [lo, hi, hi + 10] : (k == 1 ? [lo - 10, lo, hi] : [lo - 20, lo - 10, lo, hi])"
+        },
+        "bands": {
+          "1": {
+            "big": {
+              "choose": [
+                0
+              ]
+            },
+            "od": {
+              "int": [
+                1,
+                3
+              ]
+            },
+            "ou": {
+              "int": [
+                7,
+                9
+              ]
+            }
+          },
+          "3": {
+            "big": {
+              "choose": [
+                0,
+                1
+              ]
+            },
+            "T": {
+              "choose": [
+                0,
+                9,
+                9
+              ]
+            },
+            "od": {
+              "choose": [
+                4
+              ]
+            },
+            "ou": {
+              "choose": [
+                5,
+                5,
+                6
+              ]
+            }
+          }
+        },
+        "where": [
+          "lo - 10 * k > 0"
+        ],
+        "rep": "number-line",
+        "prompt": "Which ten is {n} nearest to?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "number_line",
+            "min": "{lo}",
+            "max": "{hi}",
+            "labelEvery": 10,
+            "arrow": "{n}"
+          },
+          "options": "{opts}"
+        },
+        "shuffle": false,
+        "answer": "str(right)",
+        "explain": "{o == 5 ? n + ' is exactly halfway between ' + lo + ' and ' + hi + ', so we go up to ' + hi : n + ' is ' + plural(o, 'step') + ' from ' + lo + ' and ' + plural(10 - o, 'step') + ' from ' + hi + ', so it is nearest to ' + right}.",
+        "misconceptions": [
+          {
+            "id": "half_rounded_down",
+            "when": "o == 5 && response == str(lo)",
+            "example": "o == 5 ? str(lo) : str(right)"
+          },
+          {
+            "id": "rounded_down_tens_digit",
+            "when": "o > 5 && response == str(lo)",
+            "example": "o > 5 ? str(lo) : str(right)"
+          },
+          {
+            "id": "next_ten_up",
+            "when": "side == 'down' && response == str(hi)",
+            "example": "side == 'down' ? str(hi) : str(right)"
+          }
+        ],
+        "band3Trap": {
+          "reason": "4, 5 and 6 in the ones, next to halfway, and tens of 0 or 9 so the answer crosses a hundred (95 → 100, 304 → 300)",
+          "when": "(T == 0 || T == 9) && o >= 4 && o <= 6",
+          "rules": [
+            "half_rounded_down",
+            "next_ten_up"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "side": {
+            "choose": [
+              "down",
+              "up"
+            ]
+          },
+          "H": {
+            "int": [
+              1,
+              8
+            ]
+          },
+          "T": {
+            "int": [
+              1,
+              8
+            ]
+          },
+          "od": {
+            "int": [
+              1,
+              4
+            ]
+          },
+          "ou": {
+            "int": [
+              5,
+              9
+            ]
+          },
+          "o": "side == 'down' ? od : ou",
+          "n": "100 * H + 10 * T + o",
+          "lo": "100 * H + 10 * T",
+          "hi": "lo + 10",
+          "right": "side == 'down' ? lo : hi"
+        },
+        "bands": {
+          "1": {
+            "od": {
+              "int": [
+                1,
+                3
+              ]
+            },
+            "ou": {
+              "int": [
+                7,
+                9
+              ]
+            }
+          },
+          "3": {
+            "T": {
+              "choose": [
+                0,
+                9,
+                9
+              ]
+            },
+            "od": {
+              "choose": [
+                3,
+                4
+              ]
+            },
+            "ou": {
+              "choose": [
+                5,
+                5,
+                6
+              ]
+            }
+          }
+        },
+        "rep": "number-line",
+        "prompt": "Mark the ten nearest to {n}.",
+        "say": "Find {n} in your head. Then put the arrow on the ten it is nearest to.",
+        "widget": {
+          "type": "number-line-place",
+          "show": {
+            "kind": "none"
+          },
+          "min": "{100 * H}",
+          "max": "{100 * H + 100}",
+          "step": 10,
+          "labelEvery": 50
+        },
+        "answer": "right",
+        "explain": "{o == 5 ? n + ' is halfway between ' + lo + ' and ' + hi + ', so we go up: ' + hi : n + ' is between ' + lo + ' and ' + hi + ', nearer ' + right}.",
+        "misconceptions": [
+          {
+            "id": "half_rounded_down",
+            "when": "o == 5 && response == lo",
+            "example": "o == 5 ? lo : right"
+          },
+          {
+            "id": "next_ten_up",
+            "when": "side == 'down' && response == hi",
+            "example": "side == 'down' ? hi : right"
+          }
+        ],
+        "band3Trap": {
+          "reason": "ones of 3 to 6, close to halfway, and tens of 0 or 9 (304, 396)",
+          "when": "(T == 0 || T == 9) && o >= 3 && o <= 6",
+          "rules": [
+            "half_rounded_down",
+            "next_ten_up"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "side": {
+            "choose": [
+              "down",
+              "up"
+            ]
+          },
+          "T": {
+            "int": [
+              2,
+              8
+            ]
+          },
+          "od": {
+            "int": [
+              1,
+              4
+            ]
+          },
+          "ou": {
+            "int": [
+              5,
+              9
+            ]
+          },
+          "o": "side == 'down' ? od : ou",
+          "n": "10 * T + o",
+          "lo": "10 * T",
+          "hi": "lo + 10",
+          "right": "side == 'down' ? lo : hi",
+          "k": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "opts": "k == 0 ? [lo, hi, hi + 10] : (k == 1 ? [lo - 10, lo, hi] : [lo - 20, lo - 10, lo, hi])"
+        },
+        "bands": {
+          "1": {
+            "T": {
+              "int": [
+                2,
+                4
+              ]
+            },
+            "od": {
+              "int": [
+                1,
+                2
+              ]
+            },
+            "ou": {
+              "int": [
+                8,
+                9
+              ]
+            }
+          },
+          "3": {
+            "od": {
+              "choose": [
+                4
+              ]
+            },
+            "ou": {
+              "choose": [
+                5,
+                6
+              ]
+            }
+          }
+        },
+        "rep": "objects",
+        "prompt": "There are {n} dots. Which ten is nearest?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "objects",
+            "count": "{n}",
+            "shape": "dot"
+          },
+          "options": "{opts}"
+        },
+        "shuffle": false,
+        "answer": "str(right)",
+        "explain": "{o == 5 ? n + ' is halfway between ' + lo + ' and ' + hi + ', so we go up to ' + hi : n + ' is ' + o + ' past ' + lo + ', so it is nearest to ' + right}.",
+        "misconceptions": [
+          {
+            "id": "half_rounded_down",
+            "when": "o == 5 && response == str(lo)",
+            "example": "o == 5 ? str(lo) : str(right)"
+          },
+          {
+            "id": "rounded_down_tens_digit",
+            "when": "o > 5 && response == str(lo)",
+            "example": "o > 5 ? str(lo) : str(right)"
+          },
+          {
+            "id": "next_ten_up",
+            "when": "side == 'down' && response == str(hi)",
+            "example": "side == 'down' ? str(hi) : str(right)"
+          }
+        ],
+        "band3Trap": {
+          "reason": "4, 5 or 6 dots past a ten, right next to halfway",
+          "when": "o >= 4 && o <= 6",
+          "rules": [
+            "half_rounded_down",
+            "next_ten_up"
+          ]
+        },
+        "where": [
+          "lo - 10 * k > 0"
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "next_ten_up",
+      "description": "Always goes to the next ten up, even when the ten below is nearer (64 → 70)",
+      "reaction": "Count the steps both ways: the ten below is nearer. It's {answer}.",
+      "hint": "How many steps back to the ten below? How many on to the ten above?"
+    },
+    {
+      "id": "rounded_down_tens_digit",
+      "description": "Keeps the tens digit and drops the ones, even when the next ten is nearer (67 → 60)",
+      "reaction": "The ten above is nearer here. It's {answer}.",
+      "hint": "How many steps on to the next ten? Is that fewer?"
+    },
+    {
+      "id": "half_rounded_down",
+      "description": "Takes a number ending in 5 down to the ten below instead of up (85 → 80)",
+      "reaction": "Halfway numbers go up to the next ten. It's {answer}.",
+      "hint": "Is it exactly halfway? Which way do we agree to go then?"
+    }
+  ]
+}

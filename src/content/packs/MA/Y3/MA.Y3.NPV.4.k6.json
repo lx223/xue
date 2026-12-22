@@ -1,0 +1,416 @@
+{
+  "unit": "MA.Y3.NPV.4.k6",
+  "version": "0.3.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b01",
+  "sources": [
+    "NC Y3 maths statutory text (OGL): identify, represent and estimate numbers using different representations",
+    "KP description MA.Y3.NPV.4.k6"
+  ],
+  "meta": {
+    "title": "Swap a hundred for ten tens"
+  },
+  "intro": "Today: exchange hundreds, tens and ones, and see the number stay the same.",
+  "win": "You can swap hundreds for tens and tens for ones, and keep the number the same, {name}!",
+  "parentTip": "make £3 and 20p with three £1 coins and two 10p coins. Swap one £1 coin for ten 10p coins. How many 10p coins now? Is it still the same money?",
+  "episode": {
+    "id": "npv4-k6-main",
+    "title": "A hundred is ten tens",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "hundreds": 3,
+            "tens": 2,
+            "ones": 0
+          },
+          "caption": "320"
+        },
+        "seconds": 5,
+        "say": "We have 320 {items}: 3 hundreds and 2 tens."
+      },
+      {
+        "scene": "Regroup",
+        "props": {
+          "hundreds": 3,
+          "tens": 2,
+          "ones": 0,
+          "steps": [
+            {
+              "do": "break-hundred"
+            }
+          ],
+          "caption": "blocks"
+        },
+        "seconds": 7,
+        "say": "Exchange one hundred for ten tens. Now 2 hundreds and 12 tens. It is still 320."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "320 = 32 tens",
+          "sub": "each hundred is ten tens"
+        },
+        "seconds": 6,
+        "say": "Each hundred is ten tens. 3 hundreds is 30 tens, and 2 more tens make 32 tens."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "hundreds": 3,
+            "tens": 14,
+            "ones": 2
+          }
+        },
+        "seconds": 6,
+        "say": "3 hundreds, 14 tens and 2 ones. I write 3, then 14, then 2: 3142! What number is it really?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "3 hundreds, 14 tens and 2 ones"
+            },
+            "maxDigits": 4
+          },
+          "answer": 442,
+          "diagnose": [
+            {
+              "response": 3142,
+              "key": "concatenate"
+            },
+            {
+              "response": 342,
+              "key": "no_new_hundred"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 14 tens is 1 hundred and 4 tens. So 4 hundreds, 4 tens, 2 ones: 442.",
+            "concatenate": "That's what I did! But 14 tens has a hundred inside: 10 tens. So it's 4 hundreds: 442.",
+            "no_new_hundred": "Ten of the 14 tens make a new hundred, so there are 4 hundreds: 442.",
+            "other": "14 tens is 1 hundred and 4 tens. Add it to 3 hundreds: 442."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "450 with 3 hundreds"
+        },
+        "seconds": 5,
+        "say": "Your turn. Here is 450. Exchange a hundred so there are only 3 hundreds. Keep it 450.",
+        "yourTurn": {
+          "widget": {
+            "type": "base-10-build",
+            "start": 450,
+            "target": 450,
+            "hundreds": true,
+            "exchange": true,
+            "answer": "blocks"
+          },
+          "answer": 450,
+          "blocks": {
+            "hundreds": 3,
+            "tens": 15,
+            "ones": 0
+          },
+          "react": {
+            "correct": "Yes! The hundred became ten tens: 5 and 10 make 15 tens. 3 hundreds and 15 tens is still 450.",
+            "other": "Break one hundred into ten tens. 3 hundreds and 15 tens make 450."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv4-k6-reteach",
+    "title": "Swap a pound",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "coins",
+            "coins": [
+              100,
+              100,
+              100,
+              10,
+              10
+            ]
+          },
+          "caption": "320p"
+        },
+        "seconds": 6,
+        "say": "Three £1 coins and two 10p coins make 320 pence."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "coins",
+            "coins": [
+              100,
+              100,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10
+            ]
+          },
+          "caption": "still 320p"
+        },
+        "seconds": 7,
+        "say": "A pound is worth ten 10p coins. Swap one: two £1 coins and twelve 10p coins. Still 320 pence."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "h": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "t": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "n": "100 * h + 10 * t",
+          "ans": "10 * h + t"
+        },
+        "bands": {
+          "1": {
+            "h": {
+              "int": [
+                1,
+                3
+              ]
+            }
+          },
+          "3": {
+            "t": {
+              "choose": [
+                0,
+                0,
+                1,
+                9
+              ]
+            }
+          }
+        },
+        "rep": "place-value-chart",
+        "prompt": "How many tens make {n} altogether?",
+        "widget": {
+          "type": "fill-blanks",
+          "show": {
+            "kind": "chart",
+            "hundreds": "{h}",
+            "tens": "{t}",
+            "ones": 0,
+            "digits": true
+          },
+          "text": "{n} = {{0}} tens",
+          "blanks": [
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[ans]",
+        "answerText": "{ans} tens",
+        "explain": "Each hundred is 10 tens, so {plural(h, 'hundred')} {h == 1 ? 'is' : 'are'} {10 * h} tens{t == 0 ? '' : ', and ' + t + ' more make ' + ans}. {n} is {ans} tens.",
+        "misconceptions": [
+          {
+            "id": "gave_tens_digit",
+            "when": "h > 0 && str(response) == str([t])",
+            "example": "[t]",
+            "overlapOk": "copying the tens digit shown on the chart instead of counting all the tens is the error"
+          }
+        ],
+        "band3Trap": {
+          "reason": "no loose tens (400 = 40 tens), or 1 or 9 tens, so the tens digit alone is far from the answer",
+          "when": "t <= 1 || t == 9",
+          "rules": [
+            "gave_tens_digit"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "h": {
+            "int": [
+              1,
+              7
+            ]
+          },
+          "e": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "o": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "tt": "10 + e",
+          "n": "100 * (h + 1) + 10 * e + o"
+        },
+        "bands": {
+          "1": {
+            "e": {
+              "int": [
+                1,
+                5
+              ]
+            }
+          },
+          "3": {
+            "e": {
+              "choose": [
+                0,
+                0,
+                9
+              ]
+            }
+          }
+        },
+        "rep": "base-10",
+        "prompt": "{plural(h, 'hundred')}, {tt} tens and {plural(o, 'one')}. What number is that?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "blocks",
+            "hundreds": "{h}",
+            "tens": "{tt}",
+            "ones": "{o}"
+          },
+          "maxDigits": 4
+        },
+        "answer": "n",
+        "explain": "{tt} tens is 1 hundred and {e == 0 ? 'no tens' : plural(e, 'ten')}. So it's {plural(h + 1, 'hundred')}, {e == 0 ? 'no tens' : plural(e, 'ten')} and {plural(o, 'one')}: {n}.",
+        "misconceptions": [
+          {
+            "id": "no_new_hundred",
+            "when": "response == n - 100",
+            "example": "n - 100"
+          }
+        ],
+        "band3Trap": {
+          "reason": "exactly 10 tens (a whole new hundred and a 0 in the tens) or 19 tens",
+          "when": "e == 0 || e == 9",
+          "rules": [
+            "no_new_hundred"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "h": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "t": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "o": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "n": "100 * h + 10 * t + o"
+        },
+        "bands": {
+          "1": {
+            "h": {
+              "int": [
+                2,
+                4
+              ]
+            },
+            "t": {
+              "int": [
+                1,
+                5
+              ]
+            }
+          },
+          "3": {
+            "t": {
+              "choose": [
+                0,
+                0,
+                9
+              ]
+            }
+          }
+        },
+        "rep": "base-10",
+        "prompt": "Make {n} with {plural(h - 1, 'hundred')} and {t + 10} tens.",
+        "say": "Here is {n}. Exchange blocks so there {h - 1 == 1 ? 'is' : 'are'} {plural(h - 1, 'hundred')} and {t + 10} tens. Keep it {n}.",
+        "widget": {
+          "type": "base-10-build",
+          "start": "{n}",
+          "target": "{n}",
+          "hundreds": true,
+          "exchange": true,
+          "answer": "blocks"
+        },
+        "answer": "{hundreds: h - 1, tens: t + 10, ones: o}",
+        "answerText": "{plural(h - 1, 'hundred')}, {t + 10} tens and {o == 0 ? 'no ones' : plural(o, 'one')}",
+        "explain": "Exchange one hundred for ten tens: {plural(h - 1, 'hundred')}, {t + 10} tens and {o == 0 ? 'no ones' : plural(o, 'one')} still make {n}.",
+        "band3Trap": {
+          "reason": "no tens to start with, so all the tens come from the exchanged hundred, or 9 tens becoming 19",
+          "when": "t == 0 || t == 9"
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "gave_tens_digit",
+      "description": "Gives the tens digit when asked how many tens make the whole number (450 is 45 tens, says 5)",
+      "reaction": "The hundreds are made of tens too: each one is 10 tens. It's {answer}.",
+      "hint": "How many tens are in each hundred? How many hundreds are there?"
+    },
+    {
+      "id": "no_new_hundred",
+      "description": "Doesn't turn ten tens into a new hundred (3 hundreds, 14 tens, 2 ones → 342)",
+      "reaction": "Ten of those tens make a new hundred. It's {answer}.",
+      "hint": "Can you make a hundred from the tens? How many hundreds then?"
+    }
+  ]
+}

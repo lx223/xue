@@ -1,0 +1,338 @@
+{
+  "unit": "MA.Y1.AS.1.k4",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y1 batch B",
+  "sources": [
+    "NC Y1 maths statutory text (OGL): read, write and interpret mathematical statements involving addition (+), subtraction (−) and equals (=) signs",
+    "KP description MA.Y1.AS.1.k4"
+  ],
+  "meta": {
+    "title": "Take away and count"
+  },
+  "intro": "Today: we take some away and count how many are left.",
+  "win": "You can take away and find how many are left, {name}!",
+  "parentTip": "put 10 grapes on a plate. Eat 3, then count how many are left.",
+  "episode": {
+    "id": "as1-k4-main",
+    "title": "Cross them out",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 9
+          },
+          "caption": "9"
+        },
+        "seconds": 5,
+        "say": "I've got 9 {items}. 3 of them roll away."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "pictures",
+            "pic": "counter",
+            "count": 9,
+            "crossed": 3,
+            "layout": "grid"
+          },
+          "caption": "3 crossed out"
+        },
+        "seconds": 6,
+        "say": "Cross out the 3 that rolled away. Count the ones left: 6."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "9 take away 3",
+          "sub": "6 are left"
+        },
+        "seconds": 5,
+        "say": "9 take away 3 leaves 6."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "pictures",
+            "pic": "counter",
+            "count": 10,
+            "crossed": 4,
+            "layout": "grid"
+          }
+        },
+        "seconds": 6,
+        "say": "4 are crossed out. I count the crossed ones: 4 left! Right, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "pictures",
+              "pic": "counter",
+              "count": 10,
+              "crossed": 4,
+              "layout": "grid"
+            }
+          },
+          "answer": 6,
+          "diagnose": [
+            {
+              "response": 4,
+              "key": "counted_taken_away"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Count the ones not crossed out: 6 are left.",
+            "counted_taken_away": "That's what I did! But 4 are taken away. Count the ones left: 6.",
+            "other": "Count the dots with no cross: 6 are left."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "pictures",
+            "pic": "counter",
+            "count": 15,
+            "crossed": 5,
+            "layout": "grid"
+          }
+        },
+        "seconds": 5,
+        "say": "Your turn. How many are left?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "pictures",
+              "pic": "counter",
+              "count": 15,
+              "crossed": 5,
+              "layout": "grid"
+            }
+          },
+          "answer": 10,
+          "react": {
+            "correct": "Yes! 15 take away 5 leaves 10.",
+            "other": "Count the dots with no cross: 10 are left."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as1-k4-reteach",
+    "title": "Count back",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 10,
+          "start": 9,
+          "jumps": [
+            -1,
+            -1,
+            -1
+          ],
+          "labelEvery": 1
+        },
+        "seconds": 6,
+        "say": "Start at 9. Count back 3: 8, 7, 6."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "6 left",
+          "sub": "9 take away 3"
+        },
+        "seconds": 5,
+        "say": "9 take away 3 leaves 6."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              5,
+              20
+            ]
+          },
+          "t": {
+            "int": [
+              1,
+              9
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                3,
+                10
+              ]
+            },
+            "t": {
+              "int": [
+                1,
+                4
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "int": [
+                11,
+                18
+              ]
+            },
+            "t": {
+              "int": [
+                3,
+                9
+              ]
+            }
+          }
+        },
+        "where": [
+          "t < n",
+          "band != 3 || ones(n) < t"
+        ],
+        "rep": "objects",
+        "prompt": "Take away {t}. How many are left?",
+        "say": "There are {n} counters. Take away {t}. How many are left?",
+        "widget": {
+          "type": "place-objects",
+          "zones": [
+            {
+              "kind": "row",
+              "start": "{n}",
+              "capacity": 20
+            }
+          ],
+          "pool": 0
+        },
+        "answer": "n - t",
+        "explain": "{n} take away {t} leaves {n - t}."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              5,
+              20
+            ]
+          },
+          "t": {
+            "int": [
+              1,
+              9
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                3,
+                10
+              ]
+            },
+            "t": {
+              "int": [
+                1,
+                4
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "int": [
+                11,
+                18
+              ]
+            },
+            "t": {
+              "int": [
+                3,
+                9
+              ]
+            }
+          }
+        },
+        "where": [
+          "t < n",
+          "band != 3 || ones(n) < t"
+        ],
+        "rep": "picture",
+        "prompt": "Some are crossed out. How many are left?",
+        "say": "There are {n} dots. {t == 1 ? '1 is' : t + ' are'} crossed out. How many are left?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "pictures",
+            "pic": "counter",
+            "count": "{n}",
+            "crossed": "{t}",
+            "layout": "grid"
+          },
+          "maxDigits": 2
+        },
+        "answer": "n - t",
+        "band3Trap": "the take-away crosses back over 10 (13 take away 6)",
+        "explain": "{n} dots, and {t} crossed out. {n - t == 1 ? '1 is' : (n - t) + ' are'} left.",
+        "misconceptions": [
+          {
+            "id": "counted_taken_away",
+            "when": "t != n - t && abs(n - 2 * t) != 1 && response == t",
+            "example": "t != n - t && abs(n - 2 * t) != 1 ? t : n - t",
+            "overlapOk": "giving the crossed-out count, a number on screen, is the misconception"
+          },
+          {
+            "id": "counted_all",
+            "when": "t >= 2 && response == n",
+            "example": "t >= 2 ? n : n - t",
+            "overlapOk": "giving the whole count, a number on screen, is the misconception"
+          },
+          {
+            "id": "added",
+            "when": "response == n + t",
+            "example": "n + t"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "counted_taken_away",
+      "description": "Gives the number taken away instead of the number left (10 dots, 4 crossed out → 4)",
+      "reaction": "That's how many were taken away. Count the ones left: {answer}.",
+      "hint": "Which ones are still there?"
+    },
+    {
+      "id": "counted_all",
+      "description": "Counts every object, crossed out or not (10 dots, 4 crossed out → 10)",
+      "reaction": "The crossed-out ones are gone. Count only the ones left: {answer}.",
+      "hint": "Did you count the crossed-out ones too?"
+    },
+    {
+      "id": "added",
+      "description": "Adds the crossed-out ones on instead of taking them away (10 dots, 4 crossed out → 14)",
+      "reaction": "Crossed out means taken away. {answer} are left.",
+      "hint": "Are we adding more, or taking some away?"
+    }
+  ]
+}

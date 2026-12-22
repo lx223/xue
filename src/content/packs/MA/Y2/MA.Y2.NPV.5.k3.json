@@ -1,0 +1,359 @@
+{
+  "unit": "MA.Y2.NPV.5.k3",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch A; review-lint clean-up 2026-12-15",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): read and write numbers to at least 100 in numerals and in words",
+    "KP description MA.Y2.NPV.5.k3"
+  ],
+  "meta": {
+    "title": "Spell numbers in words"
+  },
+  "intro": "Today: write numbers in words, with a hyphen in the middle, like sixty-four.",
+  "win": "You can spell any number to 100, {name}, hyphen and all!",
+  "parentTip": "make price labels for a pretend shop: write each price in digits and then in words, like 45 and forty-five.",
+  "episode": {
+    "id": "npv5-k3-main",
+    "title": "Tens word, hyphen, ones word",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number",
+            "n": 64
+          }
+        },
+        "seconds": 5,
+        "say": "I'm making a label for my box of {items}. It says 64. How do we write it in words?"
+      },
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "tens": 6,
+          "ones": 4,
+          "digits": true
+        },
+        "seconds": 5,
+        "say": "6 tens is sixty. 4 ones is four."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "sixty-four",
+          "sub": "a hyphen joins the two words"
+        },
+        "seconds": 6,
+        "say": "We write sixty, then a short line called a hyphen, then four. Sixty-four."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "48 in words?"
+        },
+        "seconds": 4,
+        "say": "48. Four is f, o, u, r, so forty must be f, o, u, r, t, y. Which is the right way to write 48, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "number",
+              "n": 48
+            },
+            "options": [
+              {
+                "label": "fourty-eight",
+                "value": "fourty-eight"
+              },
+              {
+                "label": "forty-eight",
+                "value": "forty-eight"
+              },
+              {
+                "label": "forty eight",
+                "value": "forty eight"
+              }
+            ]
+          },
+          "answer": "forty-eight",
+          "check": {
+            "kind": "choice"
+          },
+          "diagnose": [
+            {
+              "response": "fourty-eight",
+              "key": "fourty_spelling"
+            },
+            {
+              "response": "forty eight",
+              "key": "missing_hyphen"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Forty has no u, even though four does. Forty-eight, with a hyphen.",
+            "fourty_spelling": "That's how I spelled it! But forty drops the u: f, o, r, t, y. Forty-eight.",
+            "missing_hyphen": "The spelling's right, but it needs a hyphen: forty-eight.",
+            "other": "Forty is f, o, r, t, y. Then a hyphen, then eight: forty-eight."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "35 in words?"
+        },
+        "seconds": 4,
+        "say": "Your turn. Write 35 in words. Don't forget the hyphen!",
+        "yourTurn": {
+          "widget": {
+            "type": "text-entry",
+            "show": {
+              "kind": "number",
+              "n": 35
+            },
+            "placeholder": "type the words"
+          },
+          "answer": "thirty-five",
+          "check": {
+            "kind": "text",
+            "keepPunctuation": true
+          },
+          "diagnose": [
+            {
+              "response": "thirty five",
+              "key": "missing_hyphen"
+            },
+            {
+              "response": "fifty-three",
+              "key": "swap_tens_ones"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Thirty, hyphen, five: thirty-five.",
+            "missing_hyphen": "Good spelling! Now join the words with a hyphen: thirty-five.",
+            "swap_tens_ones": "That's 53. In 35 the 3 is tens: thirty-five.",
+            "other": "3 tens is thirty, 5 ones is five. Thirty-five, with a hyphen."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv5-k3-reteach",
+    "title": "Blocks into words",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "tens": 2,
+            "ones": 9
+          },
+          "caption": "29"
+        },
+        "seconds": 6,
+        "say": "2 tens is twenty. 9 ones is nine."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "twenty-nine",
+          "sub": "twenty, hyphen, nine"
+        },
+        "seconds": 5,
+        "say": "Write twenty, a hyphen, then nine: twenty-nine. Numbers like 30 or 15 are just one word."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": {
+            "choose": [
+              "any",
+              "any",
+              "any",
+              "teen",
+              "ty"
+            ]
+          },
+          "rt": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "ro": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "r": "10 * rt + ro",
+          "tt": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "n": "kind == 'hundred' ? 100 : (kind == 'teen' ? 10 + tt : (kind == 'ty' ? 10 * tt : r))",
+          "nohy": "words(10 * tens(n)) + ' ' + words(ones(n))"
+        },
+        "bands": {
+          "3": {
+            "kind": {
+              "choose": [
+                "any",
+                "any",
+                "any",
+                "teen",
+                "ty",
+                "hundred"
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "Write {n} in words.",
+        "say": "Write this number in words.",
+        "widget": {
+          "type": "text-entry",
+          "show": {
+            "kind": "number",
+            "n": "{n}"
+          },
+          "placeholder": "type the words"
+        },
+        "check": {
+          "kind": "text",
+          "keepPunctuation": true,
+          "accept": "{kind == 'any' ? [words(n), words(10 * tens(n)) + ' - ' + words(ones(n)), words(10 * tens(n)) + '- ' + words(ones(n)), words(10 * tens(n)) + ' -' + words(ones(n))] : (n == 100 ? ['one hundred', 'a hundred', 'hundred'] : [words(n)])}"
+        },
+        "answer": "words(n)",
+        "explain": "{kind == 'any' ? 10 * tens(n) + ' is ' + words(10 * tens(n)) + ', then a hyphen and ' + words(ones(n)) + ': ' + words(n) : n + ' is ' + words(n)}.",
+        "misconceptions": [
+          {
+            "id": "missing_hyphen",
+            "when": "kind == 'any' && lower(response) == nohy",
+            "example": "kind == 'any' ? nohy : words(n)"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "f": {
+            "choose": [
+              1,
+              0,
+              0
+            ]
+          },
+          "rt": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "e": {
+            "int": [
+              0,
+              7
+            ]
+          },
+          "r": "10 * rt + 1 + (rt + e) % 9",
+          "o": {
+            "choose": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          "n": "f == 1 ? 40 + o : r",
+          "right": "words(n)",
+          "nohy": "words(10 * tens(n)) + ' ' + words(ones(n))",
+          "third": "tens(n) == 4 ? 'fourty-' + words(ones(n)) : words(10 * ones(n) + tens(n))"
+        },
+        "rep": "text-passage",
+        "prompt": "Which is the right way to write {n}?",
+        "say": "Which words say {n}, spelled the right way?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "number",
+            "n": "{n}"
+          },
+          "options": "{[right, nohy, third]}"
+        },
+        "answer": "right",
+        "explain": "{n} is {words(n)}: {words(10 * tens(n))}, a hyphen, then {words(ones(n))}.",
+        "misconceptions": [
+          {
+            "id": "missing_hyphen",
+            "when": "response == nohy",
+            "example": "nohy"
+          },
+          {
+            "id": "fourty_spelling",
+            "when": "tens(n) == 4 && response == third",
+            "example": "tens(n) == 4 ? third : right"
+          },
+          {
+            "id": "swap_tens_ones",
+            "when": "tens(n) != 4 && response == third",
+            "example": "tens(n) != 4 ? third : right"
+          }
+        ],
+        "bands": {
+          "3": {
+            "f": {
+              "choose": [
+                1,
+                1,
+                0
+              ]
+            }
+          }
+        },
+        "band3Trap": {
+          "reason": "mostly forty-something, where fourty is the trap",
+          "when": "f == 1",
+          "rules": [
+            "fourty_spelling"
+          ]
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "missing_hyphen",
+      "description": "Spells the words correctly but leaves out the hyphen (thirty five for thirty-five)",
+      "reaction": "Nearly! Two-word numbers need a hyphen to join them. It's {answer}.",
+      "hint": "Join the tens word and the ones word with a short line."
+    },
+    {
+      "id": "fourty_spelling",
+      "description": "Spells forty with a u (fourty), copying four",
+      "reaction": "Forty has no u, even though four does. It's {answer}.",
+      "hint": "Four has a u. Does forty?"
+    },
+    {
+      "id": "swap_tens_ones",
+      "description": "Writes or picks the words for the digits swapped round (35 → fifty-three)",
+      "reaction": "The first digit is the tens, so its word comes first. It's {answer}.",
+      "hint": "What is the first digit worth? Start with that tens word."
+    }
+  ]
+}

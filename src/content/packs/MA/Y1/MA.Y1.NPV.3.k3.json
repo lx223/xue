@@ -1,0 +1,376 @@
+{
+  "unit": "MA.Y1.NPV.3.k3",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y1 batch A",
+  "sources": [
+    "NC Y1 maths statutory text (OGL): given a number, identify one more and one less",
+    "KP description MA.Y1.NPV.3.k3"
+  ],
+  "meta": {
+    "title": "One more, one less to 100"
+  },
+  "intro": "Today: find one more and one less than numbers up to 100.",
+  "win": "You can find one more and one less across a ten, {name}!",
+  "parentTip": "read a number on a door or a bus. Ask for one more and one less.",
+  "episode": {
+    "id": "npv3-k3-main",
+    "title": "Across a ten",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "tens": 1,
+            "ones": 5
+          },
+          "caption": "15"
+        },
+        "say": "I have 15 {items}: 1 ten and 5 ones. One more makes 16.",
+        "seconds": 5
+      },
+      {
+        "scene": "Regroup",
+        "props": {
+          "tens": 1,
+          "ones": 9,
+          "steps": [
+            {
+              "do": "add",
+              "ones": 1
+            },
+            {
+              "do": "make-ten"
+            }
+          ],
+          "caption": "total"
+        },
+        "say": "Now 19. One more makes ten ones. They make a new ten: 20!",
+        "seconds": 7
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 40,
+          "max": 60,
+          "start": 50,
+          "jumps": [
+            -1
+          ],
+          "labelEvery": 5
+        },
+        "say": "One less than 50 is one step back: 49.",
+        "seconds": 6
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "1 more than 29?"
+        },
+        "say": "One more than 29? 9 and 1 make 10, so it's 20! Am I right, {name}?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "number",
+              "n": 29
+            }
+          },
+          "answer": 30,
+          "diagnose": [
+            {
+              "response": 20,
+              "key": "tens_not_changed"
+            }
+          ],
+          "react": {
+            "correct": "Yes! After 29 the tens change: 30.",
+            "tens_not_changed": "That's what I said, but 20 is smaller than 29. The ones make a new ten: 30.",
+            "other": "Count on one from 29: 30."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "1 less than 60?"
+        },
+        "say": "Your turn. What is one less than 60?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "number_line",
+              "min": 55,
+              "max": 65,
+              "labelEvery": 5,
+              "arrow": 60
+            }
+          },
+          "answer": 59,
+          "diagnose": [
+            {
+              "response": 69,
+              "key": "tens_not_changed"
+            },
+            {
+              "response": 61,
+              "key": "more_less_swapped"
+            }
+          ],
+          "react": {
+            "correct": "Yes! One less than 60 is 59. The tens go down.",
+            "tens_not_changed": "The ones went to 9, so the tens go down too: 59.",
+            "more_less_swapped": "61 is one more. One less than 60 is 59.",
+            "other": "Step back one from 60: 59."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv3-k3-reteach",
+    "title": "On a hundred square",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                51,
+                52,
+                53,
+                54,
+                55,
+                56,
+                57,
+                58,
+                59,
+                60
+              ],
+              [
+                61,
+                62,
+                63,
+                64,
+                65,
+                66,
+                67,
+                68,
+                69,
+                70
+              ]
+            ]
+          },
+          "caption": "51 to 70"
+        },
+        "say": "On a hundred square, one more is the next square. After 60 comes 61.",
+        "seconds": 6
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "61 → 60",
+          "sub": "one less than 61 is 60"
+        },
+        "say": "One less is the square before. One less than 61 is 60.",
+        "seconds": 5
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "q": {
+            "choose": [
+              "more",
+              "less"
+            ]
+          },
+          "cross": {
+            "choose": [
+              0,
+              0,
+              1
+            ]
+          },
+          "t": {
+            "int": [
+              2,
+              10
+            ]
+          },
+          "r0": {
+            "int": [
+              5,
+              98
+            ]
+          },
+          "n0": "cross == 1 ? 10 * t - 1 : r0",
+          "n": "q == 'less' ? n0 + 1 : n0",
+          "ans": "q == 'more' ? n + 1 : n - 1",
+          "opp": "q == 'more' ? n - 1 : n + 1"
+        },
+        "bands": {
+          "1": {
+            "cross": {
+              "choose": [
+                0
+              ]
+            },
+            "r0": {
+              "int": [
+                5,
+                18
+              ]
+            }
+          },
+          "3": {
+            "cross": {
+              "choose": [
+                1,
+                1,
+                1,
+                0
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "What is one {q} than {n}?",
+        "say": "What is one {q} than {n}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "number",
+            "n": "{n}"
+          }
+        },
+        "answer": "ans",
+        "explain": "{q == 'more' ? 'One more than ' + n + ' is ' + ans + (ones(n) == 9 ? '. After a 9, the tens change' : '') : 'One less than ' + n + ' is ' + ans + (ones(n) == 0 ? '. Before a 0, the tens go down' : '')}.",
+        "misconceptions": [
+          {
+            "id": "tens_not_changed",
+            "when": "(q == 'more' && ones(n) == 9 && response == n - 9) || (q == 'less' && ones(n) == 0 && n < 100 && response == n + 9)",
+            "example": "q == 'more' && ones(n) == 9 ? n - 9 : (q == 'less' && ones(n) == 0 && n < 100 ? n + 9 : ans)"
+          },
+          {
+            "id": "more_less_swapped",
+            "when": "response == opp",
+            "example": "opp"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "q": {
+            "choose": [
+              "more",
+              "less"
+            ]
+          },
+          "cross": {
+            "choose": [
+              0,
+              0,
+              1
+            ]
+          },
+          "t": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "r0": {
+            "int": [
+              5,
+              93
+            ]
+          },
+          "n0": "cross == 1 ? 10 * t - 1 : r0",
+          "n": "q == 'less' ? n0 + 1 : n0",
+          "ans": "q == 'more' ? n + 1 : n - 1",
+          "opp": "q == 'more' ? n - 1 : n + 1",
+          "c": "10 * floor((n + 5) / 10)"
+        },
+        "bands": {
+          "1": {
+            "cross": {
+              "choose": [
+                0
+              ]
+            },
+            "r0": {
+              "int": [
+                5,
+                18
+              ]
+            }
+          },
+          "3": {
+            "cross": {
+              "choose": [
+                1,
+                1,
+                1,
+                0
+              ]
+            }
+          }
+        },
+        "rep": "number-line",
+        "prompt": "The arrow is on {n}. What is one {q}?",
+        "say": "The arrow points to {n}. What is one {q} than {n}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "number_line",
+            "min": "{c - 10}",
+            "max": "{c + 10}",
+            "labelEvery": 20,
+            "arrow": "{n}"
+          }
+        },
+        "answer": "ans",
+        "explain": "{q == 'more' ? 'One more than ' + n + ' is ' + ans + (ones(n) == 9 ? '. After a 9, the tens change' : '') : 'One less than ' + n + ' is ' + ans + (ones(n) == 0 ? '. Before a 0, the tens go down' : '')}.",
+        "misconceptions": [
+          {
+            "id": "tens_not_changed",
+            "when": "(q == 'more' && ones(n) == 9 && response == n - 9) || (q == 'less' && ones(n) == 0 && n < 100 && response == n + 9)",
+            "example": "q == 'more' && ones(n) == 9 ? n - 9 : (q == 'less' && ones(n) == 0 && n < 100 ? n + 9 : ans)"
+          },
+          {
+            "id": "more_less_swapped",
+            "when": "response == opp",
+            "example": "opp"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "tens_not_changed",
+      "description": "Going one more or one less across a ten, changes the ones but not the tens (one more than 29 → 20; one less than 60 → 69)",
+      "reaction": "Across a ten, the tens change too. It's {answer}.",
+      "hint": "Look at the tens. What happens to them after a 9, or before a 0?"
+    },
+    {
+      "id": "more_less_swapped",
+      "description": "Gives one less when asked for one more, or one more when asked for one less (one less than 60 → 61)",
+      "reaction": "That's the other way. One more is the next number; one less is the number before. It's {answer}.",
+      "hint": "More or less? Do you step on, or step back?"
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "unit": "MA.Y2.AS.1.k14",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch B; review-lint clean-up 2026-12-15",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): solve problems with addition and subtraction using concrete objects and pictorial representations, including those involving numbers, quantities and measures",
+    "KP description MA.Y2.AS.1.k14"
+  ],
+  "meta": { "title": "Add or subtract?" },
+  "intro": "Today: read a story and decide: add or subtract?",
+  "win": "Missing whole: add. Missing part: subtract. You can choose, {name}!",
+  "parentTip": "tell a story with two numbers, like 'we have 12 plates and 5 are on the table'. Ask: is the whole missing, or a part? Should we add or subtract?",
+  "episode": {
+    "id": "as1-k14-main",
+    "title": "Whole or part?",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "row", "items": [{ "kind": "objects", "count": 8 }, { "kind": "objects", "count": 5 }] }, "caption": "8 in a box, 5 in a bag" },
+        "seconds": 5,
+        "say": "8 {items} in a box and 5 in a bag. How many altogether?"
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "bar_model", "bars": [{ "total": null, "parts": [{ "value": 8, "size": 8 }, { "value": 5, "size": 5 }] }] }, "caption": "both parts known" },
+        "seconds": 6,
+        "say": "We know both parts. The whole is missing, so we add: 8 + 5 = 13."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "bar_model", "bars": [{ "total": 13, "parts": [{ "value": 8, "size": 8 }, { "value": null, "size": 5 }] }] }, "caption": "whole known, one part missing" },
+        "seconds": 7,
+        "say": "New story: 13 altogether, and 8 are in the box. How many in the bag? We know the whole, so we subtract: 13 − 8 = 5."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "add or subtract?", "sub": "whole missing: add. part missing: subtract." },
+        "seconds": 5,
+        "say": "So ask: is the whole missing, or a part? Missing whole: add. Missing part: subtract."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "text", "text": "There are 9 red cars and some blue cars. There are 15 cars in all. How many cars are blue?" } },
+        "seconds": 7,
+        "say": "9 red cars, some blue cars, 15 cars in all. There are two numbers, so I add: 24! How many cars are blue, {name}?",
+        "yourTurn": {
+          "widget": { "type": "number-entry", "show": { "kind": "passage", "text": "There are 9 red cars and some blue cars. There are 15 cars in all. How many cars are blue?" } },
+          "answer": 6,
+          "diagnose": [{ "response": 24, "key": "added" }],
+          "react": {
+            "correct": "Yes, 6! 15 is the whole and 9 is one part. A part is missing, so subtract: 15 − 9 = 6.",
+            "added": "That's what I did! But 15 is the whole already. A part is missing, so subtract: 15 − 9 = 6.",
+            "other": "15 cars in all is the whole. 9 are red. 15 − 9 = 6 are blue."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "text", "text": "A shop has 34 red pens and 25 blue pens. How many pens are there altogether?" } },
+        "seconds": 6,
+        "say": "Your turn. 34 red pens and 25 blue pens. How many altogether? Write the number sentence that solves it.",
+        "yourTurn": {
+          "widget": { "type": "equation-entry", "show": { "kind": "passage", "text": "A shop has 34 red pens and 25 blue pens. How many pens are there altogether?" } },
+          "answer": "34 + 25 = 59",
+          "check": { "kind": "equation", "operation": "+" },
+          "react": {
+            "correct": "Yes! Both parts are known, so add: 34 + 25 = 59.",
+            "other": "Red and blue are the parts, and we want the whole, so add. 3 tens and 2 tens is 5 tens, 4 and 5 is 9: 34 + 25 = 59."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as1-k14-reteach",
+    "title": "Push the parts together",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "row", "items": [{ "kind": "blocks", "tens": 3, "ones": 4 }, { "kind": "blocks", "tens": 2, "ones": 5 }] }, "caption": "34 red, 25 blue" },
+        "seconds": 7,
+        "say": "Red pens and blue pens are the two parts. We want the whole, so push them together: 5 tens and 9 ones."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "blocks", "tens": 5, "ones": 9 }, "caption": "59 altogether" },
+        "seconds": 6,
+        "say": "If the story told us 59 in all and 34 are red, we'd take the 34 away to find the blue: 25."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "k": { "int": [0, 2] },
+          "a": { "int": [11, 60] },
+          "b": { "int": [3, 30] },
+          "c": "a + b"
+        },
+        "bands": { "1": { "a": { "int": [3, 12] }, "b": { "int": [2, 8] } }, "3": { "a": { "int": [25, 60] }, "b": { "int": [12, 30] } } },
+        "band3Trap": { "reason": "mostly missing-part stories (2 in 3), where adding the two numbers in it is the trap", "when": "k > 0", "rules": ["added"] },
+        "where": ["ones(a) + ones(b) < 10", "c <= 99", "a != b"],
+        "rep": "text-passage",
+        "prompt": "Add or subtract? Then work it out.",
+        "say": "{k == 0 ? 'There are ' + a + ' red pens and ' + b + ' blue pens. How many pens altogether?' : (k == 1 ? 'There are ' + c + ' pens. ' + a + ' are red and the rest are blue. How many are blue?' : 'There are ' + c + ' pens in a pot. ' + a + ' are taken out. How many are still in the pot?')}",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "passage",
+            "text": "{k == 0 ? 'There are ' + a + ' red pens and ' + b + ' blue pens. How many pens altogether?' : (k == 1 ? 'There are ' + c + ' pens. ' + a + ' are red and the rest are blue. How many are blue?' : 'There are ' + c + ' pens in a pot. ' + a + ' are taken out. How many are still in the pot?')}"
+          }
+        },
+        "answer": "k == 0 ? c : b",
+        "explain": "{k == 0 ? 'Both parts are known, so add: ' + a + ' + ' + b + ' = ' + c : c + ' is the whole and a part is missing, so subtract: ' + c + ' − ' + a + ' = ' + b}.",
+        "misconceptions": [
+          { "id": "added", "when": "k > 0 && response == c + a", "example": "k > 0 ? c + a : c" },
+          { "id": "subtracted", "when": "k == 0 && a != 2 * b && b != 2 * a && response == abs(a - b)", "example": "k == 0 && a != 2 * b && b != 2 * a ? abs(a - b) : (k == 0 ? c : b)" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "k": { "int": [0, 1] },
+          "a": { "int": [11, 60] },
+          "b": { "int": [3, 30] },
+          "c": "a + b"
+        },
+        "bands": { "1": { "a": { "int": [3, 12] }, "b": { "int": [2, 8] } }, "3": { "a": { "int": [25, 60] }, "b": { "int": [12, 30] } } },
+        "where": ["ones(a) + ones(b) < 10", "c <= 99", "a != b"],
+        "rep": "bar-model",
+        "prompt": "What number goes in the empty box?",
+        "say": "{k == 0 ? 'The parts are ' + a + ' and ' + b + '. What is the whole?' : 'The whole is ' + c + '. One part is ' + a + '. What is the other part?'}",
+        "widget": {
+          "type": "number-entry",
+          "show": { "kind": "bar_model", "bars": [{ "total": "{k == 0 ? null : c}", "parts": [{ "value": "{a}", "size": "{a}" }, { "value": "{k == 0 ? b : null}", "size": "{b}" }] }] }
+        },
+        "answer": "k == 0 ? c : b",
+        "explain": "{k == 0 ? 'The whole is missing, so add: ' + a + ' + ' + b + ' = ' + c : 'A part is missing, so subtract: ' + c + ' − ' + a + ' = ' + b}.",
+        "misconceptions": [
+          { "id": "added", "when": "k > 0 && response == c + a", "example": "k > 0 ? c + a : c" },
+          { "id": "subtracted", "when": "k == 0 && a != 2 * b && b != 2 * a && response == abs(a - b)", "example": "k == 0 && a != 2 * b && b != 2 * a ? abs(a - b) : (k == 0 ? c : b)" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "k": { "int": [0, 1] },
+          "a": { "int": [11, 60] },
+          "b": { "int": [3, 30] },
+          "c": "a + b"
+        },
+        "bands": { "1": { "a": { "int": [3, 12] }, "b": { "int": [2, 8] } }, "3": { "k": { "choose": [0, 1, 1] }, "a": { "int": [25, 60] }, "b": { "int": [12, 30] } } },
+        "band3Trap": { "reason": "mostly 'how many more does it need' (2 in 3), where the word more tempts adding", "when": "k == 1", "rules": ["added"] },
+        "where": ["ones(a) + ones(b) < 10", "c <= 99", "a != b"],
+        "rep": "text-passage",
+        "prompt": "Which calculation solves the story?",
+        "isRight": "label == (k == 0 ? a + ' + ' + b : c + ' − ' + a)",
+        "say": "{k == 0 ? 'A team scores ' + a + ' points, then ' + b + ' more. How many points altogether?' : 'A team needs ' + c + ' points. It has ' + a + '. How many more does it need?'} Which calculation solves it?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "passage",
+            "text": "{k == 0 ? 'A team scores ' + a + ' points, then ' + b + ' more. How many points altogether?' : 'A team needs ' + c + ' points. It has ' + a + '. How many more does it need?'}"
+          },
+          "options": [
+            { "label": "{k == 0 ? a + ' + ' + b : c + ' − ' + a}", "value": "right" },
+            { "label": "{k == 0 ? max(a, b) + ' − ' + min(a, b) : c + ' + ' + a}", "value": "wrong" }
+          ]
+        },
+        "answer": "'right'",
+        "answerText": "{k == 0 ? a + ' + ' + b + ' = ' + c : c + ' − ' + a + ' = ' + b}",
+        "explain": "{k == 0 ? 'We know both parts, so add.' : 'We know the whole, ' + c + ', and one part, so subtract.'}",
+        "misconceptions": [
+          { "id": "added", "when": "k > 0 && response == 'wrong'", "example": "k > 0 ? 'wrong' : 'right'" },
+          { "id": "subtracted", "when": "k == 0 && response == 'wrong'", "example": "k == 0 ? 'wrong' : 'right'" }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "added",
+      "description": "Adds the two numbers in a story where one of them is already the whole (15 in all, 9 red, how many blue → 24)",
+      "reaction": "One number is already the whole, so a part is missing. Subtract: {answer}.",
+      "hint": "Is the whole missing, or a part?"
+    },
+    {
+      "id": "subtracted",
+      "description": "Subtracts when both parts are known and the whole is missing (34 red and 25 blue, how many altogether → 9)",
+      "reaction": "Both parts are known and the whole is missing, so add: {answer}.",
+      "hint": "Do we know the whole already? If not, put the parts together."
+    }
+  ]
+}

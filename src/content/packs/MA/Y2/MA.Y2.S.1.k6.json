@@ -1,0 +1,228 @@
+{
+  "unit": "MA.Y2.S.1.k6",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch J",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): interpret and construct simple pictograms, tally charts, block diagrams and simple tables",
+    "KP description MA.Y2.S.1.k6"
+  ],
+  "meta": { "title": "Blocks and bars" },
+  "intro": "Today: we'll read and make block diagrams and bar charts.",
+  "win": "You can read a bar against its scale and build a block diagram, {name}!",
+  "parentTip": "build towers of bricks for how many cups, plates and spoons are on the table. Which tower is tallest? How many is it?",
+  "episode": {
+    "id": "s1-k6-main",
+    "title": "Read across to the scale",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "block_diagram", "categories": ["Red", "Blue", "Green"], "values": [4, 6, 3] }, "caption": "Red 4, Blue 6, Green 3" },
+        "seconds": 6,
+        "say": "I made towers of my {items}: one block for each. Red has 4 blocks, Blue 6, Green 3."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "bar_chart", "categories": ["Red", "Blue", "Green"], "values": [4, 6, 3], "step": 1, "max": 8 }, "caption": "the top of the bar meets the scale" },
+        "seconds": 6,
+        "say": "A bar chart joins the blocks into one bar. Read across from the top of the bar to the scale."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "Top, across, read", "sub": "check what each line on the scale counts" },
+        "seconds": 5,
+        "say": "Look at the scale first. Some scales count in ones, some in twos, fives or tens."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "bar_chart", "categories": ["Sun", "Rain", "Snow"], "values": [8, 4, 6], "step": 2, "max": 10 } },
+        "seconds": 6,
+        "say": "How many chose Sun? The Sun bar goes up 4 lines, so that's 4. Is that right, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "chart-read",
+            "chart": { "kind": "bar_chart", "categories": ["Sun", "Rain", "Snow"], "values": [8, 4, 6], "step": 2, "max": 10 }
+          },
+          "answer": 8,
+          "diagnose": [{ "response": 4, "key": "scale_by_ones" }],
+          "react": {
+            "correct": "Yes! This scale counts in twos: 2, 4, 6, 8. The Sun bar is 8.",
+            "scale_by_ones": "That's what I did! But each line is 2, not 1. Count 2, 4, 6, 8. Sun is 8.",
+            "other": "Read across from the top of the Sun bar. The scale counts in twos, so it's 8."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "table", "header": ["Pet", "Number"], "rows": [["Cat", 5], ["Dog", 2], ["Fish", 4]] } },
+        "seconds": 4,
+        "say": "Your turn. Build a block diagram of this table. One block for each.",
+        "yourTurn": {
+          "widget": {
+            "type": "chart-build",
+            "show": { "kind": "table", "header": ["Pet", "Number"], "rows": [["Cat", 5], ["Dog", 2], ["Fish", 4]] },
+            "chart": "block",
+            "categories": ["Cat", "Dog", "Fish"],
+            "max": 8
+          },
+          "answer": [5, 2, 4],
+          "diagnose": [{ "response": [2, 5, 4], "key": "category_mixup" }],
+          "react": {
+            "correct": "Yes! Cat is 5 blocks tall, Dog 2 and Fish 4.",
+            "category_mixup": "Cat and Dog got swapped. Cat has 5 and Dog has 2.",
+            "other": "One block for each: Cat 5, Dog 2, Fish 4."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "s1-k6-reteach",
+    "title": "The scale is a number line",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": { "min": 0, "max": 10, "start": 0, "jumps": [2, 2, 2, 2] },
+        "seconds": 6,
+        "say": "A scale is like a number line standing up. This one counts in twos: 2, 4, 6, 8."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "bar_chart", "categories": ["Sun"], "values": [8], "step": 2, "max": 10 }, "caption": "4 lines of 2 is 8" },
+        "seconds": 6,
+        "say": "The Sun bar reaches the line for 8. It's 4 lines up, but each line is 2, so it's 8."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": { "int": [0, 3] },
+          "cats": "at([['Red', 'Blue', 'Green'], ['Cat', 'Dog', 'Fish'], ['Sun', 'Rain', 'Snow'], ['Apple', 'Pear', 'Plum']], t)",
+          "s": { "choose": [2, 5, 10] },
+          "x": { "int": [1, 8] },
+          "y": { "int": [1, 8] },
+          "z": { "int": [1, 8] },
+          "q": { "int": [0, 2] },
+          "a": "s * x",
+          "b": "s * y",
+          "c": "s * z",
+          "v": "at([a, b, c], q)"
+        },
+        "bands": {
+          "1": { "s": { "choose": [2] }, "x": { "int": [1, 5] }, "y": { "int": [1, 5] }, "z": { "int": [1, 5] } },
+          "3": { "s": { "choose": [5, 10] }, "x": { "int": [3, 10] }, "y": { "int": [3, 10] }, "z": { "int": [3, 10] } }
+        },
+        "where": ["a != b", "b != c", "a != c"],
+        "rep": "bar-chart",
+        "prompt": "How many does the {at(cats, q)} bar show?",
+        "say": "Look at the scale first. How many does the {at(cats, q)} bar show?",
+        "widget": {
+          "type": "chart-read",
+          "chart": { "kind": "bar_chart", "categories": "{cats}", "values": "{[a, b, c]}", "step": "{s}", "max": "{s * 10}" }
+        },
+        "answer": "v",
+        "explain": "The scale counts in {s}s. The {at(cats, q)} bar reaches the line for {v}: that's {plural(v / s, 'line')} of {s}.",
+        "misconceptions": [
+          { "id": "scale_by_ones", "when": "v - v / s > 1 && v / s != s && !has([a, b, c], v / s) && response == v / s", "example": "v - v / s > 1 && v / s != s && !has([a, b, c], v / s) ? v / s : v" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": { "int": [0, 3] },
+          "cats": "at([['Red', 'Blue', 'Green'], ['Cat', 'Dog', 'Fish'], ['Sun', 'Rain', 'Snow'], ['Apple', 'Pear', 'Plum']], t)",
+          "head": "at(['Colour', 'Pet', 'Weather', 'Fruit'], t)",
+          "a": { "int": [1, 8] },
+          "b": { "int": [1, 8] },
+          "c": { "int": [1, 8] }
+        },
+        "bands": {
+          "1": { "a": { "int": [1, 5] }, "b": { "int": [1, 5] }, "c": { "int": [1, 5] } },
+          "3": { "a": { "int": [3, 10] }, "b": { "int": [3, 10] }, "c": { "int": [3, 10] } }
+        },
+        "where": ["a != b", "b != c", "a != c"],
+        "rep": "block-diagram",
+        "prompt": "Build a block diagram of the table.",
+        "say": "Build a block diagram of the table. One block for each.",
+        "widget": {
+          "type": "chart-build",
+          "show": { "kind": "table", "header": ["{head}", "Number"], "rows": [["{at(cats, 0)}", "{a}"], ["{at(cats, 1)}", "{b}"], ["{at(cats, 2)}", "{c}"]] },
+          "chart": "block",
+          "categories": "{band == 3 ? reversed(cats) : cats}",
+          "max": 10
+        },
+        "band3Trap": "the towers are in the opposite order from the table",
+        "answer": "band == 3 ? [c, b, a] : [a, b, c]",
+        "answerText": "{at(cats, 0)} {a}, {at(cats, 1)} {b}, {at(cats, 2)} {c}",
+        "explain": "One block for each, in the tower with the same name: {at(cats, 0)} {plural(a, 'block')}, {at(cats, 1)} {b}, {at(cats, 2)} {c}.",
+        "misconceptions": [
+          { "id": "category_mixup", "when": "response != answer && sorted(response) == sorted(answer)", "example": "band == 3 ? [a, b, c] : [b, a, c]" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": { "int": [0, 3] },
+          "cats": "at([['Red', 'Blue', 'Green'], ['Cat', 'Dog', 'Fish'], ['Sun', 'Rain', 'Snow'], ['Apple', 'Pear', 'Plum']], t)",
+          "head": "at(['Colour', 'Pet', 'Weather', 'Fruit'], t)",
+          "x": { "int": [1, 4] },
+          "y": { "int": [1, 4] },
+          "z": { "int": [1, 4] },
+          "a": "2 * x",
+          "b": "2 * y",
+          "c": "2 * z",
+          "pos": { "int": [0, 2] }
+        },
+        "bands": {
+          "3": { "x": { "int": [1, 3] }, "y": "x + 1" }
+        },
+        "band3Trap": "two bars are only one line apart, so the swapped chart looks almost right",
+        "where": ["a != b", "b != c", "a != c"],
+        "rep": "table",
+        "prompt": "Which bar chart matches the table?",
+        "say": "Look at the table. Which bar chart matches it? Check the scale.",
+        "widget": {
+          "type": "single-choice",
+          "show": { "kind": "table", "header": ["{head}", "Number"], "rows": [["{at(cats, 0)}", "{a}"], ["{at(cats, 1)}", "{b}"], ["{at(cats, 2)}", "{c}"]] },
+          "options": [
+            { "label": "A", "value": "A", "visual": { "kind": "bar_chart", "categories": "{cats}", "step": 2, "max": 20,
+              "values": "{0 == pos ? [a, b, c] : (0 == (pos + 1) % 3 ? [b, a, c] : [2 * a, 2 * b, 2 * c])}" } },
+            { "label": "B", "value": "B", "visual": { "kind": "bar_chart", "categories": "{cats}", "step": 2, "max": 20,
+              "values": "{1 == pos ? [a, b, c] : (1 == (pos + 1) % 3 ? [b, a, c] : [2 * a, 2 * b, 2 * c])}" } },
+            { "label": "C", "value": "C", "visual": { "kind": "bar_chart", "categories": "{cats}", "step": 2, "max": 20,
+              "values": "{2 == pos ? [a, b, c] : (2 == (pos + 1) % 3 ? [b, a, c] : [2 * a, 2 * b, 2 * c])}" } }
+          ]
+        },
+        "shuffle": false,
+        "answer": "at(['A', 'B', 'C'], pos)",
+        "answerText": "Bar chart {at(['A', 'B', 'C'], pos)}",
+        "explain": "The scale counts in twos. Bar chart {at(['A', 'B', 'C'], pos)} has {at(cats, 0)} at {a}, {at(cats, 1)} at {b} and {at(cats, 2)} at {c}.",
+        "misconceptions": [
+          { "id": "category_mixup", "when": "response == at(['A', 'B', 'C'], (pos + 1) % 3)", "example": "at(['A', 'B', 'C'], (pos + 1) % 3)" },
+          { "id": "scale_by_ones", "when": "response == at(['A', 'B', 'C'], (pos + 2) % 3)", "example": "at(['A', 'B', 'C'], (pos + 2) % 3)" }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "scale_by_ones",
+      "description": "Counts the lines on the scale as ones when the scale goes up in 2s, 5s or 10s (reads a bar at 8 on a scale of twos as 4)",
+      "reaction": "Check the scale: each line counts more than 1. It's {answer}.",
+      "hint": "Read the numbers on the scale. What does each line count in?"
+    },
+    {
+      "id": "category_mixup",
+      "description": "Has the right numbers but puts them against the wrong categories (builds Cat 2, Dog 5 for a table saying Cat 5, Dog 2)",
+      "reaction": "The numbers are right, but some are against the wrong name. It's {answer}.",
+      "hint": "Point to a name under a bar. Find the same name in the table. What number does it have?"
+    }
+  ]
+}

@@ -1,0 +1,309 @@
+{
+  "unit": "MA.R.EXT.3.k2",
+  "version": "0.1.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Reception batch D",
+  "sources": [
+    "Extension (not an ELG): coins and small amounts of money",
+    "EYFS ELG Number (statutory): have a deep understanding of number to 10",
+    "KP description MA.R.EXT.3.k2"
+  ],
+  "meta": {
+    "title": "Count the pennies"
+  },
+  "intro": "Today: count money in pence.",
+  "win": "You can count pence now, {name}!",
+  "parentTip": "put a few 1p and 2p coins on the table. Count them together: a 2p counts as 2.",
+  "episode": {
+    "id": "r-ext3-k2-main",
+    "title": "What the coins are worth",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "coins",
+            "coins": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "seconds": 5,
+        "say": "{name}, here are some coins. How much money?"
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "coins",
+            "coins": [
+              1,
+              1,
+              1
+            ]
+          },
+          "caption": "3p"
+        },
+        "seconds": 6,
+        "say": "Each 1p is one penny. 1, 2, 3. That is 3p."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "coins",
+                "coins": [
+                  2
+                ]
+              },
+              {
+                "kind": "objects",
+                "count": 2,
+                "shape": "dot"
+              }
+            ]
+          },
+          "caption": "2p is worth 2"
+        },
+        "seconds": 5,
+        "say": "A 2p coin is worth 2 pennies."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "coins",
+            "coins": [
+              2,
+              2,
+              1
+            ]
+          }
+        },
+        "seconds": 6,
+        "say": "I count 3 coins. So it is 3p! How much is it really?",
+        "yourTurn": {
+          "widget": {
+            "type": "money-entry",
+            "unit": "p",
+            "show": {
+              "kind": "coins",
+              "coins": [
+                2,
+                2,
+                1
+              ]
+            }
+          },
+          "answer": 5,
+          "diagnose": [
+            {
+              "response": 3,
+              "key": "counted_coins_not_value"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 2, 4, then 5. That is 5p.",
+            "counted_coins_not_value": "I counted coins too! But a 2p is worth 2. It is 5p.",
+            "other": "Count 2 for each 2p. 2, 4, then 5. It is 5p."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "coins",
+            "coins": [
+              2,
+              1,
+              1
+            ]
+          }
+        },
+        "seconds": 5,
+        "say": "Your turn. How much money?",
+        "yourTurn": {
+          "widget": {
+            "type": "money-entry",
+            "unit": "p",
+            "show": {
+              "kind": "coins",
+              "coins": [
+                2,
+                1,
+                1
+              ]
+            }
+          },
+          "answer": 4,
+          "react": {
+            "correct": "Yes! 2, then 3, 4. That is 4p.",
+            "other": "Start with 2 for the 2p. Then 3, 4. It is 4p."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "r-ext3-k2-reteach",
+    "title": "Swap for pennies",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "coins",
+            "coins": [
+              2,
+              2,
+              1
+            ]
+          },
+          "caption": "2p 2p 1p"
+        },
+        "seconds": 5,
+        "say": "Let us swap each coin for pennies."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 5
+          },
+          "caption": "5 pennies"
+        },
+        "seconds": 6,
+        "say": "Now count the pennies: 5. That is 5p."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "S2": "[[2, 1], [2, 2], [2, 1, 1], [2, 2, 1], [2, 2, 2], [2, 2, 1, 1], [2, 2, 2, 1], [2, 1, 1, 1], [2, 2, 2, 2]]",
+          "S3": "[[5, 1], [5, 2], [5, 1, 1], [5, 2, 1], [5, 2, 2], [5, 2, 1, 1], [5, 2, 2, 1], [5, 1, 1, 1]]",
+          "n1": {
+            "int": [
+              2,
+              5
+            ]
+          },
+          "i2": {
+            "int": [
+              0,
+              8
+            ]
+          },
+          "i3": {
+            "int": [
+              0,
+              7
+            ]
+          },
+          "cs": "band == 1 ? repeat(1, n1) : (band == 2 ? S2[i2] : S3[i3])",
+          "total": "sum(cs)",
+          "cnt": "len(cs)",
+          "ok": "cnt >= 3 && cnt != 5 && total - cnt >= 2 ? 1 : 0",
+          "how": "band == 1 ? 'Each 1p is one penny' : (band == 2 ? 'Count 2 for each 2p' : 'Start at 5 for the 5p')"
+        },
+        "rep": "coins",
+        "prompt": "How much money?",
+        "say": "How much money is here?",
+        "widget": {
+          "type": "money-entry",
+          "unit": "p",
+          "show": {
+            "kind": "coins",
+            "coins": "{cs}"
+          }
+        },
+        "answer": "total",
+        "answerText": "{total} pence",
+        "explain": "{how}. Altogether it is {total} pence.",
+        "misconceptions": [
+          {
+            "id": "counted_coins_not_value",
+            "when": "ok == 1 && response == cnt",
+            "example": "ok == 1 ? cnt : total"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "v": {
+            "int": [
+              4,
+              7
+            ]
+          },
+          "right": "band == 3 ? concat([5], repeat(2, floor((v - 5) / 2)), repeat(1, (v - 5) % 2)) : concat(repeat(2, floor(v / 2)), repeat(1, v % 2))",
+          "dc": "concat([2, 2], repeat(1, v - 2))",
+          "db": "repeat(1, v - 1)",
+          "pos": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "all": "insertAt([dc, db], pos, right)"
+        },
+        "bands": {
+          "1": {
+            "v": {
+              "int": [
+                2,
+                5
+              ]
+            }
+          },
+          "3": {
+            "v": {
+              "int": [
+                6,
+                8
+              ]
+            }
+          }
+        },
+        "rep": "audio",
+        "prompt": "Find the money.",
+        "say": "Which purse has {v} pence?",
+        "widget": {
+          "type": "single-choice",
+          "options": "{map(all, {value: str(sum(it)), alt: 'a purse with ' + join(map(it, money(it)), ', '), visual: {kind: 'coins', coins: it}})}"
+        },
+        "shuffle": false,
+        "answer": "str(v)",
+        "answerText": "the purse with {v} pence",
+        "explain": "Count what each coin is worth. Find {v} pence.",
+        "misconceptions": [
+          {
+            "id": "counted_coins_not_value",
+            "when": "response == str(v + 2)",
+            "example": "str(v + 2)"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "counted_coins_not_value",
+      "description": "Counts how many coins there are instead of what they are worth (says 3p for 2p, 2p and 1p)",
+      "reaction": "Count what each coin is worth. It is {answer}.",
+      "hint": "How much is a 2p worth?"
+    }
+  ]
+}

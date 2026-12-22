@@ -1,0 +1,617 @@
+{
+  "unit": "MA.Y3.NPV.4.k9",
+  "version": "0.3.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b01",
+  "sources": [
+    "NC Y3 maths statutory text (OGL): identify, represent and estimate numbers using different representations",
+    "KP description MA.Y3.NPV.4.k9"
+  ],
+  "meta": {
+    "title": "Round to 10 or 100"
+  },
+  "intro": "Today: round numbers to the nearest ten or the nearest hundred, using a number line.",
+  "win": "You can find the closest ten or hundred, even tricky ones like 349 and 95, {name}!",
+  "parentTip": "round the page number of a book to the nearest hundred, then the nearest ten. Try 349 and 350: why do they round to different hundreds?",
+  "episode": {
+    "id": "npv4-k9-main",
+    "title": "Which side of halfway?",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 300,
+            "max": 400,
+            "step": 10,
+            "labelEvery": 50,
+            "arrow": 362
+          }
+        },
+        "seconds": 6,
+        "say": "A trail of {items} is 362 steps long. Is that nearer 300 steps or 400 steps?"
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 300,
+            "max": 400,
+            "step": 10,
+            "labelEvery": 50,
+            "arrow": 362
+          },
+          "caption": "362 → 400"
+        },
+        "seconds": 6,
+        "say": "Halfway between 300 and 400 is 350. 362 is past halfway, so it rounds to 400."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "nearest 100? look at the tens",
+          "sub": "5 tens or more: round up"
+        },
+        "seconds": 6,
+        "say": "To round to the nearest hundred, look at the tens digit. 5 or more, we round up."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 300,
+            "max": 400,
+            "step": 10,
+            "labelEvery": 50,
+            "arrow": 349
+          }
+        },
+        "seconds": 5,
+        "say": "Round 349 to the nearest hundred. It ends in 9, and 9 is big, so 400! What is 349 to the nearest hundred?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "number",
+              "n": 349
+            },
+            "options": [
+              {
+                "label": "300",
+                "value": "300"
+              },
+              {
+                "label": "350",
+                "value": "350"
+              },
+              {
+                "label": "400",
+                "value": "400"
+              }
+            ]
+          },
+          "answer": "300",
+          "diagnose": [
+            {
+              "response": "400",
+              "key": "looked_at_ones"
+            },
+            {
+              "response": "350",
+              "key": "rounded_to_fifty"
+            }
+          ],
+          "react": {
+            "correct": "Yes! For hundreds, the tens digit decides. 4 tens is less than halfway, so 300.",
+            "looked_at_ones": "That's what I did! But for hundreds we look at the tens. 349 is just short of 350, so 300.",
+            "rounded_to_fifty": "350 isn't a hundred. 349 is just below halfway, so it rounds down to 300.",
+            "other": "349 is just short of halfway, 350. So it rounds down to 300."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "95 to the nearest 10"
+        },
+        "seconds": 4,
+        "say": "Your turn. Round 95 to the nearest ten.",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "number_line",
+              "min": 80,
+              "max": 110,
+              "labelEvery": 10
+            },
+            "maxDigits": 4
+          },
+          "answer": 100,
+          "diagnose": [
+            {
+              "response": 90,
+              "key": "half_rounded_down"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 95 is halfway between 90 and 100, so it goes up. The next ten after 90 is 100.",
+            "half_rounded_down": "95 is exactly halfway, and halfway goes up. The ten after 90 is 100.",
+            "other": "95 is halfway between 90 and 100. Halfway goes up: 100."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv4-k9-reteach",
+    "title": "More or less than half",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "hundreds": 3,
+            "tens": 6,
+            "ones": 2
+          },
+          "caption": "362"
+        },
+        "seconds": 6,
+        "say": "362 is 3 hundreds and 6 tens. Half a hundred is 5 tens, and 6 tens is more than that."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "hundreds": 4,
+            "tens": 0,
+            "ones": 0
+          },
+          "caption": "about 400"
+        },
+        "seconds": 5,
+        "say": "More than half way to the next hundred, so 362 rounds up to 400."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "side": {
+            "choose": [
+              "down",
+              "up"
+            ]
+          },
+          "H": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "td": {
+            "int": [
+              0,
+              4
+            ]
+          },
+          "tu": {
+            "int": [
+              5,
+              9
+            ]
+          },
+          "o": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "t": "side == 'down' ? td : tu",
+          "n": "100 * H + 10 * t + o",
+          "lo": "100 * H",
+          "hi": "lo + 100",
+          "right": "side == 'down' ? lo : hi"
+        },
+        "where": [
+          "n % 100 != 0"
+        ],
+        "bands": {
+          "1": {
+            "td": {
+              "int": [
+                0,
+                2
+              ]
+            },
+            "tu": {
+              "int": [
+                7,
+                9
+              ]
+            }
+          },
+          "3": {
+            "td": {
+              "choose": [
+                4,
+                4,
+                0
+              ]
+            },
+            "tu": {
+              "choose": [
+                5,
+                5,
+                9
+              ]
+            },
+            "o": {
+              "choose": [
+                0,
+                5,
+                9
+              ]
+            }
+          }
+        },
+        "rep": "number-line",
+        "prompt": "Round {n} to the nearest hundred.",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "number_line",
+            "min": "{lo}",
+            "max": "{hi}",
+            "step": 10,
+            "labelEvery": 50,
+            "arrow": "{n}"
+          },
+          "maxDigits": 4
+        },
+        "answer": "right",
+        "explain": "{n} has {t == 0 ? 'no tens' : plural(t, 'ten')}. Halfway is {lo + 50}, and {n} is {side == 'down' ? 'below' : (n == lo + 50 ? 'exactly at' : 'past')} it, so it rounds {side == 'down' ? 'down' : 'up'} to {right}.",
+        "misconceptions": [
+          {
+            "id": "looked_at_ones",
+            "when": "side == 'down' && o >= 5 && response == hi",
+            "example": "side == 'down' && o >= 5 ? hi : right"
+          },
+          {
+            "id": "rounded_down_hundreds_digit",
+            "when": "side == 'up' && response == lo",
+            "example": "side == 'up' ? lo : right"
+          },
+          {
+            "id": "rounded_to_ten",
+            "when": "o != 0 && abs(10 * round(n / 10) - right) > 1 && response == 10 * round(n / 10)",
+            "example": "o != 0 && abs(10 * round(n / 10) - right) > 1 ? 10 * round(n / 10) : right"
+          }
+        ],
+        "band3Trap": {
+          "reason": "4 or 5 tens right by halfway (349 vs 350), a 9 in the ones to tempt rounding up, or no tens (304)",
+          "when": "t == 4 || t == 5 || t == 0 || o == 9",
+          "rules": [
+            "looked_at_ones",
+            "rounded_down_hundreds_digit"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "place": {
+            "choose": [
+              "ten",
+              "hundred"
+            ]
+          },
+          "side": {
+            "choose": [
+              "down",
+              "up"
+            ]
+          },
+          "H": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "a": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "b": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "lowv": {
+            "int": [
+              0,
+              4
+            ]
+          },
+          "highv": {
+            "int": [
+              5,
+              9
+            ]
+          },
+          "t": "place == 'hundred' ? (side == 'down' ? lowv : highv) : a",
+          "o": "place == 'ten' ? (side == 'down' ? lowv : highv) : b",
+          "n": "100 * H + 10 * t + o",
+          "u": "place == 'ten' ? 10 : 100",
+          "lo": "u * floor(n / u)",
+          "hi": "lo + u",
+          "right": "side == 'down' ? lo : hi",
+          "other": "place == 'ten' ? 100 * round(n / 100) : 10 * round(n / 10)",
+          "third": "has([lo, hi], other) ? (side == 'down' ? hi + u : lo - u) : other",
+          "opts": "sorted([lo, hi, third])"
+        },
+        "where": [
+          "n % u != 0",
+          "third > 0"
+        ],
+        "bands": {
+          "1": {
+            "lowv": {
+              "int": [
+                1,
+                3
+              ]
+            },
+            "highv": {
+              "int": [
+                7,
+                9
+              ]
+            }
+          },
+          "3": {
+            "lowv": {
+              "choose": [
+                4,
+                0
+              ]
+            },
+            "highv": {
+              "choose": [
+                5,
+                5,
+                9
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "Round {n} to the nearest {place}.",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "number",
+            "n": "{n}"
+          },
+          "options": "{opts}"
+        },
+        "shuffle": false,
+        "answer": "str(right)",
+        "explain": "To the nearest {place}, look at the {place == 'ten' ? 'ones' : 'tens'} digit: {place == 'ten' ? o : t}. {side == 'down' ? 'Less than 5, so round down' : '5 or more, so round up'} to {right}.",
+        "misconceptions": [
+          {
+            "id": "half_rounded_down",
+            "when": "place == 'ten' && o == 5 && response == str(lo)",
+            "example": "place == 'ten' && o == 5 ? str(lo) : str(right)"
+          },
+          {
+            "id": "rounded_down_tens_digit",
+            "when": "place == 'ten' && o > 5 && response == str(lo)",
+            "example": "place == 'ten' && o > 5 ? str(lo) : str(right)"
+          },
+          {
+            "id": "rounded_down_hundreds_digit",
+            "when": "place == 'hundred' && side == 'up' && response == str(lo)",
+            "example": "place == 'hundred' && side == 'up' ? str(lo) : str(right)"
+          },
+          {
+            "id": "looked_at_ones",
+            "when": "place == 'hundred' && side == 'down' && o >= 5 && response == str(hi)",
+            "example": "place == 'hundred' && side == 'down' && o >= 5 ? str(hi) : str(right)"
+          }
+        ],
+        "band3Trap": {
+          "reason": "a 4 or 5 right by halfway (345, 350), a 9 to tempt rounding up, or a 0 in the tens for the nearest hundred (304)",
+          "when": "has([0, 4, 5, 9], place == 'ten' ? o : t)",
+          "rules": [
+            "half_rounded_down",
+            "rounded_down_hundreds_digit"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "side": {
+            "choose": [
+              "down",
+              "up"
+            ]
+          },
+          "H": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "t": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "od": {
+            "int": [
+              1,
+              4
+            ]
+          },
+          "ou": {
+            "int": [
+              5,
+              9
+            ]
+          },
+          "o": "side == 'down' ? od : ou",
+          "n": "100 * H + 10 * t + o",
+          "lo": "n - o",
+          "hi": "lo + 10",
+          "right": "side == 'down' ? lo : hi"
+        },
+        "bands": {
+          "1": {
+            "t": {
+              "int": [
+                1,
+                8
+              ]
+            },
+            "od": {
+              "int": [
+                1,
+                3
+              ]
+            },
+            "ou": {
+              "int": [
+                7,
+                9
+              ]
+            }
+          },
+          "3": {
+            "t": {
+              "choose": [
+                9,
+                9,
+                0
+              ]
+            },
+            "od": {
+              "choose": [
+                4
+              ]
+            },
+            "ou": {
+              "choose": [
+                5,
+                5,
+                6
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "Round {n} to the nearest ten.",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "number",
+            "n": "{n}"
+          },
+          "maxDigits": 4
+        },
+        "answer": "right",
+        "explain": "{n} is between {lo} and {hi}. {o == 5 ? 'It is exactly halfway, so it goes up' : (o > 5 ? 'It is past halfway, so it goes up' : 'It is below halfway, so it goes down')} to {right}.",
+        "misconceptions": [
+          {
+            "id": "no_new_hundred",
+            "when": "t == 9 && side == 'up' && response == hi - 100",
+            "example": "t == 9 && side == 'up' ? hi - 100 : right"
+          },
+          {
+            "id": "half_rounded_down",
+            "when": "o == 5 && response == lo",
+            "example": "o == 5 ? lo : right"
+          },
+          {
+            "id": "rounded_down_tens_digit",
+            "when": "o > 5 && response == lo",
+            "example": "o > 5 ? lo : right"
+          },
+          {
+            "id": "next_ten_up",
+            "when": "side == 'down' && response == hi",
+            "example": "side == 'down' ? hi : right"
+          }
+        ],
+        "band3Trap": {
+          "reason": "9 tens with 5 or more ones, so rounding up makes a new hundred (395 → 400), or no tens (304 → 300)",
+          "when": "t == 9 || t == 0",
+          "rules": [
+            "no_new_hundred"
+          ]
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "looked_at_ones",
+      "description": "Rounds to the nearest hundred by looking at the ones digit instead of the tens (349 → 400 because of the 9)",
+      "reaction": "For the nearest hundred, the tens digit decides. It's {answer}.",
+      "hint": "Which digit tells you if you are past halfway to the next hundred?"
+    },
+    {
+      "id": "rounded_down_hundreds_digit",
+      "description": "Keeps the hundreds digit and drops the rest, even when the next hundred is nearer (362 → 300)",
+      "reaction": "It's past halfway, so it rounds up to the next hundred. It's {answer}.",
+      "hint": "Where is halfway between the two hundreds? Is the number past it?"
+    },
+    {
+      "id": "rounded_to_ten",
+      "description": "Rounds to the nearest ten when asked for the nearest hundred (362 → 360)",
+      "reaction": "That's the nearest ten. The nearest hundred is {answer}.",
+      "hint": "A hundred ends in two zeros. Which hundreds is it between?"
+    },
+    {
+      "id": "half_rounded_down",
+      "description": "Takes a number ending in 5 down to the ten below instead of up (95 → 90, 405 → 400)",
+      "reaction": "Halfway numbers go up. It's {answer}.",
+      "hint": "Is it exactly halfway? Which way do we agree to go then?"
+    },
+    {
+      "id": "rounded_down_tens_digit",
+      "description": "Keeps the tens digit and drops the ones, even when the next ten is nearer (237 → 230)",
+      "reaction": "It's past halfway, so it rounds up to the next ten. It's {answer}.",
+      "hint": "How many steps on to the next ten? Is that fewer?"
+    },
+    {
+      "id": "next_ten_up",
+      "description": "Always goes to the next ten up, even when the ten below is nearer (432 → 440)",
+      "reaction": "The ten below is nearer here. It's {answer}.",
+      "hint": "How many steps back to the ten below? How many on to the next ten?"
+    },
+    {
+      "id": "no_new_hundred",
+      "description": "Rounding up past 9 tens, resets the tens but keeps the same hundreds (396 → 300 instead of 400)",
+      "reaction": "Ten tens make a new hundred, so the hundreds go up. It's {answer}.",
+      "hint": "What comes after 390 when you count in tens?"
+    }
+  ]
+}

@@ -1,0 +1,333 @@
+{
+  "unit": "MA.Y2.M.1.k7",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch G; review-lint clean-up 2026-12-15",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): choose and use appropriate standard units to estimate and measure length/height in any direction (m/cm); mass (kg/g); temperature (°C); capacity (litres/ml) to the nearest appropriate unit, using rulers, scales, thermometers and measuring vessels",
+    "KP description MA.Y2.M.1.k7"
+  ],
+  "meta": {
+    "title": "Millilitres or litres?"
+  },
+  "intro": "Today: choose millilitres or litres for how much something holds.",
+  "win": "Small containers in ml, big ones in l. You can choose, {name}!",
+  "parentTip": "at bath time, ask: does the bath hold millilitres or litres? What about the cup you pour with?",
+  "episode": {
+    "id": "m1-k7-main",
+    "title": "Cup or bath?",
+    "beats": [
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "ml or l?",
+          "sub": "a cup and a bath"
+        },
+        "seconds": 5,
+        "say": "I have a tiny cup and a big bath. How do we say how much each one holds?"
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "small: ml",
+          "sub": "a spoon, a cup, a glass"
+        },
+        "seconds": 5,
+        "say": "Small containers hold millilitres, ml. A teaspoon holds about 5 millilitres."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "big: l",
+          "sub": "a bucket, a sink, a bath"
+        },
+        "seconds": 5,
+        "say": "Big containers hold litres, l. A bucket holds about 10 litres."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "a bath"
+        },
+        "seconds": 5,
+        "say": "A bath holds a lot of water. I'll say it in millilitres! Which unit should I use, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "text",
+              "text": "a bath"
+            },
+            "options": [
+              {
+                "label": "millilitres (ml)",
+                "value": "ml",
+                "say": "millilitres"
+              },
+              {
+                "label": "litres (l)",
+                "value": "l",
+                "say": "litres"
+              }
+            ]
+          },
+          "answer": "l",
+          "diagnose": [
+            {
+              "response": "ml",
+              "key": "unit_too_small"
+            }
+          ],
+          "react": {
+            "correct": "Yes! A bath is big, so litres fit better.",
+            "unit_too_small": "That's what I picked! But a bath holds lots. Litres are the bigger unit, so use litres.",
+            "other": "A bath holds lots of water, so we use litres."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "an egg cup"
+        },
+        "seconds": 4,
+        "say": "Your turn. Which unit for how much an egg cup holds?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "text",
+              "text": "an egg cup"
+            },
+            "options": [
+              {
+                "label": "millilitres (ml)",
+                "value": "ml",
+                "say": "millilitres"
+              },
+              {
+                "label": "litres (l)",
+                "value": "l",
+                "say": "litres"
+              }
+            ]
+          },
+          "answer": "ml",
+          "diagnose": [
+            {
+              "response": "l",
+              "key": "unit_too_big"
+            }
+          ],
+          "react": {
+            "correct": "Yes! An egg cup is tiny, so millilitres.",
+            "unit_too_big": "An egg cup holds only a little. Use millilitres.",
+            "other": "An egg cup is small, so we use millilitres."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "m1-k7-reteach",
+    "title": "Fill the jug",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "jug",
+            "max": 100,
+            "major": 20,
+            "minor": 10,
+            "value": 50,
+            "unit": "ml"
+          },
+          "caption": "an egg cup: about 50 ml"
+        },
+        "seconds": 5,
+        "say": "An egg cup of water fills this small jug to 50. An egg cup holds about 50 millilitres."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "jug",
+            "max": 5,
+            "major": 1,
+            "value": 4,
+            "unit": "l"
+          },
+          "caption": "a watering can: about 4 l"
+        },
+        "seconds": 5,
+        "say": "A small watering can fills this big jug to 4. It holds about 4 litres. Litres are much bigger."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "i": {
+            "int": [
+              0,
+              11
+            ]
+          },
+          "obj": "at(['a teacup', 'a spoon', 'an egg cup', 'a glass', 'a yogurt pot', 'a small bottle', 'a bath', 'a bucket', 'a paddling pool', 'a kitchen sink', 'a watering can', 'a fish tank', 'a big spoon', 'a tall glass', 'a large mug', 'a big yogurt pot', 'a small bucket', 'a little paddling pool', 'a small fish tank', 'a baby bath'], i)",
+          "big": "at([0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1], i)",
+          "u": "big == 1 ? 'l' : 'ml'"
+        },
+        "rep": "text-passage",
+        "prompt": "How much does {obj} hold? ml or l?",
+        "say": "Which unit would you use for how much {obj} holds?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "text",
+            "text": "{obj}"
+          },
+          "options": [
+            {
+              "label": "millilitres (ml)",
+              "value": "ml",
+              "say": "millilitres"
+            },
+            {
+              "label": "litres (l)",
+              "value": "l",
+              "say": "litres"
+            }
+          ]
+        },
+        "shuffle": false,
+        "answer": "u",
+        "answerText": "{big == 1 ? 'litres' : 'millilitres'}",
+        "explain": "{big == 1 ? 'It is big, so litres.' : 'It is small, so millilitres.'}",
+        "misconceptions": [
+          {
+            "id": "unit_too_small",
+            "when": "big == 1 && response == 'ml'",
+            "example": "'ml'"
+          },
+          {
+            "id": "unit_too_big",
+            "when": "big == 0 && response == 'l'",
+            "example": "'l'"
+          }
+        ],
+        "bands": {
+          "3": {
+            "i": {
+              "int": [
+                12,
+                19
+              ]
+            }
+          }
+        },
+        "band3Trap": {
+          "reason": "the describing word points the wrong way (a big spoon, a small bucket)",
+          "when": "i >= 12",
+          "rules": [
+            "unit_too_small",
+            "unit_too_big"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "s": {
+            "choose": [
+              0,
+              1
+            ]
+          },
+          "ci": {
+            "int": [
+              0,
+              3
+            ]
+          },
+          "cont": "s == 0 ? at(['an egg cup', 'a little yogurt pot', 'a paint pot', 'a toy teacup'], ci) : at(['a kettle', 'a big pan', 'a small watering can', 'a washing-up bowl'], ci)",
+          "v": "s == 0 ? at([50, 80, 60, 40], ci) : at([2, 3, 4, 5], ci)",
+          "u": "s == 0 ? 'ml' : 'l'"
+        },
+        "rep": "jug",
+        "prompt": "This fills {cont}. ml or l?",
+        "say": "This jug shows how much water fills {cont}. How much does it hold?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "jug",
+            "max": "{s == 0 ? 100 : 5}",
+            "major": "{s == 0 ? 20 : 1}",
+            "minor": "{s == 0 ? 10 : 1}",
+            "value": "{v}"
+          },
+          "options": [
+            {
+              "label": "{v} ml",
+              "value": "ml",
+              "say": "{plural(v, 'millilitre')}"
+            },
+            {
+              "label": "{v} l",
+              "value": "l",
+              "say": "{plural(v, 'litre')}"
+            }
+          ]
+        },
+        "shuffle": false,
+        "answer": "u",
+        "answerText": "{s == 0 ? plural(v, 'millilitre') : plural(v, 'litre')}",
+        "explain": "{s == 0 ? 'It holds only a little, so it is about ' + plural(v, 'millilitre') : 'It holds a lot of water, so it is about ' + plural(v, 'litre')}.",
+        "misconceptions": [
+          {
+            "id": "unit_too_small",
+            "when": "s == 1 && response == 'ml'",
+            "example": "'ml'"
+          },
+          {
+            "id": "unit_too_big",
+            "when": "s == 0 && response == 'l'",
+            "example": "'l'"
+          }
+        ],
+        "bands": {
+          "3": {
+            "cont": "s == 0 ? at(['a big spoon', 'a large egg cup', 'a big paint pot', 'a tall toy cup'], ci) : at(['a small kettle', 'a little watering can', 'a small bucket', 'a small fish tank'], ci)",
+            "v": "s == 0 ? at([20, 60, 90, 70], ci) : at([1, 3, 5, 5], ci)"
+          }
+        },
+        "band3Trap": {
+          "reason": "the describing word points the wrong way (a big paint pot, a small kettle)",
+          "when": "has(['a big spoon', 'a large egg cup', 'a big paint pot', 'a tall toy cup', 'a small kettle', 'a little watering can', 'a small bucket', 'a small fish tank'], cont)",
+          "rules": [
+            "unit_too_small",
+            "unit_too_big"
+          ]
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "unit_too_small",
+      "description": "Picks millilitres for something that holds a lot (says a bath or a bucket holds millilitres)",
+      "reaction": "That holds a lot! A bigger unit fits better: {answer}.",
+      "hint": "Could you lift it full of water with one hand?"
+    },
+    {
+      "id": "unit_too_big",
+      "description": "Picks litres for something that holds a little (says an egg cup holds 50 litres)",
+      "reaction": "That holds only a little. A smaller unit fits better: {answer}.",
+      "hint": "Could you lift it full of water with one hand?"
+    }
+  ]
+}

@@ -1,0 +1,564 @@
+{
+  "unit": "MA.Y3.AS.1b.k3",
+  "version": "0.3.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b03",
+  "sources": [
+    "NC Y3 maths statutory text (OGL): add and subtract numbers mentally, including: a three-digit number and tens",
+    "KP description MA.Y3.AS.1b.k3"
+  ],
+  "meta": {
+    "title": "Add tens in your head"
+  },
+  "intro": "Today: add tens to a three-digit number in your head, like 346 add 70.",
+  "win": "Tens join the tens, and ten tens make a hundred. You've got it, {name}.",
+  "parentTip": "use £1 coins and 10p coins. Make £3 and 40p, then add seven 10p coins. Swap ten 10p coins for £1.",
+  "episode": {
+    "id": "as1b-k3-main",
+    "title": "Tens join the tens",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "hundreds": 3,
+            "tens": 4,
+            "ones": 6
+          },
+          "caption": "346"
+        },
+        "seconds": 5,
+        "say": "There are 346 {items} at {setting}. 7 more bags of ten arrive."
+      },
+      {
+        "scene": "Regroup",
+        "props": {
+          "hundreds": 3,
+          "tens": 4,
+          "ones": 6,
+          "steps": [
+            {
+              "do": "add",
+              "tens": 7
+            },
+            {
+              "do": "make-hundred"
+            }
+          ],
+          "caption": "blocks"
+        },
+        "seconds": 8,
+        "say": "4 tens and 7 tens make 11 tens. Ten tens make a new hundred. 4 hundreds, 1 ten and 6 ones."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "346 + 70 = 416",
+          "sub": "11 tens = 1 hundred and 1 ten"
+        },
+        "seconds": 5,
+        "say": "346 add 70 is 416. The 6 ones stay the same."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "345 + 30 = ?"
+        },
+        "seconds": 6,
+        "say": "345 add 30. 5 and 3 make 8, so it's 348! What do you get, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                345,
+                "+",
+                30,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 375,
+          "diagnose": [
+            {
+              "response": 348,
+              "key": "added_tens_to_ones"
+            },
+            {
+              "response": 645,
+              "key": "added_to_hundreds"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 30 is 3 tens. 4 tens and 3 tens make 7 tens: 375.",
+            "added_tens_to_ones": "That's what I did! But 30 is 3 tens, not 3 ones. 7 tens and 5 ones: 375.",
+            "added_to_hundreds": "30 is 3 tens, not 3 hundreds. The hundreds stay 3. 375.",
+            "other": "30 is 3 tens. 4 tens and 3 tens make 7 tens. The 5 ones stay: 375."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "hundreds": 2,
+            "tens": 6,
+            "ones": 4
+          },
+          "caption": "264 + 50"
+        },
+        "seconds": 5,
+        "say": "Your turn. Here is 264. Add 5 tens, then make a new hundred if you can.",
+        "yourTurn": {
+          "widget": {
+            "type": "base-10-build",
+            "start": 264,
+            "only": "add",
+            "target": 314,
+            "answer": "blocks"
+          },
+          "answer": 314,
+          "react": {
+            "correct": "Yes! 6 tens and 5 tens make 11 tens: a new hundred and 1 ten. 314.",
+            "other": "6 tens and 5 tens make 11 tens. Exchange ten tens for a hundred. 3 hundreds, 1 ten and 4 ones: 314."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as1b-k3-reteach",
+    "title": "Jumps of ten",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 340,
+          "max": 420,
+          "start": 346,
+          "jumps": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "step": 2,
+          "labelEvery": 10
+        },
+        "seconds": 9,
+        "say": "346 add 70 is seven jumps of ten: 356, 366, 376, 386, 396, 406, 416."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "346 + 70 = 416",
+          "sub": "we went past 400"
+        },
+        "seconds": 5,
+        "say": "Every jump changed the tens. The 6 ones never changed."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "band3Trap": {
+          "reason": "the tens cross a hundred (346 + 70) or make exactly 10 tens (367 + 40), or a zero tens digit (307 + 20)",
+          "when": "tens(a) + k >= 10 || tens(a) == 0",
+          "rules": [
+            "no_new_hundred"
+          ]
+        },
+        "vars": {
+          "kind": {
+            "choose": [
+              "none",
+              "cross",
+              "zero",
+              "zeroa"
+            ]
+          },
+          "h": {
+            "int": [
+              1,
+              8
+            ]
+          },
+          "o": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "k": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "r": {
+            "int": [
+              0,
+              2519
+            ]
+          },
+          "r2": {
+            "int": [
+              0,
+              2519
+            ]
+          },
+          "tt": "kind == 'none' ? r % (10 - k) : (kind == 'cross' ? 11 - k + r % (k - 1) : (kind == 'zero' ? 10 - k : 0))",
+          "oo": "kind == 'zeroa' ? 1 + r2 % 9 : o",
+          "a": "h * 100 + tt * 10 + oo",
+          "b": "10 * k"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "none",
+                "none",
+                "zeroa"
+              ]
+            },
+            "k": {
+              "int": [
+                1,
+                4
+              ]
+            },
+            "h": {
+              "int": [
+                1,
+                5
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "cross",
+                "cross",
+                "zero",
+                "zeroa"
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "{a} + {b} = ?",
+        "say": "What is {a} add {b}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "equation",
+            "parts": [
+              "{a}",
+              "+",
+              "{b}",
+              "=",
+              null
+            ]
+          }
+        },
+        "answer": "a + b",
+        "explain": "{b} is {plural(k, 'ten')}. {tens(a) == 0 ? 'There are no tens yet, so now there ' + (k == 1 ? 'is 1 ten' : 'are ' + k + ' tens') + '.' : plural(tens(a), 'ten') + ' and ' + plural(k, 'ten') + ' make ' + (tens(a) + k) + ' tens.'}{tens(a) + k >= 10 ? ' Ten tens make a new hundred, so ' + (tens(a) + k == 10 ? 'no tens are' : plural(tens(a) + k - 10, 'ten') + (tens(a) + k - 10 == 1 ? ' is' : ' are')) + ' left.' : ''} The ones stay the same. So {a} add {b} is {a + b}.",
+        "misconceptions": [
+          {
+            "id": "no_new_hundred",
+            "when": "((tens(a) + k >= 10) && (a + b - 100) != null && (a + b - 100) >= 0 && !has([a, b], a + b - 100) && abs((a + b - 100) - (answer)) > 1) && (response == (a + b - 100))",
+            "example": "((tens(a) + k >= 10) && (a + b - 100) != null && (a + b - 100) >= 0 && !has([a, b], a + b - 100) && abs((a + b - 100) - (answer)) > 1) ? (a + b - 100) : answer"
+          },
+          {
+            "id": "added_tens_to_ones",
+            "when": "((ones(a) + k <= 9) && (a + k) != null && (a + k) >= 0 && !has([a, b], a + k) && abs((a + k) - (answer)) > 1 && (a + k) != (a + b - 100)) && (response == (a + k))",
+            "example": "((ones(a) + k <= 9) && (a + k) != null && (a + k) >= 0 && !has([a, b], a + k) && abs((a + k) - (answer)) > 1 && (a + k) != (a + b - 100)) ? (a + k) : answer"
+          },
+          {
+            "id": "added_to_hundreds",
+            "when": "((hundreds(a) + k <= 9) && (a + 100 * k) != null && (a + 100 * k) >= 0 && !has([a, b], a + 100 * k) && abs((a + 100 * k) - (answer)) > 1 && (a + 100 * k) != (a + b - 100) && (a + 100 * k) != (a + k)) && (response == (a + 100 * k))",
+            "example": "((hundreds(a) + k <= 9) && (a + 100 * k) != null && (a + 100 * k) >= 0 && !has([a, b], a + 100 * k) && abs((a + 100 * k) - (answer)) > 1 && (a + 100 * k) != (a + b - 100) && (a + 100 * k) != (a + k)) ? (a + 100 * k) : answer"
+          },
+          {
+            "id": "subtracted",
+            "when": "((true) && (a - b) != null && (a - b) >= 0 && !has([a, b], a - b) && abs((a - b) - (answer)) > 1 && (a - b) != (a + b - 100) && (a - b) != (a + k) && (a - b) != (a + 100 * k)) && (response == (a - b))",
+            "example": "((true) && (a - b) != null && (a - b) >= 0 && !has([a, b], a - b) && abs((a - b) - (answer)) > 1 && (a - b) != (a + b - 100) && (a - b) != (a + k) && (a - b) != (a + 100 * k)) ? (a - b) : answer"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "band3Trap": {
+          "reason": "the tens cross a hundred (346 + 70) or make exactly 10 tens (367 + 40), or a zero tens digit (307 + 20)",
+          "when": "tens(a) + k >= 10 || tens(a) == 0",
+          "rules": [
+            "no_new_hundred"
+          ]
+        },
+        "vars": {
+          "kind": {
+            "choose": [
+              "none",
+              "cross",
+              "zero",
+              "zeroa"
+            ]
+          },
+          "h": {
+            "int": [
+              1,
+              8
+            ]
+          },
+          "o": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "k": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "r": {
+            "int": [
+              0,
+              2519
+            ]
+          },
+          "r2": {
+            "int": [
+              0,
+              2519
+            ]
+          },
+          "tt": "kind == 'none' ? r % (10 - k) : (kind == 'cross' ? 11 - k + r % (k - 1) : (kind == 'zero' ? 10 - k : 0))",
+          "oo": "kind == 'zeroa' ? 1 + r2 % 9 : o",
+          "a": "h * 100 + tt * 10 + oo",
+          "b": "10 * k"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "none",
+                "none",
+                "zeroa"
+              ]
+            },
+            "k": {
+              "int": [
+                1,
+                4
+              ]
+            },
+            "h": {
+              "int": [
+                1,
+                5
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "cross",
+                "cross",
+                "zero",
+                "zeroa"
+              ]
+            }
+          }
+        },
+        "rep": "base-10",
+        "prompt": "{a} + {b} = ?",
+        "say": "Here is {a}, and {plural(k, 'ten')} more. How many altogether?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "blocks",
+                "hundreds": "{hundreds(a)}",
+                "tens": "{tens(a)}",
+                "ones": "{ones(a)}"
+              },
+              {
+                "kind": "text",
+                "text": "+"
+              },
+              {
+                "kind": "blocks",
+                "tens": "{k}",
+                "ones": 0
+              }
+            ]
+          }
+        },
+        "answer": "a + b",
+        "explain": "{b} is {plural(k, 'ten')}. {tens(a) == 0 ? 'There are no tens yet, so now there ' + (k == 1 ? 'is 1 ten' : 'are ' + k + ' tens') + '.' : plural(tens(a), 'ten') + ' and ' + plural(k, 'ten') + ' make ' + (tens(a) + k) + ' tens.'}{tens(a) + k >= 10 ? ' Ten tens make a new hundred, so ' + (tens(a) + k == 10 ? 'no tens are' : plural(tens(a) + k - 10, 'ten') + (tens(a) + k - 10 == 1 ? ' is' : ' are')) + ' left.' : ''} The ones stay the same. So {a} add {b} is {a + b}.",
+        "misconceptions": [
+          {
+            "id": "no_new_hundred",
+            "when": "((tens(a) + k >= 10) && (a + b - 100) != null && (a + b - 100) >= 0 && !has([a, b, k, hundreds(a), tens(a), ones(a)], a + b - 100) && abs((a + b - 100) - (answer)) > 1) && (response == (a + b - 100))",
+            "example": "((tens(a) + k >= 10) && (a + b - 100) != null && (a + b - 100) >= 0 && !has([a, b, k, hundreds(a), tens(a), ones(a)], a + b - 100) && abs((a + b - 100) - (answer)) > 1) ? (a + b - 100) : answer"
+          },
+          {
+            "id": "added_tens_to_ones",
+            "when": "((ones(a) + k <= 9) && (a + k) != null && (a + k) >= 0 && !has([a, b, k, hundreds(a), tens(a), ones(a)], a + k) && abs((a + k) - (answer)) > 1 && (a + k) != (a + b - 100)) && (response == (a + k))",
+            "example": "((ones(a) + k <= 9) && (a + k) != null && (a + k) >= 0 && !has([a, b, k, hundreds(a), tens(a), ones(a)], a + k) && abs((a + k) - (answer)) > 1 && (a + k) != (a + b - 100)) ? (a + k) : answer"
+          },
+          {
+            "id": "added_to_hundreds",
+            "when": "((hundreds(a) + k <= 9) && (a + 100 * k) != null && (a + 100 * k) >= 0 && !has([a, b, k, hundreds(a), tens(a), ones(a)], a + 100 * k) && abs((a + 100 * k) - (answer)) > 1 && (a + 100 * k) != (a + b - 100) && (a + 100 * k) != (a + k)) && (response == (a + 100 * k))",
+            "example": "((hundreds(a) + k <= 9) && (a + 100 * k) != null && (a + 100 * k) >= 0 && !has([a, b, k, hundreds(a), tens(a), ones(a)], a + 100 * k) && abs((a + 100 * k) - (answer)) > 1 && (a + 100 * k) != (a + b - 100) && (a + 100 * k) != (a + k)) ? (a + 100 * k) : answer"
+          },
+          {
+            "id": "subtracted",
+            "when": "((true) && (a - b) != null && (a - b) >= 0 && !has([a, b, k, hundreds(a), tens(a), ones(a)], a - b) && abs((a - b) - (answer)) > 1 && (a - b) != (a + b - 100) && (a - b) != (a + k) && (a - b) != (a + 100 * k)) && (response == (a - b))",
+            "example": "((true) && (a - b) != null && (a - b) >= 0 && !has([a, b, k, hundreds(a), tens(a), ones(a)], a - b) && abs((a - b) - (answer)) > 1 && (a - b) != (a + b - 100) && (a - b) != (a + k) && (a - b) != (a + 100 * k)) ? (a - b) : answer"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "band3Trap": {
+          "reason": "the tens cross a hundred (346 + 70) or make exactly 10 tens (367 + 40), or a zero tens digit (307 + 20)",
+          "when": "tens(a) + k >= 10 || tens(a) == 0"
+        },
+        "vars": {
+          "kind": {
+            "choose": [
+              "none",
+              "cross",
+              "zero",
+              "zeroa"
+            ]
+          },
+          "h": {
+            "int": [
+              1,
+              8
+            ]
+          },
+          "o": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "k": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "r": {
+            "int": [
+              0,
+              2519
+            ]
+          },
+          "r2": {
+            "int": [
+              0,
+              2519
+            ]
+          },
+          "tt": "kind == 'none' ? r % (10 - k) : (kind == 'cross' ? 11 - k + r % (k - 1) : (kind == 'zero' ? 10 - k : 0))",
+          "oo": "kind == 'zeroa' ? 1 + r2 % 9 : o",
+          "a": "h * 100 + tt * 10 + oo",
+          "b": "10 * k"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "none",
+                "none",
+                "zeroa"
+              ]
+            },
+            "k": {
+              "int": [
+                1,
+                4
+              ]
+            },
+            "h": {
+              "int": [
+                1,
+                5
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "cross",
+                "cross",
+                "zero",
+                "zeroa"
+              ]
+            }
+          }
+        },
+        "rep": "base-10",
+        "prompt": "Add {b} to {a}. Show the answer with blocks.",
+        "say": "Here is {a}. Add {plural(k, 'ten')}. If you get ten tens, make a new hundred.",
+        "widget": {
+          "type": "base-10-build",
+          "start": "{a}",
+          "only": "add",
+          "target": "{a + b}",
+          "answer": "blocks"
+        },
+        "answer": "{hundreds: hundreds(a + b), tens: tens(a + b), ones: ones(a + b)}",
+        "answerText": "{a + b}",
+        "explain": "{b} is {plural(k, 'ten')}. {tens(a) == 0 ? 'There are no tens yet, so now there ' + (k == 1 ? 'is 1 ten' : 'are ' + k + ' tens') + '.' : plural(tens(a), 'ten') + ' and ' + plural(k, 'ten') + ' make ' + (tens(a) + k) + ' tens.'}{tens(a) + k >= 10 ? ' Ten tens make a new hundred, so ' + (tens(a) + k == 10 ? 'no tens are' : plural(tens(a) + k - 10, 'ten') + (tens(a) + k - 10 == 1 ? ' is' : ' are')) + ' left.' : ''} The ones stay the same. So {a} add {b} is {a + b}."
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "no_new_hundred",
+      "description": "Doesn't turn ten tens into a new hundred, so the hundreds digit stays the same (346 + 70 → 316)",
+      "reaction": "The tens made 10 or more. Ten tens make a new hundred, so the hundreds go up. It's {answer}.",
+      "hint": "Add the tens. Is that 10 or more?"
+    },
+    {
+      "id": "added_tens_to_ones",
+      "description": "Adds a multiple of ten to the ones digit instead of the tens (345 + 30 → 348)",
+      "reaction": "Those are tens, so they join the tens. The ones stay the same. It's {answer}.",
+      "hint": "How many tens are you adding? Which digit shows the tens?"
+    },
+    {
+      "id": "added_to_hundreds",
+      "description": "Adds the tens to the hundreds digit instead of the tens (345 + 30 → 645)",
+      "reaction": "Those are tens, not hundreds. They join the tens. It's {answer}.",
+      "hint": "How many tens are you adding? Which digit shows the tens?"
+    },
+    {
+      "id": "subtracted",
+      "description": "Takes away instead of adding (346 + 70 → 276)",
+      "reaction": "This one adds, so the answer is bigger than the first number. It's {answer}.",
+      "hint": "Look at the sign. Is it add or take away?"
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+# Pip — a maths buddy (prototype)
+
+A web app a 6–7 year old opens on their own. Pip, the buddy, finds something they haven't learnt yet, teaches it in a short animated episode with "your turn" moments, practises it, checks it, and re-checks it days later to prove it stuck.
+
+The app loads the full knowledge-point map (Maths, English and Science, Reception to Year 13: 4,946 knowledge points). It is lazy-loaded per subject, and units without content are skipped. Content today is maths: Reception to Year 3 have a pack for every knowledge point, and Years 4–6 are about a third written. Packs are drafts (`meta.reviewed: false`): no teacher has reviewed them yet.
+
+The parent picks the child's school year at setup. On the first session for that year, a short adaptive quick check (at most 10 items) looks for gaps in earlier years. After that the child is taught their own year. Earlier years are offered only where a gap was found, and later years only once everything taught up to them is secure. The child flow is maths-only for now: English and science load only when "Show English and science" is switched on in Grown-ups → Settings (it is off by default).
+
+Platform changes and open decisions: `research/platform/CHANGES.md`. Curriculum statements quoted in the map come from the National Curriculum, the EYFS framework and DfE subject content: contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+
+## Run it
+
+```bash
+npm install
+npm run dev                 # http://localhost:5173. On an iPad on the same Wi-Fi, use the Network URL
+npm test                    # engine, content, curriculum, migration, widget and simulated-session tests
+npm run typecheck
+npm run build               # static build in dist/ (host anywhere)
+npm run curriculum:import   # copy the knowledge-point map into the app (see below)
+npm run content:check       # validate every pack strictly, lints included (for content authors)
+npm run content:coverage -- --year Y3   # which knowledge points of a year have packs, missing, extras
+```
+
+- On first run, a grown-up enters the child's name, one interest (it sets the story theme) and an optional reward.
+- **Grown-ups** button (press and hold for 2 s) has these tabs:
+  - progress, with "still knew it" proof
+  - content review: watch every episode, and see what loaded, what was rejected and how many knowledge points have no content yet
+  - settings
+  - testing tools that jump the clock forward so re-checks come due
+- `?mute=1` turns speech off.
+- `?storyboard=<kp id>[,<kp id>…]` shows a pack's episode and re-teach beats as stills, with Pip's lines and the your-turn widgets. It is meant for reviewers, and is also linked from Grown-ups → Content.
+
+## Architecture
+
+Modules pass data to each other and don't reach into each other's internals. The engine (`src/core`) has no React and is fully tested. Registries are found automatically (`import.meta.glob`), so adding a file is enough: there are no lists to keep in sync by hand.
+
+```
+src/curriculum/data/<subject>/<year>.json   knowledge-point map (SPEC format), imported from research/knowledge-points
+src/curriculum/aliases.json                 old unit ids → knowledge-point ids (migrates stored progress)
+src/curriculum/index.ts                     finds the data files; loadCurriculum(subjects) loads them lazily (one chunk per file)
+src/catalog.ts                              loadCatalog(subjects): curriculum + validated packs + load report (the one wiring point)
+
+src/core/curriculum   kp.ts loader (SPEC → graph), ids, vocabularies, graph (index, order, effective prereqs)
+src/core/events       append-only event log (the source of truth) + migrate.ts (id/rep renames)
+src/core/learner      mastery per unit, folded from events
+src/core/planner      planner: what's allowed next (skips units with no content; scope.ts = school year + subjects)
+                      · picker: chooses within that
+src/core/items        registry.ts + generators/*.ts (code generators and the data-driven "template" generator),
+                      expr.ts (safe expression language), words.ts (number words)
+src/core/grader       answer checks: number (±tolerance), text (normalised), choice, set, list, pairs, point, tens/ones, blanks
+src/core/content      pack types, schemas (visuals, widget specs), validate.ts (pack checks at load)
+src/core/stages       check, teach, practise, quiz, reflect, revisit (one interface, generator-based)
+src/core/session      flows (stage lists + branch rules), the session runner, placement.ts (quick check)
+src/core/buddy        scripted lines with slots
+src/core/parent       parent report and weekly note
+src/content/packs     content packs, JSON only: packs/<SUBJECT>/<YEAR>/<knowledge-point id>.json (npv2/ = the original six)
+src/visuals           shared SVG views used by scenes AND widgets: blocks (H/T/O), place-value chart (H/T/O),
+                      part-whole, number line, ten frame, objects, array, equation, number, words, text
+src/scenes            registry.ts + library/*.tsx: each scene = Remotion component + param schema
+src/widgets           registry.ts + kinds/<interaction>.tsx: one widget per SPEC interaction type, Placeholder fallback
+src/ui                screens: home, session, episode player, grown-ups, setup
+```
+
+**IDs.** A teachable unit is a knowledge point, so its id is the knowledge point's id, for example `MA.Y2.NPV.2.k1`. Old ids (`NPV.2-u1`…) are listed in `src/curriculum/aliases.json`. On load, the browser log (`tutor.events.v1`) is copied to `tutor.events.v2` with the ids rewritten. v1 is kept as a backup. Aliases are applied again on every load, so later renames in the map carry a child's progress forward.
+
+**Order and prerequisites.** Units are ordered by year, then subject (MA, EN, SC), then file order. If a prerequisite has no content, the planner looks through it to that unit's own prerequisites, so a gap in content never blocks a child. Prerequisites that point into files that aren't loaded are kept as `externalPrereqs` and give a warning, not an error. A unit with no pack is never offered. The planner reports it in `eligible().noContent`.
+
+**UI components:** [UI SDK](https://github.com/vercel-labs/ui) (`@ui-sdk/react`, Vercel Labs, beta `0.1.0-beta.13`). It provides unstyled, accessible parts that are styled through `data-slot` and state attributes. `src/ui/styles.css` gives the child screens Pip's look, and `src/ui/grownups.css` (scoped to `.gu-*`) gives the grown-up pages theirs. The bundled docs are in `node_modules/@ui-sdk/react/docs`. Versions are pinned.
+
+## Importing the knowledge-point map
+
+The app's copy of the map is in `src/curriculum/data/`. Its source files, `research/knowledge-points/<subject>/<year>.json` (format: `research/knowledge-points/SPEC.md`), are kept outside this repo. With those files in place, bring them into the app with:
+
+```bash
+npm run curriculum:import                                   # all subjects and years
+npm run curriculum:import -- --only maths/y1,maths/y2,maths/y3
+npm run curriculum:import -- --dry-run                      # counts and warnings only
+npm run curriculum:import -- --clean                        # also delete app data files the source no longer has
+npm test                                                    # full SPEC validation + packs against the new map
+```
+
+The script copies files to `src/curriculum/data/` with the `refs` arrays removed (about 2 MB for the full map; the app loads one subject's files at a time). It warns if a pack or alias points at a knowledge point that no longer exists. If the map renumbers a knowledge point that has a pack, change the pack's `unit` and add `"old id": "new id"` to `aliases.json`, so children's progress follows.
+
+The loader also accepts two other forms. Knowledge points marked `"source": "nc-only"` (empty `refs`) are kept and flagged `ncOnly`. Year files that use `same_as_year` + `knowledge_point_refs` (English Y13 = Y12) reuse the referenced knowledge points at that year. The full map was imported on 2026-11-28.
+
+## Adding content
+
+A pack teaches one knowledge point. It is a JSON file at `src/content/packs/<SUBJECT>/<YEAR>/<knowledge-point id>.json`, for example `packs/MA/Y2/MA.Y2.NPV.4.k1.json`. New content is JSON only. Nothing needs registering.
+
+Run `npm run content:check` to check every pack. To check just some packs, add a name filter: `npm run content:check -- -t MA.Y2.NPV.4`. It checks:
+- the unit exists in the map
+- generators and their params are valid
+- sampled items in every band generate and grade their own answer as correct
+- every misconception rule fires on its `example` wrong answer
+- scene names and props match each scene's schema
+- widget specs and answers match their schema
+- every misconception an item can raise is explained in the pack
+
+- every misconception id is in the registry, `research/content/misconceptions.md` (one id, one meaning)
+- the content lints (`src/core/content/lint.ts`, rules in `research/content/AUTHORING.md` §6a); `--lint-report <file>` writes a summary
+
+It fails on warnings too: a rule without an `example`, an unbuilt widget, an old unit id, or a lint finding.
+
+`npm run content:coverage -- --year Y3 [--kps <file>] [--subject MA] [--json]` compares a year's knowledge points (or a list of ids, one per line) with the packs: which have packs, which are missing, and which files in `src/content/packs/<SUBJECT>/<YEAR>/` don't belong. It exits 1 when anything is missing or extra.
+
+In the app (and in `npm test`) a pack with problems is dropped and reported in Grown-ups → Content. It never crashes a session.
+
+- **Items as data:** `{ "generator": "template", "band": 2, "params": { "vars": { "a": { "int": [21, 89] }, "b": { "int": [1, 9] } }, "where": ["ones(a) + b < 10"], "rep": "symbols", "prompt": "{a} + {b} = ?", "widget": { "type": "number-entry", "show": { "kind": "equation", "parts": ["{a}", "+", "{b}", "=", null] } }, "answer": "a + b", "explain": "…", "misconceptions": [{ "id": "subtracted", "when": "response == a - b" }] } }`
+  - `bands` overrides ranges per difficulty band, and `check` sets how answers are compared.
+  - Option and card lists can be plain values (`"{[a, b, c]}"`). They are shuffled.
+  - Full example covering every widget type: `tests/fixtures/demo-pack.json`. Functions you can use in expressions: `FUNCS` in `src/core/items/expr.ts`.
+- **Code generators** are for anything a template can't express. Add `src/core/items/generators/<topic>.ts` exporting `generators: GeneratorDef[]`, each with `generate`, a `params` schema and `emits(params)` (its misconception ids).
+- **Episodes** use scenes by name. Generic templates work for any unit:
+  - `Show { visual, caption? }` draws any visual.
+  - `Caption { text, sub? }`
+  - `NumberLineJump { min, max, start, jumps }`
+  - The place-value scenes are `Spill`, `BundleTens`, `PlaceValueChart` (pass `hundreds` for H/T/O), `DigitValue`, `PartWhole`, `Exchange` and `ZeroPlaceholder`.
+  - To add a scene, add a file to `src/scenes/library/` that exports `scenes = [defineScene({ name, params, component })]`.
+- **Widgets** are keyed by the SPEC interaction vocabulary, and every SPEC interaction is built (39). Try them all at `?gallery` or in Grown-ups → Widgets. Params, answer shapes and limits: `research/platform/CHANGES.md` → "Widgets". Unknown `other:` types show a placeholder, and items that need it are skipped. Year 7+ items get the calmer "secondary" styling. To add a widget:
+  1. Add its schema and default answer check to `MORE_WIDGET_SPECS` in `src/core/content/widget-specs.ts`.
+  2. Add its type to the `WidgetSpec` union.
+  3. Add `src/widgets/kinds/<type>.tsx` and a demo in `src/widgets/gallery-demos.ts`.
+  `tests/widgets.test.ts` checks that both sides match.
+- Optional pack fields:
+  - `meta.title` (a child-facing title, overriding the map's)
+  - `meta.schoolStep`
+  - `meta.mastery` (overrides the mastery rule)
+  - `parentTip` ("Try together: …" in the weekly note)
+
+To change the flow, edit `src/core/session/flows.ts`.
+
+## Known gaps
+
+- Content needs review by a person. White Rose step names are approximate.
+- Browser speech voices vary by device. An iPad needs a tap before it will speak (the Start button provides it).
+- A session stopped half-way restarts that unit's flow next time.
+- The tap-cubes bundling widget is custom SVG, not a UI SDK part (there's no ready-made equivalent).
+- Remotion licence: free for individuals and small companies, paid above that. Check the terms before a company uses it.

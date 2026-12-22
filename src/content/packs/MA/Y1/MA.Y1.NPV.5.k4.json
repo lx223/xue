@@ -1,0 +1,403 @@
+{
+  "unit": "MA.Y1.NPV.5.k4",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y1 batch B",
+  "sources": [
+    "NC Y1 maths statutory text (OGL): read and write numbers from 1 to 20 in numerals and words",
+    "KP description MA.Y1.NPV.5.k4"
+  ],
+  "meta": {
+    "title": "Number words to 20"
+  },
+  "intro": "Today: we read and spell the words from eleven to twenty.",
+  "win": "You can read and spell number words to 20, {name}!",
+  "parentTip": "write a teen number on a card and its word on another. Mix them up and match them.",
+  "episode": {
+    "id": "npv5-k4-main",
+    "title": "Teen words",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 15
+          },
+          "caption": "15"
+        },
+        "seconds": 5,
+        "say": "I've got 15 {items}. Let's write 15 as a word."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "ten_frame",
+                "filled": 15,
+                "frames": 2
+              },
+              {
+                "kind": "words",
+                "text": "fifteen"
+              }
+            ]
+          }
+        },
+        "seconds": 5,
+        "say": "15 is fifteen. We hear fif, then teen."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "fifteen",
+          "sub": "15"
+        },
+        "seconds": 5,
+        "say": "Words from 13 to 19 end in teen."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number",
+            "n": 13
+          }
+        },
+        "seconds": 6,
+        "say": "13 is 3 and teen. So I'll write threeteen! Right, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "number",
+              "n": 13
+            },
+            "options": [
+              {
+                "label": "threeteen",
+                "value": "threeteen"
+              },
+              {
+                "label": "thirteen",
+                "value": "thirteen"
+              },
+              {
+                "label": "three",
+                "value": "three"
+              }
+            ]
+          },
+          "answer": "thirteen",
+          "diagnose": [
+            {
+              "response": "threeteen",
+              "key": "built_from_ones_word"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Three changes to thir: thirteen.",
+            "built_from_ones_word": "That's what I did! But three changes to thir. It's thirteen.",
+            "other": "Three is 3. 13 is thirteen: t, h, i, r, then teen."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "words",
+            "text": "seventeen"
+          }
+        },
+        "seconds": 5,
+        "say": "Your turn. Read the word. Type the number.",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "words",
+              "text": "seventeen"
+            },
+            "maxDigits": 2
+          },
+          "answer": 17,
+          "diagnose": [
+            {
+              "response": 71,
+              "key": "swap_tens_ones"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Seventeen is 1 ten and 7: 17.",
+            "swap_tens_ones": "71 is much bigger. Seventeen is 1 ten and 7: 17.",
+            "other": "Seventeen: seven and teen. That's 17."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv5-k4-reteach",
+    "title": "Ten and some more",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "part_whole",
+            "whole": 18,
+            "parts": [
+              10,
+              8
+            ]
+          },
+          "caption": "eighteen"
+        },
+        "seconds": 5,
+        "say": "10 and 8 make 18. We write it eighteen."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "eighteen",
+          "sub": "one t, not two"
+        },
+        "seconds": 5,
+        "say": "Eight and teen share one t: eighteen."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              11,
+              20
+            ]
+          },
+          "rev": "10 * ones(n) + 1"
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "choose": [
+                14,
+                16,
+                17,
+                19
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "choose": [
+                11,
+                12,
+                13,
+                15,
+                18,
+                20
+              ]
+            }
+          }
+        },
+        "rep": "text-passage",
+        "prompt": "Write this word as a number.",
+        "say": "Read the word. Type the number it says.",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "words",
+            "text": "{words(n)}"
+          },
+          "maxDigits": 2
+        },
+        "answer": "n",
+        "answerText": "{n} is {words(n)}",
+        "explain": "{n == 20 ? 'Twenty is 2 tens: 20' : upper(slice(words(n), 0, 1)) + slice(words(n), 1) + ' is 1 ten and ' + plural(ones(n), 'one') + ': ' + n}.",
+        "misconceptions": [
+          {
+            "id": "swap_tens_ones",
+            "when": "n >= 13 && n <= 19 && response == rev",
+            "example": "n >= 13 && n <= 19 ? rev : n"
+          },
+          {
+            "id": "teen_ty_confused",
+            "when": "n >= 13 && n <= 19 && response == 10 * ones(n)",
+            "example": "n >= 13 && n <= 19 ? 10 * ones(n) : n"
+          }
+        ],
+        "band3Trap": "words whose spelling hides the ones (eleven, twelve, thir-, fif-, eigh-, twenty)"
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              11,
+              20
+            ]
+          },
+          "BU": "['oneteen', 'twoteen', 'threeteen', '', 'fiveteen', '', '', 'eightteen', '', 'twoty']",
+          "bu": "at(BU, n - 11)"
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "choose": [
+                14,
+                16,
+                17,
+                19
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "choose": [
+                11,
+                12,
+                13,
+                15,
+                18,
+                20
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "Write {n} as a word.",
+        "say": "Write this number as a word.",
+        "widget": {
+          "type": "text-entry",
+          "show": {
+            "kind": "number",
+            "n": "{n}"
+          },
+          "placeholder": "type the word"
+        },
+        "answer": "words(n)",
+        "check": {
+          "kind": "text",
+          "accept": "{[words(n)]}"
+        },
+        "answerText": "{n} is {words(n)}",
+        "explain": "{n} is {words(n)}: {join(map(range(0, len(words(n)) - 1), slice(words(n), it, it + 1)), ', ')}.",
+        "band3Trap": "words that change their spelling (eleven, twelve, thir-, fif-, eigh-, twenty)",
+        "misconceptions": [
+          {
+            "id": "built_from_ones_word",
+            "when": "bu != '' && lower(response) == bu",
+            "example": "bu != '' ? bu : words(n)"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              11,
+              20
+            ]
+          },
+          "BU": "['oneteen', 'twoteen', 'threeteen', '', 'fiveteen', '', '', 'eightteen', '', 'twoty']",
+          "D1": "['eight', 'twenty', 'ten', 'fifteen', 'fourteen', 'seventeen', 'sixteen', 'eleven', 'eighteen', 'twelve']",
+          "D2": "['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'two']",
+          "bu": "at(BU, n - 11)",
+          "d1": "at(D1, n - 11)",
+          "o3": "band == 3 && bu != '' ? bu : at(D2, n - 11)",
+          "fl": "slice(d1, 0, 1) == slice(words(n), 0, 1)"
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "choose": [
+                14,
+                16,
+                17,
+                19
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "choose": [
+                11,
+                12,
+                13,
+                15,
+                18,
+                20
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "Which word is {n}?",
+        "say": "Look at the number. Which word is it?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "number",
+            "n": "{n}"
+          },
+          "options": "{[words(n), d1, o3]}"
+        },
+        "answer": "words(n)",
+        "answerText": "{n} is {words(n)}",
+        "explain": "{n} is {words(n)}: {join(map(range(0, len(words(n)) - 1), slice(words(n), it, it + 1)), ', ')}.",
+        "misconceptions": [
+          {
+            "id": "built_from_ones_word",
+            "when": "band == 3 && bu != '' && response == bu",
+            "example": "band == 3 && bu != '' ? bu : words(n)"
+          },
+          {
+            "id": "first_letter_guess",
+            "when": "fl && response == d1",
+            "example": "fl ? d1 : words(n)"
+          }
+        ],
+        "band3Trap": "spelling-change words (eleven, twelve, thir-, fif-, eigh-, twenty) beside one made-up built word (threeteen)"
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "swap_tens_ones",
+      "description": "Writes a teen number with its digits swapped, because the ones are read first (seventeen → 71)",
+      "reaction": "That number is much bigger. The ten comes first: {answer}.",
+      "hint": "Which part is the ten? Write it first."
+    },
+    {
+      "id": "teen_ty_confused",
+      "description": "Reads a teen word as the -ty number (reads fourteen, writes 40)",
+      "reaction": "Teen means 1 ten and some ones. {answer}.",
+      "hint": "Does the word end in teen or ty?"
+    },
+    {
+      "id": "built_from_ones_word",
+      "description": "Builds a teen word from the plain ones word without its spelling change (threeteen, fiveteen, eightteen, twoty)",
+      "reaction": "Some number words change their spelling in teen and ty numbers: {answer}.",
+      "hint": "Does the first part of the word change when teen or ty joins it?"
+    },
+    {
+      "id": "first_letter_guess",
+      "description": "Reads only the first letter of a number word and picks another number word that starts the same way (picks fifteen for 14)",
+      "reaction": "Both words start the same way. Read every letter: {answer}.",
+      "hint": "Look past the first letter. What do the other letters say?"
+    }
+  ]
+}

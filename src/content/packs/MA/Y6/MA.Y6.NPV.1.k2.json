@@ -1,0 +1,374 @@
+{
+  "unit": "MA.Y6.NPV.1.k2",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y6 batch b01",
+  "sources": [
+    "NC Y6 maths statutory text (OGL): read, write, order and compare numbers up to 10 000 000 and determine the value of each digit",
+    "KP description MA.Y6.NPV.1.k2"
+  ],
+  "meta": {
+    "title": "Big numbers in words and digits"
+  },
+  "intro": "Today: read and write numbers up to ten million, in words and in digits.",
+  "win": "You can turn big numbers into words and back again, {name}!",
+  "parentTip": "read big numbers aloud from a news story or a map. Then one of you says a number and the other writes it in digits.",
+  "episode": {
+    "id": "npv1-k2-main",
+    "title": "Groups of three",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "2,406,035"
+          }
+        },
+        "seconds": 5,
+        "say": "Imagine 2,406,035 {items}. How do we say a number this big?"
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "2 | 406 | 035"
+          },
+          "caption": "millions | thousands | ones"
+        },
+        "seconds": 8,
+        "say": "The commas split it into groups of three. Read each group, then say its name: million, thousand."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "words",
+            "text": "two million four hundred and six thousand and thirty-five"
+          }
+        },
+        "seconds": 6,
+        "say": "Two million, four hundred and six thousand and thirty-five."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "words",
+            "text": "three million fifty thousand"
+          }
+        },
+        "seconds": 8,
+        "say": "Three million fifty thousand. I write 3, then 50, then 000: 350,000. How do you write it in digits?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "words",
+              "text": "three million fifty thousand"
+            },
+            "maxDigits": 8
+          },
+          "answer": 3050000,
+          "diagnose": [
+            {
+              "response": 350000,
+              "key": "placeholder_zeros_dropped"
+            },
+            {
+              "response": 305000,
+              "key": "zeros_miscounted"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Each group after the millions needs three digits: 3, then 050, then 000. That's 3,050,000.",
+            "placeholder_zeros_dropped": "That's what I wrote! But fifty thousand is 050 in the thousands group. It's 3,050,000.",
+            "zeros_miscounted": "Count the groups: 3 millions, 050 thousands, 000 ones. That's 3,050,000.",
+            "other": "Millions: 3. Thousands: 050. Ones: 000. So it's 3,050,000."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "7,008,400"
+          }
+        },
+        "seconds": 6,
+        "say": "Your turn. Which words match this number?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "text",
+              "text": "7,008,400"
+            },
+            "options": [
+              {
+                "label": "seven million eighty thousand four hundred",
+                "value": "7080400"
+              },
+              {
+                "label": "seven million eight thousand four hundred",
+                "value": "7008400"
+              },
+              {
+                "label": "seven hundred thousand eight hundred and forty",
+                "value": "700840"
+              }
+            ]
+          },
+          "answer": "7008400",
+          "diagnose": [
+            {
+              "response": "700840",
+              "key": "zeros_miscounted"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 7 millions, then 008 thousands, then 400. Seven million eight thousand four hundred.",
+            "zeros_miscounted": "That one has a zero too few. 7,008,400 is seven million eight thousand four hundred.",
+            "other": "The thousands group is 008: eight thousand. So it's seven million eight thousand four hundred."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv1-k2-reteach",
+    "title": "Zeros fill the gaps",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "header": [
+              "M",
+              "HTh",
+              "TTh",
+              "Th",
+              "H",
+              "T",
+              "O"
+            ],
+            "rows": [
+              [
+                3,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "seconds": 8,
+        "say": "On the chart, 3 is in the millions and 5 is in the ten thousands. Zeros fill the empty places."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "3,050,000"
+          }
+        },
+        "seconds": 5,
+        "say": "So three million fifty thousand is 3,050,000."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "Mg": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "th": {
+            "int": [
+              0,
+              999
+            ]
+          },
+          "on": {
+            "int": [
+              0,
+              999
+            ]
+          },
+          "N": "Mg * 1000000 + th * 1000 + on",
+          "W": "words(N)",
+          "GN": "(N >= 1000000 ? floor(N / 1000000) + ',' + slice(str(1000 + floor(N / 1000) % 1000), 1) + ',' + slice(str(1000 + N % 1000), 1) : (N >= 10000 ? floor(N / 1000) + ',' + slice(str(1000 + N % 1000), 1) : str(N)))"
+        },
+        "bands": {
+          "1": {
+            "th": {
+              "int": [
+                100,
+                999
+              ]
+            }
+          },
+          "3": {
+            "th": {
+              "int": [
+                1,
+                99
+              ]
+            },
+            "on": {
+              "int": [
+                0,
+                99
+              ]
+            }
+          }
+        },
+        "rep": "text-passage",
+        "band3Trap": {
+          "reason": "the thousands group starts with zeros (forty thousand is 040), so placeholders are needed",
+          "when": "th < 100",
+          "rules": [
+            "zeros_miscounted"
+          ]
+        },
+        "prompt": "Write the number in digits.",
+        "say": "Write {W} in digits.",
+        "widget": {
+          "type": "number-entry",
+          "maxDigits": 8,
+          "show": {
+            "kind": "passage",
+            "text": "{W}"
+          }
+        },
+        "answer": "N",
+        "answerText": "{GN}",
+        "explain": "Millions: {Mg}. Thousands: {slice(str(1000 + th), 1)}. Ones: {slice(str(1000 + on), 1)}. So it's {GN}.",
+        "misconceptions": [
+          {
+            "id": "zeros_miscounted",
+            "when": "response * 10 == N || response == N * 10",
+            "example": "N * 10"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "Mg": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "t": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "u": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "e": {
+            "int": [
+              3,
+              5
+            ]
+          },
+          "f": {
+            "int": [
+              1,
+              2
+            ]
+          },
+          "N": "Mg * 1000000 + t * 10 ** e + u * 10 ** f",
+          "D1": "Mg * 1000000 + t * 10 ** (e == 5 ? 4 : e + 1) + u * 10 ** f",
+          "D2": "Mg * 1000000 + t * 10 ** e + u * 10 ** (3 - f)",
+          "D3": "N / 10",
+          "GN": "(N >= 1000000 ? floor(N / 1000000) + ',' + slice(str(1000 + floor(N / 1000) % 1000), 1) + ',' + slice(str(1000 + N % 1000), 1) : (N >= 10000 ? floor(N / 1000) + ',' + slice(str(1000 + N % 1000), 1) : str(N)))"
+        },
+        "bands": {
+          "1": {
+            "e": {
+              "choose": [
+                5
+              ]
+            },
+            "f": {
+              "choose": [
+                2
+              ]
+            }
+          },
+          "3": {
+            "e": {
+              "choose": [
+                3
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "band3Trap": {
+          "reason": "the thousands group starts with two zeros (7,008,400), so each digit must be read in its place",
+          "when": "e == 3",
+          "rules": [
+            "zeros_miscounted"
+          ]
+        },
+        "prompt": "Which words match {GN}?",
+        "say": "Which words match this number?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "none"
+          },
+          "options": "{[{label: words(N), value: str(N)}, {label: words(D1), value: str(D1)}, {label: words(D2), value: str(D2)}, {label: words(D3), value: str(D3)}]}"
+        },
+        "isRight": "num(option) == N",
+        "answer": "str(N)",
+        "answerText": "{words(N)}",
+        "explain": "Read each group: {Mg} million, then {floor(N / 1000) % 1000} thousand, then {N % 1000}. So it's {words(N)}.",
+        "misconceptions": [
+          {
+            "id": "zeros_miscounted",
+            "when": "response == str(D3)",
+            "example": "str(D3)"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "placeholder_zeros_dropped",
+      "description": "Writes only the digits heard and leaves out the zeros that hold empty places (three million fifty thousand → 350,000)",
+      "reaction": "Every group after the millions needs three digits. It's {answer}.",
+      "hint": "How many digits does each group after a comma need?"
+    },
+    {
+      "id": "zeros_miscounted",
+      "description": "Writes a value with one zero too many or too few (the 2 in 5,207,000 written as 20,000; three million fifty thousand written as 305,000)",
+      "reaction": "Count the zeros again: the answer is {answer}.",
+      "hint": "How many places come after the first digit? Each needs a digit."
+    }
+  ]
+}

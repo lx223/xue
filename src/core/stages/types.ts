@@ -1,0 +1,50 @@
+import type { Unit, UnitId } from "../curriculum/types";
+import type { Answer, ContentPack, Episode, Theme } from "../content/types";
+import type { AskStage, StageName, TutorEventBody } from "../events/types";
+import type { Item } from "../items/types";
+import type { LineBank } from "../buddy/lines";
+import type { Rng } from "../util/rng";
+
+export type Mood = "happy" | "thinking" | "wow" | "oops" | "wave";
+
+/** What the UI is asked to show next. The UI never decides flow; it renders steps and sends responses. */
+export type Step =
+  | { kind: "say"; line: string; mood: Mood; cta?: string }
+  | { kind: "episode"; episode: Episode; unit: Unit; reteach: boolean }
+  | { kind: "item"; item: Item; stage: AskStage; attempt: number; hint?: string; progress: [number, number] }
+  | { kind: "feedback"; correct: boolean; line: string; mood: Mood }
+  | { kind: "reflect"; line: string }
+  | { kind: "celebrate"; line: string; stars: number };
+
+export type StepResponse =
+  | { type: "continue" }
+  | { type: "answer"; value: Answer; ms: number }
+  | { type: "skip"; reason: string } // the UI couldn't show this item (e.g. widget not built yet)
+  | { type: "confidence"; value: 1 | 2 | 3 }
+  | { type: "episode_done"; yourTurns: { correct: boolean; reaction: string }[] };
+
+export interface ChildProfile {
+  name: string;
+  theme: Theme;
+}
+
+export interface StageContext {
+  unit: Unit;
+  pack: ContentPack;
+  child: ChildProfile;
+  rng: Rng;
+  lines: LineBank;
+  log(e: TutorEventBody): void;
+  canRender?: (widgetType: string) => boolean;
+  /** The unit's prerequisites that have content (no-content ones seen through). Default: unit.prereqs. */
+  prereqsTaught?: UnitId[];
+}
+
+export type StageOutcome = string; // e.g. "known" | "teach" | "pass" | "fail" | "done"
+
+export type StageRun = Generator<Step, StageOutcome, StepResponse>;
+
+export interface Stage {
+  name: StageName;
+  run(ctx: StageContext, opts?: { reteach?: boolean }): StageRun;
+}

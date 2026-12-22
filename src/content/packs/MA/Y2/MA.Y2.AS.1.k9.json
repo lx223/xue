@@ -1,0 +1,192 @@
+{
+  "unit": "MA.Y2.AS.1.k9",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch B; review-lint clean-up 2026-12-15",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): solve problems with addition and subtraction, applying their increasing knowledge of mental and written methods",
+    "KP description MA.Y2.AS.1.k9"
+  ],
+  "meta": { "title": "Count back or count on?" },
+  "intro": "Today: choose the easy way to subtract. Count back, or count on?",
+  "win": "Small take-away: count back. Close numbers: count on. You can choose the short way, {name}!",
+  "parentTip": "say a subtraction like 15 − 2 or 15 − 13. Ask: is it easier to count back, or to count on from the smaller number? Try both on your fingers.",
+  "episode": {
+    "id": "as1-k9-main",
+    "title": "Pick the short way",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "row", "items": [{ "kind": "equation", "parts": [14, "−", 2] }, { "kind": "equation", "parts": [14, "−", 12] }] }, "caption": "two take-aways" },
+        "seconds": 5,
+        "say": "I have 14 {items}. Two puzzles: 14 − 2 and 14 − 12. Which way is easier for each?"
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": { "min": 0, "max": 20, "start": 14, "jumps": [-1, -1], "labelEvery": 2 },
+        "seconds": 5,
+        "say": "14 − 2. Only 2 to take away, so count back: 13, 12. 14 − 2 = 12."
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": { "min": 0, "max": 20, "start": 12, "jumps": [1, 1], "labelEvery": 2 },
+        "seconds": 7,
+        "say": "14 − 12. Counting back 12 is a lot! But 12 and 14 are close. Count on from 12 to 14: 13, 14. 2 jumps."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "14 − 12 = 2", "sub": "close numbers: count on" },
+        "seconds": 5,
+        "say": "So 14 − 12 = 2. Taking away a little? Count back. Numbers close together? Count on to find the difference."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "16 − 13 = ?" },
+        "seconds": 6,
+        "say": "16 − 13. They're close, so I count on from 13: 14, 15, 16. I stopped on 16, so it's 16! What is 16 take away 13, {name}?",
+        "yourTurn": {
+          "widget": { "type": "number-entry", "show": { "kind": "equation", "parts": [16, "−", 13, "=", null] } },
+          "answer": 3,
+          "diagnose": [
+            { "response": 16, "key": "gave_end_number" },
+            { "response": 29, "key": "added" }
+          ],
+          "react": {
+            "correct": "Yes, 3! I said where I stopped. The answer is how many jumps: 14, 15, 16. That's 3.",
+            "gave_end_number": "That's what I said! But 16 is where we stopped. We made 3 jumps, so 16 − 13 = 3.",
+            "added": "29 is 16 and 13 together. Subtracting finds the gap: 16 − 13 = 3.",
+            "other": "Count on from 13: 14, 15, 16. That's 3 jumps, so 16 − 13 = 3."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "17 − 2" },
+        "seconds": 4,
+        "say": "Your turn. 17 − 2. Which way is easier?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": { "kind": "equation", "parts": [17, "−", 2] },
+            "options": [
+              { "label": "count back 2", "value": "back", "say": "count back 2" },
+              { "label": "count on from 2", "value": "on", "say": "count on from 2" }
+            ]
+          },
+          "answer": "back",
+          "diagnose": [{ "response": "on", "key": "chose_long_count" }],
+          "react": {
+            "correct": "Yes! Only 2 to take away, so count back: 16, 15. 17 − 2 = 15.",
+            "chose_long_count": "Counting on from 2 to 17 is 15 jumps! Count back 2 instead: 16, 15.",
+            "other": "Only 2 to take away, so count back: 16, 15. 17 − 2 = 15."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as1-k9-reteach",
+    "title": "Line them up",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "row", "items": [{ "kind": "ten_frame", "filled": 14, "frames": 2 }, { "kind": "ten_frame", "filled": 12, "frames": 2 }] }, "caption": "14 and 12" },
+        "seconds": 6,
+        "say": "Put 14 and 12 side by side. They match, except for 2 extra counters."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "14 − 12 = 2", "sub": "the difference is the extra" },
+        "seconds": 5,
+        "say": "Those 2 extra are the difference. When numbers are close, the difference is small, so count on."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": { "j": { "int": [1, 3] }, "e": { "int": [1, 2] }, "a": { "int": [11, 20] }, "d": { "int": [1, 3] }, "kind": { "choose": ["back", "on"] }, "b": "kind == 'back' ? d : a - d" },
+        "bands": { "1": { "a": { "int": [10, 15] }, "d": { "int": [1, 2] } }, "3": { "a": "10 + e", "d": "e + j" } },
+        "rep": "symbols",
+        "prompt": "{a} − {b} = ?",
+        "say": "What is {a} take away {b}?",
+        "widget": { "type": "number-entry", "show": { "kind": "equation", "parts": ["{a}", "−", "{b}", "=", null] } },
+        "answer": "a - b",
+        "explain": "{kind == 'on' ? b + ' and ' + a + ' are close, so count on from ' + b + ' to ' + a + ': ' + (a - b) + (a - b == 1 ? ' jump.' : ' jumps.') : 'Only ' + b + ' to take away, so count back from ' + a + ' to ' + (a - b) + '.'}",
+        "misconceptions": [
+          { "id": "gave_end_number", "when": "kind == 'on' && response == a", "example": "kind == 'on' ? a : a - b", "overlapOk": "giving the end number shown is the misconception" },
+          { "id": "added", "when": "response == a + b", "example": "a + b" },
+          { "id": "off_by_one", "when": "response == a - b + 1", "example": "a - b + 1", "overlapOk": "counting the start number again is the misconception (the fencepost); one direction only" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": { "j": { "int": [1, 3] }, "e": { "int": [1, 2] }, "a": { "int": [8, 20] }, "d": { "int": [1, 4] }, "b": "a - d" },
+        "bands": { "1": { "a": { "int": [6, 12] }, "d": { "int": [1, 3] } }, "3": { "a": "10 + e", "d": "e + j" } },
+        "rep": "number-line",
+        "prompt": "{a} − {b}: count on from {b}. How many jumps?",
+        "say": "{a} take away {b}. Count on from {b} to {a}. How many jumps?",
+        "widget": { "type": "number-entry", "show": { "kind": "number_line", "min": 0, "max": 20, "labelEvery": 2, "marks": ["{b}", "{a}"] } },
+        "answer": "d",
+        "explain": "From {b} to {a} is {d} jump{d == 1 ? '' : 's'}, so {a} − {b} = {d}.",
+        "misconceptions": [
+          { "id": "gave_end_number", "when": "response == a", "example": "a", "overlapOk": "giving the end number shown is the misconception" },
+          { "id": "off_by_one", "when": "response == d + 1", "example": "d + 1", "overlapOk": "counting the start number again is the misconception (the fencepost); one direction only" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": { "j": { "int": [1, 3] }, "e": { "int": [1, 2] }, "a": { "int": [11, 20] }, "d": { "int": [1, 3] }, "kind": { "choose": ["back", "on"] }, "b": "kind == 'back' ? d : a - d" },
+        "bands": { "3": { "a": "10 + e", "d": "e + j" } },
+        "rep": "symbols",
+        "prompt": "{a} − {b}: count back or count on?",
+        "say": "{a} take away {b}. Which way is easier?",
+        "widget": {
+          "type": "single-choice",
+          "show": { "kind": "equation", "parts": ["{a}", "−", "{b}"] },
+          "options": [
+            { "label": "count back {b}", "value": "back", "say": "count back {b}" },
+            { "label": "count on from {b}", "value": "on", "say": "count on from {b}" }
+          ]
+        },
+        "shuffle": false,
+        "answer": "kind",
+        "isRight": "option == (b < a - b ? 'back' : 'on')",
+        "answerText": "{kind == 'back' ? 'count back ' + b : 'count on from ' + b + ' to ' + a}",
+        "explain": "{kind == 'back' ? 'Only ' + b + ' to take away, so count back.' : b + ' and ' + a + ' are close, so count on: just ' + d + (d == 1 ? ' jump.' : ' jumps.')}",
+        "misconceptions": [{ "id": "chose_long_count", "when": "response != kind", "example": "kind == 'back' ? 'on' : 'back'" }]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "gave_end_number",
+      "description": "When counting on to find a difference, gives the number landed on instead of the number of jumps (16 − 13: counts 14, 15, 16 and answers 16)",
+      "reaction": "That's where you stopped. The answer is how many jumps: {answer}.",
+      "hint": "Count your jumps on your fingers. How many fingers?"
+    },
+    {
+      "id": "added",
+      "description": "Adds the two numbers instead of subtracting (16 − 13 → 29)",
+      "reaction": "That's the two numbers added. Take away makes it smaller: {answer}.",
+      "hint": "Should the answer be smaller than the first number?"
+    },
+    {
+      "id": "off_by_one",
+      "description": "Counts the start number as a jump, so the answer is one too many (14 − 12 → 3)",
+      "reaction": "The start isn't a jump. Count the hops: {answer}.",
+      "hint": "Where does your first jump land?"
+    },
+    {
+      "id": "chose_long_count",
+      "description": "Picks the counting strategy with many more steps (counts back 13 for 16 − 13, or counts on from 2 for 17 − 2)",
+      "reaction": "That way needs lots of jumps. The short way: {answer}.",
+      "hint": "Is the number taken away small, or are the two numbers close?"
+    }
+  ]
+}

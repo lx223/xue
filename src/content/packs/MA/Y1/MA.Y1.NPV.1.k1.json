@@ -1,0 +1,389 @@
+{
+  "unit": "MA.Y1.NPV.1.k1",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y1 batch A",
+  "sources": [
+    "NC Y1 maths statutory text (OGL): count to and across 100, forwards and backwards, beginning with 0 or 1, or from any given number",
+    "KP description MA.Y1.NPV.1.k1"
+  ],
+  "meta": {
+    "title": "What comes next?"
+  },
+  "intro": "Today: find the number that comes next when we count.",
+  "win": "You can find the next number, counting up or down, {name}!",
+  "parentTip": "count the stairs up and down together. Pause so your child says the next number.",
+  "episode": {
+    "id": "npv1-k1-main",
+    "title": "What comes next?",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 4
+          },
+          "caption": "1, 2, 3, 4"
+        },
+        "say": "I'm counting my {items}: 1, 2, 3, 4. One more is coming!",
+        "seconds": 5
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 10,
+          "start": 4,
+          "jumps": [
+            1
+          ]
+        },
+        "say": "On the number line, the next number is one step on. After 4 comes 5.",
+        "seconds": 6
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 10,
+          "start": 10,
+          "jumps": [
+            -1,
+            -1
+          ]
+        },
+        "say": "Counting down, we step back: 10, 9, 8.",
+        "seconds": 6
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "8, 7, 6, ?",
+          "sub": "counting down"
+        },
+        "say": "Counting down: 8, 7, 6. Next is 7, because 7 comes after 6! Am I right, {name}?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "number_line",
+              "min": 0,
+              "max": 10,
+              "marks": [
+                8,
+                7,
+                6
+              ]
+            }
+          },
+          "answer": 5,
+          "diagnose": [
+            {
+              "response": 7,
+              "key": "wrong_direction"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Counting down, each number is one less: 8, 7, 6, 5.",
+            "wrong_direction": "That's what I said, but 7 goes back up. Counting down from 6, next is 5.",
+            "other": "Step back one each time: 8, 7, 6, then 5."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "2, 3, ?, 5"
+        },
+        "say": "Your turn. 2, 3, something, 5. Which number is missing?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "text",
+              "text": "2, 3, ?, 5"
+            },
+            "options": [
+              {
+                "label": "3",
+                "value": "3"
+              },
+              {
+                "label": "4",
+                "value": "4"
+              },
+              {
+                "label": "6",
+                "value": "6"
+              }
+            ]
+          },
+          "answer": "4",
+          "react": {
+            "correct": "Yes! 2, 3, 4, 5. 4 fills the gap.",
+            "other": "Count up: 2, 3, then 4, then 5."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv1-k1-reteach",
+    "title": "Next on a ten frame",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 6
+          },
+          "caption": "6"
+        },
+        "say": "Here are 6 dots. Counting up, we add one more.",
+        "seconds": 5
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 7
+          },
+          "caption": "7"
+        },
+        "say": "Now there are 7. After 6 comes 7.",
+        "seconds": 5
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 6
+          },
+          "caption": "7, 6"
+        },
+        "say": "Counting down, take one away. 7, then 6.",
+        "seconds": 5
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "dir": {
+            "choose": [
+              0,
+              1
+            ]
+          },
+          "s": {
+            "int": [
+              0,
+              7
+            ]
+          },
+          "a": "dir == 1 ? 10 - s : s",
+          "st": "dir == 1 ? -1 : 1",
+          "b": "a + st",
+          "c": "a + 2 * st",
+          "ans": "a + 3 * st"
+        },
+        "bands": {
+          "1": {
+            "dir": {
+              "choose": [
+                0
+              ]
+            }
+          },
+          "3": {
+            "dir": {
+              "choose": [
+                1,
+                1,
+                0
+              ]
+            },
+            "s": {
+              "int": [
+                4,
+                7
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "What comes next? {a}, {b}, {c}, ?",
+        "say": "{dir == 1 ? 'Counting down' : 'Counting up'}: {a}, {b}, {c}. What comes next?",
+        "widget": {
+          "type": "number-entry",
+          "show": "{band == 1 ? {kind: 'number_line', min: 0, max: 10, marks: [a, b, c]} : {kind: 'text', text: a + ', ' + b + ', ' + c + ', ?'}}"
+        },
+        "answer": "ans",
+        "explain": "{dir == 1 ? 'Counting down, each number is one less' : 'Counting up, each number is one more'}: {c}, then {ans}.",
+        "misconceptions": [
+          {
+            "id": "wrong_direction",
+            "when": "dir == 1 && response == c + 1",
+            "example": "dir == 1 ? c + 1 : ans",
+            "overlapOk": "counting down, c + 1 is the number before on screen; going back up to it is the error"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "q": {
+            "choose": [
+              "after",
+              "before"
+            ]
+          },
+          "n": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "ans": "q == 'after' ? n + 1 : n - 1",
+          "opp": "q == 'after' ? n - 1 : n + 1"
+        },
+        "bands": {
+          "1": {
+            "q": {
+              "choose": [
+                "after"
+              ]
+            }
+          },
+          "3": {
+            "q": {
+              "choose": [
+                "before",
+                "before",
+                "after"
+              ]
+            }
+          }
+        },
+        "rep": "number-line",
+        "prompt": "What number comes just {q} {n}?",
+        "say": "Look at the number line. What number comes just {q} {n}?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 10,
+            "labelEvery": "{band == 3 ? 5 : 1}",
+            "arrow": "{n}"
+          },
+          "options": "{[ans, opp, n]}"
+        },
+        "answer": "ans",
+        "explain": "{q == 'after' ? 'Just after ' + n + ' is one more: ' + ans : 'Just before ' + n + ' is one less: ' + ans}.",
+        "misconceptions": [
+          {
+            "id": "before_after_confused",
+            "when": "response == opp",
+            "example": "opp"
+          }
+        ],
+        "band3Trap": "mostly 'before', and only 0, 5 and 10 labelled on the line"
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "dir": {
+            "choose": [
+              0,
+              1
+            ]
+          },
+          "s": {
+            "int": [
+              0,
+              7
+            ]
+          },
+          "g": {
+            "int": [
+              1,
+              2
+            ]
+          },
+          "a": "dir == 1 ? 10 - s : s",
+          "st": "dir == 1 ? -1 : 1",
+          "ans": "a + g * st",
+          "p0": "str(a)",
+          "p1": "g == 1 ? '?' : str(a + st)",
+          "p2": "g == 2 ? '?' : str(a + 2 * st)",
+          "p3": "str(a + 3 * st)",
+          "s0": "p0",
+          "s1": "g == 1 ? 'something' : p1",
+          "s2": "g == 2 ? 'something' : p2",
+          "s3": "p3"
+        },
+        "bands": {
+          "1": {
+            "dir": {
+              "choose": [
+                0
+              ]
+            }
+          },
+          "3": {
+            "dir": {
+              "choose": [
+                1,
+                1,
+                0
+              ]
+            },
+            "s": {
+              "int": [
+                4,
+                7
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "Which number is missing? {p0}, {p1}, {p2}, {p3}",
+        "say": "Count {dir == 1 ? 'down' : 'up'}: {s0}, {s1}, {s2}, {s3}. Which number is missing?",
+        "widget": {
+          "type": "number-entry",
+          "show": "{band == 1 ? {kind: 'number_line', min: 0, max: 10, marks: filter([a, a + st, a + 2 * st, a + 3 * st], it != ans)} : {kind: 'text', text: p0 + ', ' + p1 + ', ' + p2 + ', ' + p3}}"
+        },
+        "answer": "ans",
+        "explain": "Count {dir == 1 ? 'down' : 'up'}: {a}, {a + st}, {a + 2 * st}, {a + 3 * st}. The missing number is {ans}.",
+        "band3Trap": "counting down, with the gap between two numbers"
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "wrong_direction",
+      "description": "Counting down, gives the number after instead of the next one down (8, 7, 6 → 7)",
+      "reaction": "We are counting down, so each number is one less. It's {answer}.",
+      "hint": "Are the numbers getting bigger or smaller? Keep going the same way."
+    },
+    {
+      "id": "before_after_confused",
+      "description": "Mixes up before and after (asked for the number just before 6, says 7)",
+      "reaction": "That's the number on the other side. Before is one less, after is one more: {answer}.",
+      "hint": "Before or after? Which way do you step on the line?"
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "unit": "MA.Y2.AS.1.k2",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch B; review-lint clean-up 2026-12-15",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): solve problems with addition and subtraction using concrete objects and pictorial representations",
+    "KP description MA.Y2.AS.1.k2"
+  ],
+  "meta": { "title": "Write what you see" },
+  "intro": "Today: turn a picture or a story into an addition sentence.",
+  "win": "You can write the addition sentence for a picture or a story, {name}!",
+  "parentTip": "put some buttons in two groups and ask for the number sentence, like 4 + 3 = 7. Then swap: you say a sentence and they build it.",
+  "episode": {
+    "id": "as1-k2-main",
+    "title": "Part, part, whole",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "row", "items": [{ "kind": "objects", "count": 5 }, { "kind": "objects", "count": 3 }] }, "caption": "5 and 3 more" },
+        "seconds": 5,
+        "say": "5 {items} on the table. Then 3 more come along. How do we write that?"
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "part_whole", "whole": 8, "parts": [5, 3] }, "caption": "parts 5 and 3, whole 8" },
+        "seconds": 6,
+        "say": "The two parts are 5 and 3. Together they make the whole: 8."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "5 + 3 = 8", "sub": "part + part = whole" },
+        "seconds": 5,
+        "say": "We write 5 + 3 = 8. The equals sign means both sides are worth the same."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "part_whole", "whole": 8, "parts": [6, 2] }, "caption": "parts 6 and 2, whole 8" },
+        "seconds": 6,
+        "say": "Parts 6 and 2, whole 8. I can see a 6 and an 8, so I'll write 6 + 8 = 14. Which sentence matches the model, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": { "kind": "part_whole", "whole": 8, "parts": [6, 2] },
+            "options": [
+              { "label": "6 + 2 = 8", "value": "right" },
+              { "label": "6 + 8 = 14", "value": "whole" },
+              { "label": "6 − 2 = 4", "value": "minus" }
+            ]
+          },
+          "answer": "right",
+          "diagnose": [
+            { "response": "whole", "key": "total_as_part" },
+            { "response": "minus", "key": "subtracted" }
+          ],
+          "react": {
+            "correct": "Yes! 6 and 2 are the parts. Part plus part makes the whole: 6 + 2 = 8.",
+            "total_as_part": "That's what I wrote! But 8 is the whole, not a part. Add the parts: 6 + 2 = 8.",
+            "subtracted": "Minus takes away. Here the parts join up: 6 + 2 = 8.",
+            "other": "Add the two parts to get the whole: 6 + 2 = 8."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "text", "text": "Kwame has 4 stickers. He gets 5 more. Now he has 9." } },
+        "seconds": 6,
+        "say": "Your turn. Kwame has 4 stickers and gets 5 more. Now he has 9. Write the adding sentence.",
+        "yourTurn": {
+          "widget": { "type": "equation-entry", "show": { "kind": "passage", "text": "Kwame has 4 stickers. He gets 5 more. Now he has 9." } },
+          "answer": "4 + 5 = 9",
+          "check": { "kind": "equation", "operation": "+" },
+          "react": {
+            "correct": "Yes! 4 and 5 more make 9: 4 + 5 = 9.",
+            "other": "The parts are 4 and 5, and the whole is 9: 4 + 5 = 9."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as1-k2-reteach",
+    "title": "Start, jump, land",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": { "min": 0, "max": 10, "start": 4, "jumps": [3] },
+        "seconds": 6,
+        "say": "Start at 4. One jump of 3 lands on 7."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "4 + 3 = 7", "sub": "start + jump = land" },
+        "seconds": 5,
+        "say": "Write the start, then plus the jump, then equals where we land: 4 + 3 = 7."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": { "a": { "int": [1, 9] }, "b": { "int": [1, 9] } },
+        "bands": { "1": { "a": { "int": [1, 5] }, "b": { "int": [1, 5] } }, "3": { "a": { "int": [6, 9] }, "b": { "int": [5, 9] } } },
+        "rep": "picture",
+        "prompt": "Which number sentence matches the picture?",
+        "isRight": "label == a + ' + ' + b + ' = ' + (a + b)",
+        "say": "{a} and {b} more. Which number sentence matches the picture?",
+        "widget": {
+          "type": "single-choice",
+          "show": { "kind": "row", "items": [{ "kind": "objects", "count": "{a}", "shape": "star" }, { "kind": "objects", "count": "{b}", "shape": "star" }] },
+          "options": [
+            { "label": "{a} + {b} = {a + b}", "value": "right" },
+            { "label": "{a} + {a + b} = {a + a + b}", "value": "whole" },
+            { "label": "{max(a, b)} − {min(a, b)} = {abs(a - b)}", "value": "minus" },
+            { "label": "{a} + {b} = {a + b + 1}", "value": "miscount" }
+          ]
+        },
+        "answer": "'right'",
+        "answerText": "{a} + {b} = {a + b}",
+        "explain": "The parts are {a} and {b}. Together they make {a + b}, so {a} + {b} = {a + b}.",
+        "misconceptions": [
+          { "id": "total_as_part", "when": "response == 'whole'", "example": "'whole'" },
+          { "id": "subtracted", "when": "response == 'minus'", "example": "'minus'" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": { "who": { "int": [0, 5] }, "th": { "int": [0, 3] }, "a": { "int": [2, 12] }, "b": { "int": [2, 8] }, "nm": "at(['Amara', 'Kwame', 'Mei', 'Jun', 'Oliwia', 'Tomasz'], who)", "pr": "at(['She', 'He', 'She', 'He', 'She', 'He'], who)" },
+        "bands": { "1": { "a": { "int": [2, 6] }, "b": { "int": [1, 4] } }, "3": { "a": { "int": [9, 14] }, "b": { "int": [4, 6] } } },
+        "where": ["a + b <= 20"],
+        "rep": "text-passage",
+        "prompt": "Write the adding sentence for the story.",
+        "widget": {
+          "type": "equation-entry",
+          "show": {
+            "kind": "passage",
+            "text": "{nm} has {a} {at(['stickers', 'shells', 'stamps', 'marbles'], th)}. {pr} gets {b} more. Now there are {a + b}."
+          }
+        },
+        "answer": "a + ' + ' + b + ' = ' + (a + b)",
+        "check": { "kind": "equation", "operation": "+" },
+        "explain": "{a} and {b} more make {a + b}: {a} + {b} = {a + b}."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": { "a": { "int": [2, 12] }, "b": { "int": [2, 8] }, "t": { "choose": [0, 0, 1, 2] }, "c": "t == 0 ? a + b : (t == 1 ? a + b + 1 : a + b - 1)" },
+        "bands": { "1": { "a": { "int": [2, 6] }, "b": { "int": [2, 4] } }, "3": { "a": { "int": [6, 12] }, "b": { "int": [5, 8] } } },
+        "rep": "symbols",
+        "prompt": "Is this number sentence true?",
+        "say": "{a} add {b} equals {c}. Is this true?",
+        "widget": { "type": "true-false", "show": { "kind": "equation", "parts": ["{a}", "+", "{b}", "=", "{c}"] } },
+        "shuffle": false,
+        "answer": "c == a + b ? 'true' : 'false'",
+        "answerText": "{c == a + b ? 'That\\'s true: ' + a + ' add ' + b + ' is ' + c : 'That\\'s false: ' + a + ' add ' + b + ' is ' + (a + b) + ', not ' + c}",
+        "explain": "{a} and {b} make {a + b}, so {a} + {b} = {c} is {c == a + b ? 'true' : 'false'}."
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "total_as_part",
+      "description": "Uses the whole as one of the parts when writing the sentence (parts 6 and 2, whole 8 → writes 6 + 8 = 14)",
+      "reaction": "That uses the whole as a part. Add the two parts to make the whole: {answer}.",
+      "hint": "Which two numbers are the parts? Which one is the whole?"
+    },
+    {
+      "id": "subtracted",
+      "description": "Picks a take-away sentence for a picture of two groups being joined (3 stars and 5 more → picks 5 − 3 = 2)",
+      "reaction": "That one takes away. The picture joins two groups: {answer}.",
+      "hint": "Are the groups being joined or taken away?"
+    }
+  ]
+}

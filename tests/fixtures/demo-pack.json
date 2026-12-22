@@ -1,0 +1,152 @@
+{
+  "unit": "MA.Y2.AS.3a.k1",
+  "version": "0.0.1",
+  "reviewed": false,
+  "draftedBy": "platform test fixture (not curriculum content; exercises templates, answer types and generic scenes)",
+  "sources": [],
+  "meta": { "title": "Add ones to a two-digit number" },
+  "intro": "Let's add some ones, {name}!",
+  "win": "You can add ones now, {name}!",
+  "parentTip": "add small numbers to door numbers on a walk.",
+  "episode": {
+    "id": "demo-main",
+    "title": "Hop along",
+    "beats": [
+      { "scene": "Caption", "props": { "text": "34 + 5", "sub": "add the ones" }, "seconds": 3, "say": "Let's add {items}!" },
+      { "scene": "NumberLineJump", "props": { "min": 30, "max": 40, "start": 34, "jumps": [5] }, "seconds": 4, "say": "Hop five." },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "ten_frame", "filled": 7 }, "caption": "7" },
+        "seconds": 3,
+        "say": "Your turn, {name}!",
+        "yourTurn": {
+          "widget": { "type": "true-false", "show": { "kind": "ten_frame", "filled": 7 }, "statement": "There are 7." },
+          "answer": "true",
+          "react": { "correct": "Yes, 7!", "other": "Count again: 7." }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "demo-reteach",
+    "title": "Ones again",
+    "beats": [{ "scene": "Show", "props": { "visual": { "kind": "number_line", "min": 0, "max": 10, "arrow": 4 } }, "say": "Four." }]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": { "a": { "int": [21, 89] }, "b": { "int": [1, 9] } },
+        "bands": { "1": { "a": { "int": [11, 19] }, "b": { "int": [1, 5] } } },
+        "where": ["ones(a) + b < 10"],
+        "rep": "symbols",
+        "prompt": "{a} + {b} = ?",
+        "say": "What is {words(a)} add {b}?",
+        "widget": { "type": "number-entry", "show": { "kind": "equation", "parts": ["{a}", "+", "{b}", "=", null] } },
+        "answer": "a + b",
+        "explain": "{a} add {b} is {a + b}.",
+        "misconceptions": [
+          { "id": "subtracted", "when": "response == a - b" },
+          { "id": "added_to_tens", "when": "response == a + 10 * b" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": { "a": { "int": [20, 80], "step": 10 }, "b": { "int": [1, 9] } },
+        "rep": "number-line",
+        "prompt": "Put {a + b} on the line.",
+        "widget": { "type": "number-line-place", "show": { "kind": "none" }, "min": "{a}", "max": "{a + 10}", "step": 1 },
+        "answer": "a + b",
+        "explain": "{a + b} is {b} more than {a}."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": { "n": { "int": [12, 40] } },
+        "rep": "ten-frame",
+        "prompt": "Which are even?",
+        "widget": { "type": "multi-choice", "show": { "kind": "none" }, "options": "{[n, n + 1, n + 2, n + 3]}" },
+        "answer": "even(n) ? [n, n + 2] : [n + 1, n + 3]",
+        "check": { "kind": "set" },
+        "explain": "Even numbers end in 0, 2, 4, 6 or 8."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": { "a": { "int": [10, 30] }, "b": "a + 7", "c": "a + 23" },
+        "rep": "symbols",
+        "prompt": "Smallest to largest.",
+        "widget": { "type": "drag-order", "show": { "kind": "none" }, "items": "{[c, a, b]}", "ends": ["smallest", "largest"] },
+        "answer": "sorted([a, b, c])",
+        "explain": "{a}, {b}, {c}.",
+        "misconceptions": [{ "id": "reversed_order", "when": "str(response) == str(reversed(sorted([a, b, c])))" }]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": { "a": { "int": [2, 8] } },
+        "rep": "part-whole",
+        "prompt": "Fill the gaps.",
+        "widget": { "type": "fill-blanks", "show": { "kind": "none" }, "text": "{{0}} + {a} = 10, and in words: {{1}}", "blanks": [{ "input": "number" }, { "input": "text" }] },
+        "answer": "[10 - a, words(10 - a)]",
+        "check": { "kind": "blanks", "blanks": [{ "kind": "number" }, { "kind": "text" }] },
+        "explain": "{10 - a} and {a} make 10."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": { "n": { "choose": [3, 5, 8] } },
+        "rep": "objects",
+        "prompt": "Write {n} in words.",
+        "widget": { "type": "text-entry", "show": { "kind": "objects", "count": "{n}" } },
+        "answer": "words(n)",
+        "explain": "{n} is {words(n)}."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": { "a": { "int": [1, 4] } },
+        "rep": "array",
+        "prompt": "Match.",
+        "widget": {
+          "type": "match-pairs",
+          "show": { "kind": "array", "rows": "{a}", "cols": 2 },
+          "left": [{ "label": "{a} × 2", "value": "L1" }, { "label": "{a} × 5", "value": "L2" }],
+          "right": [{ "label": "{a * 2}", "value": "R1" }, { "label": "{a * 5}", "value": "R2" }]
+        },
+        "answer": "[['L1', 'R1'], ['L2', 'R2']]",
+        "check": { "kind": "pairs" },
+        "explain": "{a} twos is {a * 2}."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": { "a": { "int": [11, 19] }, "b": { "int": [20, 29] } },
+        "rep": "table",
+        "prompt": "Sort.",
+        "widget": {
+          "type": "drag-sort",
+          "show": { "kind": "none" },
+          "items": [{ "label": "{a}", "value": "x" }, { "label": "{b}", "value": "y" }],
+          "buckets": [{ "label": "teens", "value": "teen" }, { "label": "twenties", "value": "twenty" }]
+        },
+        "answer": "[['x', 'teen'], ['y', 'twenty']]",
+        "check": { "kind": "pairs" },
+        "explain": "{a} is a teen number."
+      }
+    }
+  ],
+  "misconceptions": [
+    { "id": "subtracted", "description": "Took away instead of adding", "reaction": "That's taking away! It's {answer}.", "hint": "Adding makes it bigger." },
+    { "id": "added_to_tens", "description": "Added the ones to the tens", "reaction": "Those are ones, not tens. It's {answer}.", "hint": "Ones go with the ones." },
+    { "id": "reversed_order", "description": "Ordered largest to smallest", "reaction": "Other way round! {answer}.", "hint": "Start with the smallest." }
+  ]
+}

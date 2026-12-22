@@ -1,0 +1,404 @@
+{
+  "unit": "MA.Y1.NPV.1.k2",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y1 batch A",
+  "sources": [
+    "NC Y1 maths statutory text (OGL): count to and across 100, forwards and backwards, beginning with 0 or 1, or from any given number",
+    "KP description MA.Y1.NPV.1.k2"
+  ],
+  "meta": {
+    "title": "Count on, count back"
+  },
+  "intro": "Today: count on and count back, from any number up to 10.",
+  "win": "You can count on and back from any number, {name}!",
+  "parentTip": "take turns to count on or back from any number. Try 4, 5, 6 or 9, 8, 7.",
+  "episode": {
+    "id": "npv1-k2-main",
+    "title": "Up and down",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 3
+          },
+          "caption": "3"
+        },
+        "say": "I'm putting my {items} on a shelf. I have 3. Let's count on as more come.",
+        "seconds": 5
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 10,
+          "start": 3,
+          "jumps": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "say": "Count on from 3: 4, 5, 6, 7. One step on each time.",
+        "seconds": 6
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 10,
+          "start": 10,
+          "jumps": [
+            -1,
+            -1,
+            -1
+          ]
+        },
+        "say": "Now count back from 10: 9, 8, 7. One step back each time.",
+        "seconds": 6
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "6, 5, ?, ?"
+        },
+        "say": "Count back from 6. 6, 5, then 6, 7! Am I right, {name}?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "fill-blanks",
+            "show": {
+              "kind": "number_line",
+              "min": 0,
+              "max": 10,
+              "marks": [
+                6,
+                5
+              ]
+            },
+            "text": "6, 5, {0}, {1}",
+            "blanks": [
+              {
+                "input": "number"
+              },
+              {
+                "input": "number"
+              }
+            ]
+          },
+          "answer": [
+            4,
+            3
+          ],
+          "diagnose": [
+            {
+              "response": [
+                6,
+                7
+              ],
+              "key": "wrong_direction"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Counting back, each number is one less: 6, 5, 4, 3.",
+            "wrong_direction": "That's what I did! 6, 7 goes up. Counting back goes down: 4, then 3.",
+            "other": "Step back one each time: 5, 4, 3."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "2, 3, ?, ?, 6"
+        },
+        "say": "Your turn. Count on: 2, 3, then what? Fill the gaps.",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "fill-blanks",
+            "show": {
+              "kind": "none"
+            },
+            "text": "2, 3, {0}, {1}, 6",
+            "blanks": [
+              {
+                "input": "number"
+              },
+              {
+                "input": "number"
+              }
+            ]
+          },
+          "answer": [
+            4,
+            5
+          ],
+          "react": {
+            "correct": "Yes! 2, 3, 4, 5, 6. One more each time.",
+            "other": "Count on in ones: 3, 4, 5, then 6."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv1-k2-reteach",
+    "title": "On and back with a ten frame",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 6
+          },
+          "caption": "4, 5, 6"
+        },
+        "say": "We had 4 dots. Add one at a time: 5, 6. That's counting on.",
+        "seconds": 5
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 3
+          },
+          "caption": "6, 5, 4, 3"
+        },
+        "say": "Now take one away at a time: 5, 4, 3. That's counting back.",
+        "seconds": 5
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "on: 1 more",
+          "sub": "back: 1 less"
+        },
+        "say": "Counting on, each number is one more. Counting back, each is one less.",
+        "seconds": 5
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "dir": {
+            "choose": [
+              0,
+              1
+            ]
+          },
+          "s": {
+            "int": [
+              0,
+              6
+            ]
+          },
+          "a": "dir == 1 ? 10 - s : s",
+          "st": "dir == 1 ? -1 : 1",
+          "t0": "a",
+          "t1": "a + st",
+          "t2": "a + 2 * st",
+          "t3": "a + 3 * st",
+          "t4": "a + 4 * st"
+        },
+        "bands": {
+          "1": {
+            "dir": {
+              "choose": [
+                0
+              ]
+            }
+          },
+          "3": {
+            "dir": {
+              "choose": [
+                1,
+                1,
+                0
+              ]
+            },
+            "s": {
+              "int": [
+                3,
+                6
+              ]
+            }
+          }
+        },
+        "rep": "number-line",
+        "prompt": "Count {dir == 1 ? 'back' : 'on'}. Fill in the next two.",
+        "say": "Count {dir == 1 ? 'back' : 'on'}: {t0}, {t1}, {t2}. What are the next two numbers?",
+        "widget": {
+          "type": "fill-blanks",
+          "show": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 10,
+            "marks": [
+              "{t0}",
+              "{t1}",
+              "{t2}"
+            ],
+            "labelEvery": "{band == 1 ? 1 : 10}"
+          },
+          "text": "{t0}, {t1}, {t2}, {{0}}, {{1}}",
+          "blanks": [
+            {
+              "input": "number"
+            },
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[t3, t4]",
+        "answerText": "{t3}, {t4}",
+        "explain": "{dir == 1 ? 'One less' : 'One more'} each time: {t2}, {t3}, {t4}."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "dir": {
+            "choose": [
+              0,
+              1
+            ]
+          },
+          "s": {
+            "int": [
+              0,
+              7
+            ]
+          },
+          "a": "dir == 1 ? 10 - s : s",
+          "st": "dir == 1 ? -1 : 1",
+          "b": "a + st",
+          "c": "a + 2 * st",
+          "ans": "a + 3 * st"
+        },
+        "bands": {
+          "1": {
+            "dir": {
+              "choose": [
+                0
+              ]
+            }
+          },
+          "3": {
+            "dir": {
+              "choose": [
+                1,
+                1,
+                1,
+                0
+              ]
+            },
+            "s": {
+              "int": [
+                4,
+                7
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "What comes next? {a}, {b}, {c}, ?",
+        "say": "Count {dir == 1 ? 'back' : 'on'}: {a}, {b}, {c}. What comes next?",
+        "widget": {
+          "type": "number-entry",
+          "show": "{band == 1 ? {kind: 'number_line', min: 0, max: 10, marks: [a, b, c]} : {kind: 'text', text: a + ', ' + b + ', ' + c + ', ?'}}"
+        },
+        "answer": "ans",
+        "explain": "{dir == 1 ? 'Counting back, one less' : 'Counting on, one more'}: {c}, then {ans}.",
+        "misconceptions": [
+          {
+            "id": "wrong_direction",
+            "when": "dir == 1 && response == c + 1",
+            "example": "dir == 1 ? c + 1 : ans",
+            "overlapOk": "counting back, c + 1 is the number before on screen; going back up to it is the error"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "dir": {
+            "choose": [
+              0,
+              1
+            ]
+          },
+          "s": {
+            "int": [
+              0,
+              6
+            ]
+          },
+          "a": "dir == 1 ? 10 - s : s",
+          "st": "dir == 1 ? -1 : 1",
+          "t0": "a",
+          "t1": "a + st",
+          "t2": "a + 2 * st",
+          "t3": "a + 3 * st",
+          "t4": "a + 4 * st"
+        },
+        "bands": {
+          "1": {
+            "dir": {
+              "choose": [
+                0
+              ]
+            }
+          },
+          "3": {
+            "dir": {
+              "choose": [
+                1,
+                1,
+                0
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "Fill in the two missing numbers.",
+        "say": "Count {dir == 1 ? 'back' : 'on'} from {t0} to {t4}. Which two numbers are missing?",
+        "widget": {
+          "type": "fill-blanks",
+          "show": "{band == 1 ? {kind: 'number_line', min: 0, max: 10, marks: [t0, t3, t4]} : {kind: 'none'}}",
+          "text": "{t0}, {{0}}, {{1}}, {t3}, {t4}",
+          "blanks": [
+            {
+              "input": "number"
+            },
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[t1, t2]",
+        "answerText": "{t1}, {t2}",
+        "explain": "{dir == 1 ? 'One less' : 'One more'} each time: {t0}, {t1}, {t2}, {t3}, {t4}."
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "wrong_direction",
+      "description": "Counting back, gives the number after instead of the next one down (9, 8, 7 → 8)",
+      "reaction": "We are counting back, so each number is one less. It's {answer}.",
+      "hint": "Are the numbers getting bigger or smaller? Keep going the same way."
+    }
+  ]
+}

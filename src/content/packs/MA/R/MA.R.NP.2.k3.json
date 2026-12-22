@@ -1,0 +1,412 @@
+{
+  "unit": "MA.R.NP.2.k3",
+  "version": "0.1.2",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Reception batch A",
+  "sources": [
+    "EYFS statutory framework, ELG Numerical patterns (OGL): compare quantities up to 10 in different contexts, recognising when one quantity is greater than, less than or the same as the other quantity",
+    "KP description MA.R.NP.2.k3"
+  ],
+  "meta": {
+    "title": "Which number is bigger?"
+  },
+  "intro": "Today: we find the bigger number.",
+  "win": "You can find the bigger number, {name}!",
+  "parentTip": "say two numbers up to 10. Your child counts up from 1 and tells you which one they reach first: that is the smaller one.",
+  "episode": {
+    "id": "np2-k3-main",
+    "title": "Later is bigger",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "objects",
+                "count": 7,
+                "shape": "star"
+              },
+              {
+                "kind": "objects",
+                "count": 4,
+                "shape": "star"
+              }
+            ]
+          },
+          "caption": "7 and 4"
+        },
+        "seconds": 5,
+        "say": "I have 7 {items}. You have 4."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 10,
+            "labelEvery": 1,
+            "marks": [
+              4,
+              7
+            ]
+          },
+          "caption": "7 is bigger"
+        },
+        "seconds": 6,
+        "say": "On the line, 7 comes after 4. 7 is bigger."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "1, 2, 3, 4, 5, 6, 7",
+          "sub": "later is bigger"
+        },
+        "seconds": 5,
+        "say": "When we count, bigger numbers come later."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "9 or 10?"
+        },
+        "seconds": 6,
+        "say": "10 is a 1 and a 0. Tiny! So 9 is bigger! Which is bigger?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "options": [
+              {
+                "label": "9",
+                "value": "9"
+              },
+              {
+                "label": "10",
+                "value": "10"
+              }
+            ],
+            "readOptions": true
+          },
+          "answer": "10",
+          "diagnose": [
+            {
+              "response": "9",
+              "key": "ten_read_as_digits"
+            }
+          ],
+          "react": {
+            "correct": "Yes, 10! We say 10 after 9.",
+            "ten_read_as_digits": "That's what I said! But count: 8, 9, 10. 10 is bigger.",
+            "other": "Count: 8, 9, 10. 10 comes later, so it's bigger."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "3 or 5?"
+        },
+        "seconds": 4,
+        "say": "Your turn. Which is smaller, 3 or 5?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "options": [
+              {
+                "label": "5",
+                "value": "5"
+              },
+              {
+                "label": "3",
+                "value": "3"
+              }
+            ],
+            "readOptions": true
+          },
+          "answer": "3",
+          "react": {
+            "correct": "Yes, 3! We say 3 before 5.",
+            "other": "Count: 1, 2, 3, 4, 5. 3 comes first, so it's smaller."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "np2-k3-reteach",
+    "title": "Fuller frame",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "ten_frame",
+                "filled": 7
+              },
+              {
+                "kind": "ten_frame",
+                "filled": 4
+              }
+            ]
+          },
+          "caption": "7 and 4"
+        },
+        "seconds": 6,
+        "say": "7 fills more of the frame than 4."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 7
+          },
+          "caption": "7 is bigger"
+        },
+        "seconds": 5,
+        "say": "More counters, bigger number. 7 is bigger."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "q": {
+            "choose": [
+              "bigger",
+              "bigger",
+              "smaller"
+            ]
+          },
+          "a": {
+            "int": [
+              0,
+              10
+            ]
+          },
+          "g": {
+            "int": [
+              1,
+              6
+            ]
+          },
+          "up": {
+            "choose": [
+              0,
+              1
+            ]
+          },
+          "b": "up == 1 ? a + g : a - g",
+          "hi": "max(a, b)",
+          "lo": "min(a, b)",
+          "ans": "q == 'bigger' ? hi : lo",
+          "why": "q == 'bigger' ? hi + ' comes after ' + lo : lo + ' comes before ' + hi"
+        },
+        "bands": {
+          "1": {
+            "q": {
+              "choose": [
+                "bigger"
+              ]
+            },
+            "a": {
+              "int": [
+                1,
+                5
+              ]
+            },
+            "g": {
+              "int": [
+                2,
+                4
+              ]
+            }
+          },
+          "3": {
+            "q": {
+              "choose": [
+                "smaller",
+                "smaller",
+                "bigger"
+              ]
+            },
+            "a": {
+              "choose": [
+                0,
+                1,
+                8,
+                9,
+                10,
+                5,
+                6
+              ]
+            },
+            "g": {
+              "choose": [
+                1,
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "where": [
+          "b >= 0",
+          "b <= 10"
+        ],
+        "rep": "symbols",
+        "prompt": "Which is {q}?",
+        "say": "Which is {q}, {a} or {b}?",
+        "widget": {
+          "type": "single-choice",
+          "options": "{[a, b]}",
+          "readOptions": true
+        },
+        "answer": "ans",
+        "answerText": "{ans}",
+        "explain": "{why}. So {ans} is {q}.",
+        "misconceptions": [
+          {
+            "id": "picked_greater",
+            "when": "q == 'smaller' && str(response) == str(hi)",
+            "example": "q == 'smaller' ? hi : ans",
+            "overlapOk": true
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "q": {
+            "choose": [
+              "bigger",
+              "bigger",
+              "smaller"
+            ]
+          },
+          "a": {
+            "int": [
+              0,
+              10
+            ]
+          },
+          "g": {
+            "int": [
+              1,
+              6
+            ]
+          },
+          "up": {
+            "choose": [
+              0,
+              1
+            ]
+          },
+          "b": "up == 1 ? a + g : a - g",
+          "hi": "max(a, b)",
+          "lo": "min(a, b)",
+          "ans": "q == 'bigger' ? hi : lo",
+          "why": "q == 'bigger' ? hi + ' comes after ' + lo : lo + ' comes before ' + hi"
+        },
+        "bands": {
+          "1": {
+            "q": {
+              "choose": [
+                "bigger"
+              ]
+            },
+            "a": {
+              "int": [
+                1,
+                5
+              ]
+            },
+            "g": {
+              "int": [
+                2,
+                4
+              ]
+            }
+          },
+          "3": {
+            "q": {
+              "choose": [
+                "smaller",
+                "smaller",
+                "bigger"
+              ]
+            },
+            "a": {
+              "choose": [
+                0,
+                1,
+                8,
+                9,
+                10,
+                5,
+                6
+              ]
+            },
+            "g": {
+              "choose": [
+                1,
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "where": [
+          "b >= 0",
+          "b <= 10"
+        ],
+        "rep": "number-line",
+        "prompt": "Which is {q}?",
+        "say": "Look at the line. Which is {q}, {a} or {b}?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 10,
+            "labelEvery": 1,
+            "marks": [
+              "{a}",
+              "{b}"
+            ]
+          },
+          "options": "{[a, b]}",
+          "readOptions": true
+        },
+        "answer": "ans",
+        "answerText": "{ans}",
+        "explain": "{why} on the line. So {ans} is {q}.",
+        "misconceptions": [
+          {
+            "id": "picked_greater",
+            "when": "q == 'smaller' && str(response) == str(hi)",
+            "example": "q == 'smaller' ? hi : ans",
+            "overlapOk": true
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "picked_greater",
+      "description": "Picks the bigger number when asked which is smaller (3 or 5, smaller: picks 5)",
+      "reaction": "That one is bigger. The smaller one is {answer}.",
+      "hint": "Smaller numbers come first when we count. Which comes first?"
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "unit": "MA.Y2.AS.1.k7",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch B; review-lint clean-up 2026-12-15",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): solve problems with addition and subtraction using concrete objects and pictorial representations",
+    "KP description MA.Y2.AS.1.k7"
+  ],
+  "meta": { "title": "Whole first, then take away" },
+  "intro": "Today: write the subtraction sentence for a picture or a story.",
+  "win": "Start with the whole, then take away. You can write subtraction sentences, {name}!",
+  "parentTip": "put 10 toys in a row and take some away. Ask for the number sentence, starting with how many there were at the start.",
+  "episode": {
+    "id": "as1-k7-main",
+    "title": "Start with the whole",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "objects", "count": 9 }, "caption": "9" },
+        "seconds": 5,
+        "say": "There are 9 {items}. 4 of them roll away. How do we write that?"
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "part_whole", "whole": 9, "parts": [4, 5] }, "caption": "whole 9, parts 4 and 5" },
+        "seconds": 6,
+        "say": "The whole is 9. 4 rolled away and 5 are left."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "9 − 4 = 5", "sub": "whole − part = part" },
+        "seconds": 5,
+        "say": "We write 9 − 4 = 5. Start with the whole, take away 4, and 5 are left."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "part_whole", "whole": 10, "parts": [3, 7] }, "caption": "10, take away 3, 7 left" },
+        "seconds": 6,
+        "say": "10, take away 3, 7 left. I'll write 3 − 10 = 7, because 3 is the smaller number. Which sentence matches, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": { "kind": "part_whole", "whole": 10, "parts": [3, 7] },
+            "options": [
+              { "label": "10 − 3 = 7", "value": "right" },
+              { "label": "3 − 10 = 7", "value": "swap" },
+              { "label": "10 + 3 = 13", "value": "add" }
+            ]
+          },
+          "answer": "right",
+          "diagnose": [
+            { "response": "swap", "key": "commutes_subtraction" },
+            { "response": "add", "key": "added" }
+          ],
+          "react": {
+            "correct": "Yes! We start with the whole, 10, then take away 3: 10 − 3 = 7.",
+            "commutes_subtraction": "That's what I wrote! But 3 − 10 doesn't make 7. Swapping a take away changes the answer. Start with the whole: 10 − 3 = 7.",
+            "added": "Plus joins things. Here 3 were taken away: 10 − 3 = 7.",
+            "other": "Whole first, then take away: 10 − 3 = 7."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "text", "text": "There are 12 ducks on the pond. 5 swim away. 7 are left." } },
+        "seconds": 6,
+        "say": "Your turn. 12 ducks on the pond. 5 swim away. 7 are left. Write the take-away sentence.",
+        "yourTurn": {
+          "widget": { "type": "equation-entry", "show": { "kind": "passage", "text": "There are 12 ducks on the pond. 5 swim away. 7 are left." } },
+          "answer": "12 - 5 = 7",
+          "check": { "kind": "equation", "operation": "-" },
+          "react": {
+            "correct": "Yes! The whole is 12. Take away 5, and 7 are left: 12 − 5 = 7.",
+            "other": "Start with the whole, 12. 5 swim away. 7 are left: 12 − 5 = 7."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as1-k7-reteach",
+    "title": "Start at the whole",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": { "min": 0, "max": 10, "start": 9, "jumps": [-4] },
+        "seconds": 6,
+        "say": "Put the whole on the line first: 9. Then jump back 4. We land on 5."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "9 − 4 = 5", "sub": "start, jump back, land" },
+        "seconds": 5,
+        "say": "Say it in that order: start at 9, take away 4, land on 5. 9 − 4 = 5."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": { "n": { "int": [5, 20] }, "t": { "int": [1, 9] } },
+        "bands": { "1": { "n": { "int": [4, 10] }, "t": { "int": [1, 4] } }, "3": { "n": { "int": [11, 18] }, "t": { "int": [5, 9] } } },
+        "where": ["t < n", "band != 3 || ones(n) < t"],
+        "rep": "objects",
+        "prompt": "{n} counters. {t == 1 ? '1 is' : t + ' are'} taken away. Which sentence matches?",
+        "widget": {
+          "type": "single-choice",
+          "show": { "kind": "objects", "count": "{n}", "shape": "dot" },
+          "options": [
+            { "label": "{n} − {t} = {n - t}", "value": "right" },
+            { "label": "{t} − {n} = {n - t}", "value": "swap" },
+            { "label": "{n} + {t} = {n + t}", "value": "add" }
+          ]
+        },
+        "answer": "'right'",
+        "isRight": "label == n + ' − ' + t + ' = ' + (n - t)",
+        "answerText": "{n} − {t} = {n - t}",
+        "explain": "Start with the whole, {n}. Take away {t}. {n - t == 1 ? '1 is' : (n - t) + ' are'} left: {n} − {t} = {n - t}.",
+        "misconceptions": [
+          { "id": "commutes_subtraction", "when": "response == 'swap'", "example": "'swap'" },
+          { "id": "added", "when": "response == 'add'", "example": "'add'" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": { "i": { "int": [0, 3] }, "n": { "int": [5, 20] }, "t": { "int": [1, 9] } },
+        "bands": { "1": { "n": { "int": [4, 10] }, "t": { "int": [1, 4] } }, "3": { "n": { "int": [11, 18] }, "t": { "int": [5, 9] } } },
+        "where": ["t < n", "band != 3 || ones(n) < t"],
+        "rep": "picture",
+        "prompt": "{n} {at(['marbles', 'balls', 'stars', 'gems'], i)}. {t == 1 ? '1 goes' : t + ' go'} away. Write the take-away sentence.",
+        "widget": { "type": "equation-entry", "show": { "kind": "objects", "count": "{n}", "shape": "{at(['marble', 'ball', 'star', 'gem'], i)}" } },
+        "answer": "n + ' - ' + t + ' = ' + (n - t)",
+        "check": { "kind": "equation", "operation": "-" },
+        "answerText": "{n} − {t} = {n - t}",
+        "explain": "The whole is {n}. Take away {t} and {n - t == 1 ? '1 is' : (n - t) + ' are'} left: {n} − {t} = {n - t}."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": { "n": { "int": [6, 20] }, "t": { "int": [2, 9] } },
+        "bands": { "1": { "n": { "int": [4, 10] }, "t": { "int": [1, 3] } }, "3": { "n": { "int": [11, 18] }, "t": { "int": [5, 9] } } },
+        "where": ["t < n", "t != n - t", "band != 3 || ones(n) < t"],
+        "band3Trap": { "reason": "the take-away crosses back over 10 (13 take away 6)", "when": "n > 10 && ones(n) < t" },
+        "rep": "symbols",
+        "prompt": "{n} take away {t} leaves {n - t}. Write it as a sentence.",
+        "say": "{n} take away {t} leaves {n - t}. Fill in the number sentence.",
+        "widget": { "type": "fill-blanks", "show": { "kind": "none" }, "text": "{{0}} − {{1}} = {{2}}", "blanks": [{ "input": "number" }, { "input": "number" }, { "input": "number" }] },
+        "answer": "[n, t, n - t]",
+        "answerText": "{n} − {t} = {n - t}",
+        "explain": "Whole first: {n} − {t} = {n - t}.",
+        "misconceptions": [
+          { "id": "commutes_subtraction", "when": "at(response, 0) == t && at(response, 1) == n", "example": "[t, n, n - t]" }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "commutes_subtraction",
+      "description": "Writes the smaller number first in a subtraction, as if order doesn't matter (10 take away 3 written as 3 − 10 = 7)",
+      "reaction": "Subtraction starts with the whole. We take away from it: {answer}.",
+      "hint": "How many were there at the start? Put that number first."
+    },
+    {
+      "id": "added",
+      "description": "Picks an addition sentence for a take-away picture (13 counters, 9 taken away → picks 13 + 9 = 22)",
+      "reaction": "Some were taken away, so it's a minus sentence: {answer}.",
+      "hint": "Were some joined on, or taken away?"
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "unit": "MA.Y2.NPV.2.k2",
+  "meta": {
+    "schoolStep": "Read and build numbers from tens and ones"
+  },
+  "parentTip": "spot two-digit numbers on buses, doors or prices and ask what each digit is worth.",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content-agent (Claude), 2026-11-21",
+  "sources": [
+    "DfE Y2 NPV statutory requirements",
+    "KP description MA.Y2.NPV.2.k2"
+  ],
+  "intro": "Today: tens and ones make a number!",
+  "win": "You can read and build numbers with tens and ones, {name}!",
+  "episode": {
+    "id": "npv2-u2-main",
+    "title": "Building numbers",
+    "beats": [
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "tens": 4,
+          "ones": 2,
+          "digits": false
+        },
+        "seconds": 5,
+        "say": "At {setting} I stacked my {items} in tens. Look: four tens and two ones."
+      },
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "tens": 4,
+          "ones": 2,
+          "digits": true
+        },
+        "seconds": 6,
+        "say": "Four tens is forty. Two ones is two. Forty-two! We write a 4 for the tens and a 2 for the ones."
+      },
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "tens": 0,
+          "ones": 0,
+          "digits": false
+        },
+        "seconds": 2,
+        "say": "Your turn! Build thirty-five with tens and ones.",
+        "yourTurn": {
+          "widget": {
+            "type": "base-10-build",
+            "target": 35
+          },
+          "answer": 35,
+          "diagnose": [
+            {
+              "response": 53,
+              "key": "swap"
+            }
+          ],
+          "react": {
+            "correct": "Thirty-five: 3 tens and 5 ones. You read the tens first.",
+            "swap": "That's 5 tens — that's fifty-three! Thirty-five starts with 3 tens.",
+            "other": "Thirty-five is 3 tens and 5 ones. Let's remember that!"
+          }
+        }
+      },
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "tens": 5,
+          "ones": 3,
+          "digits": true
+        },
+        "seconds": 4,
+        "say": "I wanted to build thirty-five, and I built this. Did I get it right?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "chart",
+              "tens": 5,
+              "ones": 3,
+              "digits": true
+            },
+            "options": [
+              {
+                "label": "Yes, that's 35",
+                "value": "yes"
+              },
+              {
+                "label": "No, that's 53",
+                "value": "no"
+              }
+            ]
+          },
+          "answer": "no",
+          "react": {
+            "correct": "Good spotting! 5 tens is fifty, so that's fifty-three. I mixed up the places.",
+            "other": "Look at the tens: 5 tens is fifty. So that's fifty-three, not thirty-five. I got it wrong!"
+          }
+        }
+      },
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "tens": 6,
+          "ones": 7,
+          "digits": true
+        },
+        "seconds": 5,
+        "say": "Remember: the first digit tells us the tens. The second digit tells us the ones. Sixty-seven!"
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv2-u2-reteach",
+    "title": "Count in tens",
+    "beats": [
+      {
+        "scene": "BundleTens",
+        "props": {
+          "count": 31,
+          "item": "base10",
+          "auto": true
+        },
+        "seconds": 7,
+        "say": "Let's count in tens: ten, twenty, thirty… and one more. Thirty-one!"
+      },
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "tens": 3,
+          "ones": 1,
+          "digits": true
+        },
+        "seconds": 5,
+        "say": "3 tens and 1 one. We write 3, then 1. Thirty-one."
+      },
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "tens": 0,
+          "ones": 0,
+          "digits": false
+        },
+        "seconds": 2,
+        "say": "You build twenty-four.",
+        "yourTurn": {
+          "widget": {
+            "type": "base-10-build",
+            "target": 24
+          },
+          "answer": 24,
+          "diagnose": [
+            {
+              "response": 42,
+              "key": "swap"
+            }
+          ],
+          "react": {
+            "correct": "Twenty-four: 2 tens and 4 ones. Yes!",
+            "swap": "That's forty-two! Twenty-four has 2 tens.",
+            "other": "Twenty-four is 2 tens and 4 ones."
+          }
+        }
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "read_number",
+      "params": {
+        "visual": "blocks"
+      }
+    },
+    {
+      "generator": "read_number",
+      "params": {
+        "visual": "chart"
+      }
+    },
+    {
+      "generator": "build_number"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "swap_tens_ones",
+      "description": "Swaps the digits (writes 53 for 35)",
+      "reaction": "The digits got swapped! The tens come first. It's {answer}.",
+      "hint": "How many tens? Write that digit first."
+    },
+    {
+      "id": "add_digits",
+      "description": "Adds the tens and ones together instead of reading the number",
+      "reaction": "You added them together. But each ten is worth ten! It's {answer}.",
+      "hint": "Count the tens in tens: ten, twenty, thirty… then add the ones."
+    },
+    {
+      "id": "drop_zero",
+      "description": "Leaves out the zero (writes 4 for 40)",
+      "reaction": "That's tens, not ones! We need a zero to hold the ones place: {answer}.",
+      "hint": "No ones? Put a zero in the ones place."
+    }
+  ]
+}

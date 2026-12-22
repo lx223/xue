@@ -1,0 +1,512 @@
+{
+  "unit": "MA.Y3.AS.1b.k4",
+  "version": "0.3.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b03",
+  "sources": [
+    "NC Y3 maths statutory text (OGL): add and subtract numbers mentally, including: a three-digit number and tens",
+    "KP description MA.Y3.AS.1b.k4"
+  ],
+  "meta": {
+    "title": "Take away tens in your head"
+  },
+  "intro": "Today: take tens away from a three-digit number in your head, like 425 take away 50.",
+  "win": "Not enough tens? Exchange a hundred. You can take away tens now, {name}.",
+  "parentTip": "make £4 and 25p with four £1 coins, two 10p coins and a 5p coin. Spend 50p. Swap a £1 coin for ten 10p coins first.",
+  "episode": {
+    "id": "as1b-k4-main",
+    "title": "Exchange a hundred for tens",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "hundreds": 4,
+            "tens": 2,
+            "ones": 5
+          },
+          "caption": "425"
+        },
+        "seconds": 5,
+        "say": "We have 425 {items}. 50 of them get packed away. How many are left?"
+      },
+      {
+        "scene": "Regroup",
+        "props": {
+          "hundreds": 4,
+          "tens": 2,
+          "ones": 5,
+          "steps": [
+            {
+              "do": "break-hundred"
+            },
+            {
+              "do": "remove",
+              "tens": 5
+            }
+          ],
+          "caption": "blocks"
+        },
+        "seconds": 8,
+        "say": "Only 2 tens, so exchange a hundred for ten tens. 12 tens take away 5 tens leaves 7 tens."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "425 − 50 = 375",
+          "sub": "12 tens − 5 tens = 7 tens"
+        },
+        "seconds": 5,
+        "say": "425 take away 50 is 375. We used a hundred, so 3 hundreds are left. The ones stay 5."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "412 − 30 = ?"
+        },
+        "seconds": 7,
+        "say": "412 take away 30. 3 take away 1 is 2, so it's 422! What do you get, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                412,
+                "−",
+                30,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 382,
+          "diagnose": [
+            {
+              "response": 422,
+              "key": "smaller_from_larger"
+            },
+            {
+              "response": 482,
+              "key": "hundred_not_taken"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Exchange a hundred for ten tens. 11 tens take away 3 tens is 8 tens. 382.",
+            "smaller_from_larger": "That's what I did! But swapping the 1 and the 3 changes the answer. Exchange a hundred: 11 tens take away 3 tens is 8 tens. 382.",
+            "hundred_not_taken": "The tens are right: 8. But a hundred was exchanged, so 3 hundreds are left. 382.",
+            "other": "Exchange a hundred: 3 hundreds and 11 tens. 11 tens take away 3 tens is 8 tens. 382."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "hundreds": 5,
+            "tens": 3,
+            "ones": 6
+          },
+          "caption": "536 − 40"
+        },
+        "seconds": 5,
+        "say": "Your turn. Here is 536. Take away 4 tens.",
+        "yourTurn": {
+          "widget": {
+            "type": "base-10-build",
+            "start": 536,
+            "only": "remove",
+            "target": 496,
+            "answer": "blocks"
+          },
+          "answer": 496,
+          "react": {
+            "correct": "Yes! You exchanged a hundred for ten tens. 13 tens take away 4 tens leaves 9 tens. 496.",
+            "other": "Exchange a hundred: 4 hundreds and 13 tens. Take away 4 tens. 4 hundreds, 9 tens and 6 ones: 496."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as1b-k4-reteach",
+    "title": "Jumps back of ten",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 370,
+          "max": 430,
+          "start": 425,
+          "jumps": [
+            -10,
+            -10,
+            -10,
+            -10,
+            -10
+          ],
+          "step": 5,
+          "labelEvery": 10
+        },
+        "seconds": 9,
+        "say": "425 take away 50 is five jumps back of ten: 415, 405, 395, 385, 375."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "425 − 50 = 375",
+          "sub": "we went back past 400"
+        },
+        "seconds": 5,
+        "say": "Going back past 400 changed the hundreds as well as the tens."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "band3Trap": {
+          "reason": "too few tens, so a hundred must be exchanged (412 − 30, 307 − 20), or no tens left (457 − 50)",
+          "when": "tens(a) <= k",
+          "rules": [
+            "hundred_not_taken"
+          ]
+        },
+        "vars": {
+          "kind": {
+            "choose": [
+              "none",
+              "cross",
+              "zero",
+              "zeroa"
+            ]
+          },
+          "h": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "o": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "k": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "r": {
+            "int": [
+              0,
+              2519
+            ]
+          },
+          "tt": "kind == 'none' ? k + r % (10 - k) : (kind == 'cross' ? r % k : (kind == 'zero' ? k : 0))",
+          "a": "h * 100 + tt * 10 + o",
+          "b": "10 * k"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "none"
+              ]
+            },
+            "k": {
+              "int": [
+                1,
+                4
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "cross",
+                "cross",
+                "zero",
+                "zeroa"
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "{a} − {b} = ?",
+        "say": "What is {a} take away {b}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "equation",
+            "parts": [
+              "{a}",
+              "−",
+              "{b}",
+              "=",
+              null
+            ]
+          }
+        },
+        "answer": "a - b",
+        "explain": "{b} is {plural(k, 'ten')}. {tens(a) >= k ? plural(tens(a), 'ten') + ' take away ' + plural(k, 'ten') + ' leaves ' + (tens(a) == k ? 'no tens' : plural(tens(a) - k, 'ten')) + '.' : (tens(a) == 0 ? 'There are no tens' : (tens(a) == 1 ? 'There is only 1 ten' : 'There are only ' + tens(a) + ' tens')) + ', so exchange a hundred for ten tens. ' + (tens(a) + 10) + ' tens take away ' + plural(k, 'ten') + ' leaves ' + plural(tens(a) + 10 - k, 'ten') + '.'} The ones stay the same. So {a} take away {b} is {a - b}.",
+        "misconceptions": [
+          {
+            "id": "hundred_not_taken",
+            "when": "((tens(a) < k) && (a - b + 100) != null && (a - b + 100) >= 0 && !has([a, b], a - b + 100) && abs((a - b + 100) - (answer)) > 1) && (response == (a - b + 100))",
+            "example": "((tens(a) < k) && (a - b + 100) != null && (a - b + 100) >= 0 && !has([a, b], a - b + 100) && abs((a - b + 100) - (answer)) > 1) ? (a - b + 100) : answer"
+          },
+          {
+            "id": "smaller_from_larger",
+            "when": "((tens(a) < k) && (a - 10 * tens(a) + 10 * (k - tens(a))) != null && (a - 10 * tens(a) + 10 * (k - tens(a))) >= 0 && !has([a, b], a - 10 * tens(a) + 10 * (k - tens(a))) && abs((a - 10 * tens(a) + 10 * (k - tens(a))) - (answer)) > 1 && (a - 10 * tens(a) + 10 * (k - tens(a))) != (a - b + 100)) && (response == (a - 10 * tens(a) + 10 * (k - tens(a))))",
+            "example": "((tens(a) < k) && (a - 10 * tens(a) + 10 * (k - tens(a))) != null && (a - 10 * tens(a) + 10 * (k - tens(a))) >= 0 && !has([a, b], a - 10 * tens(a) + 10 * (k - tens(a))) && abs((a - 10 * tens(a) + 10 * (k - tens(a))) - (answer)) > 1 && (a - 10 * tens(a) + 10 * (k - tens(a))) != (a - b + 100)) ? (a - 10 * tens(a) + 10 * (k - tens(a))) : answer"
+          },
+          {
+            "id": "tens_from_ones",
+            "when": "((ones(a) >= k) && (a - k) != null && (a - k) >= 0 && !has([a, b], a - k) && abs((a - k) - (answer)) > 1 && (a - k) != (a - b + 100) && (a - k) != (a - 10 * tens(a) + 10 * (k - tens(a)))) && (response == (a - k))",
+            "example": "((ones(a) >= k) && (a - k) != null && (a - k) >= 0 && !has([a, b], a - k) && abs((a - k) - (answer)) > 1 && (a - k) != (a - b + 100) && (a - k) != (a - 10 * tens(a) + 10 * (k - tens(a)))) ? (a - k) : answer"
+          },
+          {
+            "id": "added",
+            "when": "((true) && (a + b) != null && (a + b) >= 0 && !has([a, b], a + b) && abs((a + b) - (answer)) > 1 && (a + b) != (a - b + 100) && (a + b) != (a - 10 * tens(a) + 10 * (k - tens(a))) && (a + b) != (a - k)) && (response == (a + b))",
+            "example": "((true) && (a + b) != null && (a + b) >= 0 && !has([a, b], a + b) && abs((a + b) - (answer)) > 1 && (a + b) != (a - b + 100) && (a + b) != (a - 10 * tens(a) + 10 * (k - tens(a))) && (a + b) != (a - k)) ? (a + b) : answer"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "band3Trap": {
+          "reason": "too few tens, so a hundred must be exchanged (412 − 30, 307 − 20), or no tens left (457 − 50)",
+          "when": "tens(a) <= k",
+          "rules": [
+            "hundred_not_taken"
+          ]
+        },
+        "vars": {
+          "kind": {
+            "choose": [
+              "none",
+              "cross",
+              "zero",
+              "zeroa"
+            ]
+          },
+          "h": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "o": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "k": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "r": {
+            "int": [
+              0,
+              2519
+            ]
+          },
+          "tt": "kind == 'none' ? k + r % (10 - k) : (kind == 'cross' ? r % k : (kind == 'zero' ? k : 0))",
+          "a": "h * 100 + tt * 10 + o",
+          "b": "10 * k"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "none"
+              ]
+            },
+            "k": {
+              "int": [
+                1,
+                4
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "cross",
+                "cross",
+                "zero",
+                "zeroa"
+              ]
+            }
+          }
+        },
+        "rep": "base-10",
+        "prompt": "{a} − {b} = ?",
+        "say": "Here is {a}. Take away {plural(k, 'ten')}. How many are left?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "blocks",
+                "hundreds": "{hundreds(a)}",
+                "tens": "{tens(a)}",
+                "ones": "{ones(a)}"
+              },
+              {
+                "kind": "text",
+                "text": "− {b}"
+              }
+            ]
+          }
+        },
+        "answer": "a - b",
+        "explain": "{b} is {plural(k, 'ten')}. {tens(a) >= k ? plural(tens(a), 'ten') + ' take away ' + plural(k, 'ten') + ' leaves ' + (tens(a) == k ? 'no tens' : plural(tens(a) - k, 'ten')) + '.' : (tens(a) == 0 ? 'There are no tens' : (tens(a) == 1 ? 'There is only 1 ten' : 'There are only ' + tens(a) + ' tens')) + ', so exchange a hundred for ten tens. ' + (tens(a) + 10) + ' tens take away ' + plural(k, 'ten') + ' leaves ' + plural(tens(a) + 10 - k, 'ten') + '.'} The ones stay the same. So {a} take away {b} is {a - b}.",
+        "misconceptions": [
+          {
+            "id": "hundred_not_taken",
+            "when": "((tens(a) < k) && (a - b + 100) != null && (a - b + 100) >= 0 && !has([a, b, k, hundreds(a), tens(a), ones(a)], a - b + 100) && abs((a - b + 100) - (answer)) > 1) && (response == (a - b + 100))",
+            "example": "((tens(a) < k) && (a - b + 100) != null && (a - b + 100) >= 0 && !has([a, b, k, hundreds(a), tens(a), ones(a)], a - b + 100) && abs((a - b + 100) - (answer)) > 1) ? (a - b + 100) : answer"
+          },
+          {
+            "id": "smaller_from_larger",
+            "when": "((tens(a) < k) && (a - 10 * tens(a) + 10 * (k - tens(a))) != null && (a - 10 * tens(a) + 10 * (k - tens(a))) >= 0 && !has([a, b, k, hundreds(a), tens(a), ones(a)], a - 10 * tens(a) + 10 * (k - tens(a))) && abs((a - 10 * tens(a) + 10 * (k - tens(a))) - (answer)) > 1 && (a - 10 * tens(a) + 10 * (k - tens(a))) != (a - b + 100)) && (response == (a - 10 * tens(a) + 10 * (k - tens(a))))",
+            "example": "((tens(a) < k) && (a - 10 * tens(a) + 10 * (k - tens(a))) != null && (a - 10 * tens(a) + 10 * (k - tens(a))) >= 0 && !has([a, b, k, hundreds(a), tens(a), ones(a)], a - 10 * tens(a) + 10 * (k - tens(a))) && abs((a - 10 * tens(a) + 10 * (k - tens(a))) - (answer)) > 1 && (a - 10 * tens(a) + 10 * (k - tens(a))) != (a - b + 100)) ? (a - 10 * tens(a) + 10 * (k - tens(a))) : answer"
+          },
+          {
+            "id": "tens_from_ones",
+            "when": "((ones(a) >= k) && (a - k) != null && (a - k) >= 0 && !has([a, b, k, hundreds(a), tens(a), ones(a)], a - k) && abs((a - k) - (answer)) > 1 && (a - k) != (a - b + 100) && (a - k) != (a - 10 * tens(a) + 10 * (k - tens(a)))) && (response == (a - k))",
+            "example": "((ones(a) >= k) && (a - k) != null && (a - k) >= 0 && !has([a, b, k, hundreds(a), tens(a), ones(a)], a - k) && abs((a - k) - (answer)) > 1 && (a - k) != (a - b + 100) && (a - k) != (a - 10 * tens(a) + 10 * (k - tens(a)))) ? (a - k) : answer"
+          },
+          {
+            "id": "added",
+            "when": "((true) && (a + b) != null && (a + b) >= 0 && !has([a, b, k, hundreds(a), tens(a), ones(a)], a + b) && abs((a + b) - (answer)) > 1 && (a + b) != (a - b + 100) && (a + b) != (a - 10 * tens(a) + 10 * (k - tens(a))) && (a + b) != (a - k)) && (response == (a + b))",
+            "example": "((true) && (a + b) != null && (a + b) >= 0 && !has([a, b, k, hundreds(a), tens(a), ones(a)], a + b) && abs((a + b) - (answer)) > 1 && (a + b) != (a - b + 100) && (a + b) != (a - 10 * tens(a) + 10 * (k - tens(a))) && (a + b) != (a - k)) ? (a + b) : answer"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "band3Trap": {
+          "reason": "too few tens, so a hundred must be exchanged (412 − 30, 307 − 20), or no tens left (457 − 50)",
+          "when": "tens(a) <= k"
+        },
+        "vars": {
+          "kind": {
+            "choose": [
+              "none",
+              "cross",
+              "zero",
+              "zeroa"
+            ]
+          },
+          "h": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "o": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "k": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "r": {
+            "int": [
+              0,
+              2519
+            ]
+          },
+          "tt": "kind == 'none' ? k + r % (10 - k) : (kind == 'cross' ? r % k : (kind == 'zero' ? k : 0))",
+          "a": "h * 100 + tt * 10 + o",
+          "b": "10 * k"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "none"
+              ]
+            },
+            "k": {
+              "int": [
+                1,
+                4
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "cross",
+                "cross",
+                "zero",
+                "zeroa"
+              ]
+            }
+          }
+        },
+        "rep": "base-10",
+        "prompt": "Take {b} from {a}. Show what is left.",
+        "say": "Here is {a}. Take away {plural(k, 'ten')}. Exchange a hundred if there aren't enough tens.",
+        "widget": {
+          "type": "base-10-build",
+          "start": "{a}",
+          "only": "remove",
+          "target": "{a - b}",
+          "answer": "blocks"
+        },
+        "answer": "{hundreds: hundreds(a - b), tens: tens(a - b), ones: ones(a - b)}",
+        "answerText": "{a - b}",
+        "explain": "{b} is {plural(k, 'ten')}. {tens(a) >= k ? plural(tens(a), 'ten') + ' take away ' + plural(k, 'ten') + ' leaves ' + (tens(a) == k ? 'no tens' : plural(tens(a) - k, 'ten')) + '.' : (tens(a) == 0 ? 'There are no tens' : (tens(a) == 1 ? 'There is only 1 ten' : 'There are only ' + tens(a) + ' tens')) + ', so exchange a hundred for ten tens. ' + (tens(a) + 10) + ' tens take away ' + plural(k, 'ten') + ' leaves ' + plural(tens(a) + 10 - k, 'ten') + '.'} The ones stay the same. So {a} take away {b} is {a - b}."
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hundred_not_taken",
+      "description": "Exchanges a hundred for ten tens but leaves the hundreds digit as it was (412 − 30 → 482)",
+      "reaction": "The tens are right, but a hundred was exchanged, so there is one hundred fewer. It's {answer}.",
+      "hint": "After the exchange, how many hundreds are left?"
+    },
+    {
+      "id": "smaller_from_larger",
+      "description": "Takes the smaller tens digit from the larger instead of exchanging a hundred (412 − 30 → 422, from 3 − 1 = 2)",
+      "reaction": "Swapping the digits round changes the answer. Exchange a hundred for ten tens first. It's {answer}.",
+      "hint": "Are there enough tens to take away? If not, what can you exchange?"
+    },
+    {
+      "id": "tens_from_ones",
+      "description": "Takes the tens digit away from the ones (476 − 30 → 473)",
+      "reaction": "Those are tens, so take them from the tens. The ones stay the same. It's {answer}.",
+      "hint": "How many tens are you taking away? Which digit shows the tens?"
+    },
+    {
+      "id": "added",
+      "description": "Adds when the question is take away (425 − 50 → 475)",
+      "reaction": "This one takes away, so the answer is smaller than the first number. It's {answer}.",
+      "hint": "Look at the sign. Is it add or take away?"
+    }
+  ]
+}

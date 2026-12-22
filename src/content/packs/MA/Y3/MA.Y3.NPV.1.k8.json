@@ -1,0 +1,512 @@
+{
+  "unit": "MA.Y3.NPV.1.k8",
+  "version": "0.3.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b02",
+  "sources": [
+    "NC Y3 maths statutory text (OGL): count from 0 in multiples of 4, 8, 50 and 100; find 10 or 100 more or less than a given number",
+    "KP description MA.Y3.NPV.1.k8"
+  ],
+  "meta": {
+    "title": "Odd or even? Look at the end"
+  },
+  "intro": "Today: tell if any number up to 1000 is odd or even.",
+  "win": "Just look at the ones digit! You can spot odd and even numbers, {name}.",
+  "parentTip": "read out door numbers or page numbers together. Odd or even? Look only at the last digit.",
+  "episode": {
+    "id": "npv1-k8-main",
+    "title": "The ones digit decides",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 7
+          },
+          "caption": "7"
+        },
+        "seconds": 6,
+        "say": "Here are 7 {items}. Let's put them in pairs. One is left over, so 7 is odd."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number",
+            "n": 358,
+            "highlight": "ones"
+          },
+          "caption": "358"
+        },
+        "seconds": 7,
+        "say": "What about 358? Every ten makes 5 pairs, so the hundreds and tens always pair up."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "358 is even",
+          "sub": "only the ones digit decides: 8 is even"
+        },
+        "seconds": 5,
+        "say": "So only the ones digit decides. 8 is even, so 358 is even."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "427"
+        },
+        "seconds": 5,
+        "say": "427 starts with 4, and 4 is even. So 427 is even! Odd or even: which is it really, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "number",
+              "n": 427
+            },
+            "options": [
+              {
+                "label": "odd",
+                "value": "odd"
+              },
+              {
+                "label": "even",
+                "value": "even"
+              }
+            ]
+          },
+          "answer": "odd",
+          "diagnose": [
+            {
+              "response": "even",
+              "key": "first_digit"
+            }
+          ],
+          "react": {
+            "correct": "Yes! The ones digit is 7, and 7 is odd. So 427 is odd.",
+            "first_digit": "That's what I said! But the first digit doesn't decide. 427 ends in 7, so it's odd.",
+            "other": "Look at the ones digit: 7 is odd, so 427 is odd."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "230  517  846  409"
+        },
+        "seconds": 4,
+        "say": "Your turn. Which of these numbers are even?",
+        "yourTurn": {
+          "widget": {
+            "type": "multi-choice",
+            "show": {
+              "kind": "none"
+            },
+            "options": [
+              {
+                "label": "230",
+                "value": "230"
+              },
+              {
+                "label": "517",
+                "value": "517"
+              },
+              {
+                "label": "846",
+                "value": "846"
+              },
+              {
+                "label": "409",
+                "value": "409"
+              }
+            ]
+          },
+          "answer": [
+            "230",
+            "846"
+          ],
+          "diagnose": [
+            {
+              "response": [
+                "517",
+                "409"
+              ],
+              "key": "swapped"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 230 ends in 0 and 846 ends in 6, so both are even.",
+            "swapped": "Those are the odd ones. 230 and 846 end in even digits.",
+            "other": "Check each ones digit: 230 and 846 end in 0 and 6, so they are even."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv1-k8-reteach",
+    "title": "Hops of 2",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 390,
+          "max": 402,
+          "start": 390,
+          "jumps": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "step": 1,
+          "labelEvery": 2
+        },
+        "seconds": 7,
+        "say": "Hop in 2s from 390: 392, 394, 396, 398, 400. These are the even numbers."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "391, 393, 395",
+          "sub": "the numbers in between are odd"
+        },
+        "seconds": 5,
+        "say": "The numbers in between, like 391, 393 and 395, are odd."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "par": {
+            "choose": [
+              0,
+              1
+            ]
+          },
+          "r": {
+            "int": [
+              0,
+              999
+            ]
+          },
+          "r2": {
+            "int": [
+              0,
+              999
+            ]
+          },
+          "h": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "t": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "o2": {
+            "int": [
+              0,
+              4
+            ]
+          },
+          "n": "100 * h + 10 * t + 2 * o2 + par"
+        },
+        "bands": {
+          "1": {
+            "h": 0,
+            "t": {
+              "int": [
+                1,
+                9
+              ]
+            }
+          },
+          "3": {
+            "h": "par == 0 ? 2 * (r % 5) + 1 : 2 * (r % 4) + 2",
+            "t": "par == 0 ? 2 * (r2 % 5) + 1 : 2 * (r2 % 5)"
+          }
+        },
+        "rep": "symbols",
+        "prompt": "Is {n} odd or even?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "number",
+            "n": "{n}"
+          },
+          "options": [
+            {
+              "label": "odd",
+              "value": "odd"
+            },
+            {
+              "label": "even",
+              "value": "even"
+            }
+          ]
+        },
+        "shuffle": false,
+        "answer": "even(n) ? 'even' : 'odd'",
+        "answerText": "{n} is {even(n) ? 'even' : 'odd'}",
+        "explain": "{n} ends in {ones(n)}, and {ones(n)} is {even(n) ? 'even' : 'odd'}. So {n} is {even(n) ? 'even' : 'odd'}.",
+        "misconceptions": [
+          {
+            "id": "parity_from_first_digit",
+            "when": "n >= 100 && even(hundreds(n)) != even(n) && response == (even(hundreds(n)) ? 'even' : 'odd')",
+            "example": "n >= 100 && even(hundreds(n)) != even(n) ? (even(hundreds(n)) ? 'even' : 'odd') : (even(n) ? 'even' : 'odd')"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the hundreds and tens digits both have the other parity (483 is odd though 4 and 8 are even)",
+          "when": "even(hundreds(n)) != even(n) && even(tens(n)) != even(n)",
+          "rules": [
+            "parity_from_first_digit"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "ask": {
+            "choose": [
+              "even",
+              "odd"
+            ]
+          },
+          "P": "[[1, 0, 0, 1], [0, 1, 1, 0], [1, 1, 0, 0], [0, 0, 1, 1], [1, 0, 1, 0], [0, 1, 0, 1], [1, 1, 1, 0], [0, 1, 1, 1], [1, 0, 0, 0], [0, 0, 1, 0]]",
+          "pi": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "B": "at(P, pi)",
+          "trap": 0,
+          "hA": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "tA": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "oA": {
+            "int": [
+              0,
+              4
+            ]
+          },
+          "rA": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "pA": "(at(B, 0) == 1) == (ask == 'even') ? 0 : 1",
+          "HA": "trap == 1 ? (pA == 0 ? 2 * (rA % 5) + 1 : 2 * (rA % 4) + 2) : hA",
+          "nA": "100 * HA + 10 * tA + 2 * oA + pA",
+          "hB": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "tB": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "oB": {
+            "int": [
+              0,
+              4
+            ]
+          },
+          "rB": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "pB": "(at(B, 1) == 1) == (ask == 'even') ? 0 : 1",
+          "HB": "trap == 1 ? (pB == 0 ? 2 * (rB % 5) + 1 : 2 * (rB % 4) + 2) : hB",
+          "nB": "100 * HB + 10 * tB + 2 * oB + pB",
+          "hC": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "tC": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "oC": {
+            "int": [
+              0,
+              4
+            ]
+          },
+          "rC": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "pC": "(at(B, 2) == 1) == (ask == 'even') ? 0 : 1",
+          "HC": "trap == 1 ? (pC == 0 ? 2 * (rC % 5) + 1 : 2 * (rC % 4) + 2) : hC",
+          "nC": "100 * HC + 10 * tC + 2 * oC + pC",
+          "hD": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "tD": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "oD": {
+            "int": [
+              0,
+              4
+            ]
+          },
+          "rD": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "pD": "(at(B, 3) == 1) == (ask == 'even') ? 0 : 1",
+          "HD": "trap == 1 ? (pD == 0 ? 2 * (rD % 5) + 1 : 2 * (rD % 4) + 2) : hD",
+          "nD": "100 * HD + 10 * tD + 2 * oD + pD",
+          "S": "filter([nA, nB, nC, nD], (ask == 'even') == even(it))",
+          "AND": "len(S) == 1 ? str(at(S, 0)) : (len(S) == 2 ? at(S, 0) + ' and ' + at(S, 1) : at(S, 0) + ', ' + at(S, 1) + ' and ' + at(S, 2))"
+        },
+        "bands": {
+          "3": {
+            "trap": 1
+          }
+        },
+        "where": [
+          "len(unique([nA, nB, nC, nD])) == 4"
+        ],
+        "rep": "symbols",
+        "prompt": "Choose all the {ask} numbers.",
+        "say": "Which numbers are {ask}? Choose all of them.",
+        "widget": {
+          "type": "multi-choice",
+          "show": {
+            "kind": "none"
+          },
+          "options": "{[nA, nB, nC, nD]}"
+        },
+        "answer": "S",
+        "answerText": "{AND}",
+        "explain": "Look at each ones digit. {ask == 'even' ? 'Even numbers end in 0, 2, 4, 6 or 8' : 'Odd numbers end in 1, 3, 5, 7 or 9'}. {len(S) == 1 ? 'The ' + ask + ' one is ' : 'The ' + ask + ' ones are '}{AND}.",
+        "band3Trap": {
+          "reason": "every first digit has the other parity from its number (572 is even though 5 is odd; 481 is odd though 4 is even)",
+          "when": "trap == 1"
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "ask": {
+            "choose": [
+              "even",
+              "odd"
+            ]
+          },
+          "dir": {
+            "choose": [
+              "after",
+              "before"
+            ]
+          },
+          "n": {
+            "int": [
+              105,
+              994
+            ]
+          },
+          "sg": "dir == 'after' ? 1 : -1",
+          "nb": "even(n + sg) == (ask == 'even') ? n + sg : n + 2 * sg"
+        },
+        "bands": {
+          "1": {
+            "dir": {
+              "choose": [
+                "after"
+              ]
+            }
+          },
+          "3": {
+            "dir": {
+              "choose": [
+                "before",
+                "before",
+                "after"
+              ]
+            }
+          }
+        },
+        "rep": "number-line",
+        "prompt": "Which {ask} number comes just {dir} {n}?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "number_line",
+            "min": "{n - 5}",
+            "max": "{n + 5}",
+            "step": 1,
+            "labelEvery": 5,
+            "marks": [
+              "{n}"
+            ]
+          },
+          "options": "{[n + sg, n + 2 * sg, n + 3 * sg]}"
+        },
+        "answer": "nb",
+        "answerText": "{nb}",
+        "explain": "{nb} ends in {ones(nb)}, so it is {ask}. It is the {ask} number {dir == 'after' ? 'just after' : 'just before'} {n}.",
+        "band3Trap": {
+          "reason": "mostly 'just before' questions: counting back to the odd or even neighbour",
+          "when": "dir == 'before'"
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "parity_from_first_digit",
+      "description": "Decides odd or even from the first digit, not the ones digit (thinks 427 is even because 4 is even)",
+      "reaction": "The first digit doesn't decide. Only the ones digit does: {answer}.",
+      "hint": "Which digit is in the ones place?"
+    }
+  ]
+}

@@ -1,0 +1,414 @@
+{
+  "unit": "MA.Y1.M.6.k3",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y1 batch E",
+  "sources": [
+    "NC Y1 maths statutory text (OGL): Tell the time to the hour and half past the hour and draw the hands on a clock face to show these times.",
+    "KP description MA.Y1.M.6.k3"
+  ],
+  "meta": {
+    "title": "Half past: long hand on 6"
+  },
+  "intro": "Today: read half past on a clock and show it.",
+  "win": "Long hand on 6, short hand past the hour. That's half past, {name}!",
+  "parentTip": "at half past an hour, look at a clock together. Where is the long hand? Which number has the short hand passed?",
+  "episode": {
+    "id": "m6-k3-main",
+    "title": "Half way round",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "clock",
+            "h": 3,
+            "m": 0
+          },
+          "caption": "three o'clock"
+        },
+        "seconds": 6,
+        "say": "We go to {setting} at 3 o'clock. The long hand, the minute hand, is on 12."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "clock",
+            "h": 3,
+            "m": 30
+          },
+          "caption": "half past three"
+        },
+        "seconds": 7,
+        "say": "The long hand goes half way round, to the 6. That's half past 3."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "clock",
+            "h": 3,
+            "m": 30
+          },
+          "caption": "short hand between 3 and 4"
+        },
+        "seconds": 8,
+        "say": "The short hand, the hour hand, moved too. It has gone past 3. Now it is half way to 4."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "clock",
+            "h": 4,
+            "m": 30
+          }
+        },
+        "seconds": 6,
+        "say": "The short hand is nearly at 5. So it's half past 5! What time is it?",
+        "yourTurn": {
+          "widget": {
+            "type": "clock-read",
+            "time": {
+              "h": 4,
+              "m": 30
+            },
+            "style": "analogue",
+            "options": [
+              {
+                "label": "Half past four",
+                "value": "4:30"
+              },
+              {
+                "label": "Half past five",
+                "value": "5:30"
+              },
+              {
+                "label": "Four o'clock",
+                "value": "4:00"
+              }
+            ]
+          },
+          "answer": "4:30",
+          "diagnose": [
+            {
+              "response": "5:30",
+              "key": "hour_hand_ignores_minutes"
+            }
+          ],
+          "react": {
+            "correct": "Yes! The short hand has gone past 4, half way to 5. Half past four.",
+            "hour_hand_ignores_minutes": "That's what I said! But the short hand hasn't reached 5. It is half way from 4 to 5: half past four.",
+            "other": "The long hand is on 6, so it's half past. The short hand has gone past 4: half past four."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "half past seven"
+        },
+        "seconds": 5,
+        "say": "Your turn. Show half past 7 on the clock.",
+        "yourTurn": {
+          "widget": {
+            "type": "clock-set",
+            "show": {
+              "kind": "words",
+              "text": "half past seven"
+            },
+            "step": 30,
+            "start": {
+              "h": 12,
+              "m": 0
+            }
+          },
+          "answer": {
+            "h": 7,
+            "m": 30
+          },
+          "diagnose": [
+            {
+              "response": {
+                "h": 6,
+                "m": 30
+              },
+              "key": "hour_hand_ignores_minutes"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Long hand on 6. Short hand half way between 7 and 8. Half past seven.",
+            "hour_hand_ignores_minutes": "The short hand is between 6 and 7. For half past 7, it goes half way between 7 and 8.",
+            "other": "Half past seven: the long hand goes to 6. The short hand sits half way between 7 and 8."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "m6-k3-reteach",
+    "title": "Half a circle",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "fraction",
+            "shape": "circle",
+            "parts": 2,
+            "shaded": 1
+          },
+          "caption": "half way round"
+        },
+        "seconds": 7,
+        "say": "The long hand, the minute hand, goes half way round. That's half past."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "half past: long hand on 6",
+          "sub": "short hand past the hour"
+        },
+        "seconds": 7,
+        "say": "Long hand on 6. Short hand half way past the hour. That's half past."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "h": {
+            "int": [
+              1,
+              12
+            ]
+          },
+          "nx": "h % 12 + 1",
+          "pos": {
+            "int": [
+              0,
+              3
+            ]
+          },
+          "nopt": 4,
+          "R": "upper(slice(timeWords(h, 30), 0, 1)) + slice(timeWords(h, 30), 1)",
+          "HPN": "upper(slice(timeWords(nx, 30), 0, 1)) + slice(timeWords(nx, 30), 1)",
+          "HO": "upper(slice(timeWords(h, 0), 0, 1)) + slice(timeWords(h, 0), 1)",
+          "SW": "upper(slice(timeWords(6, 0), 0, 1)) + slice(timeWords(6, 0), 1)",
+          "NXO": "upper(slice(timeWords(nx, 0), 0, 1)) + slice(timeWords(nx, 0), 1)",
+          "W": "slice(unique(filter([HPN, HO, SW, NXO], it != R)), 0, nopt - 1)",
+          "opts": "insertAt(W, pos, R)"
+        },
+        "bands": {
+          "1": {
+            "nopt": 3,
+            "pos": {
+              "int": [
+                0,
+                2
+              ]
+            }
+          },
+          "3": {
+            "h": {
+              "choose": [
+                10,
+                11,
+                12
+              ]
+            }
+          }
+        },
+        "rep": "clock",
+        "prompt": "What time is it?",
+        "say": "Look at both hands. What time is it?",
+        "widget": {
+          "type": "clock-read",
+          "time": {
+            "h": "{h}",
+            "m": 30
+          },
+          "style": "analogue",
+          "options": "{opts}"
+        },
+        "shuffle": false,
+        "answer": "R",
+        "answerText": "{R}",
+        "explain": "The long hand, the minute hand, is on 6, so it's half past. The short hand, the hour hand, has gone past {h}. It's {timeWords(h, 30)}.",
+        "misconceptions": [
+          {
+            "id": "hour_hand_ignores_minutes",
+            "when": "response == HPN",
+            "example": "HPN",
+            "overlapOk": "the next hour is the misconception: the hour hand is read from the number it is moving towards"
+          },
+          {
+            "id": "hour_minute_swap",
+            "when": "h != 6 && h != 5 && response == SW",
+            "example": "h != 6 && h != 5 ? SW : R"
+          }
+        ],
+        "band3Trap": "half past 11 and half past 12, where the next hour crosses 12"
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "h": {
+            "int": [
+              1,
+              12
+            ]
+          },
+          "s": {
+            "int": [
+              1,
+              12
+            ]
+          },
+          "pv": "h == 1 ? 12 : h - 1",
+          "R": "upper(slice(timeWords(h, 30), 0, 1)) + slice(timeWords(h, 30), 1)",
+          "nx": "h % 12 + 1"
+        },
+        "bands": {
+          "3": {
+            "h": {
+              "choose": [
+                11,
+                12,
+                1
+              ]
+            }
+          }
+        },
+        "where": [
+          "s != h"
+        ],
+        "rep": "word-card",
+        "prompt": "Show {timeWords(h, 30)}.",
+        "say": "Move the hands to show {timeWords(h, 30)}.",
+        "widget": {
+          "type": "clock-set",
+          "show": {
+            "kind": "words",
+            "text": "{R}"
+          },
+          "step": 30,
+          "start": {
+            "h": "{s}",
+            "m": 0
+          }
+        },
+        "answer": "time(h, 30)",
+        "answerText": "{R}",
+        "explain": "Half past: the long hand, the minute hand, goes to 6. The short hand, the hour hand, is half way between {h} and {nx}.",
+        "misconceptions": [
+          {
+            "id": "hour_hand_ignores_minutes",
+            "when": "response == time(pv, 30)",
+            "example": "time(pv, 30)",
+            "overlapOk": "the hour before is the misconception: the hour hand is set before the hour instead of past it"
+          }
+        ],
+        "band3Trap": "half past 11, 12 and 1, where the hour hand sits near 12"
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "h": {
+            "int": [
+              1,
+              12
+            ]
+          },
+          "pv": "h == 1 ? 12 : h - 1",
+          "nx": "h % 12 + 1",
+          "pos": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "oc": "h",
+          "T": "insertAt([time(pv, 30), time(oc, 0)], pos, time(h, 30))",
+          "pvIdx": "indexOf(T, time(pv, 30))",
+          "L": "['a', 'b', 'c']",
+          "TWH": "upper(slice(timeWords(h, 30), 0, 1)) + slice(timeWords(h, 30), 1)"
+        },
+        "bands": {
+          "3": {
+            "oc": "nx"
+          }
+        },
+        "rep": "word-card",
+        "prompt": "Which clock shows {timeWords(h, 30)}?",
+        "say": "Which clock shows {timeWords(h, 30)}?",
+        "widget": {
+          "type": "single-choice",
+          "options": [
+            {
+              "value": "a",
+              "alt": "the first clock",
+              "visual": {
+                "kind": "clock",
+                "h": "{T[0].h}",
+                "m": "{T[0].m}"
+              }
+            },
+            {
+              "value": "b",
+              "alt": "the second clock",
+              "visual": {
+                "kind": "clock",
+                "h": "{T[1].h}",
+                "m": "{T[1].m}"
+              }
+            },
+            {
+              "value": "c",
+              "alt": "the third clock",
+              "visual": {
+                "kind": "clock",
+                "h": "{T[2].h}",
+                "m": "{T[2].m}"
+              }
+            }
+          ]
+        },
+        "shuffle": false,
+        "answer": "L[pos]",
+        "answerText": "The clock showing {timeWords(h, 30)}",
+        "explain": "{TWH}. The long hand, the minute hand, is on 6. The short hand, the hour hand, is half way between {h} and {nx}.",
+        "misconceptions": [
+          {
+            "id": "hour_hand_ignores_minutes",
+            "when": "response == L[pvIdx]",
+            "example": "L[pvIdx]",
+            "overlapOk": "the clock for the hour before is the misconception: its hour hand sits just before this hour"
+          }
+        ],
+        "band3Trap": "the o'clock choice is the next hour, which the short hand is moving towards"
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hour_hand_ignores_minutes",
+      "description": "At half past, reads the hour from the number the hour hand is moving towards, not the one it has passed (calls half past 4 'half past 5', or sets half past 5 with the hour hand between 4 and 5)",
+      "reaction": "At half past, the short hand, the hour hand, has gone past the hour. It's {answer}.",
+      "hint": "Which number has the hour hand gone past?"
+    },
+    {
+      "id": "hour_minute_swap",
+      "description": "Reads the hands the wrong way round, taking the long hand for the hour (says 12 o'clock for 5 o'clock, because the long hand points to 12)",
+      "reaction": "The short hand is the hour hand. The long hand is the minute hand. It's {answer}.",
+      "hint": "Find the short hand, the hour hand. Where does it point?"
+    }
+  ]
+}

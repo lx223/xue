@@ -1,0 +1,376 @@
+{
+  "unit": "MA.Y2.AS.3a.k5",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch D; review-lint clean-up 2026-12-15",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): add and subtract numbers using concrete objects, pictorial representations, and mentally, including: a two-digit number and ones",
+    "KP description MA.Y2.AS.3a.k5"
+  ],
+  "meta": {
+    "title": "Take ones from the ones"
+  },
+  "intro": "Today: take away ones from a two-digit number.",
+  "win": "You took ones from the ones and kept the tens, {name}!",
+  "parentTip": "make 48 with 10p and 1p coins. Spend 5p using only 1p coins. How much is left? Notice the 10p coins don't change.",
+  "episode": {
+    "id": "as3a-k5-main",
+    "title": "Take from the ones",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "tens": 4,
+            "ones": 8
+          },
+          "caption": "48"
+        },
+        "seconds": 5,
+        "say": "I've got 48 {items}: 4 tens and 8 ones. I give 5 away."
+      },
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "tens": 4,
+          "ones": 3,
+          "digits": true,
+          "highlight": "ones"
+        },
+        "seconds": 6,
+        "say": "We take 5 from the ones. 8 ones take away 5 is 3 ones. The 4 tens stay."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "48 − 5 = 43",
+          "sub": "take ones from the ones"
+        },
+        "seconds": 4,
+        "say": "So 48 take away 5 is 43. Only the ones changed."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "67 − 4 = ?"
+        },
+        "seconds": 5,
+        "say": "67 take away 4. 6 take away 4 is 2, so it's 27! What is 67 take away 4, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                67,
+                "−",
+                4,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 63,
+          "diagnose": [
+            {
+              "response": 27,
+              "key": "took_ones_from_tens"
+            }
+          ],
+          "react": {
+            "correct": "Yes! The 4 is ones, so we take it from the 7 ones. 63.",
+            "took_ones_from_tens": "That's what I did! I took 4 from the tens. Take it from the ones: 7 take away 4 is 3. 63.",
+            "other": "Take the 4 from the 7 ones: 3 ones left. The 6 tens stay. 63."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "tens": 3,
+            "ones": 9
+          },
+          "caption": "39 − 6"
+        },
+        "seconds": 4,
+        "say": "Your turn. 39 take away 6. How many are left?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                39,
+                "−",
+                6,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 33,
+          "diagnose": [
+            {
+              "response": 45,
+              "key": "added"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 9 ones take away 6 is 3 ones. 3 tens and 3 ones: 33.",
+            "added": "That's adding. Take away makes it smaller: 9 ones take away 6 is 3. 33.",
+            "other": "9 ones take away 6 leaves 3 ones. The 3 tens stay. 33."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as3a-k5-reteach",
+    "title": "Hop back",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 40,
+          "max": 50,
+          "start": 48,
+          "jumps": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        "seconds": 7,
+        "say": "Start at 48. Hop back 5: 47, 46, 45, 44, 43."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "48 − 5 = 43",
+          "sub": "the tens digit stays 4"
+        },
+        "seconds": 5,
+        "say": "48 take away 5 is 43. The ones went from 8 to 3. The tens stayed."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "b": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "t": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "kind": {
+            "choose": [
+              "zero",
+              "any"
+            ]
+          },
+          "e": {
+            "int": [
+              0,
+              2519
+            ]
+          },
+          "a": {
+            "int": [
+              21,
+              99
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "a": {
+              "int": [
+                11,
+                49
+              ]
+            },
+            "b": {
+              "int": [
+                1,
+                5
+              ]
+            }
+          },
+          "3": {
+            "b": {
+              "int": [
+                3,
+                9
+              ]
+            },
+            "a": "t * 10 + (kind == 'zero' ? b : b + e % (10 - b))"
+          }
+        },
+        "where": [
+          "ones(a) >= b"
+        ],
+        "rep": "symbols",
+        "prompt": "{a} − {b} = ?",
+        "say": "What is {a} take away {b}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "equation",
+            "parts": [
+              "{a}",
+              "−",
+              "{b}",
+              "=",
+              null
+            ]
+          }
+        },
+        "answer": "a - b",
+        "explain": "{plural(ones(a), 'one')} take away {b} leaves {ones(a) == b ? 'no ones' : plural(ones(a) - b, 'one')}. The tens stay, so it's {a - b}.",
+        "misconceptions": [
+          {
+            "id": "took_ones_from_tens",
+            "when": "(tens(a) >= b && !has([a, b], a - 10 * b)) && response == a - 10 * b",
+            "example": "(tens(a) >= b && !has([a, b], a - 10 * b)) ? a - 10 * b : answer"
+          },
+          {
+            "id": "added",
+            "when": "response == a + b",
+            "example": "a + b"
+          }
+        ],
+        "band3Trap": {
+          "reason": "all the ones are taken (48 − 8 leaves no ones), or bigger take-aways",
+          "when": "ones(a) == b || b >= 7"
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "b": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "t": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "kind": {
+            "choose": [
+              "zero",
+              "any"
+            ]
+          },
+          "e": {
+            "int": [
+              0,
+              2519
+            ]
+          },
+          "a": {
+            "int": [
+              21,
+              99
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "a": {
+              "int": [
+                11,
+                49
+              ]
+            },
+            "b": {
+              "int": [
+                1,
+                5
+              ]
+            }
+          },
+          "3": {
+            "b": {
+              "int": [
+                3,
+                9
+              ]
+            },
+            "a": "t * 10 + (kind == 'zero' ? b : b + e % (10 - b))"
+          }
+        },
+        "where": [
+          "ones(a) >= b"
+        ],
+        "rep": "base-10",
+        "prompt": "{a} − {b} = ?",
+        "say": "This is {a}. Take away {b}. How many are left?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "blocks",
+                "tens": "{tens(a)}",
+                "ones": "{ones(a)}"
+              }
+            ]
+          }
+        },
+        "answer": "a - b",
+        "explain": "Take {b} from the {plural(ones(a), 'one')}: {ones(a) == b ? 'no ones are' : plural(ones(a) - b, 'one') + (ones(a) - b == 1 ? ' is' : ' are')} left. With the tens, that's {a - b}.",
+        "misconceptions": [
+          {
+            "id": "took_ones_from_tens",
+            "when": "(tens(a) >= b && !has([a, b, tens(a), ones(a)], a - 10 * b)) && response == a - 10 * b",
+            "example": "(tens(a) >= b && !has([a, b, tens(a), ones(a)], a - 10 * b)) ? a - 10 * b : answer"
+          },
+          {
+            "id": "added",
+            "when": "response == a + b",
+            "example": "a + b"
+          }
+        ],
+        "band3Trap": {
+          "reason": "all the ones are taken (48 − 8 leaves no ones), or bigger take-aways",
+          "when": "ones(a) == b || b >= 7"
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "took_ones_from_tens",
+      "description": "Takes the ones away from the tens digit (67 − 4 → 27)",
+      "reaction": "We take ones from the ones. The tens stay the same. It's {answer}.",
+      "hint": "Is the number you take away tens or ones?"
+    },
+    {
+      "id": "added",
+      "description": "Adds when the question is take away (48 − 5 → 53)",
+      "reaction": "This one takes away, so the answer gets smaller. It's {answer}.",
+      "hint": "Look at the question. Is it add or take away?"
+    }
+  ]
+}

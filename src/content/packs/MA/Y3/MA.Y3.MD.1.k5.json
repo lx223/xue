@@ -1,0 +1,531 @@
+{
+  "unit": "MA.Y3.MD.1.k5",
+  "version": "0.3.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b05",
+  "sources": [
+    "NC Y3 maths statutory text (OGL): recall and use multiplication and division facts for the 3, 4 and 8 multiplication tables",
+    "KP description MA.Y3.MD.1.k5"
+  ],
+  "meta": {
+    "title": "Mixed 3, 4 and 8 facts"
+  },
+  "intro": "Today: mixed facts from the 3s, 4s and 8s, and spotting multiples.",
+  "win": "You used the 3s, 4s and 8s and spotted their multiples, {name}!",
+  "parentTip": "pick a number like 24 and see if you can make equal rows of 3, of 4 and of 8 with buttons or coins.",
+  "episode": {
+    "id": "md1-k5-main",
+    "title": "Which table is it in?",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 24
+          },
+          "caption": "24 in all"
+        },
+        "seconds": 5,
+        "say": "Here are 24 {items}. Can we put them in equal rows of 3, of 4, or of 8?"
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "array",
+                "rows": 8,
+                "cols": 3
+              },
+              {
+                "kind": "array",
+                "rows": 6,
+                "cols": 4
+              },
+              {
+                "kind": "array",
+                "rows": 3,
+                "cols": 8
+              }
+            ]
+          },
+          "caption": "rows of 3, 4 and 8"
+        },
+        "seconds": 6,
+        "say": "Yes! 8 rows of 3, 6 rows of 4, or 3 rows of 8. None left over."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "24 = 8 × 3",
+          "sub": "24 = 6 × 4 and 24 = 3 × 8"
+        },
+        "seconds": 6,
+        "say": "So 24 is a multiple of 3, of 4 and of 8. It is in all three tables."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "Is 23 in the 3s?"
+        },
+        "seconds": 5,
+        "say": "Is 23 in the 3 times table? It ends in 3, so I say true! True or false, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "true-false",
+            "statement": "23 is a multiple of 3"
+          },
+          "answer": "false",
+          "diagnose": [
+            {
+              "response": "true",
+              "key": "ends_in_three"
+            }
+          ],
+          "react": {
+            "correct": "Yes, it's false! 7 threes are 21 and 8 threes are 24. 23 is in between.",
+            "ends_in_three": "That's what I thought! But 7 threes are 21 and 8 threes are 24. 23 is not a multiple of 3.",
+            "other": "Count in 3s: 18, 21, 24. 23 isn't there, so it's false."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "4 × 7 = ?"
+        },
+        "seconds": 5,
+        "say": "Your turn. What is 4 times 7? Use the 2s and double if it helps.",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                4,
+                "×",
+                7,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 28,
+          "diagnose": [
+            {
+              "response": 14,
+              "key": "forgot_to_double"
+            },
+            {
+              "response": 11,
+              "key": "added_factors"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 2 sevens are 14, and double 14 is 28.",
+            "forgot_to_double": "14 is 2 sevens. 4 sevens is double that: 28.",
+            "added_factors": "That's 4 add 7. 4 lots of 7: double 14 is 28.",
+            "other": "2 × 7 = 14, and double 14 is 28. So 4 × 7 = 28."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "md1-k5-reteach",
+    "title": "Landing on multiples",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 32,
+          "start": 0,
+          "jumps": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "labelEvery": 4
+        },
+        "seconds": 7,
+        "say": "Count in 4s: 4, 8, 12, 16, 20, 24, 28, 32. We land on the multiples of 4."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "8 × 4 = 32",
+          "sub": "32 = 4 × 8 too"
+        },
+        "seconds": 6,
+        "say": "8 jumps of 4 make 32. 32 is also 4 eights, so it is a multiple of 8 too."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": {
+            "choose": [
+              3,
+              4,
+              8
+            ]
+          },
+          "lo": 1,
+          "hi": 12,
+          "r": {
+            "int": [
+              0,
+              9999
+            ]
+          },
+          "top": "t == 10 ? min(hi, 10) : hi",
+          "k": "lo + r % (top - lo + 1)",
+          "p": "k * t",
+          "flip": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "a": "flip == 1 ? t : k",
+          "b": "flip == 1 ? k : t",
+          "op": "'x'",
+          "first": "op == 'x' ? a : p",
+          "second": "op == 'x' ? b : t",
+          "sign": "op == 'x' ? '×' : '÷'",
+          "word": "op == 'x' ? 'times' : 'divided by'",
+          "ans": "op == 'x' ? p : k"
+        },
+        "bands": {
+          "1": {
+            "hi": 5
+          },
+          "3": {
+            "lo": 6
+          }
+        },
+        "rep": "symbols",
+        "prompt": "{first} {sign} {second} = ?",
+        "say": "What is {first} {word} {second}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "equation",
+            "parts": [
+              "{first}",
+              "{sign}",
+              "{second}",
+              "=",
+              null
+            ]
+          }
+        },
+        "answer": "ans",
+        "answerText": "{first} {word} {second} is {ans}",
+        "explain": "{op == 'x' ? plural(k, 'lot') + ' of ' + t + ' is ' + p : k + ' × ' + t + ' = ' + p + ', so ' + p + ' ÷ ' + t + ' = ' + k}.",
+        "misconceptions": [
+          {
+            "id": "forgot_to_double",
+            "when": "op == 'x' && t == 8 && k != 2 && response == p / 2",
+            "example": "op == 'x' && t == 8 && k != 2 ? p / 2 : ans"
+          },
+          {
+            "id": "added_factors",
+            "when": "op == 'x' && abs(a + b - p) > 1 && response == a + b",
+            "example": "op == 'x' && abs(a + b - p) > 1 ? a + b : ans"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": {
+            "choose": [
+              3,
+              4,
+              8
+            ]
+          },
+          "k": {
+            "int": [
+              2,
+              8
+            ]
+          },
+          "p": "k * t"
+        },
+        "bands": {
+          "1": {
+            "k": {
+              "int": [
+                2,
+                4
+              ]
+            }
+          },
+          "3": {
+            "k": {
+              "int": [
+                6,
+                12
+              ]
+            }
+          }
+        },
+        "rep": "array",
+        "prompt": "{k} rows of {t}. How many dots?",
+        "say": "The array has {k} rows of {t}. How many dots are there?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "array",
+            "rows": "{k}",
+            "cols": "{t}"
+          }
+        },
+        "answer": "p",
+        "answerText": "{p} dots",
+        "explain": "{k} rows of {t} is {k} × {t} = {p}.",
+        "misconceptions": [
+          {
+            "id": "added_factors",
+            "when": "abs(k + t - p) > 1 && response == k + t",
+            "example": "abs(k + t - p) > 1 ? k + t : p"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": {
+            "choose": [
+              3,
+              4,
+              8
+            ]
+          },
+          "lo": 1,
+          "hi": 12,
+          "r": {
+            "int": [
+              0,
+              9999
+            ]
+          },
+          "top": "t == 10 ? min(hi, 10) : hi",
+          "k": "lo + r % (top - lo + 1)",
+          "p": "k * t",
+          "flip": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "a": "flip == 1 ? t : k",
+          "b": "flip == 1 ? k : t",
+          "op": "'x'",
+          "first": "op == 'x' ? a : p",
+          "second": "op == 'x' ? b : t",
+          "sign": "op == 'x' ? '×' : '÷'",
+          "word": "op == 'x' ? 'times' : 'divided by'",
+          "ans": "op == 'x' ? p : k",
+          "kind": {
+            "choose": [
+              "true",
+              "false"
+            ]
+          },
+          "dir": {
+            "choose": [
+              1,
+              -1
+            ]
+          },
+          "shown": "kind == 'true' ? ans : (op == 'x' ? (k == 1 ? p + t : p + dir * t) : (k == 1 ? 2 : k + dir))"
+        },
+        "bands": {
+          "1": {
+            "hi": 5
+          },
+          "3": {
+            "lo": 6
+          }
+        },
+        "rep": "symbols",
+        "prompt": "True or false? {first} {sign} {second} = {shown}",
+        "say": "True or false? {first} {word} {second} equals {shown}.",
+        "widget": {
+          "type": "true-false",
+          "statement": "{first} {sign} {second} = {shown}"
+        },
+        "answer": "shown == ans ? 'true' : 'false'",
+        "answerText": "{shown == ans ? \"That's true: \" + first + ' ' + word + ' ' + second + ' is ' + ans : \"That's false: \" + first + ' ' + word + ' ' + second + ' is ' + ans + ', not ' + shown}",
+        "explain": "{(op == 'x' ? plural(k, 'lot') + ' of ' + t + ' is ' + p : k + ' × ' + t + ' = ' + p + ', so ' + p + ' ÷ ' + t + ' = ' + k)}{shown == ans ? '. It is true' : ', not ' + shown + '. It is false'}."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": {
+            "choose": [
+              3,
+              4,
+              8
+            ]
+          },
+          "trap": 0,
+          "f0": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "f1": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "f2": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "f3": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "a0": {
+            "int": [
+              2,
+              12
+            ]
+          },
+          "a1": {
+            "int": [
+              2,
+              12
+            ]
+          },
+          "a2": {
+            "int": [
+              2,
+              12
+            ]
+          },
+          "a3": {
+            "int": [
+              2,
+              12
+            ]
+          },
+          "e0": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "e1": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "e2": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "e3": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "TR": "t == 3 ? [13, 23, 43, 53, 13, 23, 43, 53, 13, 23, 43] : (t == 4 ? [6, 10, 14, 18, 22, 26, 30, 34, 38, 42, 46] : [12, 20, 28, 36, 44, 52, 60, 68, 76, 84, 92])",
+          "v0": "f0 == 1 ? t * a0 : (trap == 1 ? at(TR, a0 - 2) : t * a0 + 1 + e0 % (t - 1))",
+          "v1": "f1 == 1 ? t * a1 : (trap == 1 ? at(TR, a1 - 2) : t * a1 + 1 + e1 % (t - 1))",
+          "v2": "f2 == 1 ? t * a2 : (trap == 1 ? at(TR, a2 - 2) : t * a2 + 1 + e2 % (t - 1))",
+          "v3": "f3 == 1 ? t * a3 : (trap == 1 ? at(TR, a3 - 2) : t * a3 + 1 + e3 % (t - 1))",
+          "ans": "filter([f0 == 1 ? str(v0) : '', f1 == 1 ? str(v1) : '', f2 == 1 ? str(v2) : '', f3 == 1 ? str(v3) : ''], it != '')",
+          "said": "len(ans) == 1 ? 'only ' + ans[0] + ' is' : join(slice(ans, 0, -1), ', ') + ' and ' + ans[-1] + ' are'"
+        },
+        "bands": {
+          "1": {
+            "t": {
+              "choose": [
+                3,
+                4
+              ]
+            }
+          },
+          "3": {
+            "trap": 1
+          }
+        },
+        "where": [
+          "f0 + f1 + f2 + f3 >= 1 && f0 + f1 + f2 + f3 <= 3",
+          "len(unique([v0, v1, v2, v3])) == 4"
+        ],
+        "rep": "symbols",
+        "prompt": "Which numbers are multiples of {t}?",
+        "say": "Which numbers are in the {t} times table? Choose every one.",
+        "widget": {
+          "type": "multi-choice",
+          "show": {
+            "kind": "none"
+          },
+          "options": "{[str(v0), str(v1), str(v2), str(v3)]}"
+        },
+        "answer": "ans",
+        "answerText": "{said} in the {t} times table",
+        "explain": "Count in {t}s, or use the {t} times table: {said} in it.",
+        "band3Trap": {
+          "reason": "the wrong numbers look like multiples: they end in 3 (for 3s), or are in the 2s (for 4s) or the 4s (for 8s)",
+          "when": "trap == 1 && f0 + f1 + f2 + f3 <= 3"
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "forgot_to_double",
+      "description": "Uses the 4 times fact for an 8 times fact and forgets to double it (6 × 8 → 24)",
+      "reaction": "That's the smaller table's answer. Double it: {answer}.",
+      "hint": "8 is two 4s. What do you do with the 4s answer?"
+    },
+    {
+      "id": "added_factors",
+      "description": "Adds the two numbers when the sign says times (4 × 7 → 11)",
+      "reaction": "That's adding the two numbers. Times means lots of, so {answer}.",
+      "hint": "How many lots? How many in each lot?"
+    },
+    {
+      "id": "ends_in_three",
+      "description": "Thinks numbers ending in 3 are in the 3 times table (says 23 is a multiple of 3)",
+      "reaction": "Not every 3s number ends in 3, and 23 isn't one. {answer}.",
+      "hint": "Count in 3s. Do you land on it?"
+    }
+  ]
+}

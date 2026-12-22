@@ -1,0 +1,312 @@
+{
+  "unit": "MA.Y1.NPV.3.k1",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y1 batch A",
+  "sources": [
+    "NC Y1 maths statutory text (OGL): given a number, identify one more and one less",
+    "KP description MA.Y1.NPV.3.k1"
+  ],
+  "meta": {
+    "title": "One more, one less"
+  },
+  "intro": "Today: find one more and one less than a number.",
+  "win": "You can find one more and one less, {name}!",
+  "parentTip": "build a tower of up to 5 blocks. Add one, then take one off. How many now?",
+  "episode": {
+    "id": "npv3-k1-main",
+    "title": "One more, one less",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 3
+          },
+          "caption": "3"
+        },
+        "say": "I have 3 {items}. One more comes along. How many now?",
+        "seconds": 5
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 4
+          },
+          "caption": "3 and 1 more is 4"
+        },
+        "say": "One more than 3 is 4. It's the next number when we count.",
+        "seconds": 5
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 3
+          },
+          "caption": "one less than 4 is 3"
+        },
+        "say": "Now 4 dots, and one goes away. One less than 4 is 3.",
+        "seconds": 5
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 2
+          }
+        },
+        "say": "One less than 2? I think 3! Am I right, {name}?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "ten_frame",
+              "filled": 2
+            },
+            "options": [
+              {
+                "label": "1",
+                "value": "1"
+              },
+              {
+                "label": "2",
+                "value": "2"
+              },
+              {
+                "label": "3",
+                "value": "3"
+              }
+            ]
+          },
+          "answer": "1",
+          "diagnose": [
+            {
+              "response": "3",
+              "key": "more_less_swapped"
+            }
+          ],
+          "react": {
+            "correct": "Yes! One less means one goes away. 2, then 1.",
+            "more_less_swapped": "That's what I said, but 3 is one more. One less than 2 is 1.",
+            "other": "Take one dot away from 2. That leaves 1."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 4
+          }
+        },
+        "say": "Your turn. What is one more than 4?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "objects",
+              "count": 4
+            }
+          },
+          "answer": 5,
+          "diagnose": [
+            {
+              "response": 3,
+              "key": "more_less_swapped"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 4 and one more makes 5.",
+            "more_less_swapped": "3 is one less. One more than 4 is 5.",
+            "other": "Count on one from 4: 5."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv3-k1-reteach",
+    "title": "Steps on a line",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 5,
+          "start": 2,
+          "jumps": [
+            1
+          ]
+        },
+        "say": "One more is one step on. One more than 2 is 3.",
+        "seconds": 6
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 5,
+          "start": 4,
+          "jumps": [
+            -1
+          ]
+        },
+        "say": "One less is one step back. One less than 4 is 3.",
+        "seconds": 6
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "q": {
+            "choose": [
+              "more",
+              "less"
+            ]
+          },
+          "n0": {
+            "int": [
+              0,
+              4
+            ]
+          },
+          "n": "q == 'less' ? n0 + 1 : n0",
+          "ans": "q == 'more' ? n + 1 : n - 1",
+          "opp": "q == 'more' ? n - 1 : n + 1"
+        },
+        "bands": {
+          "1": {
+            "q": {
+              "choose": [
+                "more"
+              ]
+            }
+          },
+          "3": {
+            "q": {
+              "choose": [
+                "less",
+                "less",
+                "more"
+              ]
+            },
+            "n0": {
+              "choose": [
+                0,
+                0,
+                3,
+                4
+              ]
+            }
+          }
+        },
+        "rep": "ten-frame",
+        "prompt": "What is one {q} than {n}?",
+        "say": "Look at the ten frame. What is one {q} than {n}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "ten_frame",
+            "filled": "{n}"
+          }
+        },
+        "answer": "ans",
+        "explain": "{q == 'more' ? n + ' and one more makes ' + ans : n + ' take away one leaves ' + ans}.",
+        "misconceptions": [
+          {
+            "id": "more_less_swapped",
+            "when": "opp >= 0 && response == opp",
+            "example": "opp >= 0 ? opp : ans"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "q": {
+            "choose": [
+              "more",
+              "less"
+            ]
+          },
+          "n0": {
+            "int": [
+              1,
+              4
+            ]
+          },
+          "n": "q == 'less' ? n0 + 1 : n0",
+          "ans": "q == 'more' ? n + 1 : n - 1",
+          "opp": "q == 'more' ? n - 1 : n + 1"
+        },
+        "bands": {
+          "1": {
+            "q": {
+              "choose": [
+                "more"
+              ]
+            }
+          },
+          "3": {
+            "q": {
+              "choose": [
+                "less",
+                "less",
+                "more"
+              ]
+            },
+            "n0": {
+              "choose": [
+                1,
+                3,
+                4
+              ]
+            }
+          }
+        },
+        "rep": "objects",
+        "prompt": "Which is one {q} than {n}?",
+        "say": "Look at the dots. Which number is one {q} than {n}?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "objects",
+            "count": "{n}"
+          },
+          "options": "{[ans, opp, n]}"
+        },
+        "answer": "ans",
+        "explain": "{q == 'more' ? 'One more than ' + n + ' is the next number: ' + ans : 'One less than ' + n + ' is the number before: ' + ans}.",
+        "misconceptions": [
+          {
+            "id": "more_less_swapped",
+            "when": "response == opp",
+            "example": "opp"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "more_less_swapped",
+      "description": "Gives one less when asked for one more, or one more when asked for one less (one less than 2 → 3)",
+      "reaction": "That's the other way. One more is the next number; one less is the number before. It's {answer}.",
+      "hint": "More or less? Do you step on, or step back?"
+    }
+  ]
+}

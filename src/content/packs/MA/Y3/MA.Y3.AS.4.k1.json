@@ -1,0 +1,338 @@
+{
+  "unit": "MA.Y3.AS.4.k1",
+  "version": "0.3.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b04",
+  "sources": [
+    "NC Y3 maths statutory text (OGL): solve problems, including missing number problems, using number facts, place value, and more complex addition and subtraction",
+    "KP description MA.Y3.AS.4.k1"
+  ],
+  "meta": {
+    "title": "Adding facts to 20"
+  },
+  "intro": "Today: add two one-digit numbers using ten, doubles and zero.",
+  "win": "You know your adding facts to 20, {name}! Make a ten, use a double, or add zero.",
+  "parentTip": "roll two dice (or pick two playing cards up to 9) and add them. Say how you did it: 'I made 10' or 'I used a double'.",
+  "episode": {
+    "id": "as4-k1-main",
+    "title": "Make a ten, use a double",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "ten_frame",
+                "filled": 8
+              },
+              {
+                "kind": "ten_frame",
+                "filled": 5
+              }
+            ]
+          },
+          "caption": "8 and 5"
+        },
+        "seconds": 5,
+        "say": "I've got 8 {items} and 5 more. How many altogether?"
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 13,
+            "frames": 2
+          },
+          "caption": "10 and 3 more"
+        },
+        "seconds": 6,
+        "say": "Move 2 across to fill the first frame. That's 10, and 3 more makes 13."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "6 + 6 = 12",
+          "sub": "so 6 + 7 = 13"
+        },
+        "seconds": 7,
+        "say": "Doubles help too. Double 6 is 12, so 6 + 7 is one more: 13. And 9 + 0 is just 9."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "7 + 8"
+        },
+        "seconds": 5,
+        "say": "7 + 8. Double 7 is 14, so 7 + 8 is 14! What is 7 + 8 really, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                7,
+                "+",
+                8,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 15,
+          "diagnose": [
+            {
+              "response": 14,
+              "key": "near_double_no_adjust"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Double 7 is 14, and 8 is one more than 7. So 7 + 8 = 15.",
+            "near_double_no_adjust": "That's what I did! But 8 is one more than 7, so add one more: 15.",
+            "other": "Double 7 is 14. 8 is one more than 7, so 7 + 8 = 15."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "5 + 9"
+        },
+        "seconds": 4,
+        "say": "Your turn. What is 5 add 9?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                5,
+                "+",
+                9,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 14,
+          "react": {
+            "correct": "Yes! 9 and 1 make 10, and 4 more is 14.",
+            "other": "Take 1 from the 5 to make the 9 into 10. Then 4 more is 14."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as4-k1-reteach",
+    "title": "Jump to ten",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 20,
+          "start": 8,
+          "jumps": [
+            2,
+            3
+          ],
+          "labelEvery": 5
+        },
+        "seconds": 6,
+        "say": "Start at 8. Jump 2 to reach 10. Then jump 3 more to 13."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "8 + 5 = 13",
+          "sub": "10 and 3 more"
+        },
+        "seconds": 5,
+        "say": "8 + 5 = 13. Getting to 10 first makes it easier."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": {
+            "choose": [
+              "bridge",
+              "bridge",
+              "double",
+              "near",
+              "zero",
+              "tidy"
+            ]
+          },
+          "r": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "q": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "flip": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "x": "kind == 'bridge' ? 2 + r % 8 : (kind == 'double' ? 1 + r % 9 : (kind == 'zero' ? 1 + r % 9 : 1 + r % 8))",
+          "y": "kind == 'bridge' ? 11 - x + q % (x - 1) : (kind == 'double' ? x : (kind == 'near' ? x + 1 : (kind == 'zero' ? 0 : 1 + q % (10 - x))))",
+          "a": "flip == 0 ? x : y",
+          "b": "flip == 0 ? y : x",
+          "big": "max(a, b)",
+          "small": "min(a, b)"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "tidy",
+                "tidy",
+                "double",
+                "zero"
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "bridge",
+                "bridge",
+                "near",
+                "bridge"
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "{a} + {b} = ?",
+        "say": "What is {a} add {b}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "equation",
+            "parts": [
+              "{a}",
+              "+",
+              "{b}",
+              "=",
+              null
+            ]
+          }
+        },
+        "answer": "a + b",
+        "explain": "{kind == 'bridge' ? big + ' and ' + (10 - big) + ' make 10, then ' + (small - 10 + big) + ' more makes ' + (a + b) : (kind == 'double' ? 'Double ' + x + ' is ' + (a + b) : (kind == 'near' ? 'Double ' + small + ' is ' + 2 * small + ', and one more makes ' + (a + b) : (kind == 'zero' ? 'Adding 0 changes nothing, so it stays ' + (a + b) : 'Count on ' + small + ' from ' + big + ': ' + (a + b))))}.",
+        "misconceptions": [
+          {
+            "id": "subtracted",
+            "when": "a * b != 0 && a != b && a != 2 * b && b != 2 * a && response == abs(a - b)",
+            "example": "a * b != 0 && a != b && a != 2 * b && b != 2 * a ? abs(a - b) : a + b"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": {
+            "choose": [
+              "bridge",
+              "bridge",
+              "tidy"
+            ]
+          },
+          "r": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "q": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "flip": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "x": "kind == 'bridge' ? 2 + r % 8 : 1 + r % 8",
+          "y": "kind == 'bridge' ? 11 - x + q % (x - 1) : 1 + q % (10 - x)",
+          "a": "flip == 0 ? x : y",
+          "b": "flip == 0 ? y : x",
+          "big": "max(a, b)",
+          "small": "min(a, b)"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "tidy"
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "bridge"
+              ]
+            }
+          }
+        },
+        "rep": "ten-frame",
+        "prompt": "How many counters altogether?",
+        "say": "One frame has {plural(a, 'counter')}. The other has {plural(b, 'counter')}. How many altogether?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "ten_frame",
+                "filled": "{a}"
+              },
+              {
+                "kind": "ten_frame",
+                "filled": "{b}"
+              }
+            ]
+          }
+        },
+        "answer": "a + b",
+        "explain": "{kind == 'bridge' ? 'Move ' + (10 - big) + ' to fill the frame with ' + big + '. That makes 10, and ' + (small - 10 + big) + ' more makes ' + (a + b) : 'Count on ' + small + ' from ' + big + ': ' + (a + b)}.",
+        "misconceptions": [
+          {
+            "id": "subtracted",
+            "when": "a != b && a != 2 * b && b != 2 * a && response == abs(a - b)",
+            "example": "a != b && a != 2 * b && b != 2 * a ? abs(a - b) : a + b"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "subtracted",
+      "description": "Takes the smaller number from the larger in an adding fact (9 + 4 → 5)",
+      "reaction": "This one puts the two numbers together, so add. It's {answer}.",
+      "hint": "Should the answer be bigger or smaller than both numbers?"
+    }
+  ]
+}

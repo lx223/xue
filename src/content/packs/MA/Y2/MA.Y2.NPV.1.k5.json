@@ -1,0 +1,417 @@
+{
+  "unit": "MA.Y2.NPV.1.k5",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch A; review-lint clean-up 2026-12-15",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): count in steps of 2, 3, and 5 from 0, and in tens from any number, forward and backward",
+    "KP description MA.Y2.NPV.1.k5"
+  ],
+  "meta": {
+    "title": "Counting past 100"
+  },
+  "intro": "Today: count big piles in tens and ones, all the way past 100!",
+  "win": "You can count tens and ones past 100, {name}. Ten tens make a hundred!",
+  "parentTip": "bundle 100 or more straws, pasta or pencils into tens with elastic bands, then count the tens and the ones left over.",
+  "episode": {
+    "id": "npv1-k5-main",
+    "title": "Ten tens and more",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "tens": 9,
+            "ones": 8
+          },
+          "caption": "98"
+        },
+        "seconds": 5,
+        "say": "I packed my {items} in tens. 9 tens and 8 ones: 98. But I've got more!"
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "tens": 10,
+            "ones": 8
+          },
+          "caption": "108"
+        },
+        "seconds": 6,
+        "say": "One more ten. Ten tens make 100. 100 and 8 more is 108."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "tens": 12,
+            "ones": 5
+          },
+          "caption": "12 tens and 5 ones"
+        },
+        "seconds": 7,
+        "say": "Count the tens first: 10, 20, 30… 100, 110, 120. Then the ones: 121, 122, 123, 124, 125."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "120 + 5 = 125",
+          "sub": "tens first, then ones"
+        },
+        "seconds": 5,
+        "say": "12 tens is 120. 120 and 5 ones is 125."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "tens": 11,
+            "ones": 3
+          }
+        },
+        "seconds": 4,
+        "say": "My turn to count these. One, two, three… 14 things, so it's 14! How many are there, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "blocks",
+              "tens": 11,
+              "ones": 3
+            }
+          },
+          "answer": 113,
+          "diagnose": [
+            {
+              "response": 14,
+              "key": "tens_counted_as_ones"
+            },
+            {
+              "response": 1103,
+              "key": "parts"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Each stick is ten, not one. 11 tens is 110, and 3 more is 113.",
+            "tens_counted_as_ones": "That's what I did! But each stick is worth ten. 110 and 3 more is 113.",
+            "parts": "We write 110 and 3 as one number: 113.",
+            "other": "Count the sticks in tens: 10, 20… 110. Then 111, 112, 113."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "tens": 10,
+            "ones": 7
+          }
+        },
+        "seconds": 4,
+        "say": "Your turn. Count the tens, then the ones. How many?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "blocks",
+              "tens": 10,
+              "ones": 7
+            }
+          },
+          "answer": 107,
+          "diagnose": [
+            {
+              "response": 17,
+              "key": "tens_counted_as_ones"
+            },
+            {
+              "response": 1007,
+              "key": "parts"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Ten tens is 100, and 7 more is 107.",
+            "tens_counted_as_ones": "Each stick is ten. Ten sticks is 100, so it's 107.",
+            "parts": "100 and 7 is written 107. The zero holds the tens place.",
+            "other": "Ten tens make 100. Then count on 7: 107."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv1-k5-reteach",
+    "title": "Groups of ten",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 100,
+            "groups": 10
+          },
+          "caption": "10 groups of 10"
+        },
+        "seconds": 6,
+        "say": "Here are 10 groups of 10 dots. Count the groups in tens: 10, 20… 100."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "100 and 6 is 106"
+        },
+        "seconds": 5,
+        "say": "With 6 more dots, we count on from 100: 101, 102… 106."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": "'any'",
+          "ta": {
+            "int": [
+              10,
+              14
+            ]
+          },
+          "oa": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "o1": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "tz": {
+            "int": [
+              11,
+              14
+            ]
+          },
+          "t": "kind == 'ten' ? 10 : (kind == 'zero' ? tz : ta)",
+          "o": "kind == 'ten' ? o1 : (kind == 'zero' ? 0 : oa)"
+        },
+        "bands": {
+          "1": {
+            "ta": {
+              "int": [
+                10,
+                11
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "ten",
+                "zero",
+                "any"
+              ]
+            }
+          }
+        },
+        "rep": "base-10",
+        "prompt": "How many? Count the tens, then the ones.",
+        "say": "Each stick is ten. Count the tens, then the ones. How many?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "blocks",
+            "tens": "{t}",
+            "ones": "{o}"
+          }
+        },
+        "answer": "10 * t + o",
+        "explain": "{t} tens is {10 * t}. {o == 0 ? 'There are no ones, so it is ' + 10 * t : 10 * t + ' and ' + o + ' more is ' + (10 * t + o)}.",
+        "misconceptions": [
+          {
+            "id": "tens_counted_as_ones",
+            "when": "response == t + o",
+            "example": "t + o",
+            "overlapOk": true
+          }
+        ],
+        "band3Trap": {
+          "reason": "exactly 10 tens (100 to 109) or no loose ones (110 to 140): the zero cases",
+          "when": "kind != 'any' || o == 0"
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "z": "'none'",
+          "u0": {
+            "int": [
+              1,
+              3
+            ]
+          },
+          "o0": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "u": "z == 'u' ? 0 : u0",
+          "o": "z == 'o' ? 0 : o0"
+        },
+        "rep": "objects",
+        "prompt": "How many dots? Each group has 10.",
+        "say": "Each group has 10 dots. Count the groups in tens, then any loose dots.",
+        "widget": {
+          "type": "number-entry",
+          "show": "{{kind: 'row', items: concat([{kind: 'objects', count: 100, groups: 10}], u > 0 ? [{kind: 'objects', count: 10 * u, groups: u}] : [], o > 0 ? [{kind: 'objects', count: o}] : [])}}"
+        },
+        "answer": "100 + 10 * u + o",
+        "explain": "{10 + u} groups of ten is {100 + 10 * u}. {o == 0 ? 'There are no loose dots, so it is ' + (100 + 10 * u) : 'Then ' + o + ' more: ' + (100 + 10 * u + o)}.",
+        "misconceptions": [
+          {
+            "id": "tens_counted_as_ones",
+            "when": "u + o > 0 && 10 + u + o != 10 * u && response == 10 + u + o",
+            "example": "u + o > 0 && 10 + u + o != 10 * u ? 10 + u + o : 100 + 10 * u + o"
+          }
+        ],
+        "bands": {
+          "1": {
+            "u0": {
+              "int": [
+                1,
+                2
+              ]
+            }
+          },
+          "3": {
+            "u0": {
+              "int": [
+                1,
+                4
+              ]
+            },
+            "z": {
+              "choose": [
+                "u",
+                "o",
+                "none"
+              ]
+            }
+          }
+        },
+        "band3Trap": {
+          "reason": "no tens beyond the hundred (100 to 109), or no loose dots (110 to 140)",
+          "when": "u == 0 || o == 0"
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": {
+            "int": [
+              9,
+              12
+            ]
+          },
+          "o": {
+            "int": [
+              10,
+              16
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "t": {
+              "int": [
+                9,
+                10
+              ]
+            },
+            "o": {
+              "int": [
+                10,
+                12
+              ]
+            }
+          },
+          "3": {
+            "t": {
+              "int": [
+                10,
+                13
+              ]
+            },
+            "o": {
+              "int": [
+                11,
+                19
+              ]
+            }
+          }
+        },
+        "rep": "base-10",
+        "prompt": "How many? Make a new ten from the ones first.",
+        "say": "Lots of loose ones! Ten of them make a new ten. How many altogether?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "blocks",
+            "tens": "{t}",
+            "ones": "{o}"
+          }
+        },
+        "answer": "10 * t + o",
+        "explain": "{o == 10 ? '10 ones make 1 more ten' : o + ' ones make 1 more ten and ' + plural(o - 10, 'one')}. That's {t + 1} tens{o == 10 ? '' : ' and ' + plural(o - 10, 'one')}: {10 * t + o}.",
+        "misconceptions": [
+          {
+            "id": "tens_counted_as_ones",
+            "when": "response == t + o",
+            "example": "t + o"
+          },
+          {
+            "id": "ignore_extra_ten",
+            "when": "response == 10 * t + o - 10",
+            "example": "10 * t + o - 10"
+          }
+        ],
+        "band3Trap": {
+          "reason": "more loose ones (11 to 19) to make into a ten",
+          "when": "o >= 11",
+          "rules": [
+            "ignore_extra_ten"
+          ]
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "tens_counted_as_ones",
+      "description": "Counts each ten stick or group of ten as one (11 tens and 3 ones → 14)",
+      "reaction": "Each stick or group is worth ten, not one. It's {answer}.",
+      "hint": "Count the sticks in tens: 10, 20, 30… Then count the ones."
+    },
+    {
+      "id": "ignore_extra_ten",
+      "description": "Writes the ones digit of the loose ones and misses the ten hiding in them (10 tens and 13 ones → 103, not 113)",
+      "reaction": "There's a ten hiding in the loose ones! Ten of them make a new ten. It's {answer}.",
+      "hint": "Count out ten loose ones. What can they make?"
+    }
+  ]
+}

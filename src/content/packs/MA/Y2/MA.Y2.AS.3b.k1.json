@@ -1,0 +1,411 @@
+{
+  "unit": "MA.Y2.AS.3b.k1",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch D; review-lint clean-up 2026-12-15",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): add and subtract numbers using concrete objects, pictorial representations, and mentally, including: a two-digit number and tens",
+    "KP description MA.Y2.AS.3b.k1"
+  ],
+  "meta": {
+    "title": "Ten more, ten less"
+  },
+  "intro": "Today: find 10 more and 10 less than a number.",
+  "win": "Ten more or ten less: only the tens digit changes. Well spotted, {name}!",
+  "parentTip": "say a number, like 34. Take turns saying 10 more (44) and 10 less (24). Check with 10p coins: add or take away one 10p.",
+  "episode": {
+    "id": "as3b-k1-main",
+    "title": "Only the tens change",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "tens": 3,
+            "ones": 4
+          },
+          "caption": "34"
+        },
+        "seconds": 5,
+        "say": "Here are 34 {items}. A friend brings a bag of ten more."
+      },
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "tens": 4,
+          "ones": 4,
+          "digits": true,
+          "highlight": "tens"
+        },
+        "seconds": 6,
+        "say": "One more ten: 4 tens and 4 ones. That's 44! The ones didn't change."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "34 + 10 = 44",
+          "sub": "only the tens digit changes"
+        },
+        "seconds": 4,
+        "say": "10 more than 34 is 44. Only the tens digit changes."
+      },
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "tens": 5,
+          "ones": 7,
+          "digits": true
+        },
+        "seconds": 5,
+        "say": "What is 10 less than 57? I'll take 1 away: 56! So what is 10 less than 57, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "row",
+              "items": [
+                {
+                  "kind": "chart",
+                  "tens": 5,
+                  "ones": 7,
+                  "digits": true
+                }
+              ]
+            }
+          },
+          "answer": 47,
+          "diagnose": [
+            {
+              "response": 56,
+              "key": "ones_changed"
+            },
+            {
+              "response": 67,
+              "key": "added"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 10 less takes away a ten, not a one. 4 tens and 7 ones: 47.",
+            "ones_changed": "That's what I did! But I took away 1, not 10. Take a ten: 47.",
+            "added": "That's 10 more. 10 less takes a ten away: 47.",
+            "other": "Take away one ten: 5 tens become 4 tens. The 7 ones stay. 47."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "tens": 8,
+            "ones": 2
+          },
+          "caption": "10 more than 82"
+        },
+        "seconds": 4,
+        "say": "Your turn. What is 10 more than 82?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "row",
+              "items": [
+                {
+                  "kind": "blocks",
+                  "tens": 8,
+                  "ones": 2
+                }
+              ]
+            }
+          },
+          "answer": 92,
+          "diagnose": [
+            {
+              "response": 83,
+              "key": "ones_changed"
+            },
+            {
+              "response": 72,
+              "key": "subtracted"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 8 tens and 1 more ten is 9 tens. 92.",
+            "ones_changed": "That's 1 more. 10 more adds a whole ten: 92.",
+            "subtracted": "That's 10 less. 10 more adds a ten: 92.",
+            "other": "Add one ten: 8 tens become 9 tens. The 2 ones stay. 92."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as3b-k1-reteach",
+    "title": "Jumps of ten",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 20,
+          "max": 60,
+          "start": 25,
+          "jumps": [
+            10,
+            10,
+            10
+          ],
+          "labelEvery": 5
+        },
+        "seconds": 7,
+        "say": "Start at 25. Jump 10 each time: 35, 45, 55. The 5 ones stay put."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "25, 35, 45, 55",
+          "sub": "ten more each time"
+        },
+        "seconds": 5,
+        "say": "Each jump of ten makes the tens digit 1 bigger. Jumping back makes it 1 smaller."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "r": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "tt": {
+            "int": [
+              2,
+              8
+            ]
+          },
+          "kind": {
+            "choose": [
+              "teen",
+              "nineties",
+              "zero"
+            ]
+          },
+          "dd": {
+            "choose": [
+              "more",
+              "less"
+            ]
+          },
+          "a": {
+            "int": [
+              11,
+              89
+            ]
+          },
+          "dir": {
+            "choose": [
+              "more",
+              "less"
+            ]
+          },
+          "t": "dir == 'more' ? a + 10 : a - 10"
+        },
+        "rep": "base-10",
+        "prompt": "What is 10 {dir} than {a}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "blocks",
+                "tens": "{tens(a)}",
+                "ones": "{ones(a)}"
+              }
+            ]
+          }
+        },
+        "answer": "t",
+        "explain": "{dir == 'more' ? 'Add one ten' : 'Take away one ten'}. {tens(t) == 0 ? 'No tens are left, just ' + plural(ones(a), 'one') : 'The tens digit goes from ' + tens(a) + ' to ' + tens(t) + ', and the ones stay'}. It's {t}.",
+        "misconceptions": [
+          {
+            "id": "ones_changed",
+            "when": "(!has([10, a, tens(a), ones(a)], dir == 'more' ? a + 1 : a - 1)) && response == (dir == 'more' ? a + 1 : a - 1)",
+            "example": "(!has([10, a, tens(a), ones(a)], dir == 'more' ? a + 1 : a - 1)) ? (dir == 'more' ? a + 1 : a - 1) : answer"
+          },
+          {
+            "id": "subtracted",
+            "when": "(dir == 'more' && !has([10, a, tens(a), ones(a)], a - 10)) && response == a - 10",
+            "example": "(dir == 'more' && !has([10, a, tens(a), ones(a)], a - 10)) ? a - 10 : answer"
+          },
+          {
+            "id": "added",
+            "when": "(dir == 'less' && !has([10, a, tens(a), ones(a)], a + 10)) && response == a + 10",
+            "example": "(dir == 'less' && !has([10, a, tens(a), ones(a)], a + 10)) ? a + 10 : answer"
+          }
+        ],
+        "bands": {
+          "3": {
+            "a": "kind == 'teen' ? 10 + r : (kind == 'nineties' ? 80 + r : tt * 10)",
+            "dir": "kind == 'teen' ? 'less' : (kind == 'nineties' ? 'more' : dd)"
+          }
+        },
+        "band3Trap": {
+          "reason": "out of the teens (10 less than 14 is 4), into the nineties, and tens numbers with no ones",
+          "when": "(dir == 'less' && t < 10) || (dir == 'more' && t >= 90) || ones(a) == 0"
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "r": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "tt": {
+            "int": [
+              2,
+              8
+            ]
+          },
+          "kind": {
+            "choose": [
+              "teen",
+              "nineties",
+              "zero"
+            ]
+          },
+          "dd": {
+            "choose": [
+              "more",
+              "less"
+            ]
+          },
+          "a": {
+            "int": [
+              11,
+              89
+            ]
+          },
+          "dir": {
+            "choose": [
+              "more",
+              "less"
+            ]
+          },
+          "t": "dir == 'more' ? a + 10 : a - 10",
+          "R": "floor((a - 1) / 10)"
+        },
+        "rep": "grid",
+        "prompt": "What is 10 {dir} than {a}? Fill the empty square.",
+        "say": "Find {a} on the hundred square. What is 10 {dir} than {a}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "table",
+            "rows": [
+              [
+                "{(R - 1) * 10 + 1 == t ? null : (R - 1) * 10 + 1}",
+                "{(R - 1) * 10 + 2 == t ? null : (R - 1) * 10 + 2}",
+                "{(R - 1) * 10 + 3 == t ? null : (R - 1) * 10 + 3}",
+                "{(R - 1) * 10 + 4 == t ? null : (R - 1) * 10 + 4}",
+                "{(R - 1) * 10 + 5 == t ? null : (R - 1) * 10 + 5}",
+                "{(R - 1) * 10 + 6 == t ? null : (R - 1) * 10 + 6}",
+                "{(R - 1) * 10 + 7 == t ? null : (R - 1) * 10 + 7}",
+                "{(R - 1) * 10 + 8 == t ? null : (R - 1) * 10 + 8}",
+                "{(R - 1) * 10 + 9 == t ? null : (R - 1) * 10 + 9}",
+                "{(R - 1) * 10 + 10 == t ? null : (R - 1) * 10 + 10}"
+              ],
+              [
+                "{R * 10 + 1 == t ? null : R * 10 + 1}",
+                "{R * 10 + 2 == t ? null : R * 10 + 2}",
+                "{R * 10 + 3 == t ? null : R * 10 + 3}",
+                "{R * 10 + 4 == t ? null : R * 10 + 4}",
+                "{R * 10 + 5 == t ? null : R * 10 + 5}",
+                "{R * 10 + 6 == t ? null : R * 10 + 6}",
+                "{R * 10 + 7 == t ? null : R * 10 + 7}",
+                "{R * 10 + 8 == t ? null : R * 10 + 8}",
+                "{R * 10 + 9 == t ? null : R * 10 + 9}",
+                "{R * 10 + 10 == t ? null : R * 10 + 10}"
+              ],
+              [
+                "{(R + 1) * 10 + 1 == t ? null : (R + 1) * 10 + 1}",
+                "{(R + 1) * 10 + 2 == t ? null : (R + 1) * 10 + 2}",
+                "{(R + 1) * 10 + 3 == t ? null : (R + 1) * 10 + 3}",
+                "{(R + 1) * 10 + 4 == t ? null : (R + 1) * 10 + 4}",
+                "{(R + 1) * 10 + 5 == t ? null : (R + 1) * 10 + 5}",
+                "{(R + 1) * 10 + 6 == t ? null : (R + 1) * 10 + 6}",
+                "{(R + 1) * 10 + 7 == t ? null : (R + 1) * 10 + 7}",
+                "{(R + 1) * 10 + 8 == t ? null : (R + 1) * 10 + 8}",
+                "{(R + 1) * 10 + 9 == t ? null : (R + 1) * 10 + 9}",
+                "{(R + 1) * 10 + 10 == t ? null : (R + 1) * 10 + 10}"
+              ]
+            ],
+            "caption": "part of a hundred square"
+          }
+        },
+        "answer": "t",
+        "explain": "On the hundred square, 10 {dir} is the square {dir == 'more' ? 'below' : 'above'}. It's {t}.",
+        "misconceptions": [
+          {
+            "id": "ones_changed",
+            "when": "response == (dir == 'more' ? a + 1 : a - 1)",
+            "example": "dir == 'more' ? a + 1 : a - 1",
+            "overlapOk": "every neighbour of the number is on the hundred square, so changing the ones gives a square that is shown"
+          },
+          {
+            "id": "subtracted",
+            "when": "dir == 'more' && response == a - 10",
+            "example": "a - 10",
+            "overlapOk": "every neighbour of the number is on the hundred square, so going the wrong way gives a square that is shown"
+          },
+          {
+            "id": "added",
+            "when": "dir == 'less' && response == a + 10",
+            "example": "a + 10",
+            "overlapOk": "every neighbour of the number is on the hundred square, so going the wrong way gives a square that is shown"
+          }
+        ],
+        "bands": {
+          "3": {
+            "a": "kind == 'teen' ? 10 + r : (kind == 'nineties' ? 80 + r : tt * 10)",
+            "dir": "kind == 'teen' ? 'less' : (kind == 'nineties' ? 'more' : dd)"
+          }
+        },
+        "band3Trap": {
+          "reason": "out of the teens (10 less than 14 is 4), into the nineties, and tens numbers with no ones",
+          "when": "(dir == 'less' && t < 10) || (dir == 'more' && t >= 90) || ones(a) == 0"
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "ones_changed",
+      "description": "Changes the ones digit by 1 instead of the tens digit (10 more than 34 → 35)",
+      "reaction": "Ten more or less changes the tens, not the ones. It's {answer}.",
+      "hint": "Which digit changes when a ten comes or goes?"
+    },
+    {
+      "id": "subtracted",
+      "description": "Takes away when the question is add or more (10 more than 82 → 72)",
+      "reaction": "This one adds, so the answer gets bigger. It's {answer}.",
+      "hint": "Look at the question. Is it more or less?"
+    },
+    {
+      "id": "added",
+      "description": "Adds when the question is take away (10 less than 57 → 67)",
+      "reaction": "This one takes away, so the answer gets smaller. It's {answer}.",
+      "hint": "Look at the question. Is it add or take away?"
+    }
+  ]
+}

@@ -1,0 +1,410 @@
+{
+  "unit": "MA.Y4.MD.2.k1",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y4 batch b04",
+  "sources": [
+    "NC Y4 maths statutory text (OGL): use place value, known and derived facts to multiply and divide mentally, including: multiplying by 0 and 1; dividing by 1; multiplying together three numbers",
+    "KP description MA.Y4.MD.2.k1"
+  ],
+  "meta": {
+    "title": "The zero and one rules"
+  },
+  "intro": "Today: what × 0, × 1 and ÷ 1 do, even to big numbers.",
+  "win": "Any number × 0 is 0, and × 1 or ÷ 1 keeps it the same. You know it, {name}!",
+  "parentTip": "pick a big number, like a page number or a house number. Ask: what is it × 1? × 0? ÷ 1?",
+  "episode": {
+    "id": "md2-k1-main",
+    "title": "Big numbers, same rules",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "array",
+            "rows": 1,
+            "cols": 8
+          },
+          "caption": "1 row of 8"
+        },
+        "seconds": 5,
+        "say": "1 row of 8 {items} is just 8. So 1 × 8 = 8."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "2475 × 1 = 2475",
+          "sub": "one lot of 2475"
+        },
+        "seconds": 5,
+        "say": "Big numbers work the same way. One lot of 2475 is 2475."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "2475 × 0 = 0",
+          "sub": "no lots at all"
+        },
+        "seconds": 6,
+        "say": "2475 × 0 means 0 lots of 2475. That's nothing, so the answer is 0."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "638 × 0 = ?"
+        },
+        "seconds": 6,
+        "say": "638 × 0. Times 0 leaves a number alone, so I say 638. What is 638 × 0?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                638,
+                "×",
+                0,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 0,
+          "diagnose": [
+            {
+              "response": 638,
+              "key": "times_zero_unchanged"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 0 lots of 638 is nothing. 638 × 0 = 0.",
+            "times_zero_unchanged": "That's what I did! But it's times 1 that keeps a number. Times 0 makes 0.",
+            "other": "638 × 0 means no lots of 638. So it's 0."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "905 ÷ ? = 905"
+        },
+        "seconds": 5,
+        "say": "Your turn. 905 divided by what number is 905?",
+        "yourTurn": {
+          "widget": {
+            "type": "fill-blanks",
+            "text": "905 ÷ {0} = 905",
+            "blanks": [
+              {
+                "input": "number"
+              }
+            ]
+          },
+          "answer": [
+            1
+          ],
+          "react": {
+            "correct": "Yes! Put 905 into 1 group and the group holds all 905. 905 ÷ 1 = 905.",
+            "other": "Put 905 into 1 group. That group holds all 905, so the box is 1."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "md2-k1-reteach",
+    "title": "One part, zero jumps",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "bar_model",
+            "bars": [
+              {
+                "parts": [
+                  {
+                    "value": 7
+                  }
+                ],
+                "total": 7
+              }
+            ]
+          },
+          "caption": "7 in 1 part"
+        },
+        "seconds": 5,
+        "say": "A bar of 7 in just 1 part: the part is 7. So 7 ÷ 1 = 7."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 10,
+            "labelEvery": 1,
+            "arrow": 0
+          },
+          "caption": "5 jumps of 0"
+        },
+        "seconds": 6,
+        "say": "5 jumps of 0 never move away from 0. So 5 × 0 = 0."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": {
+            "choose": [
+              "x1",
+              "1x",
+              "x0",
+              "0x",
+              "d1"
+            ]
+          },
+          "n": {
+            "int": [
+              100,
+              999
+            ]
+          },
+          "a": "kind == 'x1' || kind == 'x0' || kind == 'd1' ? n : (kind == '1x' ? 1 : 0)",
+          "b": "kind == 'x1' || kind == 'd1' ? 1 : (kind == 'x0' ? 0 : n)",
+          "op": "kind == 'd1' ? '÷' : '×'",
+          "opw": "kind == 'd1' ? 'divided by' : 'times'",
+          "ans": "kind == 'x0' || kind == '0x' ? 0 : n"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "x1",
+                "1x",
+                "x0",
+                "d1"
+              ]
+            },
+            "n": {
+              "int": [
+                2,
+                99
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "x0",
+                "0x",
+                "d1",
+                "d1",
+                "x1"
+              ]
+            },
+            "n": {
+              "int": [
+                1000,
+                9999
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "{a} {op} {b} = ?",
+        "say": "What is {a} {opw} {b}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "equation",
+            "parts": [
+              "{a}",
+              "{op}",
+              "{b}",
+              "=",
+              null
+            ]
+          }
+        },
+        "answer": "ans",
+        "answerText": "{a} {opw} {b} is {ans}",
+        "explain": "{kind == 'x1' ? n + ' × 1 is one lot of ' + n : (kind == '1x' ? '1 × ' + n + ' is one lot of ' + n : (kind == 'd1' ? n + ' in 1 group keeps all ' + n + ' together' : (kind == 'x0' ? n + ' × 0 is no lots of ' + n : '0 lots of ' + n + ' is nothing')))}. So {a} {op} {b} = {ans}.",
+        "band3Trap": {
+          "reason": "4-digit numbers in the zero and ÷ 1 facts, where children keep the number for × 0 or answer 1 for ÷ 1",
+          "when": "kind == 'x0' || kind == '0x' || kind == 'd1'",
+          "rules": [
+            "times_zero_unchanged",
+            "gave_divisor"
+          ]
+        },
+        "misconceptions": [
+          {
+            "id": "times_zero_unchanged",
+            "when": "(kind == 'x0' || kind == '0x') && response == n",
+            "example": "kind == 'x0' || kind == '0x' ? n : ans",
+            "overlapOk": "keeping the shown number for × 0 is the misconception"
+          },
+          {
+            "id": "gave_divisor",
+            "when": "kind == 'd1' && response == 1",
+            "example": "kind == 'd1' ? 1 : ans",
+            "overlapOk": "giving back the 1 we divide by is the misconception"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": {
+            "choose": [
+              "one",
+              "zero",
+              "div",
+              "div1",
+              "first"
+            ]
+          },
+          "n": {
+            "int": [
+              10,
+              999
+            ]
+          },
+          "ans": "kind == 'one' || kind == 'div1' ? 1 : (kind == 'zero' ? 0 : n)",
+          "txt": "kind == 'one' ? n + ' × {0} = ' + n : (kind == 'zero' ? n + ' × {0} = 0' : (kind == 'div' ? '{0} ÷ 1 = ' + n : (kind == 'div1' ? n + ' ÷ {0} = ' + n : '{0} × 1 = ' + n)))"
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                2,
+                50
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "int": [
+                1000,
+                9999
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "What number goes in the box?",
+        "say": "{kind == 'one' ? n + ' times what number is ' + n : (kind == 'zero' ? n + ' times what number is 0' : (kind == 'div' ? 'What number divided by 1 is ' + n : (kind == 'div1' ? n + ' divided by what number is ' + n : 'What number times 1 is ' + n)))}?",
+        "widget": {
+          "type": "fill-blanks",
+          "text": "{txt}",
+          "blanks": [
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[ans]",
+        "answerText": "{ans}",
+        "explain": "{kind == 'one' || kind == 'first' ? 'Times 1 keeps a number the same' : (kind == 'zero' ? 'Only times 0 makes 0' : 'Dividing by 1 keeps a number the same')}, so the box is {ans}."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": {
+            "choose": [
+              "one",
+              "none",
+              "share"
+            ]
+          },
+          "n": {
+            "int": [
+              6,
+              40
+            ]
+          },
+          "w": {
+            "int": [
+              0,
+              3
+            ]
+          },
+          "box": "at(['boxes', 'bags', 'jars', 'tins'], w)",
+          "thing": "at(['pen', 'shell', 'button', 'marble'], w)",
+          "ans": "kind == 'none' ? 0 : n"
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                2,
+                10
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "none",
+                "none",
+                "share",
+                "one"
+              ]
+            },
+            "n": {
+              "int": [
+                40,
+                99
+              ]
+            }
+          }
+        },
+        "rep": "text-passage",
+        "prompt": "{kind == 'one' ? n + ' ' + box + ' have 1 ' + thing + ' in each. How many ' + thing + 's?' : (kind == 'none' ? n + ' ' + box + ' are all empty. How many ' + thing + 's are in them?' : n + ' ' + thing + 's all go into 1 box. How many are in it?')}",
+        "widget": {
+          "type": "number-entry"
+        },
+        "answer": "ans",
+        "answerText": "{plural(ans, thing)}",
+        "explain": "{kind == 'one' ? n + ' × 1 = ' + n : (kind == 'none' ? n + ' × 0 = 0' : n + ' ÷ 1 = ' + n)}.",
+        "band3Trap": {
+          "reason": "empty containers (× 0) with 2-digit counts, where children give the number of containers",
+          "when": "kind == 'none'",
+          "rules": [
+            "times_zero_unchanged"
+          ]
+        },
+        "misconceptions": [
+          {
+            "id": "times_zero_unchanged",
+            "when": "kind == 'none' && response == n",
+            "example": "kind == 'none' ? n : ans",
+            "overlapOk": "giving the number of empty containers is the misconception"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "times_zero_unchanged",
+      "description": "Thinks multiplying by 0 leaves the number the same, mixing it up with × 1 (638 × 0 answered 638)",
+      "reaction": "That's what times 1 does. No lots of a number make 0: {answer}.",
+      "hint": "Times 0 means no lots at all. How much is that?"
+    },
+    {
+      "id": "gave_divisor",
+      "description": "Answers ÷ 1 with the 1 instead of the number (346 ÷ 1 answered 1)",
+      "reaction": "1 is the number we divide by. All of it goes into 1 group: {answer}.",
+      "hint": "Put the whole number into 1 group. How many are in that group?"
+    }
+  ]
+}

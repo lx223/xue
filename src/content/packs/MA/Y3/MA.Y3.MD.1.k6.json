@@ -1,0 +1,407 @@
+{
+  "unit": "MA.Y3.MD.1.k6",
+  "version": "0.3.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b05",
+  "sources": [
+    "NC Y3 maths statutory text (OGL): recall and use multiplication and division facts for the 3, 4 and 8 multiplication tables",
+    "KP description MA.Y3.MD.1.k6"
+  ],
+  "meta": {
+    "title": "Divide with 3s, 4s and 8s"
+  },
+  "intro": "Today: divide using the 3, 4 and 8 times tables.",
+  "win": "You used times facts backwards to divide, {name}!",
+  "parentTip": "share 24 buttons into groups of 3, 4 and 8, and say the divide fact each time: 24 ÷ 8 = 3.",
+  "episode": {
+    "id": "md1-k6-main",
+    "title": "Times facts backwards",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 32
+          },
+          "caption": "32 to put in bags"
+        },
+        "seconds": 5,
+        "say": "32 {items} go into bags, 8 in each bag. How many bags?"
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "array",
+            "rows": 4,
+            "cols": 8
+          },
+          "caption": "4 rows of 8"
+        },
+        "seconds": 5,
+        "say": "Make rows of 8. There are 4 rows, so we fill 4 bags."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "32 ÷ 8 = 4",
+          "sub": "because 4 × 8 = 32"
+        },
+        "seconds": 6,
+        "say": "32 divided by 8 is 4, because 4 eights make 32. Use the times fact backwards."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "40 ÷ 8 = ?"
+        },
+        "seconds": 5,
+        "say": "40 divided by 8. I know 5 times 8 is 40, so the answer is 8! What is 40 divided by 8 really?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                40,
+                "÷",
+                8,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 5,
+          "diagnose": [
+            {
+              "response": 8,
+              "key": "gave_divisor"
+            },
+            {
+              "response": 320,
+              "key": "multiplied"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 5 eights make 40, so 40 ÷ 8 = 5. The answer is how many eights.",
+            "gave_divisor": "That's what I said! But 8 is what we divide by. 5 eights make 40, so it's 5.",
+            "multiplied": "That's 40 times 8. The sign says divide: 5 eights make 40, so it's 5.",
+            "other": "Count in 8s to 40: 8, 16, 24, 32, 40. That's 5 eights."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "27 ÷ 3 = ?"
+        },
+        "seconds": 5,
+        "say": "Your turn. How many 3s make 27? What is 27 divided by 3?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                27,
+                "÷",
+                3,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 9,
+          "diagnose": [
+            {
+              "response": 81,
+              "key": "multiplied"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 9 threes are 27, so 27 ÷ 3 = 9.",
+            "multiplied": "That's 27 times 3. We want how many 3s make 27: 9.",
+            "other": "10 threes are 30. One 3 less is 27, so it's 9 threes."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "md1-k6-reteach",
+    "title": "Count the jumps",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 28,
+          "start": 0,
+          "jumps": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "labelEvery": 4
+        },
+        "seconds": 7,
+        "say": "How many jumps of 4 reach 28? Count them: 7 jumps."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "28 ÷ 4 = 7",
+          "sub": "7 jumps of 4"
+        },
+        "seconds": 5,
+        "say": "So 28 divided by 4 is 7. The answer is the number of jumps."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": {
+            "choose": [
+              3,
+              4,
+              8
+            ]
+          },
+          "lo": 1,
+          "hi": 12,
+          "r": {
+            "int": [
+              0,
+              9999
+            ]
+          },
+          "top": "t == 10 ? min(hi, 10) : hi",
+          "k": "lo + r % (top - lo + 1)",
+          "p": "k * t",
+          "flip": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "a": "flip == 1 ? t : k",
+          "b": "flip == 1 ? k : t",
+          "op": "'d'",
+          "first": "op == 'x' ? a : p",
+          "second": "op == 'x' ? b : t",
+          "sign": "op == 'x' ? '×' : '÷'",
+          "word": "op == 'x' ? 'times' : 'divided by'",
+          "ans": "op == 'x' ? p : k"
+        },
+        "bands": {
+          "1": {
+            "hi": 5
+          },
+          "3": {
+            "lo": 6
+          }
+        },
+        "rep": "symbols",
+        "prompt": "{first} {sign} {second} = ?",
+        "say": "What is {first} {word} {second}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "equation",
+            "parts": [
+              "{first}",
+              "{sign}",
+              "{second}",
+              "=",
+              null
+            ]
+          }
+        },
+        "answer": "ans",
+        "answerText": "{first} {word} {second} is {ans}",
+        "explain": "{op == 'x' ? plural(k, 'lot') + ' of ' + t + ' is ' + p : k + ' × ' + t + ' = ' + p + ', so ' + p + ' ÷ ' + t + ' = ' + k}.",
+        "misconceptions": [
+          {
+            "id": "multiplied",
+            "when": "op == 'd' && response == p * t",
+            "example": "op == 'd' ? p * t : ans"
+          },
+          {
+            "id": "gave_divisor",
+            "when": "op == 'd' && abs(t - k) > 1 && response == t",
+            "example": "op == 'd' && abs(t - k) > 1 ? t : ans",
+            "overlapOk": "the error is giving back the divisor shown in the question"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": {
+            "choose": [
+              3,
+              4,
+              8
+            ]
+          },
+          "lo": 1,
+          "hi": 12,
+          "r": {
+            "int": [
+              0,
+              9999
+            ]
+          },
+          "top": "t == 10 ? min(hi, 10) : hi",
+          "k": "lo + r % (top - lo + 1)",
+          "p": "k * t",
+          "flip": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "a": "flip == 1 ? t : k",
+          "b": "flip == 1 ? k : t",
+          "op": "'d'",
+          "first": "op == 'x' ? a : p",
+          "second": "op == 'x' ? b : t",
+          "sign": "op == 'x' ? '×' : '÷'",
+          "word": "op == 'x' ? 'times' : 'divided by'",
+          "ans": "op == 'x' ? p : k",
+          "kind": {
+            "choose": [
+              "true",
+              "false"
+            ]
+          },
+          "dir": {
+            "choose": [
+              1,
+              -1
+            ]
+          },
+          "shown": "kind == 'true' ? ans : (op == 'x' ? (k == 1 ? p + t : p + dir * t) : (k == 1 ? 2 : k + dir))"
+        },
+        "bands": {
+          "1": {
+            "hi": 5
+          },
+          "3": {
+            "lo": 6
+          }
+        },
+        "rep": "symbols",
+        "prompt": "True or false? {first} {sign} {second} = {shown}",
+        "say": "True or false? {first} {word} {second} equals {shown}.",
+        "widget": {
+          "type": "true-false",
+          "statement": "{first} {sign} {second} = {shown}"
+        },
+        "answer": "shown == ans ? 'true' : 'false'",
+        "answerText": "{shown == ans ? \"That's true: \" + first + ' ' + word + ' ' + second + ' is ' + ans : \"That's false: \" + first + ' ' + word + ' ' + second + ' is ' + ans + ', not ' + shown}",
+        "explain": "{(op == 'x' ? plural(k, 'lot') + ' of ' + t + ' is ' + p : k + ' × ' + t + ' = ' + p + ', so ' + p + ' ÷ ' + t + ' = ' + k)}{shown == ans ? '. It is true' : ', not ' + shown + '. It is false'}."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": {
+            "choose": [
+              3,
+              4,
+              8
+            ]
+          },
+          "k": {
+            "int": [
+              2,
+              10
+            ]
+          },
+          "p": "k * t"
+        },
+        "bands": {
+          "1": {
+            "k": {
+              "int": [
+                2,
+                5
+              ]
+            }
+          },
+          "3": {
+            "k": {
+              "int": [
+                6,
+                12
+              ]
+            }
+          }
+        },
+        "rep": "array",
+        "prompt": "{p} ÷ {t} = ?",
+        "say": "{p} dots in rows of {t}. How many rows? What is {p} divided by {t}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "array",
+                "rows": "{k}",
+                "cols": "{t}"
+              },
+              {
+                "kind": "equation",
+                "parts": [
+                  "{p}",
+                  "÷",
+                  "{t}",
+                  "=",
+                  null
+                ]
+              }
+            ]
+          }
+        },
+        "answer": "k",
+        "answerText": "{p} divided by {t} is {k}",
+        "explain": "There are {k} rows of {t}. {k} × {t} = {p}, so {p} ÷ {t} = {k}.",
+        "misconceptions": [
+          {
+            "id": "gave_divisor",
+            "when": "abs(t - k) > 1 && response == t",
+            "example": "abs(t - k) > 1 ? t : k",
+            "overlapOk": "the error is giving back the divisor shown in the question"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "gave_divisor",
+      "description": "Answers a division fact with the number it divides by (40 ÷ 8 → 8, from 5 × 8 = 40)",
+      "reaction": "That's the number we divide by. The answer is how many of them: {answer}.",
+      "hint": "Say the times fact. Which number is missing from the division?"
+    },
+    {
+      "id": "multiplied",
+      "description": "Multiplies when the sign says divide (24 ÷ 8 → 192)",
+      "reaction": "That's times, but the sign says divide, so {answer}.",
+      "hint": "Look at the sign. How many of the second number make the first?"
+    }
+  ]
+}

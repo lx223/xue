@@ -1,0 +1,538 @@
+{
+  "unit": "MA.Y3.AS.4.k13",
+  "version": "0.3.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b04",
+  "sources": [
+    "NC Y3 maths statutory text (OGL): solve problems, including missing number problems, using number facts, place value, and more complex addition and subtraction",
+    "KP description MA.Y3.AS.4.k13"
+  ],
+  "meta": {
+    "title": "Round, then adjust"
+  },
+  "intro": "Today: add or take away numbers like 99 by using 100, then fixing it.",
+  "win": "You can round a number, then adjust, {name}! 99 is 100 take away 1.",
+  "parentTip": "with prices like 99p or £1.99, add them by rounding to the pound, then take the extra pennies off together.",
+  "episode": {
+    "id": "as4-k13-main",
+    "title": "Nearly a hundred",
+    "beats": [
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "347 + 99",
+          "sub": "99 is nearly 100"
+        },
+        "seconds": 5,
+        "say": "I've got 347 {items}. I get 99 more. 99 is nearly 100!"
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 340,
+          "max": 450,
+          "start": 347,
+          "jumps": [
+            100,
+            -1
+          ],
+          "step": 10,
+          "labelEvery": 50
+        },
+        "seconds": 7,
+        "say": "Add 100 to land on 447. That's 1 too many, so jump back 1 to 446."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "347 + 99 = 446",
+          "sub": "+ 100, then − 1"
+        },
+        "seconds": 5,
+        "say": "Add 100, then take away 1. So 347 + 99 = 446."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "256 + 98"
+        },
+        "seconds": 5,
+        "say": "256 + 98. Add 100 to get 356. Done! What is 256 + 98 really, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                256,
+                "+",
+                98,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 354,
+          "diagnose": [
+            {
+              "response": 356,
+              "key": "forgot_adjust"
+            },
+            {
+              "response": 358,
+              "key": "adjust_wrong_way"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 98 is 2 less than 100. 256 + 100 = 356, then take away 2: 354.",
+            "forgot_adjust": "That's what I did! But we only needed 98, which is 2 less than 100. Take 2 off: 354.",
+            "adjust_wrong_way": "We added 2 too many, so take 2 away, not add. 356 − 2 = 354.",
+            "other": "256 + 100 = 356. 98 is 2 less than 100, so take away 2: 354."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "523 − 199"
+        },
+        "seconds": 4,
+        "say": "Your turn. What is 523 take away 199?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                523,
+                "−",
+                199,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 324,
+          "diagnose": [
+            {
+              "response": 323,
+              "key": "forgot_adjust"
+            },
+            {
+              "response": 322,
+              "key": "adjust_wrong_way"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Take away 200 to get 323. We took 1 too many, so add 1 back: 324.",
+            "forgot_adjust": "523 − 200 is 323. But we only take away 199, so add 1 back: 324.",
+            "adjust_wrong_way": "We took away 1 too many, so add 1 back, not take it away: 324.",
+            "other": "523 − 200 = 323. Then add back 1: 324."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as4-k13-reteach",
+    "title": "A flat, then one less",
+    "beats": [
+      {
+        "scene": "Regroup",
+        "props": {
+          "hundreds": 3,
+          "tens": 4,
+          "ones": 7,
+          "steps": [
+            {
+              "do": "add",
+              "hundreds": 1
+            },
+            {
+              "do": "remove",
+              "ones": 1
+            }
+          ],
+          "caption": "total"
+        },
+        "seconds": 7,
+        "say": "Here is 347. Add a hundred flat: 447. Then take 1 one away: 446."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "347 + 99 = 446",
+          "sub": "add 100, take away 1"
+        },
+        "seconds": 5,
+        "say": "Adding 99 is the same as adding 100, then taking away 1."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "op": {
+            "choose": [
+              "+",
+              "−"
+            ]
+          },
+          "M": {
+            "choose": [
+              10,
+              20,
+              30,
+              50,
+              100,
+              100,
+              200
+            ]
+          },
+          "d": {
+            "choose": [
+              1,
+              2
+            ]
+          },
+          "sgn": {
+            "choose": [
+              -1
+            ]
+          },
+          "a": {
+            "int": [
+              120,
+              880
+            ]
+          },
+          "m": "M + sgn * d",
+          "ans": "op == '+' ? a + m : a - m",
+          "step": "op == '+' ? a + M : a - M",
+          "adj": "ans - step",
+          "wrongway": "step - adj",
+          "word": "op == '+' ? 'add' : 'take away'"
+        },
+        "bands": {
+          "1": {
+            "op": {
+              "choose": [
+                "+",
+                "+",
+                "−"
+              ]
+            },
+            "M": {
+              "choose": [
+                10,
+                20,
+                30
+              ]
+            },
+            "a": {
+              "int": [
+                21,
+                69
+              ]
+            }
+          },
+          "3": {
+            "op": {
+              "choose": [
+                "−",
+                "−",
+                "+"
+              ]
+            },
+            "d": {
+              "choose": [
+                1,
+                2
+              ]
+            },
+            "sgn": {
+              "choose": [
+                -1,
+                -1,
+                1
+              ]
+            }
+          }
+        },
+        "where": [
+          "ans >= 1",
+          "a + M <= 999",
+          "a - M >= 1 || op == '+'"
+        ],
+        "rep": "symbols",
+        "prompt": "{a} {op} {m} = ?",
+        "say": "What is {a} {word} {m}? Use {M}, then adjust.",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "equation",
+            "parts": [
+              "{a}",
+              "{op}",
+              "{m}",
+              "=",
+              null
+            ]
+          }
+        },
+        "answer": "ans",
+        "explain": "{a} {op} {M} = {step}. {m} is {M} {sgn < 0 ? 'take away' : 'add'} {d}, so {adj < 0 ? 'take away ' + (0 - adj) : 'add ' + adj}: {ans}.",
+        "misconceptions": [
+          {
+            "id": "forgot_adjust",
+            "when": "response == step",
+            "example": "step",
+            "overlapOk": "forgetting to adjust gives exactly the answer plus or minus 1 or 2, and that gap is the misconception"
+          },
+          {
+            "id": "adjust_wrong_way",
+            "when": "wrongway != M && wrongway != a && wrongway != m && response == wrongway",
+            "example": "wrongway != M && wrongway != a && wrongway != m ? wrongway : ans"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "op": {
+            "choose": [
+              "+",
+              "−"
+            ]
+          },
+          "M": {
+            "choose": [
+              10,
+              20,
+              30,
+              100
+            ]
+          },
+          "a": {
+            "int": [
+              120,
+              880
+            ]
+          },
+          "d": {
+            "choose": [
+              1,
+              2
+            ]
+          },
+          "m": "M - d",
+          "ans": "op == '+' ? a + m : a - m",
+          "step": "op == '+' ? a + M : a - M",
+          "wrongway": "op == '+' ? a + M + d : a - M - d",
+          "base": "10 * floor(a / 10)",
+          "lo": "op == '+' ? base - 10 : base - M - 10",
+          "hi": "op == '+' ? base + M + 20 : base + 20",
+          "word": "op == '+' ? 'add' : 'take away'",
+          "back": "op == '+' ? 'back ' + d : 'on ' + d"
+        },
+        "bands": {
+          "1": {
+            "op": {
+              "choose": [
+                "+"
+              ]
+            },
+            "M": {
+              "choose": [
+                10,
+                20
+              ]
+            },
+            "a": {
+              "int": [
+                21,
+                69
+              ]
+            }
+          },
+          "3": {
+            "op": {
+              "choose": [
+                "−",
+                "−",
+                "+"
+              ]
+            },
+            "M": {
+              "choose": [
+                100
+              ]
+            },
+            "d": {
+              "choose": [
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "where": [
+          "ans >= 1",
+          "lo >= 0",
+          "hi <= 1000"
+        ],
+        "rep": "number-line",
+        "prompt": "Start at the arrow and {word} {m}. Where do you land?",
+        "say": "The arrow is on {a}. {word == 'add' ? 'Add' : 'Take away'} {m}: jump {M}, then {back}. Where do you land?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "number_line",
+            "min": "{lo}",
+            "max": "{hi}",
+            "step": 10,
+            "labelEvery": "{M >= 100 ? 50 : 10}",
+            "arrow": "{a}"
+          }
+        },
+        "answer": "ans",
+        "explain": "Jump {op == '+' ? 'on' : 'back'} {M} from {a} to {step}. Then jump {back}: {ans}.",
+        "band3Trap": {
+          "reason": "take aways of a number just under 100, so after jumping back 100 the adjust goes forwards",
+          "when": "op == '−' && M == 100",
+          "rules": [
+            "forgot_adjust",
+            "adjust_wrong_way"
+          ]
+        },
+        "misconceptions": [
+          {
+            "id": "forgot_adjust",
+            "when": "response == step",
+            "example": "step",
+            "overlapOk": "forgetting to adjust gives exactly the answer plus or minus 1 or 2, and that gap is the misconception"
+          },
+          {
+            "id": "adjust_wrong_way",
+            "when": "wrongway != M && wrongway != a && wrongway != m && response == wrongway",
+            "example": "wrongway != M && wrongway != a && wrongway != m ? wrongway : ans"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "op": {
+            "choose": [
+              "+",
+              "−"
+            ]
+          },
+          "M": {
+            "choose": [
+              10,
+              20,
+              30,
+              50,
+              100,
+              200,
+              300
+            ]
+          },
+          "d": {
+            "choose": [
+              1,
+              2
+            ]
+          },
+          "m": "M - d",
+          "inv": "op == '+' ? '−' : '+'",
+          "right": "op + ' ' + M + ' ' + inv + ' ' + d",
+          "ww": "op + ' ' + M + ' ' + op + ' ' + d",
+          "flip": "inv + ' ' + M + ' ' + op + ' ' + d",
+          "word": "op == '+' ? 'add' : 'take away'",
+          "back": "op == '+' ? 'take away' : 'add'"
+        },
+        "bands": {
+          "1": {
+            "op": {
+              "choose": [
+                "+"
+              ]
+            },
+            "M": {
+              "choose": [
+                10,
+                20,
+                30
+              ]
+            }
+          },
+          "3": {
+            "op": {
+              "choose": [
+                "−",
+                "−",
+                "+"
+              ]
+            },
+            "d": {
+              "choose": [
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "Which is the same as {op} {m}?",
+        "say": "Which is the same as {word} {m}?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "text",
+            "text": "{op} {m}"
+          },
+          "options": "{[right, ww, flip]}"
+        },
+        "answer": "right",
+        "answerText": "{word} {M}, then {back} {d}",
+        "explain": "{m} is {d} less than {M}. So {word} {M}, then {back} {d} to put it right.",
+        "misconceptions": [
+          {
+            "id": "adjust_wrong_way",
+            "when": "response == ww",
+            "example": "ww"
+          }
+        ],
+        "band3Trap": {
+          "reason": "mostly take aways, where the fix is to add back, not take away",
+          "when": "op == '−'",
+          "rules": [
+            "adjust_wrong_way"
+          ]
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "forgot_adjust",
+      "description": "Adds or takes away the nearby ten or hundred but forgets to adjust (347 + 99 → 447; 523 − 199 → 323)",
+      "reaction": "We used a rounder number, so we need to fix the difference at the end. It's {answer}.",
+      "hint": "Is the number in the question the same as the round number you used?"
+    },
+    {
+      "id": "adjust_wrong_way",
+      "description": "Uses the nearby ten or hundred but then adjusts the wrong way (256 + 98 → 358; 523 − 199 → 322)",
+      "reaction": "Think about whether you added or took away too much. Then fix it the other way. It's {answer}.",
+      "hint": "Did you add too much, or take away too much?"
+    }
+  ]
+}

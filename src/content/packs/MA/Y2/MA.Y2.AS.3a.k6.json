@@ -1,0 +1,413 @@
+{
+  "unit": "MA.Y2.AS.3a.k6",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch D; review-lint clean-up 2026-12-15",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): add and subtract numbers using concrete objects, pictorial representations, and mentally, including: a two-digit number and ones",
+    "KP description MA.Y2.AS.3a.k6"
+  ],
+  "meta": {
+    "title": "Swap a ten for ones"
+  },
+  "intro": "Today: take away ones when there aren't enough ones.",
+  "win": "Not enough ones? Swap a ten! You can do it now, {name}.",
+  "parentTip": "make 42p with four 10p coins and two 1p coins. Try to spend 7p. Swap a 10p for ten 1p coins first, then pay. What's left?",
+  "episode": {
+    "id": "as3a-k6-main",
+    "title": "Swap a ten",
+    "beats": [
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "tens": 4,
+          "ones": 2,
+          "digits": true
+        },
+        "seconds": 5,
+        "say": "I've got 42 {items}. I need to give away 7. But there are only 2 ones!"
+      },
+      {
+        "scene": "Regroup",
+        "props": {
+          "tens": 4,
+          "ones": 2,
+          "steps": [
+            {
+              "do": "break-ten"
+            }
+          ]
+        },
+        "seconds": 7,
+        "say": "Swap a ten for ten ones. Now it's 3 tens and 12 ones. Still 42."
+      },
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "tens": 3,
+          "ones": 5,
+          "digits": true,
+          "highlight": "ones"
+        },
+        "seconds": 5,
+        "say": "12 ones take away 7 leaves 5 ones. 3 tens and 5 ones: 35."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "42 − 7 = 35",
+          "sub": "swap a ten for ten ones"
+        },
+        "seconds": 4,
+        "say": "So 42 take away 7 is 35."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "53 − 8 = ?"
+        },
+        "seconds": 6,
+        "say": "53 take away 8. 3 take away 8 won't work, so I'll do 8 take away 3. That's 55! What is 53 take away 8, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                53,
+                "−",
+                8,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 45,
+          "diagnose": [
+            {
+              "response": 55,
+              "key": "smaller_from_larger"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Swap a ten: 4 tens and 13 ones. 13 take away 8 is 5. 45.",
+            "smaller_from_larger": "That's what I did! But swapping the digits changes the answer. Swap a ten instead: 13 take away 8 is 5. 45.",
+            "other": "Swap a ten for ten ones: 4 tens and 13 ones. 13 take away 8 is 5. 45."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "31 − 4"
+        },
+        "seconds": 4,
+        "say": "Your turn. Here is 31 on the mat. Take 4 away.",
+        "yourTurn": {
+          "widget": {
+            "type": "base-10-build",
+            "start": 31,
+            "only": "remove",
+            "target": 27
+          },
+          "answer": 27,
+          "react": {
+            "correct": "Yes! Swap a ten: 2 tens and 11 ones. 11 take away 4 is 7. 27.",
+            "other": "31 is 3 tens and 1 one. Swap a ten: 2 tens and 11 ones. Take 4: 27."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as3a-k6-reteach",
+    "title": "Back to the ten",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 30,
+          "max": 50,
+          "start": 42,
+          "jumps": [
+            -2,
+            -5
+          ]
+        },
+        "seconds": 7,
+        "say": "42 take away 7. Hop back 2 to reach 40. Then back 5 more: 35."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "42 − 7 = 35",
+          "sub": "7 is 2 and 5"
+        },
+        "seconds": 5,
+        "say": "We split the 7 into 2 and 5. The 2 took us back to 40."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "b": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "t": {
+            "int": [
+              6,
+              9
+            ]
+          },
+          "kind": {
+            "choose": [
+              "zero",
+              "any",
+              "any"
+            ]
+          },
+          "e": {
+            "int": [
+              0,
+              2519
+            ]
+          },
+          "a": {
+            "int": [
+              21,
+              95
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "a": {
+              "int": [
+                21,
+                49
+              ]
+            }
+          },
+          "3": {
+            "a": "t * 10 + (kind == 'zero' ? 0 : 1 + e % (b - 1))"
+          }
+        },
+        "where": [
+          "ones(a) < b"
+        ],
+        "rep": "symbols",
+        "prompt": "{a} − {b} = ?",
+        "say": "What is {a} take away {b}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "equation",
+            "parts": [
+              "{a}",
+              "−",
+              "{b}",
+              "=",
+              null
+            ]
+          }
+        },
+        "answer": "a - b",
+        "explain": "Swap a ten: {plural(tens(a) - 1, 'ten')} and {ones(a) + 10} ones. {ones(a) + 10} take away {b} is {ones(a) + 10 - b}. So it's {a - b}.",
+        "misconceptions": [
+          {
+            "id": "smaller_from_larger",
+            "when": "(b != 2 * ones(a)) && response == tens(a) * 10 + b - ones(a)",
+            "example": "(b != 2 * ones(a)) ? tens(a) * 10 + b - ones(a) : answer"
+          },
+          {
+            "id": "added",
+            "when": "ones(a) != 0 && response == a + b",
+            "example": "ones(a) != 0 ? a + b : a - b"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "b": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "t": {
+            "int": [
+              6,
+              9
+            ]
+          },
+          "kind": {
+            "choose": [
+              "zero",
+              "any",
+              "any"
+            ]
+          },
+          "e": {
+            "int": [
+              0,
+              2519
+            ]
+          },
+          "a": {
+            "int": [
+              21,
+              95
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "a": {
+              "int": [
+                21,
+                49
+              ]
+            }
+          },
+          "3": {
+            "a": "t * 10 + (kind == 'zero' ? 0 : 1 + e % (b - 1))"
+          }
+        },
+        "where": [
+          "ones(a) < b"
+        ],
+        "rep": "number-line",
+        "prompt": "{a} − {b} = ?",
+        "say": "Start at {a}. Count back {b}. Where do you land?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "number_line",
+            "min": "{tens(a) * 10 - 10}",
+            "max": "{tens(a) * 10 + 10}",
+            "labelEvery": 5,
+            "marks": [
+              "{a}"
+            ]
+          }
+        },
+        "answer": "a - b",
+        "explain": "{ones(a) == 0 ? 'Hop back ' + b + ' from ' + a : 'Hop back ' + ones(a) + ' to ' + tens(a) * 10 + ', then ' + (b - ones(a)) + ' more'}. You land on {a - b}.",
+        "misconceptions": [
+          {
+            "id": "off_by_one",
+            "when": "response == a - b + 1",
+            "example": "a - b + 1",
+            "overlapOk": "counting the start as the first step (the fencepost) is the misconception, so it lands one step from the answer by design"
+          },
+          {
+            "id": "smaller_from_larger",
+            "when": "(b != 2 * ones(a)) && response == tens(a) * 10 + b - ones(a)",
+            "example": "(b != 2 * ones(a)) ? tens(a) * 10 + b - ones(a) : answer"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "b": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "t": {
+            "int": [
+              6,
+              9
+            ]
+          },
+          "kind": {
+            "choose": [
+              "zero",
+              "any",
+              "any"
+            ]
+          },
+          "e": {
+            "int": [
+              0,
+              2519
+            ]
+          },
+          "a": {
+            "int": [
+              21,
+              95
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "a": {
+              "int": [
+                21,
+                49
+              ]
+            }
+          },
+          "3": {
+            "a": "t * 10 + (kind == 'zero' ? 0 : 1 + e % (b - 1))"
+          }
+        },
+        "where": [
+          "ones(a) < b"
+        ],
+        "rep": "base-10",
+        "prompt": "{a} is on the mat. Take away {b}.",
+        "say": "Here is {a}. Take away {b} with the blocks.",
+        "widget": {
+          "type": "base-10-build",
+          "start": "{a}",
+          "only": "remove",
+          "target": "{a - b}"
+        },
+        "answer": "a - b",
+        "explain": "Swap a ten for ten ones, then take {b} away. {a - b} is left.",
+        "misconceptions": [
+          {
+            "id": "smaller_from_larger",
+            "when": "(b != 2 * ones(a)) && response == tens(a) * 10 + b - ones(a)",
+            "example": "(b != 2 * ones(a)) ? tens(a) * 10 + b - ones(a) : answer"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "smaller_from_larger",
+      "description": "Takes the smaller ones digit from the larger instead of exchanging a ten (42 − 7 → 45, from 7 − 2 = 5)",
+      "reaction": "Swapping the digits round changes the answer. Exchange a ten for ten ones first. It's {answer}.",
+      "hint": "Are there enough ones to take away? If not, what can you swap?"
+    },
+    {
+      "id": "added",
+      "description": "Adds when the question is take away (42 − 7 → 49)",
+      "reaction": "This one takes away, so the answer gets smaller. It's {answer}.",
+      "hint": "Look at the question. Is it add or take away?"
+    },
+    {
+      "id": "off_by_one",
+      "description": "Counts the start number as the first hop when counting back (42 − 7 → 36: says 42, 41, … 36)",
+      "reaction": "Don't count the number you start on. Count the hops. It's {answer}.",
+      "hint": "Say the start number in your head. Then count each hop."
+    }
+  ]
+}

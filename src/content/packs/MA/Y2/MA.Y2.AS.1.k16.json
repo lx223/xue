@@ -1,0 +1,184 @@
+{
+  "unit": "MA.Y2.AS.1.k16",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch B; review-lint clean-up 2026-12-15",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): solve problems with addition and subtraction, applying their increasing knowledge of mental and written methods",
+    "KP description MA.Y2.AS.1.k16"
+  ],
+  "meta": { "title": "Sum, total, difference" },
+  "intro": "Today: learn the maths words for adding and subtracting.",
+  "win": "Sum, total, difference, more, less, minus: you know them all, {name}!",
+  "parentTip": "play 'word swap': you say 'the sum of 4 and 3' or 'the difference between 9 and 5', and they say the answer and whether it was adding or subtracting.",
+  "episode": {
+    "id": "as1-k16-main",
+    "title": "Words for adding and subtracting",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "row", "items": [{ "kind": "objects", "count": 9 }, { "kind": "objects", "count": 4 }] }, "caption": "9 and 4" },
+        "seconds": 5,
+        "say": "9 {items} here and 4 there. There are lots of maths words for these two numbers."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "9 + 4 = 13", "sub": "the sum, the total" },
+        "seconds": 5,
+        "say": "Put them together: 13. We call 13 the sum, or the total, of 9 and 4."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "9 − 4 = 5", "sub": "minus, the difference" },
+        "seconds": 6,
+        "say": "How far apart are they? 9 minus 4 is 5. We call 5 the difference between 9 and 4."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "number_line", "min": 0, "max": 10, "marks": [4, 9] }, "caption": "9 is 5 more than 4. 4 is 5 less than 9." },
+        "seconds": 6,
+        "say": "So 9 is 5 more than 4. And 4 is 5 less than 9."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "8 and 3", "sub": "the difference?" },
+        "seconds": 6,
+        "say": "What is the difference between 8 and 3? Difference sounds big, so I'll add: 11! What is the difference, {name}?",
+        "yourTurn": {
+          "widget": { "type": "number-entry", "show": { "kind": "words", "text": "the difference between 8 and 3" } },
+          "answer": 5,
+          "diagnose": [{ "response": 11, "key": "added" }],
+          "react": {
+            "correct": "Yes, 5! Difference means how far apart. 8 − 3 = 5.",
+            "added": "That's what I did! But 11 is the sum. The difference is how far apart: 8 − 3 = 5.",
+            "other": "Count on from 3 to 8: 4, 5, 6, 7, 8. That's 5 apart, so the difference is 5."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "sum of 6 and 7" },
+        "seconds": 4,
+        "say": "Your turn. What is the sum of 6 and 7?",
+        "yourTurn": {
+          "widget": { "type": "single-choice", "show": { "kind": "words", "text": "the sum of 6 and 7" }, "options": [{ "label": "1", "value": "1" }, { "label": "13", "value": "13" }, { "label": "14", "value": "14" }] },
+          "answer": "13",
+          "diagnose": [
+            { "response": "1", "key": "subtracted" },
+            { "response": "14", "key": "near_double_no_adjust" }
+          ],
+          "react": {
+            "correct": "Yes! Sum means add them: 6 + 7 = 13.",
+            "subtracted": "1 is the difference between 6 and 7. The sum means add: 6 + 7 = 13.",
+            "near_double_no_adjust": "14 is double 7. But 6 is one less than 7, so 6 + 7 is one less: 13.",
+            "other": "Sum means add: 6 + 7 = 13."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as1-k16-reteach",
+    "title": "Difference is the gap",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "row", "items": [{ "kind": "ten_frame", "filled": 9 }, { "kind": "ten_frame", "filled": 4 }] }, "caption": "9 and 4 lined up" },
+        "seconds": 6,
+        "say": "Line up 9 and 4. 4 counters match, and 5 are extra. The difference is the extra: 5."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "9 − 4 = 5", "sub": "difference: subtract" },
+        "seconds": 5,
+        "say": "The difference is 5. Sum and total mean add. Difference, minus and less mean subtract."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "i": { "int": [0, 5] },
+          "W": "at(['sum', 'total', 'altogether', 'difference', 'minus', 'less than'], i)",
+          "op": "at(['+', '+', '+', '-', '-', '-'], i)",
+          "E": "at(['The sum is what two numbers make together, so it means add.', 'The total is how many there are altogether, so it means add.', 'Altogether means put the groups together, so it means add.', 'The difference is how far apart two numbers are, so it means subtract.', 'Minus means take away, so it means subtract.', 'Less than means take some away, so it means subtract.'], i)"
+        },
+        "bands": { "3": { "i": { "choose": [1, 2, 3, 5] } } },
+        "band3Trap": { "reason": "only the words most often mixed up: total, altogether, difference and less than", "when": "W == 'total' || W == 'altogether' || W == 'difference' || W == 'less than'" },
+        "rep": "symbols",
+        "prompt": "Which sign goes with '{W}'?",
+        "say": "Which sign goes with the word {W}?",
+        "widget": { "type": "single-choice", "show": { "kind": "words", "text": "{W}" }, "options": [{ "label": "+", "value": "+", "say": "add" }, { "label": "−", "value": "-", "say": "subtract" }] },
+        "shuffle": false,
+        "isRight": "option == (W == 'sum' || W == 'total' || W == 'altogether' ? '+' : '-')",
+        "answer": "op",
+        "answerText": "{i == 5 ? 'Less than means' : 'The word ' + W + ' means'} {op == '+' ? 'add' : 'subtract'}",
+        "explain": "{E}",
+        "misconceptions": [
+          { "id": "added", "when": "op == '-' && response == '+'", "example": "op == '-' ? '+' : op" },
+          { "id": "subtracted", "when": "op == '+' && response == '-'", "example": "op == '+' ? '-' : op" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "w": { "int": [0, 2] },
+          "a": { "int": [6, 20] },
+          "b": { "int": [2, 9] },
+          "Q": "w == 2 ? 'What is the difference between ' + a + ' and ' + b + '?' : 'What is the ' + at(['sum', 'total'], w) + ' of ' + a + ' and ' + b + '?'"
+        },
+        "bands": { "1": { "a": { "int": [5, 10] }, "b": { "int": [1, 4] } }, "3": { "a": { "int": [20, 60] } } },
+        "where": ["b < a"],
+        "rep": "text-passage",
+        "prompt": "{Q}",
+        "widget": { "type": "number-entry", "show": { "kind": "passage", "text": "{Q}" } },
+        "answer": "w == 2 ? a - b : a + b",
+        "explain": "{w == 2 ? 'Difference means subtract: ' + a + ' − ' + b + ' = ' + (a - b) : 'Sum and total mean add: ' + a + ' + ' + b + ' = ' + (a + b)}.",
+        "misconceptions": [
+          { "id": "added", "when": "w == 2 && response == a + b", "example": "a + b" },
+          { "id": "subtracted", "when": "w != 2 && a != 2 * b && response == a - b", "example": "w == 2 ? a - b : (a != 2 * b ? a - b : a + b)" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "m": { "int": [0, 2] },
+          "a": { "int": [6, 20] },
+          "b": { "int": [2, 9] },
+          "Q": "m == 0 ? 'What is ' + b + ' more than ' + a + '?' : (m == 1 ? 'What is ' + b + ' less than ' + a + '?' : 'What is ' + a + ' minus ' + b + '?')"
+        },
+        "bands": { "1": { "a": { "int": [5, 10] }, "b": { "int": [1, 4] } }, "3": { "a": { "int": [20, 60] } } },
+        "where": ["b < a"],
+        "rep": "text-passage",
+        "prompt": "{Q}",
+        "widget": { "type": "number-entry", "show": { "kind": "passage", "text": "{Q}" } },
+        "answer": "m == 0 ? a + b : a - b",
+        "explain": "{m == 0 ? 'More than means add: ' + a + ' + ' + b + ' = ' + (a + b) : (m == 1 ? 'Less than' : 'Minus') + ' means subtract: ' + a + ' − ' + b + ' = ' + (a - b)}.",
+        "misconceptions": [
+          { "id": "added", "when": "m > 0 && response == a + b", "example": "a + b" },
+          { "id": "subtracted", "when": "m == 0 && a != 2 * b && response == a - b", "example": "m != 0 ? a - b : (a != 2 * b ? a - b : a + b)" }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "added",
+      "description": "Adds when the word means subtract, especially 'difference' (the difference between 8 and 3 → 11)",
+      "reaction": "That word means subtract, so find how far apart: {answer}.",
+      "hint": "Does the word mean put together, or how far apart?"
+    },
+    {
+      "id": "subtracted",
+      "description": "Subtracts when the word means add (the sum of 6 and 7 → 1)",
+      "reaction": "That word means add, so put them together: {answer}.",
+      "hint": "Sum, total and more than: do they make the number bigger or smaller?"
+    }
+  ]
+}

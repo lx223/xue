@@ -1,0 +1,425 @@
+{
+  "unit": "MA.Y6.F.8.k2",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y6 batch b05",
+  "sources": [
+    "NC Y6 maths statutory text (OGL): multiply one-digit numbers with up to two decimal places by whole numbers",
+    "KP description MA.Y6.F.8.k2"
+  ],
+  "meta": {
+    "title": "Multiply a decimal by one digit"
+  },
+  "intro": "Today: we multiply decimals by a one-digit number, money too.",
+  "win": "You can multiply a decimal by a one-digit number, {name}: estimate, multiply, then place the point!",
+  "parentTip": "pick something from a shop receipt, like £2.35. Estimate the cost of 4, then work it out together on paper. Check it with a calculator.",
+  "episode": {
+    "id": "f8-k2-main",
+    "title": "Estimate, multiply, place the point",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "words",
+            "text": "4.37 × 6"
+          }
+        },
+        "say": "A sack of {items} weighs 4.37 kilograms. How much do 6 sacks weigh?",
+        "seconds": 6
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "4.37 ≈ 4",
+          "sub": "4 × 6 = 24"
+        },
+        "say": "Estimate first. 4.37 is about 4, and 4 × 6 is 24. So the answer should be about 24.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "written",
+            "method": "short-mul",
+            "a": 437,
+            "b": 6,
+            "show": "answer"
+          },
+          "caption": "437 × 6 = 2622"
+        },
+        "say": "Now use whole numbers. 4.37 times 100 is 437. Short multiplication gives 437 × 6 = 2622.",
+        "seconds": 8
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "2622 ÷ 100",
+          "sub": "4.37 × 6 = 26.22"
+        },
+        "say": "We multiplied by 100 at the start, so we divide by 100 at the end: 26.22. That's close to 24.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "equation",
+            "parts": [
+              3.85,
+              "×",
+              4,
+              "=",
+              null
+            ]
+          }
+        },
+        "say": "3.85 × 4. I know 385 × 4 = 1540, so I say the answer is 154. What is 3.85 × 4?",
+        "seconds": 8,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "allowDecimal": true,
+            "show": {
+              "kind": "equation",
+              "parts": [
+                3.85,
+                "×",
+                4,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 15.4,
+          "diagnose": [
+            {
+              "response": 154,
+              "key": "decimal_point_misplaced"
+            },
+            {
+              "response": 1540,
+              "key": "decimal_point_misplaced"
+            },
+            {
+              "response": 1.54,
+              "key": "decimal_point_misplaced"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 1540 ÷ 100 = 15.4, and that is close to the estimate 4 × 4 = 16.",
+            "decimal_point_misplaced": "That's what I did! Estimate: 3.85 is about 4, and 4 × 4 = 16. Divide 1540 by 100: 15.4.",
+            "other": "385 × 4 = 1540. Divide by 100, because 3.85 is 385 hundredths: 15.4."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "f8-k2-reteach",
+    "title": "Multiply in parts",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "header": [
+              "×",
+              "4",
+              "0.3",
+              "0.07"
+            ],
+            "rows": [
+              [
+                "6",
+                "24",
+                "1.8",
+                "0.42"
+              ]
+            ]
+          },
+          "caption": "4.37 × 6 in parts"
+        },
+        "say": "Split 4.37 into 4, 0.3 and 0.07. Multiply each part by 6: 24, 1.8 and 0.42.",
+        "seconds": 8
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "24 + 1.8 + 0.42",
+          "sub": "= 26.22"
+        },
+        "say": "Add the parts: 24 + 1.8 + 0.42 = 26.22. The same answer as before.",
+        "seconds": 7
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "k": {
+            "choose": [
+              1,
+              2
+            ]
+          },
+          "X1": {
+            "int": [
+              11,
+              99
+            ]
+          },
+          "X2": {
+            "int": [
+              101,
+              999
+            ]
+          },
+          "n": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "X": "k == 1 ? X1 : X2",
+          "x": "X / 10 ** k",
+          "P": "X * n / 10 ** k",
+          "sx": "(words(floor((X * 10 ** (3 - k)) / 1000)) + ((X * 10 ** (3 - k)) % 1000 == 0 ? '' : ' point ' + words(floor((X * 10 ** (3 - k)) / 100) % 10) + ((X * 10 ** (3 - k)) % 100 == 0 ? '' : ' ' + words(floor((X * 10 ** (3 - k)) / 10) % 10) + ((X * 10 ** (3 - k)) % 10 == 0 ? '' : ' ' + words((X * 10 ** (3 - k)) % 10)))))"
+        },
+        "bands": {
+          "1": {
+            "k": 1,
+            "n": {
+              "int": [
+                2,
+                5
+              ]
+            }
+          },
+          "3": {
+            "k": 2,
+            "n": {
+              "int": [
+                3,
+                9
+              ]
+            }
+          }
+        },
+        "where": [
+          "k == 1 || X2 % 10 != 0",
+          "X % 10 != 0",
+          "band != 3 || (X * n) % 10 == 0 || floor(X / 10) % 10 == 0"
+        ],
+        "rep": "symbols",
+        "prompt": "{x} × {n} = ?",
+        "say": "Estimate first, then work it out. What is {sx} times {n}?",
+        "widget": {
+          "type": "number-entry",
+          "allowDecimal": true,
+          "show": {
+            "kind": "equation",
+            "parts": [
+              "{x}",
+              "×",
+              "{n}",
+              "=",
+              null
+            ]
+          }
+        },
+        "answer": "P",
+        "answerText": "{x} times {n} is {P}",
+        "explain": "{X} × {n} = {X * n}. {x} is {X} divided by {10 ** k}, so divide by {10 ** k} too: {x} × {n} = {P}.",
+        "misconceptions": [
+          {
+            "id": "decimal_point_misplaced",
+            "when": "(abs(response - X * n / 10 ** (k - 1)) < 0.000001 || abs(response - X * n / 10 ** (k + 1)) < 0.000001 || abs(response - X * n) < 0.000001)",
+            "example": "X * n / 10 ** (k - 1)"
+          }
+        ],
+        "band3Trap": {
+          "reason": "a zero inside the number or at the end of the product (3.05 × 6 = 18.3; 2.45 × 4 = 9.8)",
+          "when": "(X * n) % 10 == 0 || floor(X / 10) % 10 == 0",
+          "rules": [
+            "decimal_point_misplaced"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "k": {
+            "choose": [
+              1,
+              2
+            ]
+          },
+          "X1": {
+            "int": [
+              11,
+              99
+            ]
+          },
+          "X2": {
+            "int": [
+              101,
+              999
+            ]
+          },
+          "n": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "X": "k == 1 ? X1 : X2",
+          "x": "X / 10 ** k",
+          "P": "X * n / 10 ** k",
+          "sx": "(words(floor((X * 10 ** (3 - k)) / 1000)) + ((X * 10 ** (3 - k)) % 1000 == 0 ? '' : ' point ' + words(floor((X * 10 ** (3 - k)) / 100) % 10) + ((X * 10 ** (3 - k)) % 100 == 0 ? '' : ' ' + words(floor((X * 10 ** (3 - k)) / 10) % 10) + ((X * 10 ** (3 - k)) % 10 == 0 ? '' : ' ' + words((X * 10 ** (3 - k)) % 10)))))"
+        },
+        "bands": {
+          "1": {
+            "k": 1,
+            "n": {
+              "int": [
+                2,
+                5
+              ]
+            }
+          },
+          "3": {
+            "k": 2,
+            "n": {
+              "int": [
+                4,
+                9
+              ]
+            }
+          }
+        },
+        "where": [
+          "k == 1 || X2 % 10 != 0",
+          "X % 10 != 0",
+          "exchanges('short-mul', X, n) >= (band == 3 ? 2 : 1)"
+        ],
+        "rep": "other:written-method",
+        "prompt": "To find {x} × {n}, first work out {X} × {n}.",
+        "say": "To multiply {sx} by {n}, first multiply {X} by {n}. Start with the ones.",
+        "widget": {
+          "type": "written-method",
+          "method": "short-mul",
+          "a": "{X}",
+          "b": "{n}"
+        },
+        "answer": "X * n",
+        "answerText": "{X * n}, so {x} × {n} = {P}",
+        "explain": "{X} × {n} = {X * n}. Then divide by {10 ** k}, because {x} is {X} divided by {10 ** k}: {x} × {n} = {P}.",
+        "misconceptions": [
+          {
+            "id": "no_regroup",
+            "equals": "{writtenSlip('short-mul', X, n, 'no_exchange')}"
+          }
+        ],
+        "band3Trap": {
+          "reason": "two or more exchanges in the short multiplication",
+          "when": "exchanges('short-mul', X, n) >= 2",
+          "rules": [
+            "no_regroup"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "pp": {
+            "int": [
+              101,
+              999
+            ]
+          },
+          "n": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "z": {
+            "choose": [
+              0,
+              1
+            ]
+          },
+          "P": "z == 1 ? 100 * floor(pp / 100) + pp % 10 : pp",
+          "T": "P * n"
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                2,
+                4
+              ]
+            },
+            "z": 0
+          },
+          "3": {
+            "z": 1
+          }
+        },
+        "where": [
+          "P % 10 != 0",
+          "P % 100 > 0"
+        ],
+        "rep": "coins",
+        "prompt": "{money(P)} × {n} = ?",
+        "say": "The coins show {((P) < 100 ? words((P)) + ' pence' : (floor((P) / 100) == 1 ? 'one pound' : words(floor((P) / 100)) + ' pounds') + ((P) % 100 == 0 ? '' : ' ' + words((P) % 100)))}. What is that times {n}?",
+        "widget": {
+          "type": "money-entry",
+          "unit": "£p",
+          "show": {
+            "kind": "coins",
+            "coins": "{coinsFor(P)}",
+            "total": "decimal"
+          }
+        },
+        "answer": "T",
+        "answerText": "{money(T)}",
+        "explain": "{P}p × {n} = {T}p, which is {money(T)}.",
+        "misconceptions": [
+          {
+            "id": "decimal_point_misplaced",
+            "when": "response == T * 10 || response * 10 == T",
+            "example": "T * 10"
+          }
+        ],
+        "band3Trap": {
+          "reason": "a price with no ten-pences (£3.05 × 6): the 0 must stay in the tenths",
+          "when": "z == 1"
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "decimal_point_misplaced",
+      "description": "Gets the digits right but puts the decimal point in the wrong place, so the answer is 10 or 100 times too big or too small (0.4 × 6 → 0.24 instead of 2.4)",
+      "reaction": "The digits are right, but the point is in the wrong place. It's {answer}.",
+      "hint": "Estimate first: about how big should the answer be?"
+    },
+    {
+      "id": "no_regroup",
+      "description": "Doesn't exchange in short multiplication: writes only the ones digit of each column product and drops the rest (437 × 6 → 2482)",
+      "reaction": "Some of the exchanges were dropped. When a column makes 10 or more, exchange into the next column: {answer}.",
+      "hint": "Which column made 10 or more? Where does the extra go?"
+    }
+  ]
+}

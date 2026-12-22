@@ -1,0 +1,375 @@
+{
+  "unit": "MA.Y4.NPV.1.k1",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y4 batch b01",
+  "sources": [
+    "NC Y4 maths statutory text (OGL): count in multiples of 6, 7, 9, 25 and 1000",
+    "KP description MA.Y4.NPV.1.k1"
+  ],
+  "meta": {
+    "title": "Steps of six, seven and nine"
+  },
+  "intro": "Today: count up and down in sixes, sevens and nines.",
+  "win": "You can keep a count of 6s, 7s or 9s going either way, {name}!",
+  "parentTip": "count the legs on a few insects in 6s, or the days in some weeks in 7s. Then try counting back down to zero.",
+  "episode": {
+    "id": "npv1-k1-main",
+    "title": "Counting in sixes, sevens and nines",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 18,
+            "groups": 3,
+            "shape": "gem"
+          },
+          "caption": "6, 12, 18"
+        },
+        "seconds": 6,
+        "say": "The {items} come in boxes of 6. Count the boxes in 6s: 6, 12, 18."
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 42,
+          "start": 0,
+          "jumps": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "step": 7,
+          "labelEvery": 7,
+          "caption": "land"
+        },
+        "seconds": 8,
+        "say": "Now sevens. Each jump on the line is 7: 7, 14, 21, 28, 35, 42."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "36 + 9 = 45",
+          "sub": "add 10, then take away 1"
+        },
+        "seconds": 7,
+        "say": "Nines have a trick: add 10, then take away 1. 36 add 10 is 46. Take away 1: 45."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "27, 36, 45, ?"
+        },
+        "seconds": 6,
+        "say": "Counting in 9s: 27, 36, 45. I added 10 to 45 and got 55. What comes next, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "number_line",
+              "min": 20,
+              "max": 60,
+              "step": 1,
+              "labelEvery": 10,
+              "marks": [
+                27,
+                36,
+                45
+              ]
+            }
+          },
+          "answer": 54,
+          "diagnose": [
+            {
+              "response": 55,
+              "key": "added_ten_for_nine"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 45 add 10 is 55, then take away 1: 54.",
+            "added_ten_for_nine": "That's what I did! I added 10 but forgot to take 1 away. 45 add 9 is 54.",
+            "other": "Each step is 9. 9 more than 45 is 54."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "70, 63, ?, 49, ?"
+        },
+        "seconds": 4,
+        "say": "Your turn. Count back in 7s and fill in the gaps.",
+        "yourTurn": {
+          "widget": {
+            "type": "fill-blanks",
+            "show": {
+              "kind": "number_line",
+              "min": 40,
+              "max": 70,
+              "step": 1,
+              "labelEvery": 10,
+              "marks": [
+                70,
+                63,
+                49
+              ]
+            },
+            "text": "70, 63, {0}, 49, {1}",
+            "blanks": [
+              {
+                "input": "number"
+              },
+              {
+                "input": "number"
+              }
+            ]
+          },
+          "answer": [
+            56,
+            42
+          ],
+          "diagnose": [
+            {
+              "response": [
+                57,
+                43
+              ],
+              "key": "wrong_step"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 7 less than 63 is 56, and 7 less than 49 is 42.",
+            "wrong_step": "Those are steps of 6. Here each step is 7 less: 56, then 42.",
+            "other": "Go back 7 each time: 63, 56, 49, 42."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv1-k1-reteach",
+    "title": "Rows of seven",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "array",
+            "rows": 4,
+            "cols": 7
+          },
+          "caption": "7, 14, 21, 28"
+        },
+        "seconds": 6,
+        "say": "Here are rows of 7. Count the rows in 7s: 7, 14, 21, 28."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "28, 35, 42",
+          "sub": "each new row adds 7"
+        },
+        "seconds": 5,
+        "say": "Each new row adds 7 more. So after 28 comes 35, then 42."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "di": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "d": "at([6, 7, 9], di)",
+          "s": {
+            "choose": [
+              1,
+              -1
+            ]
+          },
+          "k": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "off": 0,
+          "a": "s > 0 ? d * k + off : d * (k + 3) + off",
+          "t1": "a + s * d",
+          "t2": "a + 2 * s * d",
+          "t3": "a + 3 * s * d",
+          "lmin": "floor(min(a, t3) / 10) * 10",
+          "lmax": "lmin + 40"
+        },
+        "bands": {
+          "1": {
+            "s": {
+              "choose": [
+                1
+              ]
+            },
+            "k": {
+              "int": [
+                0,
+                5
+              ]
+            }
+          },
+          "3": {
+            "s": {
+              "choose": [
+                -1,
+                -1,
+                1
+              ]
+            },
+            "off": {
+              "int": [
+                1,
+                5
+              ]
+            }
+          }
+        },
+        "rep": "number-line",
+        "prompt": "What comes next? {a}, {t1}, {t2}, ?",
+        "say": "These go {s > 0 ? 'up' : 'down'} in {d}s: {a}, {t1}, {t2}. What comes next?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "number_line",
+            "min": "{lmin}",
+            "max": "{lmax}",
+            "step": 1,
+            "labelEvery": 10,
+            "marks": [
+              "{a}",
+              "{t1}",
+              "{t2}"
+            ]
+          }
+        },
+        "answer": "t3",
+        "explain": "Each step is {d} {s > 0 ? 'more' : 'less'}. {d} {s > 0 ? 'more' : 'less'} than {t2} is {t3}.",
+        "misconceptions": [
+          {
+            "id": "wrong_direction",
+            "when": "response == t1",
+            "example": "t1",
+            "overlapOk": "going back to the number before is the wrong-direction error"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the count starts off the times table (15, 21, 27...), so each step must be worked out, not recalled; mostly counting back",
+          "when": "off > 0",
+          "rules": [
+            "wrong_direction"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "di": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "d": "at([6, 7, 9], di)",
+          "s": {
+            "choose": [
+              1,
+              -1
+            ]
+          },
+          "k": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "off": 0,
+          "p0": "s > 0 ? d * k + off : d * (k + 5) + off",
+          "p1": "p0 + s * d",
+          "p2": "p0 + 2 * s * d",
+          "p3": "p0 + 3 * s * d",
+          "p4": "p0 + 4 * s * d",
+          "p5": "p0 + 5 * s * d"
+        },
+        "bands": {
+          "1": {
+            "s": {
+              "choose": [
+                1
+              ]
+            },
+            "k": {
+              "int": [
+                0,
+                4
+              ]
+            }
+          },
+          "3": {
+            "s": {
+              "choose": [
+                -1,
+                -1,
+                1
+              ]
+            },
+            "off": {
+              "int": [
+                1,
+                5
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "Fill in the missing numbers.",
+        "say": "Count in {d}s: {p0}, a gap, {p2}, {p3}, a gap, {p5}. Fill in the gaps.",
+        "widget": {
+          "type": "fill-blanks",
+          "show": {
+            "kind": "none"
+          },
+          "text": "{p0}, {{0}}, {p2}, {p3}, {{1}}, {p5}",
+          "blanks": [
+            {
+              "input": "number"
+            },
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[p1, p4]",
+        "answerText": "{p1} and {p4}",
+        "explain": "The count goes {s > 0 ? 'up' : 'down'} in {d}s. {p0} {s > 0 ? 'add' : 'take away'} {d} is {p1}, and {p3} {s > 0 ? 'add' : 'take away'} {d} is {p4}."
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "wrong_direction",
+      "description": "Continues the count the wrong way (63, 56, 49 → 56 instead of 42)",
+      "reaction": "Check which way the count goes: up or down? It's {answer}.",
+      "hint": "Is each number bigger or smaller than the one before?"
+    }
+  ]
+}

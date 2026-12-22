@@ -1,0 +1,337 @@
+{
+  "unit": "MA.Y1.NPV.2.k6",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y1 batch A",
+  "sources": [
+    "NC Y1 maths statutory text (OGL): count, read and write numbers to 100 in numerals; count in multiples of twos, fives and tens",
+    "KP description MA.Y1.NPV.2.k6"
+  ],
+  "meta": {
+    "title": "Count in twos"
+  },
+  "intro": "Today: count in twos, starting from 0.",
+  "win": "You can count in twos, {name}: 2, 4, 6, 8, 10!",
+  "parentTip": "count socks or shoes in pairs: 2, 4, 6, 8.",
+  "episode": {
+    "id": "npv2-k6-main",
+    "title": "Pairs",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 8,
+            "groups": 4
+          },
+          "caption": "4 pairs"
+        },
+        "say": "My {items} come in pairs. Let's count them two at a time.",
+        "seconds": 5
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 10,
+          "start": 0,
+          "jumps": [
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "say": "Start at 0. Jump 2 each time: 2, 4, 6, 8.",
+        "seconds": 6
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "2, 4, 6, 8, 10",
+          "sub": "two more each time"
+        },
+        "say": "Counting in twos, we skip a number each time: 2, 4, 6, 8, 10.",
+        "seconds": 5
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 12,
+            "groups": 6
+          }
+        },
+        "say": "Let me count the pairs: 1, 2, 3, 4, 5, 6. There are 6! Am I right, {name}?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "objects",
+              "count": 12,
+              "groups": 6
+            }
+          },
+          "answer": 12,
+          "diagnose": [
+            {
+              "response": 6,
+              "key": "counted_groups_not_items"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Count in twos for each pair: 2, 4, 6, 8, 10, 12.",
+            "counted_groups_not_items": "That's what I did! 6 is how many pairs. In twos: 2, 4, 6, 8, 10, 12.",
+            "other": "Say one number for each pair, in twos: 2, 4, 6, 8, 10, 12."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "14, 16, ?, ?"
+        },
+        "say": "Your turn. Count in twos: 14, 16, then what?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "fill-blanks",
+            "show": {
+              "kind": "none"
+            },
+            "text": "14, 16, {0}, {1}",
+            "blanks": [
+              {
+                "input": "number"
+              },
+              {
+                "input": "number"
+              }
+            ]
+          },
+          "answer": [
+            18,
+            20
+          ],
+          "diagnose": [
+            {
+              "response": [
+                17,
+                18
+              ],
+              "key": "wrong_step"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 18, then 20. Two more each time.",
+            "wrong_step": "Those go up in ones. Jump 2 each time: 18, then 20.",
+            "other": "Two more each time: 16, 18, 20."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv2-k6-reteach",
+    "title": "Pairs in rows",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "array",
+            "rows": 2,
+            "cols": 5
+          },
+          "caption": "2, 4, 6, 8, 10"
+        },
+        "say": "Here are 2 rows. Each column is a pair. Count the columns in twos: 2, 4, 6, 8, 10.",
+        "seconds": 7
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "0, 2, 4, 6, 8",
+          "sub": "start at 0"
+        },
+        "say": "Start at 0 and add 2 each time.",
+        "seconds": 5
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              2,
+              6
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                2,
+                4
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "int": [
+                6,
+                10
+              ]
+            }
+          }
+        },
+        "rep": "objects",
+        "prompt": "Count in twos. How many dots?",
+        "say": "The dots are in pairs. Count in twos. How many dots?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "objects",
+            "count": "{2 * n}",
+            "groups": "{n}"
+          }
+        },
+        "answer": "2 * n",
+        "explain": "Say one number for each pair: {join(range(2, 2 * n, 2), ', ')}. That's {2 * n}.",
+        "misconceptions": [
+          {
+            "id": "counted_groups_not_items",
+            "when": "response == n",
+            "example": "n",
+            "overlapOk": "the pairs are drawn; giving the number of pairs is the error"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "st": {
+            "int": [
+              0,
+              5
+            ]
+          },
+          "t0": "2 * st",
+          "t1": "2 * st + 2",
+          "t2": "2 * st + 4",
+          "t3": "2 * st + 6",
+          "t4": "2 * st + 8"
+        },
+        "bands": {
+          "1": {
+            "st": {
+              "int": [
+                0,
+                2
+              ]
+            }
+          },
+          "3": {
+            "st": {
+              "int": [
+                5,
+                8
+              ]
+            }
+          }
+        },
+        "rep": "number-line",
+        "prompt": "Count in twos. Fill in the next two.",
+        "say": "Count in twos: {t0}, {t1}, {t2}. What are the next two numbers?",
+        "widget": {
+          "type": "fill-blanks",
+          "show": {
+            "kind": "number_line",
+            "min": 0,
+            "max": "{st > 6 ? 30 : 20}",
+            "step": 2,
+            "labelEvery": 10,
+            "marks": [
+              "{t0}",
+              "{t1}",
+              "{t2}"
+            ]
+          },
+          "text": "{t0}, {t1}, {t2}, {{0}}, {{1}}",
+          "blanks": [
+            {
+              "input": "number"
+            },
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[t3, t4]",
+        "answerText": "{t3}, {t4}",
+        "explain": "Two more each time: {t2}, {t3}, {t4}."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "st": {
+            "int": [
+              1,
+              6
+            ]
+          },
+          "a": "2 * st"
+        },
+        "bands": {
+          "1": {
+            "st": {
+              "int": [
+                0,
+                3
+              ]
+            }
+          },
+          "3": {
+            "st": {
+              "int": [
+                6,
+                9
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "What comes next? {a}, {a + 2}, {a + 4}, ?",
+        "say": "Count in twos: {a}, {a + 2}, {a + 4}. What comes next?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "text",
+            "text": "{a}, {a + 2}, {a + 4}, ?"
+          }
+        },
+        "answer": "a + 6",
+        "explain": "Two more each time. 2 more than {a + 4} is {a + 6}."
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "counted_groups_not_items",
+      "description": "Counts the pairs instead of counting in twos (6 pairs → 6, not 12); the number of pairs is on screen, and giving it is the error",
+      "reaction": "That's how many pairs. Count in twos for each pair: {answer}.",
+      "hint": "Point to each pair and say the next number: 2, 4, 6…"
+    }
+  ]
+}

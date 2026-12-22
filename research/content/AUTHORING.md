@@ -1,0 +1,758 @@
+# Authoring content packs
+
+The guide every content author (person or agent) follows. One pack teaches one knowledge point (KP). A pack is a JSON file: an animated teaching episode, a shorter reteach, item templates that code fills with numbers, and the misconceptions the items can spot.
+
+Read first: `README.md` (Adding content), `research/platform/CHANGES.md`, `research/knowledge-points/SPEC.md`, and two finished packs: `src/content/packs/npv2/k3.json` (the original hand-made bar) and `src/content/packs/MA/Y2/MA.Y2.NPV.4.k3.json` (the pilot pattern, annotated at the end of this file).
+
+Design principles that decide most questions:
+
+1. **Concrete → pictorial → abstract.** Start with things, then the school picture (base-10, ten frame, number line, bar model), then symbols.
+2. **Small steps.** One KP = one idea. If the episode needs two new ideas, the KP is too big: say so in your report, don't cram.
+3. **The maths is the plot.** The story is a problem the maths solves. The child's theme only wraps it (`{items}`, `{setting}`); "your turn" screens show only the maths.
+4. **Feedback reacts to what the child did.** Every wrong answer we can predict gets its own line. No generic "well done".
+5. **No timers, no speed.** Never "quick!", "fast", "beat the clock", even in fluency KPs.
+6. **Everything original.** See Copyright.
+
+---
+
+## 1. Recipe (per KP)
+
+1. **Read the KP** in `research/knowledge-points/<subject>/<year>.json`: `title`, `description` (this is the brief), `prerequisites` (what you may assume), `interactions` and `representations` (what the map expects), `difficulty_band`, and the objective's `statement_text` (statutory, OGL: may be quoted).
+2. **Plan in three lines** (in your head or scratch): the one idea; the concrete hook; the buddy's planted mistake (the most common misconception for this KP).
+3. **Write the pack** at `src/content/packs/<SUBJ>/<YEAR>/<kp id>.json`, e.g. `src/content/packs/MA/Y2/MA.Y2.NPV.4.k3.json`. Copy the skeleton in §9.
+4. **Check it:** `npm run content:check -- -t <kp id>` (strict: warnings fail). While the app's curriculum doesn't contain your KP yet, use the research-map checker:
+   `npx vitest run --config research/content/tools/vitest.config.ts` (env `ONLY=MA.Y2.NPV.4.` filters by id prefix: end an objective with a dot so `AS.1.` doesn't match `AS.1x`; results go to `research/content/tools/last-check.json`, or `last-check-<ONLY>.json` when filtered). Before calling a batch done, run `research/content/tools/sweep.sh`: it checks at 5, 20, 25 and 60 samples, the counts the app and the tests use (see §6, rare cases). It runs the same validator, plus: every misconception rule fires on some generated wrong answer and never on the right one; widget types with no component yet; KP interactions/representations your pack doesn't use.
+5. **Fix until clean** (0 problems, 0 warnings). Scratch scripts go in your own subfolder of the scratchpad (`…/scratchpad/<batch>/`); parallel authors share its root. Read the review checklist (§8) once more.
+6. Leave `"reviewed": false`. A person flips it.
+
+**Year range card.** Stay inside the KP's year unless the KP is marked extension (`EXT`, off the default path). Year 2:
+- whole numbers to 100; place value is tens and ones only (no hundreds flat, no HTO; `EXT.2` counting in hundreds is the exception)
+- × and ÷: the 2, 5 and 10 tables in symbol-only items, products ≤ 100; counting in 3s is fine; 3 and 4 only with objects or arrays
+- fractions 1/2, 1/3, 1/4, 2/4, 3/4 of a shape, set, length or quantity; no comparing other fractions
+- time to 5 minutes; money in one unit (pence or whole pounds, no £2.50); no decimals
+**A range card for every year (required).** No batch starts until its year has a card, written from the statutory text by the year coordinator. Cards in force: Y2 (above), Y1 (below), Reception in `ledger/R.md`, Y3 in `ledger/Y3.md`. Wave B coordinators write the Y4, Y5 and Y6 cards in the same form before their first batch, and copy them here. A card must:
+- say which limits are for **recall** and which for **calculation** ("products ≤ 96 for table facts in symbol-only items; 2-digit × 1-digit to 999");
+- state measure and money exceptions explicitly (Y3: g and ml to 2999 only when converting from kg or l). Check each year's statutory text for km, decimals, negative numbers and £.p notation; don't assume;
+- say what "met" means: taught in the episode only, with no item spec;
+- name the year's clock, unit and vocabulary words, matching the years either side.
+
+Year 1 (from `ledger/Y1.md`, with review additions):
+- counting, numerals, the hundred square, one more/less and counting in tens go to 100 where the KP says so; everything else stays within 20 (number line to 30)
+- + and −: numbers and answers 0–20, including zero; signs + − = only; compare in words (no < >)
+- × and ÷ in words or repeated addition, no signs; totals ≤ 20 (band 3 ≤ 30, in 2s, 5s, 10s); no counting in 3s or 4s, not even in a reaction
+- fractions: half and quarter, in words; a half or quarter of a multi-part shape (2 of 8) only in band 3
+- measures: comparison and non-standard units, counts ≤ 20; no cm, kg or l
+- time: o'clock and half past, digital too; days, months, seasons; a.m./p.m. met only; durations ≤ 3 hours and never crossing 12; never timing the child. Say "the long hand, the minute hand" and "the short hand, the hour hand", as Y2 does
+- money: totals ≤ 20p in bands 1–2 (band 3 ≤ 50p); never £ and p mixed; no change
+- shapes: sides and corners (not vertices); "clockwise" is Y2; no coordinates
+- language: prompts ≤ 8 words (max 10), spoken sentences ≤ 10 words (max 12)
+
+Time budget once you know the format: 10–15 minutes per KP. Don't polish one pack past the checklist while others have none.
+
+---
+
+## 2. Pack anatomy
+
+| Field | Rule |
+|---|---|
+| `unit` | The KP id. The file name must be `<unit>.json`. |
+| `version` | `"0.1.0"` for a first draft. |
+| `reviewed` | Always `false` from an author. |
+| `draftedBy` | Who and when: `"content agent (Claude), 2026-11-28"`. |
+| `sources` | What you used: the statutory text, the KP description. Never name a publisher, even "structure only". |
+| `meta.title` | Optional child-facing title, ≤ 6 words, if the map's title is too adult ("Tens first, then ones"). |
+| `meta.schoolStep` | Optional: the school step in our own words. Never copy a scheme's small-step title (the parent page shows it). |
+| `intro` | Pip's "today" line. One sentence, says the goal in child words. |
+| `win` | Celebration, names what they can now do. May use `{name}`. |
+| `parentTip` | One offline activity with household things, lower-case start ("Try together: " is prepended). |
+| `episode` | `{ id, title, beats[] }` — the teach. §3. |
+| `reteach` | `{ id, title, beats[] }` — after a failed quiz. Different representation, 2–3 beats. |
+| `items` | 2–4 item specs. Must produce **≥ 2 representations** (quiz rule). §4. |
+| `misconceptions` | Every id any item rule or `diagnose` can raise. §6. |
+
+Ids: `episode.id` = `<strand><obj>-k<n>-main` (`npv4-k3-main`), `reteach.id` = `…-reteach`.
+
+---
+
+## 3. Episode beats
+
+A beat = `{ scene, props, say, seconds?, yourTurn? }`. Aim for 4–6 beats, 25–45 s of watching, with 2 your-turns. The usual shape:
+
+| # | Beat | Purpose |
+|---|---|---|
+| 1 | **Hook** (concrete) | A tiny problem with the child's `{items}`. "I've got 7 {items}…" |
+| 2 | **Show** (pictorial) | The school representation does the explaining. Movement = the concept. |
+| 3 | **Name it** (abstract) | The symbol / word / rule, said once, simply. |
+| 4 | **Pip's mistake** (your turn) | Pip says the common misconception out loud; the child fixes it. `diagnose` the misconception response → a reaction that agrees "that's what I did!" and explains. |
+| 5 | **Your turn** | A clean example, child does it alone. |
+
+Reteach: 2–3 beats, a **different** representation from the episode (episode on a number line → reteach with blocks), no your-turn needed, no new content.
+
+**Scenes** (props are validated; unknown props fail):
+
+| Scene | Props | Use |
+|---|---|---|
+| `Show` | `visual` (any Visual, §5), `caption?` | Default for everything. |
+| `Caption` | `text`, `sub?` | A number sentence or rule. Keep `text` ≤ 16 chars for the big size. |
+| `NumberLineJump` | `min, max, start, jumps[]` (negative = back), `step?, labelEvery?` | Counting on/back, adding, subtracting, skip counting, intervals. Max 10 jumps. |
+| `Spill` `BundleTens` `PlaceValueChart` `DigitValue` `PartWhole` `Exchange` `ZeroPlaceholder` | see `src/scenes/library/place-value.tsx` | Place value; reuse them in addition/subtraction with regrouping. |
+| `Regroup` (round 5) | `hundreds?, tens, ones` (≤ 9 / 19 / 19), `steps[1–6]`: `{do, hundreds?, tens?, ones?}` with `do` = `add`, `remove`, `make-ten`, `break-ten`, `make-hundred`, `break-hundred`; `caption?`: `"blocks"` (default, "3 tens and 12 ones"), `"total"`, `"none"` | Base-10 blocks on a mat, then each step animated: ten ones **combine into a ten** (`make-ten`), a ten breaks into ten ones (`break-ten`, exchange), blocks added or taken away. 38 + 25: `{tens: 3, ones: 8, steps: [{do: "add", tens: 2, ones: 5}, {do: "make-ten"}]}`. 42 − 17: `{tens: 4, ones: 2, steps: [{do: "break-ten"}, {do: "remove", tens: 1, ones: 7}]}`. A step that leaves a negative count or overfills the mat fails validation. Give 3+ steps `"seconds": 7` or more. |
+
+`Show` draws **every** visual in §5 (since round 3, 2026-11-28). The original eleven (blocks, chart, part_whole, equation, number, words, text, number_line, ten_frame, objects, array) animate inside the scene; all others (clock, coins, fraction, shapes, charts, table, diagram, row, …) are the same pictures the widgets use, scaled to fill the stage and faded in. Check a pack's beats as stills with **`?storyboard=<kp id>`** (or Grown-ups → Content → Storyboard).
+
+`say` slots in beats: only `{name}`, `{item}`, `{items}`, `{setting}`. `react` lines may use `{name}` and `{answer}`. Episode widgets are **not** templates: write `{0}` blanks, and options/cards as `{label, value}` objects (plain-value lists only work in templates). A `diagnose` key needs only a `react` line, not a `misconceptions[]` entry (add one anyway if items can raise the same error).
+
+**Your-turn**: `{ widget, answer, check?, diagnose?: [{response, key}], react: {correct, other, <key>…} }`. The answer must be exactly what the widget submits (§5). Every `diagnose` key needs a `react` line. Reactions explain *why*, using the numbers on screen.
+
+**Episode musts** (round 1 review):
+- Every episode has a planted-mistake beat, and Pip's mistake is a misconception a teacher would name, not a preference ("I love adding, so it's plus" is not one) or a joke ("sleep takes about 10 seconds").
+- **Pip's planted-mistake line ends with the exact question the widget answers** ("How many sides?", "Which one is 2?"). "Am I right?", "Right?" or "Is that fair?" only before a true-false or yes/no choice: a child who answers "no!" and then meets a number pad is lost. (Review lint `yes-no`, §14.)
+- Don't give a your-turn's answer in the beat just before it (or two beats before): not in a caption, and not in a table or scene that lists or encodes it (a table putting "home from school" under afternoon before "School ends. When is it?").
+- Every episode `diagnose` must be reachable with that widget: the response must be one the child can enter (on the line's snap `step`, among the options, within the pad's digits); a form check on `equation-entry` makes some diagnosed sentences ungradeable. (lint pending)
+- The reteach uses a different **kind** of picture (blocks ↔ number line ↔ objects ↔ bar model ↔ coins), not the same picture with new numbers.
+
+---
+
+## 4. Item templates
+
+Items are `{ "generator": "template", "band"?: n, "params": {…} }` — exactly these keys (round 5: any other key, a `band` that isn't 1, 2 or 3, or `band` inside `params` fails the pack instead of being ignored). Code picks numbers and computes the answer; you write the rules.
+
+```json
+{
+  "generator": "template",
+  "params": {
+    "vars": { "a": { "int": [21, 89] }, "b": { "int": [1, 9] } },
+    "bands": { "1": { "a": { "int": [11, 19] } }, "3": { "a": { "int": [61, 89] } } },
+    "where": ["ones(a) + b < 10"],
+    "rep": "symbols",
+    "prompt": "{a} + {b} = ?",
+    "say": "What is {a} add {b}?",
+    "widget": { "type": "number-entry", "show": { "kind": "equation", "parts": ["{a}", "+", "{b}", "=", null] } },
+    "answer": "a + b",
+    "answerText": "{a + b}",
+    "explain": "{a} add {b}: the ones make {ones(a) + b}, so it's {a + b}.",
+    "misconceptions": [
+      { "id": "subtracted", "when": "response == a - b", "example": "a - b" },
+      { "id": "added_to_tens", "when": "response == a + 10 * b", "example": "a + 10 * b" }
+    ]
+  }
+}
+```
+
+- **vars**, in order: `{ "int": [lo, hi], "step"?, "not"?: [...] }`, `{ "choose": [...] }`, a number, or an expression over earlier vars (`"a + 7"`). For words/names, choose an index and use `at(['apples','pears'], i)`.
+- **where**: constraints; the generator retries up to 200 times. Keep them satisfiable (a constraint met < 5% of the time is a bug waiting to happen).
+- **Expressions** (`src/core/items/expr.ts`): `+ - * / % **`, comparisons, `&& || !`, `c ? a : b`, `'strings'` (escape quotes with `\'`), `[lists]`, **object literals** `{kind: 'clock', h: h, m: 0}`, **field/index access** `t.h`, `xs[0]`, `xs[-1]`, and `floor ceil round abs min max ones tens hundreds digit digits words str num len sum sorted reversed unique join at has range plural even odd time frac dims pt money pad2`, plus (round 3) `concat repeat indexOf slice insertAt keys upper lower` and the per-element forms `map(xs, <expr of it, i>)`, `filter(xs, …)`, `count(xs, …)`, `any(xs, …)`, `all(xs, …)`. String + number concatenates; **list + list concatenates**.
+- **Visuals built per item:** a widget string that is exactly `"{{ … }}"` holding an object literal becomes that object, e.g. `"show": "{{kind: 'row', items: map(range(1, n), {kind: 'clock', h: it, m: 0})}}"`. (`"{{0}}"` is still the literal blank marker.)
+- **Right answer at a random position:** a `pos` var `{ "int": [0, 3] }` and `insertAt(wrongs, pos, right)`.
+- **Text fields** (`prompt`, `say`, `explain`, `answerText`, widget strings) interpolate `{expr}`. A string that is exactly `"{expr}"` keeps its type (numbers, lists). Literal braces: `{{` `}}`, so **`fill-blanks` slots inside a template are written `{{0}}`, `{{1}}`** (a bare `{0}` silently becomes the text "0").
+- **String vars are expressions.** `"op": "+"` is a parse error; write `"op": "'+'"` or `{ "choose": ["+"] }`.
+- **Names in expressions:** every var and `band` (1–3); in rules and examples also `response` and `answer`. `==` compares lists by value; drag-order and multi-choice responses are lists of **strings**, so compare with `str(response) == str(...)`. coin-select submits a list of coins: use `sum(response)`.
+- **Time as text** (round 5): `timeWords(h, m)` → "quarter past seven", "twenty-five to seven", "thirteen minutes past seven", "one minute to eight" (UK school phrasing; hours read on a 12-hour face, so 19:20 → "twenty past seven"; never "35 minutes past"). `timeDigital(h, m)` → "7:05", `timeDigital(h, m, 'ampm')` → "7:05 pm", `timeDigital(h, m, '24')` / `time24(h, m)` → "19:05", "07:05". Each also takes a time object: `timeWords(t)`, `timeDigital(t, '24')`. Use them in prompt, say, answerText and cards instead of building the words by hand.
+- `check` is filled like other fields, so `accept` lists can be generated: `"check": {"kind": "text", "accept": "{[words(n), str(n)]}"}`.
+- **Cards** in `drag-order`, `drag-sort` and `match-pairs` are `{value, label?, visual?}`: text, a picture (any §5 visual) or both, e.g. `{"value": "a", "visual": {"kind": "clock", "h": 3, "m": 0}}` to match clocks to times. A card needs a label or a visual; give pictures a label anyway when it helps screen readers. A `row` holds at most 6 visuals.
+- In expressions use ASCII `-`. In on-screen text and equation parts `−` reads better; never in `equation-entry` answers.
+- **prompt** is on screen (short, ≤ 12 words). **say** is spoken (defaults to prompt; write it when the prompt has symbols a voice reads badly).
+- **answerText** is spoken after an answer ("Yes! {answer}!") and fills `{answer}` in misconception reactions. **Set it whenever the answer value isn't natural speech** (sign choices, option ids, times, pence). A phrase starts lower-case ("a cube") because it fills "It's {answer}." mid-sentence; a full sentence ("That's true: …") keeps its capital. (Engine capitalising a phrase at a sentence start: pending.)
+- **explain** is the worked answer, said after the last wrong try. One or two sentences, uses the numbers.
+- **shuffle**: options/items are shuffled by default. Set `"shuffle": false` for fixed-order options (`<, >, =`; `true/false`-style word options).
+- **rep**: one SPEC representation tag per spec. The pack must cover ≥ 2 different tags across its specs; prefer the KP's own `representations`.
+
+### Difficulty bands
+
+The item's band is the spec's `band` if it has one; otherwise the **stage** sets it (round 3): the check probes at band 2, practice climbs 1 → 2 (first half band 1), the quiz alternates 2 and 3, and the spaced re-check asks band 3. The checker generates **every band (1–3)** for specs without a fixed band, so a template must work in all three.
+
+| Band | Meaning | Typical change |
+|---|---|---|
+| 1 | Intro: smallest numbers, picture support, no traps | `bands.1` narrows ranges, adds a visual |
+| 2 | Fluent: the KP's full range | the base `vars` |
+| 3 | Reasoning: the trap cases (crossing ten, zero, same digits, reversed question) | `bands.3` or a `where` forcing the hard case |
+
+`bands` keys are `"1"`, `"2"`, `"3"` only, and may override only vars that `vars` defines (round 5: anything else fails the pack). Use `bands` for range changes; use a separate spec with `"band": 3` for a different *kind* of question (missing number, "explain which is wrong"). A spec with a fixed `band` is asked at that band in every stage.
+
+**Band 3 must be harder** (the quiz uses it half the time and the re-check always). Every spec without a fixed band gets a `bands.3` override that forces this KP's trap case: crossing or exchanging a ten, zero (in a digit or as an answer), boundary values (exactly 10, 100, 0), same tens, digit swaps (47/74), reversed questions, close distractors. Write the trap with `band3Trap` when the lint's difficulty measure can't see it (shapes, words, option labels). Code generators must read `band` too.
+
+**`band3Trap` is a claim the reviewer checks, not an opt-out.** Before writing the string, generate and read 10 band-3 items. Band 3 must:
+- contain the named trap in at least half its items;
+- keep every rule that diagnoses that trap (if the trap has a predictable wrong answer, it needs a rule: a forced "after half past" time needs `hour_hand_ignores_minutes`);
+- never be easier than band 1 on the trap's own measure (band-3 "nearly right" angles closer to 90° than band 1's, not further);
+- stay inside the KP's year range card.
+
+Bigger numbers alone are not a trap. Reviewers list each `band3Trap` beside a band-3 sample.
+
+**Distribution.** `where` re-draws *all* vars, so `choose` weights are not the real weights (the pilot's "=" came out at 36%, not 25%). Build the trap case directly from a `kind` var instead of rejecting. Then check, by generating a few hundred items per band:
+- no single answer value is more than 50% of a spec's items (true-false 40–60%);
+- the right option is never in a fixed position (`insertAt` with a random index). Fixed-order options (`shuffle: false`, per-slot visuals) count against the 50% cap by position: no slot holds the answer in more than half the items;
+- the answer isn't predictable from where it sits in the voice line ("Which is more, x or y?" must not always be the second): randomise the order;
+- the `show` picture doesn't encode the answer (a sun drawn where the answer is "afternoon");
+- no duplicate option labels; drag-order cards never start in the right order.
+
+### Answer-set integrity
+
+Run this on every choice, true-false, sort and match spec. No lint sees these yet; they are the main source of children marked wrong for a right answer.
+
+- [ ] **No second right answer.** Every distractor is wrong under the KP's rule as the prompt states it. When options come from a category (months, shapes, units, times, coins), draw distractors from the complement, never the whole list: for "Which month has 31 days?" the distractors are 30-day months and February. Read statements literally: "A rectangle has 1 pair of parallel sides" is true; write "exactly 1 pair".
+- [ ] **No collapsing options.** For every number in every band, options never fall below 3 (2 only for true-false-style pairs) and no distractor equals the answer. Duplicates are removed silently, so exclude the coinciding case in `where` (when u = d/2, "used" and "left" are the same fraction).
+- [ ] **Realistic distractors.** Each wrong option is an answer a child would really give, ideally one a rule names. Not a non-error ("2/0"), not a value outside the year (a denominator of 11 in Y3), and no invented misspellings for early spellers (band 3 only, at most one per item). The right answer is never the only option with a surface feature (the only "p.m.", the only correctly spelled word, the only even number) unless that feature is the skill.
+- [ ] **Pictures clear of the boundary.** A shape keyed "not a right angle", "not parallel" or "outside" is at least 10° (or a visible margin) away from the boundary; right angles and parallels are exact on the grid; nothing straddles a line it is keyed against. Shapes that look regular but aren't appear only when that is the question.
+- [ ] **Checked by machine.** Write the option's rightness as an expression and confirm, over 300 items per band, that exactly one option (or exactly the answer set) satisfies it. Put it in the template's `isRight` key (round 9, §14): `content:check` then confirms that exactly the answer satisfies it in every sampled item (review lint `answer-set`).
+
+### Grading matches the question
+
+- Don't use `keepPunctuation` or exact-block grading (`answer: "blocks"`) unless the form is the skill and the prompt says so. A full stop never fails a maths answer. "Make 249 with only 1 hundred" grades the value and the hundreds, not one exact set of blocks.
+- Where real answers or school conventions differ, accept every defensible answer: estimates, sensible units (a bee in mm or cm), curved edges and vertices, hyphens in number words (a missing hyphen is right, with a note at most), a circle's sides.
+- When a picture or words fix one number sentence (crossed-out pictures, "write these words with − and ="), add a form check with `notSameAs` listing the inverse sentence (`"{a} - {a - b} = {b}"` for "{a} take away {b}"), even if the prompt names no form.
+- If a second reading of the picture is wrong for this prompt (columns when the prompt says "add the rows", the swapped repeated addition), give it a rule so the child hears why, rather than a plain "try again".
+
+### Idioms
+
+- Distinct digits so face-value and swap errors are visible: `"where": ["tens(n) != ones(n)", "ones(n) != 0"]`.
+- A deliberate mix of cases: `"kind": { "choose": ["tens", "tens", "ones", "same"] }` then build `b` from `kind`.
+- Options from values: `"options": "{[a, b, a + b]}"` (duplicates are removed; make sure ≥ 2 remain).
+- Word problems: pick from the cast with `at(CAST, who)`. **Cast** (rotate; mixed heritage and gender): Amara, Kwame, Mei, Jun, Oliwia, Tomasz, Siobhan, Ciaran, Priya, Arjun, Zainab, Yusuf, Chloe, Harry, Ruby, Alfie, Isla, Noah, Grace, Kofi, Ana, Mateo, Ffion, Rhys. After the first mention use a pronoun or "they"; no more than 2 uses of a name per passage; no fixed roles. No brands.
+- **Edge cases in text.** Use `plural(n, 'ten')` or a branch for every counted noun, and branch on 0 ("no ones"), 1, exactly ten and a value sitting on a labelled mark. Read the generated prompt, say, explain and answerText at the smallest and largest numbers of each band. Never: "1 tens", "1 jumps", "0 tens", "and 0 more", a raw `{0}`, a lower-case sentence start, or an explain describing a step that didn't happen ("then the £1 coins" when there are none). Also "a" before a vowel ("half of a arrow"), double spaces, and slot joins that break grammar ("We school ends…"). Read the text yourself until a generated-text lint covers plurals after 1, "0 tens", lower-case starts and sentence length per key stage (lint pending).
+- Facts tables: keep coin/unit facts in parallel lists (`"SIDES": "[3, 4, 5]"`, `at(SIDES, i)`) so every answer is computed, never typed per item. **For library shapes use `shapeFact(name, key)`** (round 4) instead of typing a table: keys `sides`, `curvedSides`, `vertices`, `rightAngles`, `parallelPairs`, `faces`, `curvedFaces`, `edges`, `curvedEdges`. These facts are tested against the drawings (`tests/shapes.test.ts`), so the picture and the answer can't disagree. House conventions: a circle has 0 straight sides, 1 curved side, 0 vertices; a cone has 2 faces (1 curved), 1 curved edge, 1 vertex (the apex); a cylinder 3 faces, 2 curved edges, 0 vertices. Where schools differ (a circle "has 1 side"), accept both answers.
+- **More house conventions.** A semicircle has 1 straight side, 1 curved side and 2 vertices; at Y1, where a corner is "where 2 straight sides meet", don't ask a semicircle's corners. Inclusive names: a square is a rectangle and a cube is a cuboid. Never define a rectangle as "2 long and 2 short sides", never offer the wider name as a wrong option, and teach the link where the statutory text says "including". A definition a pack gives in its episode binds every item in that pack.
+- **Realistic measures.** Masses, capacities and lengths in stories are plausible for the object: a suitcase in kg, an apple in g, a pencil in cm, a bee in mm. Keep a per-object range in parallel lists (`OBJ`, `UNIT`, `LO`, `HI`) and draw every story from it, so a 272 g suitcase can't appear.
+- **Number lines and grids.** `number_line` labels count from `min`, so align `min` with `labelEvery` (0, 5, 10, not 7, 12, 17). Don't ask "about where" on a line with a tick for every whole number: that is counting, not estimating: use an unmarked line (`unmarked: true`, §14). Before coordinates are taught (Y4), `plot-point` needs `readout: false` (no "(x, y)" text, §14).
+- Right option at a random position when options can't be shuffled (per-slot option visuals; `shape-pick` is never shuffled): a `pos` var and `insertAt(...)`.
+- Diagram parts of varying number: build the `elements` list with `map(...)` and object literals, or concatenate lists with `+`.
+- Multi-select answers from conditionals: `unique([...])`.
+
+---
+
+## 5. Widgets and answers
+
+The answer shape is what the widget submits. The default check comes from the widget; override with `check` only when needed.
+
+| Widget | Key params | Answer |
+|---|---|---|
+| `number-entry` | `show`, `unit?`, `maxDigits?`, `allowNegative?`, `allowDecimal?` | number |
+| `single-choice` | `show`, `options[]` (`{label, value, visual?}` or plain values) | option value (string) |
+| `multi-choice` | `show`, `options[]` | list of option values |
+| `true-false` | `show`, `statement?` | `"true"` / `"false"` |
+| `text-entry` | `show`, `placeholder?` | string (case/space/hyphen-insensitive; `check.accept` for alternatives) |
+| `fill-blanks` | `show`, `text` with `{0}…{n}`, `blanks[{input}]`, `anyOrder?` | list, one per blank; `check: {kind:"blanks", blanks:[…]}` for mixed. **`anyOrder`** (round 5): groups of blanks whose values may come in either order, e.g. `"anyOrder": [[0, 1]]` for `{0} + {1} = 10` or `n − {0} = {1}`; `true` = all blanks. Same option on a `list` check: `{"kind": "list", "anyOrder": [[1, 2]]}` |
+| `drag-order` | `show`, `items[]`, `ends?` | list of item values in order |
+| `drag-sort` | `show`, `items[]`, `buckets[]` | `[[item, bucket], …]` |
+| `match-pairs` | `show`, `left[]`, `right[]` | `[[left, right], …]` |
+| `number-line-place` | `show`, `min, max, step?, labelEvery?`; round 8: `denominator?`, `mixed?`, `readout?` (§13) | number; with `denominator` a fraction `{n, d}` |
+| `number-line-read` | `line{min,max,step?,labelEvery?,arrow,marks?}` + respond* | number or option |
+| `base-10-build` | `target`, `hundreds?`; round 5: `start?` (blocks already on the mat: a number, or `{hundreds?, tens, ones}` e.g. `{tens: 3, ones: 12}`), `exchange?` (show "1 ten → 10 ones" / "10 ones → 1 ten" buttons, and the same for hundreds; default on when `start` is set), `only?` (`"remove"`: blocks can only be taken away — subtraction, needs `start`; `"add"`: only added), `answer?` (`"value"`, default, or `"blocks"`) | number = target; with `answer: "blocks"` the exact blocks left `{tens, ones}` (+ `hundreds`), graded `tens_ones`, so 63 must be 6 tens 3 ones, not 5 tens 13 ones. Act out exchange: 42 − 17 = `{"type": "base-10-build", "start": 42, "only": "remove", "target": 25}`; regroup in addition: `{"start": 38, "only": "add", "target": 63, "answer": "blocks"}` with answer `tensOnes(63)` |
+| `bundle-tens` / `tens-ones` | `count, ask` / `show` | `{tens, ones}` |
+| `clock-read` | `time{h,m}`, `options?`, clock face* | `time(h, m)` or option |
+| `clock-set` | `step?` (default 5), `start?`, clock face* | `time(h, m)` (12-hour unless `hour24`) |
+| `coin-select` | `coins[]` (pence), `unlimited?`, `showTotal?`, `fewest?` | pence total (number) |
+| `money-entry` | `unit?: "£" \| "p" \| "£p"` (`"£p"`: £ and p boxes, round 8) | pence (number; 345 = £3.45) |
+| `shade-fraction` | `shape?`, `parts`, `rows?`, `preset?`, `exact?` | `frac(n, d)` (by value unless `exact`) |
+| `chart-read` | `chart` (a chart Visual) + respond* | number or option |
+| `measure-read` | `instrument` (ruler/scale/jug/thermometer Visual) + respond* | number or option |
+| `table-fill` | `rows` with `null` blanks, `header?`, `input?` | list, one per blank, row by row |
+| `shape-pick` | `shapes[{value,label?,visual}]`, `multiple?` | value, or list if `multiple` |
+| `array-build` | `maxRows?, maxCols?, orientation?` | `dims(rows, cols)` |
+| `bar-model` | `bars[]` with `null` blanks | list, one per blank |
+| `tally` | `rows[{label,start?}]` | count, or list per row |
+| `chart-build` | `chart: bar\|pictogram\|block\|dot`, `categories`, `max`, `step?`, `key?` | list, one number per category |
+| `plot-point` | `grid`, `count?` | `pt(x, y)` or list |
+| `equation-entry` | `keys?` | number sentence text, e.g. `"7 + 3 = 10"`. **If the prompt names a form (subtraction, take away, division, times, turnaround, "the other"), a `check` with `operation` (and `notSameAs` the given fact, `sameOrder` for turnarounds) is required**; where any true sentence really is fine, mark `anyTrueSentence: true`. By default **any true sentence using the same numbers** passes (`3 + 7 = 10`, `10 = 7 + 3`, `10 - 7 = 3`). To grade a form, add `check: {"kind": "equation", …}` with `operation` (`"+"`, `"-"`, `"×"`, `"÷"`: "write the subtraction", "uses × not +"), `sameOperation: true`, `sameOrder: true` (each side reads exactly like the expected one; sides may swap: "write the turnaround" with expected `"4 + 3 = 7"`), and `notSameAs: ["3 + 4 = 7"]` (true sentences that don't count, e.g. the one given). `"1/2 of 6 = 3"` and `½` parse. |
+| `audio-choice` | `say`, `options?` + respond* | option or typed |
+| `place-objects` | `zones[]`, `pool?` | count, or list per zone |
+
+*respond = `options` (tap one) or `input: "text"` or a number pad (`unit`, `allowDecimal`…). *clock face = `style: analogue|digital|both`, `hour24?`, `numerals?`, `ticks?`.
+
+**Visuals** (`show`, `visual`, option `visual`): `none, blocks{tens,ones,hundreds?}, chart{tens,ones,hundreds?,digits?,highlight?}, part_whole{whole,parts}, equation{parts}` (null = the box)`, number{n}, words{text}, text{text}, number_line{min,max,step?,labelEvery?,marks?,arrow?}, ten_frame{filled,frames?}, objects{count,shape?,groups?}, array{rows,cols}, clock{h,m,…}, coins{coins[],total?}, fraction{shape?,parts,shaded}, fraction_wall{rows,shaded?}, bar_model{bars}, ruler|scale|jug|thermometer{max,min?,major?,minor?,value?,unit?}, bar_chart|pictogram{key}|tally_chart|block_diagram{categories,values}, table{header?,rows}, venn{sets,regions}, carroll, grid, shape{shape,rotate?,label?}, passage{text}, diagram{w,h,elements}, picture{src,alt}, row{items[]}`. Full schema: `src/core/content/visual-schema.ts`.
+
+**Early years (R–Y1):** picture options without letters, spoken options and cards (`say`), `touch-count`, and the `pictures`, `picture_scene`, `balance`, `fingers` and `flash` visuals. See §12.
+
+**KS2 (Y3–Y6):** `written-method` (column add/sub, short/long multiplication, short/long division, graded per digit), the `written` visual and `Written` scene, fraction number lines (`denominator`, `mixed`), `money-entry` `unit: "£p"`, coin totals as "£1 and 50p", your-turn `blocks`, and shape `symmetryLines`. See §13.
+
+**Secondary (Y7+):** `exact-entry`, `algebra-entry` modes (`solutions`, `inequality`) and forms, and the `figure`, `tree`, `box_plot` and `histogram` visuals; also grid curves and number-line intervals. See §11.
+
+Interactions to prefer when the KP lists one that doesn't exist yet: say so in your report and use the nearest built one (e.g. `equation-entry` → `fill-blanks` with number blanks).
+
+---
+
+## 6. Misconceptions
+
+Two parts: **rules** on items (detect) and **entries** in `misconceptions[]` (explain).
+
+Rule: `{ "id", "when": "<expression over vars and response>", "example": "<expression for a wrong answer this rule must catch>" }` (or `"equals"` for a fixed value). The checker generates items and demands every rule fires on its `example`; a rule without an example is a warning, and `content:check` fails on warnings.
+
+- **Rules are checked in order; the first match wins.** Put the most specific first.
+- **Conditional rules: make the example conditional too.** When the rule doesn't apply to these numbers, let the example return the right answer (right examples are skipped): `"example": "ones(min(a,b)) > ones(max(a,b)) ? min(a,b) : max(a,b)"`. This keeps the check free of "misses its example sometimes" warnings.
+- A rule must never match the right answer. Guard with `a != b` etc.
+- If an *earlier* rule catches a rule's example for some numbers, you get "misses its example sometimes": make the example fall back to the right answer in that overlap.
+- **Rare cases are fine now (round 3).** Start-up validation is structural only (schemas, generators, params, scenes, widget specs); it no longer samples, so it can't drop a pack that `content:check` passed. `content:check` keeps generating items (up to 4,000 more per spec) until each rule has met a case where its example is wrong, so a rule for a 1-in-80 case passes. It still fails if the example is never recognised.
+- `npm run content:check` tests each rule with its own `example` only, so rules on any answer shape (sentences, points, pairs, coin lists) work there. **The research checker (`tools/`, `sweep.sh`) is stricter and can only test rules on answers it can perturb:** numbers (±300, ×/÷ 2, 10, 100, reversed digits), option and true-false values, ordered lists (reverse, adjacent swaps, ±1/2/10 per entry), times, fractions, text (upper case, hyphen→space, +s). It can't make wrong `equation-entry` sentences, points, arrays, drag-sort/match pairs or coin lists. Put rules for those errors on a number or choice item; leave rules off the others (they would warn "never fired").
+- Only write rules for *predictable* errors with a cause a teacher would name. Random wrong answers get the generic near-miss / try-again lines.
+- **Rules vs slips (hard rule).** A named rule must not be satisfiable by answer ± 1, by an operand, by the starting or shown number, or by a value copied from the screen, unless that *is* the misconception (then `overlapOk: true`). Add guards (`a != 9`, `b != 2 * ones(a)`) or drop the rule. `off_by_one` means the fencepost only: one direction, and only where there is a start to count. Plain slips get no rule; the engine's near-miss line handles them. On 2-option and true-false items, at most one rule. If a method's adjustment is always 1 (round to 99, then adjust), its rule always equals answer ± 1: vary the adjustment (+ 98, + 99) so the rule tells a slip from the error.
+- **One meaning per id.** Shared ids keep the library meaning (`misconceptions.md`): `equal_means_answer` is only "reads = as 'the answer comes next'"; use `chose_equal` for choosing = (or "same") between unequal amounts. A pack-level entry's reaction and hint must fit every item that raises it ("jumps" makes no sense on an array; "look at the sign" none on a story); otherwise use an item-specific id. Write the description with an example from *this* pack, never pasted from another.
+- **Feedback names only what every item has.** A pack-level reaction or hint names no specific number, digit, coin, clock hand or picture part unless every item that raises it shows that thing ("the 2 in 20" also plays on 50p items; "the short hand" on a digital clock). Otherwise use an item-specific id, or build the words from the item's vars. No hard-coded example hint ("Sixteen is 1 ten and 6 ones") on a templated item. `overlapOk` takes a one-line reason, like `band3Trap`.
+- **Register episode-only `diagnose` keys too**, so reports can group them, and check the meaning against any registered id with the same name.
+
+Entry: `{ "id", "description", "reaction", "hint" }`.
+
+| Field | Who reads it | Style |
+|---|---|---|
+| `id` | code, reports | snake_case, names the error, not the fix: `ones_first`, `face_value`, `sign_reversed` |
+| `description` | parents, reviewers | adult, precise, with an example: "Compares the ones digits first (thinks 59 > 61 because 9 > 1)" |
+| `reaction` | the child, straight after the error | 1–2 short sentences: name what happened kindly, then the right answer with `{answer}` |
+| `hint` | the child, on the second try | a question or a nudge that points at the step, **never the answer** |
+
+Shared ids: reuse these exact ids and meanings across packs so reports can group them. **`research/content/misconceptions.md` is the registry** (round 5): every id a pack uses must be listed there, once, with one meaning, or `content:check` fails (`misconception-id` lint). Check it before inventing an id; reuse an id only when the meaning matches (not its mirror image: `added_ones_to_tens` 43 + 5 → 93 and `added_tens_to_ones` 34 + 20 → 36 are different ids). Year coordinators add new ids under their `## <YEAR>` section as `| \`id\` | meaning |` rows.
+
+Three ids are narrower than their registry rows say (registry update pending; follow these meanings now):
+- `off_by_one` is only the one-way fencepost: counted the start when counting on. Not for counting a picture, a ten-frame total or a recalled fact.
+- `swap_tens_ones` with a "the ones are said first" reaction is only for 13–19 (twelve isn't said ones-first).
+- `more_less_swapped` and `greater_less_swapped` are one error under two ids; a merge is pending. Don't mint a third.
+
+`sign_reversed` · `equal_means_answer` · `ones_first` · `face_value` · `swap_tens_ones` · `picked_smaller` / `picked_greater` · `reversed` (order from the wrong end) · `subtracted` (did the other operation) / `added` · `off_by_one` (counted the start, fencepost) · `no_regroup` (didn't carry/exchange) · `smaller_from_larger` (subtracted the smaller digit from the larger in each column) · `added_ones_to_tens` (43 + 5 → 93) / `added_tens_to_ones` (34 + 20 → 36) · `counted_items_not_groups` · `unequal_parts` (fraction with unequal parts) · `denominator_as_count` · `hour_minute_swap` · `hour_hand_ignores_minutes` · `counted_coins_not_value` · `start_not_zero` (ruler/scale) · `scale_by_ones` (reads intervals as 1) · `key_ignored` (pictogram) · `commutes_subtraction` / `commutes_division` · `vertices_edges_confused` · `orientation_matters` (rotated shape "isn't" a square) · `wrong_step` (sequence).
+
+---
+
+## 6a. Lints in `npm run content:check` (rounds 4–5)
+
+A filtered run (`npm run content:check -- -t MA.Y3.GS.3`) still fails if **any** pack in the tree is rejected or isn't valid JSON, and names the file — fix it, or ask whoever is writing it, before trusting a green batch.
+
+`npm run content:check` runs these lints on top of validation, and fails on any of them like other warnings. Get a summary for a batch with `npm run content:check -- --lint-report research/content/lint-report.md`. Each finding names the pack, the item and an example.
+
+| Lint | Flags | Fix | Opt-out (only when it's right) |
+|---|---|---|---|
+| `form-check` | an `equation-entry` item or your-turn with no `check` | `check: {"kind": "equation", "operation": "-"}` for "write the take away / division / times sentence"; `"sameOrder": true` + `"notSameAs": ["<the given fact>"]` for turnarounds and "the other fact" | `"anyTrueSentence": true` on the template params (or the your-turn), when any true sentence with those numbers really is right |
+| `rule-overlap` | a misconception rule whose `example` equals the answer ± 1, or a number shown in the question (prompt, voice, picture, count), for some sampled numbers. Not "shown" (round 5): layout and drawing settings — `min`, `max`, `step`, `labelEvery`, `frames`, sizes, diagram coordinates (only a diagram's `text` counts), colours, file paths, and the coin set of `coin-select` | guard the rule's `when` so that case can't happen (`a != 9`, `b != 2 * ones(a)`), or drop the rule (plain slips get the engine's near-miss line) | `"overlapOk": true` on the rule, when the overlap *is* the misconception (e.g. "picked the number in the question") |
+| `plus-minus-one` | a named rule that fires on both answer + 1 and answer − 1 | make it one-directional (`off_by_one` = the fencepost: one direction, only where there is a start to count) or remove it | `"overlapOk": true` |
+| `band3-easy` | a spec without a fixed `band` whose band 3 gives exactly the same items as band 2, or isn't measurably harder on any part of the difficulty measure (below) | a `bands.3` override that forces the trap case (crossing ten, zero, same tens, reversed question), or a fixed `"band"` on the spec | `"band3Trap": "<what is harder, in a few words>"` on the template params, only for a real trap the measure can't see (e.g. "sixteen / sixty sound alike", "unequal parts drawn", "which blank is missing"). Put the reason in the string; reviewers read it. It never silences "exactly the same items" |
+| `misconception-id` (round 5) | a pack misconception id that isn't in `research/content/misconceptions.md` | reuse a registered id with the same meaning, or (coordinators) add one under the year's section | none |
+| `blocked-phrase` | any text field (incl. `meta.schoolStep`, `sources`) containing a line of `research/content/blocked-phrases.txt` (publisher small-step titles) | write it in our own words | none; add titles to the list as reviews find them |
+
+**Difficulty measure** (`difficultyParts()` in `src/core/content/lint.ts`, 40 items per band from the same seed). Parts:
+- **size**: log10(1 + the largest number in the question or answer)
+- **carrying**: + 1 if the first `a + b` / `a − b` crosses a ten — written in the question, or (round 5) implied: the answer is the sum or difference of the first two numbers shown (a story, a number-line jump); + 0.5 for a product ≥ 20
+- **steps**: + 0.5 per extra operation sign beyond the first; + 0.25 per extra coin in a fewest-coins answer
+- **closeness**: + 1/(1 + gap) for numeric options; + 0.5 × similarity of the closest wrong text option ("twelve"/"twenty")
+- **zero**: + 0.5 if a shown number or the answer (2+ digits) has a 0 digit
+- **fraction**: + 0.5 for a non-unit fraction (3/4) in the question or answer
+- **swap**: + 0.5 if a two-digit answer has ones > tens (reading items only)
+- **words**: + 0.5 for a reading trap in the prompt or statement: not, isn't, fewer, less, least, smallest, shortest, lightest, lowest, before, odd one out, false
+- **unknown**: + 0.5 when the unknown in a number sentence isn't last (`? + 4 = 9`, `{0} − 3 = 5`)
+- **options**: + 0.25 × log2(number of options or cards)
+- **pictures**: + 0.5 for a turned, flipped or irregular shape; + 0.5 when all option pictures are the same kind; + 0.5 for a pictogram with part symbols
+- **backwards**: + 0.5 when the prompt or voice line lists 3+ numbers going down (counting back)
+
+**Opt-out reasons (round 8).** `overlapOk` and `anyTrueSentence` take a reason string instead of `true`: `"overlapOk": "picking the shown number is the misconception"`. A reason is the canonical form for new packs; `true` and `meta.optOutReasons` still work, so nothing has to change. An empty string or a number is rejected.
+
+**Review lints (round 9).** Six more checks — `answer-set`, `band3-trap`, `band3-unchecked`, `early-unspoken`, `yes-no`, `near-right-angle` — appear in the lint report but don't fail `content:check`; `content:check -- --strict-review` fails on them (use it on new batches). See §14.
+
+Band 3 passes when its mean total, **or the mean of any one part**, is at least 0.05 above band 2's (round 5: a band 3 that forces one trap with smaller numbers is harder on that part). In the 175 existing packs, 121 of the 269 specs that carry `band3Trap` now pass without it; the rest are traps only a person can see — keep their reason strings.
+
+---
+
+## 7. Language, voice, accessibility
+
+**Pip's voice.** Curious, warm, a bit muddled on purpose. Short sentences (≤ 15 words in KS1). Present tense. Says "we" when working together. Pip makes the mistake, never the child ("I think… how many sides?"). Pip speaks in the first person throughout: never "Pip thinks…" in his own lines, and never the child's line ("Yes! I stopped after step one" sounds as if the child stopped). A correct-answer reaction is about what the child did, not Pip owning his mistake. British English (maths, colour, centimetre, "take away", "pence"). No idioms that need explaining. No sarcasm.
+
+Contingent, never generic: "Yes! 6 tens is sixty" — not "Great job!". Praise the method ("you checked the tens first") over the child ("you're clever"). Wrong answers: no "wrong", "oops, no!", or red-pen tone; say what happened and what to look at.
+
+Never: timers, speed words, comparisons with other children, rewards for speed, scary or sad stories, food-shaming, brands, real people, religion or holidays as the only context, gendered roles ("mums cook").
+
+**Language by key stage** (sentence length for spoken lines; on-screen prompts are shorter):
+
+| Stage | Years | Sentences | Vocabulary | Reading load |
+|---|---|---|---|---|
+| EYFS | R | ≤ 8 words | everyday words; one maths word per pack | none on screen except numbers; all spoken |
+| KS1 | Y1–Y2 | ≤ 12–15 words | statutory terms (greater than, less than, equal to, digit, tens, ones, total, difference, multiply, share, half, quarter, centimetre…) introduced with a picture | prompts ≤ 12 words; numbers in digits; everything also spoken |
+| Lower KS2 | Y3–Y4 | ≤ 18 words | full NC term list for the year; "because" explanations | short prompts; word problems ≤ 2 sentences |
+| Upper KS2 | Y5–Y6 | ≤ 20 words | formal terms (factor, multiple, equivalent, ratio); reasoning prompts ("explain why") | word problems ≤ 3 sentences |
+| KS3 | Y7–Y9 | normal | precise notation; define then use | multi-step allowed |
+| KS4–5 | Y10–Y13 | normal, exam register | exam command words (show that, hence, justify) | as exams, but no copied exam text |
+
+The caps apply to generated `say`, `explain` and `answerText` too: read them at each band's largest numbers, and split a multi-step explain into two sentences. A spoken number list ("Touch each one once: 1, 2, 3, 4, 5.") doesn't count towards the cap. (lint pending)
+
+**Vocabulary.** From Y3, use the statutory term once with a child gloss ("the denominator, the bottom number"), then the term; don't teach only the nickname ("top/bottom number"). Keep the same words and the same misconception ids as the years either side (clock hands, "exchange", "flat face").
+
+**KS2 (Y4–Y6) language and representation.**
+- **Reading level, ages 8–11.** Write on-screen text a Y4 child who reads below age level can still read alone: common words, one idea per sentence, active voice, no idioms, the caps in the table above. Everything is still spoken. Reasoning prompts ("Explain why", "Which is the odd one out?") give options or a sentence frame to complete, not a blank box.
+- **Written methods alongside representations.** When a KP uses a written method, show it next to a picture that explains it (base-10 or place-value counters for columns, an area model for long multiplication, counters for short division), then fade the picture across the bands: picture in band 1, layout only by band 3. Talk in place value ("3 tens add 5 tens"), never "carry the 1"; say "exchange".
+- **Fractions, decimals, percentages.** On screen, fractions as n/d or the `fraction` visual; spoken "three quarters", "five eighths", "two and a quarter". Decimals always have a leading zero (0.5, never .5), and the digits after the point are read one by one ("three point one four", never "three point fourteen"). Write "per cent" in words in text and speech; "%" only on screen beside a number. Accept equivalent fractions unless the question asks for simplest form. Show equivalences on one picture (a bar or line marked as fractions, decimals and percentages together). Which notations each year may use comes from its range card.
+- **Negative numbers.** "−3" on screen, spoken "negative three", in the contexts the year's card allows (temperature, counting back through zero).
+- **UK units and money.** Metric units (mm, cm, m, km; g, kg; ml, l; °C), symbols on screen with a space ("5 kg"), spoken in full; spell "metre", "litre", "gram". Imperial units only where the statutory text names them, as rough equivalents, never as the working unit. Conversions give mixed units ("1 kg 200 g") as well as single units (1200 g). Money: pence alone under £1 ("45p"); £.p decimals from the year the card allows ("£3.45", spoken "three pounds forty-five"); never "£3.45p" or "0.45p"; UK coins and notes only; prices plausible for the item. Dates as "3 March"; 24-hour times as "14:05".
+- **Large numbers.** One digit-grouping style for 5+ digit numbers on screen (set on the range card: "12 450" or "12,450"); the child types answers without separators.
+
+**Accessibility.**
+- Every prompt is spoken (`say`), every visual has meaning in words somewhere (prompt, caption or explain). Never put the only copy of a number inside a picture, except when reading the picture *is* the skill (clocks, coins, scales, charts): then say the answer in `explain` and `answerText`.
+- Don't rely on colour alone: "the shaded part", not "the blue part", and not "the bottom row, green" in a reaction. Highlights are extras.
+- **Pre-readers (R–Y1, and any Y2 pack aimed at weak readers): hard rules** (lint pending; tools in §12):
+  - every word or phrase option, card and bucket has `say` (or `readOptions: true`), or is a picture with `alt`, in items **and** episode your-turns, unless reading that word is the skill (number-word spelling);
+  - once options speak, the item `say` doesn't list them; never list them in a different order from the tiles;
+  - no letter labels (A/B/C) on options; drawn A/B inside a diagram only if Pip says the letter and no option depends on reading it ("the first / the second" is better);
+  - every number shown in a sequence is spoken;
+  - colour cues use `pictures` with `colour` + `named`, never plain diagram fills;
+  - `clock-read` and every respond widget with options take `readOptions: true` (round 9), like single-choice.
+  - Checked by the review lint `early-unspoken` (§14).
+- ≤ 4 options for single-choice in KS1 (≤ 5 later). Fixed sensible order for signs and words.
+- Drag widgets also work tap-then-tap; don't write "drag" in prompts — "Put… in order", "Sort…".
+- One question per screen. No double negatives. No trick wording.
+- Plain shapes for objects (`dot`, theme shape); pictures are decorative only.
+- Fluency KPs still have no timer; "quickly" is banned.
+
+**Maths language: rules that later stop being true** are banned: "you can't take a bigger number from a smaller one", "there's no room before 0", "the big number goes first", "multiplying makes bigger", "teen numbers start with 1". Say what is true now: "swapping a take away changes the answer".
+
+**England conventions.**
+- Time: o'clock, half past, quarter past, quarter to, "five/ten/twenty/twenty-five past", and after half past "twenty-five/twenty/ten/five to seven". Never "35 minutes past 6". In templates (until a time-words function is in FUNCS):
+  `"h12": "h % 12 == 0 ? 12 : h % 12"`, `"nh": "h12 % 12 + 1"`,
+  `"tw": "m == 0 ? words(h12) + \" o'clock\" : (m <= 30 ? at(['five', 'ten', 'quarter', 'twenty', 'twenty-five', 'half'], m / 5 - 1) + ' past ' + words(h12) : at(['five', 'ten', 'quarter', 'twenty', 'twenty-five'], (60 - m) / 5 - 1) + ' to ' + words(nh))"` (see `MA.Y2.M.7.k3`).
+- "anti-clockwise" with the hyphen. "exchange" or "make a new ten" in child text, never "regroup", "borrow" or "carry".
+- Units spoken in full ("2 litres", "60 millilitres"); symbols only on screen.
+- `{setting}` already carries its article: "at {setting}", never "the {setting}".
+- True-false: put the statement in `say`; answerText as a sentence ("That's true: 10 − 3 is 7"), and reactions end "{answer}." not "It's {answer}." when answerText is a sentence.
+- "−" (U+2212) in on-screen subtraction; ASCII `-` in expressions and `equation-entry` answers.
+
+---
+
+## 8. Review checklist
+
+Before you mark a pack done (author) and before you flip `reviewed` (person):
+
+**Maths**
+- [ ] Teaches exactly the KP description; nothing beyond its band or year (check `prerequisites`).
+- [ ] Every number, answer, reaction and explain is right (recompute the episode by hand).
+- [ ] Concrete → pictorial → abstract in the episode; the reteach uses a different representation.
+- [ ] Items cover ≥ 2 representations, ideally the KP's own; at least one item is not multiple choice when the KP allows it.
+- [ ] Each band generates sensible numbers (no 0-only, no trivial `a + 0` unless that's the point, no impossible items).
+- [ ] Inside the year range card (§1), unless the KP is an extension.
+- [ ] Band 3 forces the trap case; the answer histogram is balanced (no value > 50%, true-false 40–60%, no fixed position).
+- [ ] Explain and answerText read right at 0, 1 and 10 (and the band's extremes).
+- [ ] The picture matches the facts: properties stated (right angles, equal sides, edges) are those of the drawn shape (use `shapeFact()`, check `?storyboard=`). A shape keyed "not a right angle" or "not parallel" is at least 10° away; nothing straddles a boundary it is keyed against.
+- [ ] Answer-set integrity (§4) on every choice spec: exactly one right option, no collapsing options, realistic distractors, checked over 300 items per band.
+- [ ] Each `band3Trap` read against 10 band-3 items: the trap in at least half, its rule kept, not easier than band 1.
+- [ ] Grading matches the question (§4): no punctuation or exact-form grading unless that is the skill; every defensible answer accepted; the inverse sentence rejected where a picture fixes one.
+- [ ] Measures are plausible for the object; mixed units where the year expects them.
+
+**Feedback**
+- [ ] Pip's planted mistake is the KP's most common misconception, and the child fixes it in a your-turn.
+- [ ] Every rule has an `example`; the checker is clean (0 problems, 0 warnings).
+- [ ] Reactions explain why with the actual numbers; hints don't give the answer.
+- [ ] `answerText` is natural speech; the true-false statement is spoken.
+- [ ] Every `equation-entry` that implies a form has a form check.
+- [ ] No named rule matches answer ± 1, an operand or a shown number (unless `overlapOk` and that is the error).
+- [ ] No pack-level reaction or hint names a digit, coin, hand or picture part that some item raising it doesn't have.
+- [ ] Pip's planted-mistake line ends with the question the widget answers; Pip speaks in the first person; every episode `diagnose` can be entered.
+
+**Child**
+- [ ] Language fits the key stage (§7); no timers or speed words; British English.
+- [ ] Theme only in the hook (`{items}`, `{setting}`); your-turn screens show only the maths.
+- [ ] Works with sound off (prompts on screen) and with colour off.
+- [ ] R–Y1: every word option, card and bucket is spoken (items and episode); no letter labels; sequences spoken; no colour-only cue (§7).
+- [ ] Neither the picture nor the beat before a your-turn gives the answer away; the answer isn't predictable from its position in the voice line.
+- [ ] `?storyboard=` checked for overflowing labels in tables, strips and shape tiles, not only captions.
+
+**Provenance**
+- [ ] All wording original; `sources` list only the KP and statutory text, never a publisher (not even "structure only"); `reviewed: false`.
+- [ ] `meta.schoolStep` and `meta.title` are our own words: never a scheme's small-step title (see `blocked-phrases.txt`) or any other published resource's title. Reword any exact match, even a generic one. Prompts and child text don't reuse those titles either.
+- [ ] Patterned on another year's pack? Use it for structure and vocabulary, not text: your own title, intro and prompts, at most 3 strings identical to it, and band 3 inside your own year's range.
+- [ ] Spot-check: search one distinctive phrase per pack; if it hits a publisher page, reword.
+
+---
+
+## 9. Skeleton and filled example
+
+Skeleton (copy, fill, delete what you don't need):
+
+```json
+{
+  "unit": "MA.Y2.X.n.kn",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), YYYY-MM-DD",
+  "sources": ["NC Y2 maths statutory text (OGL): …", "KP description MA.Y2.X.n.kn"],
+  "meta": { "title": "…" },
+  "intro": "Today: …",
+  "win": "You can … now, {name}!",
+  "parentTip": "…",
+  "episode": { "id": "xn-kn-main", "title": "…", "beats": [] },
+  "reteach": { "id": "xn-kn-reteach", "title": "…", "beats": [] },
+  "items": [],
+  "misconceptions": []
+}
+```
+
+Filled example: `src/content/packs/MA/Y2/MA.Y2.NPV.4.k3.json` ("Compare two-digit numbers with <, > and ="), version 0.2.0 after the round 1 review. What to notice:
+
+- **Episode**: concrete first (`BundleTens`: 52 and 48 of the child's items) → the same numbers on the chart, where the one with *more ones* is smaller → rule "tens first" → same-tens case → **Pip's mistake** "9 is bigger than 1, so 61 < 59" (your-turn, `diagnose` `<` → `ones_first`) → a clean your-turn where the ones decide.
+- **Reteach** switches the kind of picture (base-10 blocks side by side).
+- **Item 1 (symbols) builds every case directly from `kind`**, with no rejecting `where`, so the weights are real ("=" is 17–25%, not 36%): `tidy` (tens and ones agree), `trap` (more tens but fewer ones), `ones` (same tens), `same`, and in band 3 `swap` (digit swaps such as 47/74). `bands.1` drops the trap, `bands.3` forces swaps, same-tens and traps.
+- **Rules**, most specific first, each guarded and with a conditional `example`: `ones_first` (only when the ones disagree with the tens), `sign_reversed`, `chose_equal` (= between unequal numbers; not `equal_means_answer`). `answerText` says the whole sentence.
+- **Item 2 (place-value chart)**: two charts side by side, "which is greater?", options from values.
+
+Excerpt (item 1 vars; read the file for the rest):
+
+```json
+"vars": {
+  "kind": { "choose": ["tidy", "trap", "ones", "same"] }, "flip": { "int": [0, 1] },
+  "t1": { "int": [1, 9] }, "d1": { "int": [0, 7] }, "t2": "1 + (t1 + d1) % 9",
+  "o1": { "int": [0, 9] }, "e1": { "int": [0, 8] }, "o2": "(o1 + 1 + e1) % 10",
+  "lt": "min(t1, t2)", "ht": "max(t1, t2)", "lo": "min(o1, o2)", "hi": "max(o1, o2)",
+  "x": "kind == 'tidy' ? lt * 10 + lo : (kind == 'trap' ? lt * 10 + hi : (kind == 'swap' ? t1 * 10 + t2 : t1 * 10 + o1))",
+  "y": "kind == 'tidy' ? ht * 10 + hi : (kind == 'trap' ? ht * 10 + lo : (kind == 'swap' ? t2 * 10 + t1 : (kind == 'ones' ? t1 * 10 + o2 : t1 * 10 + o1)))",
+  "a": "flip == 1 ? y : x", "b": "flip == 1 ? x : y"
+},
+"bands": { "1": { "kind": { "choose": ["tidy", "tidy", "ones", "same"] } },
+           "3": { "kind": { "choose": ["swap", "swap", "ones", "ones", "trap", "same"] } } }
+```
+
+---
+
+## 10. Format limits (work around, then report)
+
+- One `rep` per item spec; a pack needs ≥ 2 specs to pass the quiz rule.
+- Template answers are computed by expressions only; no loops. Sequences: build them from `range(a, b, step)`.
+- (Fixed in round 3: per-stage bands, `Show` draws every visual, `equation-entry` form constraints, object literals and list functions in expressions, picture cards, rare-case rules.)
+- (Fixed in round 5: `base-10-build` starting blocks and exchange, the `Regroup` scene, `timeWords()`, `fill-blanks` `anyOrder`, the misconception registry, strict `band`.)
+- Coverage for a batch: `npm run content:coverage -- --year Y3 --kps <file of KP ids>` lists the KPs with packs, the missing ones and extra files; it exits 1 if anything is missing or extra.
+- If the format can't express a KP's key idea, write the best sound pack you can and list the gap in your report. Never edit engine, widget or curriculum code from a content task.
+
+---
+
+## 11. Secondary maths (Y7–Y13): round 6 tools
+
+Everything here is additive: primary packs need none of it. Every tool has a live demo in the gallery, under "Secondary maths features". Open one with `?gallery&w=<key>`; the key is given in brackets below. Y7+ units get secondary styling automatically.
+
+### Typed algebra (`algebra-entry`, `equation-entry`)
+- **`vars` is enforced.** A letter outside `vars` (and `pi`, `e`, `constants`) is "can't read", not a silent product. So list every letter the answer may use.
+- **Function names:** `sqrt cbrt sin cos tan sec csc cosec cot asin acos atan arcsin arccos arctan ln log exp abs`.
+  - `log_2(x)` gives a base.
+  - `sin^2 x` means (sin x)².
+  - `sin^-1 x` is asin.
+  - `x⁻¹`, `∛` and `°` are accepted.
+- **`angle: "deg"`** makes trig work in degrees, with exact values at 30°/45° multiples. Use it on the widget, or on an `expression`/`equation` check.
+- **`constants: ["c"]`** handles "+ c": the answer must use the constant, and may differ from the expected answer by any constant. Demo: `algebra-constant`.
+- **`form: "completed-square"`** requires a(x + p)² + q. Demo: `algebra-completed-square`.
+- **`notSameAs: ["<the question's expression>"]`** stops "typing the question back" from passing, however it is spaced. Add it whenever the task is to simplify, factorise or rearrange.
+  - The answer itself must pass its own form check; `content:check` tests this.
+- **`mode: "solutions"`** takes answers like `x = 3 or x = −2`, `x = ±√5`, `3, −2` or `none`.
+  - The check is `roots`: set equality, with `tolerance?` and `angle?`.
+  - The answer is that text, or a list of numbers.
+  - Don't reveal how many solutions there are. Demo: `solutions-quadratic`.
+- **`mode: "inequality"`** takes answers like `x < 3`, `−2 ≤ x < 5`, `5 > x ≥ −2`, `x ≤ −1 or x > 4`, `x > 2 and x < 5`, `all` or `none`.
+  - The check is `inequality`: the same solution set, with ends open or closed.
+  - The answer is text in the same syntax. Demo: `inequality-number-line`.
+
+### Exact answers (`exact-entry`)
+`format` is one of `fraction | mixed | ratio | standard | surd`, plus `simplest?`, `mixed?: "required" | "either"`, `parts?` (ratio, 2–4), `names?`, `prefix?` and `unit?`.
+
+| format | answer | graded |
+|---|---|---|
+| fraction | `frac(n, d)` or `simplest(n, d)` | by value; `simplest: true` requires lowest terms |
+| mixed | `mixed(n, d)` → `{w, n, d}` | by value; the whole part must be taken out unless `mixed: "either"` |
+| ratio | a list `[a, b]`, or `ratio(a, b)` (simplest form) | in proportion; `simplest` requires integers with gcd 1 |
+| standard | `stdForm(x)` → `{a, e}` | 1 ≤ \|a\| < 10 and the same value |
+| surd | `surd(n)` → `{k, r}` | same value; `simplest` requires r to be squarefree |
+
+- Misconception `when` rules see `response.n`, `response.d`, `response.w`, `response.a`, `response.e`, `response.k` and `response.r`.
+- Demos: `exact-entry` (the main gallery), `exact-mixed`, `exact-ratio`, `exact-standard`, `exact-surd`, `tree-without-replacement`.
+
+### Template maths library (expressions)
+- **Number:**
+  - `sqrt cbrt root(x, n) isSquare isCube exp ln log(x, b) clean sign`
+  - `gcd hcf lcm isPrime primes(a, b) primeFactors primeFactorText factors factorial nCr nPr`
+- **Trig and geometry:**
+  - `sin cos tan asin acos atan atan2` are in degrees and exact. `rsin rcos rtan` are in radians; convert with `rad deg`.
+  - `hyp pi`
+  - `polar(r, deg, from?) dist mid gradient bearing bearingText rotate`
+- **Fractions and ratio:** `simplest toFrac fracAdd fracSub fracMul fracDiv fracValue fracText mixed mixedText ratio ratioText`
+- **Rounding and forms:** `sf dp truncate fixed stdForm stdText sup surd surdText`
+- **Statistics:** `mean median modes quartiles iqr spread variance sd sampleSd`. Quartiles are the medians of the two halves, with the median left out.
+
+Full list: `src/core/items/maths.ts`.
+
+### Figures from data (`{kind: "figure"}`)
+- Points are in maths units, with y up: `points: {A: [0, 0], B: "{pt(a, 0)}", C: "{polar(b, 60)}"}`.
+- Lists:
+  - `segments` with `label`, `ticks`, `arrows` (parallel), `dashed`, `extend` and `arrow`.
+  - `polygons` with `sides` labels and `ticks`.
+  - `circles` and `arcs`, using `r` or `through`; arcs take `sector`.
+  - `angles` with `label`, `right`, `reflex` and `arcs`.
+  - `labels`, `north` (bearings), `names`, `dots`, `label` (caption) and `alt`.
+- The renderer scales the figure and places the labels. Every name you use must exist in `points`.
+- Demos: `figure-triangle`, `figure-circle`, `figure-bearing`, `construction-proxy`.
+
+### Curves on a grid (`grid`)
+- `curves: [{fn: "x^2 - 3x + 2", domain?, dashed?, label?, tone?, angle?}]`. The `fn` is typed like `algebra-entry`, and the curve breaks at poles.
+- `asymptotes: [{x: 2}, {y: 0}]`.
+- `shade: [{fn, fn2?, from, to}]` shades under a curve or between two curves.
+- `strips: [{fn, from, to, n, rule}]` draws rectangles or trapezia for area estimates.
+- `circles`, and `arrow` on `lines` (vectors).
+- `fit: true` scales x and y separately. Use it with `yStep` and `yLabelEvery` for trig or steep curves.
+- **Sketch-select:** `single-choice` with grid option visuals generated by `map` from distractor functions. Set `shuffle: false` when the labels are A–D.
+- Demos: `plot-roots`, `plot-sketch-select`, `plot-trig-degrees`, `plot-reciprocal`, `plot-strips`.
+
+### Statistics and probability visuals
+- **`tree`:**
+  - `branches: [{label, p?, children?}]`, where `p: null` draws "?".
+  - `outcomes?` is one entry per leaf; `null` draws "?" and `""` leaves it blank.
+- **`box_plot`:** `rows: [{label?, min, q1, med, q3, max, outliers?}], min, max, step?, label?`.
+- **`histogram`:** `bins: [{from, to, f}]`. Heights are frequency density unless `density: false`.
+- **`number_line`** gains `intervals: [{from?, to?, closedFrom?, closedTo?}]`: ● for closed ends, ○ for open; a missing end runs off the line as an arrow.
+- Demos: `tree-without-replacement`, `box-plot-iqr`, `histogram-density`, `inequality-number-line`.
+
+### Other checks
+- **`{kind: "rule", when: "<expression>"}`** accepts any response that makes the rule true; `response` and `answer` are in scope. Use it for "give an example", counterexamples and open answers.
+  - Also give `answerText`, e.g. "any n with 2ⁿ − 1 not prime, e.g. 4". Demo: `rule-counterexample`.
+- **`number` check with `dp: 2` or `sf: 3`:** the response must equal the expected answer rounded that way.
+- **`shape-draw` `snap: 0.5`** gives half-step corners, e.g. for enlargement by ½. Answer corners must lie on the snap.
+
+### Still not possible (use a proxy and report it)
+- Typeset maths in text (stacked fractions, Σ, ∫ with limits, column vectors): use Unicode, or a `table` for column vectors.
+- `π`, recurring-decimal and exact-trig formats in `exact-entry`.
+- "Factorise fully" and "lowest terms" form checks: use `notSameAs` plus value.
+- Coordinate-pair solution lists.
+- Drawing an interval, box plot or histogram as the answer.
+- Lines of best fit with a tolerance band.
+- 3-D solids, nets and elevations.
+- Dragging a curve.
+- 2-D inequality regions.
+- On-screen compass constructions: use the `construction-proxy` pattern.
+- Complex numbers.
+
+---
+
+## 12. Early years (R–Y1): round 7 tools
+
+All additive: nothing changes for packs that don't use them. Each has a gallery demo under "Early years features" (`?gallery&w=<key>`; key in brackets).
+
+### Options a child can't read
+- **Picture-only options** [`early-picture-options`]: leave out `label` and give `alt` (the accessible name, e.g. `"a group of ducks"`) or `say`. Never `"A"`/`"B"`/`"C"`: a pre-reader can't use them. Content check rejects a picture option with no label, `alt` or `say`. Don't let the alt give the answer away ("the group of 5" when 5 is asked). Tiles are drawn tablet-size.
+- **Spoken options** [`early-spoken-options`]: give each option a `say` (its spoken form; `{vars}` work). Pip then reads the options one by one after the prompt, highlighting each, and again when one is tapped or focused. A tap selects; **Check ✓** answers. So the item `say` no longer needs to list the options: "Where is teddy?" not "Is teddy on, under or next to the box?". `readOptions: true` reads the labels when no option has `say`; `false` turns reading off. Works on `single-choice`, `multi-choice` and `shape-pick`.
+- **`shape-pick`** [`early-shape-tiles`]: tiles are now shuffled like options (keep their order with `"shuffle": false` on the template) and drawn big. Tiles take `say`/`alt` too.
+- **Cards** [`early-card-audio`]: a `drag-order`, `drag-sort` or `match-pairs` card (and bucket, and left/right item) with `say` is spoken when tapped: `{"label": "Monday", "value": "mon", "say": "Monday"}`. Use it for days, months, seasons, number words — anything a child must hear to sort.
+
+### Pictures instead of hand-drawn diagrams
+- **`{kind: "pictures", pic, count, colour?, crossed?, layout?, seed?, named?}`** [`early-take-away`, `early-two-sets`]. `pic` is one of 78 simple drawings (`src/core/content/picture-names.ts`):
+  - food: apple banana pear orange strawberry cherry grapes carrot cake cookie egg sweet sandwich icecream
+  - animals: cat dog fish bird duck frog ladybird bee rabbit snail
+  - toys: teddy ball kite block drum balloon dice partyhat
+  - vehicles: car bus boat train plane bike rocket
+  - everyday: cup sock shoe hat book pencil spoon key clock door window plate tin box table chair bed jug bottle bucket bowl
+  - nature and weather: flower leaf tree sun cloud raindrop snowflake umbrella snowman
+  - counting and shapes: counter cube circle square triangle rectangle oval star heart
+  - `layout`: `row`, `grid` (rows of 5), `dice` (1–10), `ring` or `scatter`. Scatter is seeded: the same `seed` gives the same picture, so a beat and its your-turn can match.
+  - `crossed: 2` crosses out the last two: take-away without a diagram.
+  - Two kinds side by side: `sets: [{pic, count, colour?, crossed?}, …]`.
+  - A pattern: `sequence: [{pic, colour}, …, null]`, where `null` is the "?" box.
+  - Everyday 2-D/3-D shapes: one picture, `count: 1` — e.g. clock (circle), window (square), door (rectangle); ball (sphere), dice/box (cube, cuboid), tin (cylinder), partyhat/icecream (cone).
+- **`{kind: "picture_scene", items: [{pic, x, y, size?, colour?, flip?}], w?, h?, ground?}`** — position words. `x` is the picture's centre, `y` where it stands (0–100 by 0–60 by default); later items are drawn in front. "Behind": draw the box after teddy and lift teddy so he peeks over.
+- **`{kind: "balance", left: [{pic, count}], right: […], down: "left"|"right"|"level"}`** [`early-balance`] — the heavier side goes down.
+- **`{kind: "fingers", n}`** [`early-fingers`] — 0–10 fingers on two hands.
+- Not in the set (use a diagram, and say so in your report): hoop, shelf, slope, arrow, string, brick, feather, stone, pillow, scarf, lamb, pumpkin. Pictures have no size option except in `picture_scene`.
+
+### Colour that doesn't rely on colour [`early-colour-pattern`]
+Every `colour` (red blue yellow green orange purple pink brown black white) also has its own texture (stripes, dots, checks…). Add `named: true` to write the colour name under each picture when the colour is the point. So a colour-blind child can still sort, match and continue patterns.
+
+### Flash (subitising) [`early-flash`]
+`{kind: "flash", visual, ms, start?, again?}` wraps any visual: the child taps **Look!**, sees it for `ms` (300–10000; 1500–2000 for Reception), then it hides before they answer. `start: "auto"` shows it at once; `again: true` allows one more look. In an episode, a beat whose your-turn uses a flash shows an empty "?" box while the beat plays, so the picture isn't given away. Don't flash teaching beats.
+
+### Touch to count [`touch-count`]
+`{"type": "touch-count", "pic": "duck", "count": 7, "layout": "scatter", "seed": 3}` + respond (number pad by default). Each tap marks a picture with the next number and Pip says it; a picture counts once. **Start again** clears; the answer pad appears when every picture is counted, or on **Done**. Answer: the number. Use `layout: "row"` when the KP is "start at one end".
+
+---
+
+## 13. Written methods and KS2 tools (round 8)
+
+All additive. Each has a gallery demo under "Written methods and KS2 features" (`?gallery&w=<key>`; key in brackets).
+
+### Written methods [`written-add`, `written-sub`, `written-short-mul`, `written-long-mul`, `written-short-div`, `written-long-div`]
+`{"type": "written-method", "method": "add", "a": "{a}", "b": "{b}", "working"?: true}`. `method`: `add`, `sub`, `short-mul` (b ≤ 12), `long-mul` (b two digits), `short-div` (÷ 2–99, bus stop), `long-div` (÷ 2–99). Laid out the UK way: digits in columns, exchanges written small under the answer line (add, multiply), crossed digits with the new value above and a small 1 before the digit that gained ten (subtract), a gold placeholder 0 (long multiplication), remainders carried in front of the next digit and "r n" (short division), take-away rows with the next digit brought down (long division).
+- The child types digit by digit into answer boxes (right to left in columns, left to right in division). There is a box for every column the answer could use, and division always has remainder boxes, so the boxes don't give the length or the remainder away. On **Check ✓** each digit shows ✓ or ✗ for a moment, then the answer goes in.
+- Answer: the number (`a + b`); a division with a remainder answers `"q r n"` (text check), e.g. `answer: "written('short-div', a, b)"` gives `37` or `"37 r 1"`. Content check rejects an answer that isn't the layout's.
+- `working: true` (long-mul, long-div) makes the working rows boxes too and marks them; only the answer is graded.
+- Expressions: `written(m, a, b)` (the answer), `exchanges(m, a, b)` (how many exchanges; use in `where` and bands: `where: "exchanges('add', a, b) == 2"`), `writtenSlip(m, a, b, slip)` (the answer a known mistake gives, for `equals` rules).
+- Slips → registry ids:
+
+| method | slip | e.g. | registry id |
+|---|---|---|---|
+| add | `no_exchange` (exchange dropped) | 47 + 36 → 73 | `no_regroup` |
+| add | `exchange_written` (whole column sum written) | 47 + 36 → 713 | `no_regroup` |
+| add, sub | `misaligned` (short number lined up on the left) | 345 + 21 → 555 | none yet — proposed `columns_misaligned` |
+| sub | `smaller_from_larger` | 41 − 17 → 36 | `smaller_from_larger` |
+| sub | `exchange_not_taken` (ten added, not taken) | 41 − 17 → 34 | `no_regroup` |
+| short-mul | `no_exchange` / `exchange_added_first` | 26 × 3 → 68 / 98 | `no_regroup` |
+| long-mul | `no_placeholder` / `tens_row_missing` | 23 × 14 → 115 / 92 | none yet — proposed `no_placeholder_zero` |
+| short-div | `remainder_dropped` (each digit alone) | 74 ÷ 2 → 32 | `leftover_ten_dropped` |
+| short-div, long-div | `remainder_ignored` | 75 ÷ 2 → 37 | — (a near miss) |
+
+  `writtenSlip` returns null when a slip doesn't apply; guard with `when` or `where` so the rule never equals the answer (no exchange → no slip).
+- Show it worked: `{kind: "written", method, a, b, show?: "question"|"answer", upTo?}` [`written-visual`], or animate it column by column in an episode with the **Written** scene: `{"scene": "Written", "props": {"method": "sub", "a": 403, "b": 127, "caption"?: "none"}}` (each step appears in turn; the caption gives the calculation when done).
+
+### Fraction number lines [`fraction-line-place`, `fraction-line-mixed`]
+- `number_line` visual, `number-line-read` and `number-line-place` take `denominator` (2–24): ticks every 1/d, labelled as fractions over d (6/8 stays 6/8); `mixed: true` labels past 1 as mixed numbers (1 1/4). Marks, arrows and line values can be fractions: `"3/4"`, `"1 1/2"`, `"-2/5"` (a whole number stays a number, not `"34"`).
+- `number-line-place` with `denominator` answers a fraction `{n, d}` graded by value, so 2/4 = 1/2 and 9/4 = 2 1/4; the answer must be on a tick. `readout: false` hides the label over the placed point.
+- **NumberLineJump** takes fraction `start` and `jumps` with `denominator`/`mixed`: `{"min": 0, "max": 1, "start": "1/7", "jumps": ["2/7", "3/7"], "denominator": 7}`.
+
+### Pounds and pence [`money-pounds-pence`]
+- `money-entry` `unit: "£p"`: two boxes, £ [ ] and [ ] p (arrows, "." or space move between them). Answer in pence, as for the other units.
+- `coins` `total` and `coin-select` `showTotal` take `"and"` ("£1 and 50p") or `"decimal"` ("£1.50"; `true` is the same). `money(p, 'and')` in text. `coinsFor(p)` gives the fewest UK coins for p pence.
+
+### Exact blocks in episodes
+A `base-10-build` your-turn with `answer: "blocks"` keeps `answer` = the target and grades the exact blocks: the standard ones (6 tens 3 ones for 63), or give them with `"blocks": {"tens": 5, "ones": 13}` when the beat exchanged. Content check rejects `blocks` that don't make the answer.
+
+### Lines of symmetry
+Shape facts have `symmetryLines` (`shapeFact('kite', 'symmetryLines')` = 1); a test checks each drawn shape has exactly that many mirror lines. `right-triangle` is drawn scalene (0). A circle has no number (infinitely many), so it is null — don't ask it.
+
+### Still not possible
+- Exchange marks the child writes are not graded (only answer and working digits).
+- Long multiplication's carries inside a partial product are not drawn.
+- Decimals in written methods; written methods with more than two numbers.
+
+## 14. Review lints and early-years tools (round 9)
+
+All additive. Gallery demos under "Early years: spoken ends, towers, units, unmarked lines" (`?gallery`; key in brackets).
+
+### Review lints
+Listed in `--lint-report`; they fail only with `npm run content:check -- --strict-review` (coordinators: run it on every new batch; the existing tree doesn't pass it yet).
+
+| Lint | Flags | Fix |
+|---|---|---|
+| `answer-set` | over sampled items: a wrong option the same as the answer (same text, or the same bare number: "0.5" / ".5"); two wrong options the same; options that collapse (fewer shown than written, because duplicates are dropped); with `isRight`, a set of options satisfying it that isn't exactly the answer | `where` to exclude the coinciding case; distractors from the complement of the category |
+| `band3-unchecked` | `band3Trap` given as a reason string only | the object form below |
+| `band3-trap` | `{when}` holds in under 50% of band-3 items; a listed rule never fires in band 3; a rule that fires in ≥ 10% of bands 1–2 never fires in band 3 | force the trap in `bands.3`; keep the rule reachable |
+| `early-unspoken` | R and Y1: a widget with text options (any widget: choices, clock-read, measure-read, sort buckets…) none of which has `say`, without `readOptions: true`; some options spoken and some not; letter labels A–D; audio-choice text options without `say` | `say` on each option, or `readOptions: true`, or picture options with `alt` |
+| `yes-no` | a `say` whose last sentence is a yes/no question ("Am I right?", "Is that fair?") before a widget that isn't true-false or yes/no options | end the line with the question the widget answers |
+| `near-right-angle` | a drawn polygon (grid `polygons`, diagram `polygon`, `figure` polygons, as drawn: `fit` grids scaled) with an angle of 80°–100° that isn't 90° (within 0.5°) | make it exactly 90° or at least 10° away |
+
+- **`isRight`** (template key): an expression true for a right option. Evaluated per option with the item's vars plus `option` (the value; a number if numeric) and `label`. `"isRight": "days[option] == 31"`.
+- **`band3Trap` object form**: `{"reason": "…", "when": "<expression over vars, true when the item has the trap>", "rules"?: ["<rule id>", …]}`. The string form still works (and still satisfies `band3-easy`), but only the object form can be checked.
+
+### Text answers
+- A text answer ignores a trailing full stop, comma, ! or ? even with `keepPunctuation` (opt out per item: `"keepFinalPunctuation": true` on the check). Case is ignored unless `caseSensitive`.
+- Without `keepPunctuation`, hyphens and spaces in number words were already interchangeable. With it, add `"hyphens": "any"` to accept "ninety three" for "ninety-three" (Y2 NPV.5.k3 keeps its `missing_hyphen` rule by leaving `hyphens` out).
+
+### Spoken cards, tiles, ends and options
+- At the primary level (R–Y6) text cards in `drag-order`, `drag-sort`, `match-pairs` and sentence tiles (`sentence-build`) are spoken on tap (`say` if given, else the label). Letter tiles in `word-build` are not (a letter's name isn't its sound).
+- `drag-order` `ends` are buttons that speak: `["smallest", "largest"]` or `[{"label": "smallest", "say": "This end is for the smallest."}, …]` [`order-spoken-ends`].
+- `readOptions: true` on `clock-read`, `measure-read`, `chart-read`, `graph-read`, `number-line-read` and `touch-count` options [`clock-spoken`].
+- `audio-choice` options can be pictures with `alt` and no label [`sort-hoop`].
+
+### Number lines and grids without symbols
+- **NumberLineJump** `caption: "none"` (no equation; `"land"` shows only the landing number; default the sum) and `hopLabels: false` (no "+1" over the hops). Use both in R and wherever the KP has no symbols.
+- **Unmarked line**: `unmarked: true` on the `number_line` visual, `number-line-read` `line` and `number-line-place`: ticks and labels at the ends only, no readout [`unmarked-line`]. Give a tolerance (`check: {"kind": "number", "tolerance": 2}`).
+- **plot-point** `readout: false`: no "(x, y)"; the help says "x across, y up" [`plot-no-coords`].
+
+### Places to put objects
+- `place-objects` zones `{"kind": "two-frames"}` (20; the first frame fills first) [`place-two-frames`] and `{"kind": "tower"}` (20, stacked from the bottom) [`place-tower`]; `shape: "cube"`.
+- A zone with `"object": {"object": "pencil", "length": 6}` draws the object above unit slots lined up with its start (a plant stands up, with a tower beside it) [`measure-with-cubes`]. Capacity: `length` rounded up + 3 unless given. Objects: pencil, ribbon, snake, stick, plant.
+- One zone answers a count (`answer: "n"`); several answer a list.
+
+### Measuring and pictures
+- `unit_measure` visual (also as `measure-read` `instrument`): `{"kind": "unit_measure", "object": "snake", "length": 4.5, "unit": "cube"|"paperclip"|"hand"|"straw", "units"?: n, "gaps"?: true, "offset"?: 1}`. `units` sets how many units are drawn (default: the length rounded up; 0 = the object alone, for "how many will fit?"); `gaps` and `offset` draw bad measuring for "what went wrong?" items [`read-unit-measure`].
+- Gauges (`ruler`, `scale`, `jug`, `thermometer`) take `numbers: false` (marks only; non-standard comparisons).
+- `pictures`: `size: "small" | "medium" | "large"`; `hoop: true` draws the pictures inside a sorting hoop (keeps `named`); `"hoop"` is also a picture.
+- `pictogram` `pics: ["cat", "dog", …]` and `table` `rowPics` / `headerPics` put a picture beside each name [`pictogram-pics`].
+
+### Coverage at year close
+`npm run content:coverage -- --year Y1` lists every KP of the year without a pack, nc-only included (with its source); `--year all` runs every year. Coordinators closing a year: `npm run content:check -- --require-coverage Y1` (repeatable, or `all`) also fails if any KP of that year has no pack.
+
+### Shapes
+The library arrow's tip is now 70° (it was 81.8°). A test checks that no library shape, at any rotation, has a corner within 10° of 90° unless its facts count it as a right angle.
+
+### Still not possible
+- Objects in a `picture_scene` can't be named by colour (`named` is `pictures` only).
+- `unit_measure` measures length only (no capacity in cups or mass in cubes on a balance beyond `balance`).

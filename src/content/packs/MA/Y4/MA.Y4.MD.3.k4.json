@@ -1,0 +1,462 @@
+{
+  "unit": "MA.Y4.MD.3.k4",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y4 batch b05",
+  "sources": [
+    "NC Y4 maths statutory text (OGL): recognise and use factor pairs and commutativity in mental calculations",
+    "KP description MA.Y4.MD.3.k4"
+  ],
+  "meta": {
+    "title": "Find the missing factor"
+  },
+  "intro": "Today: use factor pairs and inverse facts to find a missing number.",
+  "win": "You found missing factors with facts you know, {name}!",
+  "parentTip": "cover one number of a times-table fact with your thumb, like ? × 7 = 56. Take turns to work out the hidden number.",
+  "episode": {
+    "id": "md3-k4-main",
+    "title": "Rows we can't see",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "array",
+            "rows": 6,
+            "cols": 7
+          },
+          "caption": "42 in 6 rows"
+        },
+        "seconds": 6,
+        "say": "42 {items} fill 6 equal rows. How many are in each row?"
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "6 × ? = 42",
+          "sub": "use a fact you know"
+        },
+        "seconds": 7,
+        "say": "That's 6 times something makes 42. I know 6 × 7 = 42, so the missing factor is 7."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "42 ÷ 6 = 7",
+          "sub": "the inverse"
+        },
+        "seconds": 7,
+        "say": "Division undoes multiplication. 42 ÷ 6 = 7 is the inverse fact, and it checks our answer."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "equation",
+            "parts": [
+              null,
+              "×",
+              "8",
+              "=",
+              "72"
+            ]
+          }
+        },
+        "seconds": 7,
+        "say": "The answer goes in the box, so it's 72! What number goes in the box?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                null,
+                "×",
+                "8",
+                "=",
+                "72"
+              ]
+            }
+          },
+          "answer": 9,
+          "diagnose": [
+            {
+              "response": 72,
+              "key": "gave_product"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 9 × 8 = 72, and 72 ÷ 8 = 9 checks it.",
+            "gave_product": "That's what I did! But 72 is already there. What times 8 makes 72? 9.",
+            "other": "Think of the 8 times table: 9 × 8 = 72. So 9 goes in the box."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "equation",
+            "parts": [
+              null,
+              "÷",
+              "6",
+              "=",
+              "8"
+            ]
+          }
+        },
+        "seconds": 6,
+        "say": "Your turn. Which number divided by 6 makes 8?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                null,
+                "÷",
+                "6",
+                "=",
+                "8"
+              ]
+            }
+          },
+          "answer": 48,
+          "react": {
+            "correct": "Yes! 8 × 6 = 48, so 48 ÷ 6 = 8.",
+            "other": "Use the inverse: 8 × 6 = 48. So 48 ÷ 6 = 8."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "md3-k4-reteach",
+    "title": "One bar, equal parts",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "bar_model",
+            "bars": [
+              {
+                "parts": [
+                  {
+                    "value": 7
+                  },
+                  {
+                    "value": 7
+                  },
+                  {
+                    "value": 7
+                  },
+                  {
+                    "value": 7
+                  },
+                  {
+                    "value": 7
+                  },
+                  {
+                    "value": 7
+                  }
+                ],
+                "total": 42
+              }
+            ]
+          },
+          "caption": "42 in 6 equal parts"
+        },
+        "seconds": 6,
+        "say": "42 split into 6 equal parts. Each part is 7, because 6 × 7 = 42."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "6 × 7 = 42",
+          "sub": "so 42 ÷ 6 = 7"
+        },
+        "seconds": 5,
+        "say": "The same fact works both ways: multiply to check a division."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": {
+            "choose": [
+              "f2",
+              "f1",
+              "div"
+            ]
+          },
+          "x": {
+            "int": [
+              3,
+              9
+            ]
+          },
+          "y": {
+            "int": [
+              3,
+              9
+            ]
+          },
+          "n": "x * y",
+          "parts": "kind == 'f2' ? [x, '×', null, '=', n] : (kind == 'f1' ? [null, '×', y, '=', n] : (kind == 'div' ? [n, '÷', null, '=', y] : [null, '÷', x, '=', y]))",
+          "ans": "kind == 'f2' ? y : (kind == 'f1' ? x : (kind == 'div' ? x : n))",
+          "shown": "kind == 'f2' ? x : (kind == 'f1' ? y : y)",
+          "sayq": "kind == 'f2' ? x + ' times what makes ' + n + '?' : (kind == 'f1' ? 'What times ' + y + ' makes ' + n + '?' : (kind == 'div' ? n + ' divided by what makes ' + y + '?' : 'What divided by ' + x + ' makes ' + y + '?'))"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "f2",
+                "f1"
+              ]
+            },
+            "x": {
+              "choose": [
+                2,
+                3,
+                4,
+                5,
+                10
+              ]
+            },
+            "y": {
+              "int": [
+                2,
+                10
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "f2",
+                "f1",
+                "div",
+                "dvd"
+              ]
+            },
+            "x": {
+              "int": [
+                6,
+                12
+              ]
+            },
+            "y": {
+              "int": [
+                6,
+                12
+              ]
+            }
+          }
+        },
+        "where": [
+          "x != y"
+        ],
+        "rep": "symbols",
+        "prompt": "What is the missing number?",
+        "say": "{sayq}",
+        "widget": {
+          "type": "number-entry",
+          "show": "{{kind: 'equation', parts: parts}}"
+        },
+        "answer": "ans",
+        "explain": "{kind == 'dvd' ? 'Use the inverse: ' + y + ' × ' + x + ' = ' + n + ', so ' + n + ' ÷ ' + x + ' = ' + y + '.' : 'Use the fact ' + x + ' × ' + y + ' = ' + n + '. The missing number is ' + ans + '.'}",
+        "misconceptions": [
+          {
+            "id": "gave_product",
+            "when": "kind != 'dvd' && response == n",
+            "example": "kind != 'dvd' ? n : ans",
+            "overlapOk": "copying the product shown in the sentence into the gap is the misconception"
+          },
+          {
+            "id": "multiplied",
+            "when": "kind != 'dvd' && response == n * shown",
+            "example": "kind != 'dvd' ? n * shown : ans"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the gap is first, or the whole of a division is missing, with facts up to 12 × 12",
+          "when": "kind != 'f2'",
+          "rules": [
+            "gave_product"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "choose": [
+              24,
+              30,
+              36,
+              40,
+              48,
+              60,
+              72
+            ]
+          },
+          "s": {
+            "int": [
+              0,
+              11
+            ]
+          },
+          "d": {
+            "int": [
+              0,
+              11
+            ]
+          },
+          "F": "filter(factors(n), it > 1 && it < n)",
+          "x": "at(F, s % len(F))",
+          "y2": "at(F, (s + 1 + d % (len(F) - 1)) % len(F))"
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "choose": [
+                12,
+                18,
+                20,
+                24
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "choose": [
+                84,
+                90,
+                96,
+                100,
+                108,
+                120,
+                132,
+                144
+              ]
+            }
+          }
+        },
+        "where": [
+          "len(F) >= 3",
+          "y2 != x",
+          "y2 != n / x"
+        ],
+        "rep": "symbols",
+        "prompt": "Complete both factor pairs of {n}.",
+        "say": "Find the missing factor in each pair. Both pairs make {n}.",
+        "widget": {
+          "type": "fill-blanks",
+          "text": "{n} = {x} × {{0}}      {n} = {{1}} × {y2}",
+          "blanks": [
+            {
+              "input": "number"
+            },
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[n / x, n / y2]",
+        "answerText": "{n / x} and {n / y2}",
+        "explain": "{x} × {n / x} = {n} and {n / y2} × {y2} = {n}."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "x": {
+            "int": [
+              3,
+              9
+            ]
+          },
+          "y": {
+            "int": [
+              3,
+              12
+            ]
+          },
+          "n": "x * y"
+        },
+        "bands": {
+          "1": {
+            "x": {
+              "int": [
+                2,
+                5
+              ]
+            },
+            "y": {
+              "int": [
+                2,
+                10
+              ]
+            }
+          },
+          "3": {
+            "x": {
+              "int": [
+                6,
+                12
+              ]
+            },
+            "y": {
+              "int": [
+                6,
+                12
+              ]
+            }
+          }
+        },
+        "where": [
+          "x != y"
+        ],
+        "rep": "bar-model",
+        "prompt": "{n} is split into {x} equal parts. What is each part?",
+        "say": "The bar shows {n} split into {x} equal parts. How much is each part?",
+        "widget": {
+          "type": "number-entry",
+          "show": "{{kind: 'bar_model', bars: [{parts: [{value: null, size: 1}] + repeat({value: '', size: 1}, x - 1), total: n}]}}"
+        },
+        "answer": "y",
+        "explain": "{x} × {y} = {n}, so each of the {x} parts is {y}.",
+        "misconceptions": [
+          {
+            "id": "multiplied",
+            "when": "response == n * x",
+            "example": "n * x"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "gave_product",
+      "description": "Writes the product that is already in the sentence into the gap (? × 8 = 72 → 72)",
+      "reaction": "That number is already in the sentence. Which number makes it true? {answer}.",
+      "hint": "Read the sentence with your number in the gap. Is it true?"
+    },
+    {
+      "id": "multiplied",
+      "description": "Multiplies the two numbers shown instead of finding the missing factor (6 × ? = 42 → 252)",
+      "reaction": "That multiplies the numbers you can see. Use the inverse to find the gap: {answer}.",
+      "hint": "Which times-table fact uses both numbers you can see?"
+    }
+  ]
+}

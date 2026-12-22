@@ -1,0 +1,492 @@
+{
+  "unit": "MA.Y5.MD.5.k3",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y5 batch b03",
+  "sources": [
+    "NC Y5 maths statutory text (OGL): multiply and divide numbers mentally drawing upon known facts",
+    "KP description MA.Y5.MD.5.k3"
+  ],
+  "meta": {
+    "title": "New facts from known facts"
+  },
+  "intro": "Today: use one times fact to work out lots of others.",
+  "win": "You made new facts from one you knew, {name}!",
+  "parentTip": "start from a fact your child knows, like 6 × 4 = 24. Take turns making new facts from it: 6 × 8, 60 × 4, 3 × 4.",
+  "episode": {
+    "id": "y5-md5-k3-main",
+    "title": "One fact, many facts",
+    "beats": [
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "6 × 7 = 42"
+        },
+        "seconds": 6,
+        "say": "I know 6 times 7 is 42. What else can I work out from it?"
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "array",
+                "rows": 6,
+                "cols": 7
+              },
+              {
+                "kind": "array",
+                "rows": 6,
+                "cols": 7
+              }
+            ]
+          },
+          "caption": "6 × 14 is two lots of 6 × 7"
+        },
+        "seconds": 6,
+        "say": "6 × 14 is two lots of 6 × 7. Double 42 is 84."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "60 × 7 = 420",
+          "sub": "6 × 700 = 4200"
+        },
+        "seconds": 6,
+        "say": "60 × 7 is ten times 6 × 7, so it's 420. And 6 × 700 is a hundred times bigger: 4200."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "8 × 12 = ?",
+          "sub": "8 × 6 = 48"
+        },
+        "seconds": 6,
+        "say": "8 × 6 = 48. So 8 × 12 must be 48 too, it's the same table! What is 8 times 12?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                8,
+                "×",
+                12,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 96,
+          "diagnose": [
+            {
+              "response": 48,
+              "key": "known_fact_unchanged"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 12 is double 6, so 8 × 12 is double 48: 96.",
+            "known_fact_unchanged": "That's what I said! But 12 is double 6, so the answer doubles too: 96.",
+            "other": "12 is two 6s. 8 × 6 = 48, so 8 × 12 = 48 + 48 = 96."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "90 × 4 = ?",
+          "sub": "9 × 4 = 36"
+        },
+        "seconds": 6,
+        "say": "Your turn. 9 × 4 is 36. What is 90 times 4?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                90,
+                "×",
+                4,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 360,
+          "diagnose": [
+            {
+              "response": 3600,
+              "key": "wrong_number_of_places"
+            },
+            {
+              "response": 36,
+              "key": "known_fact_unchanged"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 90 is ten times 9, so the answer is ten times 36: 360.",
+            "wrong_number_of_places": "That's a hundred times 36. 90 is only ten times 9: 360.",
+            "known_fact_unchanged": "36 is 9 × 4. 90 is ten times 9, so the answer is ten times bigger: 360.",
+            "other": "9 fours are 36, so 90 fours are ten times as many: 360."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "y5-md5-k3-reteach",
+    "title": "Jumps that double",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 84,
+          "start": 0,
+          "jumps": [
+            42,
+            42
+          ],
+          "labelEvery": 42
+        },
+        "seconds": 7,
+        "say": "6 × 7 is one jump of 42. 6 × 14 is two jumps of 42, which reach 84."
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 84,
+          "start": 0,
+          "jumps": [
+            42,
+            42
+          ],
+          "labelEvery": 42
+        },
+        "seconds": 7,
+        "say": "Half of the jumps is half the answer. 6 × 7 is half of 6 × 14: 42."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "a": {
+            "int": [
+              2,
+              12
+            ]
+          },
+          "b": {
+            "int": [
+              2,
+              12
+            ]
+          },
+          "p": "a * b",
+          "kind": {
+            "choose": [
+              "dbl",
+              "ten",
+              "hun",
+              "half",
+              "div"
+            ]
+          },
+          "ans": "kind == 'dbl' ? 2 * p : (kind == 'ten' ? 10 * p : (kind == 'hun' ? 100 * p : (kind == 'half' ? p / 2 : 10 * b)))",
+          "Q": "kind == 'dbl' ? a + ' × ' + 2 * b : (kind == 'ten' ? 10 * a + ' × ' + b : (kind == 'hun' ? a + ' × ' + 100 * b : (kind == 'half' ? a + ' × ' + b / 2 : (10 * p >= 10000 ? floor(10 * p / 1000) + ',' + slice(str(1000 + 10 * p % 1000), 1) : str(10 * p)) + ' ÷ ' + a)))",
+          "A": "(ans >= 10000 ? floor(ans / 1000) + ',' + slice(str(1000 + ans % 1000), 1) : str(ans))"
+        },
+        "bands": {
+          "1": {
+            "a": {
+              "int": [
+                2,
+                6
+              ]
+            },
+            "b": {
+              "int": [
+                2,
+                6
+              ]
+            },
+            "kind": {
+              "choose": [
+                "dbl",
+                "ten"
+              ]
+            }
+          },
+          "3": {
+            "a": {
+              "int": [
+                6,
+                12
+              ]
+            },
+            "b": {
+              "int": [
+                6,
+                12
+              ]
+            },
+            "kind": {
+              "choose": [
+                "hun",
+                "half",
+                "div"
+              ]
+            }
+          }
+        },
+        "where": [
+          "kind != 'half' || b % 2 == 0"
+        ],
+        "rep": "symbols",
+        "prompt": "{a} × {b} = {p}. Use it to find {Q}.",
+        "say": "{a} times {b} is {p}. Use that to work out {Q}.",
+        "widget": {
+          "type": "number-entry",
+          "show": "{{kind: 'equation', parts: [Q, '=', null]}}"
+        },
+        "answer": "ans",
+        "answerText": "{A}",
+        "explain": "{kind == 'dbl' ? 2 * b + ' is double ' + b + ', so double ' + p + ': ' + A + '.' : (kind == 'ten' ? 10 * a + ' is ten times ' + a + ', so ten times ' + p + ': ' + A + '.' : (kind == 'hun' ? 100 * b + ' is a hundred times ' + b + ', so a hundred times ' + p + ': ' + A + '.' : (kind == 'half' ? b / 2 + ' is half of ' + b + ', so half of ' + p + ': ' + A + '.' : 'The number divided is ten times ' + p + ', so the answer is ten times ' + b + ': ' + A + '.')))}",
+        "misconceptions": [
+          {
+            "id": "known_fact_unchanged",
+            "when": "response == p",
+            "example": "p",
+            "overlapOk": "giving the known fact's answer, shown in the question, is the misconception"
+          },
+          {
+            "id": "wrong_number_of_places",
+            "when": "(kind == 'ten' && response == 100 * p) || (kind == 'hun' && response == 10 * p)",
+            "example": "kind == 'ten' ? 100 * p : (kind == 'hun' ? 10 * p : ans)"
+          },
+          {
+            "id": "doubled_not_halved",
+            "when": "kind == 'half' && response == 2 * p",
+            "example": "kind == 'half' ? 2 * p : ans"
+          }
+        ],
+        "band3Trap": {
+          "reason": "a hundred times, halving, or a division made from the fact",
+          "when": "kind == 'hun' || kind == 'half' || kind == 'div'",
+          "rules": [
+            "known_fact_unchanged",
+            "wrong_number_of_places",
+            "doubled_not_halved"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "a": {
+            "int": [
+              2,
+              12
+            ]
+          },
+          "b": {
+            "int": [
+              2,
+              6
+            ]
+          },
+          "p": "a * b",
+          "kind": {
+            "choose": [
+              "dbl",
+              "dbl",
+              "half"
+            ]
+          },
+          "ans": "kind == 'dbl' ? 2 * p : p",
+          "shown": "kind == 'dbl' ? p : 2 * p"
+        },
+        "bands": {
+          "1": {
+            "a": {
+              "int": [
+                2,
+                6
+              ]
+            },
+            "b": {
+              "int": [
+                2,
+                5
+              ]
+            },
+            "kind": "'dbl'"
+          },
+          "3": {
+            "a": {
+              "int": [
+                6,
+                12
+              ]
+            },
+            "b": {
+              "int": [
+                3,
+                6
+              ]
+            },
+            "kind": "'half'"
+          }
+        },
+        "rep": "array",
+        "prompt": "{kind == 'dbl' ? a + ' × ' + b + ' = ' + p + '. What is ' + a + ' × ' + 2 * b + '?' : a + ' × ' + 2 * b + ' = ' + 2 * p + '. What is ' + a + ' × ' + b + '?'}",
+        "say": "{kind == 'dbl' ? a + ' times ' + b + ' is ' + p + '. What is ' + a + ' times ' + 2 * b + '?' : a + ' times ' + 2 * b + ' is ' + 2 * p + '. What is ' + a + ' times ' + b + '?'}",
+        "widget": {
+          "type": "number-entry",
+          "show": "{{kind: 'row', items: [{kind: 'array', rows: a, cols: b}, {kind: 'array', rows: a, cols: b}]}}"
+        },
+        "answer": "ans",
+        "answerText": "{ans}",
+        "explain": "{kind == 'dbl' ? 'The two arrays together are ' + a + ' × ' + 2 * b + ': double ' + p + ' is ' + ans + '.' : 'One array is half of ' + a + ' × ' + 2 * b + ': half of ' + 2 * p + ' is ' + ans + '.'}",
+        "misconceptions": [
+          {
+            "id": "known_fact_unchanged",
+            "when": "response == shown",
+            "example": "shown",
+            "overlapOk": "giving the known fact's answer, shown in the question, is the misconception"
+          },
+          {
+            "id": "doubled_not_halved",
+            "when": "kind == 'half' && response == 4 * p",
+            "example": "kind == 'half' ? 4 * p : ans"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the question goes backwards: halve the bigger fact",
+          "when": "kind == 'half'",
+          "rules": [
+            "known_fact_unchanged",
+            "doubled_not_halved"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "a": {
+            "int": [
+              2,
+              12
+            ]
+          },
+          "b": {
+            "int": [
+              2,
+              12
+            ]
+          },
+          "p": "a * b",
+          "T1": "(10 * p >= 10000 ? floor(10 * p / 1000) + ',' + slice(str(1000 + 10 * p % 1000), 1) : str(10 * p))",
+          "T2": "(100 * p >= 10000 ? floor(100 * p / 1000) + ',' + slice(str(1000 + 100 * p % 1000), 1) : str(100 * p))",
+          "D": "(10 * p >= 10000 ? floor(10 * p / 1000) + ',' + slice(str(1000 + 10 * p % 1000), 1) : str(10 * p))"
+        },
+        "bands": {
+          "1": {
+            "a": {
+              "int": [
+                2,
+                5
+              ]
+            },
+            "b": {
+              "int": [
+                2,
+                5
+              ]
+            }
+          },
+          "3": {
+            "a": {
+              "choose": [
+                4,
+                5,
+                6,
+                8,
+                10,
+                12
+              ]
+            },
+            "b": {
+              "choose": [
+                5,
+                10
+              ]
+            }
+          }
+        },
+        "where": [
+          "band != 3 || p % 10 == 0"
+        ],
+        "rep": "symbols",
+        "prompt": "Use {a} × {b} = {p} to fill in the gaps.",
+        "say": "{a} times {b} is {p}. Use it to fill in all three gaps.",
+        "widget": {
+          "type": "fill-blanks",
+          "show": {
+            "kind": "none"
+          },
+          "text": "{10 * a} × {b} = {{0}}     {a} × {100 * b} = {{1}}     {D} ÷ {a} = {{2}}",
+          "blanks": [
+            {
+              "input": "number"
+            },
+            {
+              "input": "number"
+            },
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[10 * p, 100 * p, 10 * b]",
+        "answerText": "{T1}, {T2} and {10 * b}",
+        "explain": "Ten times one number makes the answer ten times bigger: {T1}. A hundred times makes it a hundred times bigger: {T2}. And {D} ÷ {a} = {10 * b}.",
+        "band3Trap": {
+          "reason": "the fact's answer already ends in 0 (5 × 8 = 40), so the zeros are easy to miscount",
+          "when": "p % 10 == 0"
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "known_fact_unchanged",
+      "description": "Gives the known fact's answer without changing it (knows 8 × 6 = 48, answers 48 for 8 × 12)",
+      "reaction": "That's the answer to the fact we started with. The numbers changed, so the answer changes: {answer}.",
+      "hint": "Which number changed? Did it double, halve, or get ten times bigger?"
+    },
+    {
+      "id": "wrong_number_of_places",
+      "description": "Moves the digits the wrong number of places: a hundred times for × 10 (90 × 4 → 3600) or ten times for × 100",
+      "reaction": "Count the zeros in the number that changed. {answer}.",
+      "hint": "Is the number ten times bigger, or a hundred times?"
+    },
+    {
+      "id": "doubled_not_halved",
+      "description": "Doubles when the number was halved (8 × 12 = 96, so says 8 × 6 = 192)",
+      "reaction": "That doubled. The number got smaller, so halve: {answer}.",
+      "hint": "Did the number get bigger or smaller?"
+    }
+  ]
+}

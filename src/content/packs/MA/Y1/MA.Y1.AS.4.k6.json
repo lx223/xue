@@ -1,0 +1,424 @@
+{
+  "unit": "MA.Y1.AS.4.k6",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y1 batch C",
+  "sources": [
+    "NC Y1 maths statutory text (OGL): solve one-step problems that involve addition and subtraction, using concrete objects and pictorial representations, and missing number problems such as 7 = __ − 9",
+    "KP description MA.Y1.AS.4.k6"
+  ],
+  "meta": {
+    "title": "Find the missing number: adding"
+  },
+  "intro": "Today: find the missing number in an adding sentence.",
+  "win": "You can find a missing number, {name}! 4 and 6 make 10, so the box is 6.",
+  "parentTip": "put 10 buttons in a row and hide some under a cup. Ask: 4 and what make 10? Lift the cup to check.",
+  "episode": {
+    "id": "y1as4-k6-main",
+    "title": "Spaces in the frame",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 4
+          },
+          "caption": "4"
+        },
+        "seconds": 5,
+        "say": "I have 4 {items} in a frame of 10. How many more will fill it?"
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 4
+          },
+          "caption": "4 + ? = 10"
+        },
+        "seconds": 6,
+        "say": "Count the empty spaces: 1, 2, 3, 4, 5, 6. 6 more fill it."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "4 + 6 = 10"
+        },
+        "seconds": 5,
+        "say": "So 4 + 6 = 10. The missing number is 6."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "5 + ? = 8"
+        },
+        "seconds": 6,
+        "say": "5 add what makes 8? I add the numbers, so 13. What goes in the box?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                5,
+                "+",
+                null,
+                "=",
+                8
+              ]
+            }
+          },
+          "answer": 3,
+          "diagnose": [
+            {
+              "response": 13,
+              "key": "added"
+            },
+            {
+              "response": 4,
+              "key": "off_by_one"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 5 and 3 make 8. The box is a part, so it's less than 8.",
+            "added": "That's what I did! But 8 is the total. 5 and 3 make 8.",
+            "off_by_one": "Start after the 5: 6, 7, 8. That's 3 more.",
+            "other": "Start at 5 and count on to 8: 6, 7, 8. That's 3."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "? + 7 = 9"
+        },
+        "seconds": 5,
+        "say": "Your turn. What add 7 makes 9?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                null,
+                "+",
+                7,
+                "=",
+                9
+              ]
+            }
+          },
+          "answer": 2,
+          "diagnose": [
+            {
+              "response": 16,
+              "key": "added"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 2 + 7 = 9.",
+            "added": "9 is the total, so the box is smaller. 2 and 7 make 9.",
+            "other": "Start at 7 and count on to 9: 8, 9. That's 2."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "y1as4-k6-reteach",
+    "title": "Hop to the total",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 10,
+          "start": 5,
+          "jumps": [
+            1,
+            1,
+            1
+          ]
+        },
+        "seconds": 6,
+        "say": "Start at 5. Hop to 8. That's 1, 2, 3 hops."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "5 + 3 = 8",
+          "sub": "3 hops from 5 to 8"
+        },
+        "seconds": 5,
+        "say": "3 hops, so 5 + 3 = 8. The hops are the missing number."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": {
+            "int": [
+              2,
+              20
+            ]
+          },
+          "a": {
+            "int": [
+              0,
+              19
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "t": 10,
+            "a": {
+              "int": [
+                1,
+                9
+              ]
+            }
+          },
+          "3": {
+            "t": {
+              "int": [
+                11,
+                18
+              ]
+            },
+            "a": {
+              "int": [
+                2,
+                9
+              ]
+            }
+          }
+        },
+        "where": [
+          "a <= t",
+          "band != 3 || t - a <= 9"
+        ],
+        "rep": "ten-frame",
+        "prompt": "{a} + ? = {t}",
+        "say": "{a} add what makes {t}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "ten_frame",
+            "filled": "{a}",
+            "frames": "{t > 10 ? 2 : 1}"
+          }
+        },
+        "answer": "t - a",
+        "answerText": "{a} + {t - a} = {t}",
+        "explain": "{a == t ? 'It is already ' + t + ', so add 0' : (a == 0 ? 'Start from 0, so all ' + t + ' are missing' : 'Count on from ' + a + ' to ' + t + '. That is ' + (t - a))}. {a} + {t - a} = {t}.",
+        "misconceptions": [
+          {
+            "id": "added",
+            "when": "a > 0 && response == t + a",
+            "example": "a > 0 ? t + a : t - a"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "f": {
+            "choose": [
+              0,
+              0,
+              1
+            ]
+          },
+          "c": {
+            "int": [
+              0,
+              10
+            ]
+          },
+          "m": {
+            "int": [
+              0,
+              10
+            ]
+          },
+          "t": "c + m",
+          "pre": "f == 0 ? c + ' + ' : (f == 1 ? '' : (f == 2 ? t + ' = ' + c + ' + ' : t + ' = '))",
+          "post": "f == 0 ? ' = ' + t : (f == 1 ? ' + ' + c + ' = ' + t : (f == 2 ? '' : ' + ' + c))",
+          "ask": "f == 0 ? c + ' add what makes ' + t + '?' : (f == 1 ? 'What add ' + c + ' makes ' + t + '?' : (f == 2 ? t + ' is ' + c + ' add what?' : t + ' is what add ' + c + '?'))",
+          "full": "f == 0 ? c + ' + ' + m + ' = ' + t : (f == 1 ? m + ' + ' + c + ' = ' + t : (f == 2 ? t + ' = ' + c + ' + ' + m : t + ' = ' + m + ' + ' + c))"
+        },
+        "bands": {
+          "1": {
+            "f": {
+              "choose": [
+                0
+              ]
+            },
+            "c": {
+              "int": [
+                1,
+                5
+              ]
+            },
+            "m": {
+              "int": [
+                1,
+                5
+              ]
+            }
+          },
+          "3": {
+            "f": {
+              "choose": [
+                1,
+                2,
+                3
+              ]
+            },
+            "c": {
+              "int": [
+                2,
+                10
+              ]
+            }
+          }
+        },
+        "where": [
+          "t >= 1",
+          "t <= 20"
+        ],
+        "rep": "symbols",
+        "prompt": "What number goes in the box?",
+        "say": "{ask}",
+        "widget": {
+          "type": "fill-blanks",
+          "show": {
+            "kind": "none"
+          },
+          "text": "{pre}{{0}}{post}",
+          "blanks": [
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[m]",
+        "answerText": "{full}",
+        "explain": "{c} and {m} make {t}, so the missing number is {m}."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "f": {
+            "choose": [
+              0,
+              0,
+              1
+            ]
+          },
+          "c": {
+            "int": [
+              0,
+              10
+            ]
+          },
+          "m": {
+            "int": [
+              0,
+              10
+            ]
+          },
+          "t": "c + m",
+          "pre": "f == 0 ? c + ' + ' : (f == 1 ? '' : (f == 2 ? t + ' = ' + c + ' + ' : t + ' = '))",
+          "post": "f == 0 ? ' = ' + t : (f == 1 ? ' + ' + c + ' = ' + t : (f == 2 ? '' : ' + ' + c))",
+          "ask": "f == 0 ? c + ' add what makes ' + t + '?' : (f == 1 ? 'What add ' + c + ' makes ' + t + '?' : (f == 2 ? t + ' is ' + c + ' add what?' : t + ' is what add ' + c + '?'))",
+          "full": "f == 0 ? c + ' + ' + m + ' = ' + t : (f == 1 ? m + ' + ' + c + ' = ' + t : (f == 2 ? t + ' = ' + c + ' + ' + m : t + ' = ' + m + ' + ' + c))"
+        },
+        "bands": {
+          "1": {
+            "f": {
+              "choose": [
+                0
+              ]
+            },
+            "c": {
+              "int": [
+                1,
+                5
+              ]
+            },
+            "m": {
+              "int": [
+                1,
+                5
+              ]
+            }
+          },
+          "3": {
+            "f": {
+              "choose": [
+                1,
+                2,
+                3
+              ]
+            },
+            "c": {
+              "int": [
+                2,
+                10
+              ]
+            }
+          }
+        },
+        "where": [
+          "t >= 1",
+          "t <= 20"
+        ],
+        "rep": "symbols",
+        "prompt": "What number goes in the box?",
+        "say": "{ask}",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "equation",
+            "parts": "{f == 0 ? [c, '+', null, '=', t] : (f == 1 ? [null, '+', c, '=', t] : (f == 2 ? [t, '=', c, '+', null] : [t, '=', null, '+', c]))}"
+          }
+        },
+        "answer": "m",
+        "answerText": "{full}",
+        "explain": "{t} is the total and {c} is one part. {c} and {m} make {t}, so the box is {m}.",
+        "misconceptions": [
+          {
+            "id": "added",
+            "when": "c > 0 && response == t + c",
+            "example": "c > 0 ? t + c : m"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "added",
+      "description": "Adds the two numbers shown when the box is a part (5 + ? = 8: answers 13)",
+      "reaction": "The box is a part, so it's less than the total. It's {answer}.",
+      "hint": "Which number is the total? What goes with the other number to make it?"
+    },
+    {
+      "id": "off_by_one",
+      "description": "Counts the starting number when counting on to the total (5 + ? = 8: says 5, 6, 7, 8 and answers 4)",
+      "reaction": "Don't count the number you start on. It's {answer}.",
+      "hint": "Say the number you know, then count on to the total."
+    }
+  ]
+}

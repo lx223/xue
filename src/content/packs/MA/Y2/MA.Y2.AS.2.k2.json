@@ -1,0 +1,196 @@
+{
+  "unit": "MA.Y2.AS.2.k2",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch C; review-lint clean-up 2026-12-15",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): recall and use addition and subtraction facts to 20 fluently, and derive and use related facts up to 100",
+    "KP description MA.Y2.AS.2.k2"
+  ],
+  "meta": { "title": "Take away within 10" },
+  "intro": "Today: take away within 10, and see what happens when we take away 0 or all.",
+  "win": "You can take away within 10, {name}! Even take away 0 and take away all.",
+  "parentTip": "put up to 10 pegs in a line. Your child closes their eyes while you take some away. How many did you take? Try taking none, and taking them all.",
+  "episode": {
+    "id": "as2-k2-main",
+    "title": "Hop back",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "objects", "count": 8 }, "caption": "8, give 3 away" },
+        "seconds": 5,
+        "say": "I've got 8 {items}. I give 3 away. How many are left?"
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": { "min": 0, "max": 10, "start": 8, "jumps": [-1, -1, -1] },
+        "seconds": 6,
+        "say": "Start at 8 and hop back 3: 7, 6, 5. 8 take away 3 is 5."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "6 − 0 = 6", "sub": "6 − 6 = 0" },
+        "seconds": 6,
+        "say": "Take away 0, and nothing goes. All 6 are left. Take away all 6, and 0 are left."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "9 − 3 = ?" },
+        "seconds": 5,
+        "say": "9 take away 3. I count back 9, 8, 7. So it's 7! What is 9 take away 3, {name}?",
+        "yourTurn": {
+          "widget": { "type": "number-entry", "show": { "kind": "equation", "parts": [9, "−", 3, "=", null] } },
+          "answer": 6,
+          "diagnose": [
+            { "response": 7, "key": "off_by_one" },
+            { "response": 12, "key": "added" }
+          ],
+          "react": {
+            "correct": "Yes! I counted the 9 by mistake. Hop back from 9: 8, 7, 6. 9 − 3 = 6.",
+            "off_by_one": "That's what I did! Don't count the 9. Hop back 3: 8, 7, 6. It's 6.",
+            "added": "12 is 9 and 3 more. Take away means fewer: 9 − 3 = 6.",
+            "other": "Start at 9 and hop back 3: 8, 7, 6. 9 − 3 = 6."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "5 − 0 = ?" },
+        "seconds": 4,
+        "say": "Your turn. 5 take away 0. How many are left?",
+        "yourTurn": {
+          "widget": { "type": "number-entry", "show": { "kind": "equation", "parts": [5, "−", 0, "=", null] } },
+          "answer": 5,
+          "diagnose": [{ "response": 0, "key": "minus_zero_is_zero" }],
+          "react": {
+            "correct": "Yes! Taking away 0 takes nothing, so all 5 are left. 5 − 0 = 5.",
+            "minus_zero_is_zero": "0 left is what happens when we take away all 5. Take away 0 takes nothing: 5 are left.",
+            "other": "Take away 0 means nothing goes. All 5 are still there: 5 − 0 = 5."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as2-k2-reteach",
+    "title": "Take them out",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "ten_frame", "filled": 5 }, "caption": "7 − 2 = 5" },
+        "seconds": 6,
+        "say": "There were 7 in the frame. I took 2 out. Count what stays: 5. 7 − 2 = 5."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "ten_frame", "filled": 0 }, "caption": "4 − 4 = 0" },
+        "seconds": 5,
+        "say": "Now 4 in the frame, and I take all 4 out. The frame is empty. 4 − 4 = 0."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "ten_frame", "filled": 4 }, "caption": "4 − 0 = 4" },
+        "seconds": 5,
+        "say": "If I take 0 out, all 4 stay. 4 − 0 = 4."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "a": { "int": [2, 10] },
+          "kind": { "choose": ["any", "any", "any", "zero", "all"] },
+          "r": { "int": [1, 9] },
+          "b": "kind == 'zero' ? 0 : (kind == 'all' ? a : r)"
+        },
+        "bands": {
+          "1": { "a": { "int": [2, 6] } },
+          "3": { "a": { "int": [6, 10] } }
+        },
+        "where": ["kind != 'any' || r < a"],
+        "rep": "symbols",
+        "prompt": "{a} − {b} = ?",
+        "say": "What is {a} take away {b}?",
+        "widget": { "type": "number-entry", "show": { "kind": "equation", "parts": ["{a}", "−", "{b}", "=", null] } },
+        "answer": "a - b",
+        "answerText": "{a} take away {b} is {a - b}",
+        "explain": "{b == 0 ? 'Take away 0 takes nothing, so ' + a + ' are left' : (b == a ? 'Take away all ' + a + ' and none are left' : 'Hop back ' + b + ' from ' + a + ' and you land on ' + (a - b))}. {a} − {b} = {a - b}.",
+        "misconceptions": [
+          { "id": "minus_zero_is_zero", "when": "b == 0 && response == 0", "example": "b == 0 ? 0 : a - b", "overlapOk": "answering the 0 shown is the misconception" },
+          { "id": "off_by_one", "when": "b > 0 && response == a - b + 1", "example": "b > 0 ? a - b + 1 : a - b", "overlapOk": "counting the start number again is the misconception (the fencepost); one direction only" },
+          { "id": "added", "when": "b > 0 && response == a + b", "example": "b > 0 ? a + b : a - b" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "a": { "int": [3, 10] },
+          "kind": { "choose": ["any", "any", "any", "zero", "all"] },
+          "r": { "int": [1, 9] },
+          "b": "kind == 'zero' ? 0 : (kind == 'all' ? a : r)"
+        },
+        "bands": {
+          "3": { "a": { "int": [6, 10] } }
+        },
+        "where": ["kind != 'any' || r < a"],
+        "rep": "objects",
+        "prompt": "There are {a}. Take away {b}. How many are left?",
+        "widget": { "type": "number-entry", "show": { "kind": "objects", "count": "{a}", "shape": "dot" } },
+        "answer": "a - b",
+        "answerText": "{a - b} left",
+        "explain": "{a} take away {b} leaves {a - b}.",
+        "misconceptions": [
+          { "id": "minus_zero_is_zero", "when": "b == 0 && response == 0", "example": "b == 0 ? 0 : a - b", "overlapOk": "answering the 0 shown is the misconception" },
+          { "id": "added", "when": "b > 0 && response == a + b", "example": "b > 0 ? a + b : a - b" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "a": { "int": [3, 10] },
+          "c": { "int": [0, 8] }
+        },
+        "bands": {
+          "3": { "a": { "int": [7, 10] } }
+        },
+        "where": ["c < a - 1"],
+        "rep": "symbols",
+        "prompt": "Fill the box: {a} − ? = {c}",
+        "say": "{a} take away what leaves {c}?",
+        "widget": { "type": "fill-blanks", "show": { "kind": "none" }, "text": "{a} − {{0}} = {c}", "blanks": [{ "input": "number" }] },
+        "answer": "[a - c]",
+        "answerText": "{a} − {a - c} = {c}",
+        "explain": "Hop back from {a} to {c}: that's {a - c} hops. So {a} − {a - c} = {c}.",
+        "misconceptions": [
+          { "id": "off_by_one", "when": "at(response, 0) == a - c + 1", "example": "[a - c + 1]", "overlapOk": "counting the start number again is the misconception (the fencepost); one direction only" }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "off_by_one",
+      "description": "Counts the starting number when counting back (9 − 3: says 9, 8, 7 and answers 7)",
+      "reaction": "Don't count the number you start on. Count the hops back. It's {answer}.",
+      "hint": "Put your finger on the first number. Hop back one step at a time."
+    },
+    {
+      "id": "added",
+      "description": "Adds instead of taking away (9 − 3 answered 12)",
+      "reaction": "That's more than we started with. Take away leaves fewer. It's {answer}.",
+      "hint": "Take away means some go. Will there be more or fewer left?"
+    },
+    {
+      "id": "minus_zero_is_zero",
+      "description": "Thinks taking away 0 leaves 0 (5 − 0 = 0), mixing up 'take away nothing' with 'take away all'",
+      "reaction": "Take away 0 means nothing goes, so they are all still there. It's {answer}.",
+      "hint": "If you take away nothing, what is left?"
+    }
+  ]
+}

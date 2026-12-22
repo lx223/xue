@@ -1,0 +1,489 @@
+{
+  "unit": "MA.Y3.AS.1b.k2",
+  "version": "0.3.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b03",
+  "sources": [
+    "NC Y3 maths statutory text (OGL): add and subtract numbers mentally, including: a three-digit number and tens",
+    "KP description MA.Y3.AS.1b.k2"
+  ],
+  "meta": {
+    "title": "10 more, 10 less"
+  },
+  "intro": "Today: find 10 more and 10 less than a three-digit number.",
+  "win": "You can find 10 more and 10 less, even past a hundred, {name}.",
+  "parentTip": "count on in tens from a number like 275 out loud: 285, 295, 305. Then count back down again.",
+  "episode": {
+    "id": "as1b-k2-main",
+    "title": "A ten on, a ten back",
+    "beats": [
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "hundreds": 2,
+          "tens": 4,
+          "ones": 6,
+          "digits": true
+        },
+        "seconds": 5,
+        "say": "We have 246 {items}. A box of 10 more arrives."
+      },
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "hundreds": 2,
+          "tens": 5,
+          "ones": 6,
+          "digits": true,
+          "highlight": "tens"
+        },
+        "seconds": 6,
+        "say": "One more ten makes 5 tens. Only the tens digit changes: 256."
+      },
+      {
+        "scene": "Regroup",
+        "props": {
+          "hundreds": 2,
+          "tens": 9,
+          "ones": 4,
+          "steps": [
+            {
+              "do": "add",
+              "tens": 1
+            },
+            {
+              "do": "make-hundred"
+            }
+          ],
+          "caption": "total"
+        },
+        "seconds": 8,
+        "say": "Now 294 add 10. 9 tens and one more make 10 tens. Ten tens make a new hundred: 304."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "10 more than 395"
+        },
+        "seconds": 7,
+        "say": "10 more than 395. The tens go from 9 to 0, so it's 305! What do you get, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "row",
+              "items": [
+                {
+                  "kind": "chart",
+                  "hundreds": 3,
+                  "tens": 9,
+                  "ones": 5,
+                  "digits": true
+                },
+                {
+                  "kind": "text",
+                  "text": "+ 10"
+                }
+              ]
+            }
+          },
+          "answer": 405,
+          "diagnose": [
+            {
+              "response": 305,
+              "key": "no_new_hundred"
+            },
+            {
+              "response": 396,
+              "key": "ones_changed"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 10 tens make a new hundred. 4 hundreds, no tens and 5 ones: 405.",
+            "no_new_hundred": "That's what I did! But 10 tens make a new hundred, so the hundreds go up too. 405.",
+            "ones_changed": "10 is one ten, so the tens change, not the ones. 10 tens make a new hundred: 405.",
+            "other": "9 tens and one more ten make 10 tens. That's a new hundred. 4 hundreds, no tens, 5 ones: 405."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "hundreds": 5,
+            "tens": 0,
+            "ones": 3
+          },
+          "caption": "503 − 10"
+        },
+        "seconds": 5,
+        "say": "Your turn. Here is 503. Take away 10.",
+        "yourTurn": {
+          "widget": {
+            "type": "base-10-build",
+            "start": 503,
+            "only": "remove",
+            "target": 493,
+            "answer": "blocks"
+          },
+          "answer": 493,
+          "react": {
+            "correct": "Yes! No tens, so you exchanged a hundred for ten tens, then took one away. 493.",
+            "other": "Exchange a hundred for ten tens. Take one ten away. 4 hundreds, 9 tens and 3 ones: 493."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as1b-k2-reteach",
+    "title": "One jump of ten",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 280,
+          "max": 310,
+          "start": 294,
+          "jumps": [
+            10
+          ],
+          "labelEvery": 10
+        },
+        "seconds": 7,
+        "say": "294 add 10 is one jump of ten. We go past 300 and land on 304."
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 490,
+          "max": 510,
+          "start": 503,
+          "jumps": [
+            -10
+          ],
+          "labelEvery": 10
+        },
+        "seconds": 7,
+        "say": "503 take away 10 is one jump back. We go past 500 and land on 493."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "dir": {
+            "choose": [
+              "more",
+              "less"
+            ]
+          },
+          "kind": {
+            "choose": [
+              "any",
+              "any",
+              "cross"
+            ]
+          },
+          "h": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "t": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "o": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "tt": "kind == 'cross' ? (dir == 'more' ? 9 : 0) : (kind == 'zero' ? (dir == 'more' ? 0 : 1) : t)",
+          "n": "h * 100 + tt * 10 + o"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "any"
+              ]
+            },
+            "t": {
+              "int": [
+                1,
+                8
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "cross",
+                "cross",
+                "zero"
+              ]
+            }
+          }
+        },
+        "where": [
+          "dir == 'less' || n <= 989"
+        ],
+        "rep": "place-value-chart",
+        "band3Trap": {
+          "reason": "crossing a hundred (395 + 10, 503 − 10), or a zero tens digit before or after (305 + 10, 315 − 10)",
+          "when": "dir == 'more' ? tens(n) == 9 || tens(n) == 0 : tens(n) <= 1"
+        },
+        "prompt": "What is 10 {dir} than {n}?",
+        "say": "What is 10 {dir} than {n}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "chart",
+            "hundreds": "{hundreds(n)}",
+            "tens": "{tens(n)}",
+            "ones": "{ones(n)}",
+            "digits": true
+          }
+        },
+        "answer": "dir == 'more' ? n + 10 : n - 10",
+        "explain": "{dir == 'more' ? (tens(n) == 9 ? 'There are 9 tens. One more ten makes 10 tens: a new hundred and no tens.' : (tens(n) == 0 ? 'There are no tens, so one more ten makes 1 ten.' : plural(tens(n), 'ten') + ' and one more make ' + plural(tens(n) + 1, 'ten') + '.')) : (tens(n) == 0 ? 'There are no tens, so exchange a hundred for ten tens. Take one: 9 tens are left.' : plural(tens(n), 'ten') + ' take away one leaves ' + (tens(n) == 1 ? 'no tens' : plural(tens(n) - 1, 'ten')) + '.')} So 10 {dir} than {n} is {dir == 'more' ? n + 10 : n - 10}.",
+        "misconceptions": [
+          {
+            "id": "no_new_hundred",
+            "when": "((dir == 'more' && tens(n) == 9) && (n + 10 - 100) != null && (n + 10 - 100) >= 0 && !has([n, 10, hundreds(n), tens(n), ones(n)], n + 10 - 100) && abs((n + 10 - 100) - (answer)) > 1) && (response == (n + 10 - 100))",
+            "example": "((dir == 'more' && tens(n) == 9) && (n + 10 - 100) != null && (n + 10 - 100) >= 0 && !has([n, 10, hundreds(n), tens(n), ones(n)], n + 10 - 100) && abs((n + 10 - 100) - (answer)) > 1) ? (n + 10 - 100) : answer"
+          },
+          {
+            "id": "hundred_not_taken",
+            "when": "((dir == 'less' && tens(n) == 0) && (n - 10 + 100) != null && (n - 10 + 100) >= 0 && !has([n, 10, hundreds(n), tens(n), ones(n)], n - 10 + 100) && abs((n - 10 + 100) - (answer)) > 1 && (n - 10 + 100) != (n + 10 - 100)) && (response == (n - 10 + 100))",
+            "example": "((dir == 'less' && tens(n) == 0) && (n - 10 + 100) != null && (n - 10 + 100) >= 0 && !has([n, 10, hundreds(n), tens(n), ones(n)], n - 10 + 100) && abs((n - 10 + 100) - (answer)) > 1 && (n - 10 + 100) != (n + 10 - 100)) ? (n - 10 + 100) : answer"
+          },
+          {
+            "id": "ones_changed",
+            "when": "((dir == 'more' ? ones(n) <= 8 : ones(n) >= 1) && (dir == 'more' ? n + 1 : n - 1) != null && (dir == 'more' ? n + 1 : n - 1) >= 0 && !has([n, 10, hundreds(n), tens(n), ones(n)], dir == 'more' ? n + 1 : n - 1) && abs((dir == 'more' ? n + 1 : n - 1) - (answer)) > 1 && (dir == 'more' ? n + 1 : n - 1) != (n + 10 - 100) && (dir == 'more' ? n + 1 : n - 1) != (n - 10 + 100)) && (response == (dir == 'more' ? n + 1 : n - 1))",
+            "example": "((dir == 'more' ? ones(n) <= 8 : ones(n) >= 1) && (dir == 'more' ? n + 1 : n - 1) != null && (dir == 'more' ? n + 1 : n - 1) >= 0 && !has([n, 10, hundreds(n), tens(n), ones(n)], dir == 'more' ? n + 1 : n - 1) && abs((dir == 'more' ? n + 1 : n - 1) - (answer)) > 1 && (dir == 'more' ? n + 1 : n - 1) != (n + 10 - 100) && (dir == 'more' ? n + 1 : n - 1) != (n - 10 + 100)) ? (dir == 'more' ? n + 1 : n - 1) : answer"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "dir": {
+            "choose": [
+              "more",
+              "less"
+            ]
+          },
+          "kind": {
+            "choose": [
+              "any",
+              "any",
+              "cross"
+            ]
+          },
+          "h": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "t": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "o": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "tt": "kind == 'cross' ? (dir == 'more' ? 9 : 0) : (kind == 'zero' ? (dir == 'more' ? 0 : 1) : t)",
+          "n": "h * 100 + tt * 10 + o"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "any"
+              ]
+            },
+            "t": {
+              "int": [
+                1,
+                8
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "cross",
+                "cross",
+                "zero"
+              ]
+            }
+          }
+        },
+        "where": [
+          "dir == 'less' || n <= 989"
+        ],
+        "rep": "base-10",
+        "band3Trap": {
+          "reason": "crossing a hundred (395 + 10, 503 − 10), or a zero tens digit before or after (305 + 10, 315 − 10)",
+          "when": "dir == 'more' ? tens(n) == 9 || tens(n) == 0 : tens(n) <= 1"
+        },
+        "prompt": "{n} {dir == 'more' ? '+' : '−'} 10 = ?",
+        "say": "Here is {n}. What is {n} {dir == 'more' ? 'add' : 'take away'} 10?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "blocks",
+                "hundreds": "{hundreds(n)}",
+                "tens": "{tens(n)}",
+                "ones": "{ones(n)}"
+              },
+              {
+                "kind": "text",
+                "text": "{(dir == 'more' ? '+ ' : '− ') + '10'}"
+              }
+            ]
+          }
+        },
+        "answer": "dir == 'more' ? n + 10 : n - 10",
+        "explain": "{dir == 'more' ? (tens(n) == 9 ? 'There are 9 tens. One more ten makes 10 tens: a new hundred and no tens.' : (tens(n) == 0 ? 'There are no tens, so one more ten makes 1 ten.' : plural(tens(n), 'ten') + ' and one more make ' + plural(tens(n) + 1, 'ten') + '.')) : (tens(n) == 0 ? 'There are no tens, so exchange a hundred for ten tens. Take one: 9 tens are left.' : plural(tens(n), 'ten') + ' take away one leaves ' + (tens(n) == 1 ? 'no tens' : plural(tens(n) - 1, 'ten')) + '.')} So 10 {dir} than {n} is {dir == 'more' ? n + 10 : n - 10}.",
+        "misconceptions": [
+          {
+            "id": "no_new_hundred",
+            "when": "((dir == 'more' && tens(n) == 9) && (n + 10 - 100) != null && (n + 10 - 100) >= 0 && !has([n, 10, hundreds(n), tens(n), ones(n)], n + 10 - 100) && abs((n + 10 - 100) - (answer)) > 1) && (response == (n + 10 - 100))",
+            "example": "((dir == 'more' && tens(n) == 9) && (n + 10 - 100) != null && (n + 10 - 100) >= 0 && !has([n, 10, hundreds(n), tens(n), ones(n)], n + 10 - 100) && abs((n + 10 - 100) - (answer)) > 1) ? (n + 10 - 100) : answer"
+          },
+          {
+            "id": "hundred_not_taken",
+            "when": "((dir == 'less' && tens(n) == 0) && (n - 10 + 100) != null && (n - 10 + 100) >= 0 && !has([n, 10, hundreds(n), tens(n), ones(n)], n - 10 + 100) && abs((n - 10 + 100) - (answer)) > 1 && (n - 10 + 100) != (n + 10 - 100)) && (response == (n - 10 + 100))",
+            "example": "((dir == 'less' && tens(n) == 0) && (n - 10 + 100) != null && (n - 10 + 100) >= 0 && !has([n, 10, hundreds(n), tens(n), ones(n)], n - 10 + 100) && abs((n - 10 + 100) - (answer)) > 1 && (n - 10 + 100) != (n + 10 - 100)) ? (n - 10 + 100) : answer"
+          },
+          {
+            "id": "ones_changed",
+            "when": "((dir == 'more' ? ones(n) <= 8 : ones(n) >= 1) && (dir == 'more' ? n + 1 : n - 1) != null && (dir == 'more' ? n + 1 : n - 1) >= 0 && !has([n, 10, hundreds(n), tens(n), ones(n)], dir == 'more' ? n + 1 : n - 1) && abs((dir == 'more' ? n + 1 : n - 1) - (answer)) > 1 && (dir == 'more' ? n + 1 : n - 1) != (n + 10 - 100) && (dir == 'more' ? n + 1 : n - 1) != (n - 10 + 100)) && (response == (dir == 'more' ? n + 1 : n - 1))",
+            "example": "((dir == 'more' ? ones(n) <= 8 : ones(n) >= 1) && (dir == 'more' ? n + 1 : n - 1) != null && (dir == 'more' ? n + 1 : n - 1) >= 0 && !has([n, 10, hundreds(n), tens(n), ones(n)], dir == 'more' ? n + 1 : n - 1) && abs((dir == 'more' ? n + 1 : n - 1) - (answer)) > 1 && (dir == 'more' ? n + 1 : n - 1) != (n + 10 - 100) && (dir == 'more' ? n + 1 : n - 1) != (n - 10 + 100)) ? (dir == 'more' ? n + 1 : n - 1) : answer"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "dir": {
+            "choose": [
+              "less"
+            ]
+          },
+          "kind": {
+            "choose": [
+              "any",
+              "any",
+              "cross"
+            ]
+          },
+          "h": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "t": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "o": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "tt": "kind == 'cross' ? (dir == 'more' ? 9 : 0) : (kind == 'zero' ? (dir == 'more' ? 0 : 1) : t)",
+          "n": "h * 100 + tt * 10 + o"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "any"
+              ]
+            },
+            "t": {
+              "int": [
+                1,
+                8
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "cross",
+                "cross",
+                "zero"
+              ]
+            }
+          }
+        },
+        "rep": "base-10",
+        "band3Trap": {
+          "reason": "crossing a hundred (395 + 10, 503 − 10), or a zero tens digit before or after (305 + 10, 315 − 10)",
+          "when": "dir == 'more' ? tens(n) == 9 || tens(n) == 0 : tens(n) <= 1"
+        },
+        "prompt": "Take 10 from {n}. Show what is left.",
+        "say": "Here is {n}. Take away one ten. If there are no tens, exchange a hundred first.",
+        "widget": {
+          "type": "base-10-build",
+          "start": "{n}",
+          "only": "remove",
+          "target": "{n - 10}",
+          "answer": "blocks"
+        },
+        "answer": "{hundreds: hundreds(n - 10), tens: tens(n - 10), ones: ones(n - 10)}",
+        "answerText": "{n - 10}",
+        "explain": "{dir == 'more' ? (tens(n) == 9 ? 'There are 9 tens. One more ten makes 10 tens: a new hundred and no tens.' : (tens(n) == 0 ? 'There are no tens, so one more ten makes 1 ten.' : plural(tens(n), 'ten') + ' and one more make ' + plural(tens(n) + 1, 'ten') + '.')) : (tens(n) == 0 ? 'There are no tens, so exchange a hundred for ten tens. Take one: 9 tens are left.' : plural(tens(n), 'ten') + ' take away one leaves ' + (tens(n) == 1 ? 'no tens' : plural(tens(n) - 1, 'ten')) + '.')} So 10 {dir} than {n} is {dir == 'more' ? n + 10 : n - 10}."
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "no_new_hundred",
+      "description": "Doesn't turn ten tens into a new hundred, so the hundreds digit stays the same (10 more than 395 → 305)",
+      "reaction": "Ten tens make a new hundred, so the hundreds digit goes up too. It's {answer}.",
+      "hint": "How many tens are there now? Is that enough for a hundred?"
+    },
+    {
+      "id": "hundred_not_taken",
+      "description": "Exchanges a hundred for ten tens but leaves the hundreds digit as it was (10 less than 503 → 593)",
+      "reaction": "A hundred was exchanged for ten tens, so there is one hundred fewer. It's {answer}.",
+      "hint": "After the exchange, how many hundreds are left?"
+    },
+    {
+      "id": "ones_changed",
+      "description": "Changes the ones digit by 1 instead of the tens digit (10 more than 246 → 247)",
+      "reaction": "10 is one ten, so the tens digit changes, not the ones. It's {answer}.",
+      "hint": "Which digit shows the tens? Change that one."
+    }
+  ]
+}

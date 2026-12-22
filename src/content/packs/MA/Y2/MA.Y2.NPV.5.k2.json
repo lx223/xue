@@ -1,0 +1,411 @@
+{
+  "unit": "MA.Y2.NPV.5.k2",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch A; review-lint clean-up 2026-12-15",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): read and write numbers to at least 100 in numerals and in words",
+    "KP description MA.Y2.NPV.5.k2"
+  ],
+  "meta": {
+    "title": "Words and digits"
+  },
+  "intro": "Today: match number words like sixty-four to their digits, and back again.",
+  "win": "You can turn number words into digits and digits into words, {name}!",
+  "parentTip": "write a few number words on sticky notes (like thirty-six) and hide them. When your child finds one, they write it in digits.",
+  "episode": {
+    "id": "npv5-k2-main",
+    "title": "The tens word comes first",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "words",
+            "text": "fifty-three"
+          }
+        },
+        "seconds": 5,
+        "say": "A sign at {setting} says fifty-three. How do we write that in digits?"
+      },
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "tens": 5,
+          "ones": 3,
+          "digits": true
+        },
+        "seconds": 6,
+        "say": "The first word, fifty, means 5 tens. The second word, three, means 3 ones."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "fifty-three = 53",
+          "sub": "tens word, then ones word"
+        },
+        "seconds": 5,
+        "say": "So fifty-three is 53. The tens word comes first, then the ones word."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "words",
+            "text": "fourteen"
+          }
+        },
+        "seconds": 4,
+        "say": "This one says fourteen. It starts with four, so it's 40! Which number is fourteen, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "words",
+              "text": "fourteen"
+            },
+            "options": [
+              {
+                "label": "14",
+                "value": "14"
+              },
+              {
+                "label": "40",
+                "value": "40"
+              },
+              {
+                "label": "41",
+                "value": "41"
+              }
+            ]
+          },
+          "answer": "14",
+          "diagnose": [
+            {
+              "response": "40",
+              "key": "teen_ty_confused"
+            },
+            {
+              "response": "41",
+              "key": "swap_tens_ones"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Fourteen ends in -teen: 1 ten and 4 ones. That's 14.",
+            "teen_ty_confused": "That's what I said! But forty ends in -ty. Fourteen ends in -teen: 14.",
+            "swap_tens_ones": "41 is forty-one. Fourteen is 1 ten and 4 ones: 14.",
+            "other": "Fourteen is ten and four more: 14."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number",
+            "n": 68
+          }
+        },
+        "seconds": 4,
+        "say": "Your turn. Which words say 68?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "number",
+              "n": 68
+            },
+            "options": [
+              {
+                "label": "eighty-six",
+                "value": "eighty-six"
+              },
+              {
+                "label": "sixty-eight",
+                "value": "sixty-eight"
+              },
+              {
+                "label": "six-eight",
+                "value": "six-eight"
+              }
+            ]
+          },
+          "answer": "sixty-eight",
+          "diagnose": [
+            {
+              "response": "eighty-six",
+              "key": "swap_tens_ones"
+            },
+            {
+              "response": "six-eight",
+              "key": "digit_names"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 6 tens is sixty, 8 ones is eight: sixty-eight.",
+            "swap_tens_ones": "Eighty-six is 86. In 68 the 6 is the tens digit: sixty-eight.",
+            "digit_names": "The 6 means 6 tens, and we call that sixty. So it's sixty-eight.",
+            "other": "6 tens is sixty, then eight: sixty-eight."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv5-k2-reteach",
+    "title": "Blocks say the words",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "tens": 7,
+            "ones": 2
+          },
+          "caption": "seventy-two"
+        },
+        "seconds": 6,
+        "say": "7 tens is seventy. 2 ones is two. Seventy-two."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "seventy-two = 72"
+        },
+        "seconds": 4,
+        "say": "We write seventy-two as 72. Seventy gives the 7, two gives the 2."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": {
+            "choose": [
+              "any",
+              "any",
+              "teen",
+              "ty"
+            ]
+          },
+          "rt": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "e": {
+            "int": [
+              0,
+              7
+            ]
+          },
+          "r": "10 * rt + 1 + (rt + e) % 9",
+          "tt": {
+            "int": [
+              3,
+              9
+            ]
+          },
+          "n": "kind == 'teen' ? 10 + tt : (kind == 'ty' ? 10 * tt : r)"
+        },
+        "rep": "text-passage",
+        "prompt": "Write this number in digits.",
+        "say": "Read the number word. Type it in digits.",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "words",
+            "text": "{words(n)}"
+          },
+          "maxDigits": 3
+        },
+        "answer": "n",
+        "explain": "{upper(slice(words(n), 0, 1)) + slice(words(n), 1) + ' is ' + plural(tens(n), 'ten') + (ones(n) == 0 ? '' : ' and ' + plural(ones(n), 'one'))}: {n}.",
+        "misconceptions": [
+          {
+            "id": "teen_ty_confused",
+            "when": "(kind == 'teen' && response == 10 * ones(n)) || (kind == 'ty' && response == 10 + tens(n))",
+            "example": "kind == 'teen' ? 10 * ones(n) : (kind == 'ty' ? 10 + tens(n) : n)"
+          },
+          {
+            "id": "wrote_parts_separately",
+            "when": "kind == 'any' && response == 100 * tens(n) + ones(n)",
+            "example": "kind == 'any' ? 100 * tens(n) + ones(n) : n"
+          },
+          {
+            "id": "swap_tens_ones",
+            "when": "kind == 'any' && response == 10 * ones(n) + tens(n)",
+            "example": "kind == 'any' ? 10 * ones(n) + tens(n) : n"
+          }
+        ],
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "any",
+                "any",
+                "ty"
+              ]
+            },
+            "rt": {
+              "int": [
+                2,
+                5
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "teen",
+                "ty",
+                "teen",
+                "ty",
+                "any"
+              ]
+            }
+          }
+        },
+        "band3Trap": {
+          "reason": "mostly teen and -ty numbers (fourteen, forty)",
+          "when": "kind != 'any'",
+          "rules": [
+            "teen_ty_confused"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": {
+            "choose": [
+              "any",
+              "any",
+              "teen",
+              "ty"
+            ]
+          },
+          "rt": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "e": {
+            "int": [
+              0,
+              7
+            ]
+          },
+          "r": "10 * rt + 1 + (rt + e) % 9",
+          "tt": {
+            "int": [
+              3,
+              9
+            ]
+          },
+          "n": "kind == 'teen' ? 10 + tt : (kind == 'ty' ? 10 * tt : r)",
+          "w1": "kind == 'teen' ? words(10 * ones(n)) : (kind == 'ty' ? words(10 + tens(n)) : words(10 * ones(n) + tens(n)))",
+          "w2": "kind == 'any' ? words(tens(n)) + '-' + words(ones(n)) : words(kind == 'teen' ? ones(n) : tens(n))"
+        },
+        "rep": "symbols",
+        "prompt": "Which words say {n}?",
+        "say": "Which words say this number?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "number",
+            "n": "{n}"
+          },
+          "options": "{[words(n), w1, w2]}"
+        },
+        "answer": "words(n)",
+        "explain": "{n} is {plural(tens(n), 'ten') + (ones(n) == 0 ? '' : ' and ' + plural(ones(n), 'one'))}: {words(n)}.",
+        "misconceptions": [
+          {
+            "id": "teen_ty_confused",
+            "when": "kind != 'any' && response == w1",
+            "example": "kind != 'any' ? w1 : words(n)"
+          },
+          {
+            "id": "swap_tens_ones",
+            "when": "kind == 'any' && response == w1",
+            "example": "kind == 'any' ? w1 : words(n)"
+          },
+          {
+            "id": "digit_names",
+            "when": "kind == 'any' && response == w2",
+            "example": "kind == 'any' ? w2 : words(n)"
+          }
+        ],
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "any",
+                "any",
+                "ty"
+              ]
+            },
+            "rt": {
+              "int": [
+                2,
+                5
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "teen",
+                "ty",
+                "teen",
+                "ty",
+                "any"
+              ]
+            }
+          }
+        },
+        "band3Trap": {
+          "reason": "mostly teen and -ty numbers (fourteen, forty)",
+          "when": "kind != 'any'",
+          "rules": [
+            "teen_ty_confused"
+          ]
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "teen_ty_confused",
+      "description": "Mixes up -teen and -ty numbers (fourteen → 40, seventy → seventeen)",
+      "reaction": "Look at the end: -teen is ten and some ones, -ty is tens. It's {answer}.",
+      "hint": "Does the word end in -teen or -ty?"
+    },
+    {
+      "id": "wrote_parts_separately",
+      "description": "Writes each part of the number name as its own numeral (sixty-four → 604)",
+      "reaction": "The ones go where the zero was, so there are just two digits. It's {answer}.",
+      "hint": "How many tens? How many ones? Write just those two digits."
+    },
+    {
+      "id": "swap_tens_ones",
+      "description": "Matches the digits the wrong way round (68 → eighty-six)",
+      "reaction": "The tens word comes first and matches the first digit. It's {answer}.",
+      "hint": "What is the first digit worth? Find the word for that many tens."
+    },
+    {
+      "id": "digit_names",
+      "description": "Names each digit instead of using the tens word (68 → six-eight)",
+      "reaction": "The first digit is tens, so it needs a tens word like sixty. It's {answer}.",
+      "hint": "How many tens does the first digit show? Start with the tens word, like twenty or thirty."
+    }
+  ]
+}

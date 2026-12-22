@@ -1,0 +1,206 @@
+{
+  "unit": "MA.Y2.AS.2.k6",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch C; review-lint clean-up 2026-12-15",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): recall and use addition and subtraction facts to 20 fluently, and derive and use related facts up to 100",
+    "KP description MA.Y2.AS.2.k6"
+  ],
+  "meta": { "title": "Take away within 20" },
+  "intro": "Today: take away a one-digit number within 20. We'll go back to 10 first!",
+  "win": "You can take away within 20, {name}! Back to 10 first, then the rest.",
+  "parentTip": "make 13 with a full egg box of 10 and 3 loose buttons. Take away 5: the 3 loose ones first, then 2 from the box. How many are left?",
+  "episode": {
+    "id": "as2-k6-main",
+    "title": "Back to 10",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "ten_frame", "filled": 13, "frames": 2 }, "caption": "13, give 5 away" },
+        "seconds": 5,
+        "say": "I've got 13 {items}: a full ten and 3 more. I give 5 away."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "ten_frame", "filled": 10, "frames": 2 }, "caption": "13 − 3 = 10" },
+        "seconds": 5,
+        "say": "5 is 3 and 2. First I take the 3 loose ones. That leaves 10."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "ten_frame", "filled": 8, "frames": 2 }, "caption": "10 − 2 = 8" },
+        "seconds": 5,
+        "say": "Then I take 2 more from the ten. 8 are left. So 13 − 5 = 8."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "14 − 6 = ?" },
+        "seconds": 5,
+        "say": "14 − 6. The ones are 4 and 6. 6 take away 4 is 2, so it's 12! What is 14 take away 6, {name}?",
+        "yourTurn": {
+          "widget": { "type": "number-entry", "show": { "kind": "equation", "parts": [14, "−", 6, "=", null] } },
+          "answer": 8,
+          "diagnose": [
+            { "response": 12, "key": "smaller_from_larger" },
+            { "response": 9, "key": "off_by_one" }
+          ],
+          "react": {
+            "correct": "Yes! I swapped the ones round. Take 4 to get to 10, then 2 more: 8.",
+            "smaller_from_larger": "That's what I did! But we take 6 away from 14. Back 4 to 10, then 2 more: 8.",
+            "off_by_one": "Don't count the 14. Back 4 to 10, then back 2 more: 8.",
+            "other": "6 is 4 and 2. 14 take away 4 is 10. 10 take away 2 is 8."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "11 − 3 = ?" },
+        "seconds": 4,
+        "say": "Your turn. 11 take away 3. Go back to 10 first.",
+        "yourTurn": {
+          "widget": { "type": "number-entry", "show": { "kind": "equation", "parts": [11, "−", 3, "=", null] } },
+          "answer": 8,
+          "diagnose": [
+            { "response": 12, "key": "smaller_from_larger" },
+            { "response": 9, "key": "off_by_one" },
+            { "response": 14, "key": "added" }
+          ],
+          "react": {
+            "correct": "Yes! Back 1 to 10, then 2 more: 8. 11 − 3 = 8.",
+            "smaller_from_larger": "Swapping the ones changes the answer. 3 is 1 and 2: 11 back 1 is 10, back 2 more is 8.",
+            "off_by_one": "Don't count the 11. Hop back: 10, 9, 8. It's 8.",
+            "added": "14 is 11 and 3 more. Take away leaves fewer: 11 − 3 = 8.",
+            "other": "3 is 1 and 2. 11 take away 1 is 10. Take 2 more: 8."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as2-k6-reteach",
+    "title": "Hop back to 10",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": { "min": 0, "max": 20, "start": 13, "jumps": [-3, -2], "labelEvery": 2 },
+        "seconds": 6,
+        "say": "13 − 5. Hop back 3 to land on 10. Then hop back 2 more: 8."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "13 − 5 = 8", "sub": "back to 10 first" },
+        "seconds": 4,
+        "say": "5 is 3 and 2. Back to 10 first, then the rest. 13 − 5 = 8."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "a": { "int": [11, 19] },
+          "b": { "int": [1, 9] },
+          "kind": { "choose": ["cross", "cross", "cross", "easy"] }
+        },
+        "bands": {
+          "1": { "kind": { "choose": ["easy", "easy", "cross"] } },
+          "3": { "kind": { "choose": ["cross"] }, "b": { "int": [5, 9] } }
+        },
+        "where": ["kind == 'cross' ? ones(a) < b : ones(a) >= b"],
+        "rep": "symbols",
+        "prompt": "{a} − {b} = ?",
+        "say": "What is {a} take away {b}?",
+        "widget": { "type": "number-entry", "show": { "kind": "equation", "parts": ["{a}", "−", "{b}", "=", null] } },
+        "answer": "a - b",
+        "answerText": "{a} take away {b} is {a - b}",
+        "explain": "{ones(a) < b ? b + ' is ' + ones(a) + ' and ' + (b - ones(a)) + '. ' + a + ' back ' + ones(a) + ' is 10, back ' + (b - ones(a)) + ' more is ' + (a - b) : ones(a) + ' take away ' + b + ' is ' + (ones(a) - b) + ', so ' + a + ' − ' + b + ' = ' + (a - b)}.",
+        "misconceptions": [
+          { "id": "smaller_from_larger", "when": "ones(a) < b && b != 2 * ones(a) && response == 10 + b - ones(a)", "example": "ones(a) < b && b != 2 * ones(a) ? 10 + b - ones(a) : a - b" },
+          { "id": "off_by_one", "when": "response == a - b + 1", "example": "a - b + 1", "overlapOk": "counting the start number again is the misconception (the fencepost); one direction only" },
+          { "id": "added", "when": "response == a + b", "example": "a + b" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "a": { "int": [11, 18] },
+          "b": { "int": [2, 9] }
+        },
+        "bands": { "3": { "b": { "int": [5, 9] } } },
+        "where": ["ones(a) < b"],
+        "rep": "ten-frame",
+        "prompt": "{a} take away {b}. How many are left?",
+        "say": "There are {a} in the frames. Take away {b}. How many are left?",
+        "widget": { "type": "number-entry", "show": { "kind": "ten_frame", "filled": "{a}", "frames": 2 } },
+        "answer": "a - b",
+        "answerText": "{a - b} left",
+        "explain": "Take {ones(a)} to get back to 10, then {b - ones(a)} more. {a} − {b} = {a - b}.",
+        "misconceptions": [
+          { "id": "smaller_from_larger", "when": "b != 2 * ones(a) && response == 10 + b - ones(a)", "example": "b != 2 * ones(a) ? 10 + b - ones(a) : a - b" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": { "int": [4, 9] },
+          "k": { "choose": [1, -1] },
+          "r1": { "int": [0, 99] },
+          "r2": { "int": [0, 99] },
+          "r3": { "int": [0, 99] },
+          "a1": "10 + r1 % (t + 1)",
+          "a2": "10 + (r1 % (t + 1) + 1 + r2 % t) % (t + 1)",
+          "u": "t + k",
+          "a3": "10 + r3 % (u + 1)"
+        },
+        "where": ["a1 - t <= 9", "a2 - t <= 9", "a3 - u <= 9", "a1 - t >= 1", "a2 - t >= 1", "a3 - u >= 1"],
+        "bands": { "3": { "a3": "a1" } },
+        "band3Trap": { "reason": "the wrong card starts with the same number as a right card and takes away one more or one less", "when": "a3 == a1" },
+        "rep": "symbols",
+        "prompt": "Which facts make {t}?",
+        "say": "Sort the facts. Which ones make {t}?",
+        "widget": {
+          "type": "drag-sort",
+          "show": { "kind": "none" },
+          "items": [
+            { "label": "{a1} − {a1 - t}", "say": "{a1} take away {a1 - t}", "value": "a" },
+            { "label": "{a2} − {a2 - t}", "say": "{a2} take away {a2 - t}", "value": "b" },
+            { "label": "{a3} − {a3 - u}", "say": "{a3} take away {a3 - u}", "value": "c" }
+          ],
+          "buckets": [
+            { "label": "makes {t}", "value": "yes" },
+            { "label": "does not make {t}", "value": "no" }
+          ]
+        },
+        "answer": "[['a', 'yes'], ['b', 'yes'], ['c', 'no']]",
+        "answerText": "{a1} − {a1 - t} and {a2} − {a2 - t} make {t}",
+        "explain": "{a1} − {a1 - t} = {t} and {a2} − {a2 - t} = {t}. But {a3} − {a3 - u} = {u}."
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "smaller_from_larger",
+      "description": "Takes the smaller ones digit from the larger whatever the order (14 − 6: does 6 − 4 = 2 and answers 12)",
+      "reaction": "Swapping the numbers in a take away changes the answer. Go back to 10 first, then the rest. It's {answer}.",
+      "hint": "How many do you take to get back to 10? How many more after that?"
+    },
+    {
+      "id": "off_by_one",
+      "description": "Counts the starting number when counting back (11 − 3: says 11, 10, 9 and answers 9)",
+      "reaction": "Don't count the number you start on. Count the hops back. It's {answer}.",
+      "hint": "Put your finger on the first number. Hop back one step at a time."
+    },
+    {
+      "id": "added",
+      "description": "Adds instead of taking away (11 − 3 answered 14)",
+      "reaction": "That's more than we started with. Take away leaves fewer. It's {answer}.",
+      "hint": "Look at the sign. Will there be more or fewer?"
+    }
+  ]
+}

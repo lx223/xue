@@ -1,0 +1,152 @@
+{
+  "unit": "MA.Y2.AS.1.k6",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch B; review-lint clean-up 2026-12-15",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): solve problems with addition and subtraction using concrete objects and pictorial representations",
+    "KP description MA.Y2.AS.1.k6"
+  ],
+  "meta": { "title": "Take away, count what's left" },
+  "intro": "Today: take some away and count how many are left.",
+  "win": "You can take away and find what's left, {name}!",
+  "parentTip": "put 12 spoons on the table. Take some away and hide them. How many are left? Count to check.",
+  "episode": {
+    "id": "as1-k6-main",
+    "title": "What's left?",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "objects", "count": 9 }, "caption": "9" },
+        "seconds": 5,
+        "say": "I have 9 {items}. I give 3 away. How many are left?"
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "ten_frame", "filled": 9 }, "caption": "9 in the frame" },
+        "seconds": 5,
+        "say": "Put the 9 in a ten frame. Now take 3 away, one at a time."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "ten_frame", "filled": 6 }, "caption": "6 left" },
+        "seconds": 5,
+        "say": "8, 7, 6. Count what's left: 6."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "9 − 3 = 6", "sub": "take away, count what's left" },
+        "seconds": 5,
+        "say": "We write 9 − 3 = 6. The minus sign means take away. The answer is what's left."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "ten_frame", "filled": 12, "frames": 2 }, "caption": "12 take away 4" },
+        "seconds": 6,
+        "say": "12 take away 4. I take 4 away and count them: 1, 2, 3, 4. So the answer is 4! How many are left, {name}?",
+        "yourTurn": {
+          "widget": { "type": "number-entry", "show": { "kind": "equation", "parts": [12, "−", 4, "=", null] } },
+          "answer": 8,
+          "diagnose": [
+            { "response": 4, "key": "counted_taken_away" },
+            { "response": 16, "key": "added" }
+          ],
+          "react": {
+            "correct": "Yes, 8! I counted the ones I took away. We need the ones that are left: 8.",
+            "counted_taken_away": "That's what I did! But 4 is how many went away. Count the ones still there: 8.",
+            "added": "16 is 12 and 4 more. Take away makes fewer: 12 − 4 = 8.",
+            "other": "Start with 12, take 4 away: 11, 10, 9, 8. There are 8 left."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "ten_frame", "filled": 15, "frames": 2 }, "caption": "15 take away 6" },
+        "seconds": 5,
+        "say": "Your turn. 15 take away 6. How many are left?",
+        "yourTurn": {
+          "widget": { "type": "number-entry", "show": { "kind": "equation", "parts": [15, "−", 6, "=", null] } },
+          "answer": 9,
+          "diagnose": [
+            { "response": 21, "key": "added" },
+            { "response": 6, "key": "counted_taken_away" }
+          ],
+          "react": {
+            "correct": "Yes! 15 take away 6 leaves 9.",
+            "added": "21 is 15 and 6 more. Taking away leaves fewer: 15 − 6 = 9.",
+            "counted_taken_away": "6 went away. How many are still there? 9.",
+            "other": "Take 5 from the second frame, then 1 more from the full ten: 9 are left."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as1-k6-reteach",
+    "title": "Hop back",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": { "min": 0, "max": 20, "start": 9, "jumps": [-1, -1, -1], "labelEvery": 2 },
+        "seconds": 6,
+        "say": "Start at 9. Each one we take away is a hop back: 8, 7, 6."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "9 − 3 = 6", "sub": "where we land is what's left" },
+        "seconds": 5,
+        "say": "We land on 6. That's how many are left: 9 − 3 = 6."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": { "n": { "int": [6, 20] }, "t": { "int": [2, 9] } },
+        "bands": { "1": { "n": { "int": [4, 10] }, "t": { "int": [1, 4] } }, "3": { "n": { "int": [12, 20] }, "t": { "int": [5, 9] } } },
+        "where": ["t < n"],
+        "rep": "objects",
+        "prompt": "{n} counters. Take away {t}. How many are left?",
+        "widget": { "type": "number-entry", "show": { "kind": "objects", "count": "{n}", "shape": "dot" } },
+        "answer": "n - t",
+        "explain": "{n} take away {t} leaves {n - t}.",
+        "misconceptions": [
+          { "id": "added", "when": "response == n + t", "example": "n + t" },
+          { "id": "counted_taken_away", "when": "abs(n - 2 * t) > 1 && response == t", "example": "abs(n - 2 * t) > 1 ? t : n - t", "overlapOk": "giving the number taken away, which is shown, is the misconception" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": { "i": { "int": [0, 3] }, "n": { "int": [6, 20] }, "t": { "int": [2, 9] } },
+        "bands": { "1": { "n": { "int": [4, 10] }, "t": { "int": [1, 4] } }, "3": { "n": { "int": [12, 20] }, "t": { "int": [5, 9] } } },
+        "where": ["t < n"],
+        "rep": "picture",
+        "prompt": "{n} {at(['marbles', 'balls', 'stars', 'gems'], i)}. {t == 1 ? '1 is' : t + ' are'} taken away. How many are left?",
+        "widget": { "type": "number-entry", "show": { "kind": "objects", "count": "{n}", "shape": "{at(['marble', 'ball', 'star', 'gem'], i)}" } },
+        "answer": "n - t",
+        "explain": "Count back {t} from {n}: {n - t == 1 ? '1 is' : (n - t) + ' are'} left.",
+        "misconceptions": [
+          { "id": "added", "when": "response == n + t", "example": "n + t" },
+          { "id": "counted_taken_away", "when": "abs(n - 2 * t) > 1 && response == t", "example": "abs(n - 2 * t) > 1 ? t : n - t", "overlapOk": "giving the number taken away, which is shown, is the misconception" }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "counted_taken_away",
+      "description": "Gives the number taken away instead of the number left (12 take away 4 → 4)",
+      "reaction": "That's how many went away. The answer is how many are left: {answer}.",
+      "hint": "Cover the ones you took away. How many can you still see?"
+    },
+    {
+      "id": "added",
+      "description": "Adds instead of taking away (15 take away 6 → 21)",
+      "reaction": "Taking away leaves fewer, not more. It's {answer}.",
+      "hint": "Should there be more or fewer at the end?"
+    }
+  ]
+}

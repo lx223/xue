@@ -1,0 +1,299 @@
+{
+  "unit": "MA.Y2.S.1.k5",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch J",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): interpret and construct simple pictograms, tally charts, block diagrams and simple tables",
+    "KP description MA.Y2.S.1.k5"
+  ],
+  "meta": { "title": "Same data, different pictures" },
+  "intro": "Today: the same numbers can be shown in a table, a tally, a pictogram or blocks.",
+  "win": "You can spot the same data shown different ways, {name}. One name at a time!",
+  "parentTip": "count the cups, plates and bowls in a cupboard. Show the numbers as tally marks, then as towers of bricks. Do they match?",
+  "episode": {
+    "id": "s1-k5-main",
+    "title": "Four ways",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": { "kind": "table", "header": ["Pet", "Number"], "rows": [["Cat", 3], ["Dog", 5], ["Fish", 2]] },
+          "caption": "Cat 3, Dog 5, Fish 2"
+        },
+        "seconds": 5,
+        "say": "My friends told me their pets. Here's a table: 3 cats, 5 dogs and 2 fish."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": { "kind": "row", "items": [
+            { "kind": "tally_chart", "categories": ["Cat", "Dog", "Fish"], "values": [3, 5, 2] },
+            { "kind": "block_diagram", "categories": ["Cat", "Dog", "Fish"], "values": [3, 5, 2] }
+          ] },
+          "caption": "same numbers, new pictures"
+        },
+        "seconds": 6,
+        "say": "A tally chart and a block diagram can show the same data. Cat 3, Dog 5, Fish 2 in both."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "Same data?", "sub": "check each name has the same number" },
+        "seconds": 4,
+        "say": "To check, take one name at a time. Does it have the same number in both?"
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": { "kind": "row", "items": [
+            { "kind": "table", "header": ["Pet", "Number"], "rows": [["Cat", 3], ["Dog", 5], ["Fish", 2]] },
+            { "kind": "pictogram", "categories": ["Cat", "Dog", "Fish"], "values": [5, 3, 2], "key": 1 }
+          ] }
+        },
+        "seconds": 6,
+        "say": "This pictogram has a 3, a 5 and a 2, just like the table. So it matches! Do you agree, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": { "kind": "row", "items": [
+              { "kind": "table", "header": ["Pet", "Number"], "rows": [["Cat", 3], ["Dog", 5], ["Fish", 2]] },
+              { "kind": "pictogram", "categories": ["Cat", "Dog", "Fish"], "values": [5, 3, 2], "key": 1 }
+            ] },
+            "options": [ { "label": "Yes, it matches", "value": "yes" }, { "label": "No, it doesn't", "value": "no" } ]
+          },
+          "answer": "no",
+          "diagnose": [{ "response": "yes", "key": "category_mixup" }],
+          "react": {
+            "correct": "Right, it doesn't match! The table says Cat 3, but the pictogram has 5 cats.",
+            "category_mixup": "That's what I thought! But check Cat: 3 in the table, 5 in the pictogram. They don't match.",
+            "other": "Check Cat: 3 in the table but 5 in the pictogram. So it doesn't match."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "block_diagram", "categories": ["Red", "Blue", "Green"], "values": [6, 2, 4] } },
+        "seconds": 4,
+        "say": "Your turn. Match each colour to its number from the block diagram.",
+        "yourTurn": {
+          "widget": {
+            "type": "match-pairs",
+            "show": { "kind": "block_diagram", "categories": ["Red", "Blue", "Green"], "values": [6, 2, 4] },
+            "left": [ { "label": "Red", "value": "Red" }, { "label": "Blue", "value": "Blue" }, { "label": "Green", "value": "Green" } ],
+            "right": [ { "label": "2", "value": "2" }, { "label": "4", "value": "4" }, { "label": "6", "value": "6" } ]
+          },
+          "answer": [["Red", "6"], ["Blue", "2"], ["Green", "4"]],
+          "react": {
+            "correct": "Yes! Red has 6 blocks, Blue 2 and Green 4. A table would say the same.",
+            "other": "Count each tower of blocks: Red 6, Blue 2, Green 4."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "s1-k5-reteach",
+    "title": "One thing, one mark",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "objects", "count": 4 }, "caption": "4" },
+        "seconds": 5,
+        "say": "Here are 4 {items}. Let's show 4 in different ways."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": { "kind": "row", "items": [
+            { "kind": "tally_chart", "categories": ["Mine"], "values": [4] },
+            { "kind": "block_diagram", "categories": ["Mine"], "values": [4] },
+            { "kind": "pictogram", "categories": ["Mine"], "values": [4], "key": 1 }
+          ] },
+          "caption": "4 marks, 4 blocks, 4 symbols"
+        },
+        "seconds": 7,
+        "say": "4 tally marks, 4 blocks, 4 symbols. Each one stands for one thing, so they all show 4."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": { "int": [0, 3] },
+          "cats": "at([['Red', 'Blue', 'Green'], ['Cat', 'Dog', 'Fish'], ['Sun', 'Rain', 'Snow'], ['Apple', 'Pear', 'Plum']], t)",
+          "a": { "int": [1, 10] },
+          "b": { "int": [1, 10] },
+          "c": { "int": [1, 10] },
+          "pos": { "int": [0, 2] },
+          "o": { "int": [0, 2] }
+        },
+        "bands": {
+          "1": { "a": { "int": [1, 6] }, "b": { "int": [1, 6] }, "c": { "int": [1, 6] } },
+          "3": { "a": { "int": [6, 11] }, "b": "a + 1", "c": { "int": [2, 12] } }
+        },
+        "where": ["a != b", "b != c", "a != c"],
+        "rep": "tally-chart",
+        "prompt": "Which block diagram shows the same data?",
+        "say": "Look at the tally chart. Which block diagram shows the same data?",
+        "widget": {
+          "type": "single-choice",
+          "show": { "kind": "tally_chart", "categories": "{cats}", "values": "{[a, b, c]}" },
+          "options": [
+            { "label": "A", "value": "A", "visual": { "kind": "block_diagram", "categories": "{cats}",
+              "values": "{0 == pos ? [a, b, c] : (0 == (pos + 1) % 3 ? [b, a, c] : [a + (o == 0 ? 1 : 0), b + (o == 1 ? 1 : 0), c + (o == 2 ? 1 : 0)])}" } },
+            { "label": "B", "value": "B", "visual": { "kind": "block_diagram", "categories": "{cats}",
+              "values": "{1 == pos ? [a, b, c] : (1 == (pos + 1) % 3 ? [b, a, c] : [a + (o == 0 ? 1 : 0), b + (o == 1 ? 1 : 0), c + (o == 2 ? 1 : 0)])}" } },
+            { "label": "C", "value": "C", "visual": { "kind": "block_diagram", "categories": "{cats}",
+              "values": "{2 == pos ? [a, b, c] : (2 == (pos + 1) % 3 ? [b, a, c] : [a + (o == 0 ? 1 : 0), b + (o == 1 ? 1 : 0), c + (o == 2 ? 1 : 0)])}" } }
+          ]
+        },
+        "shuffle": false,
+        "answer": "at(['A', 'B', 'C'], pos)",
+        "answerText": "Block diagram {at(['A', 'B', 'C'], pos)} has the same data",
+        "explain": "The tallies show {at(cats, 0)} {a}, {at(cats, 1)} {b}, {at(cats, 2)} {c}. Block diagram {at(['A', 'B', 'C'], pos)} has the same number of blocks for each.",
+        "misconceptions": [
+          { "id": "category_mixup", "when": "response == at(['A', 'B', 'C'], (pos + 1) % 3)", "example": "at(['A', 'B', 'C'], (pos + 1) % 3)" },
+          { "id": "row_miscounted", "when": "response == at(['A', 'B', 'C'], (pos + 2) % 3)", "example": "at(['A', 'B', 'C'], (pos + 2) % 3)" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": { "int": [0, 3] },
+          "cats": "at([['Red', 'Blue', 'Green'], ['Cat', 'Dog', 'Fish'], ['Sun', 'Rain', 'Snow'], ['Apple', 'Pear', 'Plum']], t)",
+          "head": "at(['Colour', 'Pet', 'Weather', 'Fruit'], t)",
+          "a": { "int": [1, 8] },
+          "b": { "int": [1, 8] },
+          "c": { "int": [1, 8] },
+          "pos": { "int": [0, 2] },
+          "o": { "int": [0, 2] }
+        },
+        "bands": {
+          "1": { "a": { "int": [1, 5] }, "b": { "int": [1, 5] }, "c": { "int": [1, 5] } },
+          "3": { "a": { "int": [4, 8] }, "b": "a + 1", "c": { "int": [1, 9] } }
+        },
+        "band3Trap": "the swapped rows differ by only 1, so the wrong pictogram looks almost right",
+        "where": ["a != b", "b != c", "a != c"],
+        "rep": "table",
+        "prompt": "Which pictogram shows the same data as the table?",
+        "say": "Look at the table. Which pictogram shows the same data? Each symbol is 1.",
+        "widget": {
+          "type": "single-choice",
+          "show": { "kind": "table", "header": ["{head}", "Number"], "rows": [["{at(cats, 0)}", "{a}"], ["{at(cats, 1)}", "{b}"], ["{at(cats, 2)}", "{c}"]] },
+          "options": [
+            { "label": "A", "value": "A", "visual": { "kind": "pictogram", "categories": "{cats}", "key": 1,
+              "values": "{0 == pos ? [a, b, c] : (0 == (pos + 1) % 3 ? [b, a, c] : [a + (o == 0 ? 1 : 0), b + (o == 1 ? 1 : 0), c + (o == 2 ? 1 : 0)])}" } },
+            { "label": "B", "value": "B", "visual": { "kind": "pictogram", "categories": "{cats}", "key": 1,
+              "values": "{1 == pos ? [a, b, c] : (1 == (pos + 1) % 3 ? [b, a, c] : [a + (o == 0 ? 1 : 0), b + (o == 1 ? 1 : 0), c + (o == 2 ? 1 : 0)])}" } },
+            { "label": "C", "value": "C", "visual": { "kind": "pictogram", "categories": "{cats}", "key": 1,
+              "values": "{2 == pos ? [a, b, c] : (2 == (pos + 1) % 3 ? [b, a, c] : [a + (o == 0 ? 1 : 0), b + (o == 1 ? 1 : 0), c + (o == 2 ? 1 : 0)])}" } }
+          ]
+        },
+        "shuffle": false,
+        "answer": "at(['A', 'B', 'C'], pos)",
+        "answerText": "Pictogram {at(['A', 'B', 'C'], pos)} has the same data",
+        "explain": "The table says {at(cats, 0)} {a}, {at(cats, 1)} {b}, {at(cats, 2)} {c}. Only pictogram {at(['A', 'B', 'C'], pos)} matches every row.",
+        "misconceptions": [
+          { "id": "category_mixup", "when": "response == at(['A', 'B', 'C'], (pos + 1) % 3)", "example": "at(['A', 'B', 'C'], (pos + 1) % 3)" },
+          { "id": "row_miscounted", "when": "response == at(['A', 'B', 'C'], (pos + 2) % 3)", "example": "at(['A', 'B', 'C'], (pos + 2) % 3)" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": { "int": [0, 3] },
+          "cats": "at([['Red', 'Blue'], ['Cat', 'Dog'], ['Sun', 'Rain'], ['Apple', 'Pear']], t)",
+          "a": { "int": [1, 9] },
+          "b": { "int": [1, 9] },
+          "c": { "int": [1, 9] },
+          "d": { "int": [1, 9] },
+          "p": "[a, b]",
+          "q": "[b, a]",
+          "r": "[c, d]",
+          "rot": { "int": [0, 2] },
+          "sets": "[p, q, r]"
+        },
+        "bands": {
+          "1": { "a": { "int": [1, 6] }, "b": { "int": [1, 6] }, "c": { "int": [1, 6] }, "d": { "int": [1, 6] } },
+          "3": { "a": { "int": [3, 9] }, "b": { "int": [3, 9] }, "r": "[a, b + 1]" }
+        },
+        "band3Trap": "the third chart is only one block away from the first, so all three look alike",
+        "where": ["a != b", "str(r) != str(p)", "str(r) != str(q)"],
+        "rep": "block-diagram",
+        "prompt": "Match each tally chart to its block diagram.",
+        "say": "Check one name at a time. Match each tally chart to the block diagram with the same data.",
+        "widget": {
+          "type": "match-pairs",
+          "left": [
+            { "value": "L1", "visual": { "kind": "tally_chart", "categories": "{cats}", "values": "{at(sets, rot)}" } },
+            { "value": "L2", "visual": { "kind": "tally_chart", "categories": "{cats}", "values": "{at(sets, (rot + 1) % 3)}" } },
+            { "value": "L3", "visual": { "kind": "tally_chart", "categories": "{cats}", "values": "{at(sets, (rot + 2) % 3)}" } }
+          ],
+          "right": [
+            { "value": "R1", "visual": { "kind": "block_diagram", "categories": "{cats}", "values": "{at(sets, rot)}" } },
+            { "value": "R2", "visual": { "kind": "block_diagram", "categories": "{cats}", "values": "{at(sets, (rot + 1) % 3)}" } },
+            { "value": "R3", "visual": { "kind": "block_diagram", "categories": "{cats}", "values": "{at(sets, (rot + 2) % 3)}" } }
+          ]
+        },
+        "answer": "[['L1', 'R1'], ['L2', 'R2'], ['L3', 'R3']]",
+        "answerText": "Each tally chart goes with the block diagram that matches it name by name",
+        "explain": "Two charts use {a} and {b}, but with the names swapped. Check {at(cats, 0)} first: {a} or {b}? Then check {at(cats, 1)}."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": { "int": [0, 3] },
+          "cats": "at([['Red', 'Blue', 'Green'], ['Cat', 'Dog', 'Fish'], ['Sun', 'Rain', 'Snow'], ['Apple', 'Pear', 'Plum']], t)",
+          "a": { "int": [1, 9] },
+          "b": { "int": [1, 9] },
+          "c": { "int": [1, 9] },
+          "same": { "choose": [0, 1] }
+        },
+        "bands": {
+          "1": { "a": { "int": [1, 6] }, "b": { "int": [1, 6] }, "c": { "int": [1, 6] } },
+          "3": { "a": { "int": [5, 9] }, "b": "a + 1", "c": { "int": [1, 10] } }
+        },
+        "where": ["a != b", "b != c", "a != c"],
+        "rep": "pictogram",
+        "prompt": "Do the pictogram and tally chart show the same data?",
+        "say": "Check each name. True or false: the tally chart shows the same data as the pictogram.",
+        "widget": {
+          "type": "true-false",
+          "show": { "kind": "row", "items": [
+            { "kind": "pictogram", "categories": "{cats}", "values": "{[a, b, c]}", "key": 1 },
+            { "kind": "tally_chart", "categories": "{cats}", "values": "{same == 1 ? [a, b, c] : [b, a, c]}" }
+          ] },
+          "statement": "The tally chart shows the same data as the pictogram."
+        },
+        "answer": "same == 1 ? 'true' : 'false'",
+        "answerText": "{same == 1 ? 'That\\'s true: every name has the same number in both' : 'That\\'s false: ' + at(cats, 0) + ' is ' + a + ' in the pictogram but ' + b + ' in the tally chart'}",
+        "explain": "{same == 1 ? 'Every name has the same number in both: ' + at(cats, 0) + ' ' + a + ', ' + at(cats, 1) + ' ' + b + ', ' + at(cats, 2) + ' ' + c + '.' : 'The pictogram has ' + at(cats, 0) + ' ' + a + ', but the tally chart has ' + at(cats, 0) + ' ' + b + '. They do not match.'}",
+        "misconceptions": [
+          { "id": "category_mixup", "when": "same == 0 && response == 'true'", "example": "'true'" }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "category_mixup",
+      "description": "Checks that the same numbers appear but not that each belongs to the same category (accepts Cat 5, Dog 3 for Cat 3, Dog 5)",
+      "reaction": "The same numbers are there, but not with the same names. {answer}.",
+      "hint": "Take one name. What number does it have in each picture?"
+    },
+    {
+      "id": "row_miscounted",
+      "description": "Checks only some rows, so picks a chart where one row is one too many (blocks for Dog 6 when the tally shows Dog 5)",
+      "reaction": "One row there is one too many. {answer}.",
+      "hint": "Check every row, not just the first one."
+    }
+  ]
+}

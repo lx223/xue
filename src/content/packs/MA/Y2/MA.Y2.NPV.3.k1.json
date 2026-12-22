@@ -1,0 +1,408 @@
+{
+  "unit": "MA.Y2.NPV.3.k1",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch A; review-lint clean-up 2026-12-15",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): identify, represent and estimate numbers using different representations, including the number line",
+    "KP description MA.Y2.NPV.3.k1"
+  ],
+  "meta": {
+    "title": "Count big piles in tens"
+  },
+  "intro": "Today: count big piles by making tens first.",
+  "win": "You can count big piles by making tens, {name}!",
+  "parentTip": "tip out a pile of pasta or buttons, make groups of ten together, then count the tens and the leftovers.",
+  "episode": {
+    "id": "npv3-k1-main",
+    "title": "Make tens, then count",
+    "beats": [
+      {
+        "scene": "Spill",
+        "props": {
+          "count": 34,
+          "item": "theme"
+        },
+        "seconds": 5,
+        "say": "Oh dear, my {items} spilled everywhere! How many are there?"
+      },
+      {
+        "scene": "BundleTens",
+        "props": {
+          "count": 34,
+          "item": "theme"
+        },
+        "seconds": 7,
+        "say": "Counting one by one, it's easy to lose your place. Let's make groups of ten."
+      },
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "tens": 3,
+          "ones": 4,
+          "digits": true
+        },
+        "seconds": 6,
+        "say": "3 tens and 4 ones. Count the tens: 10, 20, 30. Then the ones: 31, 32, 33, 34."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 26,
+            "frames": 3
+          }
+        },
+        "seconds": 4,
+        "say": "My turn with ten frames. 1 full frame, 2 full frames, and 6 more. That's 8! How many dots are there, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "ten_frame",
+              "filled": 26,
+              "frames": 3
+            }
+          },
+          "answer": 26,
+          "diagnose": [
+            {
+              "response": 8,
+              "key": "tens_counted_as_ones"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Each full frame is ten: 10, 20, then 6 more is 26.",
+            "tens_counted_as_ones": "That's what I did! But a full frame is ten, not one. 10, 20, then 6 more: 26.",
+            "other": "Each full frame holds 10. 10, 20, and 6 more is 26."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "objects",
+                "count": 40,
+                "groups": 4
+              },
+              {
+                "kind": "objects",
+                "count": 7
+              }
+            ]
+          }
+        },
+        "seconds": 4,
+        "say": "Your turn. Here are some groups of ten, and some loose ones. How many altogether?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "row",
+              "items": [
+                {
+                  "kind": "objects",
+                  "count": 40,
+                  "groups": 4
+                },
+                {
+                  "kind": "objects",
+                  "count": 7
+                }
+              ]
+            }
+          },
+          "answer": 47,
+          "diagnose": [
+            {
+              "response": 11,
+              "key": "tens_counted_as_ones"
+            },
+            {
+              "response": 74,
+              "key": "swap_tens_ones"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 4 tens is 40, and 7 more is 47.",
+            "tens_counted_as_ones": "Each group is ten, not one. 10, 20, 30, 40, then 7 more: 47.",
+            "swap_tens_ones": "4 tens and 7 ones: the tens digit is 4, so it's 47.",
+            "other": "Count the groups in tens: 10, 20, 30, 40. Then 41, 42… 47."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv3-k1-reteach",
+    "title": "Jump in tens, step in ones",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 40,
+          "start": 0,
+          "jumps": [
+            10,
+            10,
+            10,
+            1,
+            1,
+            1,
+            1
+          ],
+          "labelEvery": 10
+        },
+        "seconds": 8,
+        "say": "3 groups of ten and 4 more. Jump ten, ten, ten. Then step one, two, three, four."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "30 and 4 is 34",
+          "sub": "tens first, then ones"
+        },
+        "seconds": 4,
+        "say": "We land on 34. Tens first, then ones."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "nt": {
+            "int": [
+              1,
+              3
+            ]
+          },
+          "no": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "n": "10 * nt + no"
+        },
+        "bands": {
+          "1": {
+            "nt": {
+              "int": [
+                1,
+                2
+              ]
+            }
+          },
+          "3": {
+            "nt": {
+              "int": [
+                2,
+                3
+              ]
+            },
+            "no": {
+              "choose": [
+                0,
+                8,
+                9
+              ]
+            }
+          }
+        },
+        "rep": "ten-frame",
+        "prompt": "How many dots? Each full frame is 10.",
+        "say": "Each full ten frame holds 10. How many dots are there?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "ten_frame",
+            "filled": "{n}",
+            "frames": "{ceil(n / 10)}"
+          }
+        },
+        "answer": "n",
+        "explain": "{tens(n)} full {tens(n) == 1 ? 'frame is' : 'frames are'} {10 * tens(n)}{ones(n) == 0 ? ', with no more dots, so it is ' + n : ', and ' + ones(n) + ' more makes ' + n}.",
+        "misconceptions": [
+          {
+            "id": "tens_counted_as_ones",
+            "when": "ones(n) > 1 && tens(n) + ones(n) != 10 && response == tens(n) + ones(n)",
+            "example": "ones(n) > 1 && tens(n) + ones(n) != 10 ? tens(n) + ones(n) : n"
+          }
+        ],
+        "band3Trap": {
+          "reason": "fuller frames with 0, 8 or 9 loose dots",
+          "when": "no == 0 || no >= 8"
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "o": {
+            "int": [
+              1,
+              9
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "t": {
+              "int": [
+                2,
+                5
+              ]
+            }
+          },
+          "3": {
+            "t": {
+              "int": [
+                7,
+                9
+              ]
+            }
+          }
+        },
+        "rep": "objects",
+        "prompt": "How many dots? Each group has 10.",
+        "say": "Each group has 10 dots. How many dots altogether?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "objects",
+                "count": "{10 * t}",
+                "groups": "{t}"
+              },
+              {
+                "kind": "objects",
+                "count": "{o}"
+              }
+            ]
+          }
+        },
+        "answer": "10 * t + o",
+        "explain": "{t} groups of ten is {10 * t}. {10 * t} and {o} more is {10 * t + o}.",
+        "misconceptions": [
+          {
+            "id": "tens_counted_as_ones",
+            "when": "t + o != 10 && response == t + o",
+            "example": "t + o != 10 ? t + o : 10 * t + o"
+          },
+          {
+            "id": "swap_tens_ones",
+            "when": "o != t && response == 10 * o + t",
+            "example": "o != t ? 10 * o + t : 10 * t + o"
+          }
+        ],
+        "band3Trap": {
+          "reason": "7 to 9 groups of ten",
+          "when": "t >= 7"
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "f": {
+            "int": [
+              5,
+              11
+            ]
+          },
+          "r": {
+            "int": [
+              1,
+              4
+            ]
+          },
+          "n": "5 * (f - 1) + r"
+        },
+        "bands": {
+          "1": {
+            "f": {
+              "int": [
+                5,
+                7
+              ]
+            }
+          },
+          "3": {
+            "f": {
+              "int": [
+                8,
+                11
+              ]
+            }
+          }
+        },
+        "rep": "objects",
+        "prompt": "How many dots? Make tens to help you count.",
+        "say": "These dots are in fives. Put two fives together to make a ten. How many dots altogether?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "objects",
+            "count": "{n}",
+            "groups": "{f}"
+          }
+        },
+        "answer": "n",
+        "explain": "Two fives make a ten. {floor((f - 1) / 2)} tens make {10 * floor((f - 1) / 2)}{(f - 1) % 2 == 1 ? ', one more five makes ' + (10 * floor((f - 1) / 2) + 5) : ''}, and {r} more makes {n}.",
+        "misconceptions": [
+          {
+            "id": "counted_groups_not_items",
+            "when": "response == f",
+            "example": "f",
+            "overlapOk": true
+          }
+        ],
+        "band3Trap": {
+          "reason": "more fives to pair up (36 to 54 dots)",
+          "when": "f >= 8",
+          "rules": [
+            "counted_groups_not_items"
+          ]
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "tens_counted_as_ones",
+      "description": "Counts each group of ten (full frame, bundle, stick) as one (2 full frames and 6 → 8)",
+      "reaction": "Each full group is worth ten, not one. It's {answer}.",
+      "hint": "Count the full groups in tens: 10, 20, 30… then count on the ones."
+    },
+    {
+      "id": "swap_tens_ones",
+      "description": "Writes the digits the wrong way round (4 tens and 7 ones → 74)",
+      "reaction": "The tens digit comes first. It's {answer}.",
+      "hint": "How many tens are there? Write that digit first."
+    },
+    {
+      "id": "counted_groups_not_items",
+      "description": "Counts the groups instead of the dots (8 groups of five and some left over → 8)",
+      "reaction": "That's how many groups. Each full group has 5 dots. It's {answer}.",
+      "hint": "Put two fives together to make a ten. How many tens can you make?"
+    }
+  ]
+}

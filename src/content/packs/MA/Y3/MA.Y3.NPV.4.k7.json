@@ -1,0 +1,477 @@
+{
+  "unit": "MA.Y3.NPV.4.k7",
+  "version": "0.3.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b01",
+  "sources": [
+    "NC Y3 maths statutory text (OGL): identify, represent and estimate numbers using different representations",
+    "KP description MA.Y3.NPV.4.k7"
+  ],
+  "meta": {
+    "title": "Put numbers together and split them"
+  },
+  "intro": "Today: join hundreds, tens and ones into a number, and split a number into its parts.",
+  "win": "You can join and split numbers like 400 + 6 = 406, {name}!",
+  "parentTip": "write 400, 30 and 6 on three cards. Lay them on top of each other, lined up on the right, to make 436. Try 400 and 6 too: where does the 0 go?",
+  "episode": {
+    "id": "npv4-k7-main",
+    "title": "Hundreds, tens and ones parts",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "part_whole",
+            "whole": null,
+            "parts": [
+              400,
+              6
+            ]
+          }
+        },
+        "seconds": 5,
+        "say": "There are 400 {items} in a big box, and 6 more on the table. How many altogether?"
+      },
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "hundreds": 4,
+          "tens": 0,
+          "ones": 6,
+          "digits": true
+        },
+        "seconds": 6,
+        "say": "4 hundreds, no tens and 6 ones. The 0 holds the tens place, so we write 406."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "400 + 6 = 406",
+          "sub": "406 = 400 + 6"
+        },
+        "seconds": 5,
+        "say": "400 add 6 is 406. And 406 splits back into 400 and 6."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "500 + 7 = ?"
+        },
+        "seconds": 5,
+        "say": "500 add 7. I write the 5 and the 7: 57! What is 500 add 7 really?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                500,
+                "+",
+                7,
+                "=",
+                null
+              ]
+            },
+            "maxDigits": 4
+          },
+          "answer": 507,
+          "diagnose": [
+            {
+              "response": 57,
+              "key": "missing_zero"
+            },
+            {
+              "response": 5007,
+              "key": "concatenate"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 5 hundreds, no tens, 7 ones. The 0 holds the tens place: 507.",
+            "missing_zero": "That's what I wrote! But 57 is only 5 tens. There are no tens here, so write a 0: 507.",
+            "concatenate": "Writing 500 then 7 makes a much bigger number. The 7 goes in the ones place of 500: 507.",
+            "other": "500 is 5 hundreds. No tens, so 0. Then 7 ones: 507."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "638 = ? + ? + ?"
+        },
+        "seconds": 5,
+        "say": "Your turn. Split 638 into hundreds, tens and ones.",
+        "yourTurn": {
+          "widget": {
+            "type": "fill-blanks",
+            "show": {
+              "kind": "part_whole",
+              "whole": 638,
+              "parts": [
+                null,
+                null,
+                null
+              ]
+            },
+            "text": "638 = {0} + {1} + {2}",
+            "blanks": [
+              {
+                "input": "number"
+              },
+              {
+                "input": "number"
+              },
+              {
+                "input": "number"
+              }
+            ],
+            "anyOrder": true
+          },
+          "answer": [
+            600,
+            30,
+            8
+          ],
+          "diagnose": [
+            {
+              "response": [
+                6,
+                3,
+                8
+              ],
+              "key": "face_value"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 600 + 30 + 8 = 638. Each part is what its digit is worth.",
+            "face_value": "6 + 3 + 8 is only 17. The 6 is worth 600 and the 3 is worth 30: 600 + 30 + 8.",
+            "other": "6 hundreds is 600, 3 tens is 30, 8 ones is 8. So 638 = 600 + 30 + 8."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv4-k7-reteach",
+    "title": "Jump and build",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 500,
+          "start": 0,
+          "jumps": [
+            400,
+            6
+          ],
+          "labelEvery": 100,
+          "step": 10
+        },
+        "seconds": 7,
+        "say": "On a number line, one jump of 400, then 6 small steps. We land on 406, not 46."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "hundreds": 4,
+            "tens": 0,
+            "ones": 6
+          },
+          "caption": "406"
+        },
+        "seconds": 6,
+        "say": "In blocks: 4 hundreds and 6 ones, with no tens. We still write the 0 for the tens: 406."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": {
+            "choose": [
+              "full",
+              "full",
+              "zt",
+              "zo"
+            ]
+          },
+          "flip": {
+            "choose": [
+              0
+            ]
+          },
+          "h": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "a": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "b": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "t": "kind == 'zt' ? 0 : a",
+          "o": "kind == 'zo' ? 0 : b",
+          "n": "100 * h + 10 * t + o",
+          "parts": "kind == 'full' ? [100 * h, 10 * t, o] : (kind == 'zt' ? [100 * h, o] : [100 * h, 10 * t])",
+          "shown": "flip == 1 ? reversed(parts) : parts",
+          "eq": "kind == 'full' ? [at(shown, 0), '+', at(shown, 1), '+', at(shown, 2), '=', null] : [at(shown, 0), '+', at(shown, 1), '=', null]"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "full"
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "zt",
+                "zt",
+                "zo",
+                "full"
+              ]
+            },
+            "flip": {
+              "choose": [
+                0,
+                1
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "{join(shown, ' + ')} = ?",
+        "say": "What is {join(shown, ' add ')}?",
+        "widget": {
+          "type": "number-entry",
+          "show": "{{kind: 'equation', parts: eq}}",
+          "maxDigits": 4
+        },
+        "answer": "n",
+        "explain": "{plural(h, 'hundred')}, {t == 0 ? 'no tens' : plural(t, 'ten')} and {o == 0 ? 'no ones' : plural(o, 'one')} make {n}.{kind == 'full' ? '' : ' The 0 holds the empty place.'}",
+        "misconceptions": [
+          {
+            "id": "missing_zero",
+            "when": "kind == 'zt' && response == 10 * h + o",
+            "example": "kind == 'zt' ? 10 * h + o : n"
+          },
+          {
+            "id": "drop_zero",
+            "when": "kind == 'zo' && response == 10 * h + t",
+            "example": "kind == 'zo' ? 10 * h + t : n"
+          }
+        ],
+        "band3Trap": {
+          "reason": "a zero place (400 + 6, 300 + 50), sometimes with the parts in a new order (6 + 400)",
+          "when": "kind != 'full'",
+          "rules": [
+            "missing_zero",
+            "drop_zero"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": {
+            "choose": [
+              "full"
+            ]
+          },
+          "pos": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "h": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "d": {
+            "int": [
+              1,
+              8
+            ]
+          },
+          "e": {
+            "int": [
+              1,
+              7
+            ]
+          },
+          "t0": "1 + (h + d - 1) % 9",
+          "o": "1 + (h + d + e - 1) % 9 == h ? 1 + (h + d + e) % 9 : 1 + (h + d + e - 1) % 9",
+          "t": "kind == 'zt' ? 0 : t0",
+          "n": "100 * h + 10 * t + o",
+          "pp": "kind == 'zt' ? (pos == 0 ? 0 : 1) : pos",
+          "full": "kind == 'zt' ? [100 * h, o] : [100 * h, 10 * t, o]",
+          "parts": "map(full, i == pp ? null : it)",
+          "ans": "at(full, pp)",
+          "dig": "pp == 0 ? h : (kind == 'zt' ? o : (pp == 1 ? t : o))"
+        },
+        "where": [
+          "o != t0"
+        ],
+        "bands": {
+          "3": {
+            "kind": {
+              "choose": [
+                "zt",
+                "zt",
+                "full"
+              ]
+            },
+            "pos": {
+              "choose": [
+                0,
+                1,
+                1
+              ]
+            }
+          }
+        },
+        "rep": "part-whole",
+        "prompt": "What is the missing part?",
+        "say": "{n} is split into parts. What is the missing part?",
+        "widget": {
+          "type": "number-entry",
+          "show": "{{kind: 'part_whole', whole: n, parts: parts}}",
+          "maxDigits": 3
+        },
+        "answer": "ans",
+        "explain": "{n} = {join(full, ' + ')}. The missing part is {ans}.",
+        "misconceptions": [
+          {
+            "id": "face_value",
+            "when": "ans != dig && abs(ans - dig) > 1 && response == dig",
+            "example": "ans != dig && abs(ans - dig) > 1 ? dig : ans"
+          }
+        ],
+        "band3Trap": {
+          "reason": "in most items there is no tens part (507 = 500 + 7), so the missing part sits next to a zero place",
+          "when": "kind == 'zt'",
+          "rules": [
+            "face_value"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "h": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "t": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "o": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "n": "100 * h + 10 * t + o"
+        },
+        "bands": {
+          "1": {
+            "h": {
+              "int": [
+                1,
+                5
+              ]
+            }
+          },
+          "3": {
+            "t": {
+              "choose": [
+                1
+              ]
+            },
+            "o": {
+              "choose": [
+                1,
+                9
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "Split {n} into hundreds, tens and ones.",
+        "widget": {
+          "type": "fill-blanks",
+          "show": {
+            "kind": "none"
+          },
+          "text": "{n} = {{0}} + {{1}} + {{2}}",
+          "blanks": [
+            {
+              "input": "number"
+            },
+            {
+              "input": "number"
+            },
+            {
+              "input": "number"
+            }
+          ],
+          "anyOrder": true
+        },
+        "answer": "[100 * h, 10 * t, o]",
+        "answerText": "{100 * h} + {10 * t} + {o}",
+        "explain": "{n} has {plural(h, 'hundred')}, {plural(t, 'ten')} and {plural(o, 'one')}: {100 * h} + {10 * t} + {o}.",
+        "band3Trap": {
+          "reason": "exactly 1 ten (311, 519), where the 10 is easy to write as 1",
+          "when": "t == 1"
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "missing_zero",
+      "description": "Leaves out the zero that holds the tens place when joining parts (500 + 7 → 57)",
+      "reaction": "There are no tens, so a 0 holds the tens place. It's {answer}.",
+      "hint": "How many tens are there? What digit shows none?"
+    },
+    {
+      "id": "drop_zero",
+      "description": "Leaves out the zero in the ones place when joining parts (300 + 50 → 35)",
+      "reaction": "There are no ones, so a 0 holds the ones place. It's {answer}.",
+      "hint": "How many hundreds? So how many digits should the answer have?"
+    },
+    {
+      "id": "face_value",
+      "description": "Gives the digit instead of the value of the part (536 = ? + 30 + 6 → 5)",
+      "reaction": "The part is what the digit is worth, not the digit itself. It's {answer}.",
+      "hint": "Which place is the missing digit in? What is it worth there?"
+    }
+  ]
+}

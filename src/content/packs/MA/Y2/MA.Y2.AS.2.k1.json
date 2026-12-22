@@ -1,0 +1,190 @@
+{
+  "unit": "MA.Y2.AS.2.k1",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch C; review-lint clean-up 2026-12-15",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): recall and use addition and subtraction facts to 20 fluently, and derive and use related facts up to 100",
+    "KP description MA.Y2.AS.2.k1"
+  ],
+  "meta": { "title": "Pairs that make 10" },
+  "intro": "Today: find the pairs of numbers that make 10, and other numbers too.",
+  "win": "You know your pairs to 10, {name}! 7 and 3, 6 and 4, and all the rest.",
+  "parentTip": "put 10 spoons on the table and hide some under a tea towel. How many are hiding? Say the pair: 6 and 4 make 10.",
+  "episode": {
+    "id": "as2-k1-main",
+    "title": "Fill the frame",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "ten_frame", "filled": 7 }, "caption": "7 in a frame of 10" },
+        "seconds": 5,
+        "say": "My frame holds 10 {items}. I've put in 7. How many more will fill it?"
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "ten_frame", "filled": 7 }, "caption": "7 and 3 make 10" },
+        "seconds": 5,
+        "say": "Count the gaps: 1, 2, 3. So 7 and 3 make 10."
+      },
+      {
+        "scene": "PartWhole",
+        "props": { "whole": 10, "parts": [7, 3], "split": true },
+        "seconds": 6,
+        "say": "10 is the whole. 7 and 3 are the parts. 7 + 3 = 10, and 3 + 7 = 10 too."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "6 + ? = 10" },
+        "seconds": 5,
+        "say": "6 and what make 10? I count 6, 7, 8, 9, 10. That's 5! What goes with 6 to make 10, {name}?",
+        "yourTurn": {
+          "widget": { "type": "number-entry", "show": { "kind": "equation", "parts": [6, "+", null, "=", 10] } },
+          "answer": 4,
+          "diagnose": [
+            { "response": 5, "key": "off_by_one" },
+            { "response": 16, "key": "added" }
+          ],
+          "react": {
+            "correct": "Yes! I counted the 6 by mistake. From 6, it's 4 more to 10: 6 + 4 = 10.",
+            "off_by_one": "That's what I did! But don't count the 6. Count on: 7, 8, 9, 10. That's 4.",
+            "added": "6 add 10 is 16, but we need a part. 6 and 4 make 10.",
+            "other": "Start at 6 and count on to 10: 7, 8, 9, 10. That's 4, so 6 + 4 = 10."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "part_whole", "whole": 8, "parts": [5, null] }, "caption": "the whole is 8" },
+        "seconds": 5,
+        "say": "Your turn. Now the whole is 8. One part is 5. What is the other part?",
+        "yourTurn": {
+          "widget": { "type": "number-entry", "show": { "kind": "part_whole", "whole": 8, "parts": [5, null] } },
+          "answer": 3,
+          "diagnose": [
+            { "response": 13, "key": "added" },
+            { "response": 4, "key": "off_by_one" }
+          ],
+          "react": {
+            "correct": "Yes! 5 and 3 make 8. You found a way to make 8.",
+            "added": "13 is 5 and 8 together. But 8 is the whole, so the parts are smaller: 5 and 3.",
+            "off_by_one": "Count on from 5, but don't count the 5: 6, 7, 8. That's 3.",
+            "other": "From 5, count on to 8: 6, 7, 8. That's 3. 5 + 3 = 8."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as2-k1-reteach",
+    "title": "Hop to 10",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": { "min": 0, "max": 10, "start": 7, "jumps": [1, 1, 1] },
+        "seconds": 6,
+        "say": "Start at 7 and hop to 10. One, two, three hops. 7 and 3 make 10."
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": { "min": 0, "max": 10, "start": 4, "jumps": [1, 1, 1, 1, 1, 1] },
+        "seconds": 6,
+        "say": "Start at 4. Count the hops, not the 4: six hops to 10. 4 and 6 make 10."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "4 + 6 = 10", "sub": "count the hops" },
+        "seconds": 4,
+        "say": "So 4 + 6 = 10. Count the hops to find the missing part."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": { "choose": [10, 10, 10, 10, 6, 7, 8, 9] },
+          "a": { "int": [1, 9] }
+        },
+        "bands": {
+          "3": { "t": 10, "a": { "int": [0, 9] } }
+        },
+        "where": ["a < t"],
+        "rep": "symbols",
+        "prompt": "{a} + ? = {t}",
+        "say": "{a} and what make {t}?",
+        "widget": { "type": "number-entry", "show": { "kind": "equation", "parts": ["{a}", "+", null, "=", "{t}"] } },
+        "answer": "t - a",
+        "answerText": "{a} and {t - a} make {t}",
+        "explain": "{a == 0 ? 'With 0, we need all ' + t : 'Count on from ' + a + ' to ' + t + ': that\\'s ' + (t - a)}. So {a} + {t - a} = {t}.",
+        "misconceptions": [
+          { "id": "off_by_one", "when": "a > 0 && response == t - a + 1", "example": "a > 0 ? t - a + 1 : t - a", "overlapOk": "counting the start number again is the misconception (the fencepost); one direction only" },
+          { "id": "added", "when": "a > 0 && response == t + a", "example": "a > 0 ? t + a : t - a" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": { "int": [4, 10] },
+          "a": { "int": [1, 9] }
+        },
+        "bands": {
+          "1": { "t": 10 },
+          "3": { "t": { "int": [7, 10] }, "a": { "int": [0, 9] } }
+        },
+        "where": ["a < t"],
+        "rep": "part-whole",
+        "prompt": "The whole is {t}. Find the missing part.",
+        "say": "The whole is {t}. One part is {a}. What is the other part?",
+        "widget": { "type": "number-entry", "show": { "kind": "part_whole", "whole": "{t}", "parts": ["{a}", null] } },
+        "answer": "t - a",
+        "answerText": "{t - a}. {a} and {t - a} make {t}",
+        "explain": "{a} and {t - a} make {t}, so the missing part is {t - a}.",
+        "misconceptions": [
+          { "id": "added", "when": "a > 0 && response == t + a", "example": "a > 0 ? t + a : t - a" },
+          { "id": "off_by_one", "when": "response == t - a + 1", "example": "t - a + 1", "overlapOk": "counting the start number again is the misconception (the fencepost); one direction only" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": { "choose": [10, 10, 10, 5, 6, 7, 8, 9] },
+          "b": { "int": [1, 9] }
+        },
+        "bands": {
+          "3": { "t": 10, "b": { "int": [0, 9] } }
+        },
+        "where": ["b < t"],
+        "rep": "symbols",
+        "prompt": "Fill the box: ? + {b} = {t}",
+        "say": "What add {b} makes {t}?",
+        "widget": { "type": "fill-blanks", "show": { "kind": "none" }, "text": "{{0}} + {b} = {t}", "blanks": [{ "input": "number" }] },
+        "answer": "[t - b]",
+        "answerText": "{t - b} + {b} = {t}",
+        "explain": "{b == 0 ? 'Adding 0 changes nothing, so the box is ' + t : 'From ' + b + ', count on to ' + t + ': that\\'s ' + (t - b)}. So {t - b} + {b} = {t}.",
+        "misconceptions": [
+          { "id": "off_by_one", "when": "b > 0 && at(response, 0) == t - b + 1", "example": "b > 0 ? [t - b + 1] : [t - b]", "overlapOk": "counting the start number again is the misconception (the fencepost); one direction only" }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "off_by_one",
+      "description": "Counts the starting number when counting on (6 + ? = 10: says 6, 7, 8, 9, 10 and answers 5)",
+      "reaction": "When you count on, don't count the number you start on. It's {answer}.",
+      "hint": "Say the part you know, then count on. How many more make the total?"
+    },
+    {
+      "id": "added",
+      "description": "Adds the part and the whole instead of finding the missing part (5 and whole 8: answers 13)",
+      "reaction": "That's bigger than the whole! The parts are smaller than the whole. It's {answer}.",
+      "hint": "The whole is the biggest number. What goes with this part to make it?"
+    }
+  ]
+}

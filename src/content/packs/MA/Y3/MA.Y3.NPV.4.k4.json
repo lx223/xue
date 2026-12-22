@@ -1,0 +1,448 @@
+{
+  "unit": "MA.Y3.NPV.4.k4",
+  "version": "0.3.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b01",
+  "sources": [
+    "NC Y3 maths statutory text (OGL): identify, represent and estimate numbers using different representations",
+    "KP description MA.Y3.NPV.4.k4"
+  ],
+  "meta": {
+    "title": "Build numbers with hundreds"
+  },
+  "intro": "Today: read and build three-digit numbers with hundreds, tens and ones blocks.",
+  "win": "You can build and read numbers with hundreds, tens and ones, {name}!",
+  "parentTip": "use coins as blocks: a £1 coin is a hundred pence, a 10p is ten, a 1p is one. Lay out 2 pounds, 4 tens and 3 ones and say how many pence: 243.",
+  "episode": {
+    "id": "npv4-k4-main",
+    "title": "Squares, sticks and cubes",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "hundreds": 2,
+            "tens": 4,
+            "ones": 3
+          }
+        },
+        "seconds": 6,
+        "say": "Our {items} come in big boxes of a hundred, bags of ten, and single ones."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "1 square = 100",
+          "sub": "ten tens joined together"
+        },
+        "seconds": 5,
+        "say": "Each big square is a hundred. It is ten sticks of ten joined together."
+      },
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "hundreds": 2,
+          "tens": 4,
+          "ones": 3,
+          "digits": true
+        },
+        "seconds": 6,
+        "say": "2 hundreds, 4 tens and 3 ones. We write it as 243."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "hundreds": 3,
+            "tens": 0,
+            "ones": 6
+          }
+        },
+        "seconds": 5,
+        "say": "3 squares, no sticks and 6 cubes. I write 3 and 6: 36! What number is it really?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "blocks",
+              "hundreds": 3,
+              "tens": 0,
+              "ones": 6
+            },
+            "maxDigits": 3
+          },
+          "answer": 306,
+          "diagnose": [
+            {
+              "response": 36,
+              "key": "missing_zero"
+            },
+            {
+              "response": 9,
+              "key": "tens_counted_as_ones"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 3 hundreds, no tens, 6 ones. The 0 holds the tens place: 306.",
+            "missing_zero": "That's what I wrote! But 36 is only 3 tens. We need a 0 for the tens: 306.",
+            "tens_counted_as_ones": "Each square is a hundred, not one. 3 hundreds and 6 ones is 306.",
+            "other": "3 hundreds is 300. No tens, so write 0. Then 6 ones: 306."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "Make 251"
+        },
+        "seconds": 4,
+        "say": "Your turn. Make 251 with the blocks.",
+        "yourTurn": {
+          "widget": {
+            "type": "base-10-build",
+            "target": 251,
+            "hundreds": true
+          },
+          "answer": 251,
+          "diagnose": [
+            {
+              "response": 215,
+              "key": "swap_tens_ones"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 2 hundreds, 5 tens and 1 one: 251.",
+            "swap_tens_ones": "That's 215. 251 needs 5 tens and 1 one.",
+            "other": "251 is 2 squares, 5 sticks and 1 cube."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv4-k4-reteach",
+    "title": "Jump the hundreds",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 300,
+          "start": 0,
+          "jumps": [
+            100,
+            100,
+            10,
+            10,
+            10,
+            10,
+            1,
+            1,
+            1
+          ],
+          "labelEvery": 100,
+          "step": 10
+        },
+        "seconds": 9,
+        "say": "On a number line: 2 jumps of a hundred, 4 jumps of ten, 3 jumps of one. We land on 243."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "243 = 200 + 40 + 3"
+        },
+        "seconds": 5,
+        "say": "2 hundreds, 4 tens and 3 ones make 243."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": {
+            "choose": [
+              "full",
+              "full",
+              "zt",
+              "zo"
+            ]
+          },
+          "h": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "a": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "b": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "t": "kind == 'zt' ? 0 : a",
+          "o": "kind == 'zo' ? 0 : b",
+          "n": "100 * h + 10 * t + o"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "full"
+              ]
+            },
+            "h": {
+              "int": [
+                1,
+                4
+              ]
+            },
+            "a": {
+              "int": [
+                1,
+                5
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "zt",
+                "zt",
+                "zo",
+                "full"
+              ]
+            }
+          }
+        },
+        "rep": "base-10",
+        "prompt": "What number do the blocks show?",
+        "say": "Count the hundreds, the tens, then the ones. What number do the blocks show?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "blocks",
+            "hundreds": "{h}",
+            "tens": "{t}",
+            "ones": "{o}"
+          },
+          "maxDigits": 3
+        },
+        "answer": "n",
+        "explain": "{plural(h, 'hundred')}, {t == 0 ? 'no tens' : plural(t, 'ten')} and {o == 0 ? 'no ones' : plural(o, 'one')} make {n}.{t == 0 || o == 0 ? ' The 0 holds the empty place.' : ''}",
+        "misconceptions": [
+          {
+            "id": "missing_zero",
+            "when": "kind == 'zt' && response == 10 * h + o",
+            "example": "kind == 'zt' ? 10 * h + o : n"
+          },
+          {
+            "id": "tens_counted_as_ones",
+            "when": "kind == 'full' && abs(h + t + o - n) > 1 && response == h + t + o",
+            "example": "kind == 'full' ? h + t + o : n"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": {
+            "choose": [
+              "full",
+              "full",
+              "zt",
+              "zo"
+            ]
+          },
+          "h": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "a": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "b": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "t": "kind == 'zt' ? 0 : a",
+          "o": "kind == 'zo' ? 0 : b",
+          "n": "100 * h + 10 * t + o"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "full"
+              ]
+            },
+            "h": {
+              "int": [
+                1,
+                4
+              ]
+            },
+            "a": {
+              "int": [
+                1,
+                5
+              ]
+            },
+            "b": {
+              "int": [
+                1,
+                5
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "zt",
+                "zt",
+                "zo",
+                "full"
+              ]
+            }
+          }
+        },
+        "rep": "base-10",
+        "prompt": "Make {n} with the blocks.",
+        "widget": {
+          "type": "base-10-build",
+          "target": "{n}",
+          "hundreds": true
+        },
+        "answer": "n",
+        "explain": "{n} is {plural(h, 'hundred')}, {t == 0 ? 'no tens' : plural(t, 'ten')} and {o == 0 ? 'no ones' : plural(o, 'one')}."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": {
+            "choose": [
+              "full",
+              "full",
+              "zt"
+            ]
+          },
+          "h": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "a": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "d": {
+            "int": [
+              1,
+              8
+            ]
+          },
+          "t": "kind == 'zt' ? 0 : a",
+          "o": "kind == 'zt' ? a : 1 + (a + d - 1) % 9",
+          "n": "100 * h + 10 * t + o",
+          "w1": "100 * h + 10 * o + t",
+          "w2": "kind == 'zt' ? 10 * h + o : 100 * t + 10 * h + o"
+        },
+        "where": [
+          "kind == 'zt' || h != a"
+        ],
+        "bands": {
+          "3": {
+            "kind": {
+              "choose": [
+                "zt",
+                "zt",
+                "full"
+              ]
+            }
+          }
+        },
+        "rep": "place-value-chart",
+        "prompt": "Which number does the chart show?",
+        "say": "Look at the hundreds, tens and ones on the chart. Which number does it show?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "chart",
+            "hundreds": "{h}",
+            "tens": "{t}",
+            "ones": "{o}"
+          },
+          "options": "{[n, w1, w2]}"
+        },
+        "answer": "str(n)",
+        "explain": "The chart shows {plural(h, 'hundred')}, {t == 0 ? 'no tens' : plural(t, 'ten')} and {plural(o, 'one')}: {n}.",
+        "misconceptions": [
+          {
+            "id": "missing_zero",
+            "when": "kind == 'zt' && response == str(w2)",
+            "example": "kind == 'zt' ? str(w2) : str(n)"
+          },
+          {
+            "id": "swap_tens_ones",
+            "when": "response == str(w1)",
+            "example": "str(w1)"
+          },
+          {
+            "id": "swap_hundreds_tens",
+            "when": "kind != 'zt' && response == str(w2)",
+            "example": "kind != 'zt' ? str(w2) : str(n)"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "missing_zero",
+      "description": "Leaves out the zero that holds the tens place (3 hundreds, no tens, 6 ones → 36)",
+      "reaction": "With no tens, a 0 holds the tens place. It's {answer}.",
+      "hint": "How many tens are there? What digit shows none?"
+    },
+    {
+      "id": "tens_counted_as_ones",
+      "description": "Counts each hundred square and ten stick as one (2 squares, 4 sticks, 3 cubes → 9)",
+      "reaction": "Each square is a hundred and each stick is ten. The number is {answer}.",
+      "hint": "Count the squares in hundreds first: 100, 200…"
+    },
+    {
+      "id": "swap_tens_ones",
+      "description": "Reads the tens and ones the wrong way round (2 hundreds, 5 tens, 1 one → 215)",
+      "reaction": "Hundreds, then tens, then ones. It's {answer}.",
+      "hint": "How many tens? That digit goes in the middle."
+    },
+    {
+      "id": "swap_hundreds_tens",
+      "description": "Reads the hundreds and tens the wrong way round (2 hundreds, 5 tens, 1 one → 521)",
+      "reaction": "The hundreds digit comes first. It's {answer}.",
+      "hint": "How many hundreds? Write that digit first."
+    }
+  ]
+}

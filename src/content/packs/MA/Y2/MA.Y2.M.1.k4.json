@@ -1,0 +1,326 @@
+{
+  "unit": "MA.Y2.M.1.k4",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch G; review-lint clean-up 2026-12-15",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): choose and use appropriate standard units to estimate and measure length/height in any direction (m/cm); mass (kg/g); temperature (°C); capacity (litres/ml) to the nearest appropriate unit, using rulers, scales, thermometers and measuring vessels",
+    "KP description MA.Y2.M.1.k4"
+  ],
+  "meta": {
+    "title": "Centimetres or metres?"
+  },
+  "intro": "Today: choose centimetres or metres to measure a length.",
+  "win": "Short things in cm, long things in m. You can choose, {name}!",
+  "parentTip": "point at things around the house and ask: cm or m? A spoon, the sofa, the hallway, a sock.",
+  "episode": {
+    "id": "m1-k4-main",
+    "title": "Short or long?",
+    "beats": [
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "cm or m?",
+          "sub": "which unit?"
+        },
+        "seconds": 5,
+        "say": "At {setting} I want to measure my {item} and a long wall. Which unit for each?"
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "short: cm",
+          "sub": "a pencil, a book, a shoe"
+        },
+        "seconds": 5,
+        "say": "Short things, like a pencil or a book, we measure in centimetres, cm."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "long: m",
+          "sub": "a room, a bus, a playground"
+        },
+        "seconds": 5,
+        "say": "Long things, like a room or a bus, we measure in metres, m. A metre is much longer than a centimetre."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "the playground"
+        },
+        "seconds": 5,
+        "say": "The playground. I'll measure it in centimetres! Which unit should I use, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "text",
+              "text": "the playground"
+            },
+            "options": [
+              {
+                "label": "centimetres (cm)",
+                "value": "cm"
+              },
+              {
+                "label": "metres (m)",
+                "value": "m"
+              }
+            ]
+          },
+          "answer": "m",
+          "diagnose": [
+            {
+              "response": "cm",
+              "key": "unit_too_small"
+            }
+          ],
+          "react": {
+            "correct": "Yes! The playground is long, so metres fit better.",
+            "unit_too_small": "That's what I picked! But a playground is long. In cm the number would be huge. Use metres.",
+            "other": "A playground is long, so we use metres."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "a crayon"
+        },
+        "seconds": 4,
+        "say": "Your turn. Which unit would you use for a crayon?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "text",
+              "text": "a crayon"
+            },
+            "options": [
+              {
+                "label": "centimetres (cm)",
+                "value": "cm"
+              },
+              {
+                "label": "metres (m)",
+                "value": "m"
+              }
+            ]
+          },
+          "answer": "cm",
+          "diagnose": [
+            {
+              "response": "m",
+              "key": "unit_too_big"
+            }
+          ],
+          "react": {
+            "correct": "Yes! A crayon fits in your hand, so centimetres.",
+            "unit_too_big": "A crayon is much shorter than a metre. Use centimetres.",
+            "other": "A crayon is short, so we use centimetres."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "m1-k4-reteach",
+    "title": "Ruler or tape?",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ruler",
+            "max": 30,
+            "major": 5,
+            "minor": 1,
+            "unit": "cm"
+          },
+          "caption": "a ruler: cm"
+        },
+        "seconds": 5,
+        "say": "A ruler counts centimetres. It's good for short things, like a book."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ruler",
+            "max": 10,
+            "major": 1,
+            "unit": "m"
+          },
+          "caption": "a long tape: m"
+        },
+        "seconds": 5,
+        "say": "A long tape counts metres. It's good for long things, like a hall."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "i": {
+            "int": [
+              0,
+              13
+            ]
+          },
+          "obj": "at(['a pencil', 'your finger', 'a sock', 'a key', 'a leaf', 'a book', 'a toothbrush', 'a football pitch', 'a train', 'a swimming pool', 'the school hall', 'a garden', 'a bus', 'a long road', 'a long pencil', 'a long spoon', 'a long worm', 'a big book', 'a minibus', 'a small room', 'a short path', 'a little boat'], i)",
+          "big": "at([0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1], i)",
+          "u": "big == 1 ? 'm' : 'cm'"
+        },
+        "rep": "text-passage",
+        "prompt": "Measure the length of {obj}. cm or m?",
+        "say": "Which unit would you use to measure the length of {obj}?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "text",
+            "text": "{obj}"
+          },
+          "options": [
+            {
+              "label": "centimetres (cm)",
+              "value": "cm"
+            },
+            {
+              "label": "metres (m)",
+              "value": "m"
+            }
+          ]
+        },
+        "shuffle": false,
+        "answer": "u",
+        "answerText": "{big == 1 ? 'metres' : 'centimetres'}",
+        "explain": "{big == 1 ? 'It is long, so metres.' : 'It is short, so centimetres.'}",
+        "misconceptions": [
+          {
+            "id": "unit_too_small",
+            "when": "big == 1 && response == 'cm'",
+            "example": "'cm'"
+          },
+          {
+            "id": "unit_too_big",
+            "when": "big == 0 && response == 'm'",
+            "example": "'m'"
+          }
+        ],
+        "bands": {
+          "3": {
+            "i": {
+              "int": [
+                14,
+                21
+              ]
+            }
+          }
+        },
+        "band3Trap": {
+          "reason": "the describing word points the wrong way (a long pencil, a small room)",
+          "when": "i >= 14",
+          "rules": [
+            "unit_too_small",
+            "unit_too_big"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "i": {
+            "int": [
+              0,
+              13
+            ]
+          },
+          "obj": "at(['a pencil', 'your finger', 'a sock', 'a key', 'a leaf', 'a book', 'a toothbrush', 'a football pitch', 'a train', 'a swimming pool', 'the school hall', 'a garden', 'a bus', 'a long road', 'a long pencil', 'a long spoon', 'a long worm', 'a big book', 'a minibus', 'a small room', 'a short path', 'a little boat'], i)",
+          "big": "at([0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1], i)",
+          "u": "big == 1 ? 'tape' : 'ruler'"
+        },
+        "rep": "ruler",
+        "prompt": "Which would you use to measure {obj}?",
+        "widget": {
+          "type": "single-choice",
+          "options": [
+            {
+              "label": "a 30 cm ruler",
+              "value": "ruler",
+              "visual": {
+                "kind": "ruler",
+                "max": 30,
+                "major": 5,
+                "minor": 1,
+                "unit": "cm"
+              }
+            },
+            {
+              "label": "a 10 m tape",
+              "value": "tape",
+              "visual": {
+                "kind": "ruler",
+                "max": 10,
+                "major": 1,
+                "unit": "m"
+              }
+            }
+          ]
+        },
+        "shuffle": false,
+        "answer": "u",
+        "answerText": "{big == 1 ? 'the tape in metres' : 'the ruler in centimetres'}",
+        "explain": "{big == 1 ? 'That is long, so use the tape. It counts in metres.' : 'That is short, so use the ruler. It counts in centimetres.'}",
+        "misconceptions": [
+          {
+            "id": "unit_too_small",
+            "when": "big == 1 && response == 'ruler'",
+            "example": "'ruler'"
+          },
+          {
+            "id": "unit_too_big",
+            "when": "big == 0 && response == 'tape'",
+            "example": "'tape'"
+          }
+        ],
+        "bands": {
+          "3": {
+            "i": {
+              "int": [
+                14,
+                21
+              ]
+            }
+          }
+        },
+        "band3Trap": {
+          "reason": "the describing word points the wrong way (a long pencil, a small room)",
+          "when": "i >= 14",
+          "rules": [
+            "unit_too_small",
+            "unit_too_big"
+          ]
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "unit_too_small",
+      "description": "Picks centimetres for something long (would measure the playground or a bus in cm)",
+      "reaction": "That's big! A bigger unit fits better: {answer}.",
+      "hint": "Is it longer than you are tall?"
+    },
+    {
+      "id": "unit_too_big",
+      "description": "Picks metres for something short (would measure a crayon or a key in m)",
+      "reaction": "That's small. A smaller unit fits better: {answer}.",
+      "hint": "Could you hold it in one hand?"
+    }
+  ]
+}

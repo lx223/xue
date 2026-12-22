@@ -1,0 +1,284 @@
+{
+  "unit": "MA.Y1.NPV.5.k1",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y1 batch B",
+  "sources": [
+    "NC Y1 maths statutory text (OGL): read and write numbers from 1 to 20 in numerals and words",
+    "KP description MA.Y1.NPV.5.k1"
+  ],
+  "meta": {
+    "title": "Hear a number, find it"
+  },
+  "intro": "Today: we listen to numbers and find them.",
+  "win": "You can hear a number and write it, {name}!",
+  "parentTip": "say a number up to 20 and ask your child to write it. Then swap: they say one, you write it.",
+  "episode": {
+    "id": "npv5-k1-main",
+    "title": "Hear it, find it",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 14
+          },
+          "caption": "14"
+        },
+        "seconds": 5,
+        "say": "Listen: fourteen. I've got 14 {items}."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "ten_frame",
+            "filled": 14,
+            "frames": 2
+          },
+          "caption": "a ten and 4 more"
+        },
+        "seconds": 5,
+        "say": "Fourteen is a full ten and 4 more. We write 1, then 4."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "14",
+          "sub": "fourteen"
+        },
+        "seconds": 5,
+        "say": "When we hear fourteen, we write 14."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "audio",
+            "say": "seventeen",
+            "label": "Hear it again"
+          }
+        },
+        "seconds": 6,
+        "say": "Listen: seventeen. I hear seven first, so I'll tap 71. Right, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "audio-choice",
+            "say": "seventeen",
+            "options": [
+              {
+                "label": "71",
+                "value": "71"
+              },
+              {
+                "label": "17",
+                "value": "17"
+              },
+              {
+                "label": "7",
+                "value": "7"
+              }
+            ]
+          },
+          "answer": "17",
+          "diagnose": [
+            {
+              "response": "71",
+              "key": "swap_tens_ones"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Seventeen is 1 ten and 7. The ten comes first: 17.",
+            "swap_tens_ones": "That's what I did! But 71 is much bigger. Seventeen is 1 ten and 7: 17.",
+            "other": "Seventeen is 1 ten and 7 more: 17."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "audio",
+            "say": "twelve",
+            "label": "Hear it again"
+          }
+        },
+        "seconds": 5,
+        "say": "Your turn. Listen, then type the number you hear.",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "audio",
+              "say": "twelve",
+              "label": "Hear it again"
+            },
+            "maxDigits": 2
+          },
+          "answer": 12,
+          "react": {
+            "correct": "Yes! Twelve is 1 ten and 2: 12.",
+            "other": "Twelve is 1 ten and 2 more. We write 12."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv5-k1-reteach",
+    "title": "The ten comes first",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "tens": 1,
+            "ones": 9
+          },
+          "caption": "1 ten and 9 ones"
+        },
+        "seconds": 5,
+        "say": "Nineteen is 1 ten and 9 ones. Write the ten first: 1, then 9."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "19",
+          "sub": "nineteen"
+        },
+        "seconds": 5,
+        "say": "So nineteen is 19."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              1,
+              20
+            ]
+          },
+          "d1": "n >= 12 && n <= 19 ? 10 * ones(n) + 1 : (n <= 10 ? n + 10 : (n == 11 ? 1 : 2))",
+          "d2": "n >= 12 && n <= 19 ? n - 10 : (n <= 10 ? (n + 3) % 10 + 1 : 12)",
+          "Wc": "upper(slice(words(n), 0, 1)) + slice(words(n), 1)"
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                1,
+                10
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "int": [
+                13,
+                19
+              ]
+            }
+          }
+        },
+        "rep": "audio",
+        "prompt": "Listen. Tap the number you hear.",
+        "say": "Listen to the number. Then tap it.",
+        "widget": {
+          "type": "audio-choice",
+          "say": "{words(n)}",
+          "options": "{[n, d1, d2]}"
+        },
+        "answer": "n",
+        "explain": "{n <= 10 ? 'You heard ' + words(n) + '. We write it ' + n : (n == 20 ? 'Twenty is 2 tens, so we write 20' : Wc + ' is 1 ten and ' + plural(ones(n), 'one') + ', so we write ' + n)}.",
+        "misconceptions": [
+          {
+            "id": "swap_tens_ones",
+            "when": "n >= 13 && n <= 19 && response == d1",
+            "example": "n >= 13 && n <= 19 ? d1 : n"
+          }
+        ],
+        "band3Trap": "teen numbers, where the ones are heard first (seventeen, 71)"
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              1,
+              20
+            ]
+          },
+          "d1": "n >= 12 && n <= 19 ? 10 * ones(n) + 1 : (n <= 10 ? n + 10 : (n == 11 ? 1 : 2))",
+          "d2": "n >= 12 && n <= 19 ? n - 10 : (n <= 10 ? (n + 3) % 10 + 1 : 12)",
+          "Wc": "upper(slice(words(n), 0, 1)) + slice(words(n), 1)"
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                1,
+                10
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "int": [
+                13,
+                19
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "Listen. Type the number you hear.",
+        "say": "Listen to the number. Then type it.",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "audio",
+            "say": "{words(n)}",
+            "label": "Hear it again"
+          },
+          "maxDigits": 2
+        },
+        "answer": "n",
+        "explain": "{n <= 10 ? 'You heard ' + words(n) + '. We write it ' + n : (n == 20 ? 'Twenty is 2 tens, so we write 20' : Wc + ' is 1 ten and ' + plural(ones(n), 'one') + ', so we write ' + n)}.",
+        "misconceptions": [
+          {
+            "id": "swap_tens_ones",
+            "when": "n >= 13 && n <= 19 && response == d1",
+            "example": "n >= 13 && n <= 19 ? d1 : n"
+          },
+          {
+            "id": "teen_ty_confused",
+            "when": "n >= 13 && n <= 19 && response == 10 * ones(n)",
+            "example": "n >= 13 && n <= 19 ? 10 * ones(n) : n"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "swap_tens_ones",
+      "description": "Writes or picks a teen number (13 to 19) with its digits swapped, because the ones are heard first (seventeen → 71)",
+      "reaction": "That number is much bigger. The ten comes first: {answer}.",
+      "hint": "Which part is the ten? Write it first."
+    },
+    {
+      "id": "teen_ty_confused",
+      "description": "Hears a teen number and writes the -ty number (hears fourteen, writes 40)",
+      "reaction": "Teen numbers are 1 ten and some ones. It's {answer}.",
+      "hint": "Did you hear teen at the end? Teen means 1 ten."
+    }
+  ]
+}

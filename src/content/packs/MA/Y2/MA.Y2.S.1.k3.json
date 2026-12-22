@@ -1,0 +1,203 @@
+{
+  "unit": "MA.Y2.S.1.k3",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch J",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): interpret and construct simple pictograms, tally charts, block diagrams and simple tables",
+    "KP description MA.Y2.S.1.k3"
+  ],
+  "meta": { "title": "Tally marks in gates of 5" },
+  "intro": "Today: we'll keep count with tally marks, in gates of 5.",
+  "win": "You can make tally marks and check a tally chart, {name}. Gates of 5, then count on!",
+  "parentTip": "keep a tally of the red cars you see from the window. Cross every fifth mark over the four, then count in fives.",
+  "episode": {
+    "id": "s1-k3-main",
+    "title": "Make a gate",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "objects", "count": 7 }, "caption": "7" },
+        "seconds": 5,
+        "say": "I've got 7 {items}. Let's keep count with tally marks."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "tally_chart", "categories": ["Mine"], "values": [7] }, "caption": "the fifth mark goes across" },
+        "seconds": 6,
+        "say": "One mark for each thing. The fifth mark goes across the four. That makes a gate of 5."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "5, 6, 7", "sub": "count each gate as 5, then count on" },
+        "seconds": 5,
+        "say": "To read tallies, count each gate as 5. Then count on in ones: 5, 6, 7."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "tally_chart", "categories": ["Red"], "values": [13] } },
+        "seconds": 6,
+        "say": "I see two gates and 3 more. A gate has 4 sticks, so 4, 8, then 9, 10, 11. Am I right, {name}?",
+        "yourTurn": {
+          "widget": { "type": "number-entry", "show": { "kind": "tally_chart", "categories": ["Red"], "values": [13] } },
+          "answer": 13,
+          "diagnose": [{ "response": 11, "key": "gate_as_four" }],
+          "react": {
+            "correct": "Yes! I forgot the marks going across. Two gates are 5, 10, then 11, 12, 13.",
+            "gate_as_four": "That's what I did! But the mark across counts too. Each gate is 5: 5, 10, then 11, 12, 13.",
+            "other": "Count each gate as 5: 5, 10. Then count on 3: 11, 12, 13. It's 13."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "table", "header": ["Pet", "Number"], "rows": [["Cats", 6], ["Dogs", 3]] } },
+        "seconds": 4,
+        "say": "Your turn. Make a tally for each row of the table.",
+        "yourTurn": {
+          "widget": {
+            "type": "tally",
+            "show": { "kind": "table", "header": ["Pet", "Number"], "rows": [["Cats", 6], ["Dogs", 3]] },
+            "rows": [{ "label": "Cats" }, { "label": "Dogs" }]
+          },
+          "answer": [6, 3],
+          "diagnose": [{ "response": [3, 6], "key": "category_mixup" }],
+          "react": {
+            "correct": "Yes! Cats: a gate and 1 more makes 6. Dogs: 3 marks.",
+            "category_mixup": "The counts are swapped. Cats is 6 and Dogs is 3.",
+            "other": "Cats is 6: a gate of 5 and 1 more. Dogs is 3: three marks."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "s1-k3-reteach",
+    "title": "Count in fives",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": { "min": 0, "max": 15, "start": 0, "jumps": [5, 5, 1, 1], "step": 1, "labelEvery": 5 },
+        "seconds": 7,
+        "say": "Each tally gate is a jump of 5 on the number line. Two gates: 5, 10. Two more marks: 11, 12."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "tally_chart", "categories": ["Count"], "values": [12] }, "caption": "5, 10, 11, 12" },
+        "seconds": 6,
+        "say": "Here is the same count as tally marks. Two gates make 10, then 11, 12. The tally shows 12."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": { "int": [6, 15] },
+          "shape": { "choose": ["star", "ball", "gem", "marble"] }
+        },
+        "bands": {
+          "1": { "n": { "int": [5, 9] } },
+          "3": { "n": { "int": [16, 24] } }
+        },
+        "rep": "objects",
+        "prompt": "Make a tally for these.",
+        "say": "Count the things. Make one tally mark for each.",
+        "widget": {
+          "type": "tally",
+          "show": { "kind": "objects", "count": "{n}", "shape": "{shape}" },
+          "rows": [{ "label": "Tally" }]
+        },
+        "answer": "n",
+        "explain": "There are {n}. That's {floor(n / 5)} gate{floor(n / 5) == 1 ? '' : 's'} of 5{n % 5 != 0 ? ' and ' + n % 5 + ' more' : ''}."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": { "int": [0, 3] },
+          "cats": "at([['Red', 'Blue', 'Green'], ['Cat', 'Dog', 'Fish'], ['Sun', 'Rain', 'Snow'], ['Apple', 'Pear', 'Plum']], t)",
+          "head": "at(['Colour', 'Pet', 'Weather', 'Fruit'], t)",
+          "a": { "int": [2, 12] },
+          "b": { "int": [2, 12] },
+          "c": { "int": [2, 12] },
+          "pos": { "int": [0, 2] },
+          "o": { "int": [0, 2] }
+        },
+        "bands": {
+          "1": { "a": { "int": [1, 7] }, "b": { "int": [1, 7] }, "c": { "int": [1, 7] } },
+          "3": { "a": { "int": [9, 16] }, "b": { "int": [9, 16] }, "c": { "int": [9, 16] } }
+        },
+        "where": ["a != b", "b != c", "a != c"],
+        "rep": "tally-chart",
+        "prompt": "Which tally chart matches the table?",
+        "say": "Look at the table. Which tally chart matches it? Check every row.",
+        "widget": {
+          "type": "single-choice",
+          "show": { "kind": "table", "header": ["{head}", "Number"], "rows": [["{at(cats, 0)}", "{a}"], ["{at(cats, 1)}", "{b}"], ["{at(cats, 2)}", "{c}"]] },
+          "options": [
+            { "label": "A", "value": "A", "visual": { "kind": "tally_chart", "categories": "{cats}",
+              "values": "{0 == pos ? [a, b, c] : (0 == (pos + 1) % 3 ? [b, a, c] : [a + (o == 0 ? 1 : 0), b + (o == 1 ? 1 : 0), c + (o == 2 ? 1 : 0)])}" } },
+            { "label": "B", "value": "B", "visual": { "kind": "tally_chart", "categories": "{cats}",
+              "values": "{1 == pos ? [a, b, c] : (1 == (pos + 1) % 3 ? [b, a, c] : [a + (o == 0 ? 1 : 0), b + (o == 1 ? 1 : 0), c + (o == 2 ? 1 : 0)])}" } },
+            { "label": "C", "value": "C", "visual": { "kind": "tally_chart", "categories": "{cats}",
+              "values": "{2 == pos ? [a, b, c] : (2 == (pos + 1) % 3 ? [b, a, c] : [a + (o == 0 ? 1 : 0), b + (o == 1 ? 1 : 0), c + (o == 2 ? 1 : 0)])}" } }
+          ]
+        },
+        "shuffle": false,
+        "answer": "at(['A', 'B', 'C'], pos)",
+        "answerText": "Tally chart {at(['A', 'B', 'C'], pos)}",
+        "explain": "Count each tally in fives, then ones: {at(cats, 0)} {a}, {at(cats, 1)} {b}, {at(cats, 2)} {c}. Only chart {at(['A', 'B', 'C'], pos)} has all three right.",
+        "misconceptions": [
+          { "id": "category_mixup", "when": "response == at(['A', 'B', 'C'], (pos + 1) % 3)", "example": "at(['A', 'B', 'C'], (pos + 1) % 3)" },
+          { "id": "row_miscounted", "when": "response == at(['A', 'B', 'C'], (pos + 2) % 3)", "example": "at(['A', 'B', 'C'], (pos + 2) % 3)" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "cat": { "choose": ["Red", "Cats", "Sun", "Apples", "Bus"] },
+          "n": { "int": [6, 19] }
+        },
+        "bands": {
+          "1": { "n": { "int": [5, 9] } },
+          "3": { "n": { "int": [20, 29] } }
+        },
+        "where": ["n % 5 != 0 || band == 1"],
+        "rep": "tally-chart",
+        "prompt": "How many does this tally show?",
+        "say": "Count the tally. Each gate is 5. How many is it?",
+        "widget": { "type": "number-entry", "show": { "kind": "tally_chart", "categories": ["{cat}"], "values": ["{n}"] } },
+        "answer": "n",
+        "explain": "{floor(n / 5)} gate{floor(n / 5) == 1 ? ' is 5' : 's make ' + 5 * floor(n / 5)}{n % 5 != 0 ? ', then ' + n % 5 + ' more makes ' + n : ''}. It's {n}.",
+        "misconceptions": [
+          { "id": "gate_as_four", "when": "floor(n / 5) >= 2 && response == n - floor(n / 5)", "example": "floor(n / 5) >= 2 ? n - floor(n / 5) : n" }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "gate_as_four",
+      "description": "Counts only the four upright sticks in a tally gate, so each gate is read as 4 (reads two gates and 3 more as 11, not 13)",
+      "reaction": "The mark going across counts too, so each gate is 5. It's {answer}.",
+      "hint": "Count every mark in one gate. How many is a gate?"
+    },
+    {
+      "id": "category_mixup",
+      "description": "Has the right numbers but puts them against the wrong categories (tallies Cats 3 and Dogs 6 for a table saying Cats 6, Dogs 3)",
+      "reaction": "The numbers are right, but some are in the wrong row. It's {answer}.",
+      "hint": "Point to a row name. Find the same name in the table. What number does it have?"
+    },
+    {
+      "id": "row_miscounted",
+      "description": "Checks only some rows, so picks a tally chart where one row has one mark too many (Red 8 for a table saying Red 7)",
+      "reaction": "One row there has one mark too many. It's {answer}.",
+      "hint": "Count the marks in every row, not just the first one."
+    }
+  ]
+}

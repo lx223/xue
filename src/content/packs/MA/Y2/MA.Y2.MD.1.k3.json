@@ -1,0 +1,401 @@
+{
+  "unit": "MA.Y2.MD.1.k3",
+  "version": "0.2.1",
+  "reviewed": false,
+  "draftedBy": "content-lead agent (Claude), 2026-11-28, pilot; review-lint clean-up 2026-12-15",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): recall and use multiplication and division facts for the 2, 5 and 10 multiplication tables",
+    "KP description MA.Y2.MD.1.k3"
+  ],
+  "meta": {
+    "title": "Find the missing number",
+    "schoolStep": "Finding the missing number in a 2, 5 or 10 times fact"
+  },
+  "intro": "Today: a times fact with a number missing. Can we find it?",
+  "win": "You found the missing numbers, {name}! Count in steps and see how many jumps.",
+  "parentTip": "say 'I made 30 by counting in fives. How many fives?' and count together on your fingers: 5, 10, 15…",
+  "episode": {
+    "id": "md1-k3-main",
+    "title": "How many jumps?",
+    "beats": [
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "5 × ? = 35",
+          "sub": "how many fives make 35?"
+        },
+        "seconds": 5,
+        "say": "Some fives make 35, but one number has run away. How many fives?"
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 40,
+          "start": 0,
+          "jumps": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "step": 5,
+          "labelEvery": 5
+        },
+        "seconds": 8,
+        "say": "Let's jump in fives and count the jumps: 5, 10, 15, 20, 25, 30, 35. That's 7 jumps."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "5 × 7 = 35",
+          "sub": "7 jumps of 5"
+        },
+        "seconds": 4,
+        "say": "7 jumps of 5 make 35. So the missing number is 7."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "2 × ? = 16"
+        },
+        "seconds": 4,
+        "say": "2 times something is 16. I think it's 16, because the answer is 16! What is the missing number, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                2,
+                "×",
+                null,
+                "=",
+                16
+              ]
+            }
+          },
+          "answer": 8,
+          "diagnose": [
+            {
+              "response": 16,
+              "key": "gave_product"
+            },
+            {
+              "response": 14,
+              "key": "subtracted"
+            }
+          ],
+          "react": {
+            "correct": "8! Count in twos: 2, 4, 6, 8, 10, 12, 14, 16. That's 8 twos. I copied the 16, silly me.",
+            "gave_product": "That's what I said! But 2 × 16 is much bigger than 16. Count in twos to 16: 8 jumps. It's 8.",
+            "subtracted": "16 take away 2 is 14, but we need how many twos make 16. Count in twos: 8 twos.",
+            "other": "Count in twos to 16: 2, 4, 6, 8, 10, 12, 14, 16. That's 8 twos, so 2 × 8 = 16."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "? × 10 = 60"
+        },
+        "seconds": 4,
+        "say": "Your turn. Something times 10 is 60. What's missing?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                null,
+                "×",
+                10,
+                "=",
+                60
+              ]
+            }
+          },
+          "answer": 6,
+          "diagnose": [
+            {
+              "response": 60,
+              "key": "gave_product"
+            },
+            {
+              "response": 50,
+              "key": "subtracted"
+            }
+          ],
+          "react": {
+            "correct": "6! 10, 20, 30, 40, 50, 60: six tens make 60.",
+            "gave_product": "60 is the answer already there. How many tens make 60? Count: six tens.",
+            "subtracted": "We don't take away. Count in tens to 60: 10, 20, 30, 40, 50, 60. Six tens.",
+            "other": "Count in tens to 60: 10, 20, 30, 40, 50, 60. That's 6 tens."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "md1-k3-reteach",
+    "title": "Count the groups",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 20,
+            "groups": 4
+          },
+          "caption": "? × 5 = 20"
+        },
+        "seconds": 6,
+        "say": "Here are 20 {items} in groups of 5. Count the groups: 1, 2, 3, 4."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "4 × 5 = 20",
+          "sub": "4 groups of 5"
+        },
+        "seconds": 4,
+        "say": "4 groups of 5 make 20. The missing number is how many groups."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": {
+            "choose": [
+              2,
+              5,
+              10
+            ]
+          },
+          "lo": 2,
+          "hi": 12,
+          "r": {
+            "int": [
+              0,
+              9999
+            ]
+          },
+          "top": "min(hi, floor(100 / t))",
+          "k": "lo + r % (top - lo + 1)",
+          "side": {
+            "choose": [
+              0,
+              1
+            ]
+          },
+          "p": "t * k"
+        },
+        "bands": {
+          "1": {
+            "hi": 6
+          },
+          "3": {
+            "lo": 6
+          }
+        },
+        "where": [
+          "k != t"
+        ],
+        "rep": "symbols",
+        "prompt": "{side == 0 ? t + ' × ? = ' + p : '? × ' + t + ' = ' + p}",
+        "say": "{side == 0 ? t + ' times what is ' + p : 'What times ' + t + ' is ' + p}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "equation",
+            "parts": [
+              "{side == 0 ? t : null}",
+              "×",
+              "{side == 0 ? null : t}",
+              "=",
+              "{p}"
+            ]
+          }
+        },
+        "answer": "k",
+        "answerText": "{k}, because {side == 0 ? t + ' times ' + k : k + ' times ' + t} is {p}",
+        "explain": "Count in {t}s to {p}: that's {k} jumps, so {side == 0 ? t + ' × ' + k : k + ' × ' + t} = {p}.",
+        "misconceptions": [
+          {
+            "id": "gave_product",
+            "when": "response == p",
+            "example": "p",
+            "overlapOk": "copying the product from the question is the misconception, so it is a number on screen"
+          },
+          {
+            "id": "subtracted",
+            "when": "k > 2 && abs(p - t - k) > 1 && response == p - t",
+            "example": "k > 2 && abs(p - t - k) > 1 ? p - t : k"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": {
+            "choose": [
+              2,
+              5,
+              10
+            ]
+          },
+          "lo": 2,
+          "hi": 10,
+          "r": {
+            "int": [
+              0,
+              9999
+            ]
+          },
+          "top": "min(hi, floor(100 / t))",
+          "k": "lo + r % (top - lo + 1)",
+          "p": "t * k",
+          "lab": "t == 2 ? 4 : t"
+        },
+        "bands": {
+          "1": {
+            "hi": 5
+          },
+          "3": {
+            "lo": 6,
+            "lab": "t * 5"
+          }
+        },
+        "rep": "number-line",
+        "prompt": "How many jumps of {t} to reach {p}?",
+        "say": "Jump in {t}s from 0. How many jumps to reach {p}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "number_line",
+            "min": 0,
+            "max": "{t == 10 ? 100 : t * 12}",
+            "step": "{t}",
+            "labelEvery": "{lab}",
+            "marks": [
+              "{p}"
+            ]
+          }
+        },
+        "answer": "k",
+        "answerText": "{k} jumps of {t}",
+        "explain": "{join(range(t, p, t), ', ')}: that's {k} jumps, so {k} × {t} = {p}.",
+        "misconceptions": [
+          {
+            "id": "gave_product",
+            "when": "response == p",
+            "example": "p",
+            "overlapOk": "copying the product from the question is the misconception, so it is a number on screen"
+          },
+          {
+            "id": "off_by_one",
+            "when": "response == k + 1",
+            "example": "k + 1",
+            "overlapOk": "counting the marks instead of the jumps is the misconception (the fencepost); one direction only"
+          }
+        ],
+        "band3Trap": {
+          "reason": "only every fifth mark is labelled, so the jumps must be counted",
+          "when": "lab == t * 5",
+          "rules": [
+            "off_by_one"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": {
+            "choose": [
+              2,
+              5,
+              10
+            ]
+          },
+          "lo": 2,
+          "hi": 10,
+          "r": {
+            "int": [
+              0,
+              9999
+            ]
+          },
+          "top": "min(hi, floor(100 / t))",
+          "k": "lo + r % (top - lo + 1)",
+          "p": "t * k"
+        },
+        "where": [
+          "k != t"
+        ],
+        "rep": "array",
+        "prompt": "Fill the gap in the times fact.",
+        "say": "Fill the gap. How many rows of {t} make {p}?",
+        "widget": {
+          "type": "fill-blanks",
+          "show": {
+            "kind": "array",
+            "rows": "{k}",
+            "cols": "{t}"
+          },
+          "text": "{{0}} × {t} = {p}",
+          "blanks": [
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[k]",
+        "answerText": "{k} times {t} is {p}",
+        "explain": "The array has {k} rows of {t}. {k} × {t} = {p}.",
+        "misconceptions": [
+          {
+            "id": "gave_product",
+            "when": "num(at(response, 0)) == p",
+            "example": "[p]"
+          }
+        ],
+        "bands": {
+          "3": {
+            "lo": 6
+          }
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "gave_product",
+      "description": "Copies the answer of the fact into the gap (2 × ? = 16 → 16)",
+      "reaction": "That's the total already there. How many lots make it? It's {answer}.",
+      "hint": "Count in steps to the total. How many steps did you take?"
+    },
+    {
+      "id": "subtracted",
+      "description": "Takes the given number away from the total instead of finding how many lots (5 × ? = 35 → 30)",
+      "reaction": "We need how many lots, not take away. It's {answer}.",
+      "hint": "Count in that number until you reach the total. Count your jumps."
+    },
+    {
+      "id": "off_by_one",
+      "description": "Counts the 0 mark as a jump when counting jumps on a line (jumps of 5 to 35 → says 8)",
+      "reaction": "It looks like the 0 got counted as a jump. It's {answer}.",
+      "hint": "Start at 0 and say nothing. Put a finger up for each jump you land on."
+    }
+  ]
+}

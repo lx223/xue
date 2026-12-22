@@ -1,0 +1,230 @@
+{
+  "unit": "MA.Y2.S.2.k1",
+  "version": "0.2.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-11-28, pilot batch K",
+  "sources": [
+    "NC Y2 maths statutory text (OGL): ask and answer simple questions by counting the number of objects in each category and sorting the categories by quantity",
+    "KP description MA.Y2.S.2.k1"
+  ],
+  "meta": { "title": "Read a pictogram", "schoolStep": "Reading a one-for-one pictogram: count the rows, then compare them" },
+  "intro": "Today: read a pictogram and find which has the most and the least.",
+  "win": "Count each row, then compare. You can read a pictogram, {name}!",
+  "parentTip": "line up spoons, cups and plates in rows on the table. Which row has the most? Which has the least?",
+  "episode": {
+    "id": "s2-k1-main",
+    "title": "One symbol for each",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "objects", "count": 6, "shape": "dot" }, "caption": "one dot for each child" },
+        "seconds": 5,
+        "say": "At {setting}, children choose their favourite fruit. We draw one circle for each child."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "pictogram", "title": "Favourite fruit", "categories": ["Apple", "Pear", "Plum"], "values": [4, 6, 2], "key": 1, "symbol": "circle" }, "caption": "Apple 4, Pear 6, Plum 2" },
+        "seconds": 7,
+        "say": "This is a pictogram. Each circle is one child. Count along each row: apple 4, pear 6, plum 2."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "Pear: most", "sub": "Plum: least" },
+        "seconds": 5,
+        "say": "The longest row has the most. Pear has the most, with 6. The shortest row has the least: plum, with 2."
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "pictogram", "title": "Favourite pets", "categories": ["Cat", "Dog", "Fish"], "values": [5, 3, 7], "key": 1, "symbol": "circle" } },
+        "seconds": 6,
+        "say": "Which pet has the least? Fish has 7, that's a big number. So fish! Am I right, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": { "kind": "pictogram", "title": "Favourite pets", "categories": ["Cat", "Dog", "Fish"], "values": [5, 3, 7], "key": 1, "symbol": "circle" },
+            "options": [
+              { "label": "Cat", "value": "Cat" },
+              { "label": "Dog", "value": "Dog" },
+              { "label": "Fish", "value": "Fish" }
+            ]
+          },
+          "answer": "Dog",
+          "diagnose": [{ "response": "Fish", "key": "picked_greater" }],
+          "react": {
+            "correct": "Yes! Least means the fewest. Dog has only 3, the shortest row.",
+            "picked_greater": "That's what I did! But fish has the most. Least means the fewest: dog, with 3.",
+            "other": "Find the shortest row. Dog has the fewest circles, so dog has the least."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": { "visual": { "kind": "pictogram", "title": "Favourite pets", "categories": ["Cat", "Dog", "Fish"], "values": [5, 3, 7], "key": 1, "symbol": "circle" } },
+        "seconds": 4,
+        "say": "Your turn. How many children chose cat?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": { "kind": "pictogram", "title": "Favourite pets", "categories": ["Cat", "Dog", "Fish"], "values": [5, 3, 7], "key": 1, "symbol": "circle" }
+          },
+          "answer": 5,
+          "diagnose": [{ "response": 3, "key": "category_mixup" }],
+          "react": {
+            "correct": "Yes! 5 circles in the cat row. 5 children chose cat.",
+            "category_mixup": "3 is the dog row. Find the word Cat, then count along its row: 5.",
+            "other": "Put your finger on Cat and count along: 1, 2, 3, 4, 5. That's 5."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "s2-k1-reteach",
+    "title": "Real things in rows",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": { "kind": "block_diagram", "categories": ["Balls", "Stars", "Gems"], "values": [4, 6, 2] },
+          "caption": "balls 4, stars 6, gems 2"
+        },
+        "seconds": 7,
+        "say": "Here are towers of blocks, one block for each thing: 4 balls, 6 stars and 2 gems. The tallest tower has the most."
+      },
+      {
+        "scene": "Caption",
+        "props": { "text": "6 > 4 > 2", "sub": "stars most, gems least" },
+        "seconds": 5,
+        "say": "Count each row, then compare the numbers. 6 is the most, so stars. 2 is the least, so gems."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": { "int": [0, 3] },
+          "cats": "at([['Red', 'Blue', 'Green', 'Yellow'], ['Cat', 'Dog', 'Fish', 'Rabbit'], ['Sun', 'Rain', 'Snow', 'Cloud'], ['Apple', 'Pear', 'Plum', 'Banana']], t)",
+          "head": "at(['Favourite colours', 'Favourite pets', 'Weather this month', 'Favourite fruit'], t)",
+          "a": { "int": [1, 9] },
+          "b": { "int": [1, 9] },
+          "c": { "int": [1, 9] },
+          "d": { "int": [1, 9] },
+          "q": { "int": [0, 3] },
+          "vals": "[a, b, c, d]",
+          "v": "at(vals, q)"
+        },
+        "bands": {
+          "1": { "a": { "int": [1, 6] }, "b": { "int": [1, 6] }, "c": { "int": [1, 6] }, "d": { "int": [1, 6] } },
+          "3": { "a": { "int": [5, 10] }, "b": { "int": [5, 10] }, "c": { "int": [5, 10] }, "d": { "int": [5, 10] } }
+        },
+        "where": ["len(unique(vals)) == 4"],
+        "rep": "pictogram",
+        "prompt": "How many for {at(cats, q)}?",
+        "say": "Find the {at(cats, q)} row. How many symbols are in it?",
+        "widget": {
+          "type": "chart-read",
+          "chart": { "kind": "pictogram", "title": "{head}", "categories": "{cats}", "values": "{vals}", "key": 1, "symbol": "circle" }
+        },
+        "answer": "v",
+        "explain": "Each symbol stands for 1. Count along the {at(cats, q)} row: {v}.",
+        "misconceptions": [
+          { "id": "category_mixup", "when": "abs(response - v) > 1 && (response == at(vals, (q + 1) % 4) || response == at(vals, (q + 3) % 4))", "example": "abs(at(vals, (q + 1) % 4) - v) > 1 ? at(vals, (q + 1) % 4) : (abs(at(vals, (q + 3) % 4) - v) > 1 ? at(vals, (q + 3) % 4) : v)", "overlapOk": true }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": { "int": [0, 3] },
+          "cats": "at([['Red', 'Blue', 'Green', 'Yellow'], ['Cat', 'Dog', 'Fish', 'Rabbit'], ['Sun', 'Rain', 'Snow', 'Cloud'], ['Apple', 'Pear', 'Plum', 'Banana']], t)",
+          "head": "at(['Favourite colours', 'Favourite pets', 'Weather this month', 'Favourite fruit'], t)",
+          "a": { "int": [1, 9] },
+          "b": { "int": [1, 9] },
+          "c": { "int": [1, 9] },
+          "d": { "int": [1, 9] },
+          "which": { "choose": ["most", "least"] },
+          "vals": "[a, b, c, d]",
+          "hi": "at(cats, a == max(vals) ? 0 : (b == max(vals) ? 1 : (c == max(vals) ? 2 : 3)))",
+          "lo": "at(cats, a == min(vals) ? 0 : (b == min(vals) ? 1 : (c == min(vals) ? 2 : 3)))"
+        },
+        "bands": {
+          "1": { "a": { "int": [1, 6] }, "b": { "int": [1, 6] }, "c": { "int": [1, 6] }, "d": { "int": [1, 6] } },
+          "3": { "a": { "int": [5, 10] }, "b": { "int": [5, 10] }, "c": { "int": [5, 10] }, "d": { "int": [5, 10] } }
+        },
+        "where": ["len(unique(vals)) == 4"],
+        "rep": "pictogram",
+        "prompt": "Which has the {which}?",
+        "say": "Look at the pictogram. Which has the {which}?",
+        "widget": {
+          "type": "single-choice",
+          "show": { "kind": "pictogram", "title": "{head}", "categories": "{cats}", "values": "{vals}", "key": 1, "symbol": "circle" },
+          "options": "{cats}"
+        },
+        "shuffle": false,
+        "answer": "which == 'most' ? hi : lo",
+        "explain": "{which == 'most' ? hi + ' has the longest row, ' + max(vals) + '. That is the most.' : lo + ' has the shortest row, ' + min(vals) + '. That is the least.'}",
+        "misconceptions": [
+          { "id": "picked_smaller", "when": "which == 'most' && response == lo", "example": "which == 'most' ? lo : answer" },
+          { "id": "picked_greater", "when": "which == 'least' && response == hi", "example": "which == 'least' ? hi : answer" }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": { "int": [0, 3] },
+          "cats": "at([['Red', 'Blue', 'Green'], ['Cat', 'Dog', 'Fish'], ['Sun', 'Rain', 'Snow'], ['Apple', 'Pear', 'Plum']], t)",
+          "head": "at(['Colour', 'Pet', 'Weather', 'Fruit'], t)",
+          "a": { "int": [1, 9] },
+          "b": { "int": [1, 9] },
+          "c": { "int": [1, 9] }
+        },
+        "bands": {
+          "1": { "a": { "int": [1, 6] }, "b": { "int": [1, 6] }, "c": { "int": [1, 6] } },
+          "3": { "a": { "int": [6, 10] }, "b": { "int": [6, 10] }, "c": { "int": [6, 10] } }
+        },
+        "where": ["a != b", "b != c", "a != c"],
+        "rep": "table",
+        "prompt": "Count each row. Fill in the table.",
+        "say": "Count the symbols in each row of the pictogram. Write the numbers in the table.",
+        "widget": {
+          "type": "table-fill",
+          "show": { "kind": "pictogram", "categories": "{cats}", "values": "{[a, b, c]}", "key": 1, "symbol": "circle" },
+          "header": ["{head}", "How many"],
+          "rows": [["{at(cats, 0)}", null], ["{at(cats, 1)}", null], ["{at(cats, 2)}", null]],
+          "input": "number"
+        },
+        "answer": "[a, b, c]",
+        "answerText": "{at(cats, 0)} {a}, {at(cats, 1)} {b}, {at(cats, 2)} {c}",
+        "explain": "One symbol for each: {at(cats, 0)} {a}, {at(cats, 1)} {b}, {at(cats, 2)} {c}.",
+        "misconceptions": [
+          { "id": "category_mixup", "when": "response != answer && sorted(response) == sorted(answer)", "example": "[b, a, c]" }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "category_mixup",
+      "description": "Reads or writes a count against the wrong category (gives the Dog row's 3 when asked about Cat)",
+      "reaction": "That number belongs to a different row. It's {answer}.",
+      "hint": "Point to the name first. Then count along that row only."
+    },
+    {
+      "id": "picked_smaller",
+      "description": "Picks the category with the least when asked which has the most (picks Plum, the shortest row, for which fruit has the most)",
+      "reaction": "That row is the shortest, so it has the least. The most is {answer}.",
+      "hint": "Which row is the longest?"
+    },
+    {
+      "id": "picked_greater",
+      "description": "Picks the category with the most when asked which has the least, as if least meant the biggest number (picks Fish with 7 for which pet has the least)",
+      "reaction": "That row is the longest, so it has the most. The least is {answer}.",
+      "hint": "Least means the fewest. Which row is the shortest?"
+    }
+  ]
+}

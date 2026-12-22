@@ -1,0 +1,472 @@
+{
+  "unit": "MA.Y3.AS.1c.k1",
+  "version": "0.3.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b03",
+  "sources": [
+    "NC Y3 maths statutory text (OGL): add and subtract numbers mentally, including: a three-digit number and hundreds",
+    "KP description MA.Y3.AS.1c.k1"
+  ],
+  "meta": {
+    "title": "100 more, 100 less"
+  },
+  "intro": "Today: find 100 more and 100 less than a three-digit number.",
+  "win": "100 more or less changes the hundreds digit. You can do it now, {name}.",
+  "parentTip": "write a number like 347 on a card. Take turns saying 100 more and 100 less, then check with £1 coins as hundreds.",
+  "episode": {
+    "id": "as1c-k1-main",
+    "title": "One hundred more or less",
+    "beats": [
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "hundreds": 3,
+          "tens": 5,
+          "ones": 7,
+          "digits": true
+        },
+        "seconds": 5,
+        "say": "There are 357 {items} at {setting}. A crate of 100 more arrives."
+      },
+      {
+        "scene": "PlaceValueChart",
+        "props": {
+          "hundreds": 4,
+          "tens": 5,
+          "ones": 7,
+          "digits": true,
+          "highlight": "hundreds"
+        },
+        "seconds": 6,
+        "say": "One more hundred makes 4 hundreds. Only the hundreds digit changes: 457."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "357 + 100 = 457",
+          "sub": "357 − 100 = 257"
+        },
+        "seconds": 6,
+        "say": "100 more than 357 is 457. 100 less than 357 is 257. The tens and ones stay the same."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "268 + 100 = ?"
+        },
+        "seconds": 6,
+        "say": "100 more than 268. I'll add 1 to the end: 269! What do you get, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                268,
+                "+",
+                100,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 368,
+          "diagnose": [
+            {
+              "response": 269,
+              "key": "wrong_step"
+            },
+            {
+              "response": 278,
+              "key": "wrong_step"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 100 more changes the hundreds digit. 2 hundreds becomes 3 hundreds: 368.",
+            "wrong_step": "That's what I did! But that adds 1 or 10, not 100. The hundreds digit goes up by one: 368.",
+            "other": "100 is 1 hundred. 2 hundreds and one more make 3 hundreds. The tens and ones stay: 368."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "hundreds": 4,
+            "tens": 0,
+            "ones": 5
+          },
+          "caption": "405 − 100"
+        },
+        "seconds": 5,
+        "say": "Your turn. Here is 405. Take away 100.",
+        "yourTurn": {
+          "widget": {
+            "type": "base-10-build",
+            "start": 405,
+            "only": "remove",
+            "target": 305
+          },
+          "answer": 305,
+          "react": {
+            "correct": "Yes! One hundred went. The 5 ones stay, and there are still no tens: 305.",
+            "other": "Take away one hundred. That leaves 3 hundreds, no tens and 5 ones: 305."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as1c-k1-reteach",
+    "title": "Jumps of a hundred",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 57,
+          "max": 557,
+          "start": 357,
+          "jumps": [
+            100
+          ],
+          "step": 100,
+          "labelEvery": 100
+        },
+        "seconds": 6,
+        "say": "This line goes up in hundreds: 57, 157, 257 and on. One jump from 357 lands on 457."
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 57,
+          "max": 557,
+          "start": 357,
+          "jumps": [
+            -100
+          ],
+          "step": 100,
+          "labelEvery": 100
+        },
+        "seconds": 6,
+        "say": "One jump back from 357 lands on 257. Each jump changes only the hundreds."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "dir": {
+            "choose": [
+              "more",
+              "less"
+            ]
+          },
+          "kind": {
+            "choose": [
+              "any",
+              "any",
+              "edge",
+              "zero"
+            ]
+          },
+          "h": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "t": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "o": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "hh": "kind == 'edge' ? (dir == 'more' ? 8 : 1) : h",
+          "tt": "kind == 'zero' ? 0 : t",
+          "n": "hh * 100 + tt * 10 + o"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "any"
+              ]
+            },
+            "h": {
+              "int": [
+                2,
+                7
+              ]
+            },
+            "t": {
+              "int": [
+                1,
+                9
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "edge",
+                "edge",
+                "zero"
+              ]
+            }
+          }
+        },
+        "where": [
+          "dir == 'less' || n <= 899"
+        ],
+        "rep": "place-value-chart",
+        "band3Trap": {
+          "reason": "100 less than a number below 200 leaves no hundreds (147 → 47), 100 more reaches the 900s, or a zero tens digit (305)",
+          "when": "(dir == 'more' ? hundreds(n) == 8 : hundreds(n) == 1) || tens(n) == 0"
+        },
+        "prompt": "What is 100 {dir} than {n}?",
+        "say": "What is 100 {dir} than {n}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "chart",
+            "hundreds": "{hundreds(n)}",
+            "tens": "{tens(n)}",
+            "ones": "{ones(n)}",
+            "digits": true
+          }
+        },
+        "answer": "dir == 'more' ? n + 100 : n - 100",
+        "explain": "100 is 1 hundred, so only the hundreds digit changes. {dir == 'more' ? plural(hundreds(n), 'hundred') + ' and one more make ' + plural(hundreds(n) + 1, 'hundred') + '.' : (hundreds(n) == 1 ? '1 hundred take away one leaves no hundreds.' : plural(hundreds(n), 'hundred') + ' take away one leaves ' + plural(hundreds(n) - 1, 'hundred') + '.')} So 100 {dir} than {n} is {dir == 'more' ? n + 100 : n - 100}.",
+        "misconceptions": [
+          {
+            "id": "wrong_step",
+            "when": "((true) && (dir == 'more' ? n + 10 : n - 10) != null && (dir == 'more' ? n + 10 : n - 10) >= 0 && !has([n, 100, hundreds(n), tens(n), ones(n)], dir == 'more' ? n + 10 : n - 10) && abs((dir == 'more' ? n + 10 : n - 10) - (answer)) > 1) && (response == (dir == 'more' ? n + 10 : n - 10) || response == (dir == 'more' ? n + 1 : n - 1))",
+            "example": "((true) && (dir == 'more' ? n + 10 : n - 10) != null && (dir == 'more' ? n + 10 : n - 10) >= 0 && !has([n, 100, hundreds(n), tens(n), ones(n)], dir == 'more' ? n + 10 : n - 10) && abs((dir == 'more' ? n + 10 : n - 10) - (answer)) > 1) ? (dir == 'more' ? n + 10 : n - 10) : answer"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "dir": {
+            "choose": [
+              "more",
+              "less"
+            ]
+          },
+          "kind": {
+            "choose": [
+              "any",
+              "any",
+              "edge",
+              "zero"
+            ]
+          },
+          "h": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "t": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "o": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "hh": "kind == 'edge' ? (dir == 'more' ? 8 : 1) : h",
+          "tt": "kind == 'zero' ? 0 : t",
+          "n": "hh * 100 + tt * 10 + o"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "any"
+              ]
+            },
+            "h": {
+              "int": [
+                2,
+                7
+              ]
+            },
+            "t": {
+              "int": [
+                1,
+                9
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "edge",
+                "edge",
+                "zero"
+              ]
+            }
+          }
+        },
+        "where": [
+          "dir == 'less' || n <= 899"
+        ],
+        "rep": "base-10",
+        "band3Trap": {
+          "reason": "100 less than a number below 200 leaves no hundreds (147 → 47), 100 more reaches the 900s, or a zero tens digit (305)",
+          "when": "(dir == 'more' ? hundreds(n) == 8 : hundreds(n) == 1) || tens(n) == 0"
+        },
+        "prompt": "{n} {dir == 'more' ? '+' : '−'} 100 = ?",
+        "say": "Here is {n}. What is {n} {dir == 'more' ? 'add' : 'take away'} 100?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "blocks",
+                "hundreds": "{hundreds(n)}",
+                "tens": "{tens(n)}",
+                "ones": "{ones(n)}"
+              },
+              {
+                "kind": "text",
+                "text": "{(dir == 'more' ? '+ ' : '− ') + '100'}"
+              }
+            ]
+          }
+        },
+        "answer": "dir == 'more' ? n + 100 : n - 100",
+        "explain": "100 is 1 hundred, so only the hundreds digit changes. {dir == 'more' ? plural(hundreds(n), 'hundred') + ' and one more make ' + plural(hundreds(n) + 1, 'hundred') + '.' : (hundreds(n) == 1 ? '1 hundred take away one leaves no hundreds.' : plural(hundreds(n), 'hundred') + ' take away one leaves ' + plural(hundreds(n) - 1, 'hundred') + '.')} So 100 {dir} than {n} is {dir == 'more' ? n + 100 : n - 100}.",
+        "misconceptions": [
+          {
+            "id": "wrong_step",
+            "when": "((true) && (dir == 'more' ? n + 10 : n - 10) != null && (dir == 'more' ? n + 10 : n - 10) >= 0 && !has([n, 100, hundreds(n), tens(n), ones(n)], dir == 'more' ? n + 10 : n - 10) && abs((dir == 'more' ? n + 10 : n - 10) - (answer)) > 1) && (response == (dir == 'more' ? n + 10 : n - 10) || response == (dir == 'more' ? n + 1 : n - 1))",
+            "example": "((true) && (dir == 'more' ? n + 10 : n - 10) != null && (dir == 'more' ? n + 10 : n - 10) >= 0 && !has([n, 100, hundreds(n), tens(n), ones(n)], dir == 'more' ? n + 10 : n - 10) && abs((dir == 'more' ? n + 10 : n - 10) - (answer)) > 1) ? (dir == 'more' ? n + 10 : n - 10) : answer"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "dir": {
+            "choose": [
+              "more"
+            ]
+          },
+          "kind": {
+            "choose": [
+              "any",
+              "any",
+              "edge",
+              "zero"
+            ]
+          },
+          "h": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "t": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "o": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "hh": "kind == 'edge' ? (dir == 'more' ? 8 : 1) : h",
+          "tt": "kind == 'zero' ? 0 : t",
+          "n": "hh * 100 + tt * 10 + o"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "any"
+              ]
+            },
+            "h": {
+              "int": [
+                2,
+                7
+              ]
+            },
+            "t": {
+              "int": [
+                1,
+                9
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "edge",
+                "edge",
+                "zero"
+              ]
+            }
+          }
+        },
+        "where": [
+          "dir == 'less' || n <= 899"
+        ],
+        "rep": "base-10",
+        "band3Trap": {
+          "reason": "100 less than a number below 200 leaves no hundreds (147 → 47), 100 more reaches the 900s, or a zero tens digit (305)",
+          "when": "(dir == 'more' ? hundreds(n) == 8 : hundreds(n) == 1) || tens(n) == 0"
+        },
+        "prompt": "Add 100 to {n}. Show the answer with blocks.",
+        "say": "Here is {n}. Add 100. How do the blocks change?",
+        "widget": {
+          "type": "base-10-build",
+          "start": "{n}",
+          "only": "add",
+          "target": "{n + 100}"
+        },
+        "answer": "n + 100",
+        "explain": "100 is 1 hundred, so only the hundreds digit changes. {dir == 'more' ? plural(hundreds(n), 'hundred') + ' and one more make ' + plural(hundreds(n) + 1, 'hundred') + '.' : (hundreds(n) == 1 ? '1 hundred take away one leaves no hundreds.' : plural(hundreds(n), 'hundred') + ' take away one leaves ' + plural(hundreds(n) - 1, 'hundred') + '.')} So 100 {dir} than {n} is {dir == 'more' ? n + 100 : n - 100}.",
+        "misconceptions": [
+          {
+            "id": "wrong_step",
+            "when": "((true) && (dir == 'more' ? n + 10 : n - 10) != null && (dir == 'more' ? n + 10 : n - 10) >= 0 && !has([n, 100, hundreds(n), tens(n), ones(n)], dir == 'more' ? n + 10 : n - 10) && abs((dir == 'more' ? n + 10 : n - 10) - (answer)) > 1) && (response == (dir == 'more' ? n + 10 : n - 10) || response == (dir == 'more' ? n + 1 : n - 1))",
+            "example": "((true) && (dir == 'more' ? n + 10 : n - 10) != null && (dir == 'more' ? n + 10 : n - 10) >= 0 && !has([n, 100, hundreds(n), tens(n), ones(n)], dir == 'more' ? n + 10 : n - 10) && abs((dir == 'more' ? n + 10 : n - 10) - (answer)) > 1) ? (dir == 'more' ? n + 10 : n - 10) : answer"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "wrong_step",
+      "description": "Steps by one or ten instead of a hundred (100 more than 268 → 269 or 278)",
+      "reaction": "That moved by 1 or by 10. 100 is one hundred, so the hundreds digit changes. It's {answer}.",
+      "hint": "Which digit shows the hundreds? Change that one."
+    }
+  ]
+}
