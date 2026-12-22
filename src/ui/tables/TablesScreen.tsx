@@ -2,7 +2,7 @@
 import { Button } from "@ui-sdk/react/button";
 import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogTitle } from "@ui-sdk/react/dialog";
 import { useState } from "react";
-import { THEMES } from "../../content";
+import { THEMES } from "../../content/themes";
 import { ALL_FACTS, type Fact, FACTORS, factKey, factText, showText } from "../../core/tables/facts";
 import { computeFacts, type FactMemories, learntInTable, MIX_MIN_MET, nextUp, type RoundPlan } from "../../core/tables/memory";
 import { BuddySays } from "../SpeechBubble";

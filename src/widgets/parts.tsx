@@ -11,6 +11,7 @@ import { useKeys } from "./keys";
 import { Keypad, NumberPad } from "./NumberPad";
 
 export { useKeys };
+export { svgPoint } from "../visuals/layout";
 
 /** What a choice option says aloud: its `say`, or (with readOptions) its label. */
 export const spokenText = (o: ChoiceOption, readLabels?: boolean) => o.say ?? (readLabels ? o.label : undefined);
@@ -392,14 +393,6 @@ export function TileBuilder({ tiles, slots, joiner, onSubmit }: { tiles: string[
       </Button>
     </div>
   );
-}
-
-/** Convert a pointer event to SVG user coordinates (respects viewBox scaling). */
-export function svgPoint(svg: SVGSVGElement, e: { clientX: number; clientY: number }) {
-  const ctm = svg.getScreenCTM();
-  if (!ctm) return { x: 0, y: 0 };
-  const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(ctm.inverse());
-  return { x: p.x, y: p.y };
 }
 
 /** A +/− stepper for small counts (rows, cols, tallies, bar heights). Big targets, arrow keys on focus. */

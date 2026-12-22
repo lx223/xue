@@ -1,10 +1,14 @@
+import { lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./ui/App";
-import { Gallery } from "./widgets/Gallery";
-import { StoryboardPage } from "./ui/Storyboard";
+import "./widgets/widgets.css"; // imported here, not only by the lazy widgets, so the cascade order below stays fixed
 import "./ui/styles.css";
 import "./ui/grownups.css";
-import "./ui/tables/tables.css";
+import "./ui/touch.css"; // phone and tablet rules override the rest
+import "./ui/tables/tables.css"; // after touch.css: times tables has its own phone and tablet layouts
+
+const Gallery = lazy(() => import("./widgets/Gallery").then((m) => ({ default: m.Gallery })));
+const StoryboardPage = lazy(() => import("./ui/Storyboard").then((m) => ({ default: m.StoryboardPage })));
 
 // No StrictMode: the session generator must run exactly once per session.
 // ?gallery opens the widget gallery (try every widget with a demo item).
@@ -13,5 +17,5 @@ const params = new URLSearchParams(location.search);
 const gallery = params.has("gallery");
 const storyboard = params.get("storyboard");
 createRoot(document.getElementById("root")!).render(
-  storyboard ? <StoryboardPage units={storyboard.split(",")} /> : gallery ? <Gallery /> : <App />,
+  <Suspense fallback={<p>Loading…</p>}>{storyboard ? <StoryboardPage units={storyboard.split(",")} /> : gallery ? <Gallery /> : <App />}</Suspense>,
 );

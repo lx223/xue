@@ -1,7 +1,7 @@
 // Runs a times-table round and shows whatever step it asks for. The order and the scoring live in src/core/tables.
 import { Button } from "@ui-sdk/react/button";
 import { useEffect, useState } from "react";
-import { THEMES } from "../../content";
+import { THEMES } from "../../content/themes";
 import { answerOf, factKey, factText, type Question } from "../../core/tables/facts";
 import type { RoundPlan } from "../../core/tables/memory";
 import { type RoundResult, runTableRound, type TableReply, type TableStep } from "../../core/tables/round";
