@@ -102,3 +102,32 @@ Ids for science packs. The rules and format are in `misconceptions.md`. An id is
 | `all_metal_magnetic` | Thinks every metal sticks to a magnet |
 | `like_poles_attract` | Thinks the same poles attract |
 | `magnet_must_touch` | Thinks a magnet works only when it touches something |
+
+## Y4
+
+| id | meaning |
+|---|---|
+| `food_drink_tubes` | Thinks food and drink go down separate tubes, or food goes straight to the stomach with no tube |
+| `stomach_does_all` | Thinks the stomach does the whole job of digesting and absorbing |
+| `intestine_size_mixup` | Thinks the small intestine is the shorter one |
+| `teeth_all_same` | Thinks all teeth do the same job, or mixes up the types |
+| `producer_is_animal` | Thinks the producer is an animal, or the biggest thing in the chain |
+| `predator_prey_swap` | Swaps predator and prey |
+| `whale_is_fish` | Groups animals by where they live (whale as fish, bat as bird, penguin not a bird) |
+| `amphibian_reptile_swap` | Mixes up amphibians and reptiles |
+| `key_wrong_branch` | Follows the wrong branch of a key, or skips a question |
+| `change_harms_nothing` | Thinks animals can always just move or change if a habitat is damaged |
+| `gas_is_nothing` | Thinks air or gas is nothing, or weighs nothing |
+| `powder_is_liquid` | Thinks sand, sugar or flour is a liquid because it pours |
+| `melting_dissolving_swap` | Mixes up melting, freezing, evaporating and condensing |
+| `freezing_needs_heat` | Mixes up which changes need heating and which need cooling |
+| `water_vanishes` | Thinks water disappears for ever, or soaks into the pan, when it evaporates |
+| `water_through_glass` | Thinks drops outside a cold glass leaked through it |
+| `only_boiling_evaporates` | Thinks water only evaporates when it boils |
+| `sound_from_nothing` | Thinks sounds are made without anything moving |
+| `sound_only_in_air` | Thinks sound travels only through air, or can travel through empty space |
+| `pitch_volume_swap` | Mixes up pitch (high or low) and volume (loud or quiet) |
+| `bigger_higher_pitch` | Thinks bigger or longer things make higher sounds |
+| `gap_still_works` | Thinks a circuit works with a gap, or with one wire |
+| `open_switch_on` | Thinks an open switch means on (like an open door or tap) |
+| `conductor_wrong` | Thinks only shiny things, or no plastics or all hard things, conduct |
