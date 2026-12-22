@@ -1,0 +1,499 @@
+{
+  "unit": "CO.Y2.PRG.1.k2",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22, computing",
+  "sources": [
+    "NC computing statutory text (OGL): create and debug simple programs",
+    "KP description CO.Y2.PRG.1.k2"
+  ],
+  "intro": "Today: the robot must pick up the stars too.",
+  "win": "You planned a whole journey, {name}!",
+  "parentTip": "plan a walk round the house that passes 2 toys before the door. Say the steps.",
+  "episode": {
+    "id": "prg1-k2-main",
+    "title": "Collect every star on the way",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "world": {
+              "cols": 5,
+              "rows": 4,
+              "start": [
+                0,
+                0
+              ],
+              "dir": "right",
+              "goal": [
+                3,
+                2
+              ],
+              "stars": [
+                [
+                  3,
+                  0
+                ]
+              ]
+            }
+          }
+        },
+        "seconds": 6,
+        "say": "There's a star! The robot must pick it up before the flag."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "header": [
+              "Part",
+              "Steps"
+            ],
+            "rows": [
+              [
+                "to the star",
+                "move 3"
+              ],
+              [
+                "to the flag",
+                "turn right, move 2"
+              ]
+            ]
+          }
+        },
+        "seconds": 8,
+        "say": "Plan it in parts. Part 1: get to the star. Part 2: get to the flag."
+      },
+      {
+        "scene": "CodeRun",
+        "props": {
+          "code": [
+            {
+              "do": "move",
+              "steps": 3
+            },
+            {
+              "do": "right"
+            },
+            {
+              "do": "move",
+              "steps": 2
+            }
+          ],
+          "world": {
+            "cols": 5,
+            "rows": 4,
+            "start": [
+              0,
+              0
+            ],
+            "dir": "right",
+            "goal": [
+              3,
+              2
+            ],
+            "stars": [
+              [
+                3,
+                0
+              ]
+            ]
+          }
+        },
+        "seconds": 6,
+        "say": "Put the parts together. It works!"
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "world": {
+              "cols": 5,
+              "rows": 4,
+              "start": [
+                0,
+                0
+              ],
+              "dir": "right",
+              "goal": [
+                2,
+                2
+              ],
+              "stars": [
+                [
+                  0,
+                  2
+                ]
+              ]
+            }
+          }
+        },
+        "seconds": 8,
+        "say": "I went the other way and missed the star! Which program gets the star and the flag?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "options": [
+              {
+                "visual": {
+                  "kind": "code",
+                  "code": [
+                    {
+                      "do": "move",
+                      "steps": 2
+                    },
+                    {
+                      "do": "right"
+                    },
+                    {
+                      "do": "move",
+                      "steps": 2
+                    }
+                  ]
+                },
+                "alt": "move 2, turn right, move 2",
+                "value": "b"
+              },
+              {
+                "visual": {
+                  "kind": "code",
+                  "code": [
+                    {
+                      "do": "right"
+                    },
+                    {
+                      "do": "move",
+                      "steps": 2
+                    },
+                    {
+                      "do": "left"
+                    },
+                    {
+                      "do": "move",
+                      "steps": 2
+                    }
+                  ]
+                },
+                "alt": "turn right, move 2, turn left, move 2",
+                "value": "a"
+              }
+            ],
+            "readOptions": true
+          },
+          "answer": "a",
+          "diagnose": [
+            {
+              "response": "b",
+              "key": "stars_missed"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Down to the star, then along to the flag.",
+            "other": "The star is below the robot. Go down first.",
+            "stars_missed": "That's what I did! It gets the flag, but not the star."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "world": {
+              "cols": 5,
+              "rows": 4,
+              "start": [
+                0,
+                0
+              ],
+              "dir": "right",
+              "goal": [
+                2,
+                1
+              ],
+              "stars": [
+                [
+                  2,
+                  0
+                ]
+              ]
+            }
+          }
+        },
+        "seconds": 4,
+        "say": "Your turn. Get the star, then the flag.",
+        "yourTurn": {
+          "widget": {
+            "type": "code-build",
+            "palette": [
+              {
+                "do": "move"
+              },
+              {
+                "do": "left"
+              },
+              {
+                "do": "right"
+              }
+            ],
+            "world": {
+              "cols": 5,
+              "rows": 4,
+              "start": [
+                0,
+                0
+              ],
+              "dir": "right",
+              "goal": [
+                2,
+                1
+              ],
+              "stars": [
+                [
+                  2,
+                  0
+                ]
+              ]
+            }
+          },
+          "answer": [
+            {
+              "do": "move",
+              "steps": 2
+            },
+            {
+              "do": "right"
+            },
+            {
+              "do": "move",
+              "steps": 1
+            }
+          ],
+          "react": {
+            "correct": "Yes! You got the star and the flag.",
+            "other": "Move 2 to the star. Turn right. Move 1 to the flag."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "prg1-k2-reteach",
+    "title": "Another way to see it",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "world": {
+              "cols": 5,
+              "rows": 4,
+              "start": [
+                0,
+                3
+              ],
+              "dir": "right",
+              "goal": [
+                2,
+                2
+              ],
+              "stars": [
+                [
+                  2,
+                  3
+                ]
+              ]
+            }
+          }
+        },
+        "seconds": 5,
+        "say": "Draw a line: robot to star, star to flag."
+      },
+      {
+        "scene": "CodeRun",
+        "props": {
+          "code": [
+            {
+              "do": "move",
+              "steps": 2
+            },
+            {
+              "do": "left"
+            },
+            {
+              "do": "move",
+              "steps": 1
+            }
+          ],
+          "world": {
+            "cols": 5,
+            "rows": 4,
+            "start": [
+              0,
+              3
+            ],
+            "dir": "right",
+            "goal": [
+              2,
+              2
+            ],
+            "stars": [
+              [
+                2,
+                3
+              ]
+            ]
+          }
+        },
+        "seconds": 6,
+        "say": "First line: move 2. Then turn. Second line: move 1."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "a": {
+            "int": [
+              1,
+              3
+            ]
+          },
+          "b": {
+            "int": [
+              1,
+              3
+            ]
+          },
+          "k": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "plural2": "'star'",
+          "w": "{cols: 5, rows: 4, start: [0, 0], dir: 'right', goal: [a, b], stars: [k == 1 ? [a, 0] : [0, b]]}",
+          "ans": "k == 1 ? [{do: 'move', steps: a}, {do: 'right'}, {do: 'move', steps: b}] : [{do: 'right'}, {do: 'move', steps: b}, {do: 'left'}, {do: 'move', steps: a}]"
+        },
+        "bands": {
+          "1": {
+            "k": 1,
+            "b": {
+              "int": [
+                1,
+                2
+              ]
+            }
+          },
+          "3": {
+            "plural2": "'2 stars'",
+            "a": {
+              "int": [
+                2,
+                3
+              ]
+            },
+            "w": "{cols: 5, rows: 4, start: [0, 0], dir: 'right', goal: [a, b], stars: [[1, 0], [1, b]]}",
+            "ans": "[{do: 'move'}, {do: 'right'}, {do: 'move', steps: b}, {do: 'left'}, {do: 'move', steps: a - 1}]"
+          }
+        },
+        "rep": "code-blocks",
+        "prompt": "Get the {plural2} and then the flag.",
+        "widget": {
+          "type": "code-build",
+          "palette": [
+            {
+              "do": "move"
+            },
+            {
+              "do": "left"
+            },
+            {
+              "do": "right"
+            }
+          ],
+          "world": "{w}"
+        },
+        "answer": "ans",
+        "answerText": "{codeCount(ans) > 4 ? 'to each star, then the flag' : k == 1 ? 'move ' + a + ', turn right, move ' + b : 'turn right, move ' + b + ', turn left, move ' + a}",
+        "explain": "Go to the star first. Then turn and go to the flag.",
+        "band3Trap": {
+          "reason": "two stars, so the path bends twice",
+          "when": "codeCount(ans) == 5"
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "a": {
+            "int": [
+              2,
+              3
+            ]
+          },
+          "b": {
+            "int": [
+              1,
+              2
+            ]
+          },
+          "k": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "x": "k == 1 ? [a, 0] : [0, b]",
+          "w": "{cols: 5, rows: 4, start: [0, 0], dir: 'right', goal: [a, b], stars: [x]}",
+          "p": "[{do: 'move', steps: a}, {do: 'right'}, {do: 'move', steps: b}]"
+        },
+        "bands": {
+          "1": {
+            "b": 1
+          },
+          "3": {
+            "x": "k == 1 ? [a, 0] : [a - 1, b]"
+          }
+        },
+        "rep": "grid",
+        "prompt": "Does the robot get every star?",
+        "widget": {
+          "type": "true-false",
+          "show": "{{kind: 'code', code: p, world: w}}",
+          "statement": "It gets every star and the flag."
+        },
+        "answer": "k == 1 ? 'true' : 'false'",
+        "answerText": "{k == 1 ? 'yes, it does' : 'no, it misses a star'}",
+        "explain": "{k == 1 ? 'It passes the star, then reaches the flag.' : 'It reaches the flag, but the star is on another square.'}",
+        "misconceptions": [
+          {
+            "id": "stars_missed",
+            "when": "response == 'true' && k == 0",
+            "example": "k == 0 ? 'true' : 'true'"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the star is right next to the path",
+          "when": "a >= 2"
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "stars_missed",
+      "description": "Takes the short way past the star",
+      "reaction": "The robot must pick up every star first.",
+      "hint": "Which square is the star on? Go there first."
+    }
+  ]
+}

@@ -76,6 +76,13 @@ describe("marking a program by what it does", () => {
     expect(programProblem(loop, long.slice(0, -1), { world: square, facing: true })).toBeDefined();
     expect(countBlocks(loop)).toBe(3);
   });
+  it("needs the right event, when the program starts with one", () => {
+    const tapped: CodeBlock[] = [{ do: "when", event: "robot tapped" }, { do: "say", text: "Hi" }];
+    const flag: CodeBlock[] = [{ do: "when", event: "green flag tapped" }, { do: "say", text: "Hi" }];
+    expect(programProblem(tapped, tapped)).toBeUndefined();
+    expect(programProblem(tapped, flag)).toBe("starts at the wrong time");
+    expect(programProblem(tapped, tapped.slice(1))).toBe("starts at the wrong time");
+  });
   it("tries every case, so half an answer isn't enough", () => {
     const on: CodeBlock = { do: "act", text: "on" };
     const model2: CodeBlock[] = [{ do: "if", cond: "t < 5", then: [on], else: [{ do: "act", text: "off" }] }];
