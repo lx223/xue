@@ -224,6 +224,8 @@ export function programProblem(expected: CodeBlock[], response: unknown, check: 
   if (!isProgram(response) || !response.length) return "empty";
   const blocks = allBlocks(response);
   for (const u of check.uses ?? []) if (!blocks.some((b) => b.do === u)) return `needs ${u}`;
+  const starts = (code: CodeBlock[]) => code.flatMap((b) => (b.do === "when" ? [b.event] : [])).join("|");
+  if (starts(expected) && starts(expected) !== starts(response)) return "starts at the wrong time";
   if (check.maxBlocks !== undefined && countBlocks(response) > check.maxBlocks) return "too many blocks";
   for (const c of check.cases ?? [{}]) {
     try {

@@ -1,0 +1,568 @@
+{
+  "unit": "CO.Y4.PRG.1.k1",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22, computing",
+  "sources": [
+    "NC computing statutory text (OGL): use sequence, selection, and repetition in programs; work with variables and various forms of input and output",
+    "KP description CO.Y4.PRG.1.k1"
+  ],
+  "intro": "Today: a loop that knows when to stop.",
+  "win": "You used repeat until, {name}!",
+  "parentTip": "play a game: step forward until I clap. That's a repeat until loop!",
+  "episode": {
+    "id": "prg1-k1-main",
+    "title": "Repeat until something happens",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "world": {
+              "cols": 7,
+              "rows": 1,
+              "start": [
+                0,
+                0
+              ],
+              "dir": "right",
+              "walls": [
+                [
+                  5,
+                  0
+                ]
+              ]
+            }
+          }
+        },
+        "seconds": 8,
+        "say": "How many moves to the wall? What if I don't know? Then I can't use a number."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "until",
+                "cond": "wall_ahead",
+                "body": [
+                  {
+                    "do": "move",
+                    "steps": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "seconds": 7,
+        "say": "Repeat until wall ahead. It checks, moves, checks, moves, and stops at the wall."
+      },
+      {
+        "scene": "CodeRun",
+        "props": {
+          "code": [
+            {
+              "do": "until",
+              "cond": "wall_ahead",
+              "body": [
+                {
+                  "do": "move",
+                  "steps": 1
+                }
+              ]
+            }
+          ],
+          "world": {
+            "cols": 7,
+            "rows": 1,
+            "start": [
+              0,
+              0
+            ],
+            "dir": "right",
+            "walls": [
+              [
+                5,
+                0
+              ]
+            ]
+          }
+        },
+        "seconds": 6,
+        "say": "Watch. It moves until there's a wall in front."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "until",
+                "cond": "wall_ahead",
+                "body": [
+                  {
+                    "do": "move",
+                    "steps": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "seconds": 8,
+        "say": "I read it as: move only when there is a wall. Oops! When does this loop stop?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "options": [
+              {
+                "label": "when there's a wall ahead",
+                "value": "when there's a wall ahead"
+              },
+              {
+                "label": "when there's no wall ahead",
+                "value": "when there's no wall ahead"
+              }
+            ]
+          },
+          "answer": "when there's a wall ahead",
+          "diagnose": [
+            {
+              "response": "when there's no wall ahead",
+              "key": "until_backwards"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Until means stop when it's true.",
+            "other": "Until tells it when to stop: when there's a wall ahead.",
+            "until_backwards": "I had it backwards too! Until means stop."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "until",
+                "cond": "wall_ahead",
+                "body": [
+                  {
+                    "do": "move",
+                    "steps": 1
+                  }
+                ]
+              }
+            ],
+            "world": {
+              "cols": 7,
+              "rows": 1,
+              "start": [
+                0,
+                0
+              ],
+              "dir": "right",
+              "walls": [
+                [
+                  4,
+                  0
+                ]
+              ]
+            }
+          }
+        },
+        "seconds": 5,
+        "say": "Your turn. Tap the square where the robot stops.",
+        "yourTurn": {
+          "widget": {
+            "type": "code-read",
+            "code": [
+              {
+                "do": "until",
+                "cond": "wall_ahead",
+                "body": [
+                  {
+                    "do": "move",
+                    "steps": 1
+                  }
+                ]
+              }
+            ],
+            "world": {
+              "cols": 7,
+              "rows": 1,
+              "start": [
+                0,
+                0
+              ],
+              "dir": "right",
+              "walls": [
+                [
+                  4,
+                  0
+                ]
+              ]
+            },
+            "tap": "cell"
+          },
+          "answer": {
+            "x": 3,
+            "y": 0
+          },
+          "diagnose": [
+            {
+              "response": {
+                "x": 1,
+                "y": 0
+              },
+              "key": "until_is_once"
+            }
+          ],
+          "react": {
+            "correct": "Yes! It stops just before the wall.",
+            "other": "It keeps moving while the way is clear. It stops in the square before the wall.",
+            "until_is_once": "It doesn't check just once. It goes round again and again."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "prg1-k1-reteach",
+    "title": "Another way to see it",
+    "beats": [
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "until",
+          "sub": "tells you when to stop"
+        },
+        "seconds": 7,
+        "say": "Stir until it's smooth. Walk until you reach the door. Wait until the green light."
+      },
+      {
+        "scene": "CodeRun",
+        "props": {
+          "code": [
+            {
+              "do": "until",
+              "cond": "wall_ahead",
+              "body": [
+                {
+                  "do": "move",
+                  "steps": 1
+                }
+              ]
+            }
+          ],
+          "world": {
+            "cols": 7,
+            "rows": 1,
+            "start": [
+              0,
+              0
+            ],
+            "dir": "right",
+            "walls": [
+              [
+                3,
+                0
+              ]
+            ]
+          }
+        },
+        "seconds": 6,
+        "say": "It even works if the wall is somewhere else. Same program!"
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "c": {
+            "int": [
+              2,
+              5
+            ]
+          },
+          "d": 0,
+          "w": "{cols: 7, rows: 4, start: [0, 0], dir: 'right', walls: [[c, 0]]}",
+          "p": "d == 0 ? [{do: 'until', cond: 'wall_ahead', body: [{do: 'move', steps: 1}]}] : [{do: 'until', cond: 'wall_ahead', body: [{do: 'move', steps: 1}]}, {do: 'right'}, {do: 'move', steps: d}]"
+        },
+        "bands": {
+          "1": {
+            "d": 0
+          },
+          "3": {
+            "d": {
+              "int": [
+                1,
+                3
+              ]
+            },
+            "c": {
+              "int": [
+                3,
+                5
+              ]
+            }
+          }
+        },
+        "rep": "code-blocks",
+        "prompt": "Where will the robot stop?",
+        "widget": {
+          "type": "code-read",
+          "code": "{p}",
+          "world": "{w}",
+          "tap": "cell"
+        },
+        "answer": "codeEnd(p, w)",
+        "answerText": "that square",
+        "explain": "It moves until the wall is in front, so it stops one square before it.{d > 0 ? ' Then it turns right and moves ' + d + '.' : ''}",
+        "misconceptions": [
+          {
+            "id": "until_is_once",
+            "when": "response.x == 1 && response.y == d && c != 2",
+            "example": "c == 2 ? codeEnd(p, w) : {x: 1, y: d}"
+          }
+        ],
+        "band3Trap": {
+          "reason": "blocks after the loop",
+          "when": "d > 0"
+        }
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Which loop is best for walking to a wall when you don't know how far it is?",
+            "options": [
+              "repeat until wall ahead",
+              "repeat 10 times"
+            ],
+            "answer": "repeat until wall ahead",
+            "explain": "The robot checks for the wall, so you needn't count."
+          },
+          {
+            "band": 1,
+            "prompt": "What makes this loop stop?",
+            "widget": {
+              "type": "code-read",
+              "code": [
+                {
+                  "do": "until",
+                  "cond": "at_goal",
+                  "body": [
+                    {
+                      "do": "move",
+                      "steps": 1
+                    }
+                  ]
+                }
+              ],
+              "world": {
+                "cols": 5,
+                "rows": 1,
+                "start": [
+                  0,
+                  0
+                ],
+                "dir": "right",
+                "goal": [
+                  4,
+                  0
+                ]
+              },
+              "options": [
+                {
+                  "label": "reaching the flag",
+                  "value": "reaching the flag"
+                },
+                {
+                  "label": "moving 1 square",
+                  "value": "moving 1 square"
+                }
+              ]
+            },
+            "answer": "reaching the flag",
+            "explain": "At goal means the robot is on the flag.",
+            "wrong": [
+              {
+                "answer": "moving 1 square",
+                "id": "until_is_once"
+              }
+            ]
+          },
+          {
+            "band": 2,
+            "prompt": "Get to the flag. Use a repeat until.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "until",
+                  "cond": "at_goal",
+                  "body": []
+                },
+                {
+                  "do": "move"
+                }
+              ],
+              "world": {
+                "cols": 7,
+                "rows": 1,
+                "start": [
+                  0,
+                  0
+                ],
+                "dir": "right",
+                "goal": [
+                  6,
+                  0
+                ]
+              },
+              "uses": [
+                "until"
+              ]
+            },
+            "answer": [
+              {
+                "do": "until",
+                "cond": "at_goal",
+                "body": [
+                  {
+                    "do": "move"
+                  }
+                ]
+              }
+            ],
+            "explain": "Repeat until at goal: move 1. No counting needed.",
+            "rep": "code-blocks",
+            "answerText": "repeat until at goal: move 1"
+          },
+          {
+            "band": 2,
+            "prompt": "Repeat until the bowl is full: add a spoon of flour. What happens when it's full?",
+            "options": [
+              "the loop stops",
+              "it adds one spoon",
+              "it starts again"
+            ],
+            "answer": "the loop stops",
+            "explain": "Full is what the loop was waiting for.",
+            "wrong": [
+              {
+                "answer": "it adds one spoon",
+                "id": "until_backwards"
+              }
+            ]
+          },
+          {
+            "band": 3,
+            "prompt": "There is a wall right in front of the robot. How far does it move?",
+            "widget": {
+              "type": "code-read",
+              "code": [
+                {
+                  "do": "until",
+                  "cond": "wall_ahead",
+                  "body": [
+                    {
+                      "do": "move",
+                      "steps": 1
+                    }
+                  ]
+                }
+              ],
+              "world": {
+                "cols": 5,
+                "rows": 1,
+                "start": [
+                  0,
+                  0
+                ],
+                "dir": "right",
+                "walls": [
+                  [
+                    1,
+                    0
+                  ]
+                ]
+              },
+              "options": [
+                {
+                  "label": "0 squares",
+                  "value": "0 squares"
+                },
+                {
+                  "label": "1 square",
+                  "value": "1 square"
+                },
+                {
+                  "label": "5 squares",
+                  "value": "5 squares"
+                }
+              ]
+            },
+            "answer": "0 squares",
+            "explain": "It checks first. There's a wall already, so it never moves.",
+            "wrong": [
+              {
+                "answer": "1 square",
+                "id": "until_is_once"
+              }
+            ]
+          },
+          {
+            "band": 3,
+            "prompt": "Repeat until it says Stop: turn right. Nobody ever says Stop. What happens?",
+            "options": [
+              "it turns for ever",
+              "it never turns",
+              "it turns once"
+            ],
+            "answer": "it turns for ever",
+            "explain": "The loop only ends when it hears Stop. Always check that a loop can end.",
+            "wrong": [
+              {
+                "answer": "it turns once",
+                "id": "until_is_once"
+              },
+              {
+                "answer": "it never turns",
+                "id": "until_backwards"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "until_backwards",
+      "description": "Says 'repeat until wall ahead' only moves when there's a wall",
+      "reaction": "Until means stop when it's true.",
+      "hint": "Is it true yet? If not, go round again."
+    },
+    {
+      "id": "until_is_once",
+      "description": "Says the robot moves 1 square when it should move until the wall",
+      "reaction": "It keeps going round until the answer is yes.",
+      "hint": "What makes this loop stop?"
+    }
+  ]
+}

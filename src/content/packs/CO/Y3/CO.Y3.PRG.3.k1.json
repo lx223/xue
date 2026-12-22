@@ -1,0 +1,461 @@
+{
+  "unit": "CO.Y3.PRG.3.k1",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22, computing",
+  "sources": [
+    "NC computing statutory text (OGL): use logical reasoning to explain how some simple algorithms work and to detect and correct errors in algorithms and programs",
+    "KP description CO.Y3.PRG.3.k1"
+  ],
+  "intro": "Today: we follow a loop round and round.",
+  "win": "You traced a loop, {name}!",
+  "parentTip": "sing a song with a chorus. The chorus is the loop. How many times does it come round?",
+  "episode": {
+    "id": "prg3-k1-main",
+    "title": "Trace a program with a loop",
+    "beats": [
+      {
+        "scene": "CodeRun",
+        "props": {
+          "code": [
+            {
+              "do": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "do": "say",
+                  "text": "Knock"
+                }
+              ]
+            },
+            {
+              "do": "say",
+              "text": "Come in!"
+            }
+          ]
+        },
+        "seconds": 6,
+        "say": "Each time round, the loop runs all of its inside blocks."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "header": [
+              "Time round",
+              "It says"
+            ],
+            "rows": [
+              [
+                1,
+                "Knock"
+              ],
+              [
+                2,
+                "Knock"
+              ],
+              [
+                3,
+                "Knock"
+              ],
+              [
+                "after",
+                "Come in!"
+              ]
+            ]
+          }
+        },
+        "seconds": 6,
+        "say": "I make a trace table. One row for each time round."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "repeat",
+                "times": 3,
+                "body": [
+                  {
+                    "do": "say",
+                    "text": "Knock"
+                  }
+                ]
+              },
+              {
+                "do": "say",
+                "text": "Come in!"
+              }
+            ],
+            "highlight": "1"
+          }
+        },
+        "seconds": 6,
+        "say": "Come in! is below the loop. So it happens once, at the end."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "repeat",
+                "times": 3,
+                "body": [
+                  {
+                    "do": "say",
+                    "text": "Hop"
+                  }
+                ]
+              },
+              {
+                "do": "say",
+                "text": "Bye"
+              }
+            ]
+          }
+        },
+        "seconds": 8,
+        "say": "I counted Bye 3 times. But look where it is! How many times does it say Bye?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "code",
+              "code": [
+                {
+                  "do": "repeat",
+                  "times": 3,
+                  "body": [
+                    {
+                      "do": "say",
+                      "text": "Hop"
+                    }
+                  ]
+                },
+                {
+                  "do": "say",
+                  "text": "Bye"
+                }
+              ]
+            }
+          },
+          "answer": 1,
+          "diagnose": [
+            {
+              "response": 3,
+              "key": "after_loop_repeated"
+            }
+          ],
+          "react": {
+            "correct": "Yes! It's below the loop, so only once.",
+            "other": "Bye isn't inside the loop. It runs once.",
+            "after_loop_repeated": "I said 3 too! But Bye is outside the loop."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "repeat",
+                "times": 2,
+                "body": [
+                  {
+                    "do": "move",
+                    "steps": 1
+                  },
+                  {
+                    "do": "right"
+                  },
+                  {
+                    "do": "move",
+                    "steps": 1
+                  },
+                  {
+                    "do": "left"
+                  }
+                ]
+              }
+            ],
+            "world": {
+              "cols": 5,
+              "rows": 4,
+              "start": [
+                0,
+                0
+              ],
+              "dir": "right"
+            }
+          }
+        },
+        "seconds": 4,
+        "say": "Your turn. Where will the robot stop?",
+        "yourTurn": {
+          "widget": {
+            "type": "code-read",
+            "code": [
+              {
+                "do": "repeat",
+                "times": 2,
+                "body": [
+                  {
+                    "do": "move",
+                    "steps": 1
+                  },
+                  {
+                    "do": "right"
+                  },
+                  {
+                    "do": "move",
+                    "steps": 1
+                  },
+                  {
+                    "do": "left"
+                  }
+                ]
+              }
+            ],
+            "world": {
+              "cols": 5,
+              "rows": 4,
+              "start": [
+                0,
+                0
+              ],
+              "dir": "right"
+            },
+            "tap": "cell"
+          },
+          "answer": {
+            "x": 2,
+            "y": 2
+          },
+          "react": {
+            "correct": "Yes! Two steps of the staircase.",
+            "other": "Each time round it goes 1 along and 1 down. Do that twice."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "prg3-k1-reteach",
+    "title": "Another way to see it",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "header": [
+              "Time round",
+              "Tick"
+            ],
+            "rows": [
+              [
+                1,
+                "✓"
+              ],
+              [
+                2,
+                "✓"
+              ],
+              [
+                3,
+                "✓"
+              ]
+            ]
+          }
+        },
+        "seconds": 6,
+        "say": "Put a counter on the loop. Each time round, tick once."
+      },
+      {
+        "scene": "CodeRun",
+        "props": {
+          "code": [
+            {
+              "do": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "do": "say",
+                  "text": "Tick"
+                }
+              ]
+            },
+            {
+              "do": "say",
+              "text": "Done"
+            }
+          ]
+        },
+        "seconds": 6,
+        "say": "Tick, tick. The loop is finished. Now go to the block below."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              2,
+              4
+            ]
+          },
+          "k": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "e": 0,
+          "w": "{cols: 6, rows: 5, start: [0, 0], dir: 'right'}",
+          "p": "k == 0 ? [{do: 'repeat', times: n, body: [{do: 'move', steps: 1}, {do: 'right'}, {do: 'move', steps: 1}, {do: 'left'}]}] : [{do: 'repeat', times: n, body: [{do: 'move', steps: 1}]}, {do: 'right'}, {do: 'move', steps: 2}]"
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                2,
+                3
+              ]
+            },
+            "k": 1,
+            "p": "[{do: 'repeat', times: n, body: [{do: 'move', steps: 1}]}, {do: 'right'}, {do: 'move', steps: 2}]"
+          },
+          "3": {
+            "k": 0,
+            "e": 1,
+            "n": {
+              "int": [
+                2,
+                3
+              ]
+            },
+            "p": "[{do: 'repeat', times: n, body: [{do: 'move', steps: 1}, {do: 'right'}, {do: 'move', steps: 1}, {do: 'left'}]}, {do: 'move', steps: 2}]"
+          }
+        },
+        "rep": "code-blocks",
+        "prompt": "Where will the robot stop?",
+        "widget": {
+          "type": "code-read",
+          "code": "{p}",
+          "world": "{w}",
+          "tap": "cell"
+        },
+        "answer": "codeEnd(p, w)",
+        "answerText": "that square",
+        "explain": "Follow the loop {n} times. Then do any blocks below it once.",
+        "band3Trap": {
+          "reason": "a staircase loop, then a block below it",
+          "when": "e == 1"
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              2,
+              5
+            ]
+          },
+          "m": 1,
+          "ask": 0,
+          "t": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "x": "at(['Hop', 'Beep', 'Yes'], t)",
+          "y": "at(['Stop', 'Bye', 'Done'], t)",
+          "p": "[{do: 'repeat', times: n, body: [{do: 'say', text: x}]}, {do: 'say', text: y}]"
+        },
+        "bands": {
+          "1": {
+            "ask": 0
+          },
+          "2": {
+            "ask": {
+              "int": [
+                0,
+                1
+              ]
+            }
+          },
+          "3": {
+            "m": {
+              "int": [
+                1,
+                2
+              ]
+            },
+            "ask": "m == 2 ? 0 : 1",
+            "n": {
+              "int": [
+                3,
+                5
+              ]
+            },
+            "p": "m == 2 ? [{do: 'repeat', times: n, body: [{do: 'say', text: x}, {do: 'say', text: x}]}, {do: 'say', text: y}] : [{do: 'say', text: y}, {do: 'repeat', times: n, body: [{do: 'say', text: x}]}]"
+          }
+        },
+        "rep": "table",
+        "prompt": "How many times does it say {ask == 0 ? x : y}?",
+        "widget": {
+          "type": "code-read",
+          "code": "{p}"
+        },
+        "answer": "ask == 0 ? n * m : 1",
+        "explain": "{ask == 0 ? x + ' is inside the loop' + (m == 2 ? ' twice' : '') + '. The loop runs ' + n + ' times.' : y + ' is outside the loop, so it runs once.'}",
+        "misconceptions": [
+          {
+            "id": "loop_runs_once",
+            "when": "ask == 0 && response == m && m != n",
+            "example": "ask == 0 && m != n ? m : ask == 0 ? n * m : 1",
+            "overlapOk": "running the inside once is the misconception"
+          },
+          {
+            "id": "after_loop_repeated",
+            "when": "ask == 1 && response == n",
+            "example": "ask == 1 ? n : n * m",
+            "overlapOk": "the repeat number is the misconception"
+          }
+        ],
+        "band3Trap": {
+          "reason": "twice inside the loop, or a block outside it",
+          "when": "m == 2 || ask == 1"
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "after_loop_repeated",
+      "description": "Says 'bye' three times when it sits below 'repeat 3 times'",
+      "reaction": "The block below the loop isn't part of it.",
+      "hint": "Which blocks are tucked inside the loop?"
+    },
+    {
+      "id": "loop_runs_once",
+      "description": "Reads 'repeat 3 times: move 2' as move 2",
+      "reaction": "You ran the blocks inside only once.",
+      "hint": "How many times does the repeat say?"
+    }
+  ]
+}
