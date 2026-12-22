@@ -1,0 +1,364 @@
+{
+  "unit": "MA.Y4.F.10.k1",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y4 maths statutory text (OGL): solve simple measure and money problems involving fractions and decimals to two decimal places",
+    "KP description MA.Y4.F.10.k1"
+  ],
+  "meta": {
+    "title": "Pounds and pence"
+  },
+  "intro": "Today: add and subtract amounts of money.",
+  "win": "You can add and take away pounds and pence, {name}!",
+  "parentTip": "add up two prices from a shop receipt. Then take one from the other.",
+  "episode": {
+    "id": "f10-k1-main",
+    "title": "Match the places",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "coins",
+            "coins": [
+              200,
+              100,
+              20,
+              20,
+              5
+            ],
+            "total": "decimal"
+          }
+        },
+        "say": "One bag of {items} costs £3.45. Another costs £1.20.",
+        "seconds": 5
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "",
+                3,
+                ".",
+                4,
+                5
+              ],
+              [
+                "+",
+                1,
+                ".",
+                2,
+                0
+              ],
+              [
+                "=",
+                4,
+                ".",
+                6,
+                5
+              ]
+            ],
+            "header": [
+              "",
+              "£",
+              ".",
+              "10p",
+              "1p"
+            ]
+          },
+          "caption": "£3.45 + £1.20 = £4.65"
+        },
+        "say": "Line up the decimal points. Pounds go with pounds, and pence with pence.",
+        "seconds": 6
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "100p = £1"
+        },
+        "say": "If the pence reach 100, swap 100 pence for one more pound.",
+        "seconds": 6
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "£2.80 + £1.50"
+        },
+        "say": "2 pounds and 1 pound is 3. 80 and 50 is 130. So it's £3 and 130p! How should we write it?",
+        "seconds": 10,
+        "yourTurn": {
+          "widget": {
+            "type": "money-entry",
+            "unit": "£p"
+          },
+          "answer": 430,
+          "diagnose": [
+            {
+              "response": 330,
+              "key": "pence_as_two_parts"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 130p is £1 and 30p, so the total is £4.30.",
+            "pence_as_two_parts": "That's what I nearly did! But 100 of the pence make another pound: £4.30.",
+            "other": "130p is £1.30. £3 and £1.30 make £4.30."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "£5.75 − £2.40"
+        },
+        "say": "Your turn. Take £2.40 away from £5.75.",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "money-entry",
+            "unit": "£p"
+          },
+          "answer": 335,
+          "diagnose": [
+            {
+              "response": 815,
+              "key": "wrong_operation_money"
+            }
+          ],
+          "react": {
+            "correct": "Yes! £5 − £2 = £3 and 75p − 40p = 35p.",
+            "wrong_operation_money": "That's the total of the two. Take away: £3.35.",
+            "other": "£5 − £2 = £3 and 75p − 40p = 35p: £3.35."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "f10-k1-reteach",
+    "title": "Jump up a line",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 2,
+            "max": 5,
+            "step": 0.5,
+            "labelEvery": 1,
+            "marks": [
+              2.8,
+              3,
+              4.3
+            ]
+          }
+        },
+        "say": "Start at £2.80. Jump 20p to reach £3. There is £1.30 left to jump: £4.30.",
+        "seconds": 7
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "£2.80 + 20p + £1.30",
+          "sub": "= £4.30"
+        },
+        "say": "Going to the next whole pound first makes it easier.",
+        "seconds": 5
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "pm": {
+            "choose": [
+              1,
+              -1
+            ]
+          },
+          "op": "pm == 1 ? '+' : '−'",
+          "a": {
+            "int": [
+              105,
+              995
+            ],
+            "step": 5
+          },
+          "b": {
+            "int": [
+              105,
+              895
+            ],
+            "step": 5
+          },
+          "ans": "a + pm * b",
+          "pa": "a % 100",
+          "pb": "b % 100",
+          "nc": "pm == 1 ? pa + pb < 100 : pa >= pb"
+        },
+        "where": [
+          "ans >= 50",
+          "pa > 0",
+          "pb > 0",
+          "band != 1 || nc",
+          "band != 3 || !nc",
+          "a != b"
+        ],
+        "rep": "symbols",
+        "prompt": "{money(a)} {op} {money(b)} =",
+        "say": "What is {money(a)} {pm == 1 ? 'add' : 'take away'} {money(b)}?",
+        "widget": {
+          "type": "money-entry",
+          "unit": "£p",
+          "show": {
+            "kind": "equation",
+            "parts": [
+              "{money(a)}",
+              "{op}",
+              "{money(b)}",
+              "=",
+              null
+            ]
+          }
+        },
+        "answer": "ans",
+        "answerText": "{money(ans)}",
+        "explain": "{pm == 1 ? 'Add the pounds, then the pence' : 'Take away the pounds, then the pence'}: {money(a)} {op} {money(b)} = {money(ans)}.",
+        "misconceptions": [
+          {
+            "id": "pence_as_two_parts",
+            "when": "response == (ans - 100) && (pm == 1 && !nc) && (abs(num(ans - 100) - num(answer)) != 1) && response != answer",
+            "example": "!(pm == 1 && !nc) || !(abs(num(ans - 100) - num(answer)) != 1) ? answer : (ans - 100)"
+          },
+          {
+            "id": "smaller_pence_from_larger",
+            "when": "response == ((floor(a / 100) - floor(b / 100)) * 100 + pb - pa) && (pm == -1 && !nc) && (abs(num((floor(a / 100) - floor(b / 100)) * 100 + pb - pa) - num(answer)) != 1) && response != answer",
+            "example": "(((floor(a / 100) - floor(b / 100)) * 100 + pb - pa) == (ans - 100) && (pm == 1 && !nc) && (abs(num(ans - 100) - num(answer)) != 1)) || !(pm == -1 && !nc) || !(abs(num((floor(a / 100) - floor(b / 100)) * 100 + pb - pa) - num(answer)) != 1) ? answer : ((floor(a / 100) - floor(b / 100)) * 100 + pb - pa)"
+          },
+          {
+            "id": "wrong_operation_money",
+            "when": "response == (a - pm * b) && (a - pm * b > 0) && (abs(num(a - pm * b) - num(answer)) != 1) && response != answer",
+            "example": "((a - pm * b) == (ans - 100) && (pm == 1 && !nc) && (abs(num(ans - 100) - num(answer)) != 1)) || ((a - pm * b) == ((floor(a / 100) - floor(b / 100)) * 100 + pb - pa) && (pm == -1 && !nc) && (abs(num((floor(a / 100) - floor(b / 100)) * 100 + pb - pa) - num(answer)) != 1)) || !(a - pm * b > 0) || !(abs(num(a - pm * b) - num(answer)) != 1) ? answer : (a - pm * b)"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the pence cross a whole pound, so £1 must be made or swapped",
+          "when": "!nc"
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "x": {
+            "int": [
+              1,
+              3
+            ]
+          },
+          "y": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "u": {
+            "int": [
+              1,
+              3
+            ]
+          },
+          "v": {
+            "int": [
+              1,
+              3
+            ]
+          },
+          "z": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "P": "concat(repeat(200, x), repeat(100, y))",
+          "Q": "concat(repeat(50, u), repeat(20, v), repeat(5, z))",
+          "c": "concat(P, Q)",
+          "p": "sum(P)",
+          "q": "sum(Q)"
+        },
+        "where": [
+          "band != 1 || q < 100",
+          "band != 3 || q >= 100",
+          "len(c) <= 9"
+        ],
+        "rep": "coins",
+        "prompt": "How much money is this altogether?",
+        "widget": {
+          "type": "money-entry",
+          "unit": "£p",
+          "show": {
+            "kind": "coins",
+            "coins": "{c}"
+          }
+        },
+        "answer": "sum(c)",
+        "answerText": "{money(sum(c))}",
+        "explain": "Count the pounds first: {money(p)}. Then the pence: {q}p. Altogether {money(sum(c))}.",
+        "misconceptions": [
+          {
+            "id": "pence_as_two_parts",
+            "when": "response == (p + q % 100) && (q >= 100 && q % 100 > 0) && (abs(num(p + q % 100) - num(answer)) != 1) && response != answer",
+            "example": "!(q >= 100 && q % 100 > 0) || !(abs(num(p + q % 100) - num(answer)) != 1) ? answer : (p + q % 100)"
+          },
+          {
+            "id": "counted_coins",
+            "when": "response == (len(c)) && (abs(num(len(c)) - num(answer)) != 1) && response != answer",
+            "example": "((len(c)) == (p + q % 100) && (q >= 100 && q % 100 > 0) && (abs(num(p + q % 100) - num(answer)) != 1)) || !(abs(num(len(c)) - num(answer)) != 1) ? answer : (len(c))",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the pence come to £1 or more",
+          "when": "q >= 100",
+          "rules": [
+            "pence_as_two_parts"
+          ]
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "pence_as_two_parts",
+      "description": "Adds the pounds and the pence separately but never turns 100p into a pound (£2.80 + £1.50 → £3.130)",
+      "reaction": "100 pence make another pound. It is {answer}.",
+      "hint": "How many pence make one pound?"
+    },
+    {
+      "id": "wrong_operation_money",
+      "description": "Adds the amounts when asked to subtract, or the other way round",
+      "reaction": "Check the sign: it is {answer}.",
+      "hint": "Is it add or take away?"
+    },
+    {
+      "id": "smaller_pence_from_larger",
+      "description": "Takes the smaller number of pence from the larger, whichever is on top (£5.20 − £2.70 → £3.50)",
+      "reaction": "There aren't enough pence, so swap £1 for 100p. It is {answer}.",
+      "hint": "Are there enough pence to take away? Where can you get more?"
+    },
+    {
+      "id": "counted_coins",
+      "description": "Counts how many coins there are instead of what they are worth",
+      "reaction": "That is how many coins. They are worth {answer}.",
+      "hint": "How much is each coin worth?"
+    }
+  ]
+}

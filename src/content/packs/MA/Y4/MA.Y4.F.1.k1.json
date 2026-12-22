@@ -1,0 +1,407 @@
+{
+  "unit": "MA.Y4.F.1.k1",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y4 maths statutory text (OGL): recognise and show, using diagrams, families of common equivalent fractions",
+    "KP description MA.Y4.F.1.k1"
+  ],
+  "meta": {
+    "title": "Two fractions, same amount"
+  },
+  "intro": "Today: use shaded shapes to find fractions that are equal.",
+  "win": "You can show that two fractions are the same amount, {name}!",
+  "parentTip": "fold a strip of paper in half and colour one half. Fold it again. How many quarters are coloured?",
+  "episode": {
+    "id": "f1-k1-main",
+    "title": "Split the parts",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "fraction",
+            "shape": "rect",
+            "parts": 3,
+            "shaded": 2
+          },
+          "caption": "2/3"
+        },
+        "say": "A tray of {items} has 3 equal rows. Two rows are full. That is two thirds.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "fraction",
+            "shape": "rect",
+            "parts": 6,
+            "shaded": 4,
+            "rows": 2
+          },
+          "caption": "4/6"
+        },
+        "say": "Draw a line to split every row in two. Now there are 6 parts and 4 are full. Nothing moved.",
+        "seconds": 9
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "2/3 = 4/6"
+        },
+        "say": "The same amount is shaded, so these are equivalent fractions. Equivalent means equal in value.",
+        "seconds": 7
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "fraction",
+            "shape": "rect",
+            "parts": 4,
+            "shaded": 1
+          }
+        },
+        "say": "One quarter is shaded. I split each part in two. Now it's 1/8! What fraction is really shaded?",
+        "seconds": 8,
+        "yourTurn": {
+          "widget": {
+            "type": "fill-blanks",
+            "show": {
+              "kind": "fraction",
+              "shape": "rect",
+              "parts": 8,
+              "shaded": 2,
+              "rows": 2
+            },
+            "text": "1/4 = {0}/8",
+            "blanks": [
+              {
+                "input": "number"
+              }
+            ]
+          },
+          "answer": [
+            2
+          ],
+          "diagnose": [
+            {
+              "response": [
+                1
+              ],
+              "key": "changed_bottom_only"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Each quarter became 2 eighths, so 1/4 = 2/8.",
+            "changed_bottom_only": "That's what I did! But the shaded part was split as well. It is now 2 eighths.",
+            "other": "Each quarter splits into 2 eighths. One quarter is 2/8."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "fraction",
+            "shape": "rect",
+            "parts": 5,
+            "shaded": 2
+          }
+        },
+        "say": "Your turn. Two fifths of this bar are shaded. Shade the same amount in tenths.",
+        "seconds": 7,
+        "yourTurn": {
+          "widget": {
+            "type": "shade-fraction",
+            "shape": "rect",
+            "parts": 10,
+            "rows": 2
+          },
+          "answer": {
+            "n": 4,
+            "d": 10
+          },
+          "diagnose": [
+            {
+              "response": {
+                "n": 2,
+                "d": 10
+              },
+              "key": "changed_bottom_only"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Each fifth is 2 tenths, so 2/5 = 4/10.",
+            "changed_bottom_only": "That is 2 tenths. Each fifth is worth 2 tenths, so shade 4.",
+            "other": "Each fifth is 2 tenths. So shade 4 tenths."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "f1-k1-reteach",
+    "title": "Line up the strips",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "fraction_wall",
+            "rows": [
+              1,
+              4,
+              8
+            ],
+            "shaded": [
+              0,
+              1,
+              2
+            ]
+          }
+        },
+        "say": "Look down the wall. One quarter lines up with two eighths.",
+        "seconds": 6
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "1/4 = 2/8"
+        },
+        "say": "They end at the same place, so they are equal.",
+        "seconds": 5
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "DS": "['', 'whole', 'half', 'third', 'quarter', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth']",
+          "p": {
+            "choose": [
+              23,
+              25,
+              34
+            ]
+          },
+          "n": "floor(p / 10)",
+          "d": "p % 10",
+          "k": {
+            "choose": [
+              2
+            ]
+          },
+          "D": "d * k",
+          "rw": "D > 6 && D % 2 == 0 ? 2 : 1",
+          "ft": "(words(n * k) + ' ' + (n * k == 1 ? (D == 100 ? 'hundredth' : at(DS, D)) : (D == 2 ? 'halves' : (D == 100 ? 'hundredth' : at(DS, D)) + 's')))"
+        },
+        "bands": {
+          "1": {
+            "p": {
+              "choose": [
+                12,
+                13,
+                14,
+                15,
+                23
+              ]
+            }
+          },
+          "2": {
+            "p": {
+              "choose": [
+                23,
+                34,
+                25,
+                35,
+                45,
+                13
+              ]
+            },
+            "k": {
+              "choose": [
+                2
+              ]
+            }
+          },
+          "3": {
+            "p": {
+              "choose": [
+                12,
+                13,
+                14,
+                23,
+                34
+              ]
+            },
+            "k": {
+              "choose": [
+                3
+              ]
+            }
+          }
+        },
+        "where": [
+          "D <= 12"
+        ],
+        "rep": "fraction-shape",
+        "prompt": "Shade the same amount as {n}/{d}.",
+        "say": "The first shape shows a fraction. Shade the same amount in the second shape.",
+        "widget": {
+          "type": "shade-fraction",
+          "shape": "rect",
+          "parts": "{D}",
+          "rows": "{rw}",
+          "show": {
+            "kind": "fraction",
+            "shape": "rect",
+            "parts": "{d}",
+            "shaded": "{n}"
+          }
+        },
+        "answer": "frac(n * k, D)",
+        "answerText": "{ft}",
+        "explain": "Each part of the first shape becomes {k} parts. {n} × {k} = {n * k}, so shade {n * k} of {D}.",
+        "misconceptions": [
+          {
+            "id": "changed_bottom_only",
+            "when": "response == (frac(n, D)) && (abs(num(frac(n, D)) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(frac(n, D)) - num(answer)) != 1) ? answer : (frac(n, D))"
+          },
+          {
+            "id": "added_to_top_and_bottom",
+            "when": "response == (frac(n + D - d, D)) && (abs(num(frac(n + D - d, D)) - num(answer)) != 1) && response != answer",
+            "example": "((frac(n + D - d, D)) == (frac(n, D)) && (abs(num(frac(n, D)) - num(answer)) != 1)) || !(abs(num(frac(n + D - d, D)) - num(answer)) != 1) ? answer : (frac(n + D - d, D))"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "DS": "['', 'whole', 'half', 'third', 'quarter', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth']",
+          "p": {
+            "choose": [
+              12,
+              13,
+              14,
+              23,
+              34,
+              25,
+              35,
+              45
+            ]
+          },
+          "n": "floor(p / 10)",
+          "d": "p % 10",
+          "k": {
+            "choose": [
+              2
+            ]
+          },
+          "D": "d * k",
+          "rw": "D > 6 && D % 2 == 0 ? 2 : 1",
+          "fa": "(words(n) + ' ' + (n == 1 ? (d == 100 ? 'hundredth' : at(DS, d)) : (d == 2 ? 'halves' : (d == 100 ? 'hundredth' : at(DS, d)) + 's')))",
+          "Dn": "at(DS, D) + 's'"
+        },
+        "bands": {
+          "1": {
+            "p": {
+              "choose": [
+                12,
+                13,
+                14
+              ]
+            }
+          },
+          "3": {
+            "p": {
+              "choose": [
+                12,
+                13,
+                14,
+                23,
+                34
+              ]
+            },
+            "k": {
+              "choose": [
+                3,
+                3,
+                4
+              ]
+            }
+          }
+        },
+        "where": [
+          "D <= 12"
+        ],
+        "rep": "symbols",
+        "prompt": "{n}/{d} = ?/{D}",
+        "say": "{upper(slice(fa, 0, 1)) + slice(fa, 1)} is the same as how many {Dn}?",
+        "widget": {
+          "type": "fill-blanks",
+          "show": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "fraction",
+                "shape": "rect",
+                "parts": "{d}",
+                "shaded": "{n}"
+              },
+              {
+                "kind": "fraction",
+                "shape": "rect",
+                "parts": "{D}",
+                "shaded": "{n * k}",
+                "rows": "{rw}"
+              }
+            ]
+          },
+          "text": "{n}/{d} = {{0}}/{D}",
+          "blanks": [
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[n * k]",
+        "answerText": "{n * k}",
+        "explain": "Both shapes have the same amount shaded. There are {D} parts and {n * k} are shaded: {n}/{d} = {n * k}/{D}.",
+        "misconceptions": [
+          {
+            "id": "changed_bottom_only",
+            "when": "response == ([n]) && (abs(num([n]) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num([n]) - num(answer)) != 1) ? answer : ([n])"
+          },
+          {
+            "id": "added_to_top_and_bottom",
+            "when": "response == ([n + D - d]) && (abs(num([n + D - d]) - num(answer)) != 1) && response != answer",
+            "example": "(([n + D - d]) == ([n]) && (abs(num([n]) - num(answer)) != 1)) || !(abs(num([n + D - d]) - num(answer)) != 1) ? answer : ([n + D - d])"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "changed_bottom_only",
+      "description": "Changes the denominator but keeps the numerator (2/3 = 2/6)",
+      "reaction": "The parts got smaller, so we need more of them: {answer}.",
+      "hint": "If each part is split in two, how many shaded parts are there now?"
+    },
+    {
+      "id": "added_to_top_and_bottom",
+      "description": "Adds the same amount to the numerator and the denominator instead of multiplying (1/2 → 3/4)",
+      "reaction": "Equal fractions are made by multiplying or dividing, not adding: {answer}.",
+      "hint": "How many times bigger is the denominator?"
+    }
+  ]
+}
