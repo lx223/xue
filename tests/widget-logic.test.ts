@@ -145,7 +145,9 @@ describe("every new visual renders", () => {
     { kind: "passage", title: "The fox", text: "A fox ran.\n\nIt was quick." },
     { kind: "diagram", w: 100, h: 60, elements: [{ el: "line", x1: 0, y1: 30, x2: 100, y2: 30, arrow: true }] },
     { kind: "picture", src: "/icon.svg", alt: "icon" },
+    { kind: "passage", text: "A fox ran. It hid.", read: true },
     { kind: "audio", say: "hello" },
+    { kind: "marked", text: "<The dog> [ran] home", label: "who and what" },
     { kind: "row", items: [{ kind: "number", n: 4 }, { kind: "coins", coins: [5] }] },
   ];
   for (const v of visuals)

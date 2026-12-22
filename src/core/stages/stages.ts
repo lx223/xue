@@ -17,7 +17,7 @@ export const BAND_PLAN: Record<"check" | "practise" | "quiz", (i: number, n: num
   quiz: (i) => (i % 2 ? 3 : 2),
 };
 const pick = (ctx: StageContext, n: number, stage: keyof typeof BAND_PLAN) =>
-  selectItems(ctx.pack, n, ctx.rng, new Set(), { band: ctx.unit.band, bandFor: (i) => BAND_PLAN[stage](i, n), canRender: ctx.canRender });
+  selectItems(ctx.pack, n, ctx.rng, new Set(), { band: ctx.unit.band, bandFor: (i) => BAND_PLAN[stage](i, n), canRender: ctx.canRender, asked: ctx.asked });
 
 /** Probe: already know it → skip; nothing right and has prereqs → step back; otherwise teach. */
 export const check: Stage = {

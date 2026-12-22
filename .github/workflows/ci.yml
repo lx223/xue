@@ -125,6 +125,38 @@ jobs:
           name: playwright-report-${{ matrix.project }}
           path: playwright-report
 
+  # The same tests on a Mac and on Windows. Safari's engine is closest to the real thing on a Mac, above all for sound.
+  # The Mac is an Intel one because GitHub often has no free Apple silicon runner (macos-latest), and gives up after
+  # 15 minutes. These run on pull requests only, so a shortage can't hold up the deploy.
+  e2e-desktop:
+    name: E2E (${{ matrix.name }})
+    if: github.event_name == 'pull_request'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: safari on Mac, os: macos-26-intel, project: safari, browser: webkit }
+          - { name: chrome on Windows, os: windows-latest, project: chrome, browser: chromium }
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install ${{ matrix.browser }}
+      - run: npm run test:e2e -- --project=${{ matrix.project }}
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report-${{ matrix.project }}-${{ runner.os }}
+          path: playwright-report
+
   dependencies:
     name: Dependencies
     if: github.event_name == 'pull_request'
@@ -135,6 +167,28 @@ jobs:
       - uses: actions/dependency-review-action@v5
         with:
           fail-on-severity: high
+
+  # The one check the branch rules need to require. It passes only if every job in `needs` succeeded: failed, cancelled
+  # and skipped all count as not passed. It also fails if a job is missing from `needs`, so add new jobs there.
+  # Outside pull requests it is skipped under another name, because GitHub counts a skipped required check as passed.
+  all-checks:
+    name: ${{ github.event_name == 'pull_request' && 'All checks passed' || 'All checks (pull requests only)' }}
+    if: always() && github.event_name == 'pull_request'
+    needs: [test, build, content, playwright-image, e2e, e2e-desktop, dependencies]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - shell: bash
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          jobs=$(yq -o=json '.jobs | keys' .github/workflows/ci.yml)
+          jq -nr --argjson needs "$NEEDS" --argjson jobs "$jobs" '
+            ($jobs - ["all-checks", "deploy"] - ($needs | keys) | .[] | "\(.): missing from the needs of all-checks"),
+            ($needs | to_entries[] | select(.value.result != "success") | "\(.key): \(.value.result)")
+          ' | tee problems.txt
+          test ! -s problems.txt
 
   deploy:
     name: Deploy to GitHub Pages

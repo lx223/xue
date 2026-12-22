@@ -237,7 +237,7 @@ npm run test:e2e -- --project=ipad lesson               # one device, one file
 npm run test:e2e -- --project=chrome --headed           # watch it happen
 ```
 
-- Projects (`playwright.config.ts`): `chrome`, `safari`, `firefox`, `android-phone`, `iphone`, `ipad`.
+- Projects (`playwright.config.ts`): `chrome`, `safari`, `firefox`, `android-phone`, `iphone`, `ipad`. CI runs them all on Linux, plus `safari` on a Mac and `chrome` on Windows.
 - Any browser error, or a file that fails to load, fails the test.
 - `play()` in `e2e/pip.ts` works through a session step by step. It reads the expected answer from `window.__step`, then enters it by tapping the widget. That hook and `?seed=` (the same questions every run) exist only in dev and in the tests' own build (`src/ui/checks.ts`), not in the real one.
 - If a test meets a widget it can't answer yet, it says so: add the widget to `enterAnswer()`.
