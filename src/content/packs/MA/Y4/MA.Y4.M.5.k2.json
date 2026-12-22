@@ -1,0 +1,416 @@
+{
+  "unit": "MA.Y4.M.5.k2",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y4 maths statutory text (OGL): read, write and convert time between analogue and digital 12- and 24-hour clocks",
+    "KP description MA.Y4.M.5.k2"
+  ],
+  "meta": {
+    "title": "Time to the minute"
+  },
+  "intro": "Today: read a clock to the exact minute and write the time.",
+  "win": "You can tell the time to the minute, {name}!",
+  "parentTip": "at a few moments today, read a clock with hands to the exact minute.",
+  "episode": {
+    "id": "m5-k2-main",
+    "title": "Fives, then ones",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "clock",
+            "h": 3,
+            "m": 17
+          }
+        },
+        "say": "The train to {setting} leaves at this time. The short hand has passed 3.",
+        "seconds": 7
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "clock",
+            "h": 3,
+            "m": 17
+          },
+          "caption": "3:17"
+        },
+        "say": "Long hand: count in fives to 15, then on 2 small marks. That's 17 minutes past 3.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "clock",
+            "h": 8,
+            "m": 42
+          },
+          "caption": "42 + 18 = 60"
+        },
+        "say": "This one is 8:42. We can say 42 minutes past 8, or 18 minutes to 9. Both are right.",
+        "seconds": 9
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "clock",
+            "h": 6,
+            "m": 38
+          }
+        },
+        "say": "The hand is 3 marks past 7. So it's 6:10? 7 add 3! What time is it?",
+        "seconds": 8,
+        "yourTurn": {
+          "widget": {
+            "type": "clock-read",
+            "time": {
+              "h": 6,
+              "m": 38
+            }
+          },
+          "answer": {
+            "h": 6,
+            "m": 38
+          },
+          "diagnose": [
+            {
+              "response": {
+                "h": 6,
+                "m": 10
+              },
+              "key": "number_plus_marks"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 7 fives are 35, and 3 more is 38: 6:38.",
+            "number_plus_marks": "That's what I did! But the 7 means 7 fives, 35. Then 3 more: 6:38.",
+            "other": "The 7 means 35 minutes. 3 more is 38: 6:38."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "clock",
+            "h": 10,
+            "m": 51
+          }
+        },
+        "say": "Your turn. How many minutes is it to 11 o'clock?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "clock",
+              "h": 10,
+              "m": 51
+            },
+            "unit": "minutes"
+          },
+          "answer": 9,
+          "diagnose": [
+            {
+              "response": 51,
+              "key": "past_for_to"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 51 and 9 make 60, so it is 9 minutes to 11.",
+            "past_for_to": "That's the minutes past 10. To reach 11 it needs 60 − 51 = 9.",
+            "other": "From 51 to 60 is 9 minutes."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "m5-k2-reteach",
+    "title": "Count on",
+    "beats": [
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 30,
+          "max": 40,
+          "start": 30,
+          "jumps": [
+            5,
+            1,
+            1,
+            1
+          ],
+          "step": 1,
+          "labelEvery": 5
+        },
+        "say": "30, 35, then 36, 37, 38. Go in fives first, then in ones.",
+        "seconds": 6
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "38 minutes past 6 = 6:38"
+        },
+        "say": "Hour first, then the minutes.",
+        "seconds": 5
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "h": {
+            "int": [
+              1,
+              12
+            ]
+          },
+          "k": {
+            "int": [
+              1,
+              11
+            ]
+          },
+          "o": {
+            "int": [
+              1,
+              4
+            ]
+          },
+          "m": "5 * k + o",
+          "A": "(h + ':' + (m < 10 ? '0' : '') + m)"
+        },
+        "bands": {
+          "1": {
+            "k": {
+              "int": [
+                1,
+                5
+              ]
+            }
+          },
+          "3": {
+            "k": {
+              "int": [
+                6,
+                11
+              ]
+            }
+          }
+        },
+        "rep": "clock",
+        "prompt": "What time is it?",
+        "say": "What time does the clock show?",
+        "widget": {
+          "type": "clock-read",
+          "time": {
+            "h": "{h}",
+            "m": "{m}"
+          }
+        },
+        "answer": "time(h, m)",
+        "answerText": "{A}",
+        "explain": "The short hand has passed {h}. The long hand: {k} fives are {5 * k}, and {o} more is {m}. It is {A}.",
+        "misconceptions": [
+          {
+            "id": "number_plus_marks",
+            "when": "response == (time(h, k + o)) && (abs(num(time(h, k + o)) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(time(h, k + o)) - num(answer)) != 1) ? answer : (time(h, k + o))"
+          },
+          {
+            "id": "hour_hand_ignores_minutes",
+            "when": "response == (time(h % 12 + 1, m)) && (m > 30) && (abs(num(time(h % 12 + 1, m)) - num(answer)) != 1) && response != answer",
+            "example": "((time(h % 12 + 1, m)) == (time(h, k + o)) && (abs(num(time(h, k + o)) - num(answer)) != 1)) || !(m > 30) || !(abs(num(time(h % 12 + 1, m)) - num(answer)) != 1) ? answer : (time(h % 12 + 1, m))"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "h": {
+            "int": [
+              1,
+              12
+            ]
+          },
+          "nh": "h % 12 + 1",
+          "m": {
+            "int": [
+              31,
+              58
+            ]
+          },
+          "A": "(h + ':' + (m < 10 ? '0' : '') + m)"
+        },
+        "bands": {
+          "1": {
+            "m": {
+              "int": [
+                35,
+                55
+              ],
+              "step": 5
+            }
+          },
+          "3": {
+            "m": {
+              "choose": [
+                31,
+                32,
+                33,
+                34,
+                36,
+                37,
+                38,
+                39,
+                41,
+                42,
+                43
+              ]
+            }
+          }
+        },
+        "rep": "text-passage",
+        "prompt": "How many minutes to {nh} o'clock?",
+        "say": "Look at the clock. How many minutes is it to {nh} o'clock?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "clock",
+            "h": "{h}",
+            "m": "{m}"
+          },
+          "unit": "minutes"
+        },
+        "answer": "60 - m",
+        "answerText": "{60 - m} minutes",
+        "explain": "It is {A}. From {m} to 60 is {60 - m} minutes.",
+        "misconceptions": [
+          {
+            "id": "past_for_to",
+            "when": "response == (m) && (abs(num(m) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(m) - num(answer)) != 1) ? answer : (m)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "h": {
+            "int": [
+              1,
+              12
+            ]
+          },
+          "nh": "h % 12 + 1",
+          "m": {
+            "int": [
+              2,
+              58
+            ]
+          },
+          "ps": "m <= 30 ? 1 : 0",
+          "A": "(h + ':' + (m < 10 ? '0' : '') + m)",
+          "w": "ps == 1 ? words(m) + ' minutes past ' + words(h) : words(60 - m) + ' minutes to ' + words(nh)"
+        },
+        "bands": {
+          "1": {
+            "m": {
+              "int": [
+                12,
+                29
+              ]
+            }
+          },
+          "3": {
+            "m": {
+              "int": [
+                31,
+                57
+              ]
+            }
+          }
+        },
+        "where": [
+          "m % 5 != 0",
+          "m >= 10"
+        ],
+        "rep": "symbols",
+        "prompt": "Write {w} as a digital time.",
+        "widget": {
+          "type": "text-entry",
+          "show": {
+            "kind": "text",
+            "text": "{w}"
+          },
+          "placeholder": "0:00"
+        },
+        "answer": "A",
+        "check": {
+          "kind": "text",
+          "accept": "{[A, str(h) + '.' + m, (h < 10 ? '0' : '') + A]}"
+        },
+        "explain": "{ps == 1 ? m + ' minutes past ' + h + ' is ' + A : (60 - m) + ' minutes to ' + nh + ' is ' + m + ' minutes past ' + h + ': ' + A}.",
+        "misconceptions": [
+          {
+            "id": "to_hour_as_hour",
+            "when": "response == ((nh + ':' + (m < 10 ? '0' : '') + m)) && (ps == 0) && (abs(num((nh + ':' + (m < 10 ? '0' : '') + m)) - num(answer)) != 1) && response != answer",
+            "example": "!(ps == 0) || !(abs(num((nh + ':' + (m < 10 ? '0' : '') + m)) - num(answer)) != 1) ? answer : ((nh + ':' + (m < 10 ? '0' : '') + m))"
+          },
+          {
+            "id": "past_for_to",
+            "when": "response == ((nh + ':' + ((60 - m) < 10 ? '0' : '') + (60 - m))) && (ps == 0 && 60 - m != m) && (abs(num((nh + ':' + ((60 - m) < 10 ? '0' : '') + (60 - m))) - num(answer)) != 1) && response != answer",
+            "example": "(((nh + ':' + ((60 - m) < 10 ? '0' : '') + (60 - m))) == ((nh + ':' + (m < 10 ? '0' : '') + m)) && (ps == 0) && (abs(num((nh + ':' + (m < 10 ? '0' : '') + m)) - num(answer)) != 1)) || !(ps == 0 && 60 - m != m) || !(abs(num((nh + ':' + ((60 - m) < 10 ? '0' : '') + (60 - m))) - num(answer)) != 1) ? answer : ((nh + ':' + ((60 - m) < 10 ? '0' : '') + (60 - m)))"
+          }
+        ],
+        "band3Trap": {
+          "reason": "minutes to the hour, so the hour goes back one",
+          "when": "ps == 0",
+          "rules": [
+            "to_hour_as_hour"
+          ]
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "hour_hand_ignores_minutes",
+      "description": "Reads the hour from the number the hour hand is nearest, not the one it has just passed (reads 4:50 as 5:50)",
+      "reaction": "The hour hand has not reached the next number yet. It is {answer}.",
+      "hint": "Which number has the hour hand just gone past?"
+    },
+    {
+      "id": "number_plus_marks",
+      "description": "Adds the number on the clock to the extra marks (hand 3 marks past 7 → 10 minutes)",
+      "reaction": "Each big number is 5 minutes. It is {answer}.",
+      "hint": "How many minutes is it round to the last big number?"
+    },
+    {
+      "id": "past_for_to",
+      "description": "Gives the minutes past when asked how many minutes to the next hour (at 6:40, says 40 minutes to 7, not 20)",
+      "reaction": "There are 60 minutes in an hour. It is {answer}.",
+      "hint": "How many more minutes until the long hand reaches 12?"
+    },
+    {
+      "id": "to_hour_as_hour",
+      "description": "Uses the hour after \"to\" as the hour (sets twenty-five to seven as 7:35 instead of 6:35)",
+      "reaction": "It has not reached that hour yet. It is {answer}.",
+      "hint": "Is it before or after that hour?"
+    }
+  ]
+}
