@@ -59,14 +59,17 @@ src/core/buddy        scripted lines with slots
 src/core/parent       parent report and weekly note
 src/core/tables       times tables, 1 × 1 to 9 × 9: facts.ts (facts, tricks, hints), memory.ts (how well each fact is known),
                       round.ts (one round, as a generator of steps); screens in src/ui/tables
+src/core/pip          decorations.ts (what Pip can wear), wardrobe.ts (how they are earned)
 src/content/packs     content packs, JSON only: packs/<SUBJECT>/<YEAR>/<knowledge-point id>.json (npv2/ = the original six)
 src/visuals           shared SVG views used by scenes AND widgets: blocks (H/T/O), place-value chart (H/T/O),
                       part-whole, number line, ten frame, objects, array, equation, number, words, text
 src/scenes            registry.ts + library/*.tsx: each scene = component + param schema; timeline.ts (the clock scenes draw from),
                       ScenePlayer.tsx (plays a scene, or shows it stopped at one frame)
 src/widgets           registry.ts + kinds/<interaction>.tsx: one widget per SPEC interaction type, Placeholder fallback
+src/pip3d             Pip in 3D: body.ts (the character and moods), decorations.ts (one shape per decoration),
+                      stage.ts (draws Pip into any canvas on the page)
 src/analytics         what may be shared with us, and the switch for it (see "Analytics")
-src/ui                screens: home, choose (topics and lessons), session, episode player, grown-ups, setup
+src/ui                screens: home, choose (topics and lessons), dress (dressing Pip up), session, episode player, grown-ups, setup
 ```
 
 **IDs.** A teachable unit is a knowledge point, so its id is the knowledge point's id, for example `MA.Y2.NPV.2.k1`. Old ids (`NPV.2-u1`…) are listed in `src/curriculum/aliases.json`. On load, the browser log (`tutor.events.v1`) is copied to `tutor.events.v2` with the ids rewritten. v1 is kept as a backup. Aliases are applied again on every load, so later renames in the map carry a child's progress forward.
@@ -80,6 +83,24 @@ src/ui                screens: home, choose (topics and lessons), session, episo
 **First load.** The home and setup screens don't import the engine, widgets or packs. Those download behind them (`src/ui/App.tsx`), with packs in one file per subject and year (`vite.config.ts`). Keep `src/ui/services.ts` and `Home.tsx` free of static imports from `src/catalog.ts`, `src/widgets` and `src/scenes`.
 
 **Lesson animation:** [Motion](https://motion.dev) (`motion`, MIT) runs the playback clock and supplies the springs. A scene keeps no animation state: it reads the current frame from `useTimeline()` and draws that moment, using `springAt()` for movement. That is what lets the storyboard and the tests show any moment of a lesson. Timings are in frames, 30 to a second, but playback draws at the screen's own rate, so `frame` can be fractional: never compare it with `===`.
+
+**Pip:** use `<Buddy>` (`src/ui/Buddy.tsx`) wherever Pip appears. It draws Pip in 3D with [three.js](https://threejs.org) (MIT), wearing whatever the child chose. Everything is built from code, so there are no model files and no artwork licences to track. three.js is about 140 KB compressed and downloads after the home screen shows.
+- Until it arrives, in a browser without WebGL 2, or if the browser takes 3D away, `FlatPip.tsx` draws the same Pip as an SVG, with the child's colour but no decorations, and dressing up isn't offered.
+- One WebGL context serves every Pip on the page, because phones allow only a few.
+- With no graphics chip, on a device too slow to keep up, or when the device asks for reduced motion, Pip is a still picture that changes only when something does.
+
+## Choosing and dressing up Pip
+
+The first page a new family sees is **Choose your Pip** (`src/ui/Welcome.tsx`): the child picks what Pip is, such as a unicorn, a dragon or a robot, and a colour. Then a grown-up fills in the set-up form. Bodies and colours are always free, and can be changed later in Dress up Pip.
+
+Children collect decorations by learning, and dress Pip in them. Pip wears them on every screen, lessons included.
+
+- **Earning** (`src/core/pip/wardrobe.ts`): a new child has one choice. Each lesson learnt gives one more, and so does every fifth times tables fact learnt.
+- **The child chooses** which decoration to keep, and can try on any of them first. Nothing is random, nothing runs out, and forgetting a lesson or staying away takes nothing back. Keep it that way.
+- It is separate from the grown-up's reward, which counts lessons the child knows now.
+- What was chosen is in the event log (`decoration_chosen`). What Pip has on now is in `tutor.pip.v1`.
+
+To add a decoration, add it to `DECORATIONS` in `src/core/pip/decorations.ts` and its shape to `src/pip3d/decorations.ts`. To add a body, add it to `BODIES` there and its shape to `src/pip3d/bodies.ts`. `tests/wardrobe.test.ts` checks that both fit in the picture. Never rename an id: it is in children's saved history.
 
 ## Remembering what was learnt
 
@@ -233,6 +254,7 @@ npm run test:e2e -- --project=chrome --headed           # watch it happen
 - Projects (`playwright.config.ts`): `chrome`, `safari`, `firefox`, `android-phone`, `iphone`, `ipad`. CI runs them all on Linux, plus `safari` on a Mac and `chrome` on Windows.
 - Any browser error, or a file that fails to load, fails the test.
 - `play()` in `e2e/pip.ts` works through a session step by step. It reads the expected answer from `window.__step`, then enters it by tapping the widget. That hook and `?seed=` (the same questions every run) exist only in dev and in the tests' own build (`src/ui/checks.ts`), not in the real one.
+- After a session in which a lesson was learnt, call `skipDressUp()`: Pip offers a new decoration before going back.
 - If a test meets a widget it can't answer yet, it says so: add the widget to `enterAnswer()`.
 
 ## Known gaps

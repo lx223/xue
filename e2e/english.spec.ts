@@ -1,4 +1,4 @@
-import { expect, expectFits, openAs, play, SAM, test } from "./pip";
+import { expect, expectFits, openAs, play, SAM, skipDressUp, test } from "./pip";
 
 test("a Reception child learns to spell short words", async ({ page }) => {
   await openAs(page, { ...SAM, year: "R" }, []);
@@ -21,5 +21,6 @@ test("a Reception child learns to spell short words", async ({ page }) => {
   });
   expect([...stages]).toEqual(["check", "practise", "quiz"]);
   expect([...widgets]).toContain("word-build");
+  await skipDressUp(page);
   await expect(page.getByRole("button", { name: /Stretch the word.*learnt/ })).toBeVisible();
 });

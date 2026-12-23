@@ -1,9 +1,10 @@
-import { expect, openAs, openGrownUps, openPip, play, SAM, sent, startSession, test } from "./pip";
+import { chooseYourPip, expect, openAs, openGrownUps, openPip, play, SAM, sent, startSession, test } from "./pip";
 
 const SWITCH = { name: "Help make Pip better" };
 
 test("a new family is told about sharing, and a session sends only the listed notes", async ({ page }) => {
   await openPip(page);
+  await chooseYourPip(page);
   await expect(page.getByRole("switch", SWITCH)).toBeChecked();
   await expect(page.getByRole("link", { name: "What we share, and why" })).toHaveAttribute("href", "privacy.html");
   await page.getByLabel("Child's first name").fill("Zebedee");
@@ -23,6 +24,7 @@ test("a new family is told about sharing, and a session sends only the listed no
 
 test("nothing is sent when a grown-up switches sharing off at setup", async ({ page }) => {
   await openPip(page);
+  await chooseYourPip(page);
   await page.getByRole("switch", SWITCH).click();
   await page.getByLabel("Child's first name").fill("Zebedee");
   await page.getByRole("button", { name: "Start" }).click();
