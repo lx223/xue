@@ -160,3 +160,28 @@ Ids for science packs. The rules and format are in `misconceptions.md`. An id is
 | `moon_shadow_phases` | Thinks the Moon changes shape, or that the Earth's shadow makes the phases |
 | `orbit_times_swap` | Mixes up a day, a month and a year in space |
 | `earth_is_flat` | Thinks the Earth or Moon is flat like a plate |
+
+## Y6
+
+| id | meaning |
+|---|---|
+| `heart_makes_blood` | Thinks the heart makes, cleans or stores blood, or that it is where feelings live |
+| `blood_one_loop` | Thinks blood goes round once and stops, or skips the lungs |
+| `blood_is_blue` | Thinks some blood is really blue |
+| `vessels_swap` | Mixes up arteries, veins and capillaries |
+| `balanced_is_equal` | Thinks a balanced diet means equal amounts of everything, or cutting out all fat or sugar |
+| `all_drugs_illegal` | Thinks medicines are not drugs, or that all drugs are against the law |
+| `organ_job_mixup` | Mixes up which organ does which job |
+| `microbes_all_bad` | Thinks all microorganisms are harmful |
+| `fungi_are_plants` | Thinks fungi are plants |
+| `spores_are_seeds` | Thinks mosses and ferns have flowers or seeds |
+| `fossil_only_bones` | Thinks fossils are only bones, or are always dinosaurs |
+| `top_layer_oldest` | Thinks the top layer of rock is the oldest |
+| `learned_is_inherited` | Thinks things learnt or gained in life are passed on |
+| `young_are_copies` | Thinks young are exact copies of a parent, or an even blend |
+| `adapt_on_purpose` | Thinks living things choose to change, or change because they need to |
+| `light_goes_round` | Thinks light bends round corners or curves by itself |
+| `shiny_is_source` | Thinks shiny things or the Moon give out their own light |
+| `near_cell_brighter` | Thinks the first bulb gets more, or that electricity gets used up as it goes round |
+| `more_bulbs_brighter` | Thinks more bulbs in a loop makes them brighter, or more cells makes them dimmer |
+| `symbol_mixup` | Mixes up circuit symbols |
