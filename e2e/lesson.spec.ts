@@ -1,4 +1,4 @@
-import { expect, history, openAs, openGrownUps, play, SAM, startSession, test } from "./pip";
+import { expect, history, openAs, openGrownUps, play, SAM, skipDressUp, startSession, test } from "./pip";
 
 test("a child learns something new, and still knows it a week later", async ({ page }) => {
   await openAs(page, SAM);
@@ -33,6 +33,7 @@ test("a child learns something new, and still knows it a week later", async ({ p
   expect(end).toBeUndefined(); // the session ran to its end
   expect(stages).toEqual(["check", "episode", "practise", "quiz", "reflect", "celebrate"]);
   expect(hinted, "a wrong practice answer gets a second go").toBe(true);
+  await skipDressUp(page);
   await expect(page.getByRole("heading", { name: "Hi Sam!" })).toBeVisible();
 
   // The grown-up sees it, and jumps a week ahead.
@@ -68,5 +69,6 @@ test("a child who already knows it skips the lesson", async ({ page }) => {
   await play(page, { sees: (s) => void kinds.add(s.kind) });
   expect(kinds).toContain("celebrate");
   expect(kinds).not.toContain("episode");
+  await skipDressUp(page);
   await expect(page.getByRole("heading", { name: "Hi Sam!" })).toBeVisible();
 });

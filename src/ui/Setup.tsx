@@ -18,6 +18,7 @@ import { THEMES } from "../content/themes";
 import { type Profile, subjectsFor } from "./services";
 import { SUBJECTS, YEARS } from "../core/curriculum/ids";
 import { SharingSwitch } from "./Sharing";
+import { Buddy } from "./Buddy";
 import { DEFAULT_YEAR } from "../core/planner/scope";
 import { InstallCard, PasteCard } from "./install/Install";
 
@@ -171,8 +172,13 @@ export function ProfileForm({
 export function Setup({ onDone }: { onDone: (p: Profile) => void }) {
   return (
     <div className="gu-page">
-      <h1>Set up Pip</h1>
-      <p className="gu-lead">For a grown-up. Takes a minute. Then hand the device to your child.</p>
+      <div className="gu-hello">
+        <Buddy size={96} />
+        <div>
+          <h1>Set up Pip</h1>
+          <p className="gu-lead">Now for a grown-up. Takes a minute. Then hand the device to your child.</p>
+        </div>
+      </div>
       <InstallCard />
       <PasteCard />
       <div className="gu-card">

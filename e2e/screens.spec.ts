@@ -1,7 +1,10 @@
-import { expect, expectFits, openAs, openGrownUps, openPip, openTimesTables, play, SAM, startSession, test } from "./pip";
+import { chooseYourPip, expect, expectFits, openAs, openGrownUps, openPip, openTimesTables, play, SAM, startSession, test } from "./pip";
 
-test("the setup screen fits the width", async ({ page }) => {
+test("the first two pages fit the width", async ({ page }) => {
   await openPip(page);
+  await expect(page.getByRole("heading", { name: "Choose your Pip" })).toBeVisible();
+  await expectFits(page, "welcome");
+  await chooseYourPip(page);
   await expect(page.getByRole("heading", { name: "Set up Pip" })).toBeVisible();
   await expectFits(page, "setup");
 });

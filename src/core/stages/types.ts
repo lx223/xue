@@ -19,13 +19,16 @@ type StepBody =
   | { kind: "item"; item: Item; stage: AskStage; attempt: number; hint?: string; progress: [number, number] }
   | { kind: "feedback"; correct: boolean; line: string; mood: Mood }
   | { kind: "reflect"; line: string }
-  | { kind: "celebrate"; line: string; stars: number };
+  | { kind: "celebrate"; line: string; stars: number }
+  /** How a topic check went, and lessons to practise: answered with `continue`, or `practise` for one of them. */
+  | { kind: "results"; line: string; mood: Mood; correct: number; total: number; revisit: { unit: UnitId; title: string }[] };
 
 export type StepResponse =
   | { type: "continue" }
   | { type: "answer"; value: Answer; ms: number }
   | { type: "skip"; reason: string } // the UI couldn't show this item (e.g. widget not built yet)
   | { type: "skip_warmup" } // only in reply to a step with `canSkip`
+  | { type: "practise"; unit: UnitId } // only in reply to `results`
   | { type: "confidence"; value: 1 | 2 | 3 }
   | { type: "episode_done"; yourTurns: { correct: boolean; reaction: string }[] };
 

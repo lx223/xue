@@ -39,8 +39,13 @@ export const test = base.extend<{ page: Page }>({
     page.on("pageerror", (e) => problems.push(`page error: ${e.message}`));
     page.on("console", (m) => {
       const { url } = m.location();
-      // Offline, Safari asks for the manifest again and can't have it. Only installing needs it. (If it were missing online, that's a 404, below.)
-      if (m.type() === "error" && !url.endsWith("/manifest.webmanifest")) problems.push(`console error: ${m.text()} ${url}`);
+      const expected =
+        // Safari's own note that it took 3D away, as it does on test machines without a graphics chip. The app copes by
+        // drawing Pip flat, and dress-up.spec.ts tests that.
+        m.text() === "WebGL: context lost." ||
+        // Offline, Safari asks for the manifest again. Only installing needs it. (Missing online, it would be a 404, below.)
+        url.endsWith("/manifest.webmanifest");
+      if (m.type() === "error" && !expected) problems.push(`console error: ${m.text()} ${url}`);
     });
     page.on("response", (r) => r.status() >= 400 && problems.push(`${r.status()} ${r.url()}`));
     requests.set(page, []);
@@ -58,6 +63,12 @@ export async function openPip(page: Page, seed = 1) {
   await page.goto(`./?mute=1&seed=${seed}`);
 }
 
+/** The first page: keep Pip as Pip, and go on to the grown-up's form. */
+export async function chooseYourPip(page: Page) {
+  await expect(page.getByRole("heading", { name: "Choose your Pip" })).toBeVisible();
+  await page.getByRole("button", { name: "That's my Pip!" }).click();
+}
+
 /** Open Pip as a child who is already set up, with this history. The quick check counts as done unless `events` is given. */
 export async function openAs(page: Page, profile: Profile, events?: TutorEventBody[], seed = 1) {
   const history = events ?? [{ type: "placement_done", year: profile.year!, subjects: ["MA"], probed: 0, gaps: [] }];
@@ -72,6 +83,13 @@ export async function openAs(page: Page, profile: Profile, events?: TutorEventBo
   );
   await openPip(page, seed);
   await expect(page.getByRole("heading", { name: `Hi ${profile.name}!` })).toBeVisible();
+}
+
+/** After learning something, Pip offers a new decoration (unless this browser can't draw 3D). Leave it for later. */
+export async function skipDressUp(page: Page) {
+  const dressUp = page.getByRole("heading", { name: "Dress up Pip" });
+  await expect(dressUp.or(page.locator(".home:not(.loading), .ch-page"))).toBeVisible();
+  if (await dressUp.isVisible()) await page.getByRole("button", { name: "back", exact: true }).click();
 }
 
 /** Nothing on this screen may spill off the side: a child won't think to scroll sideways. */
@@ -97,6 +115,31 @@ export async function openTimesTables(page: Page) {
   await page.getByRole("button", { name: /^Maths/ }).click();
   await page.getByRole("button", { name: /^Times tables/ }).click();
   await expect(page.getByRole("heading", { name: "Times tables", exact: true })).toBeVisible();
+}
+
+/** Answer times-table questions from what is on screen until the round ends. `slipOn` gets one "added instead" answer. */
+export async function playRound(page: Page, slipOn?: string) {
+  const done = page.getByRole("button", { name: "All done" });
+  const sum = page.locator(".tt-question .tt-equation");
+  const next = page.locator(".tt-round .btn-go");
+  let slipped = false;
+  for (;;) {
+    await expect(sum.or(next)).toBeVisible();
+    if (await done.isVisible()) return;
+    if (!(await sum.isVisible())) {
+      await next.click();
+      continue;
+    }
+    const [a, b] = (await sum.innerText()).match(/\d+/g)!.map(Number);
+    const slip = !slipped && slipOn === `${a} × ${b}`;
+    for (const d of String(slip ? a + b : a * b)) await page.locator(".tt-question .key", { hasText: d }).click();
+    await page.getByRole("button", { name: "check", exact: true }).click();
+    if (slip) {
+      slipped = true;
+      await expect(page.locator(".bubble")).toContainText(`That's ${a} add ${b}.`);
+      await expect(page.getByRole("img", { name: `${a} rows of ${b}` })).toBeVisible();
+    }
+  }
 }
 
 export async function openGrownUps(page: Page) {

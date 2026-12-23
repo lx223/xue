@@ -1,0 +1,178 @@
+// Pip in 3D: the same character as the flat drawing in src/ui/FlatPip.tsx, with moods, a colour and decorations.
+import { CapsuleGeometry, CircleGeometry, CanvasTexture, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, type Object3D } from "three";
+import { type BodyId, colourOf, type DecorationId, type Look, SLOTS } from "../core/pip/decorations";
+import type { Mood } from "../core/stages/types";
+import { buildSpecies, type Species } from "./bodies";
+import { buildDecoration } from "./decorations";
+import { ball, BODY, clay, front, group, mesh, onFront, tube, type Vec } from "./parts";
+
+export interface Pose {
+  mood: Mood;
+  talking: boolean;
+  /** Seconds since Pip appeared. */
+  t: number;
+  /** Seconds since the mood last changed. */
+  since: number;
+  /** Which way Pip faces: 0 = towards the child, in radians. */
+  turn: number;
+  /** 0–1: how far through a hop after a decoration is put on. 1 = standing still. */
+  hop: number;
+}
+
+const INK = "#1f2937";
+const { PI, sin, abs, max } = Math;
+
+export interface Pip {
+  root: Group;
+  dress(look: Look): void;
+  pose(p: Pose): void;
+}
+
+export function buildPip(): Pip {
+  // Pip's own colours are changed by dress(), so they aren't shared with anything else.
+  const skin = new MeshStandardMaterial({ roughness: 0.7 });
+  const pale = new MeshStandardMaterial({ roughness: 0.75 });
+  const paws = new MeshStandardMaterial({ roughness: 0.7 });
+  const root = group();
+  const body = group();
+  const shadow = floorShadow();
+  root.add(body, shadow);
+
+  const tummy = ball([0.58, 0.46, 0.5], pale, [0, -0.46, 0.37]);
+  body.add(ball(BODY.toArray() as Vec, skin), tummy);
+
+  const eyes = [-1, 1].map((s) => {
+    const pupil = group(ball([0.108, 0.115, 0.05], clay(INK, { roughness: 0.25 })), ball([0.038, 0.038, 0.02], clay("#ffffff", { emissive: "#ffffff" }), [0.035, 0.05, 0.045]));
+    pupil.traverse((o) => (o.castShadow = false));
+    const eye = group(ball([0.225, 0.235, 0.13], clay("#ffffff", { roughness: 0.3 })), pupil);
+    eye.position.set(s * 0.34, 0.42, 0.7);
+    eye.rotation.set(-0.12, s * 0.16, 0);
+    body.add(eye);
+    return { eye, pupil };
+  });
+
+  for (const s of [-1, 1]) body.add(onFront(ball([0.12, 0.1, 0.02], clay("#ff9aa8")), s * 0.6, 0.12, 0));
+
+  const line = (points: [number, number][]) => tube(points.map(([x, y]) => [x, y, front(x, y) + 0.012]), 0.034, clay(INK));
+  const smile = line([[-0.29, 0.07], [-0.2, -0.03], [-0.08, -0.085], [0.08, -0.085], [0.2, -0.03], [0.29, 0.07]]);
+  const mouths = {
+    smile,
+    hmm: line([[-0.2, -0.06], [-0.07, -0.02], [0.07, -0.02], [0.2, -0.05]]),
+    wobble: line([[-0.26, -0.06], [-0.13, 0.02], [0, -0.05], [0.13, -0.11], [0.26, -0.04]]),
+    open: onFront(group(ball([0.2, 0.2, 0.05], clay("#7f1d1d")), ball([0.12, 0.09, 0.04], clay("#ff7d8f"), [0, -0.09, 0.025])), 0, -0.03, 0),
+  };
+  body.add(...Object.values(mouths));
+
+  const arms = [-1, 1].map((s) => {
+    const upper = mesh(new CapsuleGeometry(0.12, 0.26, 8, 20), skin, [0, -0.18, 0]);
+    upper.name = "arm";
+    const arm = group(upper, ball(0.14, paws, [0, -0.35, 0]));
+    arm.position.set(s * 0.88, -0.36, 0.16);
+    body.add(arm);
+    return arm;
+  });
+  for (const s of [-1, 1]) root.add(ball([0.27, 0.15, 0.34], paws, [s * 0.4, -0.93, 0.2]));
+
+  const sparkles = group(...[[-1.25, 1.05, 0.13], [1.3, 0.75, 0.1], [1.12, 1.25, 0.08]].map(([x, y, r]) => ball([r * 0.4, r, r * 0.4], clay("#ffc83d", { emissive: "#ff9d00", emissiveIntensity: 0.5 }), [x, y, 0.2])));
+  sparkles.add(...sparkles.children.map((c) => {
+    const across = c.clone();
+    across.rotation.z = PI / 2;
+    return across;
+  }));
+  root.add(sparkles);
+
+  const bodies = new Map<BodyId, Species>();
+  let species: Species;
+  const wardrobe = new Map<DecorationId, Object3D>();
+  const wearing = group(); // with what the body adds: ears, tail and so on
+  body.add(wearing);
+  let holding = false;
+
+  return {
+    root,
+    dress(look) {
+      const c = colourOf(look.colour);
+      skin.color.set(c.body);
+      pale.color.set(c.light);
+      paws.color.set(c.dark);
+      wearing.clear();
+      species = bodies.get(look.body) ?? buildSpecies(look.body, { skin, pale, dark: paws });
+      bodies.set(look.body, species);
+      for (const part of [...(species.ears ?? []), ...(species.parts ?? [])]) wearing.add(part);
+      for (const slot of SLOTS) if (!look.worn[slot]) for (const part of species.under?.[slot] ?? []) wearing.add(part);
+      for (const part of species.tall ?? []) part.scale.y = look.worn.hat === "space-helmet" ? 0.55 : 1;
+      if (species.horn) species.horn.visible = look.worn.hat !== "unicorn-horn";
+      tummy.visible = !species.plainTummy;
+      for (const arm of arms) (arm.getObjectByName("arm") as Mesh).material = species.darkArms ? paws : skin;
+      for (const slot of SLOTS) {
+        const id = look.worn[slot];
+        if (!id) continue;
+        let d = wardrobe.get(id);
+        if (!d) wardrobe.set(id, (d = buildDecoration(id)));
+        wearing.add(d);
+      }
+      holding = !!look.worn.hand;
+    },
+    pose({ mood, talking, t, since, turn, hop }) {
+      const breath = sin(t * 2.4);
+      const cheer = mood === "wow" && since < 1.3 ? abs(sin((since / 1.3) * 2 * PI)) * 0.24 * (1 - since / 2.6) : 0;
+      const up = cheer + sin(hop * PI) * 0.2;
+      root.rotation.y = turn;
+      root.position.y = up;
+      shadow.position.y = -1.07 - up;
+      body.position.y = breath * 0.018;
+      body.scale.set(1 - breath * 0.006, 1 + breath * 0.01, 1 - breath * 0.006);
+      body.rotation.z = mood === "thinking" ? 0.07 : 0;
+      species.ears?.forEach((ear, i) => (ear.rotation.z = (i ? -1 : 1) * ((species.tilt ?? 0.35) + sin(t * 2.4 - 0.7) * 0.03 + (mood === "oops" ? 0.4 : 0) - up * 0.5)));
+
+      const blink = t % 3.7 > 3.58 ? 0.12 : 1;
+      for (const { eye, pupil } of eyes) {
+        eye.scale.y = blink;
+        if (mood === "thinking") pupil.position.set(0.06, 0.09, 0.095);
+        else pupil.position.set(0.01, 0, 0.11);
+      }
+
+      mouths.open.visible = mood === "wow" || talking;
+      mouths.open.scale.y = talking ? 0.35 + 0.65 * abs(sin(t * 8) * sin(t * 3.1 + 1)) : 1;
+      mouths.smile.visible = !mouths.open.visible && (mood === "happy" || mood === "wave");
+      mouths.hmm.visible = !mouths.open.visible && mood === "thinking";
+      mouths.wobble.visible = !mouths.open.visible && mood === "oops";
+
+      for (const tooth of species.teeth ?? []) tooth.visible = mouths.smile.visible;
+
+      const [held, free] = arms;
+      held.rotation.set(-0.35, 0, holding ? -1.15 : -0.45 - (mood === "wow" ? 1.7 : 0));
+      const raised = mood === "wave" || mood === "wow";
+      free.position.y = raised ? -0.12 : -0.36;
+      held.position.y = mood === "wow" && !holding ? -0.12 : -0.36;
+      free.rotation.set(-0.35, 0, mood === "wave" ? 2.3 + sin(t * 7) * 0.3 : mood === "wow" ? 2.15 : 0.45);
+
+      sparkles.visible = mood === "wow";
+      sparkles.scale.setScalar(1 + sin(t * 5) * 0.06);
+
+      wearing.traverse((o) => {
+        if (o.name === "wing-left") o.rotation.y = 0.35 + sin(t * 3) * 0.22;
+        else if (o.name === "wing-right") o.rotation.y = -0.35 - sin(t * 3) * 0.22;
+        else if (o.name.startsWith("flame")) o.scale.y = max(0.7, 1 + sin(t * 23 + o.id) * 0.14);
+      });
+    },
+  };
+}
+
+/** The soft dark patch under Pip's feet. */
+function floorShadow(): Mesh {
+  const c = document.createElement("canvas");
+  c.width = c.height = 64;
+  const g = c.getContext("2d")!;
+  const fade = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  fade.addColorStop(0, "rgba(60, 40, 10, 0.34)");
+  fade.addColorStop(0.55, "rgba(60, 40, 10, 0.16)");
+  fade.addColorStop(1, "rgba(60, 40, 10, 0)");
+  g.fillStyle = fade;
+  g.fillRect(0, 0, 64, 64);
+  const m = new Mesh(new CircleGeometry(1.15, 40), new MeshBasicMaterial({ map: new CanvasTexture(c), transparent: true, depthWrite: false }));
+  m.rotation.x = -PI / 2;
+  m.scale.y = 0.75;
+  m.renderOrder = -1;
+  return m;
+}

@@ -1,10 +1,12 @@
 // Parent view: derived entirely from the event log. Never touches the child's flow.
 import type { Curriculum, UnitId } from "../curriculum/types";
-import { unitsInOrder } from "../curriculum/graph";
+import { findUnit, unitsInOrder } from "../curriculum/graph";
 import type { ContentPack } from "../content/types";
 import type { TutorEvent } from "../events/types";
 import type { Mastery, MasteryState } from "../learner/mastery";
 import { computeMastery } from "../learner/mastery";
+import { latestChecks, TOPIC_LABELS } from "../planner/topics";
+import { SUBJECTS } from "../curriculum/ids";
 import { DAY } from "../util/clock";
 
 export interface UnitReport {
@@ -28,8 +30,21 @@ export interface HardSpot {
   count: number;
 }
 
+/** The latest check of one topic. */
+export interface TopicCheckReport {
+  id: string;
+  subject: string;
+  topic: string;
+  year: string;
+  at: number;
+  correct: number;
+  total: number;
+  revisit: string[]; // titles of the lessons with a wrong answer
+}
+
 export interface ParentReport {
   units: UnitReport[];
+  topicChecks: TopicCheckReport[]; // newest first
   hardSpots: HardSpot[];
   sessionsThisWeek: number;
   minutesThisWeek: number;
@@ -68,6 +83,17 @@ export function parentReport(
     };
   });
 
+  const topicChecks = latestChecks(events).map((e) => ({
+    id: e.id,
+    subject: SUBJECTS[e.topic.split(".")[0]],
+    topic: TOPIC_LABELS[e.topic]?.title ?? e.topic,
+    year: e.year,
+    at: e.at,
+    correct: e.correct,
+    total: e.total,
+    revisit: e.revisit.flatMap((id) => findUnit(c, id)?.title ?? []),
+  }));
+
   const hardSpots: HardSpot[] = [];
   for (const m of mastery.values()) {
     for (const [mis, count] of Object.entries(m.misconceptions)) {
@@ -96,7 +122,7 @@ export function parentReport(
 
   const learntCount = units.filter((u) => u.state === "secure" || u.state === "learnt").length;
   const weeklyNote = buildNote(childName, units, hardSpots, sessionsThisWeek, weekAgo, packs);
-  return { units, hardSpots, sessionsThisWeek, minutesThisWeek: Math.round(ms / 60000), learntCount, weeklyNote };
+  return { units, topicChecks, hardSpots, sessionsThisWeek, minutesThisWeek: Math.round(ms / 60000), learntCount, weeklyNote };
 }
 
 function buildNote(

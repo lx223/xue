@@ -6,7 +6,7 @@ import { assumedKnown, unitRankFor, yearCeilings, type LearnerScope } from "./sc
 import type { Mastery } from "../learner/mastery";
 import { isSecureOrBetter } from "../learner/mastery";
 
-export type FlowName = "learn" | "relearn" | "again";
+export type FlowName = "learn" | "relearn" | "again" | "practise";
 
 export interface Candidate {
   unit: UnitId;
@@ -50,7 +50,7 @@ export function chosenCandidate(unit: UnitId, m: Mastery | undefined): Candidate
 export function takeTurns(learn: Candidate[], c: Curriculum, events: TutorEvent[]): Candidate[] {
   const lastTaught = new Map<string, number>();
   for (const e of events) {
-    if (e.type !== "stage_result" || e.stage === "revisit") continue;
+    if (e.type !== "stage_result" || e.stage === "revisit" || e.stage === "practise") continue; // neither teaches anything new
     const subject = findUnit(c, e.unit)?.subject;
     if (subject) lastTaught.set(subject, Math.max(lastTaught.get(subject) ?? 0, e.at));
   }

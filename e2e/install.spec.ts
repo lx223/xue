@@ -1,5 +1,5 @@
 import { devices } from "@playwright/test";
-import { expect, expectFits, history, openAs, openGrownUps, openPip, SAM, test } from "./pip";
+import { chooseYourPip, expect, expectFits, history, openAs, openGrownUps, openPip, SAM, test } from "./pip";
 
 const install = "Get the app";
 
@@ -52,7 +52,7 @@ test.describe("on an iPhone", () => {
       sessionStorage.setItem("opened", "yes");
     });
     await openPip(app);
-    await expect(app.getByRole("button", { name: install })).toHaveCount(0); // it is installed
+    await expectFits(app, "the first page, with the button to paste");
     await app.getByRole("button", { name: "Paste progress" }).click();
     await expect(app.getByText("There's no copied progress")).toBeVisible();
     clipboard = copied;
@@ -64,6 +64,7 @@ test.describe("on an iPhone", () => {
 
   test("a new family is told to install Pip before setting it up", async ({ page }) => {
     await openPip(page);
+    await chooseYourPip(page);
     await expect(page.getByText("Do this first")).toBeVisible();
     await page.getByRole("button", { name: install }).click();
     await expect(page.getByText("set it up there")).toBeVisible();

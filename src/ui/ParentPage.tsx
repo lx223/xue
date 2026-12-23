@@ -18,7 +18,8 @@ import { CAN_SHARE } from "../analytics";
 import type { MasteryState } from "../core/learner/mastery";
 import type { Curriculum } from "../core/curriculum/types";
 import { SUBJECTS } from "../core/curriculum/ids";
-import { parentReport, type UnitReport } from "../core/parent/summary";
+import { parentReport, type TopicCheckReport, type UnitReport } from "../core/parent/summary";
+import { PLAIN } from "../core/pip/decorations";
 import { type Catalog, loadCatalog, type LoadReport } from "../catalog";
 import { DAY } from "../core/util/clock";
 import { THEMES } from "../content/themes";
@@ -28,6 +29,7 @@ import { ProfileForm, YearSelect, yearLabel } from "./Setup";
 import { DEFAULT_YEAR } from "../core/planner/scope";
 import { InstallCard } from "./install/Install";
 import { useUpdate } from "../offline";
+import { setLook } from "./pip-look";
 import { type Profile, services, subjectsFor } from "./services";
 import { SharingNotice, SharingSwitch } from "./Sharing";
 import { TablesReport } from "./tables/TablesReport";
@@ -115,6 +117,8 @@ export function ParentPage({ profile, onProfile, onClose }: { profile: Profile; 
             )}
           </section>
 
+          {report.topicChecks.length > 0 && <TopicChecks checks={report.topicChecks} />}
+
           <TablesReport events={services.log.all()} />
 
           {subjectsFor(profile).map((s) => (
@@ -199,6 +203,7 @@ export function ParentPage({ profile, onProfile, onClose }: { profile: Profile; 
                       onClick={() => {
                         services.log.clear();
                         services.clock.offset = 0;
+                        setLook(PLAIN);
                         bump();
                         toast("Progress deleted");
                       }}
@@ -213,6 +218,29 @@ export function ParentPage({ profile, onProfile, onClose }: { profile: Profile; 
         </TabsPanel>
       </Tabs>
     </div>
+  );
+}
+
+/** The latest score in each topic the child has been checked on. */
+function TopicChecks({ checks }: { checks: TopicCheckReport[] }) {
+  return (
+    <section className="gu-card">
+      <h2>Topic checks</h2>
+      <ul className="gu-list">
+        {checks.map((c) => (
+          <li key={c.id}>
+            <strong>
+              {c.topic}: {c.correct} out of {c.total}
+            </strong>{" "}
+            <span className="gu-fine">
+              {c.subject}, {yearLabel(c.year)}, {fmt(c.at)}
+            </span>
+            {c.revisit.length > 0 && <div>Worth practising: {c.revisit.join(", ")}.</div>}
+          </li>
+        ))}
+      </ul>
+      <p className="gu-fine">Mixed questions on lessons already learnt, with one try and no hints.</p>
+    </section>
   );
 }
 

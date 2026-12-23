@@ -134,8 +134,8 @@ export function HomeInstall({ childName }: { childName: string }) {
   return <InstallButton className="btn-install" childName={childName} />;
 }
 
-/** On the setup page of a newly installed app on Apple's devices: bring the progress over from the browser. */
-export function PasteCard() {
+/** On the first pages of a newly installed app on Apple's devices: bring the progress over from the browser. `small`: for the child's page. */
+export function PasteCard({ small = false }: { small?: boolean }) {
   const [problem, setProblem] = useState<string | null>(null);
   if (!openedAsApp() || !startsEmpty(deviceOf(navigator))) return null;
   const paste = async () => {
@@ -145,11 +145,20 @@ export function PasteCard() {
     if (!putBack(saved, localStorage)) return setProblem("There isn't enough room to save it on this device.");
     location.reload(); // everything reads what is saved when it starts
   };
+  if (small)
+    return (
+      <div className="in-paste">
+        <Button className="btn-paste" onClick={() => void paste()}>
+          Already use Pip? <strong>Paste progress</strong>
+        </Button>
+        {problem && <p role="alert">{problem}</p>}
+      </div>
+    );
   return (
     <section className="gu-card in-card">
       <div>
         <h2>Already use Pip in the browser?</h2>
-        <p className="gu-fine">Copy the progress there (press Get the app), then paste it here. Otherwise, set Pip up below.</p>
+        <p className="gu-fine">Copy the progress there (press Get the app), then paste it here. Otherwise, carry on below.</p>
         {problem && <p role="alert">{problem}</p>}
       </div>
       <Button className="gu-button" onClick={() => void paste()}>
