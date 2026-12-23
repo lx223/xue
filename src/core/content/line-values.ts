@@ -1,7 +1,7 @@
 // Number-line values in fraction mode (round 8). A value may be a number or a fraction string — "3/4", "1 1/2",
 // "-2/5" — so packs can write thirds and sevenths exactly. Labels are drawn as fractions over the line's
 // denominator: 6/8 stays 6/8 (eighths line), 1 2/8 with `mixed`.
-import { s } from "../schema";
+import { check, s, type Schema } from "../schema";
 
 export type LineValue = number | string;
 
@@ -49,3 +49,17 @@ export function fractionText(v: number, d: number, mixed = false): string {
   if ("whole" in f) return String(f.whole);
   return `${f.sign}${f.w ? `${f.w} ` : ""}${f.n}/${f.d}`;
 }
+
+/**
+ * A number line's object schema, plus one check across its fields: labelEvery counts in the line's own units, not in
+ * steps (0 to 1 in tenths wants 0.5 or 1, not 5), so a labelEvery longer than the line would label only its start.
+ */
+export const lineObject = (props: Record<string, Schema>): Schema =>
+  s.custom("number line", (v, path) => {
+    const problems = check(s.obj(props), v, path);
+    if (problems.length) return problems;
+    const { min, max, labelEvery, unmarked } = v as { min: number; max: number; labelEvery?: number; unmarked?: boolean };
+    return labelEvery !== undefined && !unmarked && labelEvery > max - min + 1e-9
+      ? [`${path}.labelEvery: ${labelEvery} is longer than the line (${min} to ${max}), so only ${min} would be labelled; it counts in the line's units, not in steps`]
+      : [];
+  });

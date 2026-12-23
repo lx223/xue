@@ -6,7 +6,7 @@ import { INPUTS_SCHEMA, PROGRAM_SCHEMA, WORLD_SCHEMA } from "../code/schema";
 import { check, s, type Schema } from "../schema";
 import { ICON_NAMES } from "./icon-names";
 import { COLOUR_NAMES, PICTURE_NAMES } from "./picture-names";
-import { lineValue } from "./line-values";
+import { lineObject, lineValue } from "./line-values";
 import { WRITTEN_METHODS, writtenProblems } from "../items/written";
 
 const place = s.opt(s.str(["hundreds", "tens", "ones"]));
@@ -323,7 +323,7 @@ export const VISUAL_SCHEMA: Schema = s.tagged("kind", {
   number: s.obj({ kind: s.lit("number"), n: s.num(), highlight: place }),
   words: s.obj({ kind: s.lit("words"), text: s.text() }),
   text: s.obj({ kind: s.lit("text"), text: s.text() }),
-  number_line: s.obj({
+  number_line: lineObject({
     kind: s.lit("number_line"),
     min: s.num(),
     max: s.num(),

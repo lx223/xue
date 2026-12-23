@@ -1,0 +1,397 @@
+{
+  "unit": "MA.Y6.NPV.3.k1",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y6 maths statutory text (OGL): use negative numbers in context, and calculate intervals across zero",
+    "KP description MA.Y6.NPV.3.k1"
+  ],
+  "meta": {
+    "title": "Below zero in real life"
+  },
+  "intro": "Today: use negative numbers for real things.",
+  "win": "You can use negative numbers anywhere, {name}!",
+  "parentTip": "find negative numbers at home, such as on a freezer or a weather app. What do they mean?",
+  "episode": {
+    "id": "npv3-k1-main",
+    "title": "Zero is a place",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "thermometer",
+            "min": -20,
+            "max": 20,
+            "major": 10,
+            "minor": 2,
+            "value": -6,
+            "unit": "°C"
+          }
+        },
+        "say": "It's a cold morning at {setting}: 6 degrees below zero. We write −6 °C and say negative six.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "hilltop",
+                "40 m"
+              ],
+              [
+                "sea level",
+                "0 m"
+              ],
+              [
+                "cave floor",
+                "−15 m"
+              ]
+            ],
+            "header": [
+              "Place",
+              "Height"
+            ]
+          }
+        },
+        "say": "Zero can be sea level. The hilltop is above it, and the cave floor is 15 metres below: −15.",
+        "seconds": 9
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": -8,
+            "max": 8,
+            "step": 1,
+            "labelEvery": 2,
+            "marks": [
+              -5,
+              5
+            ]
+          },
+          "caption": "opposites: 5 and −5"
+        },
+        "say": "5 and −5 are opposites. They are the same distance from zero, on different sides.",
+        "seconds": 7
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "passage",
+            "text": "Pip owes the shop £12."
+          }
+        },
+        "say": "I owe £12, so I have 12! What number shows my money really?",
+        "seconds": 6,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "passage",
+              "text": "Pip owes the shop £12."
+            },
+            "unit": "£",
+            "allowNegative": true
+          },
+          "answer": -12,
+          "diagnose": [
+            {
+              "response": 12,
+              "key": "wrong_sign"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Owing money is below zero: −£12.",
+            "wrong_sign": "I wish! Owing £12 is below zero, so it's −12.",
+            "other": "Owing is less than nothing. It's 12 below zero: −12."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "the opposite of −9"
+          }
+        },
+        "say": "Your turn. What number is it?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "the opposite of −9"
+            },
+            "allowNegative": true
+          },
+          "answer": 9,
+          "diagnose": [
+            {
+              "response": -9,
+              "key": "wrong_sign"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 9 is the same distance from zero, on the other side.",
+            "wrong_sign": "That's the same number. The opposite is on the other side of zero: 9.",
+            "other": "−9 is 9 below zero. Its opposite is 9 above: 9."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv3-k1-reteach",
+    "title": "Walk both ways",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "below, owe, lose, down",
+                "−"
+              ],
+              [
+                "above, have, gain, up",
+                "+"
+              ]
+            ],
+            "header": [
+              "Words",
+              "Sign"
+            ]
+          }
+        },
+        "say": "Look for the word that tells you which side of zero you are on.",
+        "seconds": 7
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": -10,
+            "max": 10,
+            "step": 1,
+            "labelEvery": 5,
+            "marks": [
+              -7,
+              0,
+              7
+            ]
+          }
+        },
+        "say": "Fold the line at 0. Each number lands on its opposite: −7 on 7.",
+        "seconds": 7
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "band": 1,
+      "params": {
+        "vars": {
+          "h": {
+            "int": [
+              -9,
+              9
+            ]
+          },
+          "v": "2 * h",
+          "S": "((v) < 0 ? '−' + abs(v) : '' + (v))"
+        },
+        "bands": {
+          "1": {
+            "h": {
+              "int": [
+                -9,
+                -1
+              ]
+            }
+          }
+        },
+        "where": [
+          "v % 10 != 0"
+        ],
+        "rep": "thermometer",
+        "prompt": "What temperature does it show?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "thermometer",
+            "min": -20,
+            "max": 20,
+            "major": 10,
+            "minor": 2,
+            "value": "{v}",
+            "unit": "°C"
+          },
+          "unit": "°C",
+          "allowNegative": true
+        },
+        "answer": "v",
+        "answerText": "{S}°C",
+        "explain": "The liquid is {abs(v)} degrees {v < 0 ? 'below' : 'above'} zero, so it is {S}°C.",
+        "misconceptions": [
+          {
+            "id": "wrong_sign",
+            "when": "response == (-v) && (abs(num(-v) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(-v) - num(answer)) != 1) ? answer : (-v)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          },
+          {
+            "id": "negative_counted_wrong_way",
+            "when": "response == (v < 0 ? 10 * floor(v / 10) + (10 - (v - 10 * floor(v / 10))) : v) && (v < 0) && (abs(num(v < 0 ? 10 * floor(v / 10) + (10 - (v - 10 * floor(v / 10))) : v) - num(answer)) != 1) && response != answer",
+            "example": "((v < 0 ? 10 * floor(v / 10) + (10 - (v - 10 * floor(v / 10))) : v) == (-v) && (abs(num(-v) - num(answer)) != 1)) || !(v < 0) || !(abs(num(v < 0 ? 10 * floor(v / 10) + (10 - (v - 10 * floor(v / 10))) : v) - num(answer)) != 1) ? answer : (v < 0 ? 10 * floor(v / 10) + (10 - (v - 10 * floor(v / 10))) : v)"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "C": "[['A diver is ', ' m below sea level', ' m above sea level', 'Sea level is 0.'], ['A bank balance is £', ' overdrawn', ' in credit', 'No money is 0.'], ['A lift is ', ' floors below the ground floor', ' floors above the ground floor', 'The ground floor is 0.']]",
+          "k": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "s": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "n": {
+            "int": [
+              2,
+              60
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                2,
+                20
+              ]
+            },
+            "s": {
+              "choose": [
+                0,
+                0,
+                1
+              ]
+            }
+          },
+          "2": {
+            "n": {
+              "int": [
+                5,
+                60
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "int": [
+                100,
+                950
+              ]
+            },
+            "s": {
+              "choose": [
+                0,
+                0,
+                1
+              ]
+            }
+          }
+        },
+        "rep": "number-line",
+        "prompt": "{at(at(C, k), 0)}{n}{at(at(C, k), s == 0 ? 1 : 2)}. {at(at(C, k), 3)} Which number shows this?",
+        "widget": {
+          "type": "number-entry",
+          "allowNegative": true
+        },
+        "answer": "s == 0 ? -n : n",
+        "answerText": "{s == 0 ? '−' : ''}{n}",
+        "explain": "{s == 0 ? 'It is below zero, so the number is negative: −' + n : 'It is above zero, so the number is positive: ' + n}.",
+        "misconceptions": [
+          {
+            "id": "wrong_sign",
+            "when": "response == (s == 0 ? n : -n) && (abs(num(s == 0 ? n : -n) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(s == 0 ? n : -n) - num(answer)) != 1) ? answer : (s == 0 ? n : -n)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "band": 2,
+      "params": {
+        "vars": {
+          "v": {
+            "int": [
+              -40,
+              40
+            ]
+          },
+          "S": "((v) < 0 ? '−' + abs(v) : '' + (v))",
+          "S2": "((-v) < 0 ? '−' + abs(-v) : '' + (-v))"
+        },
+        "where": [
+          "abs(v) > 1"
+        ],
+        "rep": "symbols",
+        "prompt": "What is the opposite of {S}?",
+        "widget": {
+          "type": "number-entry",
+          "allowNegative": true
+        },
+        "answer": "-v",
+        "answerText": "{S2}",
+        "explain": "{S} is {abs(v)} away from zero. Its opposite is the same distance on the other side: {S2}.",
+        "misconceptions": [
+          {
+            "id": "wrong_sign",
+            "when": "response == (v) && (abs(num(v) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(v) - num(answer)) != 1) ? answer : (v)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "wrong_sign",
+      "description": "Gives a number with the wrong sign: drops the negative sign or adds one where none belongs (reads −6 °C as 6 °C; 12 m below sea level → 12; 6 m above → −6)",
+      "reaction": "Which side of zero is it? The number is {answer}.",
+      "hint": "Is it above zero or below zero?"
+    },
+    {
+      "id": "negative_counted_wrong_way",
+      "description": "Counts from a label on the negative side in the wrong direction (reads the mark 3 to the right of −20 as −23, not −17; reads −14 °C as −6 °C)",
+      "reaction": "Below zero, the numbers get bigger as you go down from 0. It is {answer}.",
+      "hint": "Start at 0 and count down."
+    }
+  ]
+}
