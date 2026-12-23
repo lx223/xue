@@ -260,7 +260,7 @@ npm run test:e2e -- --project=chrome --headed           # watch it happen
 
 ## Pip's voice
 
-A grown-up chooses Pip's voice at setup or in Grown-ups → Settings. There are six natural British voices (Pippa is the default) and the device's own. All of them work on the device, so what Pip says is not sent anywhere.
+A grown-up chooses Pip's voice at setup or in Grown-ups → Settings. There are six natural British voices (Pippa is the default), five story characters and the device's own. The same place sets how fast Pip speaks, and Settings has a box to respell the child's name when Pip says it wrong. All of them work on the device, so what Pip says is not sent anywhere.
 
 - The natural voices are [Phonon](https://huggingface.co/gradium/phonon-31m-en) 31M through `phonon-tts` (Apache 2.0, `public/licenses/phonon-Apache-2.0.txt`), run by the browser's processor in a worker. One model serves every voice.
 - The files (about 65 MB) are served from our own site. The app downloads them in the background in 2 MB pieces and keeps each piece, so a download that stops partway carries on at the next visit (`src/ui/voice/download.ts`, Cache API store `pip-voice`). They are too big for git: `npm run voice:fetch` puts them in `public/voice/`, and CI does that before each build. A build without them doesn't offer the choice.
@@ -273,7 +273,7 @@ A grown-up chooses Pip's voice at setup or in Grown-ups → Settings. There are 
 
 - Content needs review by a person. White Rose step names are approximate.
 - Browser speech voices vary by device. An iPad needs a tap before it will speak (the Start button provides it).
-- The natural voices haven't been timed on real tablets and phones. They mispronounce some names, such as Aoife.
+- The natural voices haven't been timed on real tablets and phones. They mispronounce some names, such as Aoife, unless a grown-up respells them in Settings, and they can't say letter sounds such as "sh".
 - Pip only uses voices that run on the device, because online ones send the text (and the child's name) to a company. A device with no English voice of its own shows the words without sound.
 - A session stopped half-way restarts that unit's flow next time.
 - The tap-cubes bundling widget is custom SVG, not a UI SDK part (there's no ready-made equivalent).

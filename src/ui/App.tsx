@@ -1,13 +1,13 @@
 import { Button } from "@ui-sdk/react/button";
 import { Toast, ToastClose, ToastDescription, ToastRegion, ToastTitle } from "@ui-sdk/react/toast";
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { configureSharing, reportGrownUps, reportProblem, reportSetup, watchForCrashes } from "../analytics";
 import type { SessionEnd } from "../core/session/session";
 import { wardrobe } from "../core/pip/wardrobe";
 import { Buddy } from "./Buddy";
 import { Home } from "./Home";
 import { Setup } from "./Setup";
-import { chooseVoice } from "./speech";
+import { chooseVoice, sayNameLike } from "./speech";
 import { DEFAULT_VOICE } from "./voice/voices";
 import { Welcome } from "./Welcome";
 import { canDressUp, loadStage } from "./pip-look";
@@ -97,9 +97,15 @@ function Screens() {
 
   // Pip's voice is a big download, so it waits until the lessons are in.
   const voice = profile && loaded ? (profile.voice ?? DEFAULT_VOICE) : null;
+  const pace = profile?.pace;
   useEffect(() => {
-    if (voice) chooseVoice(voice);
-  }, [voice]);
+    if (voice) chooseVoice(voice, pace);
+  }, [voice, pace]);
+  const name = profile?.name;
+  const nameSound = profile?.nameSound;
+  useLayoutEffect(() => {
+    if (name) sayNameLike(name, nameSound); // before any screen says the name
+  }, [name, nameSound]);
 
   const startSession = (chosen?: Activity) => {
     choicesBefore.current = choicesNow();

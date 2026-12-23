@@ -16,6 +16,27 @@ export const VOICES: Voice[] = [
   { id: "alfie", name: "Alfie", about: "Young and lively" },
 ];
 
+/** Phonon's story characters that suit young children. */
+export const CHARACTERS: Voice[] = [
+  { id: "fennick", name: "Fennick", about: "A curious young elf" },
+  { id: "fairy-godmother", name: "Fairy Godmother", about: "Kind and cosy" },
+  { id: "aldric", name: "Master Aldric", about: "A wise old wizard" },
+  { id: "bramwell", name: "Sir Bramwell", about: "A pompous knight" },
+  { id: "silas", name: "Captain Silas", about: "A hearty pirate" },
+];
+
+/**
+ * How fast Pip speaks. `stretch` is Phonon's own setting (duration_delta), chosen by measuring it: 0.5 makes a line about
+ * 15% longer and -0.25 about 13% shorter, with every word still clear. Further than -0.5, some voices garble words.
+ * `rate` is the same for the device's own voice.
+ */
+export const PACES = {
+  slower: { label: "Slower", stretch: 0.5, rate: 0.8 },
+  normal: { label: "Normal", stretch: 0, rate: 0.92 },
+  faster: { label: "Faster", stretch: -0.25, rate: 1.05 },
+};
+export type Pace = keyof typeof PACES;
+
 /** The voice built into the device, spoken by the browser. */
 export const DEVICE_VOICE = "device";
 export const DEFAULT_VOICE = VOICES[0].id;
