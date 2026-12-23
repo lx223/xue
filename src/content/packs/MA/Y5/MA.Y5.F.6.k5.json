@@ -1,0 +1,426 @@
+{
+  "unit": "MA.Y5.F.6.k5",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y5 maths statutory text (OGL): read and write decimal numbers as fractions [for example, 0.71 = 71/100]",
+    "KP description MA.Y5.F.6.k5"
+  ],
+  "meta": {
+    "title": "Take a decimal apart"
+  },
+  "intro": "Today: split a decimal into tenths, hundredths and thousandths.",
+  "win": "You can take a decimal apart, {name}!",
+  "parentTip": "pick a decimal such as 4.63. How much is each digit worth?",
+  "episode": {
+    "id": "f6-k5-main",
+    "title": "Each digit is a fraction",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "2",
+                ".",
+                "6",
+                "3",
+                "5"
+              ]
+            ],
+            "header": [
+              "O",
+              ".",
+              "t",
+              "h",
+              "th"
+            ]
+          }
+        },
+        "say": "A jump at {setting} was 2.635 metres. Let's take the number apart.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "2 + 6/10 + 3/100 + 5/1000"
+          }
+        },
+        "say": "Each digit is worth a fraction. The place tells you the bottom number.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "4.07 = 4 + 7/100"
+          }
+        },
+        "say": "A 0 means there are none of that size. So we can leave tenths out.",
+        "seconds": 7
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "3 + 5/100 + 2/1000"
+          }
+        },
+        "say": "3, 5, 2. That's 3.52! What is it really?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "3 + 5/100 + 2/1000"
+            },
+            "allowDecimal": true
+          },
+          "answer": 3.052,
+          "diagnose": [
+            {
+              "response": 3.52,
+              "key": "zero_place_skipped"
+            }
+          ],
+          "react": {
+            "correct": "Yes! There are no tenths, so a 0 goes there.",
+            "zero_place_skipped": "That's what I wrote! But 5 is hundredths. It's 3.052.",
+            "other": "No tenths, 5 hundredths, 2 thousandths: 3.052."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "0.84 = ?/10 + 4/100"
+          }
+        },
+        "say": "Your turn. What is the missing top number?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "0.84 = ?/10 + 4/100"
+            }
+          },
+          "answer": 8,
+          "diagnose": [
+            {
+              "response": 84,
+              "key": "whole_part_repeated"
+            }
+          ],
+          "react": {
+            "correct": "Yes! The 8 is in the tenths place.",
+            "whole_part_repeated": "84 is the hundredths altogether. Just the tenths is 8.",
+            "other": "The 8 is in the tenths place: 8/10."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "f6-k5-reteach",
+    "title": "Part and whole",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "part_whole",
+            "whole": 0.84,
+            "parts": [
+              0.8,
+              0.04
+            ]
+          }
+        },
+        "say": "The whole is 0.84. Its parts are 8 tenths and 4 hundredths.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "80/100 + 4/100 = 84/100"
+          }
+        },
+        "say": "Join them back up to check.",
+        "seconds": 5
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "w": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "a": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "b": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "c": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "z": {
+            "int": [
+              0,
+              3
+            ]
+          },
+          "t": "z == 1 ? 0 : a",
+          "h": "z == 2 ? 0 : b",
+          "m": "z == 3 ? 0 : c",
+          "x": "round(w + t / 10 + h / 100 + m / 1000, 3)",
+          "parts": "join(filter([t > 0 ? t + '/10' : '', h > 0 ? h + '/100' : '', m > 0 ? m + '/1000' : ''], it != ''), ' + ')"
+        },
+        "bands": {
+          "1": {
+            "z": 3
+          },
+          "2": {
+            "z": {
+              "choose": [
+                0,
+                3
+              ]
+            }
+          },
+          "3": {
+            "z": {
+              "choose": [
+                1,
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "Which decimal is {w} + {parts}?",
+        "say": "Which decimal do these parts make?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "text",
+            "text": "{w} + {parts}"
+          },
+          "allowDecimal": true
+        },
+        "answer": "x",
+        "answerText": "{x}",
+        "explain": "Put each digit in its place, with a 0 in any empty place: {x}.",
+        "misconceptions": [
+          {
+            "id": "zero_place_skipped",
+            "when": "response == (round(w + (z == 1 ? h / 10 + m / 100 : t / 10 + m / 100), 3)) && (z == 1 || z == 2) && (abs(num(round(w + (z == 1 ? h / 10 + m / 100 : t / 10 + m / 100), 3)) - num(answer)) != 1) && response != answer",
+            "example": "!(z == 1 || z == 2) || !(abs(num(round(w + (z == 1 ? h / 10 + m / 100 : t / 10 + m / 100), 3)) - num(answer)) != 1) ? answer : (round(w + (z == 1 ? h / 10 + m / 100 : t / 10 + m / 100), 3))"
+          }
+        ],
+        "band3Trap": {
+          "reason": "an empty place needs a 0",
+          "when": "z == 1 || z == 2"
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "w": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "t": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "h": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "x": "round(w + t / 10 + h / 100, 2)"
+        },
+        "bands": {
+          "1": {
+            "w": {
+              "int": [
+                1,
+                9
+              ]
+            }
+          },
+          "3": {
+            "w": {
+              "int": [
+                11,
+                60
+              ]
+            }
+          }
+        },
+        "where": [
+          "t != h"
+        ],
+        "rep": "part-whole",
+        "prompt": "{x} is split into three parts. What is the missing part?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "part_whole",
+            "whole": "{x}",
+            "parts": [
+              "{w}",
+              "{t / 10}",
+              null
+            ]
+          },
+          "allowDecimal": true
+        },
+        "answer": "h / 100",
+        "answerText": "{h / 100}",
+        "explain": "{w} and {t / 10} are already there. The {h} is in the hundredths place, so the missing part is {h / 100}.",
+        "misconceptions": [
+          {
+            "id": "decimal_place_too_high",
+            "when": "response == (h / 10) && (abs(num(h / 10) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(h / 10) - num(answer)) != 1) ? answer : (h / 10)"
+          },
+          {
+            "id": "whole_part_repeated",
+            "when": "response == (round(t / 10 + h / 100, 2)) && (abs(num(round(t / 10 + h / 100, 2)) - num(answer)) != 1) && response != answer",
+            "example": "((round(t / 10 + h / 100, 2)) == (h / 10) && (abs(num(h / 10) - num(answer)) != 1)) || !(abs(num(round(t / 10 + h / 100, 2)) - num(answer)) != 1) ? answer : (round(t / 10 + h / 100, 2))"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "band": 3,
+      "params": {
+        "vars": {
+          "w": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "t": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "h": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "m": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "x": "round(w + t / 10 + h / 100 + m / 1000, 3)"
+        },
+        "where": [
+          "t != h",
+          "h != m"
+        ],
+        "rep": "symbols",
+        "prompt": "Fill in the top numbers.",
+        "say": "Split {x} into tenths, hundredths and thousandths.",
+        "widget": {
+          "type": "fill-blanks",
+          "text": "{x} = {w} + {{0}}/10 + {{1}}/100 + {{2}}/1000",
+          "blanks": [
+            {
+              "input": "number"
+            },
+            {
+              "input": "number"
+            },
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[t, h, m]",
+        "answerText": "{t}, {h} and {m}",
+        "explain": "Read the digits after the point: {plural(t, 'tenth')}, {plural(h, 'hundredth')} and {plural(m, 'thousandth')}.",
+        "misconceptions": [
+          {
+            "id": "order_reversed",
+            "when": "response == ([m, h, t]) && (t != m) && (abs(num([m, h, t]) - num(answer)) != 1) && response != answer",
+            "example": "!(t != m) || !(abs(num([m, h, t]) - num(answer)) != 1) ? answer : ([m, h, t])"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "zero_place_skipped",
+      "description": "Skips a zero digit when naming places, so the hundreds digit is read one place too low (says the 5 in 503 is worth 50)",
+      "reaction": "A 0 must hold the empty place: {answer}.",
+      "hint": "Which place has nothing in it?"
+    },
+    {
+      "id": "decimal_place_too_high",
+      "description": "Puts a decimal digit one place too high, often by skipping a zero place, so it is worth ten times too much (calls the 3 in 2.035 \"0.3\", not 0.03; writes 3 + 4/10 + 5/1000 as 3.45; writes £8.40 ÷ 8 as £1.50, not £1.05)",
+      "reaction": "That's tenths. It is worth {answer}.",
+      "hint": "Which place is that digit in?"
+    },
+    {
+      "id": "whole_part_repeated",
+      "description": "Gives all the decimal digits together instead of the one part asked for (0.84 = ?/10 + 4/100 → 84)",
+      "reaction": "Some of that is already in another part. It is just {answer}.",
+      "hint": "Which parts do you already have?"
+    },
+    {
+      "id": "order_reversed",
+      "description": "Puts the numbers in order, but from the wrong end",
+      "reaction": "Tenths come first. The order is {answer}.",
+      "hint": "Which place comes straight after the point?"
+    }
+  ]
+}

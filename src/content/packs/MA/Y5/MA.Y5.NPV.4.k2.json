@@ -1,0 +1,416 @@
+{
+  "unit": "MA.Y5.NPV.4.k2",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y5 maths statutory text (OGL): round any number up to 1 000 000 to the nearest 10, 100, 1000, 10 000 and 100 000",
+    "KP description MA.Y5.NPV.4.k2"
+  ],
+  "meta": {
+    "title": "Round really big numbers"
+  },
+  "intro": "Today: round to the nearest 10,000 and 100,000.",
+  "win": "You can round enormous numbers, {name}!",
+  "parentTip": "look up how many people live in your town. Round it to the nearest 10,000.",
+  "episode": {
+    "id": "npv4-k2-main",
+    "title": "Same rule, bigger places",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "347,820"
+          }
+        },
+        "say": "347,820 people visited {setting}! For a poster, a round number is easier to read.",
+        "seconds": 7
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 300000,
+            "max": 400000,
+            "step": 10000,
+            "labelEvery": 10,
+            "arrow": 347820
+          }
+        },
+        "say": "To the nearest 100,000: it is less than halfway from 300,000 to 400,000. So 300,000.",
+        "seconds": 7
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "100,000",
+                "ten thousands: 4",
+                "300,000"
+              ],
+              [
+                "10,000",
+                "thousands: 7",
+                "350,000"
+              ]
+            ],
+            "header": [
+              "Round to",
+              "Look at",
+              "347,820 becomes"
+            ]
+          }
+        },
+        "say": "For 10,000, look at the thousands digit. It's 7, so 40 thousand goes up to 50 thousand.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "263,900 to the nearest 10,000"
+          }
+        },
+        "say": "The next digit is 3, so I'll write 263,000! What should it be?",
+        "seconds": 6,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "263,900 to the nearest 10,000"
+            }
+          },
+          "answer": 260000,
+          "diagnose": [
+            {
+              "response": 263000,
+              "key": "rounded_wrong_place"
+            }
+          ],
+          "react": {
+            "correct": "Yes! The thousands digit is 3, so it stays at 260,000.",
+            "rounded_wrong_place": "That's what I did! But I stopped at the wrong place. The nearest ten thousand is 260,000.",
+            "other": "The thousands digit is 3, so it stays. All the digits after become zeros: 260,000."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "751,200 to the nearest 100,000"
+          }
+        },
+        "say": "Your turn. Round it to the nearest hundred thousand.",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "751,200 to the nearest 100,000"
+            }
+          },
+          "answer": 800000,
+          "diagnose": [
+            {
+              "response": 700000,
+              "key": "rounded_down_always_place"
+            }
+          ],
+          "react": {
+            "correct": "Yes! The ten thousands digit is 5, so it goes up to 800,000.",
+            "rounded_down_always_place": "It is just past halfway, 750,000. So it goes up to 800,000.",
+            "other": "The ten thousands digit is 5. 5 goes up, so it is 800,000."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv4-k2-reteach",
+    "title": "Count in ten thousands",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 40000,
+            "max": 50000,
+            "step": 1000,
+            "labelEvery": 10,
+            "arrow": 43600
+          }
+        },
+        "say": "43,600 lies between 40,000 and 50,000. Halfway is 45,000.",
+        "seconds": 5
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "43,600 → 40,000"
+        },
+        "say": "It hasn't reached halfway, so it rounds to 40,000.",
+        "seconds": 5
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "p": {
+            "choose": [
+              10000,
+              100000
+            ]
+          },
+          "n": {
+            "int": [
+              100001,
+              999999
+            ]
+          },
+          "lo": "n - n % p",
+          "ans": "lo + (n % p >= p / 2 ? p : 0)"
+        },
+        "bands": {
+          "1": {
+            "p": 10000,
+            "n": {
+              "int": [
+                11000,
+                98000
+              ],
+              "step": 1000
+            }
+          },
+          "3": {
+            "p": {
+              "choose": [
+                10000,
+                100000
+              ]
+            },
+            "n": {
+              "int": [
+                900001,
+                999999
+              ]
+            }
+          }
+        },
+        "where": [
+          "n % p != 0"
+        ],
+        "rep": "number-line",
+        "prompt": "Round {(n >= 1000000 ? str(floor(n / 1000000)) + ',' + slice(str(1000 + floor(n / 1000) % 1000), 1) + ',' + slice(str(1000 + n % 1000), 1) : (n >= 10000 ? str(floor(n / 1000)) + ',' + slice(str(1000 + n % 1000), 1) : str(n)))} to the nearest {(p >= 1000000 ? str(floor(p / 1000000)) + ',' + slice(str(1000 + floor(p / 1000) % 1000), 1) + ',' + slice(str(1000 + p % 1000), 1) : (p >= 10000 ? str(floor(p / 1000)) + ',' + slice(str(1000 + p % 1000), 1) : str(p)))}.",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "number_line",
+            "min": "{lo}",
+            "max": "{lo + p}",
+            "step": "{p / 10}",
+            "labelEvery": 10,
+            "arrow": "{n}"
+          }
+        },
+        "answer": "ans",
+        "answerText": "{((answer) >= 1000000 ? str(floor((answer) / 1000000)) + ',' + slice(str(1000 + floor((answer) / 1000) % 1000), 1) + ',' + slice(str(1000 + (answer) % 1000), 1) : ((answer) >= 10000 ? str(floor((answer) / 1000)) + ',' + slice(str(1000 + (answer) % 1000), 1) : str((answer))))}",
+        "explain": "Halfway between {(lo >= 1000000 ? str(floor(lo / 1000000)) + ',' + slice(str(1000 + floor(lo / 1000) % 1000), 1) + ',' + slice(str(1000 + lo % 1000), 1) : (lo >= 10000 ? str(floor(lo / 1000)) + ',' + slice(str(1000 + lo % 1000), 1) : str(lo)))} and {((lo + p) >= 1000000 ? str(floor((lo + p) / 1000000)) + ',' + slice(str(1000 + floor((lo + p) / 1000) % 1000), 1) + ',' + slice(str(1000 + (lo + p) % 1000), 1) : ((lo + p) >= 10000 ? str(floor((lo + p) / 1000)) + ',' + slice(str(1000 + (lo + p) % 1000), 1) : str((lo + p))))} is {((lo + p / 2) >= 1000000 ? str(floor((lo + p / 2) / 1000000)) + ',' + slice(str(1000 + floor((lo + p / 2) / 1000) % 1000), 1) + ',' + slice(str(1000 + (lo + p / 2) % 1000), 1) : ((lo + p / 2) >= 10000 ? str(floor((lo + p / 2) / 1000)) + ',' + slice(str(1000 + (lo + p / 2) % 1000), 1) : str((lo + p / 2))))}. {(n >= 1000000 ? str(floor(n / 1000000)) + ',' + slice(str(1000 + floor(n / 1000) % 1000), 1) + ',' + slice(str(1000 + n % 1000), 1) : (n >= 10000 ? str(floor(n / 1000)) + ',' + slice(str(1000 + n % 1000), 1) : str(n)))} is {n % p >= p / 2 ? 'halfway or more' : 'before that'}, so it is {(ans >= 1000000 ? str(floor(ans / 1000000)) + ',' + slice(str(1000 + floor(ans / 1000) % 1000), 1) + ',' + slice(str(1000 + ans % 1000), 1) : (ans >= 10000 ? str(floor(ans / 1000)) + ',' + slice(str(1000 + ans % 1000), 1) : str(ans)))}.",
+        "misconceptions": [
+          {
+            "id": "rounded_down_always_place",
+            "when": "response == (lo) && (n % p >= p / 2) && (abs(num(lo) - num(answer)) != 1) && response != answer",
+            "example": "!(n % p >= p / 2) || !(abs(num(lo) - num(answer)) != 1) ? answer : (lo)"
+          },
+          {
+            "id": "always_rounded_up",
+            "when": "response == (lo + p) && (n % p < p / 2) && (abs(num(lo + p) - num(answer)) != 1) && response != answer",
+            "example": "((lo + p) == (lo) && (n % p >= p / 2) && (abs(num(lo) - num(answer)) != 1)) || !(n % p < p / 2) || !(abs(num(lo + p) - num(answer)) != 1) ? answer : (lo + p)"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "p": {
+            "choose": [
+              10000,
+              100000
+            ]
+          },
+          "n": {
+            "int": [
+              100001,
+              999999
+            ]
+          },
+          "lo": "n - n % p",
+          "ans": "lo + (n % p >= p / 2 ? p : 0)",
+          "d": "floor((n % p) / (p / 10))"
+        },
+        "bands": {
+          "1": {
+            "p": 10000,
+            "n": {
+              "int": [
+                10001,
+                99999
+              ]
+            }
+          },
+          "3": {
+            "p": {
+              "choose": [
+                10000,
+                10000,
+                100000
+              ]
+            },
+            "n": {
+              "choose": [
+                195300,
+                298100,
+                397400,
+                496020,
+                595999,
+                695200,
+                797100,
+                899000,
+                196450,
+                398765,
+                973200,
+                961000
+              ]
+            }
+          }
+        },
+        "where": [
+          "n % p != 0"
+        ],
+        "rep": "symbols",
+        "prompt": "Round {(n >= 1000000 ? str(floor(n / 1000000)) + ',' + slice(str(1000 + floor(n / 1000) % 1000), 1) + ',' + slice(str(1000 + n % 1000), 1) : (n >= 10000 ? str(floor(n / 1000)) + ',' + slice(str(1000 + n % 1000), 1) : str(n)))} to the nearest {(p >= 1000000 ? str(floor(p / 1000000)) + ',' + slice(str(1000 + floor(p / 1000) % 1000), 1) + ',' + slice(str(1000 + p % 1000), 1) : (p >= 10000 ? str(floor(p / 1000)) + ',' + slice(str(1000 + p % 1000), 1) : str(p)))}.",
+        "widget": {
+          "type": "number-entry"
+        },
+        "answer": "ans",
+        "answerText": "{((answer) >= 1000000 ? str(floor((answer) / 1000000)) + ',' + slice(str(1000 + floor((answer) / 1000) % 1000), 1) + ',' + slice(str(1000 + (answer) % 1000), 1) : ((answer) >= 10000 ? str(floor((answer) / 1000)) + ',' + slice(str(1000 + (answer) % 1000), 1) : str((answer))))}",
+        "explain": "Look at the {p == 10000 ? 'thousands' : 'ten thousands'} digit: {d}. {d >= 5 ? '5 or more goes up' : 'Less than 5 stays'}. Then write zeros: {(ans >= 1000000 ? str(floor(ans / 1000000)) + ',' + slice(str(1000 + floor(ans / 1000) % 1000), 1) + ',' + slice(str(1000 + ans % 1000), 1) : (ans >= 10000 ? str(floor(ans / 1000)) + ',' + slice(str(1000 + ans % 1000), 1) : str(ans)))}.",
+        "misconceptions": [
+          {
+            "id": "rounded_wrong_place",
+            "when": "response == (floor(n / (p / 10) + 0.5) * p / 10) && (abs(num(floor(n / (p / 10) + 0.5) * p / 10) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(floor(n / (p / 10) + 0.5) * p / 10) - num(answer)) != 1) ? answer : (floor(n / (p / 10) + 0.5) * p / 10)"
+          },
+          {
+            "id": "rounded_down_always_place",
+            "when": "response == (lo) && (n % p >= p / 2) && (abs(num(lo) - num(answer)) != 1) && response != answer",
+            "example": "((lo) == (floor(n / (p / 10) + 0.5) * p / 10) && (abs(num(floor(n / (p / 10) + 0.5) * p / 10) - num(answer)) != 1)) || !(n % p >= p / 2) || !(abs(num(lo) - num(answer)) != 1) ? answer : (lo)"
+          },
+          {
+            "id": "always_rounded_up",
+            "when": "response == (lo + p) && (n % p < p / 2) && (abs(num(lo + p) - num(answer)) != 1) && response != answer",
+            "example": "((lo + p) == (floor(n / (p / 10) + 0.5) * p / 10) && (abs(num(floor(n / (p / 10) + 0.5) * p / 10) - num(answer)) != 1)) || ((lo + p) == (lo) && (n % p >= p / 2) && (abs(num(lo) - num(answer)) != 1)) || !(n % p < p / 2) || !(abs(num(lo + p) - num(answer)) != 1) ? answer : (lo + p)"
+          }
+        ],
+        "band3Trap": {
+          "reason": "a 9 rounds up, so the next place changes too",
+          "when": "digit(n, p == 10000 ? 4 : 5) == 9"
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "band": 2,
+      "params": {
+        "vars": {
+          "p": {
+            "choose": [
+              10000,
+              100000
+            ]
+          },
+          "n": {
+            "int": [
+              100001,
+              999999
+            ]
+          },
+          "lo": "n - n % p",
+          "ans": "lo + (n % p >= p / 2 ? p : 0)"
+        },
+        "where": [
+          "n % p != 0"
+        ],
+        "rep": "text-passage",
+        "prompt": "{(n >= 1000000 ? str(floor(n / 1000000)) + ',' + slice(str(1000 + floor(n / 1000) % 1000), 1) + ',' + slice(str(1000 + n % 1000), 1) : (n >= 10000 ? str(floor(n / 1000)) + ',' + slice(str(1000 + n % 1000), 1) : str(n)))} people voted. About how many is that to the nearest {(p >= 1000000 ? str(floor(p / 1000000)) + ',' + slice(str(1000 + floor(p / 1000) % 1000), 1) + ',' + slice(str(1000 + p % 1000), 1) : (p >= 10000 ? str(floor(p / 1000)) + ',' + slice(str(1000 + p % 1000), 1) : str(p)))}?",
+        "widget": {
+          "type": "single-choice",
+          "options": [
+            {
+              "label": "{(lo >= 1000000 ? str(floor(lo / 1000000)) + ',' + slice(str(1000 + floor(lo / 1000) % 1000), 1) + ',' + slice(str(1000 + lo % 1000), 1) : (lo >= 10000 ? str(floor(lo / 1000)) + ',' + slice(str(1000 + lo % 1000), 1) : str(lo)))}",
+              "value": "{(lo >= 1000000 ? str(floor(lo / 1000000)) + ',' + slice(str(1000 + floor(lo / 1000) % 1000), 1) + ',' + slice(str(1000 + lo % 1000), 1) : (lo >= 10000 ? str(floor(lo / 1000)) + ',' + slice(str(1000 + lo % 1000), 1) : str(lo)))}"
+            },
+            {
+              "label": "{((lo + p) >= 1000000 ? str(floor((lo + p) / 1000000)) + ',' + slice(str(1000 + floor((lo + p) / 1000) % 1000), 1) + ',' + slice(str(1000 + (lo + p) % 1000), 1) : ((lo + p) >= 10000 ? str(floor((lo + p) / 1000)) + ',' + slice(str(1000 + (lo + p) % 1000), 1) : str((lo + p))))}",
+              "value": "{((lo + p) >= 1000000 ? str(floor((lo + p) / 1000000)) + ',' + slice(str(1000 + floor((lo + p) / 1000) % 1000), 1) + ',' + slice(str(1000 + (lo + p) % 1000), 1) : ((lo + p) >= 10000 ? str(floor((lo + p) / 1000)) + ',' + slice(str(1000 + (lo + p) % 1000), 1) : str((lo + p))))}"
+            },
+            {
+              "label": "{((lo + p / 10) >= 1000000 ? str(floor((lo + p / 10) / 1000000)) + ',' + slice(str(1000 + floor((lo + p / 10) / 1000) % 1000), 1) + ',' + slice(str(1000 + (lo + p / 10) % 1000), 1) : ((lo + p / 10) >= 10000 ? str(floor((lo + p / 10) / 1000)) + ',' + slice(str(1000 + (lo + p / 10) % 1000), 1) : str((lo + p / 10))))}",
+              "value": "{((lo + p / 10) >= 1000000 ? str(floor((lo + p / 10) / 1000000)) + ',' + slice(str(1000 + floor((lo + p / 10) / 1000) % 1000), 1) + ',' + slice(str(1000 + (lo + p / 10) % 1000), 1) : ((lo + p / 10) >= 10000 ? str(floor((lo + p / 10) / 1000)) + ',' + slice(str(1000 + (lo + p / 10) % 1000), 1) : str((lo + p / 10))))}"
+            }
+          ]
+        },
+        "answer": "(ans >= 1000000 ? str(floor(ans / 1000000)) + ',' + slice(str(1000 + floor(ans / 1000) % 1000), 1) + ',' + slice(str(1000 + ans % 1000), 1) : (ans >= 10000 ? str(floor(ans / 1000)) + ',' + slice(str(1000 + ans % 1000), 1) : str(ans)))",
+        "explain": "{(n >= 1000000 ? str(floor(n / 1000000)) + ',' + slice(str(1000 + floor(n / 1000) % 1000), 1) + ',' + slice(str(1000 + n % 1000), 1) : (n >= 10000 ? str(floor(n / 1000)) + ',' + slice(str(1000 + n % 1000), 1) : str(n)))} is nearer to {answer} than to {((n % p >= p / 2 ? lo : lo + p) >= 1000000 ? str(floor((n % p >= p / 2 ? lo : lo + p) / 1000000)) + ',' + slice(str(1000 + floor((n % p >= p / 2 ? lo : lo + p) / 1000) % 1000), 1) + ',' + slice(str(1000 + (n % p >= p / 2 ? lo : lo + p) % 1000), 1) : ((n % p >= p / 2 ? lo : lo + p) >= 10000 ? str(floor((n % p >= p / 2 ? lo : lo + p) / 1000)) + ',' + slice(str(1000 + (n % p >= p / 2 ? lo : lo + p) % 1000), 1) : str((n % p >= p / 2 ? lo : lo + p))))}.",
+        "misconceptions": [
+          {
+            "id": "rounded_down_always_place",
+            "when": "response == ((lo >= 1000000 ? str(floor(lo / 1000000)) + ',' + slice(str(1000 + floor(lo / 1000) % 1000), 1) + ',' + slice(str(1000 + lo % 1000), 1) : (lo >= 10000 ? str(floor(lo / 1000)) + ',' + slice(str(1000 + lo % 1000), 1) : str(lo)))) && (n % p >= p / 2) && (abs(num((lo >= 1000000 ? str(floor(lo / 1000000)) + ',' + slice(str(1000 + floor(lo / 1000) % 1000), 1) + ',' + slice(str(1000 + lo % 1000), 1) : (lo >= 10000 ? str(floor(lo / 1000)) + ',' + slice(str(1000 + lo % 1000), 1) : str(lo)))) - num(answer)) != 1) && response != answer",
+            "example": "!(n % p >= p / 2) || !(abs(num((lo >= 1000000 ? str(floor(lo / 1000000)) + ',' + slice(str(1000 + floor(lo / 1000) % 1000), 1) + ',' + slice(str(1000 + lo % 1000), 1) : (lo >= 10000 ? str(floor(lo / 1000)) + ',' + slice(str(1000 + lo % 1000), 1) : str(lo)))) - num(answer)) != 1) ? answer : ((lo >= 1000000 ? str(floor(lo / 1000000)) + ',' + slice(str(1000 + floor(lo / 1000) % 1000), 1) + ',' + slice(str(1000 + lo % 1000), 1) : (lo >= 10000 ? str(floor(lo / 1000)) + ',' + slice(str(1000 + lo % 1000), 1) : str(lo))))"
+          },
+          {
+            "id": "always_rounded_up",
+            "when": "response == (((lo + p) >= 1000000 ? str(floor((lo + p) / 1000000)) + ',' + slice(str(1000 + floor((lo + p) / 1000) % 1000), 1) + ',' + slice(str(1000 + (lo + p) % 1000), 1) : ((lo + p) >= 10000 ? str(floor((lo + p) / 1000)) + ',' + slice(str(1000 + (lo + p) % 1000), 1) : str((lo + p))))) && (n % p < p / 2) && (abs(num(((lo + p) >= 1000000 ? str(floor((lo + p) / 1000000)) + ',' + slice(str(1000 + floor((lo + p) / 1000) % 1000), 1) + ',' + slice(str(1000 + (lo + p) % 1000), 1) : ((lo + p) >= 10000 ? str(floor((lo + p) / 1000)) + ',' + slice(str(1000 + (lo + p) % 1000), 1) : str((lo + p))))) - num(answer)) != 1) && response != answer",
+            "example": "((((lo + p) >= 1000000 ? str(floor((lo + p) / 1000000)) + ',' + slice(str(1000 + floor((lo + p) / 1000) % 1000), 1) + ',' + slice(str(1000 + (lo + p) % 1000), 1) : ((lo + p) >= 10000 ? str(floor((lo + p) / 1000)) + ',' + slice(str(1000 + (lo + p) % 1000), 1) : str((lo + p))))) == ((lo >= 1000000 ? str(floor(lo / 1000000)) + ',' + slice(str(1000 + floor(lo / 1000) % 1000), 1) + ',' + slice(str(1000 + lo % 1000), 1) : (lo >= 10000 ? str(floor(lo / 1000)) + ',' + slice(str(1000 + lo % 1000), 1) : str(lo)))) && (n % p >= p / 2) && (abs(num((lo >= 1000000 ? str(floor(lo / 1000000)) + ',' + slice(str(1000 + floor(lo / 1000) % 1000), 1) + ',' + slice(str(1000 + lo % 1000), 1) : (lo >= 10000 ? str(floor(lo / 1000)) + ',' + slice(str(1000 + lo % 1000), 1) : str(lo)))) - num(answer)) != 1)) || !(n % p < p / 2) || !(abs(num(((lo + p) >= 1000000 ? str(floor((lo + p) / 1000000)) + ',' + slice(str(1000 + floor((lo + p) / 1000) % 1000), 1) + ',' + slice(str(1000 + (lo + p) % 1000), 1) : ((lo + p) >= 10000 ? str(floor((lo + p) / 1000)) + ',' + slice(str(1000 + (lo + p) % 1000), 1) : str((lo + p))))) - num(answer)) != 1) ? answer : (((lo + p) >= 1000000 ? str(floor((lo + p) / 1000000)) + ',' + slice(str(1000 + floor((lo + p) / 1000) % 1000), 1) + ',' + slice(str(1000 + (lo + p) % 1000), 1) : ((lo + p) >= 10000 ? str(floor((lo + p) / 1000)) + ',' + slice(str(1000 + (lo + p) % 1000), 1) : str((lo + p)))))"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "rounded_wrong_place",
+      "description": "Rounds to a different place from the one asked (asked for the nearest million, rounds 7,248,516 to 7,200,000)",
+      "reaction": "You stopped at a different place. It should be {answer}.",
+      "hint": "Which place does the question ask for?"
+    },
+    {
+      "id": "rounded_down_always_place",
+      "description": "Always keeps the lower number when rounding, even when the higher one is nearer (3850 → 3000)",
+      "reaction": "It is halfway or more, so it goes up to {answer}.",
+      "hint": "Is it more or less than halfway?"
+    },
+    {
+      "id": "always_rounded_up",
+      "description": "Always goes to the next multiple up, even when the one below is nearer (7,248,516 to the nearest million → 8,000,000)",
+      "reaction": "It is less than halfway, so it doesn't go up. It is {answer}.",
+      "hint": "Which number is nearer?"
+    }
+  ]
+}
