@@ -72,6 +72,57 @@ describe("speak", () => {
     await vi.advanceTimersByTimeAsync(300);
     expect(said).toEqual([{ text: "new", voice: "Daniel" }]);
   });
+
+  describe("muted", () => {
+    let stored: Map<string, string>;
+    beforeEach(() => {
+      voices = [v("Daniel", "en-GB")];
+      stored = new Map();
+      vi.stubGlobal("localStorage", {
+        getItem: (k: string) => stored.get(k) ?? null,
+        setItem: (k: string, value: string) => void stored.set(k, value),
+        removeItem: (k: string) => void stored.delete(k),
+      });
+    });
+
+    it("says nothing, takes time to read, and is remembered until sound is turned on", async () => {
+      (await import("../src/ui/speech")).setMuted(true);
+      vi.resetModules(); // the next visit
+      const { isMuted, setMuted, speak } = await import("../src/ui/speech");
+      expect(isMuted()).toBe(true);
+      const done = vi.fn();
+      void speak("Shall we count these together?").then(done);
+      await vi.advanceTimersByTimeAsync(1000);
+      expect(done).not.toHaveBeenCalled();
+      await vi.advanceTimersByTimeAsync(2000);
+      expect(done).toHaveBeenCalled();
+      expect(said).toEqual([]);
+      setMuted(false);
+      void speak("Hi Sam!");
+      expect(said).toHaveLength(1);
+      expect(stored.size).toBe(0);
+    });
+    it("cuts off the line being said, but leaves time to read the rest of it", async () => {
+      let end = () => {};
+      vi.stubGlobal("speechSynthesis", { getVoices: () => voices, cancel: () => end(), speak: (u: { onend: () => void }) => (end = u.onend) });
+      const { setMuted, speak } = await import("../src/ui/speech");
+      const done = vi.fn();
+      void speak("Shall we count these together?").then(done);
+      await vi.advanceTimersByTimeAsync(500);
+      setMuted(true);
+      await vi.advanceTimersByTimeAsync(1000);
+      expect(done).not.toHaveBeenCalled();
+      await vi.advanceTimersByTimeAsync(1000);
+      expect(done).toHaveBeenCalled();
+    });
+    it("still lets a grown-up hear a voice they are choosing", async () => {
+      const { setMuted, speak, speakInDeviceVoice } = await import("../src/ui/speech");
+      setMuted(true);
+      void speakInDeviceVoice("Hi! I'm Pip.");
+      void speak("Well done, Sam!", { evenIfMuted: true });
+      expect(said).toHaveLength(2);
+    });
+  });
 });
 
 describe("readInTurn", () => {

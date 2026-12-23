@@ -5,8 +5,8 @@ import * as natural from "./voice/natural";
 import { type Pace, PACES } from "./voice/voices";
 
 let voice: SpeechSynthesisVoice | undefined;
-// ?mute=1 turns speech off (for silent testing / automated checks).
-let muted = typeof location !== "undefined" && new URLSearchParams(location.search).get("mute") === "1";
+// ?mute=1 is for automated checks: it starts muted, silent lines take no time, and no voice is downloaded.
+const testing = typeof location !== "undefined" && new URLSearchParams(location.search).get("mute") === "1";
 
 /**
  * The browser's voice: British if there is one, else any English. Only voices that run on the device: an online voice
@@ -47,15 +47,48 @@ export function speakable(text: string): string {
     .replace(/—/g, ", ");
 }
 
+const MUTED_KEY = "tutor.muted";
+let muted = testing || wasMuted();
+function wasMuted(): boolean {
+  try {
+    return localStorage.getItem(MUTED_KEY) === "1";
+  } catch {
+    return false; // storage is blocked: it starts with sound on
+  }
+}
+
+const muteListeners = new Set<() => void>();
+/** Calls back whenever sound is turned off or on, until the returned function is called. */
+export function onMuteChange(listener: () => void): () => void {
+  muteListeners.add(listener);
+  return () => muteListeners.delete(listener);
+}
+
+/** Turn all of Pip's sound off or on, for this visit and the next. */
 export function setMuted(m: boolean) {
   muted = m;
-  if (m) stopSpeaking();
+  try {
+    if (m) localStorage.setItem(MUTED_KEY, "1");
+    else localStorage.removeItem(MUTED_KEY);
+  } catch {
+    /* storage is blocked: it lasts until the page closes */
+  }
+  if (m) {
+    mutedAt = generation;
+    silence();
+  }
+  for (const listener of muteListeners) listener();
 }
 export const isMuted = () => muted;
 
 let stoppedAt = -1; // the generation that was stopped, so a line still waiting for a voice stays unsaid
+let mutedAt = -1; // the generation that was cut short by muting: unsaid too, but the child still gets time to read it
 export function stopSpeaking() {
   stoppedAt = generation;
+  silence();
+}
+
+function silence() {
   natural.stopNaturalVoice();
   if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
 }
@@ -63,6 +96,8 @@ export function stopSpeaking() {
 // Every speak() bumps the generation, so a reader can tell when someone else has spoken over it.
 let generation = 0;
 let current: Promise<void> = Promise.resolve();
+/** Whether this line should no longer be heard: something else is being said, or it was stopped or muted. */
+const outOfDate = (mine: number) => generation !== mine || stoppedAt === mine || mutedAt === mine;
 
 /** Resolves once nothing is being said (it also waits for lines started meanwhile). */
 export async function whenQuiet(): Promise<void> {
@@ -113,10 +148,10 @@ export function readInTurn(lines: string[], onLine: (i: number) => void, delayMs
 }
 
 let rate = PACES.normal.rate;
-/** Use this voice (an id from voice/voices.ts) and pace from now on. Nothing is downloaded while speech is off. */
+/** Use this voice (an id from voice/voices.ts) and pace from now on. It gets ready while muted too, for when sound comes back. */
 export function chooseVoice(id: string, pace: Pace = "normal") {
   rate = PACES[pace].rate;
-  if (!muted) natural.chooseVoice(id, pace);
+  if (!testing) natural.chooseVoice(id, pace);
 }
 
 let respell = (text: string) => text;
@@ -127,47 +162,64 @@ export function sayNameLike(name: string, sound: string | undefined) {
   respell = sound ? (text) => text.replace(whole, () => sound) : (text) => text;
 }
 
-/** Speak a line; resolves when finished (or after an estimate if TTS is unavailable). */
-export function speak(text: string): Promise<void> {
+const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+/** About how long a line takes to say, or to read when there is no sound. */
+const timeFor = (text: string) => (Math.min(9000, 600 + text.split(/\s+/).length * 330) * PACES.normal.rate) / rate;
+
+/**
+ * Speak a line; resolves when finished, or after about as long when there is no sound, so that lessons keep their pace.
+ * `evenIfMuted` is for a grown-up who asks to hear something in Settings.
+ */
+export function speak(text: string, { evenIfMuted = false } = {}): Promise<void> {
+  const aloud = startLine(evenIfMuted);
+  current = finishReading(text, aloud && natural.naturalVoiceReady() ? speakNaturally(text) : speakOnDevice(text, aloud));
+  return current;
+}
+
+/** Say a line in the browser's own voice, muted or not, for a grown-up choosing between voices. */
+export function speakInDeviceVoice(text: string): Promise<void> {
+  current = speakOnDevice(text, startLine(true));
+  return current;
+}
+
+/** Takes over from the line before. Returns whether the new one may be heard. */
+function startLine(evenIfMuted: boolean): boolean {
   generation++;
   natural.stopNaturalVoice();
-  current = !muted && natural.naturalVoiceReady() ? speakNaturally(text) : speakOnDevice(text);
-  return current;
+  return !muted || (evenIfMuted && !testing);
+}
+
+/** A line that is muted part-way still takes its full time, or a lesson would move on before it could be read. */
+async function finishReading(text: string, said: Promise<void>): Promise<void> {
+  const mine = generation;
+  const start = performance.now();
+  await said;
+  if (mutedAt === mine && generation === mine && stoppedAt !== mine) await wait(timeFor(text) - (performance.now() - start));
 }
 
 async function speakNaturally(text: string): Promise<void> {
   const mine = generation;
-  const outOfDate = () => generation !== mine || stoppedAt === mine;
   if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel(); // an earlier line, from before the voice was ready
-  if ((await natural.sayNaturally(respell(text), outOfDate)) || outOfDate()) return;
-  return speakOnDevice(text);
+  if ((await natural.sayNaturally(respell(text), () => outOfDate(mine))) || outOfDate(mine)) return;
+  return speakOnDevice(text, true);
 }
 
-/** Say a line in the browser's own voice, for a grown-up choosing between voices. */
-export function speakInDeviceVoice(text: string): Promise<void> {
-  generation++;
-  natural.stopNaturalVoice();
-  current = speakOnDevice(text);
-  return current;
-}
-
-async function speakOnDevice(text: string): Promise<void> {
+async function speakOnDevice(text: string, aloud: boolean): Promise<void> {
   const mine = generation;
-  const estimate = (Math.min(9000, 600 + text.split(/\s+/).length * 330) * PACES.normal.rate) / rate;
-  const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
-  if (muted || typeof speechSynthesis === "undefined") {
-    if (!muted) reportProblem("no_voice");
-    return wait(muted ? 300 : estimate);
+  if (!aloud) return wait(testing ? 300 : timeFor(text));
+  if (typeof speechSynthesis === "undefined") {
+    reportProblem("no_voice");
+    return wait(timeFor(text));
   }
   speechSynthesis.cancel();
   // Only wait when there is no voice yet: iOS needs the first speak() to happen inside the tap.
   if (!voice) await voicesListed();
-  if (generation !== mine || stoppedAt === mine) return; // spoken over or stopped while we waited
+  if (outOfDate(mine)) return; // spoken over, stopped or muted while we waited
   // Never speak without a voice: the browser would choose one itself, and it may be an online one.
   const chosen = voice;
-  if (!chosen || muted) {
-    if (!muted) reportProblem("no_voice");
-    return wait(muted ? 300 : estimate);
+  if (!chosen) {
+    reportProblem("no_voice");
+    return wait(timeFor(text));
   }
   return new Promise((resolve) => {
     const u = new SpeechSynthesisUtterance(speakable(respell(text)));
@@ -184,7 +236,7 @@ async function speakOnDevice(text: string): Promise<void> {
     };
     u.onend = finish;
     u.onerror = finish;
-    setTimeout(finish, estimate + 4000); // safety net: some browsers never fire onend
+    setTimeout(finish, timeFor(text) + 4000); // safety net: some browsers never fire onend
     speechSynthesis.speak(u);
   });
 }

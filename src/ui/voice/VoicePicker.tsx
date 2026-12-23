@@ -109,7 +109,7 @@ export function NameSound({ name, value, onChange }: { name: string; value: stri
       <FieldLabel>Say the name like this</FieldLabel>
       <div className="gu-row">
         <Input value={value} onValueChange={onChange} maxLength={30} autoComplete="off" placeholder="e.g. Shivawn for Siobhan" />
-        <Button type="button" className="gu-button" disabled={!name} onClick={() => void speak(`Well done, ${sound || name}!`)}>
+        <Button type="button" className="gu-button" disabled={!name} onClick={() => void speak(`Well done, ${sound || name}!`, { evenIfMuted: true })}>
           Hear the name
         </Button>
       </div>

@@ -6,6 +6,7 @@ import type { SessionEnd } from "../core/session/session";
 import { wardrobe } from "../core/pip/wardrobe";
 import { Buddy } from "./Buddy";
 import { Home } from "./Home";
+import { MuteButton } from "./MuteButton";
 import { Setup } from "./Setup";
 import { chooseVoice, sayNameLike } from "./speech";
 import { DEFAULT_VOICE } from "./voice/voices";
@@ -38,6 +39,7 @@ const choicesNow = () => wardrobe(services.log.all()).choices;
 export function App() {
   return (
     <>
+      <MuteButton />
       <Suspense fallback={<Loading />}>
         <Screens />
       </Suspense>

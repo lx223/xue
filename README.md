@@ -30,7 +30,7 @@ npm run content:coverage -- --year Y3   # which knowledge points of a year have 
   - content review: watch every episode, and see what loaded, what was rejected and how many knowledge points have no content yet
   - settings
   - testing tools that jump the clock forward so re-checks come due
-- `?mute=1` turns speech off.
+- `?mute=1` starts Pip muted, for automated checks: silent lines take no time, and no voice is downloaded.
 - `voice-trial.html` lets a grown-up try a more natural voice (Phonon, about 70 MB) on their own device, and time it. It has every British voice, and takes the files from Hugging Face. The code is in `src/voice-trial/`, and nothing in the app links to it.
 - `?storyboard=<kp id>[,<kp id>…]` shows a pack's episode and re-teach beats as stills, with Pip's lines and the your-turn widgets, then its questions with their answers. It is meant for reviewers, and is also linked from Grown-ups → Content.
 
@@ -338,6 +338,7 @@ A grown-up chooses Pip's voice at setup or in Grown-ups → Settings. There are 
 
 - The natural voices are [Phonon](https://huggingface.co/gradium/phonon-31m-en) 31M through `phonon-tts` (Apache 2.0, `public/licenses/phonon-Apache-2.0.txt`), run by the browser's processor in a worker. One model serves every voice.
 - The files (about 65 MB) are served from our own site. The app downloads them in the background in 2 MB pieces and keeps each piece, so a download that stops partway carries on at the next visit (`src/ui/voice/download.ts`, Cache API store `pip-voice`). They are too big for git: `npm run voice:fetch` puts them in `public/voice/`, and CI does that before each build. A build without them doesn't offer the choice.
+- The button in the top left corner of every child screen turns all of Pip's sound off or on (`setMuted` in `src/ui/speech.ts`), and the device remembers it. Without sound, a line still takes as long as it would to say, so that it can be read. The piano goes quiet too. The Hear buttons in Settings always play.
 - The download starts after the lessons are in, and gives way to them. There is none when the browser reports mobile data or data saving, or with `?mute=1`.
 - Pip uses the device's voice until the natural one is ready, and if it fails. If the device is too slow, or the page ran out of memory while starting the voice, that is remembered and Settings offers to try again (`src/ui/voice/natural.ts`).
 - Phonon misreads some sums, fractions and money, so `src/ui/voice/spoken.ts` turns those into words first.

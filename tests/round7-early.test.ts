@@ -104,10 +104,10 @@ describe("spoken and picture-only options", () => {
   });
   it("reads options in turn after the question, and stops when someone speaks over it", async () => {
     vi.useFakeTimers();
-    setMuted(true); // speech resolves after 300 ms
+    setMuted(true); // a line takes as long as it would to say: about a second for a word
     const seen: number[] = [];
     readInTurn(["on", "under", "next to"], (i) => seen.push(i));
-    await vi.advanceTimersByTimeAsync(2000);
+    await vi.advanceTimersByTimeAsync(4000);
     expect(seen).toEqual([0, 1, 2, -1]);
     const seen2: number[] = [];
     const stop = readInTurn(["a", "b", "c"], (i) => seen2.push(i));
