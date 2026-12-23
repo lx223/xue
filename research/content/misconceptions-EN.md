@@ -5,6 +5,7 @@ Ids for English packs. The rules and format are in `misconceptions.md`. An id is
 | id | meaning |
 |---|---|
 | `a_an_mixup` | Chooses a or an by spelling or by habit, not by the sound that comes next |
+| `abstract_concrete_mixup` | Mixes up things you can touch with ideas and feelings |
 | `adjective_noun_mixup` | Mixes up the describing word and the thing it describes |
 | `affix_split_wrong` | Splits a word in the wrong place, so that the root word is not a real word |
 | `agreement_mixup` | Uses a verb form that does not go with who or what is doing it in formal writing |
@@ -18,11 +19,13 @@ Ids for English packs. The rules and format are in `misconceptions.md`. An id is
 | `capital_missing` | Leaves out a capital letter a sentence, name or day needs |
 | `case_mixup` | Does not match a capital with its small letter |
 | `certain_not_maybe` | States a guess as if it were certain |
+| `clause_count_mixup` | Miscounts the clauses in a sentence |
 | `clue_ignored` | Uses only one clue and ignores the others |
 | `comma_before_and` | Puts a comma before the last "and" in a simple list, or leaves the list commas out |
 | `command_as_question` | Mixes up commands, questions, statements and exclamations |
 | `compare_mixup` | Uses -er for more than two, -est for only two, or both "more" and -er together |
 | `conjunction_mixup` | Joins ideas with a word that does not fit how they go together |
+| `connotation_mixup` | Misses whether a word feels kind or unkind |
 | `contraction_unsquashed` | Picks a spelling with the apostrophe in the wrong place |
 | `detail_not_summary` | Picks one small detail when asked to sum up a whole text |
 | `dictionary_misread` | Reads the wrong part of a dictionary entry, such as the word class instead of the meaning |
@@ -68,6 +71,7 @@ Ids for English packs. The rules and format are in `misconceptions.md`. An id is
 | `order_ignored` | Tells events in an order that does not make sense |
 | `other_meaning` | Picks another meaning of the word that does not fit this sentence |
 | `out_of_role` | Speaks as themselves instead of as the character |
+| `person_mixup` | Mixes up a first-person and a third-person storyteller |
 | `plural_irregular` | Adds -s or -es to a noun that changes in its own way, such as "mouses" |
 | `plural_missed` | Uses the word for one when there is more than one, or the other way round |
 | `plural_s_ignored` | Does not notice or use the -s that means more than one |
@@ -80,6 +84,7 @@ Ids for English packs. The rules and format are in `misconceptions.md`. An id is
 | `refrain_missed` | Joins in with a line that is not the repeated one |
 | `regular_past_overuse` | Adds -ed to a verb that changes in its own way, such as "goed" |
 | `root_changed` | Changes or drops a letter of the root word when adding an ending |
+| `root_meaning_mixup` | Gives the wrong meaning for a Greek or Latin root |
 | `same_start_not_rhyme` | Picks a word with the same first sound instead of a rhyme |
 | `short_long_swap` | Mixes up a short vowel with a long one, such as cap and cape |
 | `silent_letter_missed` | Leaves out or pronounces a silent letter |
@@ -91,6 +96,7 @@ Ids for English packs. The rules and format are in `misconceptions.md`. An id is
 | `story_seems_real` | Thinks something that happens in a story could happen in real life |
 | `story_type_mixup` | Mixes up kinds of text, such as a story and an information text |
 | `strength_order` | Puts words of the same kind in the wrong order of strength |
+| `structure_mixup` | Names the wrong way a non-fiction text is organised |
 | `suffix_y_to_i` | Leaves the y in place when it should change to i before an ending, or changes it when it should stay |
 | `syllable_as_letter` | Counts letters or sounds instead of beats when counting syllables |
 | `synonym_antonym_swap` | Gives an opposite when asked for the same meaning, or the other way round |
