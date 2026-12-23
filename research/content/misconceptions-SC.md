@@ -47,6 +47,12 @@ Ids for science packs. The rules and format are in `misconceptions.md`. An id is
 | `season_order_mix` | Puts the seasons in the wrong order (winter straight after summer) |
 | `days_shorter_in_time` | Thinks a winter day has fewer hours, rather than fewer light hours |
 | `hail_sleet_swap` | Mixes up sleet and hail |
+| `bigger_is_brighter` | Thinks a bigger light is always a brighter light |
+| `push_pull_swapped` | Mixes up a push and a pull |
+| `magnet_pulls_all` | Thinks a magnet pulls everything, or everything made of metal |
+| `all_water_same` | Mixes up seas, lakes, ponds and rivers |
+| `moon_only_night` | Thinks the Moon can only be seen at night, or that the stars go away in the day |
+| `rubbish_goes_away` | Thinks everything we don't want has to go in the bin |
 
 ## Y2
 
@@ -67,6 +73,9 @@ Ids for science packs. The rules and format are in `misconceptions.md`. An id is
 | `chain_arrow_backwards` | Points food chain arrows at the food, meaning 'eats' |
 | `strongest_material_best` | Chooses the strongest or shiniest material, not the one that suits the job |
 | `all_solids_same_change` | Thinks any solid can be bent or stretched, or that none can |
+| `heat_always_melts` | Thinks heating always melts things, or that every change can be undone |
+| `heavier_needs_same_push` | Thinks the same push moves everything the same way |
+| `one_sense_only` | Thinks we use just one sense at a time |
 
 ## Y3
 
