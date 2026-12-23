@@ -27,3 +27,17 @@ test("a grown-up can go back to the device's own voice", async ({ page }) => {
   await expect(page.getByText("Saved")).toBeVisible();
   expect(await page.evaluate(savedVoice)).toBe("device");
 });
+
+test("a grown-up chooses a character, a slower pace and how to say the name", async ({ page }) => {
+  await openAs(page, SAM);
+  await openGrownUps(page);
+  await page.getByRole("tab", { name: "Settings" }).click();
+  await page.getByRole("radio", { name: /^Fennick/ }).click();
+  await page.getByRole("radio", { name: "Slower" }).click();
+  await page.getByLabel("Say the name like this").fill("Samm");
+  await page.getByRole("button", { name: "Hear the name" }).click();
+  await expectFits(page, "settings with voices");
+  await page.getByRole("button", { name: "Save" }).click();
+  await expect(page.getByText("Saved")).toBeVisible();
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("tutor.profile.v1")!) as unknown)).toMatchObject({ voice: "fennick", pace: "slower", nameSound: "Samm" });
+});

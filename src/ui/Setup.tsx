@@ -21,8 +21,8 @@ import { SharingSwitch } from "./Sharing";
 import { Buddy } from "./Buddy";
 import { DEFAULT_YEAR } from "../core/planner/scope";
 import { InstallCard, PasteCard } from "./install/Install";
-import { VoicePicker } from "./voice/VoicePicker";
-import { DEFAULT_VOICE } from "./voice/voices";
+import { NameSound, PacePicker, VoicePicker } from "./voice/VoicePicker";
+import { DEFAULT_VOICE, type Pace } from "./voice/voices";
 
 export const yearLabel = (y: string) => (y === "R" ? "Reception" : `Year ${y.slice(1)}`);
 
@@ -62,6 +62,8 @@ export function ProfileForm({
   const [text, setText] = useState(initial?.reward?.text ?? "a trip to the park");
   const [sharing, setSharing] = useState(true);
   const [voice, setVoice] = useState(initial?.voice ?? DEFAULT_VOICE);
+  const [pace, setPace] = useState<Pace>(initial?.pace ?? "normal");
+  const [nameSound, setNameSound] = useState(initial?.nameSound ?? "");
 
   return (
     <form
@@ -76,6 +78,8 @@ export function ProfileForm({
           subjects: subjects.length < Object.keys(SUBJECTS).length ? subjects : undefined,
           theme,
           voice,
+          pace,
+          nameSound: nameSound.trim() || undefined,
           reward: rewardOn ? { goal: goal ?? 3, text: text.trim() || "a treat" } : undefined,
           ...(askSharing ? { sharing } : {}),
         });
@@ -84,8 +88,9 @@ export function ProfileForm({
       <Field name="name">
         <FieldLabel>Child's first name</FieldLabel>
         <Input value={name} onValueChange={setName} maxLength={20} autoComplete="off" placeholder="e.g. Sam" required />
-        <FieldDescription>Or a nickname. Pip says it out loud.</FieldDescription>
+        <FieldDescription>Or a nickname. Pip says it out loud.{!initial && " If it sounds wrong, you can fix that later in Settings."}</FieldDescription>
       </Field>
+      {initial && <NameSound name={name.trim()} value={nameSound} onChange={setNameSound} />}
 
       <Field>
         <FieldLabel>School year</FieldLabel>
@@ -130,7 +135,8 @@ export function ProfileForm({
         </RadioGroup>
       </Field>
 
-      {__NATURAL_VOICE__ && <VoicePicker value={voice} onChange={setVoice} />}
+      {__NATURAL_VOICE__ && <VoicePicker value={voice} pace={pace} onChange={setVoice} />}
+      <PacePicker value={pace} onChange={setPace} />
 
       <FieldSet className="gu-fieldset">
         <FieldLegend>Reward</FieldLegend>

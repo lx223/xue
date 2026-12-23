@@ -13,6 +13,7 @@ import type { LoadReport } from "../catalog";
 import { ALIASES } from "../curriculum";
 import { keepOffline } from "../offline";
 import { openedAsApp } from "./install/device";
+import type { Pace } from "./voice/voices";
 
 export interface Profile {
   name: string;
@@ -24,6 +25,10 @@ export interface Profile {
   subjects?: string[];
   /** Pip's voice, an id from voice/voices.ts. Missing = the default one. */
   voice?: string;
+  /** How fast Pip speaks. Missing = normal. */
+  pace?: Pace;
+  /** The name respelt the way Pip should say it, when Pip gets it wrong. */
+  nameSound?: string;
   /** Whether a grown-up lets Pip share how lessons go. Missing until they have been told about it: nothing is sent. */
   sharing?: boolean;
 }

@@ -68,12 +68,16 @@ async function savedForOffline(page: Page) {
     .toBeGreaterThanOrEqual(16);
 }
 
+/** Everything has loaded. Firefox reports a file still on its way from the service worker when the page closes or reloads. */
+const settled = (page: Page) => page.waitForLoadState("networkidle");
+
 const update = (page: Page) => page.getByRole("button", { name: /new Pip/ });
 const lookForUpdate = (page: Page) => page.evaluate(async () => void (await (await navigator.serviceWorker.ready).update()));
 
 test("Pip opens and teaches without the internet", async ({ page, site }) => {
   await openAs(page, SAM);
   await savedForOffline(page);
+  await settled(page);
   site.goOffline();
   await page.reload();
   await expect(page.getByRole("heading", { name: "Hi Sam!" })).toBeVisible();
@@ -83,9 +87,11 @@ test("Pip opens and teaches without the internet", async ({ page, site }) => {
   expect((await history(page)).some((e) => e.type === "item_answered")).toBe(true);
 
   // Screens and pictures nobody has opened yet are there too.
+  await settled(page);
   await page.reload();
   expect(await page.evaluate(async () => (await (await fetch("icons/hedgehog.svg")).text()).slice(0, 4))).toBe("<svg");
   await openGrownUps(page);
+  await settled(page);
 });
 
 test("a new version is offered on the home screen, and keeps the child's progress", async ({ page, site }) => {
@@ -104,6 +110,7 @@ test("a new version is offered on the home screen, and keeps the child's progres
   await page.getByRole("button", { name: "stop" }).click();
   await page.getByRole("button", { name: "Stop", exact: true }).click();
 
+  await settled(page);
   await update(page).click();
   await expect.poll(() => release(page).catch(() => null)).toBe("newer");
   await expect(page.getByRole("heading", { name: "Hi Sam!" })).toBeVisible();
@@ -111,15 +118,18 @@ test("a new version is offered on the home screen, and keeps the child's progres
   await savedForOffline(page);
   await expect(update(page)).toHaveCount(0);
 
+  await settled(page);
   site.goOffline();
   await page.reload();
   await expect(page.getByRole("heading", { name: "Hi Sam!" })).toBeVisible();
   expect(await release(page)).toBe("newer");
+  await settled(page);
 });
 
 test("opening Pip again gets the new version without asking", async ({ page, site }) => {
   await openAs(page, SAM);
   await savedForOffline(page);
+  await settled(page);
   site.release("newer");
   await page.reload();
   expect(await release(page)).toBe("newer");
@@ -128,4 +138,5 @@ test("opening Pip again gets the new version without asking", async ({ page, sit
     return active?.state === "activated" && !waiting;
   });
   await expect(update(page)).toHaveCount(0);
+  await settled(page);
 });

@@ -60,6 +60,8 @@ src/core/buddy        scripted lines with slots
 src/core/parent       parent report and weekly note
 src/core/tables       times tables, 1 × 1 to 9 × 9: facts.ts (facts, tricks, hints), memory.ts (how well each fact is known),
                       round.ts (one round, as a generator of steps); screens in src/ui/tables
+src/core/piano        the piano: notes.ts, score.ts (reads a tune written as text), songs.ts, course.ts (lessons), play.ts (marks playing),
+                      listen.ts (which note a microphone hears), progress.ts; screens, sound and sheet music in src/ui/piano
 src/core/pip          decorations.ts (what Pip can wear), wardrobe.ts (how they are earned)
 src/content/packs     content packs, JSON only: packs/<SUBJECT>/<YEAR>/<knowledge-point id>.json (npv2/ = the original six)
 src/visuals           shared SVG views used by scenes AND widgets: blocks (H/T/O), place-value chart (H/T/O),
@@ -135,7 +137,7 @@ To switch it on for the live site:
 - On iPhone, iPad and in Safari on a Mac, an installed app [can't see what the browser saved](https://bugs.webkit.org/show_bug.cgi?id=181849). So a new family is told to install Pip before setting it up, and others get **Copy progress** in the browser and **Paste progress** in the app. That moves everything in `localStorage` whose name starts with `tutor.`, so give new keys that start.
 
 **Offline.** `src/offline/sw.ts` is the service worker. `src/offline/plugin.ts` builds it as `sw.js`, with the list of the release's files in it.
-- Once the lessons have loaded, it keeps the app (about 700 KB compressed), every picture in one file (350 KB) and the lessons the child needs. Later releases download only the files that changed.
+- Once the lessons have loaded, it keeps the app (about 1 MB compressed), every picture in one file (350 KB) and the lessons the child needs. Later releases download only the files that changed.
 - Online, the page always comes from the network. With no connection, or after 3 seconds without an answer, the kept one opens.
 - A `.wasm` file is kept once it has been used. Anything outside `assets/` and the pictures isn't touched, so large downloads such as a voice must look after themselves, in a cache of their own.
 
@@ -218,7 +220,7 @@ A subject is a two-letter code: `MA`, `EN`, `SC` or `CO`. To add one, put its na
 
 ## Choosing what to learn
 
-**Let's learn!** lets Pip pick the lesson. **Choose what to learn** opens the subjects, then a subject's topics. Maths also has times tables. A topic is offered if it has lessons in the child's year (`src/core/planner/topics.ts`, `src/ui/choose`). A topic is a curriculum strand. Give a new strand its child-facing name in `TOPIC_LABELS`.
+**Let's learn!** lets Pip pick the lesson. **Choose what to learn** opens the subjects, then a subject's topics. Maths also has times tables, and the piano has a card of its own. A topic is offered if it has lessons in the child's year (`src/core/planner/topics.ts`, `src/ui/choose`). A topic is a curriculum strand. Give a new strand its child-facing name in `TOPIC_LABELS`.
 
 A chosen lesson (`SessionDeps.chosen`) differs from one Pip picks:
 - There is no quick check first. It is still offered the next time Pip picks.
@@ -245,6 +247,19 @@ A topic's **Topic check** (`src/core/session/topic-check.ts`) opens once four of
 - **To go to 12 × 12,** raise `MAX_FACTOR` in `src/core/tables/facts.ts`, add the new tables to `LEARN_ORDER`, `TRICKS` and `hintText`, and allow 3-digit answers in `src/ui/tables/TableRound.tsx`.
 
 To change the flow, edit `src/core/session/flows.ts`.
+
+## Piano
+
+**Piano**, a card of its own under **Choose what to learn**, teaches a complete beginner of any year. Nine lessons go from finding middle C to tunes for both hands, one new finger or rhythm at a time, with 19 songs. The order follows the usual first piano book.
+
+- **Two ways to play.** The first time, the child chooses:
+  - **Keys on the screen**, for a child with no piano. A phone held upright shows only the keys a song needs, so each is wide enough to tap.
+  - **My own piano or keyboard**. No keys on the screen, only the music (a lesson shows a small picture of where a new key is). Pip hears the piano through a cable or Bluetooth (Web MIDI, which Safari doesn't have, so not on an iPhone or iPad) or the microphone. With neither, the child taps when they have played.
+- **The microphone** is on only while the piano screens are open. `listen.ts` works out the pitch on the device. Nothing is recorded or sent, and `public/privacy.html` promises that. It hears one note at a time, and may take a note for the one an octave away, so only the letter is marked.
+- **Three stars a song:** played with help, read from the notes alone (three quarters right first time), and played in time with Pip (60%). `piano_lesson_done` and `piano_song_played` events hold the progress. They have no `unit`, so they don't affect lesson mastery or the reward.
+- **To add a song,** add it to `src/core/piano/songs.ts` (the text format is explained in `score.ts`) and to a lesson in `course.ts`. The tests check that its bars add up and that it uses only notes and rhythms already taught.
+- **Only use tunes that are out of copyright,** with an arrangement of our own. In the UK that means 70 years after the writer's death. John Thompson (*Easiest Piano Course*, "小汤") died in 1963, so his own pieces and arrangements are protected here until the end of 2033 and can't be copied.
+- **Credits.** Piano sounds: [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) by Alexander Holm, CC BY 3.0 (`public/licenses/salamander-piano.txt`). Music symbols: [Bravura](https://github.com/steinbergmedia/bravura), SIL Open Font License (`public/licenses/bravura-OFL.txt`).
 
 ## Checks and deploys
 
@@ -277,7 +292,7 @@ npm run test:e2e -- --project=chrome --headed           # watch it happen
 
 ## Pip's voice
 
-A grown-up chooses Pip's voice at setup or in Grown-ups → Settings. There are six natural British voices (Pippa is the default) and the device's own. All of them work on the device, so what Pip says is not sent anywhere.
+A grown-up chooses Pip's voice at setup or in Grown-ups → Settings. There are six natural British voices (Pippa is the default), five story characters and the device's own. The same place sets how fast Pip speaks, and Settings has a box to respell the child's name when Pip says it wrong. All of them work on the device, so what Pip says is not sent anywhere.
 
 - The natural voices are [Phonon](https://huggingface.co/gradium/phonon-31m-en) 31M through `phonon-tts` (Apache 2.0, `public/licenses/phonon-Apache-2.0.txt`), run by the browser's processor in a worker. One model serves every voice.
 - The files (about 65 MB) are served from our own site. The app downloads them in the background in 2 MB pieces and keeps each piece, so a download that stops partway carries on at the next visit (`src/ui/voice/download.ts`, Cache API store `pip-voice`). They are too big for git: `npm run voice:fetch` puts them in `public/voice/`, and CI does that before each build. A build without them doesn't offer the choice.
@@ -290,7 +305,7 @@ A grown-up chooses Pip's voice at setup or in Grown-ups → Settings. There are 
 
 - Content needs review by a person. White Rose step names are approximate.
 - Browser speech voices vary by device. An iPad needs a tap before it will speak (the Start button provides it).
-- The natural voices haven't been timed on real tablets and phones. They mispronounce some names, such as Aoife.
+- The natural voices haven't been timed on real tablets and phones. They mispronounce some names, such as Aoife, unless a grown-up respells them in Settings, and they can't say letter sounds such as "sh".
 - Pip only uses voices that run on the device, because online ones send the text (and the child's name) to a company. A device with no English voice of its own shows the words without sound.
 - A session stopped half-way restarts that unit's flow next time.
 - The tap-cubes bundling widget is custom SVG, not a UI SDK part (there's no ready-made equivalent).

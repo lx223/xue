@@ -59,7 +59,7 @@ worker.addEventListener("message", (e) => {
 
 worker.addEventListener("fetch", (e) => {
   const { request } = e;
-  if (request.method !== "GET" || !request.url.startsWith(home)) return;
+  if (request.method !== "GET" || !request.url.startsWith(home) || request.headers.has("range")) return; // part of a file can't be kept
   const path = request.url.slice(home.length).replace(/[?#].*/, "");
   if (request.mode === "navigate") {
     if (path === "" || path === "index.html") e.respondWith(page(request));

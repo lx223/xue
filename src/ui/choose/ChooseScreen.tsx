@@ -1,4 +1,4 @@
-// The child picks what to learn: a subject, then a topic from their year (or times tables), then a lesson in it.
+// The child picks what to learn: a subject, then a topic from their year (or times tables), then a lesson in it. Or the piano.
 // A lesson already learnt can be practised without the teaching, and a topic with enough of those has a check.
 import { Button } from "@ui-sdk/react/button";
 import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogTitle } from "@ui-sdk/react/dialog";
@@ -7,6 +7,7 @@ import { computeMastery, isSecureOrBetter, type Mastery } from "../../core/learn
 import { latestChecks, SUBJECT_ICONS, type Topic, type TopicCheck, topicsFor } from "../../core/planner/topics";
 import { SUBJECTS } from "../../core/curriculum/ids";
 import type { Unit, UnitId } from "../../core/curriculum/types";
+import { computePiano, pianoReport } from "../../core/piano/progress";
 import { computeFacts, factReport } from "../../core/tables/memory";
 import { BuddySays } from "../SpeechBubble";
 import type { Activity } from "../session-deps";
@@ -14,13 +15,14 @@ import { type Profile, scopeFor, services, subjectsFor } from "../services";
 
 interface ChooseProps {
   profile: Profile;
-  /** Whether the lessons have downloaded. Times tables needs none, so it is offered straight away. */
+  /** Whether the lessons have downloaded. Times tables and the piano need none, so they are offered straight away. */
   ready: boolean;
   /** The subject ("EN") or topic ("EN.WR") that is open, kept by the app so that a child comes back to it after a lesson. */
   place: string | null;
   onPlace: (id: string | null) => void;
   onStart: (activity: Activity) => void;
   onTables: () => void;
+  onPiano: () => void;
   onExit: () => void;
 }
 
@@ -46,7 +48,7 @@ function Loaded({ profile, onStart, ...rest }: Omit<ChooseProps, "ready">) {
   return <Places subjects={subjects} only={enabled.length === 1} topics={topics} {...rest} />;
 }
 
-interface PlacesProps extends Pick<ChooseProps, "place" | "onPlace" | "onTables" | "onExit"> {
+interface PlacesProps extends Pick<ChooseProps, "place" | "onPlace" | "onTables" | "onPiano" | "onExit"> {
   subjects: string[];
   /** The child has one subject, so there is no subject to choose. */
   only: boolean;
@@ -55,9 +57,10 @@ interface PlacesProps extends Pick<ChooseProps, "place" | "onPlace" | "onTables"
 }
 
 /** The subjects, or the topics of the open one. */
-function Places({ subjects, only, topics, place, onPlace, onTables, onExit }: PlacesProps) {
+function Places({ subjects, only, topics, place, onPlace, onTables, onPiano, onExit }: PlacesProps) {
   const subject = only ? subjects[0] : subjects.find((s) => s === place);
   const [tables] = useState(() => factReport(computeFacts(services.log.all())));
+  const [piano] = useState(() => pianoReport(computePiano(services.log.all())));
   return (
     <div className="ch-page">
       <Button className="btn-exit" aria-label="back" onClick={() => (subject && !only ? onPlace(null) : onExit())}>
@@ -72,6 +75,7 @@ function Places({ subjects, only, topics, place, onPlace, onTables, onExit }: Pl
           .map((t) => (
             <Card key={t.id} title={t.title} icon={t.icon} progress={{ learnt: t.learnt, total: t.units.length }} onPick={() => onPlace(t.id)} />
           ))}
+        {(!subject || only) && <Card title="Piano" icon="🎹" progress={piano} onPick={onPiano} />}
       </div>
       {!topics && subject && (
         <p className="ch-wait" role="status">
