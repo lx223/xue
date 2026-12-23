@@ -7,6 +7,8 @@ import { wardrobe } from "../core/pip/wardrobe";
 import { Buddy } from "./Buddy";
 import { Home } from "./Home";
 import { Setup } from "./Setup";
+import { chooseVoice } from "./speech";
+import { DEFAULT_VOICE } from "./voice/voices";
 import { Welcome } from "./Welcome";
 import { canDressUp, loadStage } from "./pip-look";
 import type { Activity } from "./session-deps";
@@ -92,6 +94,12 @@ function Screens() {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lessons]);
+
+  // Pip's voice is a big download, so it waits until the lessons are in.
+  const voice = profile && loaded ? (profile.voice ?? DEFAULT_VOICE) : null;
+  useEffect(() => {
+    if (voice) chooseVoice(voice);
+  }, [voice]);
 
   const startSession = (chosen?: Activity) => {
     choicesBefore.current = choicesNow();

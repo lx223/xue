@@ -22,6 +22,8 @@ export interface Profile {
   year?: string;
   /** Subjects the child learns, chosen in Grown-ups. Missing = every subject. */
   subjects?: string[];
+  /** Pip's voice, an id from voice/voices.ts. Missing = the default one. */
+  voice?: string;
   /** Whether a grown-up lets Pip share how lessons go. Missing until they have been told about it: nothing is sent. */
   sharing?: boolean;
 }

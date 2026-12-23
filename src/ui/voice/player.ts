@@ -27,6 +27,13 @@ export function unlockAudio(sampleRate: number) {
   void ctx.resume();
 }
 
+/** Whether sound can play now. Turning it on after a tap takes a moment, so give it one. */
+export async function audioRunning(): Promise<boolean> {
+  if (!ctx) return false;
+  if (ctx.state !== "running") await Promise.race([ctx.resume().catch(() => {}), new Promise((r) => setTimeout(r, 300))]);
+  return ctx.state === "running";
+}
+
 export const stopPlaying = () => stopCurrent();
 
 /** Say `text`. Resolves with how fast it was made once it has been made and played, or stopped (undefined). */
@@ -36,11 +43,12 @@ export async function say(tts: PhononTTS, text: string, voice: string, { silent 
   const sources: AudioBufferSourceNode[] = [];
   let release = () => {};
   const stopped = new Promise<void>((r) => (release = r));
-  stopCurrent = () => {
+  const stop = () => {
     abort.abort();
     for (const s of sources) s.stop();
     release();
   };
+  stopCurrent = stop;
   const start = performance.now();
   let first = 0;
   let samples = 0;
@@ -55,14 +63,20 @@ export async function say(tts: PhononTTS, text: string, voice: string, { silent 
     const source = ctx.createBufferSource();
     source.buffer = buffer;
     source.connect(ctx.destination);
-    playAt = Math.max(playAt, ctx.currentTime);
+    if (playAt < ctx.currentTime) playAt = ctx.currentTime + 0.05; // a little room for the next piece to arrive in
     source.start(playAt);
     playAt += buffer.duration;
     lastEnds = new Promise((r) => (source.onended = () => r()));
     sources.push(source);
   }
   const took = performance.now() - start;
-  await Promise.race([lastEnds, stopped]);
+  if (ctx && !silent) {
+    // If the sound stops part-way (a locked screen, a phone call) the last piece never ends, so don't wait for ever.
+    const left = Math.max(0, playAt - ctx.currentTime);
+    const waited = setTimeout(stop, left * 1000 + 2000);
+    await Promise.race([lastEnds, stopped]);
+    clearTimeout(waited);
+  }
   if (abort.signal.aborted || !samples) return undefined;
   return { firstSoundMs: first, timesRealTime: samples / tts.sampleRate / (took / 1000) };
 }
