@@ -9,6 +9,7 @@ import "./ui/grownups.css";
 import "./ui/time/time.css";
 import "./ui/touch.css"; // phone and tablet rules override the rest
 import "./ui/choose/choose.css";
+import "./ui/piano/piano.css";
 import "./ui/dress/dress.css";
 import "./ui/tables/tables.css"; // after touch.css: times tables has its own phone and tablet layouts
 

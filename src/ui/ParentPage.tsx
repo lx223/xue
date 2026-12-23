@@ -30,6 +30,7 @@ import { DEFAULT_YEAR } from "../core/planner/scope";
 import { setLook } from "./pip-look";
 import { type Profile, services, subjectsFor } from "./services";
 import { SharingNotice, SharingSwitch } from "./Sharing";
+import { PianoReport } from "./piano/PianoReport";
 import { TablesReport } from "./tables/TablesReport";
 import { clearTimes } from "./time/learning-time";
 import { LearningTimeCard, LimitCard } from "./time/LearningTimeCard";
@@ -105,6 +106,8 @@ export function ParentPage({ profile, onProfile, onClose }: { profile: Profile; 
           {report.topicChecks.length > 0 && <TopicChecks checks={report.topicChecks} />}
 
           <TablesReport events={services.log.all()} />
+
+          <PianoReport events={services.log.all()} />
 
           {subjectsFor(profile).map((s) => (
             <SubjectProgress key={s} title={SUBJECTS[s]} units={report.units.filter((u) => u.subject === s && u.state !== "unknown")} />

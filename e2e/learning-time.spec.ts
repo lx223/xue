@@ -85,3 +85,21 @@ test("lessons count towards their subject, and menus don't count", async ({ page
   await (hasTouch ? today.tap() : today.hover());
   await expect(page.locator(".time-about")).toHaveText(/^[A-Z][a-z]+day: .*\(English /);
 });
+
+test("the piano counts too, and a child finishes the song they are on", async ({ page }) => {
+  await hasLearnt(page, 10 * MINUTE - 1000);
+  await page.addInitScript(() => localStorage.setItem("tutor.piano.v1", JSON.stringify({ heard: "child" }))); // their own piano, which Pip can't hear
+  await openAs(page, { ...SAM, dailyMinutes: 10 });
+  await page.getByRole("button", { name: "Choose what to learn" }).click();
+  await page.getByRole("button", { name: /^Piano/ }).click();
+  await page.getByRole("button", { name: /^Hot Cross Buns/ }).click();
+  await page.getByRole("button", { name: /Play with help/ }).click();
+  await page.waitForTimeout(1500); // now past the limit
+  const done = page.getByRole("button", { name: "I played it all" });
+  while (!(await done.isVisible())) await page.getByRole("button", { name: "Next line" }).click();
+  await done.click();
+  await expect(page.locator(".bubble")).toContainText("Here's your star.");
+  await page.getByRole("button", { name: "All done" }).click();
+  await expect(page.getByRole("heading", { name: "All done for today!" })).toBeVisible();
+  expect((await counted(page)).piano).toBeGreaterThan(1500);
+});
