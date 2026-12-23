@@ -1,0 +1,523 @@
+{
+  "unit": "MA.Y6.ALG.2.k4",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y6 maths statutory text (OGL): generate and describe linear number sequences",
+    "KP description MA.Y6.ALG.2.k4"
+  ],
+  "meta": {
+    "title": "Always, sometimes or never?"
+  },
+  "intro": "Today: explain what is always true in a pattern.",
+  "win": "You can prove things about patterns, {name}!",
+  "parentTip": "add two odd numbers. Is the answer always even? Try to explain why.",
+  "episode": {
+    "id": "alg2-k4-main",
+    "title": "Look for the reason",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "7, 12, 17, 22, …"
+          }
+        },
+        "say": "House numbers near {setting} go up in fives from 7. Will there be a house 100? We don't want to count that far!",
+        "seconds": 10
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "7 = 5 + 2,  12 = 10 + 2,  17 = 15 + 2"
+          }
+        },
+        "say": "Every number is a multiple of 5, and 2 more. So they always end in 2 or 7. 100 can't be there.",
+        "seconds": 10
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "odd",
+                "even",
+                "odd"
+              ],
+              [
+                "even",
+                "even",
+                "even"
+              ],
+              [
+                "odd",
+                "odd",
+                "swaps"
+              ]
+            ],
+            "header": [
+              "Start",
+              "Add",
+              "Always"
+            ]
+          }
+        },
+        "say": "Odd and even follow rules too. Add an even number, and odd stays odd.",
+        "seconds": 7
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "6, 10, 14, 18, …"
+          }
+        },
+        "say": "It adds 4 each time, so they're all multiples of 4! Which is really true?",
+        "seconds": 7,
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "text",
+              "text": "6, 10, 14, 18, …"
+            },
+            "options": [
+              {
+                "label": "all multiples of 4",
+                "value": "all multiples of 4"
+              },
+              {
+                "label": "all even",
+                "value": "all even"
+              },
+              {
+                "label": "all odd",
+                "value": "all odd"
+              }
+            ]
+          },
+          "answer": "all even",
+          "diagnose": [
+            {
+              "response": "all multiples of 4",
+              "key": "jump_as_multiple"
+            }
+          ],
+          "react": {
+            "correct": "Yes! They start even, and adding 4 keeps them even.",
+            "jump_as_multiple": "I forgot to check the start! 6 isn't in the 4 times table. They're all even.",
+            "other": "6 isn't a multiple of 4. But 6 is even, and adding 4 keeps it even."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "3, 9, 15, 21, …"
+          }
+        },
+        "say": "Your turn. Is 60 in this pattern?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "text",
+              "text": "3, 9, 15, 21, …"
+            },
+            "options": [
+              {
+                "label": "yes",
+                "value": "yes"
+              },
+              {
+                "label": "no",
+                "value": "no"
+              }
+            ]
+          },
+          "answer": "no",
+          "diagnose": [
+            {
+              "response": "yes",
+              "key": "shared_factor_enough"
+            }
+          ],
+          "react": {
+            "correct": "Right! All the numbers are odd, and 60 is even.",
+            "shared_factor_enough": "60 is a multiple of 3, but this pattern only has odd numbers. So no.",
+            "other": "It starts odd and adds 6, so every number is odd. 60 is even."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "alg2-k4-reteach",
+    "title": "Take off the start",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "82",
+                "75",
+                "15 ✓"
+              ],
+              [
+                "100",
+                "93",
+                "no"
+              ]
+            ],
+            "header": [
+              "Is it in 7, 12, 17?",
+              "Take away 7",
+              "÷ 5"
+            ]
+          }
+        },
+        "say": "To test a number, take away the first one. Then see if the jump divides it exactly.",
+        "seconds": 8
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "one example isn't proof"
+        },
+        "say": "A few examples can help you guess. A reason tells you it is always true.",
+        "seconds": 7
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "a": {
+            "int": [
+              1,
+              60
+            ]
+          },
+          "d": {
+            "int": [
+              2,
+              12
+            ]
+          },
+          "M": "'all are multiples of ' + d",
+          "S1": "a % d == 0 ? M : d % 2 == 1 ? 'they swap odd and even' : a % 2 == 1 ? 'all are odd' : 'all are even'",
+          "S2": "a % d == 0 ? 'none are multiples of ' + d : M",
+          "S3": "a % d == 0 ? 'all are multiples of ' + (d + 1) : a % 2 == 1 ? 'all are even' : 'all are odd'"
+        },
+        "bands": {
+          "1": {
+            "a": {
+              "int": [
+                3,
+                20
+              ]
+            },
+            "d": {
+              "choose": [
+                5,
+                10
+              ]
+            }
+          },
+          "2": {
+            "d": {
+              "int": [
+                3,
+                8
+              ]
+            }
+          },
+          "3": {
+            "a": {
+              "int": [
+                15,
+                99
+              ]
+            },
+            "d": {
+              "choose": [
+                4,
+                6,
+                8,
+                12,
+                7,
+                9
+              ]
+            }
+          }
+        },
+        "where": [
+          "d > 2",
+          "a > d || a % d != 0"
+        ],
+        "rep": "symbols",
+        "prompt": "{join(map([0, 1, 2, 3], a + d * it), ', ')}, … What is always true?",
+        "widget": {
+          "type": "single-choice",
+          "options": "{[S1, S2, S3]}"
+        },
+        "answer": "S1",
+        "explain": "{a % d == 0 ? a + ' is a multiple of ' + d + ', and adding ' + d + ' keeps it that way' : d % 2 == 1 ? 'Adding an odd number swaps odd and even each time' : 'It starts ' + (a % 2 == 1 ? 'odd' : 'even') + ', and adding an even number keeps it ' + (a % 2 == 1 ? 'odd' : 'even')}. So {S1}.",
+        "misconceptions": [
+          {
+            "id": "jump_as_multiple",
+            "when": "response == (M) && (a % d != 0) && (abs(num(M) - num(answer)) != 1) && response != answer",
+            "example": "!(a % d != 0) || !(abs(num(M) - num(answer)) != 1) ? answer : (M)"
+          },
+          {
+            "id": "multiple_missed",
+            "when": "response == ('none are multiples of ' + d) && (a % d == 0) && (abs(num('none are multiples of ' + d) - num(answer)) != 1) && response != answer",
+            "example": "(('none are multiples of ' + d) == (M) && (a % d != 0) && (abs(num(M) - num(answer)) != 1)) || !(a % d == 0) || !(abs(num('none are multiples of ' + d) - num(answer)) != 1) ? answer : ('none are multiples of ' + d)"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "z": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "a": {
+            "int": [
+              1,
+              20
+            ]
+          },
+          "d": {
+            "int": [
+              3,
+              12
+            ]
+          },
+          "n": {
+            "int": [
+              8,
+              30
+            ]
+          },
+          "e": {
+            "int": [
+              1,
+              11
+            ]
+          },
+          "q": "a + d * n + (z == 0 ? 0 : e)"
+        },
+        "bands": {
+          "1": {
+            "d": {
+              "choose": [
+                5,
+                10
+              ]
+            },
+            "n": {
+              "int": [
+                8,
+                12
+              ]
+            }
+          },
+          "2": {
+            "d": {
+              "int": [
+                3,
+                8
+              ]
+            },
+            "n": {
+              "int": [
+                8,
+                15
+              ]
+            }
+          },
+          "3": {
+            "d": {
+              "choose": [
+                6,
+                7,
+                8,
+                9,
+                11,
+                12
+              ]
+            },
+            "n": {
+              "int": [
+                15,
+                40
+              ]
+            }
+          }
+        },
+        "where": [
+          "e < d",
+          "a != d"
+        ],
+        "rep": "table",
+        "prompt": "The pattern goes on. Is {q} in it?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "table",
+            "header": [
+              "Place",
+              1,
+              2,
+              3,
+              4
+            ],
+            "rows": "{[concat(['Number'], map([0, 1, 2, 3], a + d * it))]}"
+          },
+          "options": [
+            {
+              "label": "yes",
+              "value": "yes"
+            },
+            {
+              "label": "no",
+              "value": "no"
+            }
+          ]
+        },
+        "answer": "(q - a) % d == 0 ? 'yes' : 'no'",
+        "explain": "{q} − {a} = {q - a}. {(q - a) % d == 0 ? q - a + ' ÷ ' + d + ' = ' + (q - a) / d + ' exactly' : d + ' does not divide ' + (q - a) + ' exactly'}, so the answer is {answer}.",
+        "shuffle": false,
+        "misconceptions": [
+          {
+            "id": "shared_factor_enough",
+            "when": "response == ('yes') && (z == 1) && (abs(num('yes') - num(answer)) != 1) && response != answer",
+            "example": "!(z == 1) || !(abs(num('yes') - num(answer)) != 1) ? answer : ('yes')"
+          },
+          {
+            "id": "too_big_to_be_in",
+            "when": "response == ('no') && (z == 0) && (abs(num('no') - num(answer)) != 1) && response != answer",
+            "example": "(('no') == ('yes') && (z == 1) && (abs(num('yes') - num(answer)) != 1)) || !(z == 0) || !(abs(num('no') - num(answer)) != 1) ? answer : ('no')"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "band": 2,
+      "params": {
+        "vars": {
+          "k": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "a": {
+            "int": [
+              3,
+              30
+            ]
+          },
+          "d": {
+            "int": [
+              4,
+              20
+            ],
+            "step": 2
+          },
+          "n": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "PR": "a % 2 == 1 ? 'odd' : 'even'",
+          "OT": "a % 2 == 1 ? 'even' : 'odd'",
+          "S1": "'Every number is ' + PR + '.'",
+          "S2": "'The 5th number is ' + (a + 4 * d) + '.'",
+          "S3": "'Every number is a multiple of ' + d + '.'",
+          "S4": "'The 5th number is ' + (a + 5 * d) + '.'",
+          "WY": "'It starts ' + PR + ' and adds an even number, so it stays ' + PR + '. The 5th number is 4 jumps on: ' + a + ' + 4 × ' + d + ' = ' + (a + 4 * d) + '. The first number is not a multiple of ' + d + '.'"
+        },
+        "where": [
+          "a % d != 0"
+        ],
+        "rep": "symbols",
+        "prompt": "A pattern starts at {a} and adds {d}. Choose all the true sentences.",
+        "widget": {
+          "type": "multi-choice",
+          "options": "{[S1, S2, S3, S4]}"
+        },
+        "answer": "[S1, S2]",
+        "answerText": "{join(answer, ' and ')}",
+        "explain": "{WY}",
+        "misconceptions": [
+          {
+            "id": "jump_as_multiple",
+            "when": "has(response, S3)",
+            "example": "[S1, S2, S3]"
+          },
+          {
+            "id": "one_jump_too_many",
+            "when": "has(response, S4)",
+            "example": "[S1, S4]"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "jump_as_multiple",
+      "description": "Thinks every number is a multiple of the jump, whatever the start is",
+      "reaction": "Check the first number too: {answer}.",
+      "hint": "Is the first number a multiple of the jump?"
+    },
+    {
+      "id": "multiple_missed",
+      "description": "Doesn't see that starting on a multiple and adding it keeps every number a multiple",
+      "reaction": "Look at the first number and the jump: {answer}.",
+      "hint": "Is the first number in that times table?"
+    },
+    {
+      "id": "shared_factor_enough",
+      "description": "Thinks a number is in the pattern because it seems to fit, without testing it",
+      "reaction": "Take away the start and test the jump: {answer}.",
+      "hint": "Take away the first number. Does the jump divide what's left?"
+    },
+    {
+      "id": "too_big_to_be_in",
+      "description": "Says no because the number is far along the pattern",
+      "reaction": "The pattern goes on and on. The answer is {answer}.",
+      "hint": "Take away the first number. Does the jump divide what's left?"
+    },
+    {
+      "id": "one_jump_too_many",
+      "description": "Adds one jump too many, by counting the first one as a jump",
+      "reaction": "The first number is the start, so there is one jump fewer: {answer}.",
+      "hint": "How many jumps are there from the first to the fifth?"
+    }
+  ]
+}

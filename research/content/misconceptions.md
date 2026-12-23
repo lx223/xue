@@ -917,3 +917,141 @@ Added by the Y6 coordinator (wave B) from authors' proposals; each checked again
 | `always_to_nearest` | Always rounds to the nearest, even when the story needs enough, or only full ones | MA.Y6.F.10.k3 |
 | `fraction_guessed_greater` | Guesses that a fraction is greater than a percentage without changing it | MA.Y6.F.11.k3 |
 | `decimal_guessed_greater` | Guesses that a decimal is greater than a fraction without changing them to the same form | MA.Y6.F.11.k4 |
+| `ratio_as_fraction` | Turns the ratio 1 : 3 straight into the fraction 1/3, forgetting to count both parts in the whole | MA.Y6.RAT.1.k1 |
+| `other_part_fraction` | Gives the fraction for the other part of the ratio | MA.Y6.RAT.1.k1 |
+| `not_fully_simplified` | Stops simplifying before the ratio is in its simplest form | MA.Y6.RAT.1.k2 |
+| `cost_of_all` | Gives the cost of the whole pack instead of the cost of one | MA.Y6.RAT.1.k4 |
+| `cheaper_total_better` | Picks the pack with the lower total price without finding the price of one | MA.Y6.RAT.1.k4 |
+| `bigger_pack_better` | Thinks the bigger pack is always better value | MA.Y6.RAT.1.k4 |
+| `one_share_only` | Works out what one share is worth and stops there | MA.Y6.RAT.1.k5 |
+| `other_part_of_ratio` | Gives the amount for the other side of the ratio | MA.Y6.RAT.1.k5 |
+| `divided_by_own_part` | Divides the total by one side of the ratio instead of by all the parts | MA.Y6.RAT.1.k5 |
+| `forgot_own_part` | Counts only the bigger side of the ratio as the total number of parts | MA.Y6.RAT.1.k5 |
+| `part_not_total` | Finds one part of the ratio when the question asks for the total | MA.Y6.RAT.1.k5 |
+| `divided_wrong_way` | Divides by the ratio number when it should multiply | MA.Y6.RAT.1.k5 |
+| `same_gap_equal` | Thinks two ratios are equal because the gap between the numbers is the same | MA.Y6.RAT.1.k6 |
+| `not_a_whole_scale` | Thinks two ratios can't be equal when one isn't a whole number of times the other | MA.Y6.RAT.1.k6 |
+| `more_means_stronger` | Compares only one of the two amounts and ignores the other | MA.Y6.RAT.1.k6 |
+| `forgot_five_percent` | Finds the tens of per cent but leaves out the extra 5% | MA.Y6.RAT.2.k1 |
+| `ten_percent_only` | Finds 10% and stops there | MA.Y6.RAT.2.k1 |
+| `discount_not_price` | Works out the percentage but forgets to take it away | MA.Y6.RAT.2.k2 |
+| `percent_as_pounds` | Takes the percentage number away as if it were pounds (£40 with 25% off → £15) | MA.Y6.RAT.2.k2 |
+| `price_went_up` | Adds the discount on instead of taking it off | MA.Y6.RAT.2.k2 |
+| `percent_taken_as_number` | Takes away the percentage number itself instead of that percentage of the amount | MA.Y6.RAT.2.k2 |
+| `percent_of_the_part` | Finds the percentage of the part when the whole is wanted | MA.Y6.RAT.2.k2 |
+| `bigger_whole_wins` | Picks the percentage of the bigger number without working it out | MA.Y6.RAT.2.k3 |
+| `bigger_count_wins` | Compares the counts without looking at what they are out of | MA.Y6.RAT.2.k3 |
+| `subtracted_percents` | Takes one percentage from the other without finding the amounts | MA.Y6.RAT.2.k3 |
+| `one_amount_only` | Finds the first amount and forgets to find the difference | MA.Y6.RAT.2.k3 |
+| `same_name_similar` | Thinks two shapes are similar because they have the same number of sides, or the same name | MA.Y6.RAT.3.k1 |
+| `turned_not_similar` | Thinks turning or flipping a shape stops it being similar or congruent | MA.Y6.RAT.3.k1 |
+| `added_same_length` | Adds the same length to every side instead of multiplying | MA.Y6.RAT.3.k1 |
+| `one_side_forgotten` | Scales some of the sides but not all of them | MA.Y6.RAT.3.k1 |
+| `scale_factor_only` | Gives the scale factor instead of the length | MA.Y6.RAT.3.k2 |
+| `scale_added` | Adds or takes away the scale instead of multiplying or dividing | MA.Y6.RAT.3.k2 |
+| `scaled_wrong_way` | Multiplies by the scale when it should divide | MA.Y6.RAT.3.k2 |
+| `difference_for_scale` | Gives how much longer a side is instead of how many times as long | MA.Y6.RAT.3.k2 |
+| `divided_by_top` | Forgets to divide by the bottom, or divides by the top number instead | MA.Y6.RAT.4.k1 |
+| `parts_swapped` | Puts the two parts of the bar the wrong way round | MA.Y6.RAT.4.k2 |
+| `one_part_each` | Uses one part only, whatever the top of the fraction is | MA.Y6.RAT.4.k2 |
+| `fraction_of_the_part` | Finds the fraction of the part that is known, instead of going back to the whole | MA.Y6.RAT.4.k2 |
+| `multiplied_part_by_bottom` | Multiplies the known part by the bottom without finding one part first | MA.Y6.RAT.4.k2 |
+| `whole_not_part` | Gives the whole amount when the question asks for one part of it | MA.Y6.RAT.4.k2 |
+| `forgot_own_block` | Divides the total by the number of times and forgets the first person's own block | MA.Y6.RAT.4.k3 |
+| `difference_all_blocks` | Divides the difference by all the blocks instead of only the extra ones | MA.Y6.RAT.4.k3 |
+| `difference_as_answer` | Gives the difference as the answer | MA.Y6.RAT.4.k3 |
+| `other_share` | Gives the other person's amount | MA.Y6.RAT.4.k3 |
+| `shared_equally` | Shares equally when the shares are different sizes | MA.Y6.RAT.4.k3 |
+| `total_not_part` | Gives the total when the question asks for one part of it | MA.Y6.RAT.1.k5 |
+| `subtract_turned_round` | Writes a take away with the numbers the wrong way round (n take away 7 written as 7 − n) | MA.Y6.ALG.1.k1 |
+| `wrong_sign_chosen` | Uses adding for a story that takes away, or taking away for one that adds | MA.Y6.ALG.1.k1 |
+| `multiplied_everything` | Multiplies the extra amount as well as the letter | MA.Y6.ALG.1.k1 |
+| `terms_joined` | Joins a letter term and a number into one term (3p + 20 → 23p) | MA.Y6.ALG.1.k1 |
+| `bracket_missed` | Leaves out the brackets when the adding comes before the multiplying | MA.Y6.ALG.1.k1 |
+| `letters_swapped` | Matches the numbers with the wrong letters | MA.Y6.ALG.1.k1 |
+| `letters_side_by_side` | Adds when a number and a letter, or two letters, sit side by side | MA.Y6.ALG.1.k2 |
+| `multiplied_first_only` | Multiplies only the first thing in the brackets | MA.Y6.ALG.1.k3 |
+| `coefficients_multiplied` | Multiplies the numbers in front of the letters when they should be added | MA.Y6.ALG.1.k3 |
+| `one_block_only` | Counts a number block once, however many there are | MA.Y6.ALG.1.k3 |
+| `letter_dropped` | Drops the letter when taking lots of n away | MA.Y6.ALG.1.k3 |
+| `next_place_used` | Works out the number after the one asked for | MA.Y6.ALG.2.k1 |
+| `jumped_to_fourth` | Gives the next number in the pattern when a place is skipped | MA.Y6.ALG.2.k1 |
+| `counted_gaps_not_jumps` | Divides by the number of missing numbers instead of the number of jumps | MA.Y6.ALG.2.k2 |
+| `added_the_jump` | Adds the jump when the pattern is going down | MA.Y6.ALG.2.k2 |
+| `direction_wrong` | Finds the right jump but says the wrong direction | MA.Y6.ALG.2.k2 |
+| `whole_gap_as_jump` | Gives the whole distance instead of one jump | MA.Y6.ALG.2.k2 |
+| `counted_ends` | Counts the numbers instead of the jumps between them | MA.Y6.ALG.2.k2 |
+| `one_jump_too_few` | Makes one jump too few, by mixing up the start and the first jump | MA.Y6.ALG.2.k3 |
+| `start_forgotten` | Works out the jumps but forgets the amount at the start | MA.Y6.ALG.2.k3 |
+| `jump_as_multiple` | Thinks every number is a multiple of the jump, whatever the start is | MA.Y6.ALG.2.k4 |
+| `multiple_missed` | Doesn't see that starting on a multiple and adding it keeps every number a multiple | MA.Y6.ALG.2.k4 |
+| `shared_factor_enough` | Thinks a number is in the pattern because it seems to fit, without testing it | MA.Y6.ALG.2.k4 |
+| `too_big_to_be_in` | Says no because the number is far along the pattern | MA.Y6.ALG.2.k4 |
+| `last_gap_repeated` | Repeats the last jump when the jumps are changing | MA.Y6.ALG.2.k5 |
+| `next_picture_only` | Gives the next picture instead of the one asked for | MA.Y6.ALG.2.k5 |
+| `bottom_adds_two` | Adds to the bottom of the fraction when it doubles | MA.Y6.ALG.2.k5 |
+| `share_before_taking` | Shares before taking the extra number off both sides | MA.Y6.ALG.3.k2 |
+| `added_not_removed` | Adds the extra number instead of taking it off | MA.Y6.ALG.3.k2 |
+| `added_when_unknown_taken` | Adds when the unknown is the number being taken away (30 − n = 18 → 48) | MA.Y6.ALG.3.k3 |
+| `bracket_ignored` | Works from left to right and ignores the brackets in a formula | MA.Y6.ALG.1.k2 |
+| `only_one_pair_fits` | Thinks a pair can't fit because another pair is already known to fit | MA.Y6.ALG.4.k1 |
+| `tested_one_number` | Checks only one of the two numbers | MA.Y6.ALG.4.k1 |
+| `coefficient_ignored` | Uses the letter's value once and ignores the number in front of it | MA.Y6.ALG.4.k2 |
+| `added_the_known` | Adds the known number instead of taking it off the total | MA.Y6.ALG.4.k2 |
+| `step_as_add` | Writes the step as an add (y goes up by 2 → y = x + 2) | MA.Y6.ALG.4.k3 |
+| `multiplier_only` | Finds what to multiply by but leaves out the part to add or take away | MA.Y6.ALG.4.k3 |
+| `parts_of_rule_swapped` | Puts the one-off amount with x and the repeated amount on its own | MA.Y6.ALG.4.k3 |
+| `added_not_taken` | Adds the second number when the rule takes it away | MA.Y6.ALG.4.k4 |
+| `added_for_product` | Finds pairs that add to the total when they should multiply to it | MA.Y6.ALG.5.k1 |
+| `first_part_only` | Works out the first part and stops there | MA.Y6.ALG.5.k1 |
+| `skipped_reversed_pairs` | Counts x = 1, y = 4 and x = 4, y = 1 as the same pair | MA.Y6.ALG.5.k2 |
+| `forgot_zero` | Leaves out the pairs that use 0 | MA.Y6.ALG.5.k2 |
+| `counted_impossible_ends` | Counts the pairs with 0 when both numbers must be at least 1 | MA.Y6.ALG.5.k2 |
+| `added_choices` | Adds the numbers of choices when every one goes with every other one | MA.Y6.ALG.5.k2 |
+| `counted_every_row` | Counts every number tried, even the ones that don't work | MA.Y6.ALG.5.k2 |
+| `size_wrong_scale` | Chooses a number that is far too big or far too small for the thing | MA.Y6.M.1.k1 |
+| `units_not_changed` | Works with the numbers as they are, although the units are different | MA.Y6.M.1.k2 |
+| `one_day_only` | Takes one amount away when it happens several times | MA.Y6.M.1.k2 |
+| `one_kind_only` | Works out one kind of thing and leaves out the other | MA.Y6.M.1.k2 |
+| `one_of_each` | Adds one of each and ignores how many there are | MA.Y6.M.1.k2 |
+| `last_change_missed` | Works out the total but doesn't change it to the unit asked for | MA.Y6.M.1.k2 |
+| `bigger_unit_precise` | Thinks a bigger unit gives a more precise measurement | MA.Y6.M.1.k3 |
+| `bigger_step_precise` | Chooses the scale with the bigger steps | MA.Y6.M.1.k3 |
+| `short_number_precise` | Thinks a whole number is the most exact because it looks neat | MA.Y6.M.1.k3 |
+| `past_24` | Keeps counting past 24 instead of starting again at 00 | MA.Y6.M.1.k4 |
+| `wrong_stop_read` | Reads the time for a different stop or the whole journey | MA.Y6.M.1.k4 |
+| `one_part_of_trip` | Counts only the first part of the journey | MA.Y6.M.1.k4 |
+| `ten_times_out` | Moves the digits one place too many or too few | MA.Y6.M.2.k1 |
+| `zero_place_dropped` | Leaves out a zero that holds a decimal place (3 kg 45 g → 3.45 kg) | MA.Y6.M.2.k2 |
+| `used_not_left` | Gives the amount used when the question asks what is left | MA.Y6.M.2.k2 |
+| `answer_in_other_unit` | Gives the right amount in a unit the question didn't ask for | MA.Y6.M.2.k4 |
+| `one_piece_only` | Takes away one piece when there are several | MA.Y6.M.2.k4 |
+| `extra_left_out` | Changes the big units but forgets to add the small ones | MA.Y6.M.2.k5 |
+| `decimal_hour_as_minutes` | Reads the decimal part of an hour as minutes (2.5 hours → 2 hours 5 minutes) | MA.Y6.M.2.k6 |
+| `lots_only` | Finds how many groups there are and stops | MA.Y6.M.3.k1 |
+| `ratio_wrong_way` | Changes the wrong way, so miles come out more than km | MA.Y6.M.3.k1 |
+| `last_step_missed` | Stops before the last step | MA.Y6.M.1.k2 |
+| `area_perimeter_swapped` | Writes the area where the perimeter goes, and the perimeter where the area goes | MA.Y6.M.4.k1 |
+| `hole_forgotten` | Gives the whole area and forgets to take away the hole | MA.Y6.M.4.k1 |
+| `hole_edges_only` | Takes away the sides of the hole instead of its area | MA.Y6.M.4.k1 |
+| `area_fixes_perimeter` | Thinks area and perimeter always change or stay the same together | MA.Y6.M.4.k2 |
+| `perimeter_fixes_area` | Mixes up which of the two amounts is the same | MA.Y6.M.4.k2 |
+| `less_area_less_perimeter` | Thinks a shape with less area must have a shorter edge | MA.Y6.M.4.k2 |
+| `side_count_wrong` | Uses the wrong number of sides for the shape | MA.Y6.M.5.k1 |
+| `side_added` | Adds the number of sides to the length of one side | MA.Y6.M.5.k1 |
+| `one_missing_edge` | Finds one missing edge but forgets the other | MA.Y6.M.5.k1 |
+| `area_squared` | Multiplies the base area by itself before using the height | MA.Y6.M.5.k4 |
+| `height_left_out` | Gives the base area and forgets the height | MA.Y6.M.5.k4 |
+| `slant_as_height` | Multiplies by the slanted side instead of the height straight up | MA.Y6.M.6.k1 |
+| `halved_by_mistake` | Halves the area as if the shape was a triangle | MA.Y6.M.6.k2 |
+| `halved_twice` | Halves the area two times | MA.Y6.M.6.k3 |
+| `quartered` | Thinks the triangle is a quarter of the shape | MA.Y6.M.6.k3 |
+| `halved_again` | Halves the triangle to find the rectangle, instead of doubling it | MA.Y6.M.6.k3 |
+| `same_as_triangle` | Gives the triangle's own area for the rectangle | MA.Y6.M.6.k3 |
+| `longest_side_used` | Uses the longest side instead of the two sides at the right angle | MA.Y6.M.6.k4 |
+| `added_and_halved` | Adds the two sides and halves | MA.Y6.M.6.k4 |
+| `base_too_long` | Measures the base past the end of the triangle to where the height lands | MA.Y6.M.6.k5 |
+| `faces_counted` | Counts the squares on the outside instead of the cubes | MA.Y6.M.7.k1 |
+| `whole_box_given` | Gives how many the full box holds instead of how many more are needed | MA.Y6.M.7.k1 |
+| `divided_by_one` | Divides the volume by just one of the two edges it knows | MA.Y6.M.7.k3 |
+| `one_way_only` | Counts how many fit along one edge but not the other | MA.Y6.M.7.k3 |

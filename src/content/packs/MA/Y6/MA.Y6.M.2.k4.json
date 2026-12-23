@@ -1,0 +1,467 @@
+{
+  "unit": "MA.Y6.M.2.k4",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y6 maths statutory text (OGL): use, read, write and convert between standard units, converting measurements of length, mass, volume and time from a smaller unit of measure to a larger unit, and vice versa, using decimal notation to up to three decimal places",
+    "KP description MA.Y6.M.2.k4"
+  ],
+  "meta": {
+    "title": "Match the units, then add"
+  },
+  "intro": "Today: add and take away measures in mixed units.",
+  "win": "You can mix units and win, {name}!",
+  "parentTip": "how much is 1 kg of apples and 350 g of grapes together?",
+  "episode": {
+    "id": "m2-k4-main",
+    "title": "Make them the same",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "1.8 m + 45 cm"
+          }
+        },
+        "say": "Two banners for {setting}: 1.8 m and 45 cm. How long are they end to end?",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "180 cm + 45 cm = 225 cm"
+          }
+        },
+        "say": "You can't add metres to centimetres. Change 1.8 m to 180 cm. Then add: 225 cm.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "1.8 m + 0.45 m = 2.25 m"
+          }
+        },
+        "say": "Or work in metres. 45 cm is 0.45 m. It's the same length, written another way.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "3 kg − 400 g"
+          }
+        },
+        "say": "3 take away 400 won't go, so 400 − 3 = 397 g! How many grams is it really?",
+        "seconds": 9,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "3 kg − 400 g"
+            },
+            "unit": "g"
+          },
+          "answer": 2600,
+          "diagnose": [
+            {
+              "response": 397,
+              "key": "units_not_changed"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 3000 − 400 = 2600 g.",
+            "units_not_changed": "I didn't match the units! 3 kg is 3000 g. 3000 − 400 = 2600.",
+            "other": "3 kg is 3000 g. 3000 − 400 = 2600 g."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "2.5 litres + 750 ml"
+          }
+        },
+        "say": "Your turn. Give the answer in litres.",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "2.5 litres + 750 ml"
+            },
+            "unit": "litres",
+            "allowDecimal": true
+          },
+          "answer": 3.25,
+          "diagnose": [
+            {
+              "response": 752.5,
+              "key": "units_not_changed"
+            },
+            {
+              "response": 3250,
+              "key": "answer_in_other_unit"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 2.5 + 0.75 = 3.25 litres.",
+            "units_not_changed": "The units don't match. 750 ml is 0.75 litres: 3.25.",
+            "answer_in_other_unit": "That's right in ml. In litres it's 3.25.",
+            "other": "750 ml is 0.75 litres. 2.5 + 0.75 = 3.25."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "m2-k4-reteach",
+    "title": "Bars that match",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "bar_model",
+            "bars": [
+              {
+                "parts": [
+                  {
+                    "value": 1800,
+                    "size": 1800,
+                    "label": "1.8 m"
+                  },
+                  {
+                    "value": 450,
+                    "size": 450,
+                    "label": "45 cm"
+                  }
+                ],
+                "total": 2250
+              }
+            ]
+          }
+        },
+        "say": "Change both to millimetres if you like: 1800 and 450. The total is 2250 mm, or 2.25 m.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "the small one",
+                "the big amount × 100 or × 1000"
+              ],
+              [
+                "the big one",
+                "the small amount ÷ 100 or ÷ 1000"
+              ]
+            ],
+            "header": [
+              "Unit in the answer",
+              "Change"
+            ]
+          }
+        },
+        "say": "Look at the unit the answer needs. Change the other amount to match.",
+        "seconds": 6
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "j": {
+            "int": [
+              0,
+              3
+            ]
+          },
+          "BG": "['m', 'km', 'kg', 'litres']",
+          "SM": "['cm', 'm', 'g', 'ml']",
+          "B": "at(BG, j)",
+          "S": "at(SM, j)",
+          "f": "j == 0 ? 100 : 1000",
+          "op": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "xw": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "xt": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "xh": {
+            "choose": [
+              0,
+              0,
+              5
+            ]
+          },
+          "x": "round(xw + xt / 10 + xh / 100, 2)",
+          "q": {
+            "int": [
+              3,
+              90
+            ]
+          },
+          "s": "j == 0 ? q : q * 10"
+        },
+        "bands": {
+          "1": {
+            "xt": 0,
+            "xh": 0,
+            "op": 0,
+            "q": {
+              "int": [
+                10,
+                90
+              ],
+              "step": 10
+            }
+          },
+          "2": {
+            "xh": 0
+          },
+          "3": {
+            "op": 1,
+            "xh": 5,
+            "xw": {
+              "int": [
+                1,
+                4
+              ]
+            }
+          }
+        },
+        "where": [
+          "op == 0 || x * f > s"
+        ],
+        "rep": "symbols",
+        "prompt": "{x} {B} {op == 0 ? '+' : '−'} {s} {S} = ? {S}",
+        "say": "What is {x} {B} {op == 0 ? 'and' : 'take away'} {s} {S}, in {S}?",
+        "widget": {
+          "type": "number-entry",
+          "unit": "{S}"
+        },
+        "answer": "op == 0 ? round(x * f) + s : round(x * f) - s",
+        "explain": "{x} {B} is {round(x * f)} {S}. {round(x * f)} {op == 0 ? '+' : '−'} {s} = {((answer) >= 1000000 ? str(floor((answer) / 1000000)) + ',' + slice(str(1000 + floor((answer) / 1000) % 1000), 1) + ',' + slice(str(1000 + (answer) % 1000), 1) : ((answer) >= 10000 ? str(floor((answer) / 1000)) + ',' + slice(str(1000 + (answer) % 1000), 1) : str((answer))))} {S}.",
+        "misconceptions": [
+          {
+            "id": "units_not_changed",
+            "when": "response == (op == 0 ? x + s : s - x) && (op == 0 || s > x) && (abs(num(op == 0 ? x + s : s - x) - num(answer)) != 1) && response != answer",
+            "example": "!(op == 0 || s > x) || !(abs(num(op == 0 ? x + s : s - x) - num(answer)) != 1) ? answer : (op == 0 ? x + s : s - x)"
+          },
+          {
+            "id": "wrong_factor",
+            "when": "response == (op == 0 ? round(x * (f == 100 ? 1000 : 100)) + s : round(x * (f == 100 ? 1000 : 100)) - s) && (op == 0 || x * (f == 100 ? 1000 : 100) > s) && (abs(num(op == 0 ? round(x * (f == 100 ? 1000 : 100)) + s : round(x * (f == 100 ? 1000 : 100)) - s) - num(answer)) != 1) && response != answer",
+            "example": "((op == 0 ? round(x * (f == 100 ? 1000 : 100)) + s : round(x * (f == 100 ? 1000 : 100)) - s) == (op == 0 ? x + s : s - x) && (op == 0 || s > x) && (abs(num(op == 0 ? x + s : s - x) - num(answer)) != 1)) || !(op == 0 || x * (f == 100 ? 1000 : 100) > s) || !(abs(num(op == 0 ? round(x * (f == 100 ? 1000 : 100)) + s : round(x * (f == 100 ? 1000 : 100)) - s) - num(answer)) != 1) ? answer : (op == 0 ? round(x * (f == 100 ? 1000 : 100)) + s : round(x * (f == 100 ? 1000 : 100)) - s)"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the big amount has hundredths, and the question takes away"
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "band": 2,
+      "params": {
+        "vars": {
+          "j": {
+            "int": [
+              0,
+              3
+            ]
+          },
+          "BG": "['m', 'km', 'kg', 'litres']",
+          "SM": "['cm', 'm', 'g', 'ml']",
+          "B": "at(BG, j)",
+          "S": "at(SM, j)",
+          "f": "j == 0 ? 100 : 1000",
+          "op": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "xw": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "xt": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "x": "round(xw + xt / 10, 1)",
+          "q": {
+            "int": [
+              3,
+              95
+            ]
+          },
+          "s": "j == 0 ? q : q * 10"
+        },
+        "where": [
+          "x > s / f"
+        ],
+        "rep": "symbols",
+        "prompt": "{x} {B} {op == 0 ? '+' : '−'} {s} {S} = ? {B}",
+        "say": "What is {x} {B} {op == 0 ? 'and' : 'take away'} {s} {S}, in {B}?",
+        "widget": {
+          "type": "number-entry",
+          "unit": "{B}",
+          "allowDecimal": true
+        },
+        "answer": "round(x + (op == 0 ? s : 0 - s) / f, 3)",
+        "explain": "{s} {S} is {round(s / f, 3)} {B}. {x} {op == 0 ? '+' : '−'} {round(s / f, 3)} = {answer} {B}.",
+        "misconceptions": [
+          {
+            "id": "answer_in_other_unit",
+            "when": "response == (round(x * f) + (op == 0 ? s : 0 - s)) && (abs(num(round(x * f) + (op == 0 ? s : 0 - s)) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(round(x * f) + (op == 0 ? s : 0 - s)) - num(answer)) != 1) ? answer : (round(x * f) + (op == 0 ? s : 0 - s))"
+          },
+          {
+            "id": "wrong_factor",
+            "when": "response == (round(x + (op == 0 ? s : 0 - s) / (f == 100 ? 10 : 100), 3)) && (op == 0 || x > s / (f == 100 ? 10 : 100)) && (abs(num(round(x + (op == 0 ? s : 0 - s) / (f == 100 ? 10 : 100), 3)) - num(answer)) != 1) && response != answer",
+            "example": "((round(x + (op == 0 ? s : 0 - s) / (f == 100 ? 10 : 100), 3)) == (round(x * f) + (op == 0 ? s : 0 - s)) && (abs(num(round(x * f) + (op == 0 ? s : 0 - s)) - num(answer)) != 1)) || !(op == 0 || x > s / (f == 100 ? 10 : 100)) || !(abs(num(round(x + (op == 0 ? s : 0 - s) / (f == 100 ? 10 : 100), 3)) - num(answer)) != 1) ? answer : (round(x + (op == 0 ? s : 0 - s) / (f == 100 ? 10 : 100), 3))"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "band": 3,
+      "params": {
+        "vars": {
+          "j": {
+            "int": [
+              0,
+              3
+            ]
+          },
+          "BG": "['m', 'km', 'kg', 'litres']",
+          "SM": "['cm', 'm', 'g', 'ml']",
+          "B": "at(BG, j)",
+          "S": "at(SM, j)",
+          "f": "j == 0 ? 100 : 1000",
+          "xw": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "xt": {
+            "choose": [
+              0,
+              2,
+              4,
+              5,
+              6,
+              8
+            ]
+          },
+          "x": "round(xw + xt / 10, 1)",
+          "n": {
+            "int": [
+              2,
+              6
+            ]
+          },
+          "q": {
+            "int": [
+              12,
+              85
+            ]
+          },
+          "s": "j == 0 ? q : q * 10",
+          "TX": "['A ribbon is ' + x + ' m long. ' + n + ' pieces of ' + s + ' cm are cut off. How many cm are left?', 'A race is ' + x + ' km. Pip has done ' + n + ' laps of ' + s + ' m. How many metres are left?', 'A sack holds ' + x + ' kg. ' + n + ' bags of ' + s + ' g are filled from it. How many grams are left?', 'A tank holds ' + x + ' litres. ' + n + ' jugs of ' + s + ' ml are poured out. How many ml are left?']"
+        },
+        "where": [
+          "x * f > n * s"
+        ],
+        "rep": "text-passage",
+        "prompt": "{at(TX, j)}",
+        "widget": {
+          "type": "number-entry",
+          "unit": "{S}"
+        },
+        "answer": "round(x * f) - n * s",
+        "answerText": "{((answer) >= 1000000 ? str(floor((answer) / 1000000)) + ',' + slice(str(1000 + floor((answer) / 1000) % 1000), 1) + ',' + slice(str(1000 + (answer) % 1000), 1) : ((answer) >= 10000 ? str(floor((answer) / 1000)) + ',' + slice(str(1000 + (answer) % 1000), 1) : str((answer))))} {S}",
+        "explain": "{x} {B} is {round(x * f)} {S}. {n} × {s} = {n * s}. {round(x * f)} − {n * s} = {answer} {S}.",
+        "misconceptions": [
+          {
+            "id": "one_piece_only",
+            "when": "response == (round(x * f) - s) && (abs(num(round(x * f) - s) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(round(x * f) - s) - num(answer)) != 1) ? answer : (round(x * f) - s)"
+          },
+          {
+            "id": "used_not_left",
+            "when": "response == (n * s) && (abs(num(n * s) - num(answer)) != 1) && response != answer",
+            "example": "((n * s) == (round(x * f) - s) && (abs(num(round(x * f) - s) - num(answer)) != 1)) || !(abs(num(n * s) - num(answer)) != 1) ? answer : (n * s)"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "units_not_changed",
+      "description": "Works with the numbers as they are, although the units are different",
+      "reaction": "The units don't match. Change one of them first: {answer}.",
+      "hint": "Are both amounts in the same unit?"
+    },
+    {
+      "id": "answer_in_other_unit",
+      "description": "Gives the right amount in a unit the question didn't ask for",
+      "reaction": "Right amount, wrong unit. It should be {answer}.",
+      "hint": "Which unit does the question ask for?"
+    },
+    {
+      "id": "wrong_factor",
+      "description": "Uses the wrong number to change units (3 m → 3000 cm)",
+      "reaction": "Check how many small units make one big unit. It is {answer}.",
+      "hint": "How many of the small units make one big unit?"
+    },
+    {
+      "id": "one_piece_only",
+      "description": "Takes away one piece when there are several",
+      "reaction": "There is more than one: {answer}.",
+      "hint": "How many are taken off?"
+    },
+    {
+      "id": "used_not_left",
+      "description": "Gives the amount used when the question asks what is left",
+      "reaction": "That's what is used. What's left is {answer}.",
+      "hint": "Does it ask what is used, or what is left?"
+    }
+  ]
+}
