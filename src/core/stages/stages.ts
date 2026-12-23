@@ -5,15 +5,16 @@ import { line } from "../buddy/lines";
 import { askItem } from "./ask";
 import type { Stage, StageContext } from "./types";
 
-const vars = (ctx: StageContext) => ({ name: ctx.child.name, unitTitle: ctx.unit.title.toLowerCase() });
+const vars = (ctx: StageContext) => ({ name: ctx.child.name, title: ctx.unit.title, unitTitle: ctx.unit.title.toLowerCase() });
 /**
  * Difficulty bands by stage (template `bands` overrides; item specs with a fixed `band` keep it):
- * check probes at band 2, practise climbs 1 → 2, the quiz mixes 2 and 3.
- * The mixed review has its own (REVIEW_BAND in session/mixed-review.ts).
+ * check probes at band 2, practise climbs 1 → 2, extra practice climbs 1 → 2 → 3, the quiz mixes 2 and 3.
+ * The mixed review and the topic check have their own (session/mixed-review.ts and session/topic-check.ts).
  */
-export const BAND_PLAN: Record<"check" | "practise" | "quiz", (i: number, n: number) => number> = {
+export const BAND_PLAN: Record<"check" | "practise" | "practise_more" | "quiz", (i: number, n: number) => number> = {
   check: () => 2,
   practise: (i, n) => (i < n / 2 ? 1 : 2),
+  practise_more: (i, n) => 1 + Math.floor((i * 3) / n),
   quiz: (i) => (i % 2 ? 3 : 2),
 };
 const pick = (ctx: StageContext, n: number, stage: keyof typeof BAND_PLAN) =>
@@ -64,11 +65,11 @@ export const teach: Stage = {
   },
 };
 
-export const practise: Stage = {
+const practice = (plan: "practise" | "practise_more", questions: number): Stage => ({
   name: "practise",
   *run(ctx) {
-    yield { kind: "say", mood: "happy", line: line(ctx.lines, "practise_intro", ctx.rng, vars(ctx)) };
-    const items = pick(ctx, 4, "practise");
+    yield { kind: "say", mood: "happy", line: line(ctx.lines, `${plan}_intro`, ctx.rng, vars(ctx)) };
+    const items = pick(ctx, questions, plan);
     let correct = 0;
     for (const [i, item] of items.entries()) {
       if (yield* askItem(ctx, item, { stage: "practise", attempts: 2, progress: [i + 1, items.length], revealOnMiss: true }))
@@ -77,7 +78,12 @@ export const practise: Stage = {
     ctx.log({ type: "stage_result", unit: ctx.unit.id, stage: "practise", outcome: "done", correct, total: items.length });
     return "done";
   },
-};
+});
+
+/** Practice straight after the teaching. */
+export const practise = practice("practise", 4);
+/** Practice on its own, for a lesson already learnt: longer, and it ends with the hardest questions. */
+export const practiseMore = practice("practise_more", 8);
 
 /** Unaided, fresh items, mixed representations. Pass = enough right AND across enough representations. */
 export const quiz: Stage = {
@@ -113,4 +119,4 @@ export const reflect: Stage = {
   },
 };
 
-export const STAGES = { check, teach, practise, quiz, reflect } satisfies Record<string, Stage>;
+export const STAGES = { check, teach, practise, practise_more: practiseMore, quiz, reflect } satisfies Record<string, Stage>;

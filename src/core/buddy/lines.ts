@@ -29,7 +29,12 @@ export type LineKey =
   | "placement_intro"
   | "placement_done"
   | "placement_skipped"
-  | "again_done";
+  | "again_done"
+  | "practise_more_intro"
+  | "topic_intro"
+  | "topic_all"
+  | "topic_most"
+  | "topic_some";
 
 export type LineBank = Record<LineKey, string[]>;
 
@@ -65,7 +70,12 @@ export const LINES: LineBank = {
   placement_intro: ["First, a quick warm-up so I know where to start, {name}. Just have a go — it's fine to get some wrong!"],
   placement_done: ["Thanks, {name}! Now I know what to teach you."],
   placement_skipped: ["No problem, {name}! Let's start learning."],
-  again_done: ["Good practising, {name}! That keeps {unitTitle} fresh in your brain."],
+  again_done: ["Good practising, {name}! That keeps it fresh in your brain."],
+  practise_more_intro: ["Let's practise “{title}”. I'll help if you get stuck."],
+  topic_intro: ["Topic check! Here are {count} questions from “{topic}”, all mixed up. No hints this time. Show me what you know, {name}!"],
+  topic_all: ["Every single one right! Brilliant, {name}!"],
+  topic_most: ["Well done, {name}! You remembered lots of it."],
+  topic_some: ["Thanks for having a go, {name}! Now I know what we can practise."],
   all_done: ["You've learnt everything I have so far, {name}! More is coming soon."],
 };
 

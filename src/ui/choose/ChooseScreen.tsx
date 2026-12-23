@@ -1,12 +1,15 @@
 // The child picks what to learn: a subject, then a topic from their year (or times tables), then a lesson in it.
+// A lesson already learnt can be practised without the teaching, and a topic with enough of those has a check.
 import { Button } from "@ui-sdk/react/button";
+import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogTitle } from "@ui-sdk/react/dialog";
 import { useState } from "react";
 import { computeMastery, isSecureOrBetter, type Mastery } from "../../core/learner/mastery";
-import { SUBJECT_ICONS, type Topic, topicsFor } from "../../core/planner/topics";
+import { latestChecks, SUBJECT_ICONS, type Topic, type TopicCheck, topicsFor } from "../../core/planner/topics";
 import { SUBJECTS } from "../../core/curriculum/ids";
-import type { UnitId } from "../../core/curriculum/types";
+import type { Unit, UnitId } from "../../core/curriculum/types";
 import { computeFacts, factReport } from "../../core/tables/memory";
 import { BuddySays } from "../SpeechBubble";
+import type { Activity } from "../session-deps";
 import { type Profile, scopeFor, services, subjectsFor } from "../services";
 
 interface ChooseProps {
@@ -16,7 +19,7 @@ interface ChooseProps {
   /** The subject ("EN") or topic ("EN.WR") that is open, kept by the app so that a child comes back to it after a lesson. */
   place: string | null;
   onPlace: (id: string | null) => void;
-  onLesson: (unit: UnitId) => void;
+  onStart: (activity: Activity) => void;
   onTables: () => void;
   onExit: () => void;
 }
@@ -27,13 +30,16 @@ export function ChooseScreen({ profile, ready, ...rest }: ChooseProps) {
   return <Loaded profile={profile} {...rest} />;
 }
 
-function Loaded({ profile, onLesson, ...rest }: Omit<ChooseProps, "ready">) {
+function Loaded({ profile, onStart, ...rest }: Omit<ChooseProps, "ready">) {
   const [mastery] = useState(() => computeMastery(services.log.all(), services.curriculum));
   const [topics] = useState(() =>
     topicsFor(services.curriculum, mastery, scopeFor(profile), (u) => services.packs[u] !== undefined, services.clock.now()),
   );
   const open = topics.find((t) => t.id === rest.place);
-  if (open) return <Lessons key={open.id} topic={open} mastery={mastery} onLesson={onLesson} onBack={() => rest.onPlace(open.subject)} />;
+  if (open) {
+    const lastCheck = latestChecks(services.log.all()).find((c) => c.topic === open.id && c.year === scopeFor(profile).year);
+    return <Lessons key={open.id} topic={open} mastery={mastery} lastCheck={lastCheck} onStart={onStart} onBack={() => rest.onPlace(open.subject)} />;
+  }
   // A subject with nothing for this year yet isn't offered. Maths always has times tables.
   const enabled = subjectsFor(profile);
   const subjects = enabled.filter((s) => s === "MA" || topics.some((t) => t.subject === s));
@@ -105,12 +111,20 @@ function Card({ title, icon, progress, onPick }: CardProps) {
 interface LessonsProps {
   topic: Topic;
   mastery: Map<UnitId, Mastery>;
-  onLesson: (unit: UnitId) => void;
+  lastCheck?: TopicCheck;
+  onStart: (activity: Activity) => void;
   onBack: () => void;
 }
 
-function Lessons({ topic, mastery, onLesson, onBack }: LessonsProps) {
-  const { next } = topic;
+function Lessons({ topic, mastery, lastCheck, onStart, onBack }: LessonsProps) {
+  const { next, lessonsToCheck } = topic;
+  const [again, setAgain] = useState<Unit | null>(null);
+  const [asking, setAsking] = useState(false); // apart from `again`, so the title stays while the dialog fades out
+  const pick = (u: Unit) => {
+    if (!isSecureOrBetter(mastery.get(u.id))) return onStart({ kind: "lesson", unit: u.id });
+    setAgain(u);
+    setAsking(true);
+  };
   return (
     <div className="ch-page">
       <Button className="btn-exit" aria-label="back" onClick={onBack}>
@@ -118,17 +132,35 @@ function Lessons({ topic, mastery, onLesson, onBack }: LessonsProps) {
       </Button>
       <h1>{topic.title}</h1>
       <BuddySays line={next ? `Shall we do “${next.title}”? Or choose another one!` : "You've learnt all of these! Choose one to do again."} size={110} />
-      {next && (
-        <Button className="btn btn-go btn-big" onClick={() => onLesson(next.id)}>
-          Start ▶
-        </Button>
+      <div className="ch-actions">
+        {next && (
+          <Button className="btn btn-go btn-big" onClick={() => onStart({ kind: "lesson", unit: next.id })}>
+            Start ▶
+          </Button>
+        )}
+        {lessonsToCheck === 0 && (
+          <Button className={next ? "btn btn-soft" : "btn btn-go btn-big"} onClick={() => onStart({ kind: "topic_check", topic })}>
+            Topic check
+          </Button>
+        )}
+      </div>
+      {lastCheck && lessonsToCheck === 0 && (
+        <p className="ch-note">
+          Last topic check: {lastCheck.correct} out of {lastCheck.total}
+        </p>
+      )}
+      {!!lessonsToCheck && (
+        <p className="ch-note">
+          Learn {lessonsToCheck} {topic.learnt ? "more " : ""}
+          {lessonsToCheck === 1 ? "lesson" : "lessons"} to open the topic check.
+        </p>
       )}
       <ul className="ch-lessons">
         {topic.units.map((u) => {
           const badge = badgeFor(mastery.get(u.id));
           return (
             <li key={u.id}>
-              <Button className="ch-lesson" data-next={u === next || undefined} onClick={() => onLesson(u.id)}>
+              <Button className="ch-lesson" data-next={u === next || undefined} onClick={() => pick(u)}>
                 <span>{u.title}</span>
                 {badge && (
                   <span className="ch-badge" role="img" aria-label={badge.label}>
@@ -140,6 +172,25 @@ function Lessons({ topic, mastery, onLesson, onBack }: LessonsProps) {
           );
         })}
       </ul>
+      <Dialog open={asking} onOpenChange={setAsking}>
+        <DialogBackdrop className="kid-backdrop" />
+        <DialogContent className="kid-dialog">
+          {again && (
+            <>
+              <DialogTitle>{again.title}</DialogTitle>
+              <div className="ch-again">
+                <Button className="btn btn-go" onClick={() => onStart({ kind: "practice", unit: again.id })}>
+                  Just practise ▶
+                </Button>
+                <Button className="btn btn-soft" onClick={() => onStart({ kind: "lesson", unit: again.id })}>
+                  Watch the lesson again
+                </Button>
+                <DialogClose className="btn btn-soft">Not now</DialogClose>
+              </div>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

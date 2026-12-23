@@ -11,8 +11,7 @@ import {
 import { Button } from "@ui-sdk/react/button";
 import { useEffect, useRef, useState } from "react";
 import type { Answer } from "../core/content/types";
-import type { UnitId } from "../core/curriculum/types";
-import { runSession, type SessionSummary } from "../core/session/session";
+import type { SessionEnd } from "../core/session/session";
 import type { Step, StepResponse } from "../core/stages/types";
 import { THEMES } from "../content/themes";
 import { letterClass, levelForUnit, Widget } from "../widgets/Widget";
@@ -22,7 +21,7 @@ import { BuddySays } from "./SpeechBubble";
 import { StepDots } from "./StepDots";
 import { UI_CHECKS } from "./checks";
 import type { Profile } from "./services";
-import { sessionDeps } from "./session-deps";
+import { type Activity, startSession } from "./session-deps";
 import { stopSpeaking } from "./speech";
 
 const STAGE_LABEL: Record<string, string> = {
@@ -31,6 +30,7 @@ const STAGE_LABEL: Record<string, string> = {
   practise: "Practice",
   quiz: "Show me!",
   revisit: "Remember?",
+  topic: "Topic check",
 };
 
 const FACES = [
@@ -41,13 +41,14 @@ const FACES = [
 
 interface SessionProps {
   profile: Profile;
-  /** The lesson the child picked. Without it, Pip picks. */
-  chosen?: UnitId;
-  onExit: (s?: SessionSummary) => void;
+  /** What the child chose to do. Without it, Pip picks. */
+  activity?: Activity;
+  /** Called without an end when the child stops part-way. */
+  onExit: (end?: SessionEnd) => void;
 }
 
-export function SessionScreen({ profile, chosen, onExit }: SessionProps) {
-  const gen = useRef<Generator<Step, SessionSummary, StepResponse> | null>(null);
+export function SessionScreen({ profile, activity, onExit }: SessionProps) {
+  const gen = useRef<Generator<Step, SessionEnd, StepResponse> | null>(null);
   const [step, setStep] = useState<Step | null>(null);
   const [n, setN] = useState(0); // forces remount of step UI
   const shownAt = useRef(Date.now());
@@ -65,7 +66,7 @@ export function SessionScreen({ profile, chosen, onExit }: SessionProps) {
   };
 
   useEffect(() => {
-    gen.current = runSession(sessionDeps(profile, chosen));
+    gen.current = startSession(profile, activity);
     advance({ type: "continue" });
     return () => {
       stopSpeaking();
@@ -167,6 +168,33 @@ export function SessionScreen({ profile, chosen, onExit }: SessionProps) {
           <BuddySays line={step.line} mood="wow" size={220} />
           <Button className="btn btn-go btn-big" onClick={cont}>
             Yay! ▶
+          </Button>
+        </div>
+      )}
+
+      {step.kind === "results" && (
+        <div className="screen-center results" key={n}>
+          <BuddySays line={step.line} mood={step.mood} size={160} />
+          <p className="results-score">
+            <strong>{step.correct}</strong> out of {step.total}
+          </p>
+          {step.revisit.length > 0 && (
+            <section>
+              <h2>Good ones to practise</h2>
+              <ul className="ch-lessons">
+                {step.revisit.map((r) => (
+                  <li key={r.unit}>
+                    <Button className="ch-lesson" onClick={() => advance({ type: "practise", unit: r.unit })}>
+                      <span>{r.title}</span>
+                      <span aria-hidden>▶</span>
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+          <Button className="btn btn-go btn-big" onClick={cont}>
+            Done
           </Button>
         </div>
       )}

@@ -186,8 +186,18 @@ A subject is a two-letter code: `MA`, `EN`, `SC` or `CO`. To add one, put its na
 A chosen lesson (`SessionDeps.chosen`) differs from one Pip picks:
 - There is no quick check first. It is still offered the next time Pip picks.
 - Any lesson can be chosen, ready or not, and it is always taught. A poor warm-up doesn't send the child back to an earlier lesson.
-- A lesson already learnt is taught and practised again without a quiz (the `again` flow), so its mastery and re-check date don't change.
-- Re-checks that are due still come first, at most two.
+- A lesson already learnt opens a choice. **Watch the lesson again** teaches and practises it without a quiz (the `again` flow). **Just practise** asks eight questions, easy to hard, with hints and no teaching (the `practise` flow, `src/core/session/practice.ts`). Neither changes its mastery or re-check date.
+- Re-checks that are due still come first, except before Just practise.
+
+### Topic checks
+
+A topic's **Topic check** (`src/core/session/topic-check.ts`) opens once four of its lessons are learnt, or all of them in a smaller topic. A topic with one lesson has no check.
+
+- It asks up to ten questions, one try each, only on lessons the child has learnt. Lessons take turns, and the ones no check has asked about for longest go first, so a few checks cover a big topic.
+- The first question on a lesson is middle difficulty. If there are fewer than ten lessons, more questions on the same ones are the hardest.
+- It ends with a score and up to three lessons to practise. Grown-ups → Progress shows the latest check of each topic, with every lesson missed.
+- A wrong answer doesn't undo a lesson. It brings the lesson's next re-check forward to 2 days away, and the mixed review decides whether it was forgotten.
+- Scores stay on the device: they aren't in the list of what Pip shares (see "Analytics").
 
 ## Times tables
 

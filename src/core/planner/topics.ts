@@ -1,5 +1,7 @@
 // What a child can choose from: the taught units of their year, grouped by curriculum strand into topics.
+// Each topic also has a check, which opens once enough of its lessons are learnt (session/topic-check.ts runs it).
 import type { Curriculum, Unit, UnitId } from "../curriculum/types";
+import type { TutorEvent } from "../events/types";
 import { isSecureOrBetter, type Mastery } from "../learner/mastery";
 import { eligible } from "./planner";
 import { yearUnits, type LearnerScope } from "./scope";
@@ -61,6 +63,20 @@ export interface Topic {
   learnt: number;
   /** What Pip would teach next in this topic. Missing once everything in it is learnt. */
   next?: Unit;
+  /** How many more lessons to learn before the topic check opens: 0 = open. Missing for a topic too small to have one. */
+  lessonsToCheck?: number;
+}
+
+/** A topic check opens after this many lessons, or all of them in a smaller topic. */
+const CHECK_OPENS_AT = 4;
+
+export type TopicCheck = Extract<TutorEvent, { type: "topic_checked" }>;
+
+/** The latest check of each topic, newest first. A topic starts afresh in a new school year. */
+export function latestChecks(events: TutorEvent[]): TopicCheck[] {
+  const latest = new Map<string, TopicCheck>();
+  for (const e of events) if (e.type === "topic_checked") latest.set(`${e.year} ${e.topic}`, e);
+  return [...latest.values()].sort((a, b) => b.at - a.at);
 }
 
 export function topicsFor(
@@ -78,13 +94,15 @@ export function topicsFor(
   const ready = new Set(eligible(c, mastery, now, { teachable, scope }).learn.map((l) => l.unit));
   return [...byStrand].map(([id, units]) => {
     const todo = units.filter((u) => !isSecureOrBetter(mastery.get(u.id)));
+    const learnt = units.length - todo.length;
     return {
       id,
       ...(TOPIC_LABELS[id] ?? { title: units[0].strand, icon: "⭐" }),
       subject: units[0].subject,
       units,
-      learnt: units.length - todo.length,
+      learnt,
       next: todo.find((u) => ready.has(u.id)) ?? todo[0],
+      lessonsToCheck: units.length > 1 ? Math.max(0, Math.min(CHECK_OPENS_AT, units.length) - learnt) : undefined,
     };
   });
 }

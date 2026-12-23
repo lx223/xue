@@ -192,7 +192,7 @@ Items are `{ "generator": "template", "band"?: n, "params": {…} }` — exactly
 
 ### Difficulty bands
 
-The item's band is the spec's `band` if it has one; otherwise the **stage** sets it (round 3): the check probes at band 2, practice climbs 1 → 2 (first half band 1), the quiz alternates 2 and 3, and the mixed review (spaced re-checks) asks band 2. The checker generates **every band (1–3)** for specs without a fixed band, so a template must work in all three.
+The item's band is the spec's `band` if it has one; otherwise the **stage** sets it (round 3): the check probes at band 2, practice climbs 1 → 2 (first half band 1), the quiz alternates 2 and 3, and the mixed review (spaced re-checks) asks band 2. "Just practise" climbs 1 → 2 → 3, and a topic check asks 2, then 3 if it returns to the same lesson. The checker generates **every band (1–3)** for specs without a fixed band, so a template must work in all three.
 
 | Band | Meaning | Typical change |
 |---|---|---|
