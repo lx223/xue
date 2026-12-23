@@ -131,3 +131,32 @@ Ids for science packs. The rules and format are in `misconceptions.md`. An id is
 | `gap_still_works` | Thinks a circuit works with a gap, or with one wire |
 | `open_switch_on` | Thinks an open switch means on (like an open door or tap) |
 | `conductor_wrong` | Thinks only shiny things, or no plastics or all hard things, conduct |
+
+## Y5
+
+| id | meaning |
+|---|---|
+| `repeat_not_needed` | Thinks one reading is enough, or that repeats must always match exactly |
+| `correlation_is_cause` | Thinks that two things changing together means one causes the other |
+| `conclusion_beyond_data` | Claims more than the results show |
+| `evidence_any_fact` | Thinks any true fact is evidence for an idea |
+| `puberty_same_time` | Thinks everyone goes through puberty at the same age and speed |
+| `all_have_pupa` | Thinks every insect, or every animal, changes through a pupa |
+| `pollination_is_fertilisation` | Mixes up pollination, fertilisation and seed dispersal |
+| `stamen_carpel_swap` | Swaps the male and female parts of a flower |
+| `asexual_needs_two` | Thinks a new plant always needs a seed or two parents |
+| `cold_material` | Thinks metal is naturally colder, or that wool makes heat |
+| `dissolving_vanishes` | Thinks a dissolved solid has disappeared |
+| `filter_gets_salt` | Thinks filtering removes dissolved solids |
+| `state_change_is_new` | Thinks melting, freezing or dissolving makes a new material |
+| `burning_vanishes` | Thinks burning just makes things disappear, or is the same as melting |
+| `heavy_falls_faster` | Thinks heavier things always fall faster |
+| `force_with_motion` | Thinks a moving object must have a force pushing it forwards all the time |
+| `friction_always_bad` | Thinks friction is always unhelpful, or found only on rough things |
+| `gears_same_way` | Thinks gears that touch turn the same way, or that a small gear turns more slowly |
+| `lever_near_push` | Thinks it takes less effort when the pivot is near the push |
+| `sun_orbits_earth` | Thinks the Sun goes round the Earth |
+| `day_night_orbit` | Thinks day and night happen because the Sun moves, or because the Earth goes round it |
+| `moon_shadow_phases` | Thinks the Moon changes shape, or that the Earth's shadow makes the phases |
+| `orbit_times_swap` | Mixes up a day, a month and a year in space |
+| `earth_is_flat` | Thinks the Earth or Moon is flat like a plate |
