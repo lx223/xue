@@ -20,6 +20,8 @@ import { SUBJECTS, YEARS } from "../core/curriculum/ids";
 import { SharingSwitch } from "./Sharing";
 import { Buddy } from "./Buddy";
 import { DEFAULT_YEAR } from "../core/planner/scope";
+import { VoicePicker } from "./voice/VoicePicker";
+import { DEFAULT_VOICE } from "./voice/voices";
 
 export const yearLabel = (y: string) => (y === "R" ? "Reception" : `Year ${y.slice(1)}`);
 
@@ -58,6 +60,7 @@ export function ProfileForm({
   const [goal, setGoal] = useState<number | null>(initial?.reward?.goal ?? 3);
   const [text, setText] = useState(initial?.reward?.text ?? "a trip to the park");
   const [sharing, setSharing] = useState(true);
+  const [voice, setVoice] = useState(initial?.voice ?? DEFAULT_VOICE);
 
   return (
     <form
@@ -71,6 +74,7 @@ export function ProfileForm({
           year,
           subjects: subjects.length < Object.keys(SUBJECTS).length ? subjects : undefined,
           theme,
+          voice,
           reward: rewardOn ? { goal: goal ?? 3, text: text.trim() || "a treat" } : undefined,
           ...(askSharing ? { sharing } : {}),
         });
@@ -124,6 +128,8 @@ export function ProfileForm({
           ))}
         </RadioGroup>
       </Field>
+
+      {__NATURAL_VOICE__ && <VoicePicker value={voice} onChange={setVoice} />}
 
       <FieldSet className="gu-fieldset">
         <FieldLegend>Reward</FieldLegend>
