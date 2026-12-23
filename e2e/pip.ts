@@ -37,10 +37,16 @@ export const test = base.extend<{ page: Page }>({
   page: async ({ page }, runTest) => {
     const problems: string[] = [];
     page.on("pageerror", (e) => problems.push(`page error: ${e.message}`));
-    // Safari's own note that it took 3D away, as it does on test machines without a graphics chip. The app copes by
-    // drawing Pip flat, and dress-up.spec.ts tests that.
-    const lost3D = "WebGL: context lost.";
-    page.on("console", (m) => m.type() === "error" && m.text() !== lost3D && problems.push(`console error: ${m.text()}`));
+    page.on("console", (m) => {
+      const { url } = m.location();
+      const expected =
+        // Safari's own note that it took 3D away, as it does on test machines without a graphics chip. The app copes by
+        // drawing Pip flat, and dress-up.spec.ts tests that.
+        m.text() === "WebGL: context lost." ||
+        // Offline, Safari asks for the manifest again. Only installing needs it. (Missing online, it would be a 404, below.)
+        url.endsWith("/manifest.webmanifest");
+      if (m.type() === "error" && !expected) problems.push(`console error: ${m.text()} ${url}`);
+    });
     page.on("response", (r) => r.status() >= 400 && problems.push(`${r.status()} ${r.url()}`));
     requests.set(page, []);
     await page.route("**/posthog/**", (route) => {
