@@ -69,6 +69,7 @@ src/widgets           registry.ts + kinds/<interaction>.tsx: one widget per SPEC
 src/pip3d             Pip in 3D: body.ts (the character and moods), decorations.ts (one shape per decoration),
                       stage.ts (draws Pip into any canvas on the page)
 src/analytics         what may be shared with us, and the switch for it (see "Analytics")
+src/core/time         learning time by day and subject, and the daily limit; counted in the browser by src/ui/time
 src/ui                screens: home, choose (topics and lessons), dress (dressing Pip up), session, episode player, grown-ups, setup
 ```
 
@@ -228,6 +229,15 @@ A topic's **Topic check** (`src/core/session/topic-check.ts`) opens once four of
 - **To go to 12 × 12,** raise `MAX_FACTOR` in `src/core/tables/facts.ts`, add the new tables to `LEARN_ORDER`, `TRICKS` and `hintText`, and allow 3-digit answers in `src/ui/tables/TableRound.tsx`.
 
 To change the flow, edit `src/core/session/flows.ts`.
+
+## Learning time
+
+Grown-ups → Progress shows how long the child has learnt each day, by subject. In Settings a grown-up can set a daily limit.
+
+- **What counts.** Lessons, practice, checks and times tables rounds, while they are on screen. Menus and dressing up Pip don't count. Two minutes after the last sign of the child, counting stops until the next one (`IDLE_MS` in `src/core/time/learning-time.ts`). A sign is a tap, a key, a mouse move or the next part of a lesson.
+- **A new module** calls `useLearningTime(area)` in the component that teaches or plays, and adds its area to `AREAS`. It calls `stillLearning()` when it can tell the child is there without a touch, for example when it hears a note. Before it starts something and when something ends, it checks `isTimeUp(profile)` and goes to the home screen if so.
+- **When the time is up,** the child finishes what they are on. Then the home screen says so and offers no more lessons until the next day. A grown-up can allow 15 more minutes in Progress.
+- Times are in `tutor.time.v1` on the device, apart from the event log, which would otherwise grow with every few seconds. They aren't in the list of what Pip shares (see "Analytics").
 
 ## Checks and deploys
 

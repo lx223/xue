@@ -6,6 +6,7 @@ import { App } from "./ui/App";
 import "./widgets/widgets.css"; // imported here, not only by the lazy widgets, so the cascade order below stays fixed
 import "./ui/styles.css";
 import "./ui/grownups.css";
+import "./ui/time/time.css";
 import "./ui/touch.css"; // phone and tablet rules override the rest
 import "./ui/choose/choose.css";
 import "./ui/dress/dress.css";

@@ -47,7 +47,6 @@ export interface ParentReport {
   topicChecks: TopicCheckReport[]; // newest first
   hardSpots: HardSpot[];
   sessionsThisWeek: number;
-  minutesThisWeek: number;
   learntCount: number;
   weeklyNote: string;
 }
@@ -103,26 +102,12 @@ export function parentReport(
   }
   hardSpots.sort((a, b) => b.count - a.count);
 
-  // Sessions and time in the last 7 days.
   const weekAgo = now - 7 * DAY;
-  let sessionsThisWeek = 0;
-  let ms = 0;
-  let open: number | undefined;
-  for (const e of [...events].sort((a, b) => a.at - b.at)) {
-    if (e.at < weekAgo) continue;
-    if (e.type === "session_started") {
-      sessionsThisWeek++;
-      open = e.at;
-    }
-    if (e.type === "session_ended" && open !== undefined) {
-      ms += e.at - open;
-      open = undefined;
-    }
-  }
+  const sessionsThisWeek = events.filter((e) => e.type === "session_started" && e.at >= weekAgo).length;
 
   const learntCount = units.filter((u) => u.state === "secure" || u.state === "learnt").length;
   const weeklyNote = buildNote(childName, units, hardSpots, sessionsThisWeek, weekAgo, packs);
-  return { units, topicChecks, hardSpots, sessionsThisWeek, minutesThisWeek: Math.round(ms / 60000), learntCount, weeklyNote };
+  return { units, topicChecks, hardSpots, sessionsThisWeek, learntCount, weeklyNote };
 }
 
 function buildNote(

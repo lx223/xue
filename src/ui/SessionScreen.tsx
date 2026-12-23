@@ -20,9 +20,10 @@ import { EpisodePlayer } from "./EpisodePlayer";
 import { BuddySays } from "./SpeechBubble";
 import { StepDots } from "./StepDots";
 import { UI_CHECKS } from "./checks";
-import type { Profile } from "./services";
+import { type Profile, subjectsFor } from "./services";
 import { type Activity, startSession } from "./session-deps";
 import { stopSpeaking } from "./speech";
+import { useLearningTime } from "./time/learning-time";
 
 const STAGE_LABEL: Record<string, string> = {
   placement: "Warm-up",
@@ -52,6 +53,12 @@ export function SessionScreen({ profile, activity, onExit }: SessionProps) {
   const [step, setStep] = useState<Step | null>(null);
   const [n, setN] = useState(0); // forces remount of step UI
   const shownAt = useRef(Date.now());
+
+  // Pip's words between questions count towards the subject before them.
+  const subject = useRef(subjectsFor(profile)[0]);
+  const unit = step?.kind === "item" ? step.item.unit : step?.kind === "episode" ? step.unit.id : undefined;
+  if (unit) subject.current = unit.split(".")[0];
+  useLearningTime(subject.current);
 
   const advance = (r: StepResponse) => {
     const res = gen.current!.next(r);

@@ -31,6 +31,8 @@ import { setLook } from "./pip-look";
 import { type Profile, services, subjectsFor } from "./services";
 import { SharingNotice, SharingSwitch } from "./Sharing";
 import { TablesReport } from "./tables/TablesReport";
+import { clearTimes } from "./time/learning-time";
+import { LearningTimeCard, LimitCard } from "./time/LearningTimeCard";
 
 const STATE: Record<MasteryState, { label: string; tone: string }> = {
   unknown: { label: "Not started", tone: "muted" },
@@ -81,12 +83,10 @@ export function ParentPage({ profile, onProfile, onClose }: { profile: Profile; 
 
         <TabsPanel value="progress">
           {!profile.year && <AskYear profile={profile} onProfile={onProfile} />}
+          <LearningTimeCard profile={profile} onSetLimit={() => setTab("settings")} />
           <section className="gu-card">
             <h2>This week</h2>
             <p className="gu-note">{report.weeklyNote}</p>
-            <p className="gu-fine">
-              {report.sessionsThisWeek} session{report.sessionsThisWeek === 1 ? "" : "s"} · {report.minutesThisWeek} min
-            </p>
             {profile.reward && (
               <Meter value={Math.min(report.learntCount, profile.reward.goal)} max={profile.reward.goal} className="gu-meter">
                 <div className="gu-meter-head">
@@ -149,6 +149,8 @@ export function ParentPage({ profile, onProfile, onClose }: { profile: Profile; 
             />
           </section>
 
+          <LimitCard profile={profile} onProfile={onProfile} />
+
           {CAN_SHARE && (
             <section className="gu-card">
               <h2>Sharing</h2>
@@ -177,7 +179,7 @@ export function ParentPage({ profile, onProfile, onClose }: { profile: Profile; 
                 <AlertDialogContent className="gu-dialog">
                   <AlertDialogTitle>Delete all of {profile.name}'s progress?</AlertDialogTitle>
                   <AlertDialogDescription>
-                    Everything Pip knows about what {profile.name} has learnt on this device will be deleted. This can't be undone.
+                    Everything Pip knows about what {profile.name} has learnt on this device, and for how long, will be deleted. This can't be undone.
                   </AlertDialogDescription>
                   <div className="gu-row gu-dialog-actions">
                     <AlertDialogClose className="gu-button">Cancel</AlertDialogClose>
@@ -186,6 +188,7 @@ export function ParentPage({ profile, onProfile, onClose }: { profile: Profile; 
                       className="gu-button gu-danger-solid"
                       onClick={() => {
                         services.log.clear();
+                        clearTimes();
                         services.clock.offset = 0;
                         setLook(PLAIN);
                         bump();

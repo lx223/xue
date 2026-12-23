@@ -15,6 +15,7 @@ import { sessionSeed } from "../checks";
 import { canDressUp } from "../pip-look";
 import { type Profile, services } from "../services";
 import { stopSpeaking } from "../speech";
+import { useLearningTime } from "../time/learning-time";
 import { ArrayPicture } from "./ArrayPicture";
 
 const MAX_DIGITS = 2;
@@ -39,6 +40,7 @@ export function TableRound({ plan, profile, onDress, onExit, onAgain }: RoundPro
   const [{ gen, first }] = useState(() => newRound(plan, profile));
   const [{ step, n }, setShown] = useState({ step: first, n: 0 });
   useEffect(() => stopSpeaking, []);
+  useLearningTime("MA");
 
   const send = (reply: TableReply) => {
     const res = gen.next(reply);
