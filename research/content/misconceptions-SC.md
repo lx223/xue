@@ -179,6 +179,11 @@ Ids for science packs. The rules and format are in `misconceptions.md`. An id is
 | `moon_shadow_phases` | Thinks the Moon changes shape, or that the Earth's shadow makes the phases |
 | `orbit_times_swap` | Mixes up a day, a month and a year in space |
 | `earth_is_flat` | Thinks the Earth or Moon is flat like a plate |
+| `brighter_is_bigger` | Thinks the star that looks brightest must be the biggest or the hottest |
+| `stars_move_daily` | Thinks star patterns change because the stars fly about |
+| `energy_used_up` | Thinks energy disappears when it's used |
+| `fossil_fuel_forever` | Thinks fossil fuels will never run out, or are made quickly |
+| `decomposers_not_needed` | Thinks decomposers don't matter in a food web |
 
 ## Y6
 
@@ -204,3 +209,8 @@ Ids for science packs. The rules and format are in `misconceptions.md`. An id is
 | `near_cell_brighter` | Thinks the first bulb gets more, or that electricity gets used up as it goes round |
 | `more_bulbs_brighter` | Thinks more bulbs in a loop makes them brighter, or more cells makes them dimmer |
 | `symbol_mixup` | Mixes up circuit symbols |
+| `eclipse_every_month` | Thinks there should be an eclipse at every new or full moon |
+| `eclipse_mixup` | Mixes up solar and lunar eclipses |
+| `longer_year_bigger` | Thinks a planet's size sets the length of its year |
+| `reactant_product_swap` | Mixes up reactants and products |
+| `brain_does_all` | Thinks each part acts alone, without the brain and nerves |
