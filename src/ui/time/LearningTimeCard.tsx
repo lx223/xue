@@ -62,11 +62,19 @@ function TimeChart({ days }: { days: Day[] }) {
   const sum = days.reduce((ms, d) => ms + d.total, 0);
   const about = (d: Day) => `${dayName(d, "long")}: ${inWords(d.total)}${d.total ? ` (${split([d])})` : ""}`;
   return (
-    <figure className="time-chart" onPointerLeave={() => setShown(null)}>
+    <figure className="time-chart" onPointerLeave={(e) => e.pointerType === "mouse" && setShown(null)}>
       <figcaption>Minutes a day</figcaption>
       <div className="time-days">
         {days.map((d) => (
-          <Button key={d.key} className="time-day" aria-label={about(d)} onPointerEnter={() => setShown(d.key)} onFocus={() => setShown(d.key)} onBlur={() => setShown(null)}>
+          <Button
+            key={d.key}
+            className="time-day"
+            aria-label={about(d)}
+            onPointerEnter={(e) => e.pointerType === "mouse" && setShown(d.key)}
+            onClick={() => setShown(d.key)} // a tap: lifting the finger also "leaves", and Safari doesn't focus a tapped button
+            onFocus={() => setShown(d.key)}
+            onBlur={() => setShown(null)}
+          >
             <span className="time-plot">
               <span className="time-value">{d.total > 0 && Math.max(1, Math.round(d.total / MINUTE))}</span>
               <span className="time-bar" style={{ height: `${(d.total / longest) * 100}%` }} />

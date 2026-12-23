@@ -64,7 +64,7 @@ test("the limit starts afresh the next day", async ({ page }) => {
   await expect(page.getByText("10 minutes left today")).toBeVisible();
 });
 
-test("lessons count towards their subject, and menus don't count", async ({ page }) => {
+test("lessons count towards their subject, and menus don't count", async ({ page, hasTouch }) => {
   await openAs(page, { ...SAM, subjects: ["EN"] });
   await page.waitForTimeout(1500);
   expect(await counted(page)).toEqual({});
@@ -79,5 +79,9 @@ test("lessons count towards their subject, and menus don't count", async ({ page
   expect(others).toEqual({});
 
   await openGrownUps(page);
+  await page.mouse.move(1, 1); // off the chart: pointing at a day shows that day instead
   await expect(page.getByText(/^Last 7 days: .*\(English /)).toBeVisible();
+  const today = page.locator(".time-day").last();
+  await (hasTouch ? today.tap() : today.hover());
+  await expect(page.locator(".time-about")).toHaveText(/^[A-Z][a-z]+day: .*\(English /);
 });
