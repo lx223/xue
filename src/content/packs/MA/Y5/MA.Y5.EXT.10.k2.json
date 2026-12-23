@@ -1,0 +1,447 @@
+{
+  "unit": "MA.Y5.EXT.10.k2",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y5 maths guidance (OGL): logic puzzles: ordering from clues and finding numbers from combined operation clues (extension)",
+    "KP description MA.Y5.EXT.10.k2"
+  ],
+  "meta": {
+    "title": "Clues in any order"
+  },
+  "intro": "Today: order four things from clues.",
+  "win": "You can solve an ordering puzzle, {name}!",
+  "parentTip": "make three clues about who is tallest in the family. Can someone work out the order?",
+  "episode": {
+    "id": "ext10-k2-main",
+    "title": "Build the order",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "passage",
+            "text": "Mei is taller than Kofi. Ana is shorter than Kofi. Rhys is taller than Mei."
+          }
+        },
+        "say": "Four friends line up for a photo at {setting}. Who stands where? Take one clue at a time.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "Mei, Kofi"
+          }
+        },
+        "say": "Clue 1 puts Mei before Kofi. Clue 2: Ana is shorter than Kofi, so Ana goes at the end.",
+        "seconds": 9
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "Rhys, Mei, Kofi, Ana"
+          }
+        },
+        "say": "Clue 3: Rhys is taller than Mei, so Rhys goes at the front. Every clue fits.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "passage",
+            "text": "Ben finished before Cai. Dev finished after Cai. Ana finished before Ben."
+          }
+        },
+        "say": "Ben is named first, so Ben won! Who really won?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "passage",
+              "text": "Ben finished before Cai. Dev finished after Cai. Ana finished before Ben."
+            },
+            "options": [
+              {
+                "label": "Ana",
+                "value": "Ana"
+              },
+              {
+                "label": "Ben",
+                "value": "Ben"
+              },
+              {
+                "label": "Cai",
+                "value": "Cai"
+              },
+              {
+                "label": "Dev",
+                "value": "Dev"
+              }
+            ]
+          },
+          "answer": "Ana",
+          "diagnose": [
+            {
+              "response": "Ben",
+              "key": "order_of_mention"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Ana finished before Ben, and Ben before Cai.",
+            "order_of_mention": "I took the first name! But the last clue puts Ana before Ben.",
+            "other": "Ana was before Ben. Ben was before Cai. Cai was before Dev. So Ana won."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "passage",
+            "text": "The red box is heavier than the blue box. The green box is lighter than the blue box."
+          }
+        },
+        "say": "Your turn. Put the boxes in order, heaviest first.",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "drag-order",
+            "show": {
+              "kind": "passage",
+              "text": "The red box is heavier than the blue box. The green box is lighter than the blue box."
+            },
+            "items": [
+              {
+                "label": "blue",
+                "value": "blue"
+              },
+              {
+                "label": "green",
+                "value": "green"
+              },
+              {
+                "label": "red",
+                "value": "red"
+              }
+            ],
+            "ends": [
+              "heaviest",
+              "lightest"
+            ]
+          },
+          "answer": [
+            "red",
+            "blue",
+            "green"
+          ],
+          "diagnose": [
+            {
+              "response": [
+                "green",
+                "blue",
+                "red"
+              ],
+              "key": "order_reversed"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Red, then blue, then green.",
+            "order_reversed": "That's lightest first. Turn it round: red, blue, green.",
+            "other": "Red is heavier than blue. Blue is heavier than green. So red, blue, green."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "ext10-k2-reteach",
+    "title": "Use a line",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 4,
+            "step": 1,
+            "labelEvery": 1,
+            "marks": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        },
+        "say": "Draw a line for the order. Write each name on it, and move names along when a clue says so.",
+        "seconds": 9
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "start with the end clue"
+        },
+        "say": "Look for a name that only comes last or only comes first. It fixes one end.",
+        "seconds": 8
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "band": 1,
+      "params": {
+        "vars": {
+          "CAST": "['Amara', 'Kwame', 'Mei', 'Jun', 'Oliwia', 'Tomasz', 'Siobhan', 'Ciaran', 'Priya', 'Arjun', 'Zainab', 'Yusuf', 'Chloe', 'Harry', 'Ruby', 'Alfie', 'Isla', 'Noah', 'Grace', 'Kofi', 'Ana', 'Mateo', 'Ffion', 'Rhys']",
+          "who": {
+            "int": [
+              0,
+              23
+            ]
+          },
+          "nm": "at(CAST, who)",
+          "i2": {
+            "int": [
+              1,
+              7
+            ]
+          },
+          "i3": {
+            "int": [
+              8,
+              15
+            ]
+          },
+          "i4": {
+            "int": [
+              16,
+              22
+            ]
+          },
+          "w": "at(CAST, who)",
+          "x": "at(CAST, (who + i2) % 24)",
+          "y": "at(CAST, (who + i3) % 24)",
+          "z": "at(CAST, (who + i4) % 24)",
+          "k": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "W": "at(['taller', 'older', 'faster'], k)",
+          "L": "at(['shorter', 'younger', 'slower'], k)",
+          "TL": "at(['tallest', 'oldest', 'fastest'], k)",
+          "LL": "at(['shortest', 'youngest', 'slowest'], k)",
+          "p": {
+            "int": [
+              0,
+              3
+            ]
+          },
+          "TX": "at([y + ' is ' + W + ' than ' + z + '. ' + x + ' is ' + W + ' than ' + y + '.', z + ' is ' + L + ' than ' + y + '. ' + y + ' is ' + L + ' than ' + x + '.', y + ' is ' + L + ' than ' + x + '. ' + z + ' is ' + L + ' than ' + y + '.', x + ' is ' + W + ' than ' + y + '. ' + z + ' is ' + L + ' than ' + y + '.'], p)"
+        },
+        "rep": "text-passage",
+        "prompt": "{TX} Put them in order, {TL} first.",
+        "widget": {
+          "type": "drag-order",
+          "items": "{at([[x, z, y], [z, x, y], [y, z, x], [y, x, z]], p)}",
+          "ends": [
+            "{TL}",
+            "{LL}"
+          ]
+        },
+        "answer": "[x, y, z]",
+        "answerText": "{x}, {y}, {z}",
+        "explain": "{x} comes before {y}, and {y} comes before {z}.",
+        "misconceptions": [
+          {
+            "id": "order_reversed",
+            "when": "response == [z, y, x]",
+            "example": "[z, y, x]"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "CAST": "['Amara', 'Kwame', 'Mei', 'Jun', 'Oliwia', 'Tomasz', 'Siobhan', 'Ciaran', 'Priya', 'Arjun', 'Zainab', 'Yusuf', 'Chloe', 'Harry', 'Ruby', 'Alfie', 'Isla', 'Noah', 'Grace', 'Kofi', 'Ana', 'Mateo', 'Ffion', 'Rhys']",
+          "who": {
+            "int": [
+              0,
+              23
+            ]
+          },
+          "nm": "at(CAST, who)",
+          "i2": {
+            "int": [
+              1,
+              7
+            ]
+          },
+          "i3": {
+            "int": [
+              8,
+              15
+            ]
+          },
+          "i4": {
+            "int": [
+              16,
+              22
+            ]
+          },
+          "w": "at(CAST, who)",
+          "x": "at(CAST, (who + i2) % 24)",
+          "y": "at(CAST, (who + i3) % 24)",
+          "z": "at(CAST, (who + i4) % 24)",
+          "k": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "W": "at(['taller', 'older', 'faster'], k)",
+          "L": "at(['shorter', 'younger', 'slower'], k)",
+          "TL": "at(['tallest', 'oldest', 'fastest'], k)",
+          "LL": "at(['shortest', 'youngest', 'slowest'], k)",
+          "p": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "TX": "at([x + ' is ' + W + ' than ' + y + '. ' + w + ' is ' + W + ' than ' + x + '. ' + z + ' is ' + L + ' than ' + y + '.', z + ' is ' + L + ' than ' + y + '. ' + y + ' is ' + L + ' than ' + x + '. ' + w + ' is ' + W + ' than ' + x + '.', y + ' is ' + L + ' than ' + x + '. ' + z + ' is the ' + LL + '. ' + x + ' is ' + L + ' than ' + w + '.'], p)"
+        },
+        "bands": {
+          "1": {
+            "p": 0
+          },
+          "2": {
+            "p": 0
+          },
+          "3": {
+            "p": {
+              "choose": [
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "rep": "text-passage",
+        "prompt": "Put the four in order, {TL} first.",
+        "say": "{TX} Put them in order, {TL} first.",
+        "widget": {
+          "type": "drag-order",
+          "show": {
+            "kind": "passage",
+            "text": "{TX}"
+          },
+          "items": "{at([[y, w, z, x], [z, x, y, w], [x, z, w, y]], p)}",
+          "ends": [
+            "{TL}",
+            "{LL}"
+          ]
+        },
+        "answer": "[w, x, y, z]",
+        "answerText": "{w}, {x}, {y}, {z}",
+        "explain": "{w} comes before {x}, {x} before {y}, and {y} before {z}.",
+        "band3Trap": {
+          "reason": "the clues use the opposite word, so you turn them round",
+          "when": "p > 0"
+        },
+        "misconceptions": [
+          {
+            "id": "order_reversed",
+            "when": "response == [z, y, x, w]",
+            "example": "[z, y, x, w]"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "band": 2,
+      "params": {
+        "vars": {
+          "p": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "q": {
+            "int": [
+              0,
+              1
+            ]
+          }
+        },
+        "rep": "symbols",
+        "prompt": "{at(['A > B, C < B and D > A', 'B < A, C > A and D < B', 'C > D, A > C and B < D'], p)}. Which letter is the {q == 0 ? 'biggest' : 'smallest'}?",
+        "say": "{at(['A is bigger than B. C is smaller than B. D is bigger than A', 'B is smaller than A. C is bigger than A. D is smaller than B', 'C is bigger than D. A is bigger than C. B is smaller than D'], p)}. Which letter is the {q == 0 ? 'biggest' : 'smallest'}?",
+        "widget": {
+          "type": "single-choice",
+          "options": [
+            {
+              "label": "A",
+              "value": "A"
+            },
+            {
+              "label": "B",
+              "value": "B"
+            },
+            {
+              "label": "C",
+              "value": "C"
+            },
+            {
+              "label": "D",
+              "value": "D"
+            }
+          ]
+        },
+        "answer": "at(at([['D', 'C'], ['C', 'D'], ['A', 'B']], p), q)",
+        "explain": "From biggest to smallest it goes {at(['D, A, B, C', 'C, A, B, D', 'A, C, D, B'], p)}. So it is {answer}.",
+        "shuffle": false,
+        "misconceptions": [
+          {
+            "id": "other_end",
+            "when": "response == (at(at([['D', 'C'], ['C', 'D'], ['A', 'B']], p), 1 - q)) && (abs(num(at(at([['D', 'C'], ['C', 'D'], ['A', 'B']], p), 1 - q)) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(at(at([['D', 'C'], ['C', 'D'], ['A', 'B']], p), 1 - q)) - num(answer)) != 1) ? answer : (at(at([['D', 'C'], ['C', 'D'], ['A', 'B']], p), 1 - q))"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "order_of_mention",
+      "description": "Puts people in the order the clue names them, without using the words",
+      "reaction": "That's the order of the names in the clues. Read what each clue says.",
+      "hint": "Which clue tells you who comes first?"
+    },
+    {
+      "id": "order_reversed",
+      "description": "Puts the order the wrong way round",
+      "reaction": "That's the right order, but backwards.",
+      "hint": "Which end does the question start from?"
+    },
+    {
+      "id": "other_end",
+      "description": "Gives the item at the wrong end of the order",
+      "reaction": "That's the other end of the order. It is {answer}.",
+      "hint": "Does the question want the biggest or the smallest?"
+    }
+  ]
+}
