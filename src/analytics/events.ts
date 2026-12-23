@@ -17,7 +17,7 @@ const maybe = <T>(rule: Rule<T>): Rule<T | undefined> => rule;
 const year = matching(/^(R|Y\d{1,2})$/);
 const lesson = matching(/^[A-Z]{2}\.(R|Y\d{1,2})\.[A-Z]+\.\d+[a-z]?\.k\d+$/);
 const pickedBy = oneOf("pip", "child");
-const flow = oneOf("learn", "relearn", "again");
+const flow = oneOf("learn", "relearn", "again", "practise");
 
 export const MAX_MISTAKES = 10;
 
