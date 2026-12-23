@@ -6,8 +6,9 @@ import { countIn, InTime, noteAt, playNote, START } from "../../core/piano/play"
 import { computePiano, earnsStar, nextWay, starsFor, type Way, WAYS } from "../../core/piano/progress";
 import { backingFor, type Song } from "../../core/piano/songs";
 import { BuddySays } from "../SpeechBubble";
-import { services } from "../services";
+import { type Profile, services } from "../services";
 import { stopSpeaking } from "../speech";
+import { isTimeUp, stillLearning, useLearningTime } from "../time/learning-time";
 import { MIC_DELAY_S } from "./ears";
 import { type Instrument, usePlayed } from "./instrument";
 import { Keyboard } from "./Keyboard";
@@ -33,7 +34,15 @@ interface Result {
 
 type Phase = { kind: "ready" } | { kind: "listen" } | { kind: "play"; way: Way; go: number } | { kind: "done"; result: Result };
 
-export function SongScreen({ song, instrument, onExit }: { song: Song; instrument: Instrument; onExit: () => void }) {
+interface SongScreenProps {
+  song: Song;
+  instrument: Instrument;
+  profile: Profile;
+  onTimeUp: () => void;
+  onExit: () => void;
+}
+
+export function SongScreen({ song, instrument, profile, onTimeUp, onExit }: SongScreenProps) {
   const [phase, setPhase] = useState<Phase>({ kind: "ready" });
   const [slow, setSlow] = useState(true);
   const progress = computePiano(services.log.all());
@@ -41,10 +50,12 @@ export function SongScreen({ song, instrument, onExit }: { song: Song; instrumen
   const bpm = Math.round(song.bpm * (slow ? SLOW : 1));
   useEffect(() => stopSpeaking, []);
 
-  const start = (way: Way) => {
+  const start = (what: Phase) => {
     stopSpeaking();
-    setPhase({ kind: "play", way, go: Date.now() });
+    if (isTimeUp(profile)) onTimeUp();
+    else setPhase(what);
   };
+  const play = (way: Way) => start({ kind: "play", way, go: Date.now() });
   const finish = (way: Way, right: number) => {
     services.log.append({ type: "piano_song_played", song: song.id, way, notes: total, right, heard: instrument.heard }, services.clock.now());
     setPhase({ kind: "done", result: { way, right } });
@@ -65,18 +76,12 @@ export function SongScreen({ song, instrument, onExit }: { song: Song; instrumen
         <div className="pn-ready">
           <Music song={song} at={0} letters keys />
           <div className="pn-ways">
-            <Button
-              className="pn-way"
-              onClick={() => {
-                stopSpeaking();
-                setPhase({ kind: "listen" });
-              }}
-            >
+            <Button className="pn-way" onClick={() => start({ kind: "listen" })}>
               <b>👂 Listen</b>
               <span>Hear how it goes.</span>
             </Button>
             {WAYS.map((way) => (
-              <Button key={way} className="pn-way" data-next={way === suggested || undefined} onClick={() => start(way)}>
+              <Button key={way} className="pn-way" data-next={way === suggested || undefined} onClick={() => play(way)}>
                 <b>
                   {WAY_TEXT[way].icon} {WAY_TEXT[way].title}{" "}
                   {progress.stars.get(song.id)?.has(way) && (
@@ -108,7 +113,7 @@ export function SongScreen({ song, instrument, onExit }: { song: Song; instrumen
         ))}
 
       {phase.kind === "done" && (
-        <Done song={song} result={phase.result} heard={instrument.heard !== "child"} stars={starsFor(progress, song.id)} next={suggested} onPlay={start} onExit={onExit} />
+        <Done song={song} result={phase.result} heard={instrument.heard !== "child"} stars={starsFor(progress, song.id)} next={suggested} onPlay={play} onExit={onExit} />
       )}
     </div>
   );
@@ -186,10 +191,14 @@ function usePerformance(song: Song, begin: () => Promise<Performance>, onEnd: ()
       running.current?.stop();
     };
   }, [song]);
+  useEffect(() => {
+    stillLearning(); // listening counts, though nobody touches the screen
+  }, [now.note]);
   return { ...now, running };
 }
 
 function Listen({ song, bpm, instrument, onEnd }: { song: Song; bpm: number; instrument: Instrument; onEnd: () => void }) {
+  useLearningTime("piano");
   const { note } = usePerformance(song, () => perform(song.score, { bpm, tune: true, backing: backingFor(song) }), onEnd);
   return (
     <div className="pn-step">
@@ -202,6 +211,7 @@ function Listen({ song, bpm, instrument, onEnd }: { song: Song; bpm: number; ins
 
 /** With help, or reading alone: Pip waits for the right note. */
 function PlayAndWait({ song, way, instrument, onEnd }: { song: Song; way: Way; instrument: Instrument; onEnd: (right: number) => void }) {
+  useLearningTime("piano");
   const { score } = song;
   const [turn, setTurn] = useState(START);
   const latest = useRef(turn);
@@ -249,6 +259,7 @@ function slipText(slip: Midi, wanted: Midi, own: boolean) {
 
 /** Pip can't hear this piano: the child plays a line, then asks for the next. */
 function PlayUnheard({ song, way, onEnd }: { song: Song; way: Way; onEnd: () => void }) {
+  useLearningTime("piano");
   const { barsPerLine } = useRoom();
   const lines = linesOf(song.score, barsPerLine);
   const [line, setLine] = useState(0);
@@ -266,6 +277,7 @@ function PlayUnheard({ song, way, onEnd }: { song: Song; way: Way; onEnd: () => 
 }
 
 function PlayInTime({ song, bpm, instrument, onEnd }: { song: Song; bpm: number; instrument: Instrument; onEnd: (right: number) => void }) {
+  useLearningTime("piano");
   const { score } = song;
   const { own, heard } = instrument;
   const [marker] = useState(() => new InTime(score, bpm));

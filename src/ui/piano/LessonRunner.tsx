@@ -11,6 +11,7 @@ import { BuddySays } from "../SpeechBubble";
 import { StepDots } from "../StepDots";
 import { type Profile, services } from "../services";
 import { stopSpeaking } from "../speech";
+import { useLearningTime } from "../time/learning-time";
 import { type Instrument, usePlayed } from "./instrument";
 import { Keyboard } from "./Keyboard";
 import { keyRange, useRoom } from "./size";
@@ -29,6 +30,7 @@ export function LessonRunner({ lesson, profile, instrument, onExit, onSong }: Le
   const [steps] = useState(() => stepsFor(lesson, makeRng(sessionSeed())));
   const [at, setAt] = useState(0);
   useEffect(() => stopSpeaking, []);
+  useLearningTime("piano");
   const next = () => {
     if (at + 1 === steps.length) services.log.append({ type: "piano_lesson_done", lesson: lesson.id }, services.clock.now());
     setAt(at + 1);

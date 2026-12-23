@@ -23,6 +23,8 @@ export interface Profile {
   year?: string;
   /** Subjects the child learns, chosen in Grown-ups. Missing = every subject. */
   subjects?: string[];
+  /** Learning time a grown-up allows each day, in minutes. Missing = no limit. */
+  dailyMinutes?: number;
   /** Pip's voice, an id from voice/voices.ts. Missing = the default one. */
   voice?: string;
   /** How fast Pip speaks. Missing = normal. */

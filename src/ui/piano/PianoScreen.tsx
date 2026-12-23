@@ -8,6 +8,7 @@ import { type SongId, songById } from "../../core/piano/songs";
 import { BuddySays } from "../SpeechBubble";
 import { type Profile, services } from "../services";
 import { stopSpeaking } from "../speech";
+import { isTimeUp } from "../time/learning-time";
 import { ChooseInstrument } from "./ChooseInstrument";
 import { type Instrument, useInstrument } from "./instrument";
 import { LessonRunner } from "./LessonRunner";
@@ -17,10 +18,18 @@ import { Stars } from "./Stars";
 
 type Place = { kind: "home" } | { kind: "choose" } | { kind: "lesson"; lesson: Lesson } | { kind: "song"; song: SongId };
 
-export function PianoScreen({ profile, onExit }: { profile: Profile; onExit: () => void }) {
+interface PianoProps {
+  profile: Profile;
+  /** The child wants to start something, or has finished it, and today's time is up. */
+  onTimeUp: () => void;
+  onExit: () => void;
+}
+
+export function PianoScreen({ profile, onTimeUp, onExit }: PianoProps) {
   const instrument = useInstrument();
   const [place, setPlace] = useState<Place>({ kind: "home" });
-  const home = () => setPlace({ kind: "home" });
+  const go = (to: Place) => (isTimeUp(profile) ? onTimeUp() : setPlace(to));
+  const home = () => go({ kind: "home" });
   useEffect(() => {
     setAudioUse("playback");
     wakeSound();
@@ -41,11 +50,11 @@ export function PianoScreen({ profile, onExit }: { profile: Profile; onExit: () 
           onExit={instrument.heard === null ? onExit : home}
         />
       ) : place.kind === "lesson" ? (
-        <LessonRunner key={place.lesson.id} lesson={place.lesson} profile={profile} instrument={instrument} onExit={home} onSong={(song) => setPlace({ kind: "song", song })} />
+        <LessonRunner key={place.lesson.id} lesson={place.lesson} profile={profile} instrument={instrument} onExit={home} onSong={(song) => go({ kind: "song", song })} />
       ) : place.kind === "song" ? (
-        <SongScreen key={place.song} song={songById(place.song)} instrument={instrument} onExit={home} />
+        <SongScreen key={place.song} song={songById(place.song)} instrument={instrument} profile={profile} onTimeUp={onTimeUp} onExit={home} />
       ) : (
-        <PianoHome instrument={instrument} onPlace={setPlace} onExit={onExit} />
+        <PianoHome instrument={instrument} onPlace={go} onExit={onExit} />
       )}
     </div>
   );

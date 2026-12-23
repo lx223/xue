@@ -12,6 +12,7 @@ import { DEFAULT_VOICE } from "./voice/voices";
 import { Welcome } from "./Welcome";
 import { canDressUp, loadStage } from "./pip-look";
 import type { Activity } from "./session-deps";
+import { isTimeUp } from "./time/learning-time";
 import { lessonsKey, loadProfile, loadServices, type Profile, saveProfile, scopeFor, services } from "./services";
 
 // Downloaded after the home screen is showing, so a phone gets something to look at first.
@@ -109,20 +110,25 @@ function Screens() {
     if (name) sayNameLike(name, nameSound); // before any screen says the name
   }, [name, nameSound]);
 
+  /** Open a screen the child can learn from, unless today's time is up: then go home, where Pip says so. */
+  const open = (to: Screen) => setScreen(profile && isTimeUp(profile) ? "home" : to);
   const startSession = (chosen?: Activity) => {
     choicesBefore.current = choicesNow();
     importDress().catch(() => {}); // ready for the end of the session; if it fails, endSession copes
     setActivity(chosen);
-    setScreen("session");
+    open("session");
   };
   const endSession = (end?: SessionEnd) => {
     if (!end) services.log.append({ type: "session_ended", stopped: true }, services.clock.now());
-    if (end?.practiseNext) return setActivity({ kind: "practice", unit: end.practiseNext });
+    if (end?.practiseNext) {
+      setActivity({ kind: "practice", unit: end.practiseNext });
+      return open("session");
+    }
     const back = activity ? "choose" : "home";
-    if (!end || !canDressUp() || choicesNow() <= choicesBefore.current) return setScreen(back);
+    if (!end || !canDressUp() || choicesNow() <= choicesBefore.current) return open(back);
     // Straight to the new decoration, without a glimpse of the screen in between.
     setDressing({ earned: true, back });
-    importDress().then(() => setScreen("dress"), () => setScreen(back));
+    importDress().then(() => setScreen("dress"), () => open(back));
   };
   const dressUp = (earned: boolean, back: Screen) => {
     setDressing({ earned, back });
@@ -149,12 +155,12 @@ function Screens() {
   if (screen === "home")
     return (
       <Home
-        name={profile.name}
+        profile={profile}
         onStart={() => startSession()}
         onDress={() => dressUp(false, "home")}
         onChoose={() => {
           setPlace(null);
-          void importChoose().then(() => setScreen("choose"), failed);
+          void importChoose().then(() => open("choose"), failed);
         }}
         onGrownUps={() => void importParent().then(() => {
           setScreen("parent");
@@ -170,14 +176,14 @@ function Screens() {
         place={place}
         onPlace={setPlace}
         onStart={startSession}
-        onTables={() => void importTables().then(() => setScreen("tables"), failed)}
-        onPiano={() => void importPiano().then(() => setScreen("piano"), failed)}
+        onTables={() => void importTables().then(() => open("tables"), failed)}
+        onPiano={() => void importPiano().then(() => open("piano"), failed)}
         onExit={() => setScreen("home")}
       />
     );
-  if (screen === "piano") return <PianoScreen profile={profile} onExit={() => setScreen("choose")} />;
-  if (screen === "tables") return <TablesScreen profile={profile} onDress={() => dressUp(true, "tables")} onExit={() => setScreen("choose")} />; // needs no lessons
-  if (screen === "dress") return <DressScreen earned={dressing.earned} onExit={() => setScreen(dressing.back)} />;
+  if (screen === "piano") return <PianoScreen profile={profile} onTimeUp={() => setScreen("home")} onExit={() => setScreen("choose")} />;
+  if (screen === "tables") return <TablesScreen profile={profile} onDress={() => dressUp(true, "tables")} onTimeUp={() => setScreen("home")} onExit={() => setScreen("choose")} />; // needs no lessons
+  if (screen === "dress") return <DressScreen earned={dressing.earned} onExit={() => open(dressing.back)} />;
   if (loaded !== lessons) return <Loading />;
 
   if (screen === "session")

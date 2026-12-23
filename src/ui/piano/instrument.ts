@@ -1,6 +1,7 @@
 // What the child plays on: the keys on the screen, or their own piano or keyboard, and how Pip hears that one.
 import { useEffect, useRef, useState } from "react";
 import type { Midi } from "../../core/piano/notes";
+import { stillLearning } from "../time/learning-time";
 import { type Ear, listen, plugIn } from "./ears";
 import { pressKey } from "./sound";
 
@@ -64,6 +65,7 @@ export function useInstrument(): Instrument | { choose: Instrument["choose"]; he
     let ear: Ear | undefined;
     const onNote = (m: Midi) => {
       if (!live) return;
+      stillLearning(); // nobody touches the screen to play their own piano
       if (heard === "midi" && soundHere.current) {
         const sounding = pressKey(m);
         setTimeout(() => sounding?.release(), 600);
