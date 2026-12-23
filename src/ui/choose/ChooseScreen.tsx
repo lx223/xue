@@ -1,26 +1,32 @@
-// The child picks what to learn: a subject, then a topic from their year (or times tables), then a lesson in it.
+// The child picks what to learn: a subject, then a topic from their year (or times tables), then a lesson in one of its
+// journeys, or carries on with the journey they are on. Or the piano.
 // A lesson already learnt can be practised without the teaching, and a topic with enough of those has a check.
 import { Button } from "@ui-sdk/react/button";
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@ui-sdk/react/collapsible";
 import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogTitle } from "@ui-sdk/react/dialog";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
+import { currentJourney, type JourneyView } from "../../core/journeys/journeys";
 import { computeMastery, isSecureOrBetter, type Mastery } from "../../core/learner/mastery";
 import { latestChecks, SUBJECT_ICONS, type Topic, type TopicCheck, topicsFor } from "../../core/planner/topics";
 import { SUBJECTS } from "../../core/curriculum/ids";
 import type { Unit, UnitId } from "../../core/curriculum/types";
+import { computePiano, pianoReport } from "../../core/piano/progress";
 import { computeFacts, factReport } from "../../core/tables/memory";
+import { Icon, JourneyPath } from "../journey/JourneyPath";
 import { BuddySays } from "../SpeechBubble";
 import type { Activity } from "../session-deps";
 import { type Profile, scopeFor, services, subjectsFor } from "../services";
 
 interface ChooseProps {
   profile: Profile;
-  /** Whether the lessons have downloaded. Times tables needs none, so it is offered straight away. */
+  /** Whether the lessons have downloaded. Times tables and the piano need none, so they are offered straight away. */
   ready: boolean;
   /** The subject ("EN") or topic ("EN.WR") that is open, kept by the app so that a child comes back to it after a lesson. */
   place: string | null;
   onPlace: (id: string | null) => void;
   onStart: (activity: Activity) => void;
   onTables: () => void;
+  onPiano: () => void;
   onExit: () => void;
 }
 
@@ -33,7 +39,7 @@ export function ChooseScreen({ profile, ready, ...rest }: ChooseProps) {
 function Loaded({ profile, onStart, ...rest }: Omit<ChooseProps, "ready">) {
   const [mastery] = useState(() => computeMastery(services.log.all(), services.curriculum));
   const [topics] = useState(() =>
-    topicsFor(services.curriculum, mastery, scopeFor(profile), (u) => services.packs[u] !== undefined, services.clock.now()),
+    topicsFor(services.curriculum, mastery, scopeFor(profile), (u) => services.packs[u] !== undefined, services.clock.now(), services.log.all()),
   );
   const open = topics.find((t) => t.id === rest.place);
   if (open) {
@@ -43,27 +49,47 @@ function Loaded({ profile, onStart, ...rest }: Omit<ChooseProps, "ready">) {
   // A subject with nothing for this year yet isn't offered. Maths always has times tables.
   const enabled = subjectsFor(profile);
   const subjects = enabled.filter((s) => s === "MA" || topics.some((t) => t.subject === s));
-  return <Places subjects={subjects} only={enabled.length === 1} topics={topics} {...rest} />;
+  const journeyOn = (s: string) => currentJourney(services.curriculum, mastery, services.log.all(), s);
+  return <Places subjects={subjects} only={enabled.length === 1} topics={topics} current={journeyOn} onStart={onStart} {...rest} />;
 }
 
-interface PlacesProps extends Pick<ChooseProps, "place" | "onPlace" | "onTables" | "onExit"> {
+/** The next thing to do on a journey: its first lesson that isn't learnt, or the finale. */
+const nextOn = (view: JourneyView): Activity => {
+  const lesson = view.lessons.find((l) => l.state !== "learnt");
+  return lesson ? { kind: "lesson", unit: lesson.unit } : { kind: "finale", journey: view.journey };
+};
+
+interface PlacesProps extends Pick<ChooseProps, "place" | "onPlace" | "onTables" | "onPiano" | "onExit"> {
   subjects: string[];
   /** The child has one subject, so there is no subject to choose. */
   only: boolean;
   /** Null while the lessons are downloading. */
   topics: Topic[] | null;
+  /** The journey the child is on in a subject. */
+  current?: (subject: string) => JourneyView | undefined;
+  onStart?: (activity: Activity) => void;
 }
 
 /** The subjects, or the topics of the open one. */
-function Places({ subjects, only, topics, place, onPlace, onTables, onExit }: PlacesProps) {
+function Places({ subjects, only, topics, current, place, onPlace, onStart, onTables, onPiano, onExit }: PlacesProps) {
   const subject = only ? subjects[0] : subjects.find((s) => s === place);
+  const journey = subject ? current?.(subject) : undefined;
   const [tables] = useState(() => factReport(computeFacts(services.log.all())));
+  const [piano] = useState(() => pianoReport(computePiano(services.log.all())));
   return (
     <div className="ch-page">
       <Button className="btn-exit" aria-label="back" onClick={() => (subject && !only ? onPlace(null) : onExit())}>
         ✕
       </Button>
       <h1>{subject && !only ? SUBJECTS[subject] : "What shall we learn?"}</h1>
+      {journey && (
+        <Button className="jn-card jn-open" data-next onClick={() => onStart?.(nextOn(journey))}>
+          <Icon name={journey.journey.icon} />
+          <span className="jn-title">Carry on: {journey.journey.title}</span>
+          <span className="jn-count">▶</span>
+          <span className="jn-question">{journey.journey.question}</span>
+        </Button>
+      )}
       <div className="ch-grid">
         {!subject && subjects.map((s) => <SubjectCard key={s} subject={s} topics={topics?.filter((t) => t.subject === s)} onPick={() => onPlace(s)} />)}
         {subject === "MA" && <Card title="Times tables" icon="3 × 4" progress={tables} onPick={onTables} />}
@@ -72,6 +98,7 @@ function Places({ subjects, only, topics, place, onPlace, onTables, onExit }: Pl
           .map((t) => (
             <Card key={t.id} title={t.title} icon={t.icon} progress={{ learnt: t.learnt, total: t.units.length }} onPick={() => onPlace(t.id)} />
           ))}
+        {(!subject || only) && <Card title="Piano" icon="🎹" progress={piano} onPick={onPiano} />}
       </div>
       {!topics && subject && (
         <p className="ch-wait" role="status">
@@ -125,6 +152,30 @@ function Lessons({ topic, mastery, lastCheck, onStart, onBack }: LessonsProps) {
     setAgain(u);
     setAsking(true);
   };
+  const inJourney = new Set(topic.journeys.flatMap((view) => view.lessons.map((l) => l.unit)));
+  const openFirst = topic.journeys.find((view) => (next ? view.lessons.some((l) => l.unit === next.id) : view.finale === "open"));
+  const list = (ids: UnitId[]) =>
+    ids.length > 0 && (
+      <ul className="ch-lessons">
+        {topic.units
+          .filter((u) => ids.includes(u.id))
+          .map((u) => {
+            const badge = badgeFor(mastery.get(u.id));
+            return (
+              <li key={u.id}>
+                <Button className="ch-lesson" data-next={u === next || undefined} onClick={() => pick(u)}>
+                  <span>{u.title}</span>
+                  {badge && (
+                    <span className="ch-badge" role="img" aria-label={badge.label}>
+                      {badge.mark}
+                    </span>
+                  )}
+                </Button>
+              </li>
+            );
+          })}
+      </ul>
+    );
   return (
     <div className="ch-page">
       <Button className="btn-exit" aria-label="back" onClick={onBack}>
@@ -155,23 +206,16 @@ function Lessons({ topic, mastery, lastCheck, onStart, onBack }: LessonsProps) {
           {lessonsToCheck === 1 ? "lesson" : "lessons"} to open the topic check.
         </p>
       )}
-      <ul className="ch-lessons">
-        {topic.units.map((u) => {
-          const badge = badgeFor(mastery.get(u.id));
-          return (
-            <li key={u.id}>
-              <Button className="ch-lesson" data-next={u === next || undefined} onClick={() => pick(u)}>
-                <span>{u.title}</span>
-                {badge && (
-                  <span className="ch-badge" role="img" aria-label={badge.label}>
-                    {badge.mark}
-                  </span>
-                )}
-              </Button>
-            </li>
-          );
-        })}
-      </ul>
+      {topic.journeys.length > 0 && (
+        <div className="jn-list">
+          {topic.journeys.map((view) => (
+            <JourneyCard key={view.journey.id} view={view} open={view === openFirst} onFinale={() => onStart({ kind: "finale", journey: view.journey })}>
+              {list(view.lessons.map((l) => l.unit))}
+            </JourneyCard>
+          ))}
+        </div>
+      )}
+      {list(topic.units.flatMap((u) => (inJourney.has(u.id) ? [] : [u.id])))}
       <Dialog open={asking} onOpenChange={setAsking}>
         <DialogBackdrop className="kid-backdrop" />
         <DialogContent className="kid-dialog">
@@ -192,6 +236,32 @@ function Lessons({ topic, mastery, lastCheck, onStart, onBack }: LessonsProps) {
         </DialogContent>
       </Dialog>
     </div>
+  );
+}
+
+/** One journey: its big question, and when opened its lessons and finale. */
+function JourneyCard({ view, open, onFinale, children }: { view: JourneyView; open: boolean; onFinale: () => void; children: ReactNode }) {
+  const { journey, lessons, learnt, finale } = view;
+  return (
+    <Collapsible className="jn-card" defaultOpen={open} data-next={open || undefined}>
+      <CollapsibleTrigger className="jn-open">
+        <Icon name={journey.icon} />
+        <span className="jn-title">{journey.title}</span>
+        <span className="jn-count">{finale === "done" ? "🏆" : `${learnt} of ${lessons.length}`}</span>
+        <span className="jn-question">{journey.question}</span>
+      </CollapsibleTrigger>
+      <CollapsiblePanel className="jn-inside">
+        <JourneyPath view={view} />
+        {children}
+        {finale === "locked" ? (
+          <p className="ch-note">Learn every lesson here to open “{journey.finale.title}”.</p>
+        ) : (
+          <Button className={`btn jn-finale ${finale === "open" ? "btn-go" : "btn-soft"}`} onClick={onFinale}>
+            {journey.finale.title} ▶
+          </Button>
+        )}
+      </CollapsiblePanel>
+    </Collapsible>
   );
 }
 

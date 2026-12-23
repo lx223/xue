@@ -1,13 +1,16 @@
 // The app's content catalog: curriculum (knowledge-point map, loaded per subject) + validated packs + a load report.
 // Engine code takes these as plain data; this is the one place that wires the discovered registries together.
 import { CURRICULUM_FILES, loadCurriculum } from "./curriculum";
-import { loadPackFiles } from "./content";
+import { loadJourneyFiles, loadPackFiles } from "./content";
 import { findUnit, validateCurriculum } from "./core/curriculum/graph";
 import { parseId } from "./core/curriculum/ids";
 import type { Curriculum, UnitId } from "./core/curriculum/types";
 import type { ContentPack } from "./core/content/types";
 import { normalisePack, validatePack, type PackReport } from "./core/content/validate";
 import { GENERATOR_DEFS } from "./core/items/registry";
+import { withJourneys } from "./core/journeys/journeys";
+import type { Journey } from "./core/journeys/types";
+import { journeyProblems, orderProblems } from "./core/journeys/validate";
 import { SCENE_DEFS } from "./scenes/registry";
 
 export interface LoadReport {
@@ -25,6 +28,8 @@ export interface LoadReport {
   taught: UnitId[];
   /** How many loaded knowledge points have no pack yet. */
   untaughtCount: number;
+  /** Journeys dropped because of problems: their lessons are taught without one. */
+  rejectedJourneys: { journey: string; problems: string[] }[];
 }
 
 export interface Catalog {
@@ -82,6 +87,24 @@ export function buildCatalog(files: Record<string, ContentPack>, base: Curriculu
   return { curriculum, packs, reports, skipped };
 }
 
+/** Put the journeys without problems on the curriculum. `files`: by "<SUBJECT>.<YEAR>", each in teaching order. */
+export function addJourneys(files: Record<string, Journey[]>, base: Curriculum, packs: Record<UnitId, ContentPack>, samples = 0) {
+  const rejected: LoadReport["rejectedJourneys"] = [];
+  const good: Journey[] = [];
+  for (const [folder, journeys] of Object.entries(files)) {
+    const ctx = { curriculum: base, packs, generators: GENERATOR_DEFS, samples };
+    const fine = journeys.filter((j) => {
+      const problems = journeyProblems(j, folder, ctx);
+      if (problems.length) rejected.push({ journey: j?.id ?? folder, problems });
+      return !problems.length;
+    });
+    const between = orderProblems(fine, base);
+    for (const [journey, problems] of between) rejected.push({ journey, problems });
+    good.push(...fine.filter((j) => !between.has(j.id)));
+  }
+  return { curriculum: good.length ? withJourneys(base, good) : base, rejected };
+}
+
 const cache = new Map<string, Promise<Catalog>>();
 
 /**
@@ -96,25 +119,32 @@ export function loadCatalog(subjects: string[] = ["MA"], samples = 0, check: Che
   let p = cache.get(key);
   if (!p) {
     p = (async () => {
-      const [load, packFiles] = await Promise.all([loadCurriculum(subjects, check.upToYear), loadPackFiles(subjects, check.upToYear)]);
+      const [load, packFiles, journeyFiles] = await Promise.all([
+        loadCurriculum(subjects, check.upToYear),
+        loadPackFiles(subjects, check.upToYear),
+        loadJourneyFiles(subjects, check.upToYear),
+      ]);
       const built = buildCatalog(packFiles, load.curriculum, samples, subjects, check);
+      const { curriculum, rejected: rejectedJourneys } = addJourneys(journeyFiles, built.curriculum, built.packs, samples);
       const report: LoadReport = {
         subjects,
         curriculumFiles: load.files,
         allCurriculumFiles: CURRICULUM_FILES,
-        curriculumProblems: [...load.problems, ...validateCurriculum(built.curriculum)],
+        curriculumProblems: [...load.problems, ...validateCurriculum(curriculum)],
         curriculumWarnings: load.warnings,
         packs: built.reports,
         rejected: built.reports.filter((r) => r.problems.length),
         skipped: built.skipped,
         taught: Object.keys(built.packs),
-        untaughtCount: built.curriculum.units.filter((u) => !built.packs[u.id]).length,
+        untaughtCount: curriculum.units.filter((u) => !built.packs[u.id]).length,
+        rejectedJourneys,
       };
       if (import.meta.env?.DEV && typeof window !== "undefined") {
         for (const r of report.rejected) console.warn(`[content] pack ${r.file} rejected:`, r.problems);
+        for (const r of report.rejectedJourneys) console.warn(`[content] journey ${r.journey} rejected:`, r.problems);
         if (report.curriculumProblems.length) console.warn("[curriculum] problems:", report.curriculumProblems);
       }
-      return { curriculum: built.curriculum, packs: built.packs, report };
+      return { curriculum, packs: built.packs, report };
     })();
     cache.set(key, p);
   }

@@ -1,13 +1,15 @@
-// Text-to-speech via the browser (free, offline on iPad/Mac). Swap for pre-generated audio later; same interface.
+// Pip's speech. The grown-up's choice of natural voice (src/ui/voice) once it is ready, otherwise the browser's own voice.
 
 import { reportProblem } from "../analytics";
+import * as natural from "./voice/natural";
+import { type Pace, PACES } from "./voice/voices";
 
 let voice: SpeechSynthesisVoice | undefined;
 // ?mute=1 turns speech off (for silent testing / automated checks).
 let muted = typeof location !== "undefined" && new URLSearchParams(location.search).get("mute") === "1";
 
 /**
- * Pip's voice: British if there is one, else any English. Only voices that run on the device: an online voice
+ * The browser's voice: British if there is one, else any English. Only voices that run on the device: an online voice
  * (localService false, such as Chrome's "Google UK English Female") sends the text, child's name included, to a company.
  */
 export function pickVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | undefined {
@@ -54,6 +56,7 @@ export const isMuted = () => muted;
 let stoppedAt = -1; // the generation that was stopped, so a line still waiting for a voice stays unsaid
 export function stopSpeaking() {
   stoppedAt = generation;
+  natural.stopNaturalVoice();
   if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
 }
 
@@ -109,16 +112,48 @@ export function readInTurn(lines: string[], onLine: (i: number) => void, delayMs
   };
 }
 
+let rate = PACES.normal.rate;
+/** Use this voice (an id from voice/voices.ts) and pace from now on. Nothing is downloaded while speech is off. */
+export function chooseVoice(id: string, pace: Pace = "normal") {
+  rate = PACES[pace].rate;
+  if (!muted) natural.chooseVoice(id, pace);
+}
+
+let respell = (text: string) => text;
+/** Say the child's name as a grown-up has respelt it ("Shivawn" for Siobhan). The words on screen don't change. */
+export function sayNameLike(name: string, sound: string | undefined) {
+  const letters = name.replace(/[\\^$.*+?()[\]{}|/]/g, "\\$&");
+  const whole = new RegExp(`(?<!\\p{L})${letters}(?!\\p{L})`, "gu");
+  respell = sound ? (text) => text.replace(whole, () => sound) : (text) => text;
+}
+
 /** Speak a line; resolves when finished (or after an estimate if TTS is unavailable). */
 export function speak(text: string): Promise<void> {
   generation++;
-  current = speakNow(text);
+  natural.stopNaturalVoice();
+  current = !muted && natural.naturalVoiceReady() ? speakNaturally(text) : speakOnDevice(text);
   return current;
 }
 
-async function speakNow(text: string): Promise<void> {
+async function speakNaturally(text: string): Promise<void> {
   const mine = generation;
-  const estimate = Math.min(9000, 600 + text.split(/\s+/).length * 330);
+  const outOfDate = () => generation !== mine || stoppedAt === mine;
+  if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel(); // an earlier line, from before the voice was ready
+  if ((await natural.sayNaturally(respell(text), outOfDate)) || outOfDate()) return;
+  return speakOnDevice(text);
+}
+
+/** Say a line in the browser's own voice, for a grown-up choosing between voices. */
+export function speakInDeviceVoice(text: string): Promise<void> {
+  generation++;
+  natural.stopNaturalVoice();
+  current = speakOnDevice(text);
+  return current;
+}
+
+async function speakOnDevice(text: string): Promise<void> {
+  const mine = generation;
+  const estimate = (Math.min(9000, 600 + text.split(/\s+/).length * 330) * PACES.normal.rate) / rate;
   const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
   if (muted || typeof speechSynthesis === "undefined") {
     if (!muted) reportProblem("no_voice");
@@ -135,10 +170,10 @@ async function speakNow(text: string): Promise<void> {
     return wait(muted ? 300 : estimate);
   }
   return new Promise((resolve) => {
-    const u = new SpeechSynthesisUtterance(speakable(text));
+    const u = new SpeechSynthesisUtterance(speakable(respell(text)));
     u.voice = chosen;
     u.lang = "en-GB";
-    u.rate = 0.92;
+    u.rate = rate;
     u.pitch = 1.15;
     let done = false;
     const finish = () => {

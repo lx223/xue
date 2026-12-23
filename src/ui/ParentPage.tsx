@@ -27,9 +27,12 @@ import { Gallery } from "../widgets/Gallery";
 import { EpisodePlayer } from "./EpisodePlayer";
 import { ProfileForm, YearSelect, yearLabel } from "./Setup";
 import { DEFAULT_YEAR } from "../core/planner/scope";
+import { InstallCard } from "./install/Install";
+import { useUpdate } from "../offline";
 import { setLook } from "./pip-look";
 import { type Profile, services, subjectsFor } from "./services";
 import { SharingNotice, SharingSwitch } from "./Sharing";
+import { PianoReport } from "./piano/PianoReport";
 import { TablesReport } from "./tables/TablesReport";
 
 const STATE: Record<MasteryState, { label: string; tone: string }> = {
@@ -44,6 +47,7 @@ const fmt = (t?: number) => (t ? new Date(t).toLocaleDateString("en-GB", { weekd
 
 export function ParentPage({ profile, onProfile, onClose }: { profile: Profile; onProfile: (p: Profile) => void; onClose: () => void }) {
   const [tab, setTab] = useState("progress");
+  const update = useUpdate();
   const [version, setVersion] = useState(0);
   const bump = () => setVersion((v) => v + 1);
   const now = services.clock.now();
@@ -77,6 +81,18 @@ export function ParentPage({ profile, onProfile, onClose }: { profile: Profile; 
           </Button>
         </header>
 
+        {update && (
+          <section className="gu-card in-card">
+            <div>
+              <h2>There's a new version of Pip</h2>
+              <p className="gu-fine">It takes a moment. {profile.name}'s progress stays as it is.</p>
+            </div>
+            <Button className="gu-button gu-primary" onClick={update}>
+              Update
+            </Button>
+          </section>
+        )}
+
         {CAN_SHARE && profile.sharing === undefined && <SharingNotice onDone={(sharing) => onProfile({ ...profile, sharing })} />}
 
         <TabsPanel value="progress">
@@ -105,6 +121,8 @@ export function ParentPage({ profile, onProfile, onClose }: { profile: Profile; 
           {report.topicChecks.length > 0 && <TopicChecks checks={report.topicChecks} />}
 
           <TablesReport events={services.log.all()} />
+
+          <PianoReport events={services.log.all()} />
 
           {subjectsFor(profile).map((s) => (
             <SubjectProgress key={s} title={SUBJECTS[s]} units={report.units.filter((u) => u.subject === s && u.state !== "unknown")} />
@@ -136,6 +154,7 @@ export function ParentPage({ profile, onProfile, onClose }: { profile: Profile; 
         </TabsPanel>
 
         <TabsPanel value="settings">
+          <InstallCard childName={profile.name} />
           <section className="gu-card">
             <h2>Child</h2>
             <ProfileForm

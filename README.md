@@ -18,6 +18,7 @@ npm run test:e2e            # the built app in real browsers (see "End-to-end te
 npm run typecheck
 npm run lint                # a few rules for mistakes that type-check but don't work (.oxlintrc.json)
 npm run build               # static build in dist/ (relative URLs: host at any address, such as GitHub Pages)
+npm run voice:fetch         # download Pip's natural voices (66 MB) first, or the build leaves them out
 npm run curriculum:import   # copy the knowledge-point map into the app (see below)
 npm run content:check       # validate every pack strictly, lints included (for content authors)
 npm run content:coverage -- --year Y3   # which knowledge points of a year have packs, missing, extras
@@ -30,7 +31,7 @@ npm run content:coverage -- --year Y3   # which knowledge points of a year have 
   - settings
   - testing tools that jump the clock forward so re-checks come due
 - `?mute=1` turns speech off.
-- `voice-trial.html` lets a grown-up try a more natural voice (Phonon, about 70 MB) on their own device, and time it. Pip doesn't use it yet. The code is in `src/voice-trial/`, and nothing in the app links to it.
+- `voice-trial.html` lets a grown-up try a more natural voice (Phonon, about 70 MB) on their own device, and time it. It has every British voice, and takes the files from Hugging Face. The code is in `src/voice-trial/`, and nothing in the app links to it.
 - `?storyboard=<kp id>[,<kp id>…]` shows a pack's episode and re-teach beats as stills, with Pip's lines and the your-turn widgets, then its questions with their answers. It is meant for reviewers, and is also linked from Grown-ups → Content.
 
 ## Architecture
@@ -48,19 +49,23 @@ src/core/events       append-only event log (the source of truth) + migrate.ts (
 src/core/learner      mastery per unit, folded from events
 src/core/planner      planner: what's allowed next (skips units with no content; scope.ts = school year + subjects)
                       · picker: chooses within that
+src/core/journeys     lessons joined into journeys: order, a child's place on one, checks (see "Journeys")
 src/core/items        registry.ts + generators/*.ts (code generators and the data-driven "template" generator),
                       expr.ts (safe expression language), words.ts (number words)
 src/core/grader       answer checks: number (±tolerance), text (normalised), choice, set, list, pairs, point, tens/ones, blanks
 src/core/content      pack types, schemas (visuals, widget specs), validate.ts (pack checks at load)
 src/core/stages       check, teach, practise, quiz, reflect (one interface, generator-based)
 src/core/session      flows (stage lists + branch rules), the session runner, placement.ts (quick check),
-                      mixed-review.ts (due re-checks)
+                      mixed-review.ts (due re-checks), finale.ts (the end of a journey)
 src/core/buddy        scripted lines with slots
 src/core/parent       parent report and weekly note
 src/core/tables       times tables, 1 × 1 to 9 × 9: facts.ts (facts, tricks, hints), memory.ts (how well each fact is known),
                       round.ts (one round, as a generator of steps); screens in src/ui/tables
+src/core/piano        the piano: notes.ts, score.ts (reads a tune written as text), songs.ts, course.ts (lessons), play.ts (marks playing),
+                      listen.ts (which note a microphone hears), progress.ts; screens, sound and sheet music in src/ui/piano
 src/core/pip          decorations.ts (what Pip can wear), wardrobe.ts (how they are earned)
 src/content/packs     content packs, JSON only: packs/<SUBJECT>/<YEAR>/<knowledge-point id>.json (npv2/ = the original six)
+src/content/journeys  journeys, JSON only: journeys/<SUBJECT>/<YEAR>.json
 src/visuals           shared SVG views used by scenes AND widgets: blocks (H/T/O), place-value chart (H/T/O),
                       part-whole, number line, ten frame, objects, array, equation, number, words, text
 src/scenes            registry.ts + library/*.tsx: each scene = component + param schema; timeline.ts (the clock scenes draw from),
@@ -69,12 +74,13 @@ src/widgets           registry.ts + kinds/<interaction>.tsx: one widget per SPEC
 src/pip3d             Pip in 3D: body.ts (the character and moods), decorations.ts (one shape per decoration),
                       stage.ts (draws Pip into any canvas on the page)
 src/analytics         what may be shared with us, and the switch for it (see "Analytics")
+src/offline           keeps Pip on the device and offers new versions (see "Installing, offline and updates")
 src/ui                screens: home, choose (topics and lessons), dress (dressing Pip up), session, episode player, grown-ups, setup
 ```
 
 **IDs.** A teachable unit is a knowledge point, so its id is the knowledge point's id, for example `MA.Y2.NPV.2.k1`. Old ids (`NPV.2-u1`…) are listed in `src/curriculum/aliases.json`. On load, the browser log (`tutor.events.v1`) is copied to `tutor.events.v2` with the ids rewritten. v1 is kept as a backup. Aliases are applied again on every load, so later renames in the map carry a child's progress forward.
 
-**Order and prerequisites.** Units are ordered by year, then subject (MA, EN, SC, CO), then file order. If a prerequisite has no content, the planner looks through it to that unit's own prerequisites, so a gap in content never blocks a child. Prerequisites that point into files that aren't loaded are kept as `externalPrereqs` and give a warning, not an error. A unit with no pack is never offered. The planner reports it in `eligible().noContent`.
+**Order and prerequisites.** Units are ordered by year, then subject (MA, EN, SC, CO), then journey order (file order for lessons with no journey). If a prerequisite has no content, the planner looks through it to that unit's own prerequisites, so a gap in content never blocks a child. Prerequisites that point into files that aren't loaded are kept as `externalPrereqs` and give a warning, not an error. A unit with no pack is never offered. The planner reports it in `eligible().noContent`.
 
 **UI components:** [UI SDK](https://github.com/vercel-labs/ui) (`@ui-sdk/react`, Vercel Labs, beta `0.1.0-beta.26`). It provides unstyled, accessible parts that are styled through `data-slot` and state attributes. `src/ui/styles.css` gives the child screens Pip's look, and `src/ui/grownups.css` (scoped to `.gu-*`) gives the grown-up pages theirs. The bundled docs are in `node_modules/@ui-sdk/react/docs`. Versions are pinned.
 
@@ -102,6 +108,26 @@ Children collect decorations by learning, and dress Pip in them. Pip wears them 
 
 To add a decoration, add it to `DECORATIONS` in `src/core/pip/decorations.ts` and its shape to `src/pip3d/decorations.ts`. To add a body, add it to `BODIES` there and its shape to `src/pip3d/bodies.ts`. `tests/wardrobe.test.ts` checks that both fit in the picture. Never rename an id: it is in children's saved history.
 
+## Journeys
+
+A lesson teaches one small idea. A **journey** joins 3 to 9 of them into a story with a big question, so a child can see where they are going: "How can you count a huge pile without getting lost?". Journeys are data, one file per subject and year (`src/content/journeys/MA/Y2.json`), listed in teaching order. The lessons, their ids and children's progress stay as they are.
+
+- **Order.** Pip teaches a year's lessons in journey order, then any lesson that has no journey. A lesson comes after the lessons it builds on.
+- **Around a lesson.** The first lesson starts with the journey's `open`. The others start with their `link`, which joins them to the lesson before and replaces the pack's intro. If the lesson before isn't learnt (the child chose this one), Pip uses the pack's intro. After a lesson is learnt, `next` hints at the one to come. All of these are shown on the journey's map.
+- **Finale.** Once every lesson is learnt, Pip's next session is the finale (`src/core/session/finale.ts`): a story in 3 to 8 steps, each a question on one of the lessons. A child gets two tries, and adds a `piece` to the picture either way. A miss brings that lesson's next re-check forward, as in a topic check. A step without an `item` asks one of its lesson's hardest questions.
+- **Topics.** `area` says which topic a journey is listed under. It can have lessons from other strands.
+
+| Field | What it is |
+|---|---|
+| `id` | `<SUBJECT>.<YEAR>.<slug>`. Don't change it: finished journeys are remembered by it. |
+| `area` | a strand code with a name in `TOPIC_LABELS` |
+| `title`, `icon`, `question` | what the child sees; `icon` is from `src/core/content/icon-names.ts` |
+| `open` | Pip's line that starts the story |
+| `lessons` | `{ unit, link, next }`: no `link` on the first, no `next` on the last |
+| `finale` | `title`, `intro`, `steps` (`{ say, piece, unit, item? }`) and `win`, which answers the big question |
+
+Lines may use `{name}`. Don't write "last time" or "yesterday" in a `link`: the gap may be a minute or a month. `item` is `{ generator, params }`, as in a pack, asked at band 3. `tests/journeys.test.ts` checks every journey, and that the years listed in it have no lesson left out. A journey with a problem is left out of the app, and its lessons are taught without it.
+
 ## Remembering what was learnt
 
 A lesson the child has learnt is re-checked after 2 days, then 7, 21 and 60 days after each re-check it passes. Re-checks that are due open the next session as one **mixed review** (`src/core/session/mixed-review.ts`):
@@ -125,6 +151,21 @@ To switch it on for the live site:
 1. Create a PostHog project for Pip alone, in the EU region, and turn on **Cookieless tracking** (Settings → Web analytics). Without that, PostHog discards every event.
 2. In this repository's Settings → Secrets and variables → Actions → **Variables**, add `VITE_POSTHOG_KEY` with the project's key. The key is public, so it isn't a secret.
 3. Run the CI workflow on `main` to rebuild and deploy.
+
+## Installing, offline and updates
+
+**Get the app** (home screen, setup, and Grown-ups → Settings) puts Pip on the home screen, dock or desktop. The code is in `src/ui/install`.
+- Chrome, Edge and most Android browsers show their own question. Elsewhere, Pip shows the steps for that device.
+- On iPhone, iPad and in Safari on a Mac, an installed app [can't see what the browser saved](https://bugs.webkit.org/show_bug.cgi?id=181849). So a new family is told to install Pip before setting it up, and others get **Copy progress** in the browser and **Paste progress** in the app. That moves everything in `localStorage` whose name starts with `tutor.`, so give new keys that start.
+
+**Offline.** `src/offline/sw.ts` is the service worker. `src/offline/plugin.ts` builds it as `sw.js`, with the list of the release's files in it.
+- Once the lessons have loaded, it keeps the app (about 1 MB compressed), every picture in one file (350 KB) and the lessons the child needs. Later releases download only the files that changed.
+- Online, the page always comes from the network. With no connection, or after 3 seconds without an answer, the kept one opens.
+- A `.wasm` file is kept once it has been used. Anything outside `assets/` and the pictures isn't touched, so large downloads such as a voice must look after themselves, in a cache of their own.
+
+**New versions.** Opening Pip online always gives the newest. A Pip that is left open looks for a new release every 15 minutes, and when it comes back to the front. When all of it has downloaded, the home screen and Grown-ups offer **Update**. It never shows during a lesson, and progress is kept.
+
+There is no service worker in `npm run dev`. To try it, run `npm run build` and `npm run preview`.
 
 ## Importing the knowledge-point map
 
@@ -195,13 +236,13 @@ In the app (and in `npm test`) a pack with problems is dropped and reported in G
 
 A subject is a two-letter code: `MA`, `EN`, `SC` or `CO`. To add one, put its name in `SUBJECTS` (`src/core/curriculum/ids.ts`), its data folder in `SUBJECT_DIRS` (`src/curriculum/index.ts`) and `SUBJECT_DIR` (`scripts/content-coverage.mjs`), its picture in `SUBJECT_ICONS` and its topics in `TOPIC_LABELS` (`src/core/planner/topics.ts`), and a line in the Content job of `ci.yml`.
 
-- **Taking turns.** When Pip picks, the next new lesson comes from the subject taught longest ago (`takeTurns` in `src/core/planner/planner.ts`). A lesson that was forgotten at a re-check goes first, whatever its subject.
+- **Taking turns.** When Pip picks, a subject keeps its turn for three new lessons, and for a fourth if that finishes a journey. Then it is the turn of the subject taught longest ago (`takeTurns` in `src/core/planner/planner.ts`). Within a subject, Pip carries on with the journey the child is on. A lesson that was forgotten at a re-check goes first, whatever its subject.
 - **Downloads.** The app loads only the child's subjects, up to the school year after theirs. Grown-ups → Content loads one subject at a time, every year.
 - **A year with nothing written yet** in a subject: a primary child isn't offered that subject. After Year 6 they get the nearest earlier year.
 
 ## Choosing what to learn
 
-**Let's learn!** lets Pip pick the lesson. **Choose what to learn** opens the subjects, then a subject's topics. Maths also has times tables. A topic is offered if it has lessons in the child's year (`src/core/planner/topics.ts`, `src/ui/choose`). A topic is a curriculum strand. Give a new strand its child-facing name in `TOPIC_LABELS`.
+**Let's learn!** lets Pip pick the lesson. **Choose what to learn** opens the subjects, then a subject's topics. Maths also has times tables, and the piano has a card of its own. A topic is offered if it has lessons in the child's year (`src/core/planner/topics.ts`, `src/ui/choose`). Its page lists its journeys, and a subject's page offers to carry on with the journey the child is on. A topic is a curriculum strand. Give a new strand its child-facing name in `TOPIC_LABELS`.
 
 A chosen lesson (`SessionDeps.chosen`) differs from one Pip picks:
 - There is no quick check first. It is still offered the next time Pip picks.
@@ -229,6 +270,19 @@ A topic's **Topic check** (`src/core/session/topic-check.ts`) opens once four of
 
 To change the flow, edit `src/core/session/flows.ts`.
 
+## Piano
+
+**Piano**, a card of its own under **Choose what to learn**, teaches a complete beginner of any year. Nine lessons go from finding middle C to tunes for both hands, one new finger or rhythm at a time, with 19 songs. The order follows the usual first piano book.
+
+- **Two ways to play.** The first time, the child chooses:
+  - **Keys on the screen**, for a child with no piano. A phone held upright shows only the keys a song needs, so each is wide enough to tap.
+  - **My own piano or keyboard**. No keys on the screen, only the music (a lesson shows a small picture of where a new key is). Pip hears the piano through a cable or Bluetooth (Web MIDI, which Safari doesn't have, so not on an iPhone or iPad) or the microphone. With neither, the child taps when they have played.
+- **The microphone** is on only while the piano screens are open. `listen.ts` works out the pitch on the device. Nothing is recorded or sent, and `public/privacy.html` promises that. It hears one note at a time, and may take a note for the one an octave away, so only the letter is marked.
+- **Three stars a song:** played with help, read from the notes alone (three quarters right first time), and played in time with Pip (60%). `piano_lesson_done` and `piano_song_played` events hold the progress. They have no `unit`, so they don't affect lesson mastery or the reward.
+- **To add a song,** add it to `src/core/piano/songs.ts` (the text format is explained in `score.ts`) and to a lesson in `course.ts`. The tests check that its bars add up and that it uses only notes and rhythms already taught.
+- **Only use tunes that are out of copyright,** with an arrangement of our own. In the UK that means 70 years after the writer's death. John Thompson (*Easiest Piano Course*, "小汤") died in 1963, so his own pieces and arrangements are protected here until the end of 2033 and can't be copied.
+- **Credits.** Piano sounds: [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) by Alexander Holm, CC BY 3.0 (`public/licenses/salamander-piano.txt`). Music symbols: [Bravura](https://github.com/steinbergmedia/bravura), SIL Open Font License (`public/licenses/bravura-OFL.txt`).
+
 ## Checks and deploys
 
 `.github/workflows/ci.yml` runs on every pull request and on every push to `main`:
@@ -252,15 +306,28 @@ npm run test:e2e -- --project=chrome --headed           # watch it happen
 ```
 
 - Projects (`playwright.config.ts`): `chrome`, `safari`, `firefox`, `android-phone`, `iphone`, `ipad`. CI runs them all on Linux, plus `safari` on a Mac and `chrome` on Windows.
+- Service workers are off, except in `e2e/offline.spec.ts`, which has its own web server to switch off or give a new release.
 - Any browser error, or a file that fails to load, fails the test.
 - `play()` in `e2e/pip.ts` works through a session step by step. It reads the expected answer from `window.__step`, then enters it by tapping the widget. That hook and `?seed=` (the same questions every run) exist only in dev and in the tests' own build (`src/ui/checks.ts`), not in the real one.
 - After a session in which a lesson was learnt, call `skipDressUp()`: Pip offers a new decoration before going back.
 - If a test meets a widget it can't answer yet, it says so: add the widget to `enterAnswer()`.
 
+## Pip's voice
+
+A grown-up chooses Pip's voice at setup or in Grown-ups → Settings. There are six natural British voices (Pippa is the default), five story characters and the device's own. The same place sets how fast Pip speaks, and Settings has a box to respell the child's name when Pip says it wrong. All of them work on the device, so what Pip says is not sent anywhere.
+
+- The natural voices are [Phonon](https://huggingface.co/gradium/phonon-31m-en) 31M through `phonon-tts` (Apache 2.0, `public/licenses/phonon-Apache-2.0.txt`), run by the browser's processor in a worker. One model serves every voice.
+- The files (about 65 MB) are served from our own site. The app downloads them in the background in 2 MB pieces and keeps each piece, so a download that stops partway carries on at the next visit (`src/ui/voice/download.ts`, Cache API store `pip-voice`). They are too big for git: `npm run voice:fetch` puts them in `public/voice/`, and CI does that before each build. A build without them doesn't offer the choice.
+- The download starts after the lessons are in, and gives way to them. There is none when the browser reports mobile data or data saving, or with `?mute=1`.
+- Pip uses the device's voice until the natural one is ready, and if it fails. If the device is too slow, or the page ran out of memory while starting the voice, that is remembered and Settings offers to try again (`src/ui/voice/natural.ts`).
+- Phonon misreads some sums, fractions and money, so `src/ui/voice/spoken.ts` turns those into words first.
+- `public/voice-samples/` has a short recording of each voice for the Hear buttons, made with the same model.
+
 ## Known gaps
 
 - Content needs review by a person. White Rose step names are approximate.
 - Browser speech voices vary by device. An iPad needs a tap before it will speak (the Start button provides it).
+- The natural voices haven't been timed on real tablets and phones. They mispronounce some names, such as Aoife, unless a grown-up respells them in Settings, and they can't say letter sounds such as "sh".
 - Pip only uses voices that run on the device, because online ones send the text (and the child's name) to a company. A device with no English voice of its own shows the words without sound.
 - A session stopped half-way restarts that unit's flow next time.
 - The tap-cubes bundling widget is custom SVG, not a UI SDK part (there's no ready-made equivalent).

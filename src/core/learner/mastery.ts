@@ -35,7 +35,7 @@ export function computeMastery(events: TutorEvent[], curriculum: Curriculum): Ma
   }
   const sorted = [...events].sort((a, b) => a.at - b.at);
   for (const e of sorted) {
-    if (e.type === "topic_checked") {
+    if (e.type === "topic_checked" || e.type === "journey_finished") {
       // One wrong answer isn't forgetting. Ask again soon: the mixed review decides, with its second question.
       for (const id of e.revisit) {
         const unit = findUnit(curriculum, id);
