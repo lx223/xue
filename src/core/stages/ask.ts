@@ -2,13 +2,14 @@ import type { AskStage } from "../events/types";
 import { grade } from "../grader/grade";
 import type { Item } from "../items/types";
 import { fill, line } from "../buddy/lines";
-import type { StageContext, Step, StepResponse } from "./types";
+import type { StageContext, Step, StepResponse, Story } from "./types";
 
 export interface AskOptions {
   stage: AskStage;
   attempts: number; // 1 = test conditions; 2 = practise (hint after first miss)
   progress: [number, number];
   revealOnMiss: boolean; // say the worked answer after the last miss
+  story?: Story; // in a finale
 }
 
 /**
@@ -18,7 +19,7 @@ export interface AskOptions {
 export function* askItem(ctx: StageContext, item: Item, opts: AskOptions): Generator<Step, boolean, StepResponse> {
   let hint: string | undefined;
   for (let attempt = 1; attempt <= opts.attempts; attempt++) {
-    const res = yield { kind: "item", item, stage: opts.stage, attempt, hint, progress: opts.progress };
+    const res = yield { kind: "item", item, stage: opts.stage, attempt, hint, progress: opts.progress, ...(opts.story ? { story: opts.story } : {}) };
     if (res.type === "skip") {
       ctx.log({ type: "item_skipped", unit: item.unit, stage: opts.stage, itemKind: item.kind, widget: item.widget.type });
       return false;

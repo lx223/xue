@@ -133,6 +133,18 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
       if (await check.isVisible()) await check.click(); // options that are read aloud: a tap picks, Check answers
       return;
     }
+    case "bundle-tens": {
+      const cubes = root.locator(".bundle-svg g[style]");
+      const { tens, ones } = answer as { tens: number; ones: number };
+      for (let n = 0; n < tens * 10; n++) await cubes.nth(n % 10).dispatchEvent("pointerdown"); // ten picked cubes become a stick, and the rest move up
+      await root.getByRole("button", { name: /^Done/ }).click();
+      if (!widget.ask) return;
+      await root.locator(".answer-box.tens").click();
+      await type(tens);
+      await root.locator(".answer-box.ones").click();
+      await type(ones);
+      return check.click();
+    }
     case "word-build":
     case "sentence-build":
       for (const tile of answer as string[]) await root.locator(".w-tile-pool .w-tile:enabled").getByText(tile, { exact: true }).first().click();
@@ -156,6 +168,7 @@ export function wrongAnswer(a: Answer, widget: WidgetSpec): Answer {
   if (widget.type === "single-choice" || widget.type === "audio-choice") return widget.options!.find((o) => o.value !== a)!.value;
   if (widget.type === "word-build" || widget.type === "sentence-build") return [...(a as string[])].reverse();
   if (typeof a === "number") return a + 1;
+  if (typeof a === "object" && "tens" in a) return { ...a, ones: a.ones + 1 };
   if (Array.isArray(a) && a.every((x) => typeof x === "number")) return a.map((x) => x + 1);
   throw new Error(`e2e/pip.ts can't make a wrong answer from ${JSON.stringify(a)} yet`);
 }

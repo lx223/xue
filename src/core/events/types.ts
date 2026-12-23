@@ -1,11 +1,12 @@
 import type { Rep, UnitId } from "../curriculum/types";
+import type { JourneyId } from "../journeys/types";
 import type { FlowName } from "../planner/planner";
 import type { FlowResult } from "../session/flows";
 import type { FactForm } from "../tables/facts";
 
 export type StageName = "check" | "teach" | "practise" | "quiz" | "reflect" | "revisit";
-/** Where an item was asked: a flow stage, the placement quick check or a topic check. */
-export type AskStage = StageName | "placement" | "topic";
+/** Where an item was asked: a flow stage, the placement quick check, a topic check or the end of a journey. */
+export type AskStage = StageName | "placement" | "topic" | "finale";
 
 interface Base {
   id: string;
@@ -52,6 +53,10 @@ export type TutorEventBody =
   | { type: "placement_done"; year: string; subjects: string[]; probed: number; gaps: UnitId[]; skipped?: true }
   /** A finished topic check. `topic`: "<subject>.<strand>". `revisit`: the lessons with a wrong answer, in teaching order. */
   | { type: "topic_checked"; topic: string; year: string; correct: number; total: number; revisit: UnitId[] }
+  /** Pip told the child how a journey starts. */
+  | { type: "journey_started"; journey: JourneyId }
+  /** The finale is done. `correct`: steps right first time. `revisit`: the lessons of the others, in teaching order. */
+  | { type: "journey_finished"; journey: JourneyId; correct: number; total: number; revisit: UnitId[] }
   | { type: "flagged_for_parent"; unit: UnitId; reason: string }
   /** Times tables: one try at one fact, `a × b`. Attempt 2 is after a hint. Not tied to a unit, so mastery ignores it. */
   | { type: "fact_answered"; a: number; b: number; form: FactForm; attempt: 1 | 2; correct: boolean; ms: number; response: number }

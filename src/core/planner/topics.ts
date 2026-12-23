@@ -1,7 +1,9 @@
-// What a child can choose from: the taught units of their year, grouped by curriculum strand into topics.
+// What a child can choose from: the taught units of their year, grouped into topics. A topic is a curriculum strand, or the
+// journeys listed under it, which can also have lessons from other strands.
 // Each topic also has a check, which opens once enough of its lessons are learnt (session/topic-check.ts runs it).
 import type { Curriculum, Unit, UnitId } from "../curriculum/types";
 import type { TutorEvent } from "../events/types";
+import { placeOf, topicOf, viewJourney, type JourneyView } from "../journeys/journeys";
 import { isSecureOrBetter, type Mastery } from "../learner/mastery";
 import { eligible } from "./planner";
 import { yearUnits, type LearnerScope } from "./scope";
@@ -60,6 +62,8 @@ export interface Topic {
   icon: string;
   subject: string;
   units: Unit[];
+  /** The topic's journeys, in teaching order. Lessons with no journey are only in `units`. */
+  journeys: JourneyView[];
   learnt: number;
   /** What Pip would teach next in this topic. Missing once everything in it is learnt. */
   next?: Unit;
@@ -85,10 +89,12 @@ export function topicsFor(
   scope: LearnerScope,
   teachable: (id: UnitId) => boolean,
   now: number,
+  events: TutorEvent[] = [],
 ): Topic[] {
   const byStrand = new Map<string, Unit[]>();
   for (const u of yearUnits(c, scope, teachable)) {
-    const id = `${u.subject}.${u.strand}`;
+    const journey = placeOf(c, u.id)?.journey;
+    const id = journey ? topicOf(journey) : `${u.subject}.${u.strand}`;
     byStrand.set(id, [...(byStrand.get(id) ?? []), u]);
   }
   const ready = new Set(eligible(c, mastery, now, { teachable, scope }).learn.map((l) => l.unit));
@@ -100,6 +106,7 @@ export function topicsFor(
       ...(TOPIC_LABELS[id] ?? { title: units[0].strand, icon: "⭐" }),
       subject: units[0].subject,
       units,
+      journeys: [...new Set(units.flatMap((u) => placeOf(c, u.id)?.journey ?? []))].map((j) => viewJourney(c, j, mastery, events)),
       learnt,
       next: todo.find((u) => ready.has(u.id)) ?? todo[0],
       lessonsToCheck: units.length > 1 ? Math.max(0, Math.min(CHECK_OPENS_AT, units.length) - learnt) : undefined,
