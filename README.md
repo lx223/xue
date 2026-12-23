@@ -113,7 +113,7 @@ A lesson teaches one small idea. A **journey** joins 3 to 9 of them into a story
 
 - **Order.** Pip teaches a year's lessons in journey order, then any lesson that has no journey. A lesson comes after the lessons it builds on.
 - **Around a lesson.** The first lesson starts with the journey's `open`. The others start with their `link`, which joins them to the lesson before and replaces the pack's intro. If the lesson before isn't learnt (the child chose this one), Pip uses the pack's intro. After a lesson is learnt, `next` hints at the one to come. All of these are shown on the journey's map.
-- **Finale.** Once every lesson is learnt, Pip's next session is the finale (`src/core/session/finale.ts`): a story in 3 to 8 steps, each a question on one of the lessons. A child gets two tries, and adds a `piece` to the picture either way. A miss brings that lesson's next re-check forward, as in a topic check. A step without an `item` asks one of its lesson's hardest questions.
+- **Finale.** Once every lesson is learnt, Pip's next session is the finale (`src/core/session/finale.ts`): a story in 3 to 8 steps, each a question on one of the lessons. A child gets two tries, and adds a `piece` to the picture either way. A miss brings that lesson's next re-check forward, as in a topic check. A step without an `item` asks one of its lesson's hardest questions, so its `say` only sets the scene: a line like "Which holds more?" could be followed by "Which holds less?".
 - **Topics.** `area` says which topic a journey is listed under. It can have lessons from other strands.
 
 | Field | What it is |
