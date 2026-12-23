@@ -23,7 +23,8 @@ test("settings are saved and progress can be reset", async ({ page }) => {
   expect((await history(page)).length).toBeGreaterThan(0);
   await page.getByRole("button", { name: "Reset progress" }).click();
   await page.getByRole("button", { name: "Delete progress" }).click();
-  await expect(page.getByText("Progress deleted")).toBeVisible();
+  // Scoped to the notice, because screen readers get a second, hidden copy of its text for a moment.
+  await expect(page.getByRole("region", { name: "Notifications" }).getByText("Progress deleted")).toBeVisible();
   await expect(page.getByRole("alertdialog")).toBeHidden();
   expect(await history(page)).toEqual([]);
 
