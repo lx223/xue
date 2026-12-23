@@ -215,7 +215,6 @@ To change the flow, edit `src/core/session/flows.ts`.
 - **Build**: `npm run build`, type check included
 - **Content**: every knowledge point in the finished years (listed in the workflow) still has a pack. On a pull request, every pack it adds or changes must also pass the strict `content:check`.
 - **Dependencies** (pull requests only): no new package with a known serious vulnerability
-- **presubmit** (pull requests only): passes when every other check has. It is the one check the branch rule for `main` should require, by this exact name.
 
 A push to `main` that passes Test, Build and Content is deployed to https://lx223.github.io/xue/.
 
