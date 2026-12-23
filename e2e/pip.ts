@@ -57,6 +57,12 @@ export async function openPip(page: Page, seed = 1) {
   await page.goto(`./?mute=1&seed=${seed}`);
 }
 
+/** The first page: keep Pip as Pip, and go on to the grown-up's form. */
+export async function chooseYourPip(page: Page) {
+  await expect(page.getByRole("heading", { name: "Choose your Pip" })).toBeVisible();
+  await page.getByRole("button", { name: "That's my Pip!" }).click();
+}
+
 /** Open Pip as a child who is already set up, with this history. The quick check counts as done unless `events` is given. */
 export async function openAs(page: Page, profile: Profile, events?: TutorEventBody[], seed = 1) {
   const history = events ?? [{ type: "placement_done", year: profile.year!, subjects: ["MA"], probed: 0, gaps: [] }];

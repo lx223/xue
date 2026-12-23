@@ -1,4 +1,4 @@
-// What Pip can wear. The 3D shapes are in src/pip3d/decorations.ts, one for each id here.
+// What Pip can look like and wear. The 3D shapes are in src/pip3d: bodies.ts and decorations.ts, one for each id here.
 export const SLOTS = ["hat", "face", "neck", "back", "hand"] as const;
 export type Slot = (typeof SLOTS)[number];
 
@@ -47,7 +47,23 @@ export type DecorationId = (typeof DECORATIONS)[number]["id"];
 const BY_ID = new Map<string, Decoration & { id: DecorationId }>(DECORATIONS.map((d) => [d.id, d]));
 export const findDecoration = (id: string) => BY_ID.get(id);
 
-/** Pip's colours. All of them are free from the start. */
+/** What Pip can be. All of them are free from the start, and so are the colours: they are who Pip is, not a prize. */
+export const BODIES = [
+  { id: "pip", name: "Pip" },
+  { id: "unicorn", name: "Unicorn" },
+  { id: "dragon", name: "Dragon" },
+  { id: "cat", name: "Cat" },
+  { id: "bunny", name: "Bunny" },
+  { id: "lion", name: "Lion" },
+  { id: "panda", name: "Panda" },
+  { id: "robot", name: "Robot" },
+  { id: "bee", name: "Bee" },
+] as const;
+
+export type BodyId = (typeof BODIES)[number]["id"];
+export const bodyOf = (id: string) => BODIES.find((b) => b.id === id) ?? BODIES[0];
+
+/** Every body comes in every colour. */
 export const COLOURS = [
   { id: "teal", name: "Teal", body: "#14b8a6", light: "#ccfbf1", dark: "#0f766e" },
   { id: "blue", name: "Blue", body: "#4096f5", light: "#dbeafe", dark: "#1d4ed8" },
@@ -57,15 +73,17 @@ export const COLOURS = [
   { id: "yellow", name: "Yellow", body: "#f7c325", light: "#fef9c3", dark: "#a16207" },
   { id: "green", name: "Green", body: "#6cc644", light: "#ecfccb", dark: "#3f7d20" },
   { id: "grey", name: "Grey", body: "#94a3b8", light: "#f1f5f9", dark: "#475569" },
+  { id: "white", name: "White", body: "#f8fafc", light: "#ffe4ec", dark: "#4b5563" },
 ] as const;
 
 export type ColourId = (typeof COLOURS)[number]["id"];
 export const colourOf = (id: string) => COLOURS.find((c) => c.id === id) ?? COLOURS[0];
 
-/** What Pip looks like now: a colour, and at most one decoration in each place. */
+/** What Pip looks like now: a body, a colour, and at most one decoration in each place. */
 export interface Look {
+  body: BodyId;
   colour: ColourId;
   worn: Partial<Record<Slot, DecorationId>>;
 }
 
-export const PLAIN: Look = { colour: "teal", worn: {} };
+export const PLAIN: Look = { body: "pip", colour: "teal", worn: {} };

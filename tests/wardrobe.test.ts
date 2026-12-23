@@ -1,13 +1,15 @@
 // Collecting decorations for Pip: what earns one, and that nothing is ever taken away.
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { Box3 } from "three";
-import { COLOURS, DECORATIONS, findDecoration, type Look, PLAIN, SLOTS } from "../src/core/pip/decorations";
+import { Box3, type Object3D } from "three";
+import { BODIES, COLOURS, DECORATIONS, findDecoration, type Look, PLAIN, SLOTS } from "../src/core/pip/decorations";
 import { FACTS_PER_CHOICE, onlyOwned, toggle, wardrobe } from "../src/core/pip/wardrobe";
 import type { TutorEvent, TutorEventBody } from "../src/core/events/types";
 import { ALL_FACTS } from "../src/core/tables/facts";
 import { DAY } from "../src/core/util/clock";
+import { allParts, buildSpecies } from "../src/pip3d/bodies";
 import { buildDecoration } from "../src/pip3d/decorations";
+import { clay } from "../src/pip3d/parts";
 import { Buddy } from "../src/ui/Buddy";
 import { parseLook } from "../src/ui/pip-look";
 
@@ -68,12 +70,14 @@ describe("what Pip wears", () => {
   });
 
   it("only keeps what the child owns", () => {
-    const look: Look = { colour: "pink", worn: { hat: "crown", neck: "scarf" } };
-    expect(onlyOwned(look, new Set(["scarf"]))).toEqual({ colour: "pink", worn: { neck: "scarf" } });
+    const look: Look = { body: "cat", colour: "pink", worn: { hat: "crown", neck: "scarf" } };
+    expect(onlyOwned(look, new Set(["scarf"]))).toEqual({ body: "cat", colour: "pink", worn: { neck: "scarf" } });
   });
 
   it("reads a saved look, and ignores what it doesn't know", () => {
-    expect(parseLook(JSON.stringify({ colour: "pink", worn: { hat: "crown", neck: "gone", face: "scarf" } }))).toEqual({ colour: "pink", worn: { hat: "crown" } });
+    expect(parseLook(JSON.stringify({ body: "unicorn", colour: "pink", worn: { hat: "crown", neck: "gone", face: "scarf" } }))).toEqual({ body: "unicorn", colour: "pink", worn: { hat: "crown" } });
+    expect(parseLook('{"colour":"pink","worn":{}}'), "saved before there were bodies").toEqual({ body: "pip", colour: "pink", worn: {} });
+    expect(parseLook('{"body":"gone"}').body).toBe("pip");
     for (const bad of [null, "", "{", "null", "3"]) expect(parseLook(bad)).toEqual(PLAIN);
     expect(parseLook('{"colour":"tartan"}')).toEqual(PLAIN);
   });
@@ -88,13 +92,19 @@ describe("the catalogue", () => {
     expect(new Set(DECORATIONS.map((d) => d.id)).size).toBe(DECORATIONS.length);
     for (const slot of SLOTS) expect(DECORATIONS.filter((d) => d.slot === slot).length, slot).toBeGreaterThanOrEqual(4);
     expect(new Set(COLOURS.map((c) => c.id)).size).toBe(COLOURS.length);
+    expect(new Set(BODIES.map((b) => b.id)).size).toBe(BODIES.length);
   });
 
-  it.each(DECORATIONS.map((d) => [d.id]))("%s fits in Pip's picture", (id) => {
-    const box = new Box3().setFromObject(buildDecoration(id));
+  const fits = (shape: Object3D) => {
+    const box = new Box3().setFromObject(shape);
     expect(box.isEmpty()).toBe(false);
     expect(box.max.y).toBeLessThanOrEqual(1.9);
     expect(box.min.y).toBeGreaterThanOrEqual(-1.15);
     expect(Math.max(-box.min.x, box.max.x)).toBeLessThanOrEqual(1.7);
+  };
+  it.each(DECORATIONS.map((d) => [d.id]))("%s fits in Pip's picture", (id) => fits(buildDecoration(id)));
+  it.each(BODIES.map((b) => [b.id]))("%s fits in Pip's picture", (id) => {
+    const paint = clay("#ffffff");
+    fits(allParts(buildSpecies(id, { skin: paint, pale: paint, dark: paint })));
   });
 });

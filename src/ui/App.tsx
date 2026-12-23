@@ -8,6 +8,7 @@ import { wardrobe } from "../core/pip/wardrobe";
 import { Buddy } from "./Buddy";
 import { Home } from "./Home";
 import { Setup } from "./Setup";
+import { Welcome } from "./Welcome";
 import { canDressUp, loadStage } from "./pip-look";
 import { lessonsKey, loadProfile, loadServices, type Profile, saveProfile, scopeFor, services } from "./services";
 
@@ -56,6 +57,7 @@ function Screens() {
   });
   useEffect(watchForCrashes, []);
   const [screen, setScreen] = useState<Screen>("home");
+  const [welcomed, setWelcomed] = useState(false); // a new child has chosen their Pip
 
   const [place, setPlace] = useState<string | null>(null); // open in the chooser: a subject ("EN") or a topic ("EN.WR")
   const [chosen, setChosen] = useState<UnitId | undefined>(); // the lesson picked there; none = Pip picks
@@ -116,6 +118,7 @@ function Screens() {
     setProfile(p);
   };
 
+  if (!profile && !welcomed) return <Welcome onDone={() => setWelcomed(true)} />;
   if (!profile)
     return (
       <Setup

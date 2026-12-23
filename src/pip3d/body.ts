@@ -1,7 +1,8 @@
 // Pip in 3D: the same character as the flat drawing in src/ui/FlatPip.tsx, with moods, a colour and decorations.
 import { CapsuleGeometry, CircleGeometry, CanvasTexture, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, type Object3D } from "three";
-import { colourOf, type DecorationId, type Look, SLOTS } from "../core/pip/decorations";
+import { type BodyId, colourOf, type DecorationId, type Look, SLOTS } from "../core/pip/decorations";
 import type { Mood } from "../core/stages/types";
+import { buildSpecies, type Species } from "./bodies";
 import { buildDecoration } from "./decorations";
 import { ball, BODY, clay, front, group, mesh, onFront, tube, type Vec } from "./parts";
 
@@ -37,15 +38,8 @@ export function buildPip(): Pip {
   const shadow = floorShadow();
   root.add(body, shadow);
 
-  body.add(ball(BODY.toArray() as Vec, skin), ball([0.58, 0.46, 0.5], pale, [0, -0.46, 0.37]));
-
-  const ears = [-1, 1].map((s) => {
-    const ear = group(ball([0.21, 0.36, 0.14], skin, [0, 0.24, 0]), ball([0.1, 0.21, 0.06], pale, [0, 0.24, 0.1]));
-    ear.position.set(s * 0.56, 0.7, 0.05);
-    ear.rotation.z = -s * 0.35;
-    body.add(ear);
-    return ear;
-  });
+  const tummy = ball([0.58, 0.46, 0.5], pale, [0, -0.46, 0.37]);
+  body.add(ball(BODY.toArray() as Vec, skin), tummy);
 
   const eyes = [-1, 1].map((s) => {
     const pupil = group(ball([0.108, 0.115, 0.05], clay(INK, { roughness: 0.25 })), ball([0.038, 0.038, 0.02], clay("#ffffff", { emissive: "#ffffff" }), [0.035, 0.05, 0.045]));
@@ -70,7 +64,9 @@ export function buildPip(): Pip {
   body.add(...Object.values(mouths));
 
   const arms = [-1, 1].map((s) => {
-    const arm = group(mesh(new CapsuleGeometry(0.12, 0.26, 8, 20), skin, [0, -0.18, 0]), ball(0.14, paws, [0, -0.35, 0]));
+    const upper = mesh(new CapsuleGeometry(0.12, 0.26, 8, 20), skin, [0, -0.18, 0]);
+    upper.name = "arm";
+    const arm = group(upper, ball(0.14, paws, [0, -0.35, 0]));
     arm.position.set(s * 0.88, -0.36, 0.16);
     body.add(arm);
     return arm;
@@ -85,8 +81,10 @@ export function buildPip(): Pip {
   }));
   root.add(sparkles);
 
+  const bodies = new Map<BodyId, Species>();
+  let species: Species;
   const wardrobe = new Map<DecorationId, Object3D>();
-  const wearing = group();
+  const wearing = group(); // with what the body adds: ears, tail and so on
   body.add(wearing);
   let holding = false;
 
@@ -98,6 +96,14 @@ export function buildPip(): Pip {
       pale.color.set(c.light);
       paws.color.set(c.dark);
       wearing.clear();
+      species = bodies.get(look.body) ?? buildSpecies(look.body, { skin, pale, dark: paws });
+      bodies.set(look.body, species);
+      for (const part of [...(species.ears ?? []), ...(species.parts ?? [])]) wearing.add(part);
+      for (const slot of SLOTS) if (!look.worn[slot]) for (const part of species.under?.[slot] ?? []) wearing.add(part);
+      for (const part of species.tall ?? []) part.scale.y = look.worn.hat === "space-helmet" ? 0.55 : 1;
+      if (species.horn) species.horn.visible = look.worn.hat !== "unicorn-horn";
+      tummy.visible = !species.plainTummy;
+      for (const arm of arms) (arm.getObjectByName("arm") as Mesh).material = species.darkArms ? paws : skin;
       for (const slot of SLOTS) {
         const id = look.worn[slot];
         if (!id) continue;
@@ -117,7 +123,7 @@ export function buildPip(): Pip {
       body.position.y = breath * 0.018;
       body.scale.set(1 - breath * 0.006, 1 + breath * 0.01, 1 - breath * 0.006);
       body.rotation.z = mood === "thinking" ? 0.07 : 0;
-      ears.forEach((ear, i) => (ear.rotation.z = (i ? -1 : 1) * (0.35 + sin(t * 2.4 - 0.7) * 0.03 + (mood === "oops" ? 0.4 : 0) - up * 0.5)));
+      species.ears?.forEach((ear, i) => (ear.rotation.z = (i ? -1 : 1) * ((species.tilt ?? 0.35) + sin(t * 2.4 - 0.7) * 0.03 + (mood === "oops" ? 0.4 : 0) - up * 0.5)));
 
       const blink = t % 3.7 > 3.58 ? 0.12 : 1;
       for (const { eye, pupil } of eyes) {
@@ -131,6 +137,8 @@ export function buildPip(): Pip {
       mouths.smile.visible = !mouths.open.visible && (mood === "happy" || mood === "wave");
       mouths.hmm.visible = !mouths.open.visible && mood === "thinking";
       mouths.wobble.visible = !mouths.open.visible && mood === "oops";
+
+      for (const tooth of species.teeth ?? []) tooth.visible = mouths.smile.visible;
 
       const [held, free] = arms;
       held.rotation.set(-0.35, 0, holding ? -1.15 : -0.45 - (mood === "wow" ? 1.7 : 0));

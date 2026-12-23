@@ -20,7 +20,7 @@ import {
   Vector3,
 } from "three";
 import type { DecorationId } from "../core/pip/decorations";
-import { ball, BODY, clay, front, girth, gold, group, mesh, onFront, sheet, slab, starShape, tube, type Vec } from "./parts";
+import { ball, BODY, both, clay, front, girth, gold, group, mesh, onFront, sheet, slab, spiralHorn, starShape, tail, tube, type Vec } from "./parts";
 
 /** Where Pip's holding hand is. */
 const HAND: Vec = [-1.2, -0.28, 0.34];
@@ -42,9 +42,6 @@ const flower = (petal: string, size: number): Group =>
     ...[0, 1, 2, 3, 4].map((i) => ball([size * 0.55, size * 0.55, size * 0.3], clay(petal), [cos((i * 2 * PI) / 5) * size * 0.6, sin((i * 2 * PI) / 5) * size * 0.6, 0])),
     ball([size * 0.42, size * 0.42, size * 0.36], clay("#ffd23f"), [0, 0, size * 0.1]),
   );
-
-/** A pair, mirrored left and right. */
-const both = (make: (side: 1 | -1) => Object3D): Object3D[] => [make(-1), make(1)];
 
 const BUILD: Record<DecorationId, () => Object3D> = {
   // ---------- hats ----------
@@ -159,13 +156,7 @@ const BUILD: Record<DecorationId, () => Object3D> = {
     return hat;
   },
   "unicorn-horn": () => {
-    const colours = ["#ff9ecb", "#fff0a8", "#b9f0d5", "#a9d8ff", "#cdb8ff"];
-    const n = 14;
-    const rings = Array.from({ length: n }, (_, i) => {
-      const r = 0.17 * (1 - i / (n + 0.5));
-      return mesh(new TorusGeometry(r * 0.6, r * 0.4 + 0.012, 14, 32), clay(colours[i % colours.length], { roughness: 0.35 }), [0, 0.02 + i * 0.056, 0], [PI / 2 + 0.2, 0, 0]);
-    });
-    const horn = group(...rings, ball([0.03, 0.05, 0.03], clay("#ff9ecb", { roughness: 0.35 }), [0, 0.8, 0]));
+    const horn = spiralHorn(["#ff9ecb", "#fff0a8", "#b9f0d5", "#a9d8ff", "#cdb8ff"], 14, 0.17);
     horn.position.set(0, 0.92, 0.22);
     horn.rotation.x = 0.16;
     const blooms = [["#ff7eb6", -0.3, 0.13], ["#ffffff", -0.15, 0.16], ["#c4a5ff", 0, 0.15], ["#ffffff", 0.15, 0.16], ["#ff7eb6", 0.3, 0.13]] as const;
@@ -359,14 +350,7 @@ const BUILD: Record<DecorationId, () => Object3D> = {
       s.scale.x = 0.5;
       return s;
     });
-    const path: Vec[] = [[0.25, -0.62, -0.55], [0.75, -0.82, -0.62], [1.15, -0.8, -0.45], [1.42, -0.55, -0.3], [1.5, -0.3, -0.25]];
-    const tail = Array.from({ length: 60 }, (_, i) => {
-      const t = (i / 59) * 4;
-      const k = Math.min(3, Math.floor(t));
-      const at = path[k].map((p, axis) => p + (path[k + 1][axis] - p) * (t - k)) as Vec;
-      return ball(0.27 * (1 - i / 68), clay("#ff8a3d"), at);
-    });
-    return group(...spikes, ...tail);
+    return group(...spikes, tail([[0.25, -0.62, -0.55], [0.75, -0.82, -0.62], [1.15, -0.8, -0.45], [1.42, -0.55, -0.3], [1.5, -0.3, -0.25]], 0.27, 0.04, plate));
   },
   "rocket-pack": () => {
     const tanks = both((s) => {

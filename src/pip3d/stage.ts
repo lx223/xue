@@ -1,7 +1,7 @@
 // Draws Pip into any number of canvases with one WebGL context: phones allow only a few, and each Pip on screen
 // would otherwise need its own. Each picture is drawn off screen, then copied to the canvas that wants it.
 import { Box3, DirectionalLight, HemisphereLight, PCFShadowMap, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from "three";
-import { type DecorationId, findDecoration, type Look, PLAIN } from "../core/pip/decorations";
+import { type BodyId, type ColourId, type DecorationId, findDecoration, type Look, PLAIN } from "../core/pip/decorations";
 import type { Mood } from "../core/stages/types";
 import { buildPip, type Pip, type Pose } from "./body";
 import { buildDecoration } from "./decorations";
@@ -52,7 +52,7 @@ export class Stage {
   private pip: Pip;
   private dressed?: Look;
   private views = new Set<View>();
-  private pictures = new Map<DecorationId, HTMLCanvasElement>();
+  private pictures = new Map<string, HTMLCanvasElement>();
   private frame = 0;
   private last = 0;
   private lost = false; // keep the last picture meanwhile
@@ -136,28 +136,41 @@ export class Stage {
     };
   }
 
+  /** A picture of a body in this colour, for its button. */
+  bodyPicture(body: BodyId, colour: ColourId): HTMLCanvasElement {
+    return this.once(`${body} ${colour}`, (canvas) => this.drawOnce({ ...PLAIN, body, colour }, -0.25, 0.32, canvas));
+  }
+
   /** A picture of one decoration for its button. Things for Pip's back are shown on Pip: alone, they are hard to make out. */
   picture(id: DecorationId): HTMLCanvasElement {
-    const done = this.pictures.get(id);
-    if (done) return done;
-    const canvas = document.createElement("canvas");
-    this.pictures.set(id, canvas);
-    if (findDecoration(id)?.slot === "back") {
-      this.pip.dress({ ...PLAIN, worn: { back: id } });
-      this.dressed = undefined;
-      this.pip.pose({ ...AT_REST, turn: ANGLE[id] ?? 0 });
-      this.draw(this.scene, camera(3.1, new Vector3(0, 0.18, 0)), canvas, PICTURE_PX);
-      return canvas;
+    return this.once(id, (canvas) => {
+      if (findDecoration(id)?.slot === "back") return this.drawOnce({ ...PLAIN, worn: { back: id } }, ANGLE[id] ?? 0, 0.18, canvas);
+      const scene = new Scene();
+      lights(scene, false);
+      const item = buildDecoration(id);
+      item.rotation.y += ANGLE[id] ?? -0.35;
+      scene.add(item);
+      const box = new Box3().setFromObject(item);
+      const size = box.getSize(new Vector3());
+      this.draw(scene, camera(Math.max(size.x, size.y) * 1.14, box.getCenter(new Vector3())), canvas, PICTURE_PX);
+    });
+  }
+
+  private once(key: string, draw: (canvas: HTMLCanvasElement) => void): HTMLCanvasElement {
+    let canvas = this.pictures.get(key);
+    if (!canvas) {
+      canvas = document.createElement("canvas");
+      draw(canvas);
+      if (!this.lost) this.pictures.set(key, canvas);
     }
-    const scene = new Scene();
-    lights(scene, false);
-    const item = buildDecoration(id);
-    item.rotation.y += ANGLE[id] ?? -0.35;
-    scene.add(item);
-    const box = new Box3().setFromObject(item);
-    const size = box.getSize(new Vector3());
-    this.draw(scene, camera(Math.max(size.x, size.y) * 1.14, box.getCenter(new Vector3())), canvas, PICTURE_PX);
     return canvas;
+  }
+
+  private drawOnce(look: Look, turn: number, centreY: number, canvas: HTMLCanvasElement) {
+    this.pip.dress(look);
+    this.dressed = look;
+    this.pip.pose({ ...AT_REST, turn });
+    this.draw(this.scene, camera(3.1, new Vector3(0, centreY, 0)), canvas, PICTURE_PX);
   }
 
   private redraw() {

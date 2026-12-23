@@ -89,16 +89,18 @@ src/ui                screens: home, choose (topics and lessons), dress (dressin
 - One WebGL context serves every Pip on the page, because phones allow only a few.
 - With no graphics chip, on a device too slow to keep up, or when the device asks for reduced motion, Pip is a still picture that changes only when something does.
 
-## Dressing up Pip
+## Choosing and dressing up Pip
+
+The first page a new family sees is **Choose your Pip** (`src/ui/Welcome.tsx`): the child picks what Pip is, such as a unicorn, a dragon or a robot, and a colour. Then a grown-up fills in the set-up form. Bodies and colours are always free, and can be changed later in Dress up Pip.
 
 Children collect decorations by learning, and dress Pip in them. Pip wears them on every screen, lessons included.
 
-- **Earning** (`src/core/pip/wardrobe.ts`): a new child has one choice. Each lesson learnt gives one more, and so does every fifth times tables fact learnt. All colours are free.
+- **Earning** (`src/core/pip/wardrobe.ts`): a new child has one choice. Each lesson learnt gives one more, and so does every fifth times tables fact learnt.
 - **The child chooses** which decoration to keep, and can try on any of them first. Nothing is random, nothing runs out, and forgetting a lesson or staying away takes nothing back. Keep it that way.
 - It is separate from the grown-up's reward, which counts lessons the child knows now.
 - What was chosen is in the event log (`decoration_chosen`). What Pip has on now is in `tutor.pip.v1`.
 
-To add a decoration, add it to `DECORATIONS` in `src/core/pip/decorations.ts` and its shape to `src/pip3d/decorations.ts`. `tests/wardrobe.test.ts` checks that it fits in the picture. Never rename an id: it is in children's saved history.
+To add a decoration, add it to `DECORATIONS` in `src/core/pip/decorations.ts` and its shape to `src/pip3d/decorations.ts`. To add a body, add it to `BODIES` there and its shape to `src/pip3d/bodies.ts`. `tests/wardrobe.test.ts` checks that both fit in the picture. Never rename an id: it is in children's saved history.
 
 ## Remembering what was learnt
 

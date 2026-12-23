@@ -14,6 +14,7 @@ import {
   type Object3D,
   Shape,
   SphereGeometry,
+  TorusGeometry,
   TubeGeometry,
   Vector3,
 } from "three";
@@ -77,6 +78,43 @@ export function tube(points: Vec[], radius: number, material: MeshStandardMateri
     closed,
   );
   return mesh(new TubeGeometry(curve, points.length * 8, radius, 10, closed), material);
+}
+
+/** A pair, mirrored left and right. */
+export const both = (make: (side: 1 | -1) => Object3D): Object3D[] => [make(-1), make(1)];
+
+/** A tail along these points, getting thinner from `thick` to `thin`, with rings of another colour if given. */
+export function tail(points: Vec[], thick: number, thin: number, material: MeshStandardMaterial, rings?: MeshStandardMaterial): Group {
+  const path = new CatmullRomCurve3(points.map((p) => new Vector3(...p)));
+  const radius = (t: number) => thick + (thin - thick) * t;
+  /** The stretch of tail between two places on the path, from 0 to 1. */
+  const stretch = (from: number, to: number, lift: number, m: MeshStandardMaterial) => {
+    const part = new CatmullRomCurve3(Array.from({ length: 9 }, (_, i) => path.getPoint(from + ((to - from) * i) / 8)));
+    const [along, around] = [Math.ceil((to - from) * 40), 16];
+    const g = new TubeGeometry(part, along, 1, around);
+    const p = g.getAttribute("position");
+    const v = new Vector3();
+    for (let i = 0; i < p.count; i++) {
+      const t = Math.floor(i / (around + 1)) / along;
+      const middle = part.getPointAt(t);
+      v.fromBufferAttribute(p, i).sub(middle).multiplyScalar(radius(from + (to - from) * t) + lift).add(middle);
+      p.setXYZ(i, v.x, v.y, v.z);
+    }
+    return mesh(g, m);
+  };
+  const g = group(stretch(0, 1, 0, material), ball(thin, rings ?? material, points[points.length - 1]));
+  if (rings) for (const from of [0.4, 0.58, 0.76, 0.93]) g.add(stretch(from, Math.min(1, from + 0.08), 0.008, rings));
+  return g;
+}
+
+/** A twisted horn, `width` across at the bottom, made of `n` rings in turn. */
+export function spiralHorn(colours: string[], n: number, width: number): Group {
+  const shiny = (i: number) => clay(colours[i % colours.length], { roughness: 0.35 });
+  const rings = Array.from({ length: n }, (_, i) => {
+    const r = width * (1 - i / (n + 0.5));
+    return mesh(new TorusGeometry(r * 0.6, r * 0.4 + 0.012, 14, 32), shiny(i), [0, 0.02 + i * 0.056, 0], [Math.PI / 2 + 0.2, 0, 0]);
+  });
+  return group(...rings, ball([0.03, 0.05, 0.03], shiny(0), [0, 0.016 + n * 0.056, 0]));
 }
 
 /** A bent sheet: `at(u, v)` gives the point for u and v from 0 to 1. Seen from both sides. */

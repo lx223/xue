@@ -1,6 +1,6 @@
 // What Pip is wearing, shared by every screen and kept on this device, and the 3D stage that draws it.
 import { useSyncExternalStore } from "react";
-import { colourOf, findDecoration, type Look, PLAIN } from "../core/pip/decorations";
+import { bodyOf, colourOf, findDecoration, type Look, PLAIN } from "../core/pip/decorations";
 import type { Stage } from "../pip3d/stage";
 
 /** A value that components can follow. */
@@ -30,7 +30,7 @@ export function parseLook(raw: string | null): Look {
     const saved = JSON.parse(raw ?? "null") as Look | null;
     if (!saved) return PLAIN;
     const worn = Object.entries(saved.worn ?? {}).filter(([slot, id]) => findDecoration(id)?.slot === slot);
-    return { colour: colourOf(saved.colour).id, worn: Object.fromEntries(worn) };
+    return { body: bodyOf(saved.body).id, colour: colourOf(saved.colour).id, worn: Object.fromEntries(worn) };
   } catch {
     return PLAIN;
   }

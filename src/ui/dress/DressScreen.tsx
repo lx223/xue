@@ -2,14 +2,15 @@
 // The rules for earning are in src/core/pip/wardrobe.ts.
 import { Button } from "@ui-sdk/react/button";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
-import { type CSSProperties, type PointerEvent, useLayoutEffect, useRef, useState } from "react";
-import { COLOURS, colourOf, type DecorationId, DECORATIONS, type Slot } from "../../core/pip/decorations";
+import { useRef, useState } from "react";
+import { type DecorationId, DECORATIONS, type Look, type Slot } from "../../core/pip/decorations";
 import { onlyOwned, toggle, type Wardrobe, wardrobe } from "../../core/pip/wardrobe";
-import type { PipView, Stage } from "../../pip3d/stage";
+import type { PipView } from "../../pip3d/stage";
 import { Buddy } from "../Buddy";
 import { setLook, useLook, useStage } from "../pip-look";
 import { services } from "../services";
 import { Bubble, useSpoken } from "../SpeechBubble";
+import { BodyButtons, ColourButtons, Picture, Spinner } from "./parts";
 
 type Item = (typeof DECORATIONS)[number];
 
@@ -21,8 +22,6 @@ const SHELVES: { slot: Slot; label: string; picture: DecorationId }[] = [
   { slot: "back", label: "Back", picture: "butterfly-wings" },
   { slot: "hand", label: "Hand", picture: "balloon" },
 ];
-
-const TURN_PER_PX = 0.012;
 
 interface DressProps {
   /** Straight after learning something: Pip says so. */
@@ -59,6 +58,12 @@ export function DressScreen({ earned, onExit }: DressProps) {
       setTrying(on ? null : item);
     }
   };
+  const pick = (next: Look, line: string) => {
+    setLook(next);
+    setTrying(null);
+    setHappy(false);
+    setSaid(line);
+  };
   const keep = (item: Item) => {
     services.log.append({ type: "decoration_chosen", decoration: item.id }, services.clock.now());
     const now = wardrobe(services.log.all());
@@ -90,12 +95,9 @@ export function DressScreen({ earned, onExit }: DressProps) {
       <h1>Dress up Pip</h1>
       <div className="dr-columns">
         <div className="dr-pip">
-          <Spinner pip={pip} light={colourOf(look.colour).light}>
+          <Spinner pip={pip} colour={look.colour}>
             <Buddy mood={happy ? "wow" : "happy"} talking={talking} size={260} look={trying ? toggle(look, trying) : look} viewRef={pip} />
           </Spinner>
-          <Button className="dr-turn" aria-label="Turn Pip round" onClick={() => pip.current?.spin(Math.PI)}>
-            ↻
-          </Button>
           <div className="dr-says">
             <Bubble line={line} onSay={say} />
             {trying && closet.choices > 0 && (
@@ -115,10 +117,14 @@ export function DressScreen({ earned, onExit }: DressProps) {
           <TabsList aria-label="What to change" className="dr-tabs">
             {SHELVES.map((s) => (
               <TabsTab key={s.slot} value={s.slot} className="dr-tab">
-                <Picture stage={stage} id={s.picture} />
+                <Picture of={stage.picture(s.picture)} />
                 {s.label}
               </TabsTab>
             ))}
+            <TabsTab value="body" className="dr-tab">
+              <Picture of={stage.bodyPicture(look.body === "pip" ? "unicorn" : look.body, look.colour)} />
+              Body
+            </TabsTab>
             <TabsTab value="colour" className="dr-tab">
               <span className="dr-paint" aria-hidden />
               Colour
@@ -131,32 +137,18 @@ export function DressScreen({ earned, onExit }: DressProps) {
                 const on = trying?.id === d.id || (!(trying?.slot === d.slot) && look.worn[d.slot] === d.id);
                 return (
                   <Button key={d.id} className="dr-item" data-owned={owned || undefined} aria-pressed={on} aria-label={owned ? d.name : `${d.name}, not collected yet`} onClick={() => tap(d)}>
-                    <Picture stage={stage} id={d.id} />
+                    <Picture of={stage.picture(d.id)} />
                     <span>{d.name}</span>
                   </Button>
                 );
               })}
             </TabsPanel>
           ))}
+          <TabsPanel value="body" className="dr-grid">
+            <BodyButtons stage={stage} look={look} pip={pip} onPick={pick} />
+          </TabsPanel>
           <TabsPanel value="colour" className="dr-grid">
-            {COLOURS.map((c) => (
-              <Button
-                key={c.id}
-                className="dr-item"
-                data-owned
-                aria-pressed={look.colour === c.id}
-                onClick={() => {
-                  setLook({ ...look, colour: c.id });
-                  setTrying(null);
-                  setHappy(false);
-                  setSaid(`${c.name}!`);
-                  pip.current?.hop();
-                }}
-              >
-                <span className="dr-swatch" style={{ background: c.body }} aria-hidden />
-                <span>{c.name}</span>
-              </Button>
-            ))}
+            <ColourButtons look={look} pip={pip} onPick={pick} />
           </TabsPanel>
         </Tabs>
       </div>
@@ -173,41 +165,3 @@ function hello({ choices, owned }: Wardrobe, earned: boolean): string {
 
 const tryingLine = (d: Item, choices: number) =>
   choices > 0 ? `${d.name}! Shall I keep it?` : `${d.name}! Learn something new, then you can choose it for me to keep.`;
-
-/** Drag sideways to turn Pip. Up and down still scrolls the page. */
-function Spinner({ pip, light, children }: { pip: React.RefObject<PipView | null>; light: string; children: React.ReactNode }) {
-  const from = useRef<number | null>(null);
-  const move = (e: PointerEvent) => {
-    if (from.current === null) return;
-    pip.current?.turnBy((e.clientX - from.current) * TURN_PER_PX);
-    from.current = e.clientX;
-  };
-  const stop = () => (from.current = null);
-  return (
-    <div
-      className="dr-spinner"
-      style={{ "--light": light } as CSSProperties}
-      onPointerDown={(e) => {
-        from.current = e.clientX;
-        e.currentTarget.setPointerCapture(e.pointerId);
-      }}
-      onPointerMove={move}
-      onPointerUp={stop}
-      onPointerCancel={stop}
-    >
-      {children}
-    </div>
-  );
-}
-
-function Picture({ stage, id }: { stage: Stage; id: DecorationId }) {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  useLayoutEffect(() => {
-    const picture = stage.picture(id);
-    const to = canvas.current!;
-    to.width = picture.width;
-    to.height = picture.height;
-    to.getContext("2d")!.drawImage(picture, 0, 0);
-  }, [stage, id]);
-  return <canvas ref={canvas} className="dr-picture" aria-hidden />;
-}

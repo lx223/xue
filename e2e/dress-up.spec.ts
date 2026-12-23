@@ -1,23 +1,52 @@
 import type { Page } from "@playwright/test";
 import type { TutorEventBody } from "../src/core/events/types";
-import { expect, expectFits, history, openAs, openGrownUps, openTimesTables, play, playRound, SAM, startSession, test } from "./pip";
+import { chooseYourPip, expect, expectFits, history, openAs, openGrownUps, openPip, openTimesTables, play, playRound, SAM, startSession, test } from "./pip";
 
 const PLACED: TutorEventBody = { type: "placement_done", year: "Y2", subjects: ["MA"], probed: 0, gaps: [] };
 const home = (page: Page) => page.getByRole("heading", { name: "Hi Sam!" });
 const dressUp = (page: Page) => page.getByRole("button", { name: /^Dress up Pip/ });
 const saved = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem("tutor.pip.v1") ?? "null") as unknown);
 
-/** Pip stays flat, with nothing to dress up, in a browser that can't draw 3D. True if this one can. */
-async function in3D(page: Page) {
-  const can = await page.evaluate(async () => {
+const has3D = (page: Page) =>
+  page.evaluate(async () => {
     const gl = document.createElement("canvas").getContext("webgl2");
     await new Promise((r) => setTimeout(r, 500)); // Safari on a machine without a graphics chip gives 3D, then takes it back
     return !!gl && !gl.isContextLost();
   });
+
+/** Pip stays flat, with nothing to dress up, in a browser that can't draw 3D. True if this one can. */
+async function in3D(page: Page) {
+  const can = await has3D(page);
   if (can) await expect(page.locator(".buddy-3d")).toBeVisible();
   else await expect(dressUp(page)).toHaveCount(0);
   return can;
 }
+
+test("a new child chooses their Pip before a grown-up sets it up", async ({ page }) => {
+  await openPip(page);
+  const body = (await has3D(page)) ? "unicorn" : "pip"; // a flat Pip comes in every colour, but only as Pip
+  if (body === "unicorn") {
+    await page.getByRole("button", { name: "Unicorn" }).click();
+    await expect(page.locator(".bubble")).toContainText("I'm a unicorn!");
+  }
+  await page.getByRole("button", { name: "Pink" }).click();
+  await chooseYourPip(page);
+  await page.getByLabel("Child's first name").fill("Sam");
+  await page.getByRole("button", { name: "Start" }).click();
+  await expect(home(page)).toBeVisible();
+  expect(await saved(page)).toEqual({ body, colour: "pink", worn: {} });
+});
+
+test("Pip can turn into something else later, and keeps what Pip has on", async ({ page }) => {
+  await openAs(page, SAM, [PLACED, { type: "decoration_chosen", decoration: "crown" }]);
+  if (!(await in3D(page))) return;
+  await dressUp(page).click();
+  await page.getByRole("button", { name: "Crown" }).click();
+  await page.getByRole("tab", { name: "Body" }).click();
+  await page.getByRole("button", { name: "Dragon" }).click();
+  await expect(page.locator(".bubble")).toContainText("I'm a dragon!");
+  expect(await saved(page)).toEqual({ body: "dragon", colour: "teal", worn: { hat: "crown" } });
+});
 
 test("a child chooses a decoration, and Pip still has it on after a reload", async ({ page }) => {
   await openAs(page, SAM);
@@ -45,7 +74,7 @@ test("a child chooses a decoration, and Pip still has it on after a reload", asy
   await page.getByRole("button", { name: "back", exact: true }).click();
   await page.reload();
   await expect(page.getByRole("button", { name: "Dress up Pip", exact: true })).toBeVisible();
-  expect(await saved(page)).toEqual({ colour: "purple", worn: { hat: "wizard-hat" } });
+  expect(await saved(page)).toEqual({ body: "pip", colour: "purple", worn: { hat: "wizard-hat" } });
 });
 
 test("learning a lesson earns a choice straight away", async ({ page }) => {
@@ -103,10 +132,10 @@ test("deleting progress also undresses Pip", async ({ page }) => {
   await dressUp(page).click();
   await page.getByRole("button", { name: "Crown" }).click();
   await page.getByRole("button", { name: "back", exact: true }).click();
-  expect(await saved(page)).toEqual({ colour: "teal", worn: { hat: "crown" } });
+  expect(await saved(page)).toEqual({ body: "pip", colour: "teal", worn: { hat: "crown" } });
   await openGrownUps(page);
   await page.getByRole("tab", { name: "Settings" }).click();
   await page.getByRole("button", { name: "Reset progress" }).click();
   await page.getByRole("button", { name: "Delete progress" }).click();
-  expect(await saved(page)).toEqual({ colour: "teal", worn: {} });
+  expect(await saved(page)).toEqual({ body: "pip", colour: "teal", worn: {} });
 });
