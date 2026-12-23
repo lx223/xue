@@ -3,7 +3,7 @@
 import type { PhononTTS } from "phonon-tts";
 import { clearOldFiles, downloadFile } from "./download";
 import { audioRunning, say, stopPlaying, unlockAudio } from "./player";
-import { DEVICE_VOICE, voiceFolder } from "./voices";
+import { DEVICE_VOICE, type Pace, PACES, voiceFolder } from "./voices";
 
 /** Below this many seconds of speech per second of work, a voice that keeps up in the test would stutter in a lesson. */
 const FAST_ENOUGH = 1.3;
@@ -31,6 +31,7 @@ const stored = (key: string) => {
 };
 
 let wanted: string = DEVICE_VOICE;
+let wantedPace: Pace = "normal";
 let tts: PhononTTS | undefined;
 let speaker: string; // the voice `tts` speaks in: `wanted`, or the one before it until the new one has downloaded
 let attempt: AbortController | undefined; // the download and start-up under way
@@ -46,8 +47,10 @@ function savingData(): boolean {
   return !!c?.saveData || c?.type === "cellular";
 }
 
-/** Use this voice from now on, and start getting it ready. */
-export function chooseVoice(id: string) {
+/** Use this voice and pace from now on, and start getting them ready. */
+export function chooseVoice(id: string, pace: Pace) {
+  if (pace !== wantedPace) unload(); // the pace is set when the voice starts, so start it again: its files are kept
+  wantedPace = pace;
   wanted = id;
   if (stored(STARTING_KEY)) {
     store(STARTING_KEY, null);
@@ -112,7 +115,12 @@ async function load(signal: AbortSignal) {
     mark();
     document.addEventListener("visibilitychange", mark);
     addEventListener("pagehide", leaving);
-    made = await PhononTTS.load({ lang: "en", cache: false, model: { weights: { q8 }, tokenizer, config } }); // download.ts keeps the files
+    made = await PhononTTS.load({
+      lang: "en",
+      model: { weights: { q8 }, tokenizer, config },
+      conditions: { duration_delta: PACES[wantedPace].stretch },
+      cache: false, // download.ts keeps the files
+    });
     speaker = wanted;
     await addVoice(made, wanted, signal);
     // The first go also warms the engine up, so the better of two is what a lesson will get.
@@ -128,7 +136,7 @@ async function load(signal: AbortSignal) {
       return giveUp("slow");
     }
     tts = made;
-    if (wanted !== speaker) chooseVoice(wanted);
+    if (wanted !== speaker) chooseVoice(wanted, wantedPace);
     void clearOldFiles(voiceFolder()).catch(() => {}); // only tidying up
   } catch (e) {
     made?.dispose();

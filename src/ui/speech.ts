@@ -2,6 +2,7 @@
 
 import { reportProblem } from "../analytics";
 import * as natural from "./voice/natural";
+import { type Pace, PACES } from "./voice/voices";
 
 let voice: SpeechSynthesisVoice | undefined;
 // ?mute=1 turns speech off (for silent testing / automated checks).
@@ -111,9 +112,19 @@ export function readInTurn(lines: string[], onLine: (i: number) => void, delayMs
   };
 }
 
-/** Use this voice from now on (an id from voice/voices.ts). Nothing is downloaded while speech is off. */
-export function chooseVoice(id: string) {
-  if (!muted) natural.chooseVoice(id);
+let rate = PACES.normal.rate;
+/** Use this voice (an id from voice/voices.ts) and pace from now on. Nothing is downloaded while speech is off. */
+export function chooseVoice(id: string, pace: Pace = "normal") {
+  rate = PACES[pace].rate;
+  if (!muted) natural.chooseVoice(id, pace);
+}
+
+let respell = (text: string) => text;
+/** Say the child's name as a grown-up has respelt it ("Shivawn" for Siobhan). The words on screen don't change. */
+export function sayNameLike(name: string, sound: string | undefined) {
+  const letters = name.replace(/[\\^$.*+?()[\]{}|/]/g, "\\$&");
+  const whole = new RegExp(`(?<!\\p{L})${letters}(?!\\p{L})`, "gu");
+  respell = sound ? (text) => text.replace(whole, () => sound) : (text) => text;
 }
 
 /** Speak a line; resolves when finished (or after an estimate if TTS is unavailable). */
@@ -128,7 +139,7 @@ async function speakNaturally(text: string): Promise<void> {
   const mine = generation;
   const outOfDate = () => generation !== mine || stoppedAt === mine;
   if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel(); // an earlier line, from before the voice was ready
-  if ((await natural.sayNaturally(text, outOfDate)) || outOfDate()) return;
+  if ((await natural.sayNaturally(respell(text), outOfDate)) || outOfDate()) return;
   return speakOnDevice(text);
 }
 
@@ -142,7 +153,7 @@ export function speakInDeviceVoice(text: string): Promise<void> {
 
 async function speakOnDevice(text: string): Promise<void> {
   const mine = generation;
-  const estimate = Math.min(9000, 600 + text.split(/\s+/).length * 330);
+  const estimate = (Math.min(9000, 600 + text.split(/\s+/).length * 330) * PACES.normal.rate) / rate;
   const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
   if (muted || typeof speechSynthesis === "undefined") {
     if (!muted) reportProblem("no_voice");
@@ -159,10 +170,10 @@ async function speakOnDevice(text: string): Promise<void> {
     return wait(muted ? 300 : estimate);
   }
   return new Promise((resolve) => {
-    const u = new SpeechSynthesisUtterance(speakable(text));
+    const u = new SpeechSynthesisUtterance(speakable(respell(text)));
     u.voice = chosen;
     u.lang = "en-GB";
-    u.rate = 0.92;
+    u.rate = rate;
     u.pitch = 1.15;
     let done = false;
     const finish = () => {
