@@ -168,7 +168,7 @@ describe("lazy loading per subject", () => {
     const all = await loadCatalog(["MA", "EN", "SC", "CO"]);
     expect(all.report.curriculumFiles.length).toBeGreaterThan(ma.report.curriculumFiles.length);
     expect(all.report.curriculumProblems).toEqual([]);
-  });
+  }, 30_000); // reads every lesson there is: 3 s when alone, over the usual 5 s limit on a busy machine
 
   it("stops at a school year when asked, with no problems from renames or prerequisites left out", async () => {
     const r = await loadCatalog(["MA"], 0, { upToYear: "Y1" });
