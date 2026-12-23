@@ -43,6 +43,17 @@ const next = (...events: TutorEventBody[]) => {
   return takeTurns(learn, C, log).map((x) => x.unit);
 };
 
+it("waits for a lesson in another subject only if the child is learning that subject", () => {
+  const maths = file("MA", "Y5");
+  const science = file("SC", "Y5");
+  science.objectives[0].knowledge_points[0].prerequisites = ["MA.Y5.AA.1.k1"];
+  const { curriculum } = loadKnowledgePoints([maths, science]);
+  const ready = (subjects: string[]) =>
+    eligible(curriculum, computeMastery([], curriculum), 100, { scope: { year: "Y5", subjects } }).learn.map((x) => x.unit);
+  expect(ready(["MA", "SC"])).not.toContain("SC.Y5.AA.1.k1");
+  expect(ready(["SC"])).toContain("SC.Y5.AA.1.k1");
+});
+
 describe("subjects take turns", () => {
   it("starts with maths, and keeps each subject's own order", () => {
     expect(next()).toEqual(["MA.Y5.AA.1.k1", "MA.Y5.AA.1.k2", "EN.Y5.AA.1.k1", "EN.Y5.AA.1.k2"]);

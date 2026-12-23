@@ -94,6 +94,7 @@ export function takeTurns(learn: Candidate[], c: Curriculum, events: TutorEvent[
 /**
  * Rules decide what is allowed. Pickers may only choose from this set.
  * Prereqs count as met once "secure" (quiz passed): waiting for the delayed re-check would stall progress.
+ * A prereq in a subject the child isn't learning in Pip counts as met too.
  * Units without content are skipped; a prereq without content is seen through to its own prereqs.
  */
 export function eligible(c: Curriculum, mastery: Map<UnitId, Mastery>, now: number, opts: EligibleOptions = {}): Eligible {
@@ -108,7 +109,8 @@ export function eligible(c: Curriculum, mastery: Map<UnitId, Mastery>, now: numb
     const pm = mastery.get(p);
     if (isSecureOrBetter(pm)) return true;
     const pu = scope && findUnit(c, p);
-    return !!(pu && assumedKnown(c, pu, pm, scope));
+    // A subject the child isn't learning here is learnt elsewhere: a science lesson can't wait for maths that never comes.
+    return !!pu && (!scope.subjects.includes(pu.subject) || assumedKnown(c, pu, pm, scope));
   };
   for (const u of unitsInOrder(c)) {
     const m = mastery.get(u.id);

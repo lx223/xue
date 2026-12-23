@@ -1,7 +1,7 @@
 // Draws the representation visuals added with the widget set (see MoreVisual in core/content/types.ts),
 // plus tables, sets (Venn, Carroll), reading passages, data-drawn diagrams, pictures and spoken audio.
 import { UnitMeasureSVG } from "./measure-units";
-import { useContext, useEffect, useRef, useState } from "react";
+import { type CSSProperties, useContext, useEffect, useRef, useState } from "react";
 import { markedLines, splitText } from "../core/content/text";
 import type { DiagramElement, MoreVisual, Visual } from "../core/content/types";
 import { readInTurn, speak, stopSpeaking } from "../ui/speech";
@@ -458,7 +458,7 @@ export function MoreVisualView({ visual, render }: { visual: MoreVisual; render:
       return <MarkedView text={v.text} label={v.label} />;
     case "diagram":
       return (
-        <div className="visual v-diagram" style={{ aspectRatio: `${v.w} / ${v.h}` }}>
+        <div className="visual v-diagram" style={{ "--wide": v.w / v.h } as CSSProperties}>
           <DiagramSVG {...v} />
         </div>
       );
