@@ -28,6 +28,11 @@ const FILES = [
   ["hugh.safetensors", `${VOICES}/YyKcxPG7iIgS3jsK.safetensors`, "3169d74b47a54d1eb15e4c243f56393abe9fe90c7e1c308ecf96ee67618b152a"],
   ["toby.safetensors", `${VOICES}/dME3IWyZBvmh1n1q.safetensors`, "09ab315c7f4b72b4d71e66cb756184cedfb1f14d222d096e115bf95bfe7b29dc"],
   ["alfie.safetensors", `${VOICES}/X6NceqF285Gr04gb.safetensors`, "4de75497fff3030168e8aa6dca23ffeb332b1bc8c25d0bf3507ceadac953ae9c"],
+  ["fennick.safetensors", `${VOICES}/cXoIXJ2llS8S0WOW.safetensors`, "a05944e4c69d61d10d66f689175ba0b081930df2d77b22f04d00ac40d3d69ecb"],
+  ["fairy-godmother.safetensors", `${VOICES}/QXNr0SvkukLB4wPq.safetensors`, "f390c09f5e279c0f2171995a534b92f5ca5c83443906879da68fc27445f89d89"],
+  ["aldric.safetensors", `${VOICES}/gSgG5Tor0GPEnqzC.safetensors`, "a83430cc022b85c83753f859f9e44f406651646dab994fced8ef7a9a88005971"],
+  ["bramwell.safetensors", `${VOICES}/y2eiKxtQo2B67deU.safetensors`, "b3cea6789aeb58822af16ba08c4e5105d7febb840dcb67b47f426c19d1a8f209"],
+  ["silas.safetensors", `${VOICES}/xPDpsV3F592srkjA.safetensors`, "a09f615b0084980ebc4076d71550bf73ccd8d4df076bbbee4a9beb523a1379d9"],
 ];
 
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");

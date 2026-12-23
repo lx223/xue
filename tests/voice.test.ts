@@ -116,6 +116,29 @@ describe("the natural voice", () => {
     expect(played.mock.calls).toEqual([["one", "hugh"], ["two", "freya"]]); // the old voice until the new one is here
     expect(loads).toHaveBeenCalledTimes(1);
   });
+  it("starts the voice again at a new pace", async () => {
+    const { chooseVoice, speak } = await open();
+    await vi.advanceTimersByTimeAsync(5000);
+    chooseVoice("hugh", "slower");
+    await vi.advanceTimersByTimeAsync(5000);
+    await speak("hello");
+    expect(played).toHaveBeenCalledWith("hello", "hugh");
+    expect(loads.mock.calls.map(([o]) => (o as { conditions: unknown }).conditions)).toEqual([{ duration_delta: 0 }, { duration_delta: 0.5 }]);
+  });
+  it("says the child's name as respelt, and only the name", async () => {
+    const { sayNameLike, speak } = await open("device");
+    sayNameLike("Sam", "Samm");
+    await speak("Hi Sam! Sam's sums are the same, Samuel.");
+    sayNameLike("Zoë (Zo)", "Zoey");
+    await speak("Well done, Zoë (Zo)!");
+    for (const name of ["Mary-Jane", "D'Arcy"]) {
+      sayNameLike(name, "Dee");
+      await speak(`Hi ${name}!`);
+    }
+    sayNameLike("Sam", undefined);
+    await speak("Hi Sam!");
+    expect(onDevice.mock.calls.flat()).toEqual(["Hi Samm! Samm's sums are the same, Samuel.", "Well done, Zoey!", "Hi Dee!", "Hi Dee!", "Hi Sam!"]);
+  });
   it("starts afresh when a grown-up changes their mind twice during the download", async () => {
     download = () => new Promise(() => {}); // never arrives
     const { chooseVoice, speak } = await open();

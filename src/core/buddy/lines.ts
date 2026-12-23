@@ -31,6 +31,7 @@ export type LineKey =
   | "placement_skipped"
   | "again_done"
   | "practise_more_intro"
+  | "journey_ready"
   | "topic_intro"
   | "topic_all"
   | "topic_most"
@@ -72,6 +73,7 @@ export const LINES: LineBank = {
   placement_skipped: ["No problem, {name}! Let's start learning."],
   again_done: ["Good practising, {name}! That keeps it fresh in your brain."],
   practise_more_intro: ["Let's practise “{title}”. I'll help if you get stuck."],
+  journey_ready: ["That's every lesson on this journey, {name}! Now you're ready for the big finish: “{finale}”."],
   topic_intro: ["Topic check! Here are {count} questions from “{topic}”, all mixed up. No hints this time. Show me what you know, {name}!"],
   topic_all: ["Every single one right! Brilliant, {name}!"],
   topic_most: ["Well done, {name}! You remembered lots of it."],

@@ -49,6 +49,8 @@ export interface GeneratorDef {
   generate: Generator;
   /** Params a pack may pass; checked when packs load. */
   params: Schema;
+  /** What a lesson pack needs of these params beyond their schema. The end of a journey asks one question, so it doesn't. */
+  packProblems?(params: Record<string, unknown>): string[];
   /** Misconception ids this generator can emit for these params. Packs must explain each one. */
   emits(params: Record<string, unknown>): string[];
   /** What band 3 makes harder, when the content:check difficulty measure can't see it (see core/content/lint.ts). */

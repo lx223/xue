@@ -31,7 +31,7 @@ test("a child learns something new, and still knows it a week later", async ({ p
     },
   });
   expect(end).toBeUndefined(); // the session ran to its end
-  expect(stages).toEqual(["check", "episode", "practise", "quiz", "reflect", "celebrate"]);
+  expect(stages).toEqual(["journey", "check", "episode", "practise", "quiz", "reflect", "celebrate", "journey"]);
   expect(hinted, "a wrong practice answer gets a second go").toBe(true);
   await skipDressUp(page);
   await expect(page.getByRole("heading", { name: "Hi Sam!" })).toBeVisible();

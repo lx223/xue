@@ -1,10 +1,11 @@
 import { Button } from "@ui-sdk/react/button";
 import { Field, FieldDescription, FieldLabel } from "@ui-sdk/react/field";
+import { Input } from "@ui-sdk/react/input";
 import { Radio, RadioGroup, RadioIndicator } from "@ui-sdk/react/radio";
 import { useEffect, useRef, useState } from "react";
-import { chooseVoice, speakInDeviceVoice, stopSpeaking } from "../speech";
+import { chooseVoice, speak, speakInDeviceVoice, stopSpeaking } from "../speech";
 import { forgetTrouble, voiceTrouble } from "./natural";
-import { DEVICE_VOICE, sampleUrl, VOICES } from "./voices";
+import { CHARACTERS, DEVICE_VOICE, type Pace, PACES, sampleUrl, VOICES } from "./voices";
 
 const TROUBLE = {
   slow: "This device was too slow for these voices, so Pip uses the device's own voice.",
@@ -12,7 +13,7 @@ const TROUBLE = {
 };
 
 /** Which voice Pip speaks in, with a button to hear each one. Hearing one doesn't need the big download. */
-export function VoicePicker({ value, onChange }: { value: string; onChange: (id: string) => void }) {
+export function VoicePicker({ value, pace, onChange }: { value: string; pace: Pace; onChange: (id: string) => void }) {
   const [playing, setPlaying] = useState<string | null>(null);
   const [trouble, setTrouble] = useState(voiceTrouble);
   const audio = useRef<HTMLAudioElement | null>(null);
@@ -45,7 +46,7 @@ export function VoicePicker({ value, onChange }: { value: string; onChange: (id:
         Tap Hear to listen. The named voices download about 65 MB, once. Pip speaks in this device's own voice until that is done.
       </FieldDescription>
       <RadioGroup value={value} onValueChange={(v) => onChange(String(v))} className="gu-voices">
-        {[...VOICES, { id: DEVICE_VOICE, name: "This device's voice", about: "No download" }].map((v) => (
+        {[...VOICES, ...CHARACTERS, { id: DEVICE_VOICE, name: "This device's voice", about: "No download" }].map((v) => (
           <div key={v.id} className="gu-voice">
             <label>
               <Radio value={v.id}>
@@ -71,13 +72,48 @@ export function VoicePicker({ value, onChange }: { value: string; onChange: (id:
             onClick={() => {
               forgetTrouble();
               setTrouble(null);
-              chooseVoice(value);
+              chooseVoice(value, pace);
             }}
           >
             Try again
           </Button>
         </p>
       )}
+    </Field>
+  );
+}
+
+export function PacePicker({ value, onChange }: { value: Pace; onChange: (p: Pace) => void }) {
+  return (
+    <Field>
+      <FieldLabel>How fast Pip speaks</FieldLabel>
+      <RadioGroup value={value} onValueChange={(v) => onChange(v as Pace)} className="gu-theme-group">
+        {Object.entries(PACES).map(([id, { label }]) => (
+          <label key={id} className="gu-theme">
+            <Radio value={id}>
+              <RadioIndicator />
+            </Radio>
+            {label}
+          </label>
+        ))}
+      </RadioGroup>
+    </Field>
+  );
+}
+
+/** For a name Pip gets wrong: spell it the way it sounds. Hear says it in the voice Pip has now. */
+export function NameSound({ name, value, onChange }: { name: string; value: string; onChange: (sound: string) => void }) {
+  const sound = value.trim();
+  return (
+    <Field name="nameSound">
+      <FieldLabel>Say the name like this</FieldLabel>
+      <div className="gu-row">
+        <Input value={value} onValueChange={onChange} maxLength={30} autoComplete="off" placeholder="e.g. Shivawn for Siobhan" />
+        <Button type="button" className="gu-button" disabled={!name} onClick={() => void speak(`Well done, ${sound || name}!`)}>
+          Hear the name
+        </Button>
+      </div>
+      <FieldDescription>Only if Pip says it wrong. Spell it the way it sounds. The name on screen stays the same.</FieldDescription>
     </Field>
   );
 }
