@@ -25,7 +25,7 @@ npm run content:coverage -- --year Y3   # which knowledge points of a year have 
 ```
 
 - On first run, a grown-up enters the child's name, one interest (it sets the story theme) and an optional reward.
-- **Grown-ups** button (press and hold for 2 s) has these tabs:
+- **Grown-ups** button (press and hold for 2 s, then the PIN if there is one) has these tabs:
   - progress, with "still knew it" proof
   - content review: watch every episode, and see what loaded, what was rejected and how many knowledge points have no content yet
   - settings
@@ -286,12 +286,20 @@ To change the flow, edit `src/core/session/flows.ts`.
 
 ## Learning time
 
-Grown-ups → Progress shows how long the child has learnt each day, by subject. In Settings a grown-up can set a daily limit.
+Grown-ups → Progress shows how long the child has learnt each day, by subject. There is a daily limit of 30 minutes (`DEFAULT_LIMIT`) until a grown-up changes it or turns it off, at setup or in Settings. Families from before the limit are told in the grown-ups area until they press OK.
 
 - **What counts.** Lessons, practice, checks, times tables rounds, and piano lessons and songs, while they are on screen. Menus and dressing up Pip don't count. Two minutes after the last sign of the child, counting stops until the next one (`IDLE_MS` in `src/core/time/learning-time.ts`). A sign is a tap, a key, a mouse move, the next part of a lesson, or a note played on or by the piano.
 - **A new module** calls `useLearningTime(area)` in the component that teaches or plays, and adds its area to `AREAS`. It calls `stillLearning()` when it can tell the child is there without a touch, for example when it hears a note. Before it starts something and when something ends, it checks `isTimeUp(profile)` and goes to the home screen if so.
 - **When the time is up,** the child finishes what they are on. Then the home screen says so and offers no more lessons until the next day. A grown-up can allow 15 more minutes in Progress.
 - Times are in `tutor.time.v1` on the device, apart from the event log, which would otherwise grow with every few seconds. They aren't in the list of what Pip shares (see "Analytics").
+
+## The grown-ups' PIN
+
+A grown-up can set a 4-number PIN at setup or in Settings. Without one, Grown-ups opens with a press and hold.
+
+- Five wrong tries in a row pause it for 5 minutes.
+- **Forgotten:** the PIN is removed 24 hours after someone asks, and progress stays. The wait stops a child tapping past it. Entering the right PIN calls the reset off and says that someone asked.
+- The rules are in `src/core/pin/pin.ts`. The PIN is stored as it is in `tutor.pin.v1`, because hashing 4 numbers would protect nothing. It stops a child, not someone who opens the browser's storage or changes the device's clock.
 
 ## Checks and deploys
 

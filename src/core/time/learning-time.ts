@@ -7,6 +7,9 @@ export const MINUTE = 60_000;
 /** After this long with no sign of a child, counting stops until the next one. Long enough to read a page or think. */
 export const IDLE_MS = 2 * MINUTE;
 
+/** The daily limit until a grown-up chooses one, in minutes. */
+export const DEFAULT_LIMIT = 30;
+
 /** What time can be spent on: a subject code, or a module that isn't a school subject. */
 export const AREAS: Record<string, string> = { ...SUBJECTS, piano: "Piano" };
 

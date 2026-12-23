@@ -30,12 +30,13 @@ import { DEFAULT_YEAR } from "../core/planner/scope";
 import { InstallCard } from "./install/Install";
 import { useUpdate } from "../offline";
 import { setLook } from "./pip-look";
+import { PinCard } from "./pin/PinField";
 import { type Profile, services, subjectsFor } from "./services";
 import { SharingNotice, SharingSwitch } from "./Sharing";
 import { PianoReport } from "./piano/PianoReport";
 import { TablesReport } from "./tables/TablesReport";
 import { clearTimes } from "./time/learning-time";
-import { LearningTimeCard, LimitCard } from "./time/LearningTimeCard";
+import { LearningTimeCard, LimitCard, LimitNotice } from "./time/LearningTimeCard";
 
 const STATE: Record<MasteryState, { label: string; tone: string }> = {
   unknown: { label: "Not started", tone: "muted" },
@@ -94,6 +95,8 @@ export function ParentPage({ profile, onProfile, onClose }: { profile: Profile; 
             </Button>
           </section>
         )}
+
+        {profile.dailyMinutes === undefined && <LimitNotice profile={profile} onProfile={onProfile} />}
 
         {CAN_SHARE && profile.sharing === undefined && <SharingNotice onDone={(sharing) => onProfile({ ...profile, sharing })} />}
 
@@ -169,6 +172,8 @@ export function ParentPage({ profile, onProfile, onClose }: { profile: Profile; 
           </section>
 
           <LimitCard profile={profile} onProfile={onProfile} />
+
+          <PinCard />
 
           {CAN_SHARE && (
             <section className="gu-card">

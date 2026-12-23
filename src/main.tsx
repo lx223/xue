@@ -7,6 +7,7 @@ import "./widgets/widgets.css"; // imported here, not only by the lazy widgets, 
 import "./ui/styles.css";
 import "./ui/grownups.css";
 import "./ui/time/time.css";
+import "./ui/pin/pin.css";
 import "./ui/touch.css"; // phone and tablet rules override the rest
 import "./ui/choose/choose.css";
 import "./ui/piano/piano.css";

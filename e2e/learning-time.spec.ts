@@ -103,3 +103,16 @@ test("the piano counts too, and a child finishes the song they are on", async ({
   await expect(page.getByRole("heading", { name: "All done for today!" })).toBeVisible();
   expect((await counted(page)).piano).toBeGreaterThan(1500);
 });
+
+test("a family from before the limit gets 30 minutes a day, and is told about it", async ({ page }) => {
+  await openAs(page, { ...SAM, dailyMinutes: undefined, sharing: false });
+  await expect(page.getByText("30 minutes left today")).toBeVisible();
+  await openGrownUps(page);
+  await expect(page.getByRole("heading", { name: "New in Pip: a daily limit" })).toBeVisible();
+  await page.getByLabel("Learning time each day").first().selectOption("No limit");
+  await page.getByRole("button", { name: "OK", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "New in Pip: a daily limit" })).toBeHidden();
+  await page.getByRole("button", { name: "Back to Pip" }).click();
+  await expect(page.getByRole("heading", { name: "Hi Sam!" })).toBeVisible();
+  await expect(page.getByText("left today")).toHaveCount(0);
+});

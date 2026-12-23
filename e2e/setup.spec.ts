@@ -11,13 +11,18 @@ test("a grown-up sets up Pip, and it is remembered next time", async ({ page }) 
   await page.getByLabel("School year").selectOption({ label: "Year 3" });
   await page.getByRole("switch", { name: "Set a real-world reward" }).click();
   await page.getByLabel("The reward").fill("a swim");
+  await expect(page.getByLabel("Learning time each day")).toHaveValue("30");
+  await page.getByLabel("PIN for grown-ups").fill("48");
+  await expect(start).toBeDisabled(); // half a PIN
+  await page.getByLabel("PIN for grown-ups").fill("4826");
   await start.click();
   await expect(page.getByRole("heading", { name: "Hi Amina!" })).toBeVisible();
+  await expect(page.getByText("30 minutes left today")).toBeVisible();
 
   await page.reload();
   await expect(page.getByRole("heading", { name: "Hi Amina!" })).toBeVisible();
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("tutor.profile.v1")!));
-  expect(saved).toMatchObject({ name: "Amina", year: "Y3", reward: { goal: 3, text: "a swim" } });
+  expect(saved).toMatchObject({ name: "Amina", year: "Y3", reward: { goal: 3, text: "a swim" }, dailyMinutes: 30 });
 });
 
 test("a grown-up can turn subjects off, but not all of them", async ({ page }) => {

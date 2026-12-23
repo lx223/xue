@@ -18,7 +18,7 @@ type PipWindow = Window & {
   __phase?: "play" | "turn" | "react";
 };
 
-export const SAM: Profile = { name: "Sam", theme: "dinosaurs", year: "Y2" };
+export const SAM: Profile = { name: "Sam", theme: "dinosaurs", year: "Y2", dailyMinutes: 0 };
 
 /** What each page has sent to PostHog. The e2e build sends it to /posthog on the test server (.env.e2e), answered here. */
 const requests = new WeakMap<Page, Request[]>();

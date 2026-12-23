@@ -1,6 +1,6 @@
 // Counts learning time in the browser and keeps it on this device. The rules are in src/core/time/learning-time.ts.
 import { useEffect, useSyncExternalStore } from "react";
-import { ActiveTimer, addTime, allowMore, type TimeLog, timeLeft } from "../../core/time/learning-time";
+import { ActiveTimer, addTime, allowMore, DEFAULT_LIMIT, type TimeLog, timeLeft } from "../../core/time/learning-time";
 import { type Profile, services } from "../services";
 
 const KEY = "tutor.time.v1";
@@ -40,8 +40,11 @@ export function clearTimes() {
   }
 }
 
+/** The daily limit in minutes, or 0 for none. */
+export const limitOf = (p: Profile) => p.dailyMinutes ?? DEFAULT_LIMIT;
+
 /** What is left of today's limit, in ms. Null when there is no limit. */
-export const timeLeftToday = (p: Profile) => (p.dailyMinutes ? timeLeft(timeLog(), services.clock.now(), p.dailyMinutes) : null);
+export const timeLeftToday = (p: Profile) => (limitOf(p) ? timeLeft(timeLog(), services.clock.now(), limitOf(p)) : null);
 
 /** Check before starting something new, never part-way through: a child always finishes what they are on. */
 export function isTimeUp(p: Profile) {
@@ -50,8 +53,7 @@ export function isTimeUp(p: Profile) {
 }
 
 export function allowMoreToday(p: Profile, minutes: number) {
-  const { dailyMinutes } = p;
-  if (dailyMinutes) change((log) => allowMore(log, services.clock.now(), dailyMinutes, minutes));
+  if (limitOf(p)) change((log) => allowMore(log, services.clock.now(), limitOf(p), minutes));
 }
 
 let timer: ActiveTimer | null = null; // set while a child is learning and the page is showing

@@ -2,9 +2,12 @@
 import { Button } from "@ui-sdk/react/button";
 import { toast } from "@ui-sdk/react/toast";
 import { useState } from "react";
-import { AREAS, byArea, type Day, inWords, lastDays, limitToday, MINUTE } from "../../core/time/learning-time";
+import { isPin } from "../../core/pin/pin";
+import { AREAS, byArea, type Day, DEFAULT_LIMIT, inWords, lastDays, limitToday, MINUTE } from "../../core/time/learning-time";
+import { loadLock, setPin } from "../pin/lock";
+import { PinField } from "../pin/PinField";
 import { type Profile, services } from "../services";
-import { allowMoreToday, timeLog, useTimeLeft } from "./learning-time";
+import { allowMoreToday, limitOf, timeLog, useTimeLeft } from "./learning-time";
 
 const DAYS_SHOWN = 7;
 const LIMITS = [10, 15, 20, 30, 45, 60, 90, 120];
@@ -12,6 +15,7 @@ const EXTRA = 15; // minutes a grown-up can add to today with one tap
 
 export function LearningTimeCard({ profile, onSetLimit }: { profile: Profile; onSetLimit: () => void }) {
   const left = useTimeLeft(profile);
+  const limit = limitOf(profile);
   const log = timeLog();
   const now = services.clock.now();
   const days = lastDays(log, now, DAYS_SHOWN);
@@ -21,11 +25,11 @@ export function LearningTimeCard({ profile, onSetLimit }: { profile: Profile; on
       <h2>Learning time</h2>
       <p className="gu-note">
         <strong>{inWords(today.total)}</strong> today
-        {profile.dailyMinutes && `, with a limit of ${inWords(limitToday(log, now, profile.dailyMinutes))}`}.
+        {limit > 0 && `, with a limit of ${inWords(limitToday(log, now, limit))}`}.
         {left === 0 && ` ${profile.name}'s time is up until tomorrow.`}
       </p>
       <div className="gu-row">
-        {profile.dailyMinutes && (
+        {limit > 0 && (
           <Button
             className={left === 0 ? "gu-button gu-primary" : "gu-button"}
             onClick={() => {
@@ -37,7 +41,7 @@ export function LearningTimeCard({ profile, onSetLimit }: { profile: Profile; on
           </Button>
         )}
         <Button className="gu-button" onClick={onSetLimit}>
-          {profile.dailyMinutes ? "Change the limit" : "Set a daily limit"}
+          {limit ? "Change the limit" : "Set a daily limit"}
         </Button>
       </div>
       <TimeChart days={days} />
@@ -88,33 +92,66 @@ function TimeChart({ days }: { days: Day[] }) {
   );
 }
 
+export function LimitSelect({ value, onChange }: { value: number; onChange: (minutes: number) => void }) {
+  return (
+    <select className="gu-select" aria-label="Learning time each day" value={value} onChange={(e) => onChange(Number(e.target.value))}>
+      <option value={0}>No limit</option>
+      {LIMITS.map((m) => (
+        <option key={m} value={m}>
+          {inWords(m * MINUTE)}
+        </option>
+      ))}
+    </select>
+  );
+}
+
 export function LimitCard({ profile, onProfile }: { profile: Profile; onProfile: (p: Profile) => void }) {
   return (
     <section className="gu-card">
       <h2>Daily limit</h2>
-      <div className="gu-row">
-        <select
-          className="gu-select"
-          aria-label="Learning time each day"
-          value={profile.dailyMinutes ?? 0}
-          onChange={(e) => {
-            const dailyMinutes = Number(e.target.value) || undefined;
-            onProfile({ ...profile, dailyMinutes });
-            toast("Saved", { description: dailyMinutes ? `Up to ${inWords(dailyMinutes * MINUTE)} a day.` : "No daily limit." });
-          }}
-        >
-          <option value={0}>No limit</option>
-          {LIMITS.map((m) => (
-            <option key={m} value={m}>
-              {inWords(m * MINUTE)}
-            </option>
-          ))}
-        </select>
-      </div>
+      <LimitSelect
+        value={limitOf(profile)}
+        onChange={(dailyMinutes) => {
+          onProfile({ ...profile, dailyMinutes });
+          toast("Saved", { description: dailyMinutes ? `Up to ${inWords(dailyMinutes * MINUTE)} a day.` : "No daily limit." });
+        }}
+      />
       <p className="gu-fine">
-        When the time is up, {profile.name} can finish the lesson or song they are on. Then Pip says goodbye until tomorrow. You can allow more time for a day in
-        Progress.
+        When the time is up, {profile.name} can finish the lesson or song they are on. Then Pip says goodbye until tomorrow. You can allow more time for a
+        day in Progress.
       </p>
+    </section>
+  );
+}
+
+/** For families who set Pip up before there was a limit: why it is there, how to change it, and the chance to set a PIN. */
+export function LimitNotice({ profile, onProfile }: { profile: Profile; onProfile: (p: Profile) => void }) {
+  const [minutes, setMinutes] = useState(DEFAULT_LIMIT);
+  const [pin, setTyped] = useState("");
+  const [locked] = useState(() => loadLock() !== null);
+  return (
+    <section className="gu-card">
+      <h2>New in Pip: a daily limit</h2>
+      <p className="gu-note">
+        {profile.name} now has {inWords(DEFAULT_LIMIT * MINUTE)} of learning a day. When it's up, they finish what they're on, and Pip says goodbye until
+        tomorrow. Change it or turn it off here, or later in Settings.
+      </p>
+      <form
+        className="gu-form"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (isPin(pin)) setPin(pin);
+          onProfile({ ...profile, dailyMinutes: minutes });
+        }}
+      >
+        <LimitSelect value={minutes} onChange={setMinutes} />
+        {!locked && <PinField value={pin} onChange={setTyped} label="PIN for grown-ups (optional)" />}
+        <div className="gu-row">
+          <Button type="submit" className="gu-button gu-primary" disabled={pin !== "" && !isPin(pin)}>
+            OK
+          </Button>
+        </div>
+      </form>
     </section>
   );
 }
