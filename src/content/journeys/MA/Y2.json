@@ -215,5 +215,4585 @@
       ],
       "win": "The shop is open, {name}! So how do you count a huge pile without getting lost? Make tens, count the tens, then add the ones. You did it with every single pencil!"
     }
+  },
+  {
+    "id": "MA.Y2.treasure-map",
+    "area": "NPV",
+    "title": "The map to Hundred Island",
+    "icon": "world-map",
+    "question": "How do you find any number, even one you can't see?",
+    "open": "Look what I found, {name}! A treasure map. The path has 100 steps, but only a few have numbers on them. The clues are read out by a very old parrot. We'll have to listen well!",
+    "lessons": [
+      {
+        "unit": "MA.Y2.NPV.5.k1",
+        "next": "The parrot lost its voice! It wrote the next clue down in words."
+      },
+      {
+        "unit": "MA.Y2.NPV.5.k2",
+        "link": "You can hear a number and write it in digits. This clue is written in words, so let's match the words to the digits.",
+        "next": "Can you leave a clue of your own for the next explorer?"
+      },
+      {
+        "unit": "MA.Y2.NPV.5.k3",
+        "link": "You can read number words. Now you write them! Mind the tricky ones, like forty.",
+        "next": "We know the number. Now where is it on the path?"
+      },
+      {
+        "unit": "MA.Y2.NPV.3.k4",
+        "link": "You can read any number on the map. Now let's find it on a hundred square and see who its neighbours are.",
+        "next": "What if the path is one long line, and most of the numbers have washed away?"
+      },
+      {
+        "unit": "MA.Y2.NPV.3.k3",
+        "link": "A hundred square puts numbers in rows. A number line puts them in one long path. Let's find numbers on a line from 0 to 100.",
+        "next": "The parrot says \"about 50 steps\". What does about mean?"
+      },
+      {
+        "unit": "MA.Y2.NPV.3.k5",
+        "link": "You can place a number on the line. So you can see which ten it is nearest to. That's how we say about how many."
+      }
+    ],
+    "finale": {
+      "title": "Dig up the treasure",
+      "intro": "We're on Hundred Island, {name}! The treasure is close. Follow the last clues and use everything you know about finding numbers.",
+      "steps": [
+        {
+          "say": "The parrot has one more clue, written in words.",
+          "piece": "parrot",
+          "unit": "MA.Y2.NPV.5.k2",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "t": {
+                  "int": [
+                    2,
+                    9
+                  ]
+                },
+                "o": {
+                  "int": [
+                    1,
+                    9
+                  ]
+                },
+                "n": "10 * t + o"
+              },
+              "where": [
+                "t != o"
+              ],
+              "rep": "text-passage",
+              "prompt": "The clue says \"Walk to step {words(n)}.\" Write that number in digits.",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "n",
+              "explain": "{words(n)} is {t} tens and {o} ones. That's {n}."
+            }
+          }
+        },
+        {
+          "say": "There are footprints in the sand! They go straight down one row of the hundred square.",
+          "piece": "footprints",
+          "unit": "MA.Y2.NPV.3.k4",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "t": {
+                  "int": [
+                    2,
+                    7
+                  ]
+                },
+                "o": {
+                  "int": [
+                    1,
+                    9
+                  ]
+                },
+                "n": "10 * t + o"
+              },
+              "rep": "text-passage",
+              "prompt": "The footprints start at {n} and go down one row. Which number do they reach?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "n + 10",
+              "explain": "One row down is 10 more. {n} and 10 more is {n + 10}."
+            }
+          }
+        },
+        {
+          "say": "Now we're on the long beach path. Use the number line to find your way.",
+          "piece": "palm-tree",
+          "unit": "MA.Y2.NPV.3.k3"
+        },
+        {
+          "say": "I can see the spot through my telescope! It's near a flag, and there's a flag at every ten.",
+          "piece": "telescope",
+          "unit": "MA.Y2.NPV.3.k5",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "t": {
+                  "int": [
+                    2,
+                    8
+                  ]
+                },
+                "o": {
+                  "choose": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    6,
+                    7,
+                    8,
+                    9
+                  ]
+                },
+                "n": "10 * t + o"
+              },
+              "rep": "text-passage",
+              "prompt": "The treasure is at step {n}. Which flag is nearest?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "o < 5 ? 10 * t : 10 * t + 10",
+              "explain": "{n} is between {10 * t} and {10 * t + 10}. It's nearer to {o < 5 ? 10 * t : 10 * t + 10}."
+            }
+          }
+        },
+        {
+          "say": "Here's the chest! The lock only opens for a number spelled correctly.",
+          "piece": "old-key",
+          "unit": "MA.Y2.NPV.5.k3",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "t": {
+                  "choose": [
+                    4,
+                    5,
+                    8,
+                    9
+                  ]
+                },
+                "o": {
+                  "int": [
+                    1,
+                    9
+                  ]
+                },
+                "n": "10 * t + o",
+                "bad": "[null, null, null, null, 'fourty', 'fivety', null, null, 'eightty', 'ninty']"
+              },
+              "rep": "text-passage",
+              "prompt": "The lock shows {n}. Which spelling is right?",
+              "widget": {
+                "type": "single-choice",
+                "options": "{[words(n), bad[t] + '-' + words(o), words(10 * o + t)]}"
+              },
+              "answer": "words(n)",
+              "explain": "{n} is spelled {words(n)}."
+            }
+          }
+        }
+      ],
+      "win": "The chest is open, and it's full of gold stars! So how do you find any number? Read it, think about its tens, and use the numbers you can see to find the ones you can't."
+    }
+  },
+  {
+    "id": "MA.Y2.shape-town",
+    "area": "GS",
+    "title": "The shapes of Flat Town",
+    "icon": "house",
+    "question": "How can you tell a shape, even when it's in disguise?",
+    "open": "Welcome to Flat Town, {name}! Everybody here is a flat shape. But somebody has been swapping the name signs, and now nobody knows who lives where. We need shape detectives!",
+    "lessons": [
+      {
+        "unit": "MA.Y2.GS.1.k1",
+        "next": "One of our shapes has a gap in it. Is it still a shape?"
+      },
+      {
+        "unit": "MA.Y2.GS.1.k4",
+        "link": "You can name flat shapes by counting sides. But the sides have to join up! Let's look for gaps.",
+        "next": "A detective writes notes. What should we write about each shape?"
+      },
+      {
+        "unit": "MA.Y2.GS.1.k2",
+        "link": "Every closed shape has sides that meet at corners. Let's count both. A corner has a special maths name: vertex.",
+        "next": "Two shapes both have 4 sides! How do we tell them apart?"
+      },
+      {
+        "unit": "MA.Y2.GS.1.k3",
+        "link": "Squares and rectangles both have 4 sides. So we need better clues: square corners, and sides that are the same length.",
+        "next": "Now you have all the clues. Can you guess a shape without seeing it?"
+      },
+      {
+        "unit": "MA.Y2.GS.1.k5",
+        "link": "You know about sides, corners and equal lengths. That's enough to work out a hidden shape from its clues!",
+        "next": "Shapes don't only live in Flat Town. Where else can we find them?"
+      },
+      {
+        "unit": "MA.Y2.GS.4.k2",
+        "link": "You can spot a shape from its clues. Now let's look for shapes in real things, like doors, clocks and road signs."
+      }
+    ],
+    "finale": {
+      "title": "Put the signs back",
+      "intro": "It's time to fix the town, {name}! Every shape is waiting outside its house. Use your clues to give everyone the right sign.",
+      "steps": [
+        {
+          "say": "A shape is waiting at the first house. It tells you about its sides.",
+          "piece": "house",
+          "unit": "MA.Y2.GS.1.k1",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "k": {
+                  "choose": [
+                    3,
+                    5,
+                    6
+                  ]
+                },
+                "nm": "[null, null, null, 'triangle', null, 'pentagon', 'hexagon']"
+              },
+              "rep": "text-passage",
+              "prompt": "\"I have {k} straight sides.\" Who lives here?",
+              "widget": {
+                "type": "single-choice",
+                "options": "{['triangle', 'pentagon', 'hexagon', 'circle']}"
+              },
+              "answer": "nm[k]",
+              "explain": "A shape with {k} straight sides is a {nm[k]}."
+            }
+          }
+        },
+        {
+          "say": "The next house has a leaky roof. Shapes with a gap let the rain in!",
+          "piece": "door",
+          "unit": "MA.Y2.GS.1.k4"
+        },
+        {
+          "say": "Two shapes share the next house. How many corners do they have altogether?",
+          "piece": "magnifying-glass-tilted-left",
+          "unit": "MA.Y2.GS.1.k2",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "choose": [
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "b": {
+                  "choose": [
+                    5,
+                    6
+                  ]
+                },
+                "nm": "[null, null, null, 'triangle', 'square', 'pentagon', 'hexagon']"
+              },
+              "where": [
+                "a != b"
+              ],
+              "rep": "text-passage",
+              "prompt": "A {nm[a]} and a {nm[b]} live here. How many vertices do they have altogether?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "a + b",
+              "explain": "A {nm[a]} has {a} vertices and a {nm[b]} has {b}. {a} + {b} = {a + b}."
+            }
+          }
+        },
+        {
+          "say": "This one is wearing a disguise! Think hard about its clues.",
+          "piece": "detective",
+          "unit": "MA.Y2.GS.1.k5"
+        },
+        {
+          "say": "One sign is left. It has a picture of a real thing on it.",
+          "piece": "label",
+          "unit": "MA.Y2.GS.4.k2"
+        }
+      ],
+      "win": "Everyone is home, and all the signs are right! So how can you tell a shape in disguise? Don't trust how it looks. Count its sides, check its corners and see which sides are equal."
+    }
+  },
+  {
+    "id": "MA.Y2.sweet-machine",
+    "area": "AS",
+    "title": "The number sentence machine",
+    "icon": "lollipop",
+    "question": "How do you write down a story using only numbers?",
+    "open": "I built a sweet machine, {name}! But it doesn't understand words. It only understands numbers and signs. Let's learn to talk to it, and then we can make sweets!",
+    "lessons": [
+      {
+        "unit": "MA.Y2.AS.1.k1",
+        "next": "We put two groups together. How do we tell the machine what we did?"
+      },
+      {
+        "unit": "MA.Y2.AS.1.k2",
+        "link": "You can put two groups together and count them all. Now let's write that for the machine with + and =.",
+        "next": "Counting every single sweet is slow. Is there a quicker way?"
+      },
+      {
+        "unit": "MA.Y2.AS.1.k3",
+        "link": "You can write an addition sentence. Now let's work one out without counting from 1. Start at a number and jump!",
+        "next": "Does it matter where we start jumping?"
+      },
+      {
+        "unit": "MA.Y2.AS.4.k1",
+        "link": "You can jump along a line to add. Try it both ways round. Does 3 add 8 land in the same place as 8 add 3?",
+        "next": "So we can choose where to start. Which start is quicker?"
+      },
+      {
+        "unit": "MA.Y2.AS.1.k4",
+        "link": "You can add in any order. So be clever: start with the bigger number, and make fewer jumps!",
+        "next": "If you know one sum, do you know another one for free?"
+      },
+      {
+        "unit": "MA.Y2.AS.4.k2",
+        "link": "You turned a sum round to make it easier. Each pair is called turnaround facts. Learn one and you get the other one free!"
+      }
+    ],
+    "finale": {
+      "title": "Switch the machine on",
+      "intro": "The sweet machine is ready, {name}! It has flashing lights and five big buttons. Give it the right numbers and out come the sweets.",
+      "steps": [
+        {
+          "say": "Press the first button! Sweets drop from two pipes.",
+          "piece": "candy",
+          "unit": "MA.Y2.AS.1.k1",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "int": [
+                    5,
+                    9
+                  ]
+                },
+                "b": {
+                  "int": [
+                    3,
+                    8
+                  ]
+                }
+              },
+              "where": [
+                "a != b"
+              ],
+              "rep": "text-passage",
+              "prompt": "{a} red sweets and {b} green sweets drop out. How many sweets altogether?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "a + b",
+              "explain": "{a} + {b} = {a + b}."
+            }
+          }
+        },
+        {
+          "say": "The machine wants a number sentence. Which one tells the story?",
+          "piece": "memo",
+          "unit": "MA.Y2.AS.1.k2",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "int": [
+                    4,
+                    9
+                  ]
+                },
+                "b": {
+                  "int": [
+                    2,
+                    6
+                  ]
+                }
+              },
+              "where": [
+                "a != b"
+              ],
+              "rep": "text-passage",
+              "prompt": "{a} sweets are in the bowl. {b} more fall in. Which number sentence is right?",
+              "widget": {
+                "type": "single-choice",
+                "options": "{[join([a, ' + ', b, ' = ', a + b], ''), join([a, ' + ', b, ' = ', a + b + 1], ''), join([a, ' − ', b, ' = ', a - b], '')]}"
+              },
+              "answer": "join([a, ' + ', b, ' = ', a + b], '')",
+              "explain": "We start with {a} and add {b}. That makes {a + b}."
+            }
+          }
+        },
+        {
+          "say": "A gear is stuck. Jump along its number line to turn it.",
+          "piece": "gear",
+          "unit": "MA.Y2.AS.1.k3"
+        },
+        {
+          "say": "More power! The machine wants the quickest way to add.",
+          "piece": "high-voltage",
+          "unit": "MA.Y2.AS.1.k4",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "int": [
+                    2,
+                    4
+                  ]
+                },
+                "b": {
+                  "int": [
+                    9,
+                    15
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "You want to work out {a} + {b}. Which number should you start from to make the fewest jumps?",
+              "widget": {
+                "type": "single-choice",
+                "options": "{[a, b]}"
+              },
+              "answer": "b",
+              "explain": "Start at {b} and jump {a}. That lands on {a + b}."
+            }
+          }
+        },
+        {
+          "say": "The last button is a turnaround. Do this one and we get lollipops!",
+          "piece": "lollipop",
+          "unit": "MA.Y2.AS.4.k2",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "int": [
+                    3,
+                    9
+                  ]
+                },
+                "b": {
+                  "int": [
+                    2,
+                    9
+                  ]
+                }
+              },
+              "where": [
+                "a != b"
+              ],
+              "rep": "text-passage",
+              "prompt": "{a} + {b} = {a + b}. So what is {b} + {a}?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "a + b",
+              "explain": "It's the same sum turned round, so the answer is the same: {a + b}."
+            }
+          }
+        }
+      ],
+      "win": "Whoosh! Sweets everywhere! So how do you write a story using only numbers? Use + to put groups together, use = to show what they make, and start from the big number."
+    }
+  },
+  {
+    "id": "MA.Y2.biscuit-thief",
+    "area": "AS",
+    "title": "The biscuit thief",
+    "icon": "cookie",
+    "question": "Something is missing. How do you find out how much?",
+    "open": "Oh no, {name}! I left a full tin of biscuits on the table, and now some are gone. There are crumbs everywhere. Somebody has been taking them away, and we're going to find out how many!",
+    "lessons": [
+      {
+        "unit": "MA.Y2.AS.1.k6",
+        "next": "We know how many are left. A good detective writes it down!"
+      },
+      {
+        "unit": "MA.Y2.AS.1.k7",
+        "link": "You can take some away and count what's left. Now write it for your notebook with a − sign. The whole amount goes first.",
+        "next": "Why does the whole go first? Can we turn a take away round?"
+      },
+      {
+        "unit": "MA.Y2.AS.4.k3",
+        "link": "You put the whole first. When we add, we can turn the numbers round. Let's see what happens if we try that with take away!",
+        "next": "Crossing out biscuits takes ages. Let's use a number line!"
+      },
+      {
+        "unit": "MA.Y2.AS.1.k8",
+        "link": "You know the whole goes first in a take away. On a number line you can start there and jump back, or find the gap between two numbers.",
+        "next": "Two ways to do it! Which way is quicker?"
+      },
+      {
+        "unit": "MA.Y2.AS.1.k9",
+        "link": "You can jump back, or you can find the gap. A clever detective picks the way with fewer jumps. Let's choose!",
+        "next": "People say take away in lots of different words. Do you know them all?"
+      },
+      {
+        "unit": "MA.Y2.AS.1.k16",
+        "link": "You can add and take away. But people use other words for it: sum, total, difference. Learn them and nobody can trick you!"
+      }
+    ],
+    "finale": {
+      "title": "Catch the biscuit thief",
+      "intro": "We've got a trail of clues, {name}! Follow the crumbs from room to room and find out who took the biscuits.",
+      "steps": [
+        {
+          "say": "Look inside the tin first.",
+          "piece": "cookie",
+          "unit": "MA.Y2.AS.1.k6",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "int": [
+                    12,
+                    18
+                  ]
+                },
+                "b": {
+                  "int": [
+                    3,
+                    9
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "The tin had {a} biscuits. {b} were taken last night. How many are left?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "a - b",
+              "explain": "{a} take away {b} leaves {a - b}."
+            }
+          }
+        },
+        {
+          "say": "Write it in the notebook, and get it the right way round!",
+          "piece": "memo",
+          "unit": "MA.Y2.AS.4.k3",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "int": [
+                    11,
+                    18
+                  ]
+                },
+                "b": {
+                  "int": [
+                    3,
+                    9
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "There were {a} biscuits and {b} were taken. Which one is right?",
+              "widget": {
+                "type": "single-choice",
+                "options": "{[join([a, ' − ', b], ''), join([b, ' − ', a], '')]}"
+              },
+              "answer": "join([a, ' − ', b], '')",
+              "explain": "The whole goes first: {a} − {b}."
+            }
+          }
+        },
+        {
+          "say": "Muddy paw prints! Follow them along the number line.",
+          "piece": "paw-prints",
+          "unit": "MA.Y2.AS.1.k8"
+        },
+        {
+          "say": "The numbers on this clue are very close together. Find the gap.",
+          "piece": "magnifying-glass-tilted-left",
+          "unit": "MA.Y2.AS.1.k9",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "g": {
+                  "int": [
+                    2,
+                    4
+                  ]
+                },
+                "b": {
+                  "int": [
+                    9,
+                    16
+                  ]
+                },
+                "a": "b + g"
+              },
+              "rep": "text-passage",
+              "prompt": "One plate had {a} crumbs and one had {b} crumbs. What is {a} − {b}?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "g",
+              "explain": "{b} and {a} are close, so count on from {b} to {a}. That's {g}."
+            }
+          }
+        },
+        {
+          "say": "There's a noise behind this door! It opens if you know the word.",
+          "piece": "door",
+          "unit": "MA.Y2.AS.1.k16",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "int": [
+                    11,
+                    18
+                  ]
+                },
+                "b": {
+                  "int": [
+                    4,
+                    9
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "Find the difference between {a} and {b}.",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "a - b",
+              "explain": "Difference tells you to find the gap. {a} − {b} = {a - b}."
+            }
+          }
+        }
+      ],
+      "win": "It was the puppy! She has crumbs on her nose. So how do you find out how much is missing? Start with the whole, take away what you know, or find the gap."
+    }
+  },
+  {
+    "id": "MA.Y2.sports-day",
+    "area": "NPV",
+    "title": "Sports day scores",
+    "icon": "trophy",
+    "question": "Who is winning, and how can you be sure?",
+    "open": "It's sports day, {name}, and I'm the judge! Everyone has a score. But when I shout out the winner, people argue with me. I need a way to prove who has more!",
+    "lessons": [
+      {
+        "unit": "MA.Y2.NPV.4.k1",
+        "next": "We have signs for more and less. How can we prove the sign is right?"
+      },
+      {
+        "unit": "MA.Y2.NPV.4.k2",
+        "link": "You can write greater, less and equal with signs. A number line can prove it, because the greater number is always further along.",
+        "next": "Drawing a line for every score is slow. Can the digits tell us?"
+      },
+      {
+        "unit": "MA.Y2.NPV.4.k3",
+        "link": "The greater number is further along the line. But you don't need to draw it. Just look at the tens first, then the ones!",
+        "next": "We can compare two scores. What about a whole team?"
+      },
+      {
+        "unit": "MA.Y2.NPV.4.k4",
+        "link": "You can compare two numbers by their tens and then their ones. Do it again and again, and you can put a whole team in order.",
+        "next": "The scores are in order. Now who came first, second and third?"
+      },
+      {
+        "unit": "MA.Y2.NPV.5.k4",
+        "link": "You put the scores in order. There are special words for places in a line: 1st, 2nd, 3rd.",
+        "next": "The crowd wants to know who has more, and they ask in stories."
+      },
+      {
+        "unit": "MA.Y2.NPV.6.k1",
+        "link": "You can compare scores, order them and name the places. Now use all of that to answer stories about who has more."
+      }
+    ],
+    "finale": {
+      "title": "Give out the medals",
+      "intro": "Everybody is sitting down, {name}. It's time to work out the winners, and this time I can prove it!",
+      "steps": [
+        {
+          "say": "The first race is over. Look at two of the scores.",
+          "piece": "running-shoe",
+          "unit": "MA.Y2.NPV.4.k1",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "int": [
+                    21,
+                    98
+                  ]
+                },
+                "b": {
+                  "int": [
+                    21,
+                    98
+                  ]
+                }
+              },
+              "where": [
+                "tens(a) != tens(b)"
+              ],
+              "rep": "text-passage",
+              "prompt": "Zara scored {a} and Tom scored {b}. Which sign goes in the gap? {a} ? {b}",
+              "widget": {
+                "type": "single-choice",
+                "options": "{['>', '<', '=']}"
+              },
+              "answer": "a > b ? '>' : '<'",
+              "explain": "{a} has {tens(a)} tens and {b} has {tens(b)} tens. So {a} is {a > b ? 'greater' : 'less'} than {b}."
+            }
+          }
+        },
+        {
+          "say": "Two scores have the same tens! The crowd is arguing. Settle it.",
+          "piece": "megaphone",
+          "unit": "MA.Y2.NPV.4.k3",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "t": {
+                  "int": [
+                    3,
+                    9
+                  ]
+                },
+                "o": {
+                  "int": [
+                    1,
+                    9
+                  ]
+                },
+                "p": {
+                  "int": [
+                    1,
+                    9
+                  ]
+                },
+                "a": "10 * t + o",
+                "b": "10 * t + p"
+              },
+              "where": [
+                "o != p"
+              ],
+              "rep": "text-passage",
+              "prompt": "The scores are {a} and {b}. Write the greater one.",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "max(a, b)",
+              "explain": "Both have {t} tens, so look at the ones. {max(a, b)} is greater."
+            }
+          }
+        },
+        {
+          "say": "Now the whole relay team. Put their scores in order for my clipboard.",
+          "piece": "clipboard",
+          "unit": "MA.Y2.NPV.4.k4",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "int": [
+                    20,
+                    90
+                  ]
+                },
+                "b": {
+                  "int": [
+                    20,
+                    90
+                  ]
+                },
+                "c": {
+                  "int": [
+                    20,
+                    90
+                  ]
+                },
+                "d": {
+                  "int": [
+                    20,
+                    90
+                  ]
+                }
+              },
+              "where": [
+                "abs(a - b) > 1 && abs(a - c) > 1 && abs(a - d) > 1 && abs(b - c) > 1 && abs(b - d) > 1 && abs(c - d) > 1"
+              ],
+              "rep": "text-passage",
+              "prompt": "Put the scores in order, smallest first.",
+              "answerText": "{join(sorted([a, b, c, d]))}",
+              "widget": {
+                "type": "drag-order",
+                "items": "{sorted([a, b, c, d])}"
+              },
+              "answer": "sorted([a, b, c, d])",
+              "explain": "Look at the tens first, then the ones: {join(sorted([a, b, c, d]))}."
+            }
+          }
+        },
+        {
+          "say": "The runners are crossing the finish line. Think about their places.",
+          "piece": "triangular-flag",
+          "unit": "MA.Y2.NPV.5.k4"
+        },
+        {
+          "say": "One last cup. Read the story and see who has more.",
+          "piece": "trophy",
+          "unit": "MA.Y2.NPV.6.k1"
+        }
+      ],
+      "win": "The medals are out, and nobody is arguing! So how can you be sure who's winning? Look at the tens first. If they're the same, look at the ones."
+    }
+  },
+  {
+    "id": "MA.Y2.frog-pond",
+    "area": "NPV",
+    "title": "The jumping frogs",
+    "icon": "frog",
+    "question": "How can you count a lot without counting every one?",
+    "open": "Listen to that croaking, {name}! There's a frog race at the pond. The frogs never step on every lily pad. They leap over some, and always by the same amount. Can you guess where they'll land?",
+    "lessons": [
+      {
+        "unit": "MA.Y2.NPV.1.k2",
+        "next": "The ten-frog wants to start on any pad it likes. Will it still work?"
+      },
+      {
+        "unit": "MA.Y2.NPV.1.k1",
+        "link": "You can count in 2s, 5s and 10s from zero. The big frog jumps in tens too, but it starts on any number! Watch the ones digit.",
+        "next": "A new frog is here. It jumps three pads at a time."
+      },
+      {
+        "unit": "MA.Y2.NPV.1.k3",
+        "link": "You know jumps of 2, 5 and 10. This little frog jumps in threes, so let's learn its landing pads.",
+        "next": "Someone covered up the frog's name. Can you tell which frog it is from its jumps?"
+      },
+      {
+        "unit": "MA.Y2.NPV.1.k4",
+        "link": "You know how all the frogs jump. Now look at the pads they landed on, and work out the size of the jump.",
+        "next": "What happens when a frog leaps right past 100?"
+      },
+      {
+        "unit": "MA.Y2.NPV.1.k5",
+        "link": "You can spot the step and keep it going. Let's keep going past 100 and see what the numbers look like there.",
+        "next": "Do you want to see the biggest jump of all?"
+      },
+      {
+        "unit": "MA.Y2.EXT.2.k1",
+        "link": "You jumped past 100. The giant frog goes even further, with jumps of a hundred at a time!"
+      }
+    ],
+    "finale": {
+      "title": "The great frog race",
+      "intro": "All the frogs are on the starting pads, {name}. You're the race guide! Tell each frog where to land.",
+      "steps": [
+        {
+          "say": "The five-frog goes first. It starts at zero.",
+          "piece": "frog",
+          "unit": "MA.Y2.NPV.1.k2",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "s": {
+                  "choose": [
+                    2,
+                    5
+                  ]
+                },
+                "k": {
+                  "int": [
+                    4,
+                    9
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "A frog starts at 0 and jumps in {s}s. Where is it after {k} jumps?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "s * k",
+              "explain": "Count in {s}s, {k} times. You reach {s * k}."
+            }
+          }
+        },
+        {
+          "say": "Splash! The big frog starts on an odd-looking pad.",
+          "piece": "leafy-green",
+          "unit": "MA.Y2.NPV.1.k1",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "o": {
+                  "int": [
+                    1,
+                    9
+                  ]
+                },
+                "t": {
+                  "int": [
+                    1,
+                    5
+                  ]
+                },
+                "k": {
+                  "int": [
+                    2,
+                    3
+                  ]
+                },
+                "n": "10 * t + o"
+              },
+              "rep": "text-passage",
+              "prompt": "The ten-frog starts on {n} and makes {k} jumps of 10. Where does it land?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "n + 10 * k",
+              "explain": "The ones stay {o}. The tens go up by {k}, so it lands on {n + 10 * k}."
+            }
+          }
+        },
+        {
+          "say": "Wet footprints! Which frog came this way?",
+          "piece": "footprints",
+          "unit": "MA.Y2.NPV.1.k4",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "s": {
+                  "choose": [
+                    2,
+                    3,
+                    5,
+                    10
+                  ]
+                },
+                "m": {
+                  "int": [
+                    1,
+                    4
+                  ]
+                },
+                "a": "s * m"
+              },
+              "rep": "text-passage",
+              "prompt": "Somebody landed on {a}, {a + s}, {a + 2 * s} and {a + 3 * s}. How big are the jumps?",
+              "widget": {
+                "type": "single-choice",
+                "options": "{[2, 3, 5, 10]}"
+              },
+              "answer": "s",
+              "explain": "From {a} to {a + s} is {s}. Every jump is {s}."
+            }
+          }
+        },
+        {
+          "say": "The race goes over the bridge and past 100.",
+          "piece": "bridge-at-night",
+          "unit": "MA.Y2.NPV.1.k5",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "s": {
+                  "choose": [
+                    2,
+                    5,
+                    10
+                  ]
+                },
+                "k": {
+                  "int": [
+                    1,
+                    2
+                  ]
+                },
+                "n": "100 - s * k"
+              },
+              "rep": "text-passage",
+              "prompt": "A frog lands on {n - s}, then {n}. It jumps in {s}s. Where is it after {k + 1} more jumps?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "n + s * (k + 1)",
+              "explain": "Keep adding {s}. After {k + 1} more jumps it reaches {n + s * (k + 1)}."
+            }
+          }
+        },
+        {
+          "say": "Here comes the giant frog, all the way from the big pond! It jumps in hundreds.",
+          "piece": "trophy",
+          "unit": "MA.Y2.EXT.2.k1"
+        }
+      ],
+      "win": "What a race! So how can you count a lot without counting every one? Jump in equal steps, and listen for the pattern in the numbers."
+    }
+  },
+  {
+    "id": "MA.Y2.giants-garden",
+    "area": "M",
+    "title": "The giant's garden",
+    "icon": "ladder",
+    "question": "How long is it, and how can everyone get the same answer?",
+    "open": "A giant has asked us for help, {name}! He wants a new fence, a new path and a very long washing line. But when he says \"about three steps\", his steps are enormous! We need a fair way to measure.",
+    "lessons": [
+      {
+        "unit": "MA.Y2.M.2.k1",
+        "next": "We can compare two things. What if there are lots?"
+      },
+      {
+        "unit": "MA.Y2.M.2.k2",
+        "link": "You can say which of two things is longer. Do that a few times and you can put a whole row in order!",
+        "next": "Two trees are on different sides of the garden. How can we compare them?"
+      },
+      {
+        "unit": "MA.Y2.M.2.k3",
+        "link": "You put things in order by lining them up. But trees can't walk! So we'll use a piece of string to go between them.",
+        "next": "The string says which is taller. How do we say how much?"
+      },
+      {
+        "unit": "MA.Y2.M.1.k1",
+        "link": "A go-between helps us compare. Now let's use lots of little things all the same size, and count them. That's measuring!",
+        "next": "The giant's cubes are huge and ours are tiny. What unit can everyone share?"
+      },
+      {
+        "unit": "MA.Y2.M.1.k2",
+        "link": "Cubes only work if everyone uses the same ones. So people all over the world share a unit: the centimetre. Let's use a ruler!",
+        "next": "A ruler is tiny in this garden! What shall we use for long things?"
+      },
+      {
+        "unit": "MA.Y2.M.1.k4",
+        "link": "You can measure in centimetres. That's great for a leaf, but not for a long path. Let's meet the metre, and choose which one to use.",
+        "next": "The giant forgot his tape measure. Can we make a good guess?"
+      },
+      {
+        "unit": "MA.Y2.M.1.k3",
+        "link": "You know how big a centimetre and a metre are. So you can look at something and make a sensible guess before you measure."
+      }
+    ],
+    "finale": {
+      "title": "Build the giant's garden",
+      "intro": "The giant is here with his wheelbarrow, {name}! Everything has to fit. Let's measure it all so nothing falls over.",
+      "steps": [
+        {
+          "say": "First, put things in order for him.",
+          "piece": "triangular-flag",
+          "unit": "MA.Y2.M.2.k2"
+        },
+        {
+          "say": "Now measure a leaf for the label. Be careful, it doesn't start at 0!",
+          "piece": "straight-ruler",
+          "unit": "MA.Y2.M.1.k2",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "int": [
+                    2,
+                    6
+                  ]
+                },
+                "n": {
+                  "int": [
+                    5,
+                    12
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "A leaf starts at {a} cm on the ruler and ends at {a + n} cm. How long is the leaf?",
+              "widget": {
+                "type": "number-entry",
+                "unit": "cm"
+              },
+              "answer": "n",
+              "explain": "From {a} to {a + n} is {n}. The leaf is {n} cm long."
+            }
+          }
+        },
+        {
+          "say": "Two trees, far apart. We've only got one piece of string.",
+          "piece": "deciduous-tree",
+          "unit": "MA.Y2.M.2.k3",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "n": {
+                  "choose": [
+                    "oak",
+                    "apple",
+                    "pear"
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "The {n} tree is taller than the string. The plum tree is shorter than the string. Which tree is taller?",
+              "widget": {
+                "type": "single-choice",
+                "options": "{[join(['the ', n, ' tree'], ''), 'the plum tree', 'we can\\'t tell']}"
+              },
+              "answer": "join(['the ', n, ' tree'], '')",
+              "explain": "The {n} tree is taller than the string and the plum tree is shorter. So the {n} tree is taller."
+            }
+          }
+        },
+        {
+          "say": "The giant wants to measure everything. Help him pick the right unit.",
+          "piece": "wood",
+          "unit": "MA.Y2.M.1.k4"
+        },
+        {
+          "say": "The last job! No ruler this time. Make a good guess.",
+          "piece": "house-with-garden",
+          "unit": "MA.Y2.M.1.k3"
+        }
+      ],
+      "win": "The giant loves his garden, and everything fits! So how can everyone get the same answer? Use the same unit, start at 0, and count."
+    }
+  },
+  {
+    "id": "MA.Y2.bus-of-ten",
+    "area": "AS",
+    "title": "The bus with ten seats",
+    "icon": "bus",
+    "question": "Why is ten the best number to stop at?",
+    "open": "All aboard, {name}! My little bus has exactly ten seats. Every time it fills up, I get to beep the horn. Let's learn how to fill it fast, and see what else ten can do for us!",
+    "lessons": [
+      {
+        "unit": "MA.Y2.AS.2.k1",
+        "next": "We know how to fill the bus. What about when people get off?"
+      },
+      {
+        "unit": "MA.Y2.AS.2.k2",
+        "link": "You know the pairs that make 10. Now some passengers want to get off, so let's take away.",
+        "next": "People are getting on and off all over the place!"
+      },
+      {
+        "unit": "MA.Y2.AS.2.k3",
+        "link": "You can add and take away within 10. Now they're mixed up, so look at the sign before you start the engine!",
+        "next": "What if there are too many people for one bus?"
+      },
+      {
+        "unit": "MA.Y2.AS.1.k5",
+        "link": "You know your pairs for 10 really well. So when more than ten people come, fill one bus first and see who is left over.",
+        "next": "Now let's go faster. Can you fill the ten in your head?"
+      },
+      {
+        "unit": "MA.Y2.AS.2.k5",
+        "link": "You can fill up a ten first and then add the rest. Let's use it for lots of sums up to 20.",
+        "next": "Two buses are out. How do we get back to just one?"
+      },
+      {
+        "unit": "MA.Y2.AS.1.k10",
+        "link": "Ten was a good place to stop when we added. It's a good place to stop when we take away too!",
+        "next": "Try it without the picture. Ready?"
+      },
+      {
+        "unit": "MA.Y2.AS.2.k6",
+        "link": "You can go back to 10 first and then take away the rest. Let's do it for all the numbers up to 20.",
+        "next": "The bus station is getting busy. Can you do both at once?"
+      },
+      {
+        "unit": "MA.Y2.AS.2.k7",
+        "link": "You can add and take away up to 20 by stopping at ten. Now they come in any order, and you choose how!"
+      }
+    ],
+    "finale": {
+      "title": "The busy bus station",
+      "intro": "It's the busiest day of the year at the bus station, {name}. You're in charge! Get every passenger home.",
+      "steps": [
+        {
+          "say": "The first bus is waiting. It only goes when all ten seats are full.",
+          "piece": "bus",
+          "unit": "MA.Y2.AS.2.k1",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "int": [
+                    2,
+                    8
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "{a} people are on the bus. How many more will fill all 10 seats?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "10 - a",
+              "explain": "{a} and {10 - a} make 10."
+            }
+          }
+        },
+        {
+          "say": "Here comes a big group with suitcases! Fill one bus first.",
+          "piece": "luggage",
+          "unit": "MA.Y2.AS.1.k5",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "int": [
+                    7,
+                    9
+                  ]
+                },
+                "b": {
+                  "int": [
+                    4,
+                    8
+                  ]
+                }
+              },
+              "where": [
+                "a + b > 10"
+              ],
+              "rep": "text-passage",
+              "prompt": "{a} people are on the bus and {b} more come. Fill the bus first.",
+              "answerText": "{join([10 - a, a + b - 10], ' and ')}",
+              "widget": {
+                "type": "fill-blanks",
+                "text": "{a} + {{0}} = 10, and there are {{1}} people left over.",
+                "blanks": [
+                  {
+                    "input": "number"
+                  },
+                  {
+                    "input": "number"
+                  }
+                ]
+              },
+              "answer": "[10 - a, a + b - 10]",
+              "explain": "{a} needs {10 - a} more to make 10. {b} take away {10 - a} leaves {a + b - 10}."
+            }
+          }
+        },
+        {
+          "say": "Quick, somebody forgot to count the football team!",
+          "piece": "person-running",
+          "unit": "MA.Y2.AS.2.k5",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "int": [
+                    6,
+                    9
+                  ]
+                },
+                "b": {
+                  "int": [
+                    5,
+                    9
+                  ]
+                }
+              },
+              "where": [
+                "a + b > 11"
+              ],
+              "rep": "text-passage",
+              "prompt": "{a} players are here and {b} are on their way. How many players is that?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "a + b",
+              "explain": "Make 10 first: {a} + {10 - a} = 10, then {a + b - 10} more. That's {a + b}."
+            }
+          }
+        },
+        {
+          "say": "The lights are red, so some people decide to walk.",
+          "piece": "horizontal-traffic-light",
+          "unit": "MA.Y2.AS.2.k6",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "b": {
+                  "int": [
+                    5,
+                    9
+                  ]
+                },
+                "a": {
+                  "int": [
+                    12,
+                    17
+                  ]
+                }
+              },
+              "where": [
+                "a - b < 10 && a - b > 2"
+              ],
+              "rep": "text-passage",
+              "prompt": "{a} people are waiting. {b} of them walk home. How many are still waiting?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "a - b",
+              "explain": "Go back to 10 first: {a} − {a - 10} = 10, then take {b - (a - 10)} more. That's {a - b}."
+            }
+          }
+        },
+        {
+          "say": "It's the last bus home, and the driver has one more puzzle for you.",
+          "piece": "house",
+          "unit": "MA.Y2.AS.2.k7"
+        }
+      ],
+      "win": "Beep beep! Everyone is home. So why is ten the best number to stop at? Because once you reach ten, the rest is easy. Fill the ten, then see what's left."
+    }
+  },
+  {
+    "id": "MA.Y2.pattern-parade",
+    "area": "GP",
+    "title": "The pattern parade",
+    "icon": "t-shirt",
+    "question": "How do you know what comes next?",
+    "open": "The town is having a parade, {name}, and everyone must wear a pattern! I'm painting flags and T-shirts. But I got paint on my notes, and now some bits are missing. Can you work out what goes where?",
+    "lessons": [
+      {
+        "unit": "MA.Y2.GP.1.k1",
+        "next": "Oh no, the paint dripped right in the middle! Can you fix a gap?"
+      },
+      {
+        "unit": "MA.Y2.GP.1.k2",
+        "link": "You can find the part that repeats and say what comes next. That helps with gaps too, even ones in the middle.",
+        "next": "Not every pattern repeats. Some of them grow!"
+      },
+      {
+        "unit": "MA.Y2.GP.1.k3",
+        "link": "You looked for the part that repeats. In these patterns nothing repeats, but something changes by the same amount each time.",
+        "next": "What about a pattern that looks the same on both sides?"
+      },
+      {
+        "unit": "MA.Y2.GS.1.k6",
+        "link": "You found patterns that go along a line. A butterfly has a pattern too: one half matches the other. Let's fold and see!",
+        "next": "We've got lots of paper triangles left. What can we make?"
+      },
+      {
+        "unit": "MA.Y2.GS.1.k7",
+        "link": "You folded one shape into two matching halves. Now go the other way: join shapes together and make a new one!"
+      }
+    ],
+    "finale": {
+      "title": "Start the parade",
+      "intro": "The band is ready and the crowd is waiting, {name}! Fix every flag and T-shirt, and the parade can begin.",
+      "steps": [
+        {
+          "say": "The first T-shirt has a pattern on it. Look for the part that repeats.",
+          "piece": "t-shirt",
+          "unit": "MA.Y2.GP.1.k1"
+        },
+        {
+          "say": "This row of flags has some gaps.",
+          "piece": "triangular-flag",
+          "unit": "MA.Y2.GP.1.k2"
+        },
+        {
+          "say": "The drummers play a growing pattern. Get ready for the next one!",
+          "piece": "drum",
+          "unit": "MA.Y2.GP.1.k3",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "int": [
+                    1,
+                    4
+                  ]
+                },
+                "s": {
+                  "int": [
+                    2,
+                    4
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "They play {a} beats, then {a + s}, then {a + 2 * s}, then {a + 3 * s}. How many beats come next?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "a + 4 * s",
+              "explain": "It grows by {s} each time. {a + 3 * s} + {s} = {a + 4 * s}."
+            }
+          }
+        },
+        {
+          "say": "The butterfly dancers need wings that match.",
+          "piece": "butterfly",
+          "unit": "MA.Y2.GS.1.k6"
+        },
+        {
+          "say": "The last job is a kite, made by joining paper shapes!",
+          "piece": "kite",
+          "unit": "MA.Y2.GS.1.k7"
+        }
+      ],
+      "win": "What a parade! So how do you know what comes next? Find the part that repeats, or find how much it grows. Then the pattern tells you."
+    }
+  },
+  {
+    "id": "MA.Y2.fact-family",
+    "area": "AS",
+    "title": "The missing number detectives",
+    "icon": "detective",
+    "question": "If you know one fact, how many more can you work out?",
+    "open": "I've opened a detective office, {name}! People come to us when they've lost a number. We don't guess. We use the numbers we do have, because numbers in the same family always give each other away.",
+    "lessons": [
+      {
+        "unit": "MA.Y2.AS.5.k1",
+        "next": "If adding undoes taking away, we can use it to check our work!"
+      },
+      {
+        "unit": "MA.Y2.AS.5.k2",
+        "link": "One adding fact gives you two take away facts. That means you can add to solve a take away, and add again to check it.",
+        "next": "Three numbers, but how many facts?"
+      },
+      {
+        "unit": "MA.Y2.AS.5.k3",
+        "link": "You can go from adding to taking away and back. Put them all together and you get the whole family: four facts from three numbers!",
+        "next": "A visitor says \"8 + 5 = 12\". Is it true?"
+      },
+      {
+        "unit": "MA.Y2.AS.2.k8",
+        "link": "You know whole families of facts. So you can tell when somebody gets one wrong. Work out both sides of the = and see if they match.",
+        "next": "Now for a real case. Somebody has lost a number!"
+      },
+      {
+        "unit": "MA.Y2.AS.5.k4",
+        "link": "You know that = means both sides are worth the same. So if a number is missing, you can use its family to find it.",
+        "next": "The last case has lost its sign!"
+      },
+      {
+        "unit": "MA.Y2.AS.5.k5",
+        "link": "You can find a missing number. Now the sign is missing too, so look at the numbers. Did they get bigger or smaller?"
+      }
+    ],
+    "finale": {
+      "title": "The big number mystery",
+      "intro": "The phone won't stop ringing, {name}! Five people have lost something. Solve every case before tea time.",
+      "steps": [
+        {
+          "say": "Ring ring! The first caller only knows one fact.",
+          "piece": "telephone",
+          "unit": "MA.Y2.AS.5.k1",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "int": [
+                    4,
+                    9
+                  ]
+                },
+                "b": {
+                  "int": [
+                    3,
+                    9
+                  ]
+                }
+              },
+              "where": [
+                "a != b"
+              ],
+              "rep": "text-passage",
+              "prompt": "{a} + {b} = {a + b}. So what is {a + b} − {b}?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "a",
+              "explain": "The whole is {a + b}. Take away the part {b} and the part {a} is left."
+            }
+          }
+        },
+        {
+          "say": "Look closely. One of these doesn't belong in the family.",
+          "piece": "magnifying-glass-tilted-left",
+          "unit": "MA.Y2.AS.5.k3",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "int": [
+                    5,
+                    9
+                  ]
+                },
+                "b": {
+                  "int": [
+                    2,
+                    4
+                  ]
+                }
+              },
+              "where": [
+                "a != 2 * b"
+              ],
+              "rep": "text-passage",
+              "prompt": "Which one is not in the family of {a}, {b} and {a + b}?",
+              "widget": {
+                "type": "single-choice",
+                "options": "{[join([a, ' + ', b, ' = ', a + b], ''), join([a + b, ' − ', a, ' = ', b], ''), join([a + b, ' − ', b, ' = ', a], ''), join([a, ' − ', b, ' = ', a - b], '')]}"
+              },
+              "answer": "join([a, ' − ', b, ' = ', a - b], '')",
+              "explain": "{a} − {b} = {a - b} is true, but it uses the number {a - b}. That's a different family."
+            }
+          }
+        },
+        {
+          "say": "A note blew in through the window. Can we believe it?",
+          "piece": "fallen-leaf",
+          "unit": "MA.Y2.AS.2.k8",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "int": [
+                    6,
+                    9
+                  ]
+                },
+                "b": {
+                  "int": [
+                    3,
+                    8
+                  ]
+                },
+                "e": {
+                  "choose": [
+                    0,
+                    0,
+                    1,
+                    2
+                  ]
+                }
+              },
+              "where": [
+                "a != b"
+              ],
+              "rep": "text-passage",
+              "prompt": "True or false?",
+              "say": "True or false? {a} + {b} = {a + b + e}",
+              "answerText": "{(e == 0) ? 'true' : 'false'}",
+              "widget": {
+                "type": "true-false",
+                "statement": "{a} + {b} = {a + b + e}"
+              },
+              "answer": "(e == 0) ? 'true' : 'false'",
+              "explain": "{a} + {b} = {a + b}, so it's {e == 0 ? 'true' : 'false'}."
+            }
+          }
+        },
+        {
+          "say": "A number has run away! It left a gap behind.",
+          "piece": "footprints",
+          "unit": "MA.Y2.AS.5.k4",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "int": [
+                    4,
+                    9
+                  ]
+                },
+                "b": {
+                  "int": [
+                    3,
+                    9
+                  ]
+                }
+              },
+              "where": [
+                "a != b"
+              ],
+              "rep": "text-passage",
+              "prompt": "{a} + ? = {a + b}. What is the missing number?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "b",
+              "explain": "{a + b} − {a} = {b}, so the missing number is {b}."
+            }
+          }
+        },
+        {
+          "say": "The last case is locked inside a box. You need the right sign and the right number.",
+          "piece": "key",
+          "unit": "MA.Y2.AS.5.k5"
+        }
+      ],
+      "win": "Every case is closed! So if you know one fact, how many more can you work out? Three more. Every fact brings its whole family with it."
+    }
+  },
+  {
+    "id": "MA.Y2.coin-museum",
+    "area": "M",
+    "title": "The coin museum",
+    "icon": "coin",
+    "question": "How can different coins be worth the same?",
+    "open": "Welcome to my coin museum, {name}! Yesterday a giant sneezed, and all the coins flew out of their cases. We need to sort them, count them and put them back. Some small coins are worth a lot, so watch out!",
+    "lessons": [
+      {
+        "unit": "MA.Y2.M.3.k1",
+        "next": "We know the coins. How much is a whole handful?"
+      },
+      {
+        "unit": "MA.Y2.M.3.k2",
+        "link": "You know what each coin is worth. To count a handful, start with the ones worth the most.",
+        "next": "There's paper money on the floor too!"
+      },
+      {
+        "unit": "MA.Y2.M.3.k3",
+        "link": "You can count coins, biggest first. It works for notes and pound coins too, only now we count in pounds.",
+        "next": "This case needs 20p, but I've got no 20p coin left. What can we use?"
+      },
+      {
+        "unit": "MA.Y2.M.4.k1",
+        "link": "You can count any pile of money. So here's a trick: two different piles can be worth exactly the same!",
+        "next": "My pocket is too heavy. Can we swap some coins?"
+      },
+      {
+        "unit": "MA.Y2.M.4.k2",
+        "link": "You can make the same amount in different ways. That means you can swap one coin for others, and it's still fair.",
+        "next": "What is the smallest number of coins we need?"
+      },
+      {
+        "unit": "MA.Y2.M.4.k3",
+        "link": "You can swap small coins for a bigger one. Keep swapping, and you'll end up with as few coins as possible!"
+      }
+    ],
+    "finale": {
+      "title": "Open the coin museum",
+      "intro": "The visitors are queuing outside, {name}! Fill the last cases, and then we can open the doors.",
+      "steps": [
+        {
+          "say": "There are still coins on the floor. How much is here?",
+          "piece": "coin",
+          "unit": "MA.Y2.M.3.k2",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "choose": [
+                    50,
+                    20
+                  ]
+                },
+                "b": {
+                  "choose": [
+                    10,
+                    5
+                  ]
+                },
+                "c": {
+                  "choose": [
+                    2,
+                    1
+                  ]
+                },
+                "k": {
+                  "int": [
+                    1,
+                    2
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "Here is one {a}p coin, {k == 1 ? 'one' : 'two'} {b}p coin{k == 1 ? '' : 's'} and one {c}p coin. How many pence altogether?",
+              "widget": {
+                "type": "number-entry",
+                "unit": "p"
+              },
+              "answer": "a + k * b + c",
+              "explain": "Start with {a}p. {k == 1 ? 'Add' : 'Add two lots of'} {b}p to get {a + k * b}p, then {c}p. That's {a + k * b + c}p."
+            }
+          }
+        },
+        {
+          "say": "This case is for notes and pound coins.",
+          "piece": "money-bag",
+          "unit": "MA.Y2.M.3.k3"
+        },
+        {
+          "say": "Two cases must be worth the same, but one isn't full.",
+          "piece": "balance-scale",
+          "unit": "MA.Y2.M.4.k1",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "choose": [
+                    20,
+                    50
+                  ]
+                },
+                "b": {
+                  "choose": [
+                    10,
+                    5,
+                    2
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "One case has a {a}p coin. How many {b}p coins make the same amount?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "a / b",
+              "explain": "Count in {b}s until you reach {a}. That's {a / b} coins."
+            }
+          }
+        },
+        {
+          "say": "A visitor wants to swap some coins. Make it a fair swap.",
+          "piece": "handshake",
+          "unit": "MA.Y2.M.4.k2"
+        },
+        {
+          "say": "The royal case is tiny. It only has room for a few coins!",
+          "piece": "crown",
+          "unit": "MA.Y2.M.4.k3"
+        }
+      ],
+      "win": "The museum is open! So how can different coins be worth the same? It isn't how many coins you have. It's what they add up to."
+    }
+  },
+  {
+    "id": "MA.Y2.story-tellers",
+    "area": "AS",
+    "title": "The number story book",
+    "icon": "open-book",
+    "question": "How do you find the sum that's hiding in a story?",
+    "open": "I'm making a story book, {name}! But these are special stories. Every one has a sum hiding inside. The words tell you what happened, and you have to find the numbers and the sign. Shall we start reading?",
+    "lessons": [
+      {
+        "unit": "MA.Y2.AS.1.k11",
+        "next": "More things came along in those stories. What if things go away?"
+      },
+      {
+        "unit": "MA.Y2.AS.1.k12",
+        "link": "You found the adding sum in a story. Now some stories lose things, or ask how many more. Listen for those!",
+        "next": "The next page doesn't tell you what kind of story it is."
+      },
+      {
+        "unit": "MA.Y2.AS.1.k14",
+        "link": "You know adding stories and take away stories. Now you decide which it is. Picture what's happening before you choose.",
+        "next": "Oh dear, somebody tore off the start of the story!"
+      },
+      {
+        "unit": "MA.Y2.AS.1.k13",
+        "link": "You can choose the sign for a story. But now a number is missing from the beginning or the middle. Draw what you know!",
+        "next": "One more thing happens in the next story. Then another!"
+      },
+      {
+        "unit": "MA.Y2.AS.1.k15",
+        "link": "You can find a missing number at the start, the middle or the end. Now two things happen, so take it one step at a time."
+      }
+    ],
+    "finale": {
+      "title": "Finish the story book",
+      "intro": "We're on the very last chapter, {name}: The Dragon's Birthday. Solve each page and the story carries on!",
+      "steps": [
+        {
+          "say": "Page one. The dragon wakes up, and the postman is at the cave.",
+          "piece": "dragon",
+          "unit": "MA.Y2.AS.1.k11",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "int": [
+                    6,
+                    9
+                  ]
+                },
+                "b": {
+                  "int": [
+                    4,
+                    9
+                  ]
+                }
+              },
+              "where": [
+                "a != b"
+              ],
+              "rep": "text-passage",
+              "prompt": "The dragon gets {a} cards in the morning and {b} cards in the afternoon. How many cards altogether?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "a + b",
+              "explain": "Put the two groups together: {a} + {b} = {a + b}."
+            }
+          }
+        },
+        {
+          "say": "Page two. Time for cake, with lots and lots of candles!",
+          "piece": "birthday-cake",
+          "unit": "MA.Y2.AS.1.k12",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "int": [
+                    11,
+                    18
+                  ]
+                },
+                "b": {
+                  "int": [
+                    3,
+                    8
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "There are {a} candles on the cake. The dragon blows out {b}. How many are still burning?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "a - b",
+              "explain": "Some go out, so take away: {a} − {b} = {a - b}."
+            }
+          }
+        },
+        {
+          "say": "Page three. Who has more balloons?",
+          "piece": "balloon",
+          "unit": "MA.Y2.AS.1.k14",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "b": {
+                  "int": [
+                    3,
+                    8
+                  ]
+                },
+                "d": {
+                  "int": [
+                    2,
+                    7
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "The dragon has {b + d} balloons. The knight has {b}. How many more does the dragon have?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "d",
+              "explain": "How many more asks for the gap. {b + d} − {b} = {d}."
+            }
+          }
+        },
+        {
+          "say": "Page four. Somebody got jam on the first number!",
+          "piece": "wrapped-gift",
+          "unit": "MA.Y2.AS.1.k13",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "int": [
+                    5,
+                    12
+                  ]
+                },
+                "b": {
+                  "int": [
+                    3,
+                    7
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "The dragon had some presents. It opened {b} and now {a} are left. How many presents were there at the start?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "a + b",
+              "explain": "Put the {b} opened ones back with the {a} left: {a} + {b} = {a + b}."
+            }
+          }
+        },
+        {
+          "say": "The last page. The guests go home.",
+          "piece": "castle",
+          "unit": "MA.Y2.AS.1.k15",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "int": [
+                    8,
+                    12
+                  ]
+                },
+                "b": {
+                  "int": [
+                    3,
+                    6
+                  ]
+                },
+                "c": {
+                  "int": [
+                    2,
+                    5
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "There are {a} guests at the party. {b} more arrive. Then {c} go home. How many guests are there now?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "a + b - c",
+              "explain": "First {a} + {b} = {a + b}. Then {a + b} − {c} = {a + b - c}."
+            }
+          }
+        }
+      ],
+      "win": "The end! What a wonderful book. So how do you find the sum hiding in a story? Picture what happens. Do things come together, go away, or are we looking for the gap?"
+    }
+  },
+  {
+    "id": "MA.Y2.shortcut-forest",
+    "area": "AS",
+    "title": "Shortcut Forest",
+    "icon": "national-park",
+    "question": "Can one easy fact help you with a hard sum?",
+    "open": "We're off to my grandma's house, {name}! There's a long path round the forest, and there are secret shortcuts through it. Every shortcut is a trick for adding faster. Let's find them all.",
+    "lessons": [
+      {
+        "unit": "MA.Y2.AS.2.k4",
+        "next": "Doubles are quick. What if there are three numbers?"
+      },
+      {
+        "unit": "MA.Y2.AS.3d.k1",
+        "link": "You know your doubles by heart. So if two of three numbers are the same, add those first!",
+        "next": "No double this time. Is there another shortcut?"
+      },
+      {
+        "unit": "MA.Y2.AS.3d.k2",
+        "link": "You looked for a double first. There's another friendly thing to look for: two numbers that make 10!",
+        "next": "Which shortcut is best? You choose!"
+      },
+      {
+        "unit": "MA.Y2.AS.3d.k3",
+        "link": "You can look for a double, or look for ten. Now check all three numbers and pick the easiest order yourself.",
+        "next": "Here's the biggest shortcut in the forest. Small sums can help with huge ones!"
+      },
+      {
+        "unit": "MA.Y2.AS.2.k9",
+        "link": "You use facts you know to make sums easier. If you know 3 + 4, you also know 30 + 40. Let's see why!"
+      }
+    ],
+    "finale": {
+      "title": "Race to Grandma's house",
+      "intro": "Grandma's cake is coming out of the oven, {name}! If we use every shortcut, we'll get there while it's warm.",
+      "steps": [
+        {
+          "say": "Two rows of mushrooms, and they're almost the same!",
+          "piece": "mushroom",
+          "unit": "MA.Y2.AS.2.k4",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "int": [
+                    5,
+                    9
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "One row has {a} mushrooms and the other has {a + 1}. How many mushrooms altogether?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "2 * a + 1",
+              "explain": "Double {a} is {2 * a}, and one more is {2 * a + 1}."
+            }
+          }
+        },
+        {
+          "say": "A squirrel has three piles of nuts.",
+          "piece": "chestnut",
+          "unit": "MA.Y2.AS.3d.k1",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "int": [
+                    4,
+                    9
+                  ]
+                },
+                "b": {
+                  "int": [
+                    1,
+                    7
+                  ]
+                }
+              },
+              "where": [
+                "a != b && a + b != 10"
+              ],
+              "rep": "text-passage",
+              "prompt": "The piles have {a}, {b} and {a} nuts. How many nuts altogether?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "2 * a + b",
+              "explain": "See the double? {a} + {a} = {2 * a}, then {b} more makes {2 * a + b}."
+            }
+          }
+        },
+        {
+          "say": "The bridge only holds if you make ten first.",
+          "piece": "bridge-at-night",
+          "unit": "MA.Y2.AS.3d.k2",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "int": [
+                    2,
+                    8
+                  ]
+                },
+                "c": {
+                  "int": [
+                    3,
+                    9
+                  ]
+                }
+              },
+              "where": [
+                "a != 5 && c != a && c != 10 - a"
+              ],
+              "rep": "text-passage",
+              "prompt": "What is {a} + {c} + {10 - a}?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "10 + c",
+              "explain": "{a} + {10 - a} = 10, then {c} more makes {10 + c}."
+            }
+          }
+        },
+        {
+          "say": "Three numbers are carved on a tree. Look for a clever order.",
+          "piece": "right-arrow",
+          "unit": "MA.Y2.AS.3d.k3"
+        },
+        {
+          "say": "I can smell the cake! One huge sum is standing in our way.",
+          "piece": "pie",
+          "unit": "MA.Y2.AS.2.k9",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "int": [
+                    2,
+                    5
+                  ]
+                },
+                "b": {
+                  "int": [
+                    2,
+                    4
+                  ]
+                }
+              },
+              "where": [
+                "a != b"
+              ],
+              "rep": "text-passage",
+              "prompt": "{a} + {b} = {a + b}. So what is {10 * a} + {10 * b}?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "10 * (a + b)",
+              "explain": "{a} tens and {b} tens make {a + b} tens. That's {10 * (a + b)}."
+            }
+          }
+        }
+      ],
+      "win": "We made it, and the cake is still warm! So can one easy fact help you with a hard sum? Yes! Look for doubles, look for tens, and use what you already know."
+    }
+  },
+  {
+    "id": "MA.Y2.rocket-builders",
+    "area": "AS",
+    "title": "The rocket builders",
+    "icon": "rocket",
+    "question": "How can you add to a big number in your head?",
+    "open": "I'm building a rocket to the Moon, {name}! It needs a lot of parts, and the pile keeps growing. My fingers ran out ages ago. We need a way to add to big numbers without starting from 1 again.",
+    "lessons": [
+      {
+        "unit": "MA.Y2.AS.3b.k1",
+        "next": "One more box of ten is easy. What about three more boxes?"
+      },
+      {
+        "unit": "MA.Y2.AS.3b.k2",
+        "link": "Ten more only changes the tens. So adding lots of tens is easy too: add the tens and leave the ones alone!",
+        "next": "And when the rocket uses up boxes of parts?"
+      },
+      {
+        "unit": "MA.Y2.AS.3b.k3",
+        "link": "You can add tens to a number. Taking tens away works the same way. The ones just sit and wait.",
+        "next": "Now some loose parts have come. Where do they go?"
+      },
+      {
+        "unit": "MA.Y2.AS.3a.k1",
+        "link": "You looked after the tens. Now meet the ones again: a number like 46 is just 40 and 6 joined up.",
+        "next": "What if there are already some ones there?"
+      },
+      {
+        "unit": "MA.Y2.AS.3a.k2",
+        "link": "You can join tens and ones. When more ones come, they join the other ones, and the tens stay the same.",
+        "next": "Can you do it without any pictures at all?"
+      },
+      {
+        "unit": "MA.Y2.AS.3a.k3",
+        "link": "You know the ones join the ones. So you can hold the big number in your head and count on.",
+        "next": "Careful! What if the ones fill up a whole new ten?"
+      },
+      {
+        "unit": "MA.Y2.AS.3a.k4",
+        "link": "You can add ones to a big number. Sometimes there are so many ones that they make a new ten. Let's see what happens then!"
+      }
+    ],
+    "finale": {
+      "title": "Launch the rocket",
+      "intro": "The rocket is on the launch pad, {name}! We need the last parts and enough fuel. Then we can count down.",
+      "steps": [
+        {
+          "say": "One more box of gears has arrived.",
+          "piece": "gear",
+          "unit": "MA.Y2.AS.3b.k1",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "t": {
+                  "int": [
+                    2,
+                    8
+                  ]
+                },
+                "o": {
+                  "int": [
+                    1,
+                    9
+                  ]
+                },
+                "n": "10 * t + o"
+              },
+              "rep": "text-passage",
+              "prompt": "The rocket has {n} gears. A box of 10 more arrives. How many gears now?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "n + 10",
+              "explain": "Ten more changes the tens: {t} tens becomes {t + 1} tens. That's {n + 10}."
+            }
+          }
+        },
+        {
+          "say": "Time to fill the fuel tank.",
+          "piece": "fuel-pump",
+          "unit": "MA.Y2.AS.3b.k2",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "t": {
+                  "int": [
+                    2,
+                    5
+                  ]
+                },
+                "o": {
+                  "int": [
+                    1,
+                    9
+                  ]
+                },
+                "k": {
+                  "int": [
+                    2,
+                    4
+                  ]
+                },
+                "n": "10 * t + o"
+              },
+              "rep": "text-passage",
+              "prompt": "There are {n} litres in the tank. We pour in {10 * k} litres more. How many litres now?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "n + 10 * k",
+              "explain": "{t} tens and {k} tens make {t + k} tens. The {o} stays. That's {n + 10 * k}."
+            }
+          }
+        },
+        {
+          "say": "We're testing the lights, and it uses up batteries!",
+          "piece": "battery",
+          "unit": "MA.Y2.AS.3b.k3",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "t": {
+                  "int": [
+                    5,
+                    9
+                  ]
+                },
+                "o": {
+                  "int": [
+                    1,
+                    9
+                  ]
+                },
+                "k": {
+                  "int": [
+                    2,
+                    4
+                  ]
+                },
+                "n": "10 * t + o"
+              },
+              "rep": "text-passage",
+              "prompt": "We had {n} batteries and used {10 * k}. How many are left?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "n - 10 * k",
+              "explain": "{t} tens take away {k} tens is {plural(t - k, 'ten')}. The {o} stays. That's {n - 10 * k}."
+            }
+          }
+        },
+        {
+          "say": "A few more bolts, just to be safe.",
+          "piece": "nut-and-bolt",
+          "unit": "MA.Y2.AS.3a.k3",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "t": {
+                  "int": [
+                    3,
+                    8
+                  ]
+                },
+                "o": {
+                  "int": [
+                    1,
+                    5
+                  ]
+                },
+                "k": {
+                  "int": [
+                    2,
+                    4
+                  ]
+                },
+                "n": "10 * t + o"
+              },
+              "rep": "text-passage",
+              "prompt": "The rocket has {n} bolts. Add {k} more. How many bolts now?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "n + k",
+              "explain": "The ones join the ones: {o} + {k} = {o + k}. That's {n + k}."
+            }
+          }
+        },
+        {
+          "say": "The very last part! It makes a new ten.",
+          "piece": "rocket",
+          "unit": "MA.Y2.AS.3a.k4",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "t": {
+                  "int": [
+                    3,
+                    8
+                  ]
+                },
+                "o": {
+                  "int": [
+                    5,
+                    9
+                  ]
+                },
+                "k": {
+                  "int": [
+                    4,
+                    9
+                  ]
+                },
+                "n": "10 * t + o"
+              },
+              "where": [
+                "o + k > 10"
+              ],
+              "rep": "text-passage",
+              "prompt": "We have {n} stars painted on the rocket. {k} more, and it's done! How many stars is that?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "n + k",
+              "explain": "{o} + {k} = {o + k}, which is a new ten and {o + k - 10}. So {n} + {k} = {n + k}."
+            }
+          }
+        }
+      ],
+      "win": "3, 2, 1, lift off! So how can you add to a big number in your head? Tens join the tens, ones join the ones, and ten ones make a new ten."
+    }
+  },
+  {
+    "id": "MA.Y2.team-tables",
+    "area": "S",
+    "title": "The new school club",
+    "icon": "clipboard",
+    "question": "How do you find out what everybody wants?",
+    "open": "Our school is starting a new club, {name}! But which one? Football, painting, or maybe dragon training? Everybody is shouting at once. We need a clever way to ask, and to remember the answers.",
+    "lessons": [
+      {
+        "unit": "MA.Y2.S.1.k4",
+        "next": "Counting heads is slow when people keep moving. Is there a faster way to keep count?"
+      },
+      {
+        "unit": "MA.Y2.S.1.k3",
+        "link": "You can count things and write the numbers in a table. When answers come one at a time, use tally marks, and draw a gate for every 5!",
+        "next": "All the votes are in. Which club is on top?"
+      },
+      {
+        "unit": "MA.Y2.S.2.k3",
+        "link": "You can keep count of every vote. Now count up each group and put the groups in order.",
+        "next": "The head teacher wants to know more than just the winner."
+      },
+      {
+        "unit": "MA.Y2.S.3.k2",
+        "link": "You put the groups in order. A table can also tell you how many altogether, and how many more. Let's ask it!",
+        "next": "What if we only have the tally marks?"
+      },
+      {
+        "unit": "MA.Y2.S.3.k1",
+        "link": "You can answer questions from a table. A tally chart has the same facts inside. Count the gates in 5s, then add or find the gap."
+      }
+    ],
+    "finale": {
+      "title": "Choose the new club",
+      "intro": "It's voting day, {name}! The whole school has answered. Read the votes, and tell the head teacher which club to start.",
+      "steps": [
+        {
+          "say": "The first class has sent us a tally.",
+          "piece": "megaphone",
+          "unit": "MA.Y2.S.1.k3"
+        },
+        {
+          "say": "Everything is muddled up! Sort it, then count.",
+          "piece": "clipboard",
+          "unit": "MA.Y2.S.2.k3"
+        },
+        {
+          "say": "The painters and the footballers are arguing. How far apart are they?",
+          "piece": "balance-scale",
+          "unit": "MA.Y2.S.3.k2",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "b": {
+                  "int": [
+                    5,
+                    11
+                  ]
+                },
+                "d": {
+                  "int": [
+                    2,
+                    8
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "Football got {b + d} votes and painting got {b}. How many more votes did football get?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "d",
+              "explain": "Find the gap: {b + d} − {b} = {d}."
+            }
+          }
+        },
+        {
+          "say": "The head teacher has one more question about the tally chart.",
+          "piece": "school",
+          "unit": "MA.Y2.S.3.k1"
+        }
+      ],
+      "win": "The new club is chosen, and it was fair! So how do you find out what everybody wants? Ask, keep a tally, put it in a table, and let the numbers answer."
+    }
+  },
+  {
+    "id": "MA.Y2.planting-day",
+    "area": "MD",
+    "title": "Planting day at the farm",
+    "icon": "seedling",
+    "question": "Is there a quicker way than adding the same number again and again?",
+    "open": "Good morning, {name}! It's planting day on Farmer Amy's farm. There are bags and bags of seeds, and every bag has the same number inside. Adding them one by one would take until bedtime. Let's find a better way.",
+    "lessons": [
+      {
+        "unit": "MA.Y2.MD.4.k1",
+        "next": "We can count equal groups in steps. How do we write it down?"
+      },
+      {
+        "unit": "MA.Y2.MD.4.k2",
+        "link": "You counted groups in equal steps. That's the same as adding a number again and again. There's a short way to write it, with a new sign: ×.",
+        "next": "Your turn! Can you turn a picture into a times sentence?"
+      },
+      {
+        "unit": "MA.Y2.MD.2.k1",
+        "link": "You know that adding the same number again is times. Now look at some equal groups and write the times sentence yourself.",
+        "next": "What if we plant the seeds in neat rows?"
+      },
+      {
+        "unit": "MA.Y2.MD.4.k3",
+        "link": "You can write a times sentence for groups. Put the groups in rows and you get an array. It's easy to count!",
+        "next": "Walk round and look from the side. What do you see now?"
+      },
+      {
+        "unit": "MA.Y2.MD.3.k1",
+        "link": "An array has rows. Turn it, and the rows change, but nothing gets added or lost. Does it work for sharing too? Let's test it.",
+        "next": "The tractor drives in equal hops. Can we show that with ×?"
+      },
+      {
+        "unit": "MA.Y2.MD.4.k4",
+        "link": "You've seen times as groups and as rows. It's also equal jumps along a number line, just like a tractor hopping down the field."
+      }
+    ],
+    "finale": {
+      "title": "Plant the whole field",
+      "intro": "The sun is shining and the field is ready, {name}! Help Farmer Amy get everything into the ground before it rains.",
+      "steps": [
+        {
+          "say": "First, open the seed bags.",
+          "piece": "package",
+          "unit": "MA.Y2.MD.4.k1",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "g": {
+                  "int": [
+                    3,
+                    6
+                  ]
+                },
+                "s": {
+                  "choose": [
+                    2,
+                    5,
+                    10
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "There are {g} bags with {s} seeds in each. How many seeds altogether?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "g * s",
+              "explain": "Count in {s}s, {g} times. That's {g * s}."
+            }
+          }
+        },
+        {
+          "say": "Farmer Amy keeps a notebook. Write it the short way.",
+          "piece": "memo",
+          "unit": "MA.Y2.MD.4.k2",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "g": {
+                  "int": [
+                    3,
+                    5
+                  ]
+                },
+                "s": {
+                  "choose": [
+                    2,
+                    5,
+                    10
+                  ]
+                },
+                "long": "[null, null, null, join([s, ' + ', s, ' + ', s], ''), join([s, ' + ', s, ' + ', s, ' + ', s], ''), join([s, ' + ', s, ' + ', s, ' + ', s, ' + ', s], '')]"
+              },
+              "where": [
+                "g != s"
+              ],
+              "rep": "text-passage",
+              "prompt": "Which one is the same as {long[g]}?",
+              "widget": {
+                "type": "single-choice",
+                "options": "{[join([g, ' × ', s], ''), join([g, ' + ', s], ''), join([g + 1, ' × ', s], '')]}"
+              },
+              "answer": "join([g, ' × ', s], '')",
+              "explain": "There are {g} lots of {s}, so it's {g} × {s}."
+            }
+          }
+        },
+        {
+          "say": "The carrots go in neat rows.",
+          "piece": "carrot",
+          "unit": "MA.Y2.MD.4.k3",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "r": {
+                  "int": [
+                    2,
+                    5
+                  ]
+                },
+                "c": {
+                  "choose": [
+                    2,
+                    5,
+                    10
+                  ]
+                }
+              },
+              "where": [
+                "r != c"
+              ],
+              "rep": "text-passage",
+              "prompt": "There are {r} rows with {c} carrots in each row. How many carrots?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "r * c",
+              "explain": "{r} rows of {c} is {r} × {c} = {r * c}."
+            }
+          }
+        },
+        {
+          "say": "The sunflowers look the same from both sides. Or do they?",
+          "piece": "sunflower",
+          "unit": "MA.Y2.MD.3.k1",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "choose": [
+                    2,
+                    5,
+                    10
+                  ]
+                },
+                "b": {
+                  "int": [
+                    3,
+                    9
+                  ]
+                }
+              },
+              "where": [
+                "a != b"
+              ],
+              "rep": "text-passage",
+              "prompt": "{a} × {b} = {a * b}. So what is {b} × {a}?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "a * b",
+              "explain": "Turn the array round. Nothing is added or lost, so it's still {a * b}."
+            }
+          }
+        },
+        {
+          "say": "One last trip on the tractor, and we're finished!",
+          "piece": "tractor",
+          "unit": "MA.Y2.MD.4.k4"
+        }
+      ],
+      "win": "Every seed is in the ground! So is there a quicker way than adding again and again? Yes! If the groups are equal, use times."
+    }
+  },
+  {
+    "id": "MA.Y2.minibeast-pictures",
+    "area": "S",
+    "title": "The minibeast picture show",
+    "icon": "lady-beetle",
+    "question": "Can a picture tell you a number?",
+    "open": "Look under this stone, {name}! Beetles, worms, snails and ants! I've been counting minibeasts all morning. But when I read out my list of numbers, everyone falls asleep. Let's turn the numbers into pictures!",
+    "lessons": [
+      {
+        "unit": "MA.Y2.S.1.k1",
+        "next": "The picture is up on the wall. What can people find out from it?"
+      },
+      {
+        "unit": "MA.Y2.S.2.k1",
+        "link": "You made a pictogram, with one symbol for each minibeast. Now read one, and find the most and the least.",
+        "next": "There are 30 ants! Do we have to draw every single one?"
+      },
+      {
+        "unit": "MA.Y2.S.1.k2",
+        "link": "One symbol for each thing takes a lot of drawing. So let one symbol stand for 2, or 5, or 10. Then write a key!",
+        "next": "Visitors see 4 ants and think it means 4. How do we read it right?"
+      },
+      {
+        "unit": "MA.Y2.S.2.k2",
+        "link": "You made a pictogram with a key. When you read one, look at the key first, and then count in steps.",
+        "next": "We've got pictures, tables and tallies. Are they all saying the same thing?"
+      },
+      {
+        "unit": "MA.Y2.S.1.k5",
+        "link": "You can read numbers from a pictogram. The very same numbers can live in a table, in a tally or in blocks.",
+        "next": "Which picture is quickest to read?"
+      },
+      {
+        "unit": "MA.Y2.S.1.k6",
+        "link": "You showed the same numbers in different ways. Blocks and bars are great for comparing, because you can see which is tallest!"
+      }
+    ],
+    "finale": {
+      "title": "Open the minibeast show",
+      "intro": "Tonight is the minibeast show, {name}! The walls are bare and everybody is on their way. Let's hang the pictures.",
+      "steps": [
+        {
+          "say": "The first picture goes up on the wall. Read it carefully.",
+          "piece": "snail",
+          "unit": "MA.Y2.S.2.k1"
+        },
+        {
+          "say": "Here come the ants, and there are lots of them. Don't forget the key!",
+          "piece": "ant",
+          "unit": "MA.Y2.S.2.k2",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "s": {
+                  "choose": [
+                    2,
+                    5,
+                    10
+                  ]
+                },
+                "k": {
+                  "int": [
+                    3,
+                    8
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "One symbol means {s} ants. There are {k} symbols. How many ants?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "s * k",
+              "explain": "Count in {s}s, {k} times. That's {s * k} ants."
+            }
+          }
+        },
+        {
+          "say": "The ladybird row is empty. How many symbols does it need?",
+          "piece": "lady-beetle",
+          "unit": "MA.Y2.S.1.k2",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "s": {
+                  "choose": [
+                    2,
+                    5,
+                    10
+                  ]
+                },
+                "k": {
+                  "int": [
+                    3,
+                    7
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "One symbol means {s} ladybirds. We saw {s * k} ladybirds. How many symbols do we draw?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "k",
+              "explain": "Count in {s}s until you reach {s * k}. That's {k} symbols."
+            }
+          }
+        },
+        {
+          "say": "Some pictures got mixed up. Find the ones that say the same thing.",
+          "piece": "butterfly",
+          "unit": "MA.Y2.S.1.k5"
+        },
+        {
+          "say": "The last pictures have blocks and bars. They're the biggest of all!",
+          "piece": "microscope",
+          "unit": "MA.Y2.S.1.k6"
+        }
+      ],
+      "win": "Everybody is wide awake, and they love it! So can a picture tell you a number? Yes, if you look at the key, count the symbols, or read the top of the bar."
+    }
+  },
+  {
+    "id": "MA.Y2.mending-shop",
+    "area": "AS",
+    "title": "The mending shop",
+    "icon": "toolbox",
+    "question": "What do you do when there are too many ones, or not enough?",
+    "open": "My mending shop is open, {name}! People bring me broken toys, and I fix them. But today the numbers themselves are giving me trouble. Sometimes there aren't enough ones to take away! Shall we mend that too?",
+    "lessons": [
+      {
+        "unit": "MA.Y2.AS.3a.k5",
+        "next": "That worked because there were enough ones. What if there aren't?"
+      },
+      {
+        "unit": "MA.Y2.AS.3a.k6",
+        "link": "You can take ones from the ones. When there aren't enough, open up a ten and swap it for ten ones.",
+        "next": "9 is nearly 10. Can we use that?"
+      },
+      {
+        "unit": "MA.Y2.AS.3a.k7",
+        "link": "Swapping a ten works, but for 9 there's a neat trick. Use 10 because it's easy, and then fix it.",
+        "next": "The numbers are growing. What if both numbers have tens?"
+      },
+      {
+        "unit": "MA.Y2.AS.3c.k1",
+        "link": "You've added ones and you've added tens. When both numbers have tens and ones, do both jobs, one after the other!",
+        "next": "Uh-oh, the ones make more than ten this time."
+      },
+      {
+        "unit": "MA.Y2.AS.3c.k2",
+        "link": "You can add tens to tens and ones to ones. If the ones make a new ten, pop it in with the other tens.",
+        "next": "Now let's take a big number away from a bigger one."
+      },
+      {
+        "unit": "MA.Y2.AS.3c.k3",
+        "link": "You can add any two-digit numbers now. Take away works the same way: ones from ones, tens from tens.",
+        "next": "And if there aren't enough ones? You already know the trick!"
+      },
+      {
+        "unit": "MA.Y2.AS.3c.k4",
+        "link": "You can take tens and ones away. Now bring back your swapping trick: when the ones run out, exchange a ten."
+      }
+    ],
+    "finale": {
+      "title": "The big toy repair",
+      "intro": "The toy shop has sent us a whole van of broken toys, {name}! Mend them all before the van comes back.",
+      "steps": [
+        {
+          "say": "The teddies have lost their buttons.",
+          "piece": "teddy-bear",
+          "unit": "MA.Y2.AS.3a.k6",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "t": {
+                  "int": [
+                    3,
+                    9
+                  ]
+                },
+                "o": {
+                  "int": [
+                    1,
+                    5
+                  ]
+                },
+                "k": {
+                  "int": [
+                    6,
+                    9
+                  ]
+                },
+                "n": "10 * t + o"
+              },
+              "rep": "text-passage",
+              "prompt": "I had {n} buttons. I sewed {k} onto the teddies. How many buttons are left?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "n - k",
+              "explain": "There aren't enough ones, so swap a ten. {n} − {k} = {n - k}."
+            }
+          }
+        },
+        {
+          "say": "The racing cars need new wheels. Nearly ten of them!",
+          "piece": "racing-car",
+          "unit": "MA.Y2.AS.3a.k7",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "t": {
+                  "int": [
+                    2,
+                    8
+                  ]
+                },
+                "o": {
+                  "int": [
+                    1,
+                    8
+                  ]
+                },
+                "n": "10 * t + o"
+              },
+              "rep": "text-passage",
+              "prompt": "There are {n} wheels in the box. I put in 9 more. How many wheels now?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "n + 9",
+              "explain": "Add 10 to get {n + 10}, then take 1 back. That's {n + 9}."
+            }
+          }
+        },
+        {
+          "say": "Two jigsaws fell on the floor together.",
+          "piece": "puzzle-piece",
+          "unit": "MA.Y2.AS.3c.k2",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "int": [
+                    2,
+                    4
+                  ]
+                },
+                "b": {
+                  "int": [
+                    5,
+                    9
+                  ]
+                },
+                "c": {
+                  "int": [
+                    1,
+                    4
+                  ]
+                },
+                "d": {
+                  "int": [
+                    4,
+                    9
+                  ]
+                }
+              },
+              "where": [
+                "b + d > 10"
+              ],
+              "rep": "text-passage",
+              "prompt": "One jigsaw has {10 * a + b} pieces and the other has {10 * c + d}. How many pieces altogether?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "10 * a + b + 10 * c + d",
+              "explain": "The ones make {b + d}, which is a new ten and {b + d - 10}. Altogether that's {10 * a + b + 10 * c + d}."
+            }
+          }
+        },
+        {
+          "say": "The robot is running out of power.",
+          "piece": "robot",
+          "unit": "MA.Y2.AS.3c.k3",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "int": [
+                    5,
+                    9
+                  ]
+                },
+                "b": {
+                  "int": [
+                    4,
+                    9
+                  ]
+                },
+                "c": {
+                  "int": [
+                    2,
+                    4
+                  ]
+                },
+                "d": {
+                  "int": [
+                    1,
+                    3
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "The robot has {10 * a + b} beeps left. It uses up {10 * c + d}. How many beeps are left now?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "10 * a + b - 10 * c - d",
+              "explain": "{b} − {d} = {b - d} and {a} tens − {c} tens = {plural(a - c, 'ten')}. That's {10 * a + b - 10 * c - d}."
+            }
+          }
+        },
+        {
+          "say": "The van is here! Load it up and see what's left.",
+          "piece": "delivery-truck",
+          "unit": "MA.Y2.AS.3c.k4",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "int": [
+                    5,
+                    9
+                  ]
+                },
+                "b": {
+                  "int": [
+                    1,
+                    4
+                  ]
+                },
+                "c": {
+                  "int": [
+                    2,
+                    4
+                  ]
+                },
+                "d": {
+                  "int": [
+                    5,
+                    9
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "We mended {10 * a + b} toys. The van takes {10 * c + d}. How many toys are still in the shop?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "10 * a + b - 10 * c - d",
+              "explain": "{b} isn't enough to take {d} from, so exchange a ten. {10 * a + b} − {10 * c + d} = {10 * a + b - 10 * c - d}."
+            }
+          }
+        }
+      ],
+      "win": "Every toy is mended! So what do you do with too many ones, or not enough? Ten ones can become a ten, and a ten can become ten ones. Just swap!"
+    }
+  },
+  {
+    "id": "MA.Y2.times-table-castle",
+    "area": "MD",
+    "title": "Times Table Castle",
+    "icon": "castle",
+    "question": "Can you know the answer without counting?",
+    "open": "See that castle, {name}? It has a hundred doors, and every door asks a times question. If you count on your fingers, the door gets bored and falls asleep! We need to know our facts. Let's train together.",
+    "lessons": [
+      {
+        "unit": "MA.Y2.MD.2.k2",
+        "next": "You're getting quick! The first three towers are for 2s, 5s and 10s."
+      },
+      {
+        "unit": "MA.Y2.MD.1.k2",
+        "link": "You can work out times facts with groups. Now let's learn the most useful ones by heart: the 2s, the 5s and the 10s.",
+        "next": "There's a pattern in the 2s. Did you spot it?"
+      },
+      {
+        "unit": "MA.Y2.MD.1.k1",
+        "link": "Look at the answers in the 2 times table: 2, 4, 6, 8, 10. They have a special name, and so do the numbers they miss out!",
+        "next": "This door is sneaky. It hides a number in the middle."
+      },
+      {
+        "unit": "MA.Y2.MD.1.k3",
+        "link": "You know the facts forwards. Now a number is hiding, so think: how many lots do I need?",
+        "next": "At the top of the castle lives a story teller."
+      },
+      {
+        "unit": "MA.Y2.MD.4.k6",
+        "link": "You can find any part of a times fact. Now find the fact inside a story. Look for equal groups!"
+      }
+    ],
+    "finale": {
+      "title": "Climb the castle",
+      "intro": "We're ready, {name}! There's a golden bell at the very top of the castle. Answer every door on the way up, and you can ring it.",
+      "steps": [
+        {
+          "say": "The first door is made of oak. It wakes up and yawns.",
+          "piece": "door",
+          "unit": "MA.Y2.MD.2.k2",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "choose": [
+                    3,
+                    4
+                  ]
+                },
+                "b": {
+                  "int": [
+                    3,
+                    8
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "What is {a} × {b}?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "a * b",
+              "explain": "{a} lots of {b} is {a * b}."
+            }
+          }
+        },
+        {
+          "say": "The knight's door asks for a fact you know by heart.",
+          "piece": "shield",
+          "unit": "MA.Y2.MD.1.k2",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "choose": [
+                    2,
+                    5,
+                    10
+                  ]
+                },
+                "b": {
+                  "int": [
+                    6,
+                    10
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "What is {b} × {a}?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "a * b",
+              "explain": "{b} lots of {a} is {a * b}."
+            }
+          }
+        },
+        {
+          "say": "A friendly ghost only lets even numbers past.",
+          "piece": "ghost",
+          "unit": "MA.Y2.MD.1.k1",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "t": {
+                  "int": [
+                    2,
+                    8
+                  ]
+                },
+                "o": {
+                  "choose": [
+                    1,
+                    3,
+                    5,
+                    7,
+                    9
+                  ]
+                },
+                "e": {
+                  "choose": [
+                    0,
+                    2,
+                    4,
+                    6,
+                    8
+                  ]
+                },
+                "n": "10 * t + e",
+                "m": "10 * t + o"
+              },
+              "rep": "text-passage",
+              "prompt": "Which number is even?",
+              "widget": {
+                "type": "single-choice",
+                "options": "{unique([n, m, 10 * e + o])}"
+              },
+              "answer": "n",
+              "explain": "Look at the ones. {n} ends in {e}, so it's even."
+            }
+          }
+        },
+        {
+          "say": "The number on this key has rusted away.",
+          "piece": "key",
+          "unit": "MA.Y2.MD.1.k3",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "choose": [
+                    2,
+                    5,
+                    10
+                  ]
+                },
+                "b": {
+                  "int": [
+                    3,
+                    10
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "? × {a} = {a * b}. What is the missing number?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "b",
+              "explain": "Count in {a}s until you reach {a * b}. That's {b} lots."
+            }
+          }
+        },
+        {
+          "say": "The last door is right under the bell! It tells you a story.",
+          "piece": "bell",
+          "unit": "MA.Y2.MD.4.k6",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "g": {
+                  "int": [
+                    3,
+                    9
+                  ]
+                },
+                "s": {
+                  "choose": [
+                    2,
+                    5,
+                    10
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "{g} dragons live in the tower. Each dragon has {s} golden eggs. How many eggs altogether?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "g * s",
+              "explain": "{g} equal groups of {s} is {g} × {s} = {g * s}."
+            }
+          }
+        }
+      ],
+      "win": "Dong! The whole town can hear you! So can you know the answer without counting? Yes. Learn a few facts really well, and they'll open lots of doors."
+    }
+  },
+  {
+    "id": "MA.Y2.picnic-shares",
+    "area": "MD",
+    "title": "The fair picnic",
+    "icon": "basket",
+    "question": "How do you share things so that nobody is upset?",
+    "open": "It's picnic time, {name}! We've got sandwiches, grapes and a lot of hungry friends. Last picnic, someone got nine cakes and someone got one. There were tears! This time we'll share it all out fairly.",
+    "lessons": [
+      {
+        "unit": "MA.Y2.MD.4.k5",
+        "next": "That's fair! How do we write it down?"
+      },
+      {
+        "unit": "MA.Y2.MD.2.k3",
+        "link": "You can share things out equally, or put them into equal groups. Both are called divide, and the sign is ÷.",
+        "next": "Sharing one at a time is slow. Can times tables help?"
+      },
+      {
+        "unit": "MA.Y2.MD.2.k4",
+        "link": "You can write a division. To work it out quickly, turn it into a times question: how many lots make this number?",
+        "next": "So times and divide know each other?"
+      },
+      {
+        "unit": "MA.Y2.MD.2.k5",
+        "link": "You used a times fact to divide. That's because they're a family! One times fact gives you two divide facts.",
+        "next": "You know the 2s, 5s and 10s. Let's divide with them!"
+      },
+      {
+        "unit": "MA.Y2.MD.1.k4",
+        "link": "You know that times facts help you divide. The ones you know best are 2s, 5s and 10s, so let's use those.",
+        "next": "There are lots of words for all this. Let's learn them."
+      },
+      {
+        "unit": "MA.Y2.MD.2.k6",
+        "link": "You can times and divide. People use special words for it, like product, and shared equally. Get to know them.",
+        "next": "Now the picnic has a story to tell."
+      },
+      {
+        "unit": "MA.Y2.MD.4.k7",
+        "link": "You know the words. Now listen for them in a story, and decide what is being shared.",
+        "next": "The next question could be times, or it could be divide!"
+      },
+      {
+        "unit": "MA.Y2.MD.1.k5",
+        "link": "You can solve sharing stories. Now they're all mixed up. Are we making equal groups, or splitting something up?"
+      }
+    ],
+    "finale": {
+      "title": "Serve the picnic",
+      "intro": "Everybody is sitting on the blanket, {name}, and their tummies are rumbling! Share out the food and make sure it's fair.",
+      "steps": [
+        {
+          "say": "The sandwiches come first.",
+          "piece": "sandwich",
+          "unit": "MA.Y2.MD.4.k5",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "p": {
+                  "choose": [
+                    2,
+                    5
+                  ]
+                },
+                "k": {
+                  "int": [
+                    3,
+                    6
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "{p * k} sandwiches are shared equally between {p} friends. How many does each friend get?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "k",
+              "explain": "{p} lots of {k} make {p * k}, so each friend gets {k}."
+            }
+          }
+        },
+        {
+          "say": "Now the grapes go into bowls.",
+          "piece": "grapes",
+          "unit": "MA.Y2.MD.2.k4",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "s": {
+                  "choose": [
+                    3,
+                    4
+                  ]
+                },
+                "k": {
+                  "int": [
+                    3,
+                    6
+                  ]
+                }
+              },
+              "where": [
+                "s != k"
+              ],
+              "rep": "text-passage",
+              "prompt": "{s * k} grapes go into bowls of {s}. How many bowls do we fill?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "k",
+              "explain": "How many {s}s make {s * k}? {k} × {s} = {s * k}, so {k} bowls."
+            }
+          }
+        },
+        {
+          "say": "Someone has written down a times fact. We can use it!",
+          "piece": "memo",
+          "unit": "MA.Y2.MD.2.k5",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "int": [
+                    3,
+                    9
+                  ]
+                },
+                "b": {
+                  "choose": [
+                    2,
+                    5,
+                    10
+                  ]
+                }
+              },
+              "where": [
+                "a != b"
+              ],
+              "rep": "text-passage",
+              "prompt": "{a} × {b} = {a * b}. So what is {a * b} ÷ {b}?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "a",
+              "explain": "They're the same family. {a * b} ÷ {b} = {a}."
+            }
+          }
+        },
+        {
+          "say": "There's one big box of strawberries left.",
+          "piece": "strawberry",
+          "unit": "MA.Y2.MD.4.k7",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "p": {
+                  "choose": [
+                    5,
+                    10
+                  ]
+                },
+                "k": {
+                  "int": [
+                    2,
+                    9
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "We have {p * k} strawberries for {p} plates. Every plate gets the same. How many strawberries go on each plate?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "k",
+              "explain": "{p * k} ÷ {p} = {k}."
+            }
+          }
+        },
+        {
+          "say": "Now for the cakes. Do we times or divide?",
+          "piece": "birthday-cake",
+          "unit": "MA.Y2.MD.1.k5",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "g": {
+                  "int": [
+                    3,
+                    6
+                  ]
+                },
+                "s": {
+                  "choose": [
+                    2,
+                    5
+                  ]
+                }
+              },
+              "where": [
+                "g != s"
+              ],
+              "rep": "text-passage",
+              "prompt": "{g} boxes hold {s} cakes each. Which one tells you how many cakes there are?",
+              "widget": {
+                "type": "single-choice",
+                "options": "{[join([g, ' × ', s], ''), join([g, ' ÷ ', s], ''), join([g, ' − ', s], '')]}"
+              },
+              "answer": "join([g, ' × ', s], '')",
+              "explain": "We're putting {g} equal groups together, so it's {g} × {s} = {g * s}."
+            }
+          }
+        }
+      ],
+      "win": "Everyone is full, and nobody is upset! So how do you share things fairly? Make sure every group is equal, and let your times tables do the work."
+    }
+  },
+  {
+    "id": "MA.Y2.pizza-chef",
+    "area": "F",
+    "title": "Chef Pip's pizza place",
+    "icon": "pizza",
+    "question": "What do you call a part of something?",
+    "open": "Ciao, {name}! I'm Chef Pip, and this is my pizza place. My first customer wants \"a bit\" of pizza. Which bit? How big? I need better words, or somebody will get a crumb!",
+    "lessons": [
+      {
+        "unit": "MA.Y2.F.1.k1",
+        "next": "The parts are fair. But what are they called?"
+      },
+      {
+        "unit": "MA.Y2.F.1.k2",
+        "link": "You can cut something into equal parts. Now give each part its name: a half, a third or a quarter.",
+        "next": "A customer has sent an order in numbers. Can you make it?"
+      },
+      {
+        "unit": "MA.Y2.F.1.k3",
+        "link": "You can name a fraction when you see it. Now go the other way: read the fraction and shade that much.",
+        "next": "Two customers want different things. Or do they?"
+      },
+      {
+        "unit": "MA.Y2.F.2.k2",
+        "link": "You can make any fraction with halves, thirds and quarters. Put 2/4 next to 1/2 and look closely!",
+        "next": "The delivery bike is ready. How far has it gone?"
+      },
+      {
+        "unit": "MA.Y2.F.1.k5",
+        "link": "You know fractions of a shape. A road can be split into equal parts too, so let's find a half or a quarter of the way along."
+      }
+    ],
+    "finale": {
+      "title": "The big pizza order",
+      "intro": "The phone is ringing and the oven is hot, {name}! Every customer wants a different fraction. Get each order right.",
+      "steps": [
+        {
+          "say": "First, check the cutting. Equal parts only!",
+          "piece": "pizza",
+          "unit": "MA.Y2.F.1.k1"
+        },
+        {
+          "say": "Now write the label for this one.",
+          "piece": "label",
+          "unit": "MA.Y2.F.1.k2",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "d": {
+                  "choose": [
+                    2,
+                    3,
+                    4
+                  ]
+                },
+                "nm": "[null, null, 'one half', 'one third', 'one quarter']"
+              },
+              "rep": "text-passage",
+              "prompt": "A pizza is cut into {d} equal slices. You take one slice. What fraction do you have?",
+              "widget": {
+                "type": "single-choice",
+                "options": "{['one half', 'one third', 'one quarter']}"
+              },
+              "answer": "nm[d]",
+              "explain": "{d} equal parts, and you have 1 of them. That's {nm[d]}."
+            }
+          }
+        },
+        {
+          "say": "This customer has written the order as a fraction.",
+          "piece": "cheese-wedge",
+          "unit": "MA.Y2.F.1.k3"
+        },
+        {
+          "say": "The next two customers are having an argument!",
+          "piece": "tomato",
+          "unit": "MA.Y2.F.2.k2",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "choose": [
+                    1,
+                    2,
+                    3
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "True or false?",
+              "say": "True or false? {a}/4 of a pizza is the same as 1/2 of it.",
+              "answerText": "{(a == 2) ? 'true' : 'false'}",
+              "widget": {
+                "type": "true-false",
+                "statement": "{a}/4 of a pizza is the same as 1/2 of it."
+              },
+              "answer": "(a == 2) ? 'true' : 'false'",
+              "explain": "Two quarters fit exactly on one half. So {a}/4 {a == 2 ? 'is' : 'is not'} the same as 1/2."
+            }
+          }
+        },
+        {
+          "say": "The last pizza is on its way. Think about how far along the road it is.",
+          "piece": "person-biking",
+          "unit": "MA.Y2.F.1.k5"
+        }
+      ],
+      "win": "Every pizza is delivered, and nobody got a crumb! So what do you call a part of something? A fraction. Make the parts equal, then say how many you have."
+    }
+  },
+  {
+    "id": "MA.Y2.clock-tower",
+    "area": "M",
+    "title": "The stopped clock tower",
+    "icon": "alarm-clock",
+    "question": "How do two little hands tell you the time?",
+    "open": "Oh dear, {name}, the town clock has stopped! The baker opened at midnight and the school bell rang at tea time. We're going to climb up and mend it. But first we need to know how the hands work.",
+    "lessons": [
+      {
+        "unit": "MA.Y2.M.7.k1",
+        "next": "Those are the quarters. Can you read them with the o'clocks and half pasts?"
+      },
+      {
+        "unit": "MA.Y2.M.7.k2",
+        "link": "You know what quarter past and quarter to look like. Now mix them with o'clock and half past, and read every one.",
+        "next": "What about all the times in between?"
+      },
+      {
+        "unit": "MA.Y2.M.6.k1",
+        "link": "You can read lots of times now. So you can tell which of two times comes earlier. That helps when you're late!",
+        "next": "The minute hand stops at 12 different numbers. Let's learn them all."
+      },
+      {
+        "unit": "MA.Y2.M.7.k3",
+        "link": "You know the big quarters of the clock. Each number on it is 5 minutes, so count in fives to read the rest!",
+        "next": "How many fives in one whole trip round?"
+      },
+      {
+        "unit": "MA.Y2.M.8.k2",
+        "link": "You counted in fives all the way round. That's 60 minutes, one hour! And how many hours in a day?",
+        "next": "If you know when it starts and when it ends, do you know how long it took?"
+      },
+      {
+        "unit": "MA.Y2.M.6.k3",
+        "link": "You can read clocks to five minutes, and you know an hour is 60 minutes. Now find out how long things take."
+      }
+    ],
+    "finale": {
+      "title": "Mend the town clock",
+      "intro": "We're at the top of the tower, {name}! The hands are heavy and the whole town is watching. Let's set the clock and ring the bells.",
+      "steps": [
+        {
+          "say": "Start with the quarters. Turn the big hand.",
+          "piece": "wrench",
+          "unit": "MA.Y2.M.7.k1"
+        },
+        {
+          "say": "The baker shouts up from the street. She has a question!",
+          "piece": "bread",
+          "unit": "MA.Y2.M.6.k1",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "h": {
+                  "int": [
+                    4,
+                    9
+                  ]
+                },
+                "g": {
+                  "int": [
+                    1,
+                    2
+                  ]
+                },
+                "m": {
+                  "choose": [
+                    "quarter past",
+                    "half past"
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "The bread goes in at {h + g} o'clock. The baker wakes up at {m} {h}. Which comes first?",
+              "widget": {
+                "type": "single-choice",
+                "options": "{['waking up', 'the bread']}"
+              },
+              "answer": "'waking up'",
+              "explain": "{m} {h} is before {h + g} o'clock, so waking up comes first."
+            }
+          }
+        },
+        {
+          "say": "Now the little gears. Get the minutes just right.",
+          "piece": "gear",
+          "unit": "MA.Y2.M.7.k3"
+        },
+        {
+          "say": "The clock needs winding up. How long will it run?",
+          "piece": "hourglass-done",
+          "unit": "MA.Y2.M.8.k2",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "k": {
+                  "int": [
+                    1,
+                    2
+                  ]
+                },
+                "m": {
+                  "choose": [
+                    10,
+                    15,
+                    20,
+                    30
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "The bell rings after {k == 1 ? '1 hour' : '2 hours'} and {m} minutes. How many minutes is that altogether?",
+              "widget": {
+                "type": "number-entry",
+                "unit": "minutes"
+              },
+              "answer": "60 * k + m",
+              "explain": "1 hour is 60 minutes. {60 * k} + {m} = {60 * k + m}."
+            }
+          }
+        },
+        {
+          "say": "Ding dong! How long did it take us to mend it?",
+          "piece": "bell",
+          "unit": "MA.Y2.M.6.k3",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "h": {
+                  "int": [
+                    1,
+                    8
+                  ]
+                },
+                "s": {
+                  "choose": [
+                    0,
+                    5,
+                    10,
+                    15,
+                    20
+                  ]
+                },
+                "d": {
+                  "choose": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "We started at {timeDigital(h, s)} and finished at {timeDigital(h, s + d)}. How many minutes did it take?",
+              "widget": {
+                "type": "number-entry",
+                "unit": "minutes"
+              },
+              "answer": "d",
+              "explain": "Count in fives from {timeDigital(h, s)} to {timeDigital(h, s + d)}. That's {d} minutes."
+            }
+          }
+        }
+      ],
+      "win": "Listen to those bells! The whole town is on time again. So how do two little hands tell the time? The short hand shows the hour, and the long hand counts the minutes in fives."
+    }
+  },
+  {
+    "id": "MA.Y2.museum-of-solids",
+    "area": "GS",
+    "title": "The night at the museum",
+    "icon": "crystal-ball",
+    "question": "What makes one solid different from another?",
+    "open": "Shh, {name}! It's night time in the museum, and all the lights are off. The statues have rolled off their shelves! We have to put them back in the dark, just by feeling them. Some roll, some don't. Ready?",
+    "lessons": [
+      {
+        "unit": "MA.Y2.GS.4.k1",
+        "next": "We found the solid ones. What are they all called?"
+      },
+      {
+        "unit": "MA.Y2.GS.2.k1",
+        "link": "You can tell flat shapes from solid shapes. Now learn the solids' names, so we know what goes on each shelf.",
+        "next": "Those shapes are in your kitchen too! Shall we look?"
+      },
+      {
+        "unit": "MA.Y2.GS.4.k3",
+        "link": "You know the names of the solids. Now spot them in real things, like a tin, a ball and a party hat.",
+        "next": "In the dark, a name isn't enough. What can your fingers feel?"
+      },
+      {
+        "unit": "MA.Y2.GS.2.k2",
+        "link": "You can name a solid when you see it. With your eyes shut, feel its flat faces, its edges and its pointy vertices, and count them!",
+        "next": "Now a real mystery: a solid hidden in a sack."
+      },
+      {
+        "unit": "MA.Y2.GS.2.k3",
+        "link": "You can count faces, edges and vertices. Those are the clues you need to name a solid you can't see!"
+      }
+    ],
+    "finale": {
+      "title": "Tidy up before morning",
+      "intro": "The sun is coming up, {name}! The museum opens in five minutes. Get every solid back on its shelf before the first visitor walks in.",
+      "steps": [
+        {
+          "say": "First, sort the flat ones from the solid ones.",
+          "piece": "classical-building",
+          "unit": "MA.Y2.GS.4.k1"
+        },
+        {
+          "say": "Somebody left their shopping here. Real things have solid shapes too!",
+          "piece": "canned-food",
+          "unit": "MA.Y2.GS.4.k3"
+        },
+        {
+          "say": "Two boxes are stuck together. Count carefully!",
+          "piece": "package",
+          "unit": "MA.Y2.GS.2.k2",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "k": {
+                  "int": [
+                    2,
+                    3
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "A cube has 6 faces. How many faces do {k} cubes have altogether?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "6 * k",
+              "explain": "{k} lots of 6 is {6 * k}."
+            }
+          }
+        },
+        {
+          "say": "This one is a statue of my favourite pudding.",
+          "piece": "ice-cream",
+          "unit": "MA.Y2.GS.2.k1",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "t": {
+                  "choose": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "q": "['It is round like a ball. It has no edges at all.', 'It has a circle at one end and a point at the other.', 'It has 6 faces, and they are all squares.', 'It has a circle at each end and one curved side.'][t]",
+                "a": "['sphere', 'cone', 'cube', 'cylinder'][t]"
+              },
+              "rep": "text-passage",
+              "prompt": "{q} What is it?",
+              "widget": {
+                "type": "single-choice",
+                "options": "{['sphere', 'cone', 'cube', 'cylinder']}"
+              },
+              "answer": "a",
+              "explain": "That's a {a}."
+            }
+          }
+        },
+        {
+          "say": "One last mystery, in the darkest corner. Use every clue!",
+          "piece": "key",
+          "unit": "MA.Y2.GS.2.k3"
+        }
+      ],
+      "win": "The doors open, and everything is perfect! Nobody will ever know. So what makes one solid different from another? Its faces, its edges and its vertices."
+    }
+  },
+  {
+    "id": "MA.Y2.grandmas-kitchen",
+    "area": "M",
+    "title": "Grandma's kitchen",
+    "icon": "cooking",
+    "question": "How do you measure things that a ruler can't?",
+    "open": "Come in, {name}, Grandma is making her famous soup! But the recipe got wet, and now I can't read how much of anything we need. A ruler won't help us with flour or water. What will?",
+    "lessons": [
+      {
+        "unit": "MA.Y2.M.1.k5",
+        "next": "We can weigh the flour. What about the water?"
+      },
+      {
+        "unit": "MA.Y2.M.1.k6",
+        "link": "You read a scale to find out how heavy things are. A measuring jug has a scale too, but this one goes up the side!",
+        "next": "A spoon and a bucket don't hold the same. What units do we need?"
+      },
+      {
+        "unit": "MA.Y2.M.1.k7",
+        "link": "You can read a jug. For a tiny spoon we use millilitres, and for a big bucket we use litres. Which one fits?",
+        "next": "Two bags, two bowls. Which is heavier? Which holds more?"
+      },
+      {
+        "unit": "MA.Y2.M.2.k4",
+        "link": "You can measure how heavy something is and how much it holds. So you can compare, and write <, > or =.",
+        "next": "The soup smells good. But is it hot enough?"
+      },
+      {
+        "unit": "MA.Y2.M.1.k8",
+        "link": "You've read scales for weight and for water. A thermometer is one more scale, and it tells you how hot or cold something is.",
+        "next": "The recipe has a few little puzzles in it."
+      },
+      {
+        "unit": "MA.Y2.M.1.k9",
+        "link": "You can measure length, weight and water. Now put it all together, and solve some measuring stories."
+      }
+    ],
+    "finale": {
+      "title": "Make Grandma's soup",
+      "intro": "Wash your hands, {name}! Grandma has the big pot out. Measure everything carefully, because the whole street is coming for lunch.",
+      "steps": [
+        {
+          "say": "First, we need to weigh things.",
+          "piece": "potato",
+          "unit": "MA.Y2.M.1.k5"
+        },
+        {
+          "say": "Now for the water. Read the scale carefully.",
+          "piece": "potable-water",
+          "unit": "MA.Y2.M.1.k6"
+        },
+        {
+          "say": "We need the heavier bag of carrots.",
+          "piece": "balance-scale",
+          "unit": "MA.Y2.M.2.k4",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "int": [
+                    21,
+                    95
+                  ]
+                },
+                "b": {
+                  "int": [
+                    21,
+                    95
+                  ]
+                }
+              },
+              "where": [
+                "abs(a - b) > 1 && (tens(a) == tens(b) || ones(a) < ones(b))"
+              ],
+              "rep": "text-passage",
+              "prompt": "The red bag is {a} g and the blue bag is {b} g. Which sign goes in the gap? {a} g ? {b} g",
+              "widget": {
+                "type": "single-choice",
+                "options": "{['>', '<', '=']}"
+              },
+              "answer": "a > b ? '>' : '<'",
+              "explain": "Look at the tens, then the ones. {a} is {a > b ? 'greater' : 'less'} than {b}."
+            }
+          }
+        },
+        {
+          "say": "Is it ready? Look closely at the thermometer.",
+          "piece": "thermometer",
+          "unit": "MA.Y2.M.1.k8"
+        },
+        {
+          "say": "Time to serve!",
+          "piece": "steaming-bowl",
+          "unit": "MA.Y2.M.1.k9",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "int": [
+                    4,
+                    9
+                  ]
+                },
+                "k": {
+                  "int": [
+                    2,
+                    5
+                  ]
+                },
+                "b": "a * 5",
+                "c": "5 * k"
+              },
+              "where": [
+                "b > c"
+              ],
+              "rep": "text-passage",
+              "prompt": "The pot holds {b} litres of soup. We fill some bowls and use {c} litres. How many litres are left?",
+              "widget": {
+                "type": "number-entry",
+                "unit": "litres"
+              },
+              "answer": "b - c",
+              "explain": "{b} − {c} = {b - c}."
+            }
+          }
+        }
+      ],
+      "win": "Mmm, it's delicious! So how do you measure things a ruler can't? Pick the right scale, pick the right unit, and read the number at the line."
+    }
+  },
+  {
+    "id": "MA.Y2.pirate-fractions",
+    "area": "F",
+    "title": "Fair shares for pirates",
+    "icon": "pirate-flag",
+    "question": "How do you find a fraction of a pile?",
+    "open": "Ahoy, {name}! Five pirates have found some treasure, and everyone wants the biggest part. The captain keeps shouting \"a third for me!\" But how much is that? If we can't work it out, there'll be trouble.",
+    "lessons": [
+      {
+        "unit": "MA.Y2.F.1.k4",
+        "next": "We can say what fraction is gold. Can we take a fraction of the pile?"
+      },
+      {
+        "unit": "MA.Y2.F.2.k1",
+        "link": "You know that a group can have fractions, just like a pizza. To find a half or a third of a pile, share it out equally!",
+        "next": "The parrot has been eating the biscuits. How much is left?"
+      },
+      {
+        "unit": "MA.Y2.F.1.k6",
+        "link": "You can find a fraction of a shape and of a pile. Now use them both in some pirate stories.",
+        "next": "More pirates have come! What do we call even smaller parts?"
+      },
+      {
+        "unit": "MA.Y2.EXT.1.k1",
+        "link": "You know halves, thirds and quarters. When more pirates share, there are more parts and new names: fifths, sixths, all the way to tenths!",
+        "next": "The pile is getting bigger too."
+      },
+      {
+        "unit": "MA.Y2.EXT.1.k2",
+        "link": "You can name fifths and tenths. Now find a fraction of a bigger pile. Share it into equal groups first, then count the groups you need.",
+        "next": "The captain has a tricky story for you."
+      },
+      {
+        "unit": "MA.Y2.EXT.1.k3",
+        "link": "You can find a fraction of a big pile. Now listen to the whole story, and work out who gets what.",
+        "next": "Two pirates both think their part is bigger!"
+      },
+      {
+        "unit": "MA.Y2.EXT.1.k4",
+        "link": "You know lots of fractions now. Put two shaded parts side by side and see which one really is larger."
+      }
+    ],
+    "finale": {
+      "title": "Share out the treasure",
+      "intro": "The treasure chest is open, {name}! The pirates are watching you very closely. Give everyone a fair share.",
+      "steps": [
+        {
+          "say": "The captain wants the first share, of course.",
+          "piece": "coin",
+          "unit": "MA.Y2.F.2.k1",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "d": {
+                  "choose": [
+                    2,
+                    3,
+                    4
+                  ]
+                },
+                "k": {
+                  "int": [
+                    3,
+                    5
+                  ]
+                },
+                "n": "d * k",
+                "nm": "[null, null, 'half', 'a third', 'a quarter']"
+              },
+              "rep": "text-passage",
+              "prompt": "There are {n} gold coins. The captain gets {nm[d]} of them. How many coins is that?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "k",
+              "explain": "Share {n} into {d} equal groups. Each group has {k}."
+            }
+          }
+        },
+        {
+          "say": "Next, a little row of jewels. Say what fraction you see.",
+          "piece": "gem-stone",
+          "unit": "MA.Y2.F.1.k4"
+        },
+        {
+          "say": "The parrot is hiding something behind its back!",
+          "piece": "cookie",
+          "unit": "MA.Y2.F.1.k6",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "e": {
+                  "choose": [
+                    1,
+                    3
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "The biscuit was cut into 4 equal pieces. The parrot ate {e} of them. What fraction is left?",
+              "widget": {
+                "type": "single-choice",
+                "options": "{['1/4', '2/4', '3/4']}"
+              },
+              "answer": "join([4 - e, '/4'], '')",
+              "explain": "There were 4 quarters. {4 - e} of them {e == 3 ? 'is' : 'are'} left. That's {4 - e}/4."
+            }
+          }
+        },
+        {
+          "say": "The youngest pirate has never had a share before.",
+          "piece": "ring",
+          "unit": "MA.Y2.EXT.1.k2",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "d": {
+                  "choose": [
+                    5,
+                    10
+                  ]
+                },
+                "k": {
+                  "int": [
+                    2,
+                    4
+                  ]
+                }
+              },
+              "where": [
+                "d * k <= 40"
+              ],
+              "rep": "text-passage",
+              "prompt": "There are {d * k} rings. The youngest pirate gets 1/{d} of them. How many rings is that?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "k",
+              "explain": "Share {d * k} into {d} equal groups. Each group has {k}."
+            }
+          }
+        },
+        {
+          "say": "Two pirates are comparing their flags. Compare the fractions for them.",
+          "piece": "pirate-flag",
+          "unit": "MA.Y2.EXT.1.k4"
+        }
+      ],
+      "win": "Nobody is cross, and the captain is singing! So how do you find a fraction of a pile? Share it into equal groups. The bottom number tells you how many groups, and the top number tells you how many to take."
+    }
+  },
+  {
+    "id": "MA.Y2.toy-shop",
+    "area": "M",
+    "title": "Pip's toy shop",
+    "icon": "shopping-cart",
+    "question": "How do you know you've paid the right amount?",
+    "open": "My toy shop opens today, {name}, and you're working on the till! Customers will ask if they've got enough. They'll want change. And one of them is a very cheeky goat. Let's practise first.",
+    "lessons": [
+      {
+        "unit": "MA.Y2.M.3.k4",
+        "next": "You know which is more. So do I have enough for this yo-yo?"
+      },
+      {
+        "unit": "MA.Y2.M.5.k1",
+        "link": "You can tell which amount of money is more. That's just what you need in a shop: is my money more than the price?",
+        "next": "A customer wants two toys. How much is that?"
+      },
+      {
+        "unit": "MA.Y2.M.5.k2",
+        "link": "You can check if there's enough. Now find out how much two things cost together, and how much more one costs than another.",
+        "next": "They paid too much! What do we give back?"
+      },
+      {
+        "unit": "MA.Y2.M.5.k3",
+        "link": "You can add up prices and find the difference. Change is a difference too: count on from the price up to what they paid."
+      }
+    ],
+    "finale": {
+      "title": "Opening day",
+      "intro": "The door is open and the bell is ringing, {name}! The customers are coming in. Look after the till.",
+      "steps": [
+        {
+          "say": "A girl puts her coins on the counter. She wants the yo-yo.",
+          "piece": "yo-yo",
+          "unit": "MA.Y2.M.5.k1",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "p": {
+                  "int": [
+                    31,
+                    69
+                  ]
+                },
+                "d": {
+                  "choose": [
+                    -7,
+                    -4,
+                    3,
+                    6
+                  ]
+                },
+                "m": "p + d"
+              },
+              "rep": "text-passage",
+              "prompt": "The yo-yo costs {p}p. She has {m}p. Does she have enough?",
+              "widget": {
+                "type": "single-choice",
+                "options": "{['yes', 'no']}"
+              },
+              "answer": "d >= 0 ? 'yes' : 'no'",
+              "explain": "{m} is {d >= 0 ? 'more' : 'less'} than {p}, so {d >= 0 ? 'she can buy it' : 'she needs more money'}."
+            }
+          }
+        },
+        {
+          "say": "A boy wants two things for his little sister.",
+          "piece": "racing-car",
+          "unit": "MA.Y2.M.5.k2",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "int": [
+                    2,
+                    5
+                  ]
+                },
+                "b": {
+                  "int": [
+                    2,
+                    4
+                  ]
+                },
+                "c": {
+                  "int": [
+                    1,
+                    5
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "A car costs {10 * a + c}p and a ball costs {10 * b}p. How many pence do they cost together?",
+              "widget": {
+                "type": "number-entry",
+                "unit": "p"
+              },
+              "answer": "10 * (a + b) + c",
+              "explain": "{10 * a + c} + {10 * b} = {10 * (a + b) + c}."
+            }
+          }
+        },
+        {
+          "say": "It's the cheeky goat! It wants to know which is more.",
+          "piece": "goat",
+          "unit": "MA.Y2.M.3.k4"
+        },
+        {
+          "say": "The last customer pays with one big coin. Work out the change.",
+          "piece": "coin",
+          "unit": "MA.Y2.M.5.k3",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "p": {
+                  "int": [
+                    31,
+                    48
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "A teddy costs {p}p. The customer pays with a 50p coin. How many pence change?",
+              "widget": {
+                "type": "number-entry",
+                "unit": "p"
+              },
+              "answer": "50 - p",
+              "explain": "Count on from {p} to 50. That's {50 - p}p."
+            }
+          }
+        }
+      ],
+      "win": "What a day! The till is right, and even the goat paid. So how do you know you've paid the right amount? Compare your money with the price, and count on to find the change."
+    }
+  },
+  {
+    "id": "MA.Y2.two-hoops",
+    "area": "GS",
+    "title": "The shape circus",
+    "icon": "circus-tent",
+    "question": "Where does a shape belong when it fits in two places?",
+    "open": "Roll up, roll up, {name}! The shape circus is in town. Every act needs shapes, but they've all been thrown into one big box. Some of them would fit in more than one act! Let's get them sorted.",
+    "lessons": [
+      {
+        "unit": "MA.Y2.GS.3.k1",
+        "next": "The clown has paint on his hands. What prints can he make?"
+      },
+      {
+        "unit": "MA.Y2.GS.3.k2",
+        "link": "You found flat shapes hiding on the faces of solids. So if you draw round a face, you know what shape you'll get!",
+        "next": "Now let's sort the whole box."
+      },
+      {
+        "unit": "MA.Y2.GS.4.k4",
+        "link": "You know a lot about flat shapes and solid shapes. Pick one thing about them, sort by that, and count each group.",
+        "next": "Some shapes want to be in two groups at the same time!"
+      },
+      {
+        "unit": "MA.Y2.GS.4.k5",
+        "link": "You can sort shapes into groups. When a shape fits two groups, let the two hoops cross over, and put it in the middle!"
+      }
+    ],
+    "finale": {
+      "title": "Set up the big top",
+      "intro": "The drums are rolling, {name}! The show starts in a minute. Put every shape where it belongs.",
+      "steps": [
+        {
+          "say": "The drummer needs some new drums. Look at the faces of these solids.",
+          "piece": "drum",
+          "unit": "MA.Y2.GS.3.k1"
+        },
+        {
+          "say": "The clown is printing posters with a wooden block.",
+          "piece": "clown-face",
+          "unit": "MA.Y2.GS.3.k2",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "t": {
+                  "choose": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "s": "['cube', 'cylinder', 'cone', 'cuboid like a cereal box'][t]",
+                "a": "['square', 'circle', 'circle', 'rectangle'][t]"
+              },
+              "rep": "text-passage",
+              "prompt": "The clown dips the flat bottom of a {s} in paint and presses it on paper. What shape is the print?",
+              "widget": {
+                "type": "single-choice",
+                "options": "{['square', 'circle', 'rectangle', 'triangle']}"
+              },
+              "answer": "a",
+              "explain": "The flat face of the {s} is a {a}."
+            }
+          }
+        },
+        {
+          "say": "The lions only like tidy groups. Sort the shapes for them.",
+          "piece": "lion",
+          "unit": "MA.Y2.GS.4.k4"
+        },
+        {
+          "say": "Here come the two big hoops! Think about where each shape belongs.",
+          "piece": "circus-tent",
+          "unit": "MA.Y2.GS.4.k5"
+        }
+      ],
+      "win": "Ladies and gentlemen, give {name} a big cheer! So where does a shape belong when it fits in two places? Right in the middle, where the two hoops cross."
+    }
+  },
+  {
+    "id": "MA.Y2.calendar-keeper",
+    "area": "M",
+    "title": "The calendar keeper",
+    "icon": "calendar",
+    "question": "How do we keep track of days, weeks and years?",
+    "open": "My friend the wizard slept for a hundred years, {name}! Now he's awake, and he doesn't know what day it is. He put on his winter coat in July! Let's help him learn the calendar again.",
+    "lessons": [
+      {
+        "unit": "MA.Y2.M.8.k1",
+        "next": "He knows the day now. But he had porridge for his supper!"
+      },
+      {
+        "unit": "MA.Y2.M.6.k2",
+        "link": "You know the days, the months and the seasons. Inside every day there are two halves, too: a.m. and p.m.",
+        "next": "The wizard wants to go to the zoo. When does the bus leave?"
+      },
+      {
+        "unit": "MA.Y2.M.6.k4",
+        "link": "You can say if a time is in the morning or the afternoon. Now use it to read a timetable and plan the day."
+      }
+    ],
+    "finale": {
+      "title": "A day out with the wizard",
+      "intro": "The wizard is dressed for the right season at last, {name}! He wants to see the zoo. Plan his whole day so he doesn't get lost.",
+      "steps": [
+        {
+          "say": "First, pick the day.",
+          "piece": "spiral-calendar",
+          "unit": "MA.Y2.M.8.k1",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "i": {
+                  "int": [
+                    0,
+                    6
+                  ]
+                },
+                "k": {
+                  "int": [
+                    2,
+                    3
+                  ]
+                },
+                "ds": "['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']"
+              },
+              "rep": "text-passage",
+              "prompt": "Today is {ds[i]}. We go to the zoo in {k} days. What day is that?",
+              "widget": {
+                "type": "single-choice",
+                "options": "{[ds[(i + k) % 7], ds[(i + k + 1) % 7], ds[(i + k + 6) % 7]]}"
+              },
+              "answer": "ds[(i + k) % 7]",
+              "explain": "Count on {k} days from {ds[i]}: that's {ds[(i + k) % 7]}."
+            }
+          }
+        },
+        {
+          "say": "The wizard muddles up his mornings and evenings. Put him right!",
+          "piece": "sun",
+          "unit": "MA.Y2.M.6.k2"
+        },
+        {
+          "say": "We need to read the timetable. The wizard can't make sense of it.",
+          "piece": "bus",
+          "unit": "MA.Y2.M.6.k4"
+        },
+        {
+          "say": "The owl knows everything about days, months and seasons. She wants to test you!",
+          "piece": "owl",
+          "unit": "MA.Y2.M.8.k1"
+        }
+      ],
+      "win": "The wizard had the best day in a hundred years! So how do we keep track of time? Days make weeks, months make a year, and a.m. and p.m. tell us which half of the day we're in."
+    }
+  },
+  {
+    "id": "MA.Y2.robot-mouse",
+    "area": "GP",
+    "title": "The robot mouse",
+    "icon": "mouse",
+    "question": "How can you tell someone where to go without pointing?",
+    "open": "Meet my new robot mouse, {name}! It loves cheese, but it can't see. It only does what we say. If I shout \"over there!\", it just spins round and round. We need better words.",
+    "lessons": [
+      {
+        "unit": "MA.Y2.GP.2.k1",
+        "next": "It knows what under and behind mean. Now, which side?"
+      },
+      {
+        "unit": "MA.Y2.GP.2.k2",
+        "link": "You can say where something is with words like above and next to. For things in a row, you need left, middle and right.",
+        "next": "Now let's make it move!"
+      },
+      {
+        "unit": "MA.Y2.GP.2.k3",
+        "link": "You know left from right. So you can guide the mouse square by square across a grid.",
+        "next": "It moved! But did it slide, or did it turn?"
+      },
+      {
+        "unit": "MA.Y2.GP.2.k4",
+        "link": "The mouse slides along the grid. But there are other ways to move too. Shapes can turn, and they can flip over!",
+        "next": "How far did it turn? A little, or all the way round?"
+      },
+      {
+        "unit": "MA.Y2.GP.2.k5",
+        "link": "You can spot a turn. Now say how big it is: a quarter, a half or three-quarters. And which way round? Clockwise or anti-clockwise!"
+      }
+    ],
+    "finale": {
+      "title": "The cheese maze",
+      "intro": "This is it, {name}: the great cheese maze! The robot mouse is at the start, and it's listening to you. Get it to the cheese.",
+      "steps": [
+        {
+          "say": "The maze starts in the living room. The mouse needs the right place words.",
+          "piece": "couch-and-lamp",
+          "unit": "MA.Y2.GP.2.k1"
+        },
+        {
+          "say": "Three doors in a row. Only one of them is right.",
+          "piece": "door",
+          "unit": "MA.Y2.GP.2.k2",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "t": {
+                  "choose": [
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                "k": {
+                  "choose": [
+                    "red",
+                    "green"
+                  ]
+                },
+                "a": "['on the left', 'in the middle', 'on the right'][t]",
+                "ds": "[['blue', k, 'yellow'], [k, 'blue', 'yellow'], ['yellow', k, 'blue']][t]"
+              },
+              "rep": "text-passage",
+              "prompt": "The doors in a row are {ds[0]}, {ds[1]} and {ds[2]}. Which door is {a}?",
+              "widget": {
+                "type": "single-choice",
+                "options": "{ds}"
+              },
+              "answer": "ds[t]",
+              "explain": "Start at the left: {ds[0]}, {ds[1]}, {ds[2]}. The {ds[t]} door is {a}."
+            }
+          }
+        },
+        {
+          "say": "Now the big grid. Give the mouse its orders.",
+          "piece": "right-arrow",
+          "unit": "MA.Y2.GP.2.k3"
+        },
+        {
+          "say": "The path bends here. Tell the mouse how to turn.",
+          "piece": "wheel",
+          "unit": "MA.Y2.GP.2.k5",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "a": {
+                  "int": [
+                    1,
+                    3
+                  ]
+                },
+                "n": "[null, 'a quarter turn', 'a half turn', 'a three-quarter turn']"
+              },
+              "rep": "text-passage",
+              "prompt": "The mouse makes {a == 1 ? 'one quarter turn' : a == 2 ? 'two quarter turns' : 'three quarter turns'} clockwise. What is that the same as?",
+              "widget": {
+                "type": "single-choice",
+                "options": "{['one right angle', 'a half turn', 'a three-quarter turn', 'a whole turn']}"
+              },
+              "answer": "a == 1 ? 'one right angle' : a == 2 ? 'a half turn' : 'a three-quarter turn'",
+              "explain": "A quarter turn is one right angle. Two make a half turn, and three make a three-quarter turn."
+            }
+          }
+        },
+        {
+          "say": "I can smell cheese! Watch how the shape moves.",
+          "piece": "cheese-wedge",
+          "unit": "MA.Y2.GP.2.k4"
+        }
+      ],
+      "win": "Squeak! The mouse found the cheese! So how can you tell someone where to go without pointing? Say left or right, say how many squares, and say how far to turn."
+    }
   }
 ]
