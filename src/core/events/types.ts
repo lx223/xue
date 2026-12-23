@@ -1,6 +1,7 @@
 import type { Rep, UnitId } from "../curriculum/types";
 import type { FlowName } from "../planner/planner";
 import type { FlowResult } from "../session/flows";
+import type { Way } from "../piano/progress";
 import type { FactForm } from "../tables/facts";
 
 export type StageName = "check" | "teach" | "practise" | "quiz" | "reflect" | "revisit";
@@ -57,6 +58,10 @@ export type TutorEventBody =
   | { type: "fact_answered"; a: number; b: number; form: FactForm; attempt: 1 | 2; correct: boolean; ms: number; response: number }
   | { type: "tables_started"; table: number | "mix" }
   | { type: "tables_ended"; stopped?: true }
+  /** Piano: not tied to a unit, so mastery ignores these. `right` = notes right first time, or in time with Pip. */
+  | { type: "piano_lesson_done"; lesson: string }
+  /** `heard` is how Pip knew: from the screen, a cable, the microphone, or because the child said so. */
+  | { type: "piano_song_played"; song: string; way: Way; notes: number; right: number; heard: "screen" | "midi" | "mic" | "child" }
   | { type: "reflect"; unit: UnitId; confidence: 1 | 2 | 3 };
 
 export type TutorEvent = Base & TutorEventBody;

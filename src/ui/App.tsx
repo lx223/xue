@@ -14,14 +14,16 @@ const importSession = () => import("./SessionScreen");
 const importParent = () => import("./ParentPage");
 const importChoose = () => import("./choose/ChooseScreen");
 const importTables = () => import("./tables/TablesScreen");
+const importPiano = () => import("./piano/PianoScreen");
 const SessionScreen = lazy(() => importSession().then((m) => ({ default: m.SessionScreen })));
 const ParentPage = lazy(() => importParent().then((m) => ({ default: m.ParentPage })));
 const ChooseScreen = lazy(() => importChoose().then((m) => ({ default: m.ChooseScreen })));
 const TablesScreen = lazy(() => importTables().then((m) => ({ default: m.TablesScreen })));
+const PianoScreen = lazy(() => importPiano().then((m) => ({ default: m.PianoScreen })));
 
 const shareAs = (p: Profile | null) => configureSharing(p && { sharing: p.sharing, year: scopeFor(p).year });
 
-type Screen = "home" | "choose" | "session" | "tables" | "parent";
+type Screen = "home" | "choose" | "session" | "tables" | "piano" | "parent";
 
 export function App() {
   return (
@@ -126,10 +128,12 @@ function Screens() {
           setScreen("session");
         }}
         onTables={() => void importTables().then(() => setScreen("tables"), failed)}
+        onPiano={() => void importPiano().then(() => setScreen("piano"), failed)}
         onExit={() => setScreen("home")}
       />
     );
   if (screen === "tables") return <TablesScreen profile={profile} onExit={() => setScreen("choose")} />; // needs no lessons
+  if (screen === "piano") return <PianoScreen profile={profile} onExit={() => setScreen("choose")} />;
   if (loaded !== lessons) return <Loading />;
 
   if (screen === "session")
