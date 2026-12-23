@@ -1,0 +1,422 @@
+{
+  "unit": "MA.Y6.AS.1.k4",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y6 maths statutory text (OGL): solve addition and subtraction multi-step problems in contexts, deciding which operations and methods to use and why",
+    "KP description MA.Y6.AS.1.k4"
+  ],
+  "meta": {
+    "title": "Fill the gap"
+  },
+  "intro": "Today: find missing numbers and digits.",
+  "win": "You can find what's missing, {name}!",
+  "parentTip": "write an adding sum and hide one digit. Can someone work it out?",
+  "episode": {
+    "id": "as1-k4-main",
+    "title": "Undo it",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "? − 2500 = 4100"
+          }
+        },
+        "say": "Someone took 2500 tickets to {setting}. 4100 are left. How many were there at first?",
+        "seconds": 7
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "bar_model",
+            "bars": [
+              {
+                "parts": [
+                  {
+                    "value": "2500",
+                    "size": 25
+                  },
+                  {
+                    "value": "4100",
+                    "size": 41
+                  }
+                ],
+                "total": "?"
+              }
+            ]
+          }
+        },
+        "say": "Put both parts back together. The whole is 2500 + 4100.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "6600 − 2500 = 4100"
+          }
+        },
+        "say": "So the missing number is 6600. Check it: 6600 − 2500 is 4100.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "? − 1300 = 5200"
+          }
+        },
+        "say": "It says take away. So I'll take away: 5200 − 1300 = 3900! What is the missing number really?",
+        "seconds": 9,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "? − 1300 = 5200"
+            }
+          },
+          "answer": 6500,
+          "diagnose": [
+            {
+              "response": 3900,
+              "key": "wrong_inverse"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 5200 + 1300 = 6500.",
+            "wrong_inverse": "I should have undone it! Adding undoes taking away: 5200 + 1300 = 6500.",
+            "other": "Undo the taking away by adding: 5200 + 1300 = 6500."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "4□7 + 285 = 742"
+          }
+        },
+        "say": "Your turn. Which digit goes in the box?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "4□7 + 285 = 742"
+            }
+          },
+          "answer": 5,
+          "diagnose": [
+            {
+              "response": 6,
+              "key": "forgot_exchange_digit"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 457 + 285 = 742.",
+            "forgot_exchange_digit": "7 and 5 make 12. So 1 ten goes over to the tens. The digit is 5.",
+            "other": "742 − 285 = 457. So the digit is 5."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as1-k4-reteach",
+    "title": "Whole and parts",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "part_whole",
+            "whole": null,
+            "parts": [
+              2500,
+              4100
+            ]
+          }
+        },
+        "say": "The first number in a take away is the whole. Add the parts to find it.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "a part",
+                "whole − other part"
+              ],
+              [
+                "the whole",
+                "part + part"
+              ]
+            ],
+            "header": [
+              "Missing",
+              "Do this"
+            ]
+          }
+        },
+        "say": "Ask: is the gap a part, or the whole?",
+        "seconds": 5
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "k": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "b": {
+            "int": [
+              12000,
+              58000
+            ],
+            "step": 100
+          },
+          "c": {
+            "int": [
+              12000,
+              58000
+            ],
+            "step": 100
+          },
+          "a": "b + c",
+          "A": "(a >= 1000000 ? str(floor(a / 1000000)) + ',' + slice(str(1000 + floor(a / 1000) % 1000), 1) + ',' + slice(str(1000 + a % 1000), 1) : (a >= 10000 ? str(floor(a / 1000)) + ',' + slice(str(1000 + a % 1000), 1) : str(a)))",
+          "B": "(b >= 1000000 ? str(floor(b / 1000000)) + ',' + slice(str(1000 + floor(b / 1000) % 1000), 1) + ',' + slice(str(1000 + b % 1000), 1) : (b >= 10000 ? str(floor(b / 1000)) + ',' + slice(str(1000 + b % 1000), 1) : str(b)))",
+          "C": "(c >= 1000000 ? str(floor(c / 1000000)) + ',' + slice(str(1000 + floor(c / 1000) % 1000), 1) + ',' + slice(str(1000 + c % 1000), 1) : (c >= 10000 ? str(floor(c / 1000)) + ',' + slice(str(1000 + c % 1000), 1) : str(c)))"
+        },
+        "bands": {
+          "1": {
+            "b": {
+              "int": [
+                1100,
+                5800
+              ],
+              "step": 100
+            },
+            "c": {
+              "int": [
+                1100,
+                3900
+              ],
+              "step": 100
+            },
+            "k": {
+              "choose": [
+                1,
+                2
+              ]
+            }
+          },
+          "3": {
+            "k": {
+              "choose": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            "b": {
+              "int": [
+                120000,
+                580000
+              ],
+              "step": 500
+            },
+            "c": {
+              "int": [
+                120000,
+                380000
+              ],
+              "step": 500
+            }
+          }
+        },
+        "where": [
+          "abs(b - c) > 500"
+        ],
+        "rep": "symbols",
+        "prompt": "What number goes in the gap?",
+        "widget": {
+          "type": "fill-blanks",
+          "text": "{at(['{0} − ' + B + ' = ' + C, A + ' − {0} = ' + C, B + ' + {0} = ' + A], k)}",
+          "blanks": [
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[at([a, b, c], k)]",
+        "answerText": "{at([A, B, C], k)}",
+        "explain": "{at(['Add the parts: ' + B + ' + ' + C, 'Whole take away part: ' + A + ' − ' + C, 'Whole take away part: ' + A + ' − ' + B], k)} = {at([A, B, C], k)}.",
+        "misconceptions": [
+          {
+            "id": "wrong_inverse",
+            "when": "response == ([at([abs(c - b), a + c, a + b], k)]) && (abs(num([at([abs(c - b), a + c, a + b], k)]) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num([at([abs(c - b), a + c, a + b], k)]) - num(answer)) != 1) ? answer : ([at([abs(c - b), a + c, a + b], k)])"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "band": 1,
+      "params": {
+        "vars": {
+          "k": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "b": {
+            "int": [
+              12000,
+              58000
+            ],
+            "step": 100
+          },
+          "c": {
+            "int": [
+              12000,
+              58000
+            ],
+            "step": 100
+          },
+          "a": "b + c",
+          "A": "(a >= 1000000 ? str(floor(a / 1000000)) + ',' + slice(str(1000 + floor(a / 1000) % 1000), 1) + ',' + slice(str(1000 + a % 1000), 1) : (a >= 10000 ? str(floor(a / 1000)) + ',' + slice(str(1000 + a % 1000), 1) : str(a)))",
+          "B": "(b >= 1000000 ? str(floor(b / 1000000)) + ',' + slice(str(1000 + floor(b / 1000) % 1000), 1) + ',' + slice(str(1000 + b % 1000), 1) : (b >= 10000 ? str(floor(b / 1000)) + ',' + slice(str(1000 + b % 1000), 1) : str(b)))",
+          "C": "(c >= 1000000 ? str(floor(c / 1000000)) + ',' + slice(str(1000 + floor(c / 1000) % 1000), 1) + ',' + slice(str(1000 + c % 1000), 1) : (c >= 10000 ? str(floor(c / 1000)) + ',' + slice(str(1000 + c % 1000), 1) : str(c)))"
+        },
+        "where": [
+          "abs(b - c) > 1000"
+        ],
+        "rep": "bar-model",
+        "prompt": "Which number is missing?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "bar_model",
+            "bars": [
+              {
+                "parts": [
+                  {
+                    "value": "{k == 1 ? '?' : B}",
+                    "size": "{b}"
+                  },
+                  {
+                    "value": "{C}",
+                    "size": "{c}"
+                  }
+                ],
+                "total": "{k == 0 ? '?' : A}"
+              }
+            ]
+          }
+        },
+        "answer": "k == 0 ? a : b",
+        "answerText": "{((answer) >= 1000000 ? str(floor((answer) / 1000000)) + ',' + slice(str(1000 + floor((answer) / 1000) % 1000), 1) + ',' + slice(str(1000 + (answer) % 1000), 1) : ((answer) >= 10000 ? str(floor((answer) / 1000)) + ',' + slice(str(1000 + (answer) % 1000), 1) : str((answer))))}",
+        "explain": "{k == 0 ? 'The bar is the whole: ' + B + ' + ' + C + ' = ' + A : 'Whole take away part: ' + A + ' − ' + C + ' = ' + B}.",
+        "misconceptions": [
+          {
+            "id": "wrong_inverse",
+            "when": "response == (k == 0 ? abs(b - c) : a + c) && (abs(num(k == 0 ? abs(b - c) : a + c) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(k == 0 ? abs(b - c) : a + c) - num(answer)) != 1) ? answer : (k == 0 ? abs(b - c) : a + c)"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "band": 2,
+      "params": {
+        "vars": {
+          "h": {
+            "int": [
+              2,
+              6
+            ]
+          },
+          "t": {
+            "int": [
+              1,
+              8
+            ]
+          },
+          "o": {
+            "int": [
+              3,
+              9
+            ]
+          },
+          "n": "100 * h + 10 * t + o",
+          "b": {
+            "int": [
+              125,
+              389
+            ]
+          }
+        },
+        "where": [
+          "o + b % 10 >= 10",
+          "t + digit(b, 1) + 1 < 20"
+        ],
+        "rep": "symbols",
+        "prompt": "Which digit goes in the box? {h}□{o} + {b} = {n + b}",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "text",
+            "text": "{h}□{o} + {b} = {n + b}"
+          }
+        },
+        "answer": "t",
+        "answerText": "{((answer) >= 1000000 ? str(floor((answer) / 1000000)) + ',' + slice(str(1000 + floor((answer) / 1000) % 1000), 1) + ',' + slice(str(1000 + (answer) % 1000), 1) : ((answer) >= 10000 ? str(floor((answer) / 1000)) + ',' + slice(str(1000 + (answer) % 1000), 1) : str((answer))))}",
+        "explain": "{n + b} − {b} = {n}, so the missing digit is {t}.",
+        "misconceptions": [
+          {
+            "id": "forgot_exchange_digit",
+            "when": "response == (t + 1) && response != answer",
+            "example": "t + 1",
+            "overlapOk": "leaving out the exchanged ten always makes the digit one too big"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "wrong_inverse",
+      "description": "Uses the wrong inverse to find a missing number: undoes a subtraction by subtracting again (? − 2500 = 4100 → 1600)",
+      "reaction": "Undo it with the opposite operation. The missing number is {answer}.",
+      "hint": "Is the gap the whole, or one of the parts?"
+    },
+    {
+      "id": "forgot_exchange_digit",
+      "description": "Finds a missing digit without counting the ten exchanged from the ones column",
+      "reaction": "The ones made a ten as well. The digit is {answer}.",
+      "hint": "Do the ones make more than ten?"
+    }
+  ]
+}

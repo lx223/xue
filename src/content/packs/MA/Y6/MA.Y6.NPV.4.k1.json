@@ -1,0 +1,515 @@
+{
+  "unit": "MA.Y6.NPV.4.k1",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y6 maths statutory text (OGL): solve number and practical problems that involve all of the above",
+    "KP description MA.Y6.NPV.4.k1"
+  ],
+  "meta": {
+    "title": "Millions in the news"
+  },
+  "intro": "Today: solve problems with numbers up to ten million.",
+  "win": "You can work with millions, {name}!",
+  "parentTip": "look for a number in the millions in the news. Round it to the nearest million.",
+  "episode": {
+    "id": "npv4-k1-main",
+    "title": "What does the question need?",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "Comet",
+                "3,482,906"
+              ],
+              [
+                "Reef",
+                "3,519,200"
+              ]
+            ],
+            "header": [
+              "Film",
+              "Tickets"
+            ]
+          }
+        },
+        "say": "Two films about {setting}. Which sold more tickets? They match in the millions, so look at the next digit: 5 beats 4.",
+        "seconds": 10
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "3,482,906 → 3 million"
+          }
+        },
+        "say": "A headline rounds it. 3,482,906 is about 3 million, to the nearest million.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "4,628,517"
+          }
+        },
+        "say": "What is the 6 worth? It's in the hundred thousands place. So it's worth 600,000.",
+        "seconds": 7
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "6,749,300"
+          }
+        },
+        "say": "To the nearest million? The 9 is big, so round up... 7 million! I'm right, but for the wrong reason. Which digit really decides?",
+        "seconds": 11,
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "text",
+              "text": "6,749,300"
+            },
+            "options": [
+              {
+                "label": "the 7",
+                "value": "the 7"
+              },
+              {
+                "label": "the 4",
+                "value": "the 4"
+              },
+              {
+                "label": "the 9",
+                "value": "the 9"
+              }
+            ]
+          },
+          "answer": "the 7",
+          "diagnose": [
+            {
+              "response": "the 9",
+              "key": "wrong_deciding_digit"
+            },
+            {
+              "response": "the 4",
+              "key": "wrong_deciding_digit"
+            }
+          ],
+          "react": {
+            "correct": "Yes! The hundred thousands digit is 7, so round up.",
+            "wrong_deciding_digit": "That's too far along. The digit just after the millions decides: the 7.",
+            "other": "For millions, look one place to the right: the hundred thousands digit, 7."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "passage",
+            "text": "A town has 1,250,000 people. A city has 3 million more."
+          }
+        },
+        "say": "Your turn. How many people live in the city?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "passage",
+              "text": "A town has 1,250,000 people. A city has 3 million more."
+            }
+          },
+          "answer": 4250000,
+          "diagnose": [
+            {
+              "response": 1550000,
+              "key": "added_wrong_place"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 1 million and 3 million make 4 million: 4,250,000.",
+            "added_wrong_place": "That adds 300,000. Three million changes the millions digit: 4,250,000.",
+            "other": "Add 3 to the millions digit: 4,250,000."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv4-k1-reteach",
+    "title": "Use the columns",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "4",
+                "6",
+                "2",
+                "8",
+                "5",
+                "1",
+                "7"
+              ]
+            ],
+            "header": [
+              "M",
+              "HTh",
+              "TTh",
+              "Th",
+              "H",
+              "T",
+              "O"
+            ]
+          }
+        },
+        "say": "Put the digits in columns. Now you can see what each one is worth.",
+        "seconds": 7
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 3,
+            "max": 4,
+            "step": 0.1,
+            "labelEvery": 0.5,
+            "marks": [
+              3.48
+            ]
+          }
+        },
+        "say": "This line shows millions. 3,482,906 is just before halfway. So it's nearer 3 million.",
+        "seconds": 7
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "k": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "n": {
+            "int": [
+              1050000,
+              9449999
+            ]
+          },
+          "p": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "PL": "p == 0 ? 1000000 : 100000"
+        },
+        "bands": {
+          "1": {
+            "p": 0
+          },
+          "2": {
+            "p": 1
+          },
+          "3": {
+            "p": 1,
+            "n": {
+              "int": [
+                1950000,
+                8999999
+              ]
+            }
+          }
+        },
+        "where": [
+          "n % 1000 != 0",
+          "digit(n, 4) != digit(n, 5)"
+        ],
+        "rep": "text-passage",
+        "prompt": "{at(['A stadium', 'A website', 'A charity'], k)} counted {(n >= 1000000 ? str(floor(n / 1000000)) + ',' + slice(str(1000 + floor(n / 1000) % 1000), 1) + ',' + slice(str(1000 + n % 1000), 1) : (n >= 10000 ? str(floor(n / 1000)) + ',' + slice(str(1000 + n % 1000), 1) : str(n)))} {at(['fans', 'visits', 'pounds'], k)}. A headline rounds it to the nearest {at(['million', 'hundred thousand'], p)}. What does it say?",
+        "widget": {
+          "type": "number-entry"
+        },
+        "answer": "round(n / PL, 0) * PL",
+        "answerText": "{((answer) >= 1000000 ? str(floor((answer) / 1000000)) + ',' + slice(str(1000 + floor((answer) / 1000) % 1000), 1) + ',' + slice(str(1000 + (answer) % 1000), 1) : ((answer) >= 10000 ? str(floor((answer) / 1000)) + ',' + slice(str(1000 + (answer) % 1000), 1) : str((answer))))}",
+        "explain": "The {at(['hundred thousands', 'ten thousands'], p)} digit is {digit(n, 5 - p)}, so round {digit(n, 5 - p) >= 5 ? 'up' : 'down'}: {(answer >= 1000000 ? str(floor(answer / 1000000)) + ',' + slice(str(1000 + floor(answer / 1000) % 1000), 1) + ',' + slice(str(1000 + answer % 1000), 1) : (answer >= 10000 ? str(floor(answer / 1000)) + ',' + slice(str(1000 + answer % 1000), 1) : str(answer)))}.",
+        "misconceptions": [
+          {
+            "id": "rounded_down_always_place",
+            "when": "response == (floor(n / PL) * PL) && (abs(num(floor(n / PL) * PL) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(floor(n / PL) * PL) - num(answer)) != 1) ? answer : (floor(n / PL) * PL)"
+          },
+          {
+            "id": "always_rounded_up",
+            "when": "response == (ceil(n / PL) * PL) && (abs(num(ceil(n / PL) * PL) - num(answer)) != 1) && response != answer",
+            "example": "((ceil(n / PL) * PL) == (floor(n / PL) * PL) && (abs(num(floor(n / PL) * PL) - num(answer)) != 1)) || !(abs(num(ceil(n / PL) * PL) - num(answer)) != 1) ? answer : (ceil(n / PL) * PL)"
+          },
+          {
+            "id": "rounded_wrong_place",
+            "when": "response == (round(n / (p == 0 ? 100000 : 10000), 0) * (p == 0 ? 100000 : 10000)) && (abs(num(round(n / (p == 0 ? 100000 : 10000), 0) * (p == 0 ? 100000 : 10000)) - num(answer)) != 1) && response != answer",
+            "example": "((round(n / (p == 0 ? 100000 : 10000), 0) * (p == 0 ? 100000 : 10000)) == (floor(n / PL) * PL) && (abs(num(floor(n / PL) * PL) - num(answer)) != 1)) || ((round(n / (p == 0 ? 100000 : 10000), 0) * (p == 0 ? 100000 : 10000)) == (ceil(n / PL) * PL) && (abs(num(ceil(n / PL) * PL) - num(answer)) != 1)) || !(abs(num(round(n / (p == 0 ? 100000 : 10000), 0) * (p == 0 ? 100000 : 10000)) - num(answer)) != 1) ? answer : (round(n / (p == 0 ? 100000 : 10000), 0) * (p == 0 ? 100000 : 10000))"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "band": 2,
+      "params": {
+        "vars": {
+          "C": "['Leeds', 'Cardiff', 'Belfast', 'Glasgow', 'London', 'Bristol']",
+          "i": {
+            "int": [
+              0,
+              5
+            ]
+          },
+          "j": {
+            "int": [
+              0,
+              5
+            ]
+          },
+          "m": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "h": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "t": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "da": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "db": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "r1": {
+            "int": [
+              1000,
+              9999
+            ]
+          },
+          "r2": {
+            "int": [
+              1000,
+              9999
+            ]
+          },
+          "a": "h == 1 ? m * 1000000 + da * 100000 + t * 10000 + r1 : m * 1000000 + t * 100000 + da * 10000 + r1",
+          "b": "h == 1 ? m * 1000000 + db * 100000 + (10 - t) * 10000 + r2 : m * 1000000 + t * 100000 + db * 10000 + r2"
+        },
+        "where": [
+          "i != j",
+          "da != db",
+          "h == 0 || abs(da - db) < 4"
+        ],
+        "rep": "text-passage",
+        "prompt": "{at(C, i)} has {(a >= 1000000 ? str(floor(a / 1000000)) + ',' + slice(str(1000 + floor(a / 1000) % 1000), 1) + ',' + slice(str(1000 + a % 1000), 1) : (a >= 10000 ? str(floor(a / 1000)) + ',' + slice(str(1000 + a % 1000), 1) : str(a)))} people and {at(C, j)} has {(b >= 1000000 ? str(floor(b / 1000000)) + ',' + slice(str(1000 + floor(b / 1000) % 1000), 1) + ',' + slice(str(1000 + b % 1000), 1) : (b >= 10000 ? str(floor(b / 1000)) + ',' + slice(str(1000 + b % 1000), 1) : str(b)))}. Which has more?",
+        "widget": {
+          "type": "single-choice",
+          "options": "{[at(C, i), at(C, j)]}"
+        },
+        "answer": "a > b ? at(C, i) : at(C, j)",
+        "explain": "The digits match until the {at(['ten thousands', 'hundred thousands'], h)} place. {max(da, db)} is more than {min(da, db)}, so {answer} has more.",
+        "misconceptions": [
+          {
+            "id": "later_digits_first",
+            "when": "response == (a > b ? at(C, j) : at(C, i)) && (abs(num(a > b ? at(C, j) : at(C, i)) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(a > b ? at(C, j) : at(C, i)) - num(answer)) != 1) ? answer : (a > b ? at(C, j) : at(C, i))"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "band": 1,
+      "params": {
+        "vars": {
+          "p": {
+            "int": [
+              1,
+              4
+            ]
+          },
+          "d": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "x": "filter([1, 2, 3, 4, 5, 6, 7, 8, 9], it != d)",
+          "u": {
+            "int": [
+              0,
+              7
+            ]
+          },
+          "s1": {
+            "choose": [
+              1,
+              2,
+              3,
+              5
+            ]
+          },
+          "n": "sum(map(range(0, 6), (it == p + 2 ? d : at(x, (u + it * s1) % 8)) * at([1, 10, 100, 1000, 10000, 100000, 1000000], it)))"
+        },
+        "rep": "symbols",
+        "prompt": "What is the {d} worth in {(n >= 1000000 ? str(floor(n / 1000000)) + ',' + slice(str(1000 + floor(n / 1000) % 1000), 1) + ',' + slice(str(1000 + n % 1000), 1) : (n >= 10000 ? str(floor(n / 1000)) + ',' + slice(str(1000 + n % 1000), 1) : str(n)))}?",
+        "widget": {
+          "type": "number-entry"
+        },
+        "answer": "d * at([100, 1000, 10000, 100000, 1000000], p)",
+        "answerText": "{((answer) >= 1000000 ? str(floor((answer) / 1000000)) + ',' + slice(str(1000 + floor((answer) / 1000) % 1000), 1) + ',' + slice(str(1000 + (answer) % 1000), 1) : ((answer) >= 10000 ? str(floor((answer) / 1000)) + ',' + slice(str(1000 + (answer) % 1000), 1) : str((answer))))}",
+        "explain": "The {d} is in the {at(['hundreds', 'thousands', 'ten thousands', 'hundred thousands', 'millions'], p)} place, so it is worth {(answer >= 1000000 ? str(floor(answer / 1000000)) + ',' + slice(str(1000 + floor(answer / 1000) % 1000), 1) + ',' + slice(str(1000 + answer % 1000), 1) : (answer >= 10000 ? str(floor(answer / 1000)) + ',' + slice(str(1000 + answer % 1000), 1) : str(answer)))}.",
+        "misconceptions": [
+          {
+            "id": "digit_not_value",
+            "when": "response == (d) && (abs(num(d) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(d) - num(answer)) != 1) ? answer : (d)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          },
+          {
+            "id": "value_one_place_out",
+            "when": "response == (d * at([10, 100, 1000, 10000, 100000], p)) && (abs(num(d * at([10, 100, 1000, 10000, 100000], p)) - num(answer)) != 1) && response != answer",
+            "example": "((d * at([10, 100, 1000, 10000, 100000], p)) == (d) && (abs(num(d) - num(answer)) != 1)) || !(abs(num(d * at([10, 100, 1000, 10000, 100000], p)) - num(answer)) != 1) ? answer : (d * at([10, 100, 1000, 10000, 100000], p))"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "band": 3,
+      "params": {
+        "vars": {
+          "p": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "PL": "p == 0 ? 100000 : 1000000",
+          "k": {
+            "int": [
+              2,
+              8
+            ]
+          },
+          "q": {
+            "int": [
+              1050,
+              8950
+            ]
+          },
+          "a": "q * 1000"
+        },
+        "where": [
+          "a + k * PL < 10000000"
+        ],
+        "rep": "text-passage",
+        "prompt": "A game has {(a >= 1000000 ? str(floor(a / 1000000)) + ',' + slice(str(1000 + floor(a / 1000) % 1000), 1) + ',' + slice(str(1000 + a % 1000), 1) : (a >= 10000 ? str(floor(a / 1000)) + ',' + slice(str(1000 + a % 1000), 1) : str(a)))} players. It gains {k} {at(['hundred thousand', 'million'], p)} more. How many now?",
+        "widget": {
+          "type": "number-entry"
+        },
+        "answer": "a + k * PL",
+        "answerText": "{((answer) >= 1000000 ? str(floor((answer) / 1000000)) + ',' + slice(str(1000 + floor((answer) / 1000) % 1000), 1) + ',' + slice(str(1000 + (answer) % 1000), 1) : ((answer) >= 10000 ? str(floor((answer) / 1000)) + ',' + slice(str(1000 + (answer) % 1000), 1) : str((answer))))}",
+        "explain": "{k} {at(['hundred thousand', 'million'], p)} is {((k * PL) >= 1000000 ? str(floor((k * PL) / 1000000)) + ',' + slice(str(1000 + floor((k * PL) / 1000) % 1000), 1) + ',' + slice(str(1000 + (k * PL) % 1000), 1) : ((k * PL) >= 10000 ? str(floor((k * PL) / 1000)) + ',' + slice(str(1000 + (k * PL) % 1000), 1) : str((k * PL))))}. {(a >= 1000000 ? str(floor(a / 1000000)) + ',' + slice(str(1000 + floor(a / 1000) % 1000), 1) + ',' + slice(str(1000 + a % 1000), 1) : (a >= 10000 ? str(floor(a / 1000)) + ',' + slice(str(1000 + a % 1000), 1) : str(a)))} + {((k * PL) >= 1000000 ? str(floor((k * PL) / 1000000)) + ',' + slice(str(1000 + floor((k * PL) / 1000) % 1000), 1) + ',' + slice(str(1000 + (k * PL) % 1000), 1) : ((k * PL) >= 10000 ? str(floor((k * PL) / 1000)) + ',' + slice(str(1000 + (k * PL) % 1000), 1) : str((k * PL))))} = {(answer >= 1000000 ? str(floor(answer / 1000000)) + ',' + slice(str(1000 + floor(answer / 1000) % 1000), 1) + ',' + slice(str(1000 + answer % 1000), 1) : (answer >= 10000 ? str(floor(answer / 1000)) + ',' + slice(str(1000 + answer % 1000), 1) : str(answer)))}.",
+        "misconceptions": [
+          {
+            "id": "added_wrong_place",
+            "when": "response == (a + k * PL / 10) && (abs(num(a + k * PL / 10) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(a + k * PL / 10) - num(answer)) != 1) ? answer : (a + k * PL / 10)"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "wrong_deciding_digit",
+      "description": "Looks at a digit further along instead of the one just after the rounding place",
+      "reaction": "The digit just after the place you want decides: {answer}.",
+      "hint": "Which digit comes straight after the place you are rounding to?"
+    },
+    {
+      "id": "rounded_down_always_place",
+      "description": "Always keeps the lower number when rounding, even when the higher one is nearer (3,850 → 3,000)",
+      "reaction": "Check the next digit. It rounds to {answer}.",
+      "hint": "Is the next digit 5 or more?"
+    },
+    {
+      "id": "always_rounded_up",
+      "description": "Always goes to the next multiple up, even when the one below is nearer (7,248,516 to the nearest million → 8,000,000)",
+      "reaction": "Only round up for 5 or more. It is {answer}.",
+      "hint": "Is the next digit 5 or more?"
+    },
+    {
+      "id": "rounded_wrong_place",
+      "description": "Rounds to a different place from the one asked (asked for the nearest million, rounds 7,248,516 to 7,200,000)",
+      "reaction": "That's a different place. It is {answer}.",
+      "hint": "Which place does the question ask for?"
+    },
+    {
+      "id": "later_digits_first",
+      "description": "Lets digits after the first difference decide (thinks 4,529,876 > 4,530,412 because of the 9 and 8)",
+      "reaction": "Compare from the left. The first different digit decides: {answer}.",
+      "hint": "Which is the first digit that is different?"
+    },
+    {
+      "id": "digit_not_value",
+      "description": "Gives the digit itself instead of the value it has in its place (says the 7 in 3.471 is worth 7, not 0.07)",
+      "reaction": "That's the digit. In its place it is worth {answer}.",
+      "hint": "Which column is the digit in?"
+    },
+    {
+      "id": "value_one_place_out",
+      "description": "Names the value one column too low or too high",
+      "reaction": "That's one column out. It is worth {answer}.",
+      "hint": "Count the digits after it. How many zeros?"
+    },
+    {
+      "id": "added_wrong_place",
+      "description": "Adds a large amount one place too far to the right",
+      "reaction": "That changes the wrong digit. It is {answer}.",
+      "hint": "Which digit shows the millions?"
+    }
+  ]
+}

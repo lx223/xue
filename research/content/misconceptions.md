@@ -876,3 +876,44 @@ Added by the Y6 coordinator (wave B) from authors' proposals; each checked again
 | `left_to_right` | Works strictly left to right instead of doing × and ÷ before + and − (20 − 4 × 3 → 48; 2 + 3 × 4 → 20; says 4 + 6 × 3 = 30 is true) | MA.Y6.MD.6.k2 |
 | `brackets_missing` | Leaves out brackets a story needs, so the × or ÷ happens first (writes 5 × 3 + 4 for 5 bags each holding 3 red and 4 blue; 18 + 6 ÷ 4 for sharing 18 + 6 between 4) | MA.Y6.MD.6.k1 |
 | `brackets_ignored` | Ignores brackets and uses the usual order instead (5 × (6 − 2) → 28; 3 × (4 + 2) → 14) | MA.Y6.MD.6.k3 |
+| `wrong_deciding_digit` | Looks at a digit further along instead of the one just after the rounding place | MA.Y6.NPV.4.k1 |
+| `value_one_place_out` | Names the value one column too low or too high | MA.Y6.NPV.4.k1 |
+| `added_wrong_place` | Adds a large amount one place too far to the right | MA.Y6.NPV.4.k1 |
+| `wrong_place_taken` | Takes a number from a digit one place too high (3,000,000 − 40,000 → 2,600,000) | MA.Y6.AS.1.k1 |
+| `forgot_exchange_digit` | Finds a missing digit without counting the ten exchanged from the ones column | MA.Y6.AS.1.k4 |
+| `bigger_taken_bigger_left` | Thinks taking away a bigger number leaves a bigger answer (6000 − 1900 > 6000 − 1700) | MA.Y6.AS.1.k5 |
+| `sum_hundred_over` | Picks two numbers whose sum is 100 out from the target | MA.Y6.AS.1.k5 |
+| `grouped_subtraction` | Groups the numbers being taken away by subtracting them (5000 − 1200 − 800 → 5000 − 400) | MA.Y6.AS.1.k6 |
+| `same_change_not_opposite` | Changes both numbers in a sum the same way to keep the total, instead of opposite ways | MA.Y6.AS.1.k6 |
+| `zero_dropped` | Leaves off a zero when dividing with tens, so the answer is ten times too small (3600 ÷ 60 → 6) | MA.Y6.AS.2.k2 |
+| `wrong_operation_group` | Mixes up multiplying and dividing with other operations in a story (1260 people in rows of 36 → 1260 × 36) | MA.Y6.MD.7.k1 |
+| `multiplied_one_part` | Multiplies only the first part when every part should be multiplied (12 of each: 12 × 2 + 5 + 11) | MA.Y6.MD.7.k2 |
+| `fact_already_given` | Picks a fact the story already gives when asked what is missing | MA.Y6.MD.7.k3 |
+| `divided_all_by_first` | Divides the whole total by one kind's share, as if everything were that kind (28 legs ÷ 4 → 7 cows) | MA.Y6.MD.7.k3 |
+| `subtracted_tops_and_bottoms` | Subtracts numerator from numerator and denominator from denominator (3/4 − 1/3 → 2/1) | MA.Y6.MD.7.k5 |
+| `kept_one_denominator` | Multiplies the numerators but keeps one of the denominators (1/2 × 3/4 → 3/4) | MA.Y6.MD.7.k5 |
+| `divided_wrong_part` | Multiplies the numerator when dividing a fraction by a whole number (3/5 ÷ 2 → 6/5) | MA.Y6.MD.7.k5 |
+| `gave_part_not_rest` | Gives the part used instead of the part left | MA.Y6.MD.7.k5 |
+| `quantity_ignored` | Uses the price of one item when several are bought | MA.Y6.MD.7.k6 |
+| `discount_each` | Takes a single discount off every item instead of off the total | MA.Y6.MD.7.k6 |
+| `bigger_numbers_not_equal` | Thinks fractions with much bigger numbers can't be equal (2/3 is not 18/27) | MA.Y6.F.1.k1 |
+| `shared_factor_missed` | Misses a common factor other than 2, so calls 15/27 its simplest form | MA.Y6.F.1.k2 |
+| `added_not_multiplied_bottoms` | Adds the two denominators to get a common one (1/4 and 1/6 → 10) | MA.Y6.F.1.k3 |
+| `fits_one_only` | Picks a common denominator that fits only one of the fractions | MA.Y6.F.1.k3 |
+| `fits_neither` | Picks a denominator that is a multiple of neither | MA.Y6.F.1.k3 |
+| `multiplied_whole_by_top` | Multiplies the whole number by the numerator (3 2/5 → 6/5) | MA.Y6.F.2.k1 |
+| `fractions_less_than_one` | Thinks every fraction is less than 1, even when the top is bigger than the bottom | MA.Y6.F.2.k2 |
+| `mixed_always_bigger` | Thinks a mixed number is always greater than an improper fraction (1 1/4 > 7/4) | MA.Y6.F.2.k2 |
+| `fraction_part_first` | Compares the fraction parts of mixed numbers before the whole numbers (1 7/8 > 2 1/3) | MA.Y6.F.2.k3 |
+| `improper_seen_as_small` | Thinks an improper fraction is less than a mixed number because it shows no whole number | MA.Y6.F.2.k4 |
+| `division_swapped` | Puts the number of shares on top and the amount shared on the bottom (3 ÷ 4 → 4/3) | MA.Y6.F.6.k1 |
+| `whole_ignored` | Uses 1 on top whatever amount is shared (3 m cut in 4 → 1/4 m each) | MA.Y6.F.6.k1 |
+| `dropped_remainder` | Leaves the remainder out when a decimal answer is asked for (7 ÷ 4 → 1) | MA.Y6.F.6.k2 |
+| `division_swapped_decimal` | Divides the bigger number by the smaller one, whichever comes first (3 ÷ 8 → 2.67) | MA.Y6.F.6.k2 |
+| `digits_as_fraction` | Uses the digits of a decimal as the top and bottom of a fraction (0.35 → 3/5) | MA.Y6.F.6.k5 |
+| `parts_swapped_decimal` | Puts the ones and tenths the wrong way round | MA.Y6.F.9.k1 |
+| `remainder_as_pence` | Writes the pounds left over as pence (£18 ÷ 4 = 4 r 2 → £4.02) | MA.Y6.F.9.k3 |
+| `subtracted_not_shared` | Takes the number of people away in pounds instead of sharing | MA.Y6.F.9.k3 |
+| `always_to_nearest` | Always rounds to the nearest, even when the story needs enough, or only full ones | MA.Y6.F.10.k3 |
+| `fraction_guessed_greater` | Guesses that a fraction is greater than a percentage without changing it | MA.Y6.F.11.k3 |
+| `decimal_guessed_greater` | Guesses that a decimal is greater than a fraction without changing them to the same form | MA.Y6.F.11.k4 |

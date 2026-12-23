@@ -1,0 +1,477 @@
+{
+  "unit": "MA.Y6.NPV.3.k4",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y6 maths statutory text (OGL): use negative numbers in context, and calculate intervals across zero",
+    "KP description MA.Y6.NPV.3.k4"
+  ],
+  "meta": {
+    "title": "Across zero"
+  },
+  "intro": "Today: find changes that cross zero.",
+  "win": "You can jump across zero, {name}!",
+  "parentTip": "look at today's highest temperature and the freezer's. How far apart are they?",
+  "episode": {
+    "id": "npv3-k4-main",
+    "title": "Stop at zero",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "thermometer",
+            "min": -10,
+            "max": 10,
+            "major": 5,
+            "minor": 1,
+            "value": -4,
+            "unit": "°C"
+          }
+        },
+        "say": "At dawn it's −4 °C at {setting}. By noon it's 7 °C. How much did it rise?",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": -10,
+            "max": 10,
+            "step": 1,
+            "labelEvery": 5,
+            "marks": [
+              -4,
+              0,
+              7
+            ]
+          }
+        },
+        "say": "Stop at zero. From −4 to 0 is 4. From 0 to 7 is 7.",
+        "seconds": 7
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "4 + 7 = 11"
+          }
+        },
+        "say": "4 and 7 more is 11. So it rose by 11 degrees.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "from −5 to 3"
+          }
+        },
+        "say": "5 − 3 = 2, so the change is 2! How big is the change really?",
+        "seconds": 8,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "from −5 to 3"
+            }
+          },
+          "answer": 8,
+          "diagnose": [
+            {
+              "response": 2,
+              "key": "magnitudes_subtracted"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 5 up to zero, then 3 more: 8.",
+            "magnitudes_subtracted": "I forgot to cross zero! 5 to reach zero, then 3 more: 8.",
+            "other": "−5 to 0 is 5, and 0 to 3 is 3. 5 + 3 = 8."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "passage",
+            "text": "It is 6 °C. It falls by 10 degrees."
+          }
+        },
+        "say": "Your turn. What is the temperature now?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "passage",
+              "text": "It is 6 °C. It falls by 10 degrees."
+            },
+            "unit": "°C",
+            "allowNegative": true
+          },
+          "answer": -4,
+          "diagnose": [
+            {
+              "response": 4,
+              "key": "wrong_sign"
+            },
+            {
+              "response": 16,
+              "key": "magnitudes_subtracted"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 6 down to zero, then 4 more: −4 °C.",
+            "wrong_sign": "You're 4 below zero, so it's −4 °C.",
+            "magnitudes_subtracted": "It falls, so go down: 6 to 0, then 4 more is −4.",
+            "other": "6 takes you to 0. There are 4 left to go down: −4 °C."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv3-k4-reteach",
+    "title": "Draw two jumps",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "−4 to 7",
+                "4",
+                "7",
+                "11"
+              ],
+              [
+                "−9 to 2",
+                "9",
+                "2",
+                "11"
+              ]
+            ],
+            "header": [
+              "From",
+              "To 0",
+              "Then",
+              "Change"
+            ]
+          }
+        },
+        "say": "One number below zero and one above: add the two distances from zero.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "−9 to −3: 9 − 3 = 6"
+          }
+        },
+        "say": "If both are below zero, you don't cross it. Then find the difference: 6.",
+        "seconds": 7
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "z": 1,
+          "a": {
+            "int": [
+              -19,
+              -1
+            ]
+          },
+          "b": {
+            "int": [
+              -19,
+              19
+            ]
+          },
+          "S1": "((a) < 0 ? '−' + abs(a) : '' + (a))",
+          "S2": "((b) < 0 ? '−' + abs(b) : '' + (b))"
+        },
+        "bands": {
+          "1": {
+            "a": {
+              "int": [
+                -9,
+                -1
+              ]
+            },
+            "b": {
+              "int": [
+                1,
+                9
+              ]
+            }
+          },
+          "2": {
+            "a": {
+              "int": [
+                -19,
+                -2
+              ]
+            },
+            "b": {
+              "int": [
+                2,
+                19
+              ]
+            }
+          },
+          "3": {
+            "z": {
+              "choose": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            "b": {
+              "int": [
+                -15,
+                19
+              ]
+            },
+            "a": {
+              "int": [
+                -19,
+                -3
+              ]
+            }
+          }
+        },
+        "where": [
+          "b - a > 1",
+          "b != 0",
+          "(z == 1) == (b > 0)"
+        ],
+        "rep": "thermometer",
+        "prompt": "It is {S1}°C at night and {S2}°C by day. How many degrees warmer is the day?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "thermometer",
+            "min": -20,
+            "max": 20,
+            "major": 10,
+            "minor": 2,
+            "value": "{a}",
+            "unit": "°C"
+          },
+          "unit": "degrees"
+        },
+        "answer": "b - a",
+        "answerText": "{answer} degrees",
+        "explain": "{b > 0 ? 'From ' + S1 + ' to 0 is ' + abs(a) + ', and from 0 to ' + b + ' is ' + b + '. ' + abs(a) + ' + ' + b + ' = ' + (b - a) : 'Both are below zero: ' + abs(a) + ' − ' + abs(b) + ' = ' + (b - a)}.",
+        "misconceptions": [
+          {
+            "id": "magnitudes_subtracted",
+            "when": "response == (abs(abs(a) - b)) && (b > 0) && (abs(num(abs(abs(a) - b)) - num(answer)) != 1) && response != answer",
+            "example": "!(b > 0) || !(abs(num(abs(abs(a) - b)) - num(answer)) != 1) ? answer : (abs(abs(a) - b))",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          },
+          {
+            "id": "added_same_side",
+            "when": "response == (abs(a) + abs(b)) && (b < 0) && (abs(num(abs(a) + abs(b)) - num(answer)) != 1) && response != answer",
+            "example": "((abs(a) + abs(b)) == (abs(abs(a) - b)) && (b > 0) && (abs(num(abs(abs(a) - b)) - num(answer)) != 1)) || !(b < 0) || !(abs(num(abs(a) + abs(b)) - num(answer)) != 1) ? answer : (abs(a) + abs(b))"
+          }
+        ],
+        "band3Trap": {
+          "reason": "both are below zero, so you don't add the distances",
+          "when": "b < 0",
+          "rules": [
+            "added_same_side"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "u": {
+            "choose": [
+              1,
+              -1
+            ]
+          },
+          "m": {
+            "int": [
+              1,
+              15
+            ]
+          },
+          "a": "-u * m",
+          "d": {
+            "int": [
+              3,
+              30
+            ]
+          },
+          "S1": "((a) < 0 ? '−' + abs(a) : '' + (a))",
+          "S2": "((a + u * d) < 0 ? '−' + abs(a + u * d) : '' + (a + u * d))"
+        },
+        "bands": {
+          "1": {
+            "m": {
+              "int": [
+                1,
+                6
+              ]
+            },
+            "d": {
+              "int": [
+                3,
+                12
+              ]
+            },
+            "u": {
+              "choose": [
+                -1,
+                1
+              ]
+            }
+          },
+          "2": {
+            "m": {
+              "int": [
+                3,
+                12
+              ]
+            }
+          },
+          "3": {
+            "m": {
+              "int": [
+                11,
+                35
+              ]
+            },
+            "d": {
+              "int": [
+                25,
+                90
+              ]
+            }
+          }
+        },
+        "where": [
+          "d > abs(a) + 1"
+        ],
+        "rep": "text-passage",
+        "prompt": "It is {S1}°C. It {u == 1 ? 'rises' : 'falls'} by {d} degrees. What is the temperature now?",
+        "widget": {
+          "type": "number-entry",
+          "unit": "°C",
+          "allowNegative": true
+        },
+        "answer": "a + u * d",
+        "answerText": "{S2}°C",
+        "explain": "{u == 1 ? 'Go up' : 'Go down'} {abs(a)} to reach zero, then {d - abs(a)} more: {S2}°C.",
+        "misconceptions": [
+          {
+            "id": "wrong_sign",
+            "when": "response == (-(a + u * d)) && (abs(num(-(a + u * d)) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(-(a + u * d)) - num(answer)) != 1) ? answer : (-(a + u * d))",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          },
+          {
+            "id": "magnitudes_subtracted",
+            "when": "response == (u * (abs(a) + d)) && (abs(num(u * (abs(a) + d)) - num(answer)) != 1) && response != answer",
+            "example": "((u * (abs(a) + d)) == (-(a + u * d)) && (abs(num(-(a + u * d)) - num(answer)) != 1)) || !(abs(num(u * (abs(a) + d)) - num(answer)) != 1) ? answer : (u * (abs(a) + d))"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "band": 1,
+      "params": {
+        "vars": {
+          "st": {
+            "choose": [
+              1,
+              2,
+              5
+            ]
+          },
+          "n1": {
+            "int": [
+              -9,
+              -1
+            ]
+          },
+          "n2": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "a": "n1 * st",
+          "b": "n2 * st",
+          "S1": "((a) < 0 ? '−' + abs(a) : '' + (a))"
+        },
+        "rep": "number-line",
+        "prompt": "What is the difference between {S1} and {b}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "number_line",
+            "min": "{-10 * st}",
+            "max": "{10 * st}",
+            "step": "{st}",
+            "labelEvery": "{5 * st}",
+            "marks": "{[a, b]}"
+          }
+        },
+        "answer": "b - a",
+        "answerText": "{((answer) >= 1000000 ? str(floor((answer) / 1000000)) + ',' + slice(str(1000 + floor((answer) / 1000) % 1000), 1) + ',' + slice(str(1000 + (answer) % 1000), 1) : ((answer) >= 10000 ? str(floor((answer) / 1000)) + ',' + slice(str(1000 + (answer) % 1000), 1) : str((answer))))}",
+        "explain": "{abs(a)} to zero, then {b} more. {abs(a)} + {b} = {b - a}.",
+        "misconceptions": [
+          {
+            "id": "magnitudes_subtracted",
+            "when": "response == (abs(b + a)) && (abs(num(abs(b + a)) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(abs(b + a)) - num(answer)) != 1) ? answer : (abs(b + a))",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "magnitudes_subtracted",
+      "description": "Finds a difference across zero by subtracting the numbers without their signs (from −3 °C to 5 °C → 2 degrees, not 8)",
+      "reaction": "You have to cross zero, so add the two distances: {answer}.",
+      "hint": "How far is it to zero? And then how much further?"
+    },
+    {
+      "id": "added_same_side",
+      "description": "Adds the two distances from zero when both temperatures are below zero, as if the change went through 0 (from −9 °C to −3 °C → 12 degrees, not 6)",
+      "reaction": "Both are on the same side of zero, so find the difference: {answer}.",
+      "hint": "Do you go through zero at all?"
+    },
+    {
+      "id": "wrong_sign",
+      "description": "Gives a number with the wrong sign: drops the negative sign or adds one where none belongs (reads −6 °C as 6 °C; 12 m below sea level → 12; 6 m above → −6)",
+      "reaction": "Check which side of zero you end on: {answer}.",
+      "hint": "Did you go past zero?"
+    }
+  ]
+}

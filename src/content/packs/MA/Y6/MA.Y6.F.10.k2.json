@@ -1,0 +1,357 @@
+{
+  "unit": "MA.Y6.F.10.k2",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y6 maths statutory text (OGL): solve problems which require answers to be rounded to specified degrees of accuracy",
+    "KP description MA.Y6.F.10.k2"
+  ],
+  "meta": {
+    "title": "Divide, then round"
+  },
+  "intro": "Today: divide and round the answer.",
+  "win": "You can divide and round to any place, {name}!",
+  "parentTip": "divide 10 by 3 on a calculator. Round the answer to the nearest hundredth.",
+  "episode": {
+    "id": "f10-k2-main",
+    "title": "Go one place further",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "10 ÷ 3 = 3.333…"
+          }
+        },
+        "say": "10 metres of rope for {setting}, cut in 3. The 3s go on for ever! So we round.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "nearest tenth: 3.3"
+          }
+        },
+        "say": "To round to the nearest tenth, work out the hundredths too. It's 3.33, so 3.3.",
+        "seconds": 7
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "20 ÷ 7 = 2.857…  →  2.86"
+          }
+        },
+        "say": "For the nearest hundredth, stop at the thousandths. 7 is 5 or more, so 2.86.",
+        "seconds": 7
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "17 ÷ 6 = 2.833…"
+          }
+        },
+        "say": "To the nearest whole number, it's 2, because it starts with 2! What is it really?",
+        "seconds": 8,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "17 ÷ 6 = 2.833…"
+            }
+          },
+          "answer": 3,
+          "diagnose": [
+            {
+              "response": 2,
+              "key": "truncated_not_rounded"
+            }
+          ],
+          "react": {
+            "correct": "Yes! The tenths digit is 8, so round up to 3.",
+            "truncated_not_rounded": "I just cut it off! 2.833 is much nearer to 3.",
+            "other": "2.833 is nearer 3 than 2. The tenths digit is 8, so round up."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "25 ÷ 8 = 3.125"
+          }
+        },
+        "say": "Your turn. Round the answer to the nearest tenth.",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "25 ÷ 8 = 3.125"
+            },
+            "allowDecimal": true
+          },
+          "answer": 3.1,
+          "diagnose": [
+            {
+              "response": 3.13,
+              "key": "rounded_wrong_place"
+            }
+          ],
+          "react": {
+            "correct": "Yes! The hundredths digit is 2, so it stays 3.1.",
+            "rounded_wrong_place": "That's to the nearest hundredth. To the nearest tenth, it's 3.1.",
+            "other": "Look at the hundredths: 2 is less than 5. So 3.1."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "f10-k2-reteach",
+    "title": "Stop at the right place",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "whole number",
+                "tenths"
+              ],
+              [
+                "tenth",
+                "hundredths"
+              ],
+              [
+                "hundredth",
+                "thousandths"
+              ]
+            ],
+            "header": [
+              "Nearest",
+              "Divide as far as"
+            ]
+          }
+        },
+        "say": "You always need one more place than the one you're rounding to.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 2,
+            "max": 3,
+            "step": 0.1,
+            "labelEvery": 0.5,
+            "marks": [
+              2.83
+            ]
+          }
+        },
+        "say": "See where it falls. 2.83 is much nearer 3.",
+        "seconds": 5
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "p": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "d": {
+            "choose": [
+              3,
+              6,
+              7,
+              9,
+              11
+            ]
+          },
+          "t": {
+            "int": [
+              10,
+              95
+            ]
+          },
+          "nx": "floor(t / d * 10 ** (p + 1)) % 10"
+        },
+        "bands": {
+          "1": {
+            "p": 0,
+            "d": {
+              "choose": [
+                3,
+                6
+              ]
+            },
+            "t": {
+              "int": [
+                10,
+                50
+              ]
+            }
+          },
+          "2": {
+            "p": 1,
+            "d": {
+              "choose": [
+                3,
+                6,
+                9
+              ]
+            }
+          },
+          "3": {
+            "p": 2,
+            "d": {
+              "choose": [
+                7,
+                11,
+                13
+              ]
+            },
+            "t": {
+              "int": [
+                23,
+                95
+              ]
+            }
+          }
+        },
+        "where": [
+          "t % d != 0",
+          "floor(t / d * 100) % 10 != floor(t / d * 1000) % 10 || p > 0 || d != 11"
+        ],
+        "rep": "symbols",
+        "prompt": "Work out {t} ÷ {d}. Round to the nearest {at(['whole number', 'tenth', 'hundredth'], p)}.",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "text",
+            "text": "{t} ÷ {d}"
+          },
+          "allowDecimal": true
+        },
+        "answer": "round(t / d, p)",
+        "answerText": "{answer}",
+        "explain": "{t} ÷ {d} = {floor(t / d * 1000) / 1000}…, so to the nearest {at(['whole number', 'tenth', 'hundredth'], p)} it is {round(t / d, p)}.",
+        "misconceptions": [
+          {
+            "id": "truncated_not_rounded",
+            "when": "response == (floor(t / d * 10 ** p) / 10 ** p) && (nx >= 5) && (abs(num(floor(t / d * 10 ** p) / 10 ** p) - num(answer)) != 1) && response != answer",
+            "example": "!(nx >= 5) || !(abs(num(floor(t / d * 10 ** p) / 10 ** p) - num(answer)) != 1) ? answer : (floor(t / d * 10 ** p) / 10 ** p)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          },
+          {
+            "id": "rounded_wrong_place",
+            "when": "response == (round(t / d, p == 0 ? 1 : p - 1)) && (round(t / d, p == 0 ? 1 : p - 1) != round(t / d, p)) && (abs(num(round(t / d, p == 0 ? 1 : p - 1)) - num(answer)) != 1) && response != answer",
+            "example": "((round(t / d, p == 0 ? 1 : p - 1)) == (floor(t / d * 10 ** p) / 10 ** p) && (nx >= 5) && (abs(num(floor(t / d * 10 ** p) / 10 ** p) - num(answer)) != 1)) || !(round(t / d, p == 0 ? 1 : p - 1) != round(t / d, p)) || !(abs(num(round(t / d, p == 0 ? 1 : p - 1)) - num(answer)) != 1) ? answer : (round(t / d, p == 0 ? 1 : p - 1))",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "band": 2,
+      "params": {
+        "vars": {
+          "p": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "d": {
+            "choose": [
+              7,
+              11,
+              13
+            ]
+          },
+          "t": {
+            "int": [
+              15,
+              95
+            ]
+          },
+          "nx": "floor(t / d * 10 ** (p + 1)) % 10"
+        },
+        "where": [
+          "t % d != 0"
+        ],
+        "rep": "table",
+        "prompt": "Round {t} ÷ {d} to the nearest {p == 0 ? 'whole number' : 'tenth'}.",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "table",
+            "rows": [
+              [
+                "{t} ÷ {d}",
+                "{floor(t / d * 100000) / 100000}"
+              ]
+            ],
+            "header": [
+              "Sum",
+              "Calculator shows"
+            ]
+          },
+          "allowDecimal": true
+        },
+        "answer": "round(t / d, p)",
+        "answerText": "{answer}",
+        "explain": "Look at the {p == 0 ? 'tenths' : 'hundredths'} digit: {nx}. So it is {round(t / d, p)}.",
+        "misconceptions": [
+          {
+            "id": "truncated_not_rounded",
+            "when": "response == (floor(t / d * 10 ** p) / 10 ** p) && (nx >= 5) && (abs(num(floor(t / d * 10 ** p) / 10 ** p) - num(answer)) != 1) && response != answer",
+            "example": "!(nx >= 5) || !(abs(num(floor(t / d * 10 ** p) / 10 ** p) - num(answer)) != 1) ? answer : (floor(t / d * 10 ** p) / 10 ** p)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          },
+          {
+            "id": "rounded_wrong_place",
+            "when": "response == (round(t / d, 1 - p)) && (round(t / d, 1 - p) != round(t / d, p)) && (abs(num(round(t / d, 1 - p)) - num(answer)) != 1) && response != answer",
+            "example": "((round(t / d, 1 - p)) == (floor(t / d * 10 ** p) / 10 ** p) && (nx >= 5) && (abs(num(floor(t / d * 10 ** p) / 10 ** p) - num(answer)) != 1)) || !(round(t / d, 1 - p) != round(t / d, p)) || !(abs(num(round(t / d, 1 - p)) - num(answer)) != 1) ? answer : (round(t / d, 1 - p))",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "truncated_not_rounded",
+      "description": "Drops the decimal part instead of rounding to the nearest whole number, even when it is 0.5 or more (estimates 4.7 × 6 as 4 × 6 = 24, not 5 × 6 = 30)",
+      "reaction": "Don't just cut it off. The next digit is 5 or more: {answer}.",
+      "hint": "What is the next digit after the place you want?"
+    },
+    {
+      "id": "rounded_wrong_place",
+      "description": "Rounds to a different place from the one asked (asked for the nearest million, rounds 7,248,516 to 7,200,000)",
+      "reaction": "That's a different place. It is {answer}.",
+      "hint": "Which place does the question ask for?"
+    }
+  ]
+}
