@@ -616,6 +616,49 @@ Added by the Y5 coordinator (wave B) from authors' proposals; each checked again
 | `added_same_side` | Adds the two distances from zero when both temperatures are below zero, as if the change went through 0 (from −9 °C to −3 °C → 12 degrees, not 6) | MA.Y5.NPV.3.k4 |
 | `known_fact_unchanged` | Gives the known fact's answer without changing it (knows 8 × 6 = 48, answers 48 for 8 × 12) | MA.Y5.MD.5.k3 |
 | `divisor_split_by_adding` | Splits the divisor into two numbers that add to it, not multiply (96 ÷ 6 as 96 ÷ 2 ÷ 4) | MA.Y5.MD.5.k4 |
+| `rounded_down_always_place` | Always keeps the lower number when rounding, even when the higher one is nearer (3,850 → 3,000) | MA.Y5.NPV.4.k1 |
+| `digit_changed_by_one` | Changes the number by the difference of the digits, not by what those digits are worth | MA.Y5.NPV.5.k1 |
+| `next_column_changed` | Changes the digit one place too far to the left | MA.Y5.NPV.5.k1 |
+| `truncated_estimate` | Keeps only the leading digits instead of rounding to the nearest (5,870 + 3,240 ≈ 5,000 + 3,000) | MA.Y5.AS.3.k1 |
+| `rounded_not_compatible` | Rounds to the nearest hundred when a nearby times table number would be easier to divide | MA.Y5.AS.3.k3 |
+| `missed_a_step_number` | Uses the 'how many more' number as if it were the whole second amount | MA.Y5.AS.4.k3 |
+| `subtracted_both` | Subtracts both numbers when one should be added | MA.Y5.AS.4.k3 |
+| `doubled_not_squared` | Multiplies by 2 instead of by the number itself (6² → 12) | MA.Y5.MD.8.k1 |
+| `multiplied_by_power` | Multiplies the number by the small raised number (3³ → 9) | MA.Y5.MD.8.k2 |
+| `halved_not_rooted` | Halves a square number to find its side (36 → 18) | MA.Y5.MD.9.k1 |
+| `factor_picked` | Picks a number that does share equally when asked for one that doesn't | MA.Y5.MD.9.k1 |
+| `equals_means_answer` | Treats = as 'the answer comes next', so writes the value of one side in the space (7 × 4 = ? + 8 → 28) | MA.Y5.MD.10.k1 |
+| `same_numbers_same_value` | Thinks two sides match because they use the same numbers, whatever the signs | MA.Y5.MD.10.k1 |
+| `all_added` | Adds every number in the story instead of choosing the operation each step needs | MA.Y5.MD.10.k2 |
+| `gave_remainder` | Gives the remainder as the answer to a grouping story | MA.Y5.MD.10.k3 |
+| `used_extra_fact` | Uses a number from the story that the question doesn't need | MA.Y5.MD.10.k4 |
+| `times_wrong_way` | Multiplies when the bigger amount is already given and it should divide | MA.Y5.MD.11.k1 |
+| `difference_for_times` | Gives how many more instead of how many times as many | MA.Y5.MD.11.k1 |
+| `fraction_swapped` | Divides by the numerator and multiplies by the denominator (2/5 of 30 → 75) | MA.Y5.MD.11.k2 |
+| `rate_added` | Adds the extra number of items instead of the amount for each one (3 bags weigh 24 kg, so 5 bags weigh 26 kg) | MA.Y5.MD.11.k3 |
+| `found_one_only` | Stops after finding the amount for one item | MA.Y5.MD.11.k3 |
+| `compared_tops_only` | Orders fractions by their top numbers and ignores the bottom numbers | MA.Y5.F.1.k3 |
+| `one_end_picked` | Picks a fraction equal to one of the ends when asked for one in between | MA.Y5.F.1.k4 |
+| `wholes_and_left_swapped` | Swaps the whole ones and the parts left over | MA.Y5.F.5.k2 |
+| `fraction_digits_as_decimal` | Writes the top and bottom numbers on each side of the point (3/4 → 3.4) | MA.Y5.F.6.k2 |
+| `numerator_as_hundredths` | Uses the top number as hundredths without changing the bottom to 100 (3/4 → 0.03) | MA.Y5.F.6.k2 |
+| `hundredths_for_tenths` | Writes one decimal place as hundredths (0.6 → 6/100) | MA.Y5.F.6.k3 |
+| `too_few_places` | Writes thousandths with only two places (52/1000 → 0.52) | MA.Y5.F.6.k4 |
+| `place_mixed_up` | Gives the digit from the place next to the one asked for | MA.Y5.F.6.k5 |
+| `whole_part_repeated` | Gives all the decimal digits together instead of the one part asked for (0.84 = ?/10 + 4/100 → 84) | MA.Y5.F.6.k5 |
+| `added_whole_not_part` | Changes the ones digit when asked for 0.1 more or less | MA.Y5.F.7.k2 |
+| `numerator_as_tenths` | Uses the top number as tenths, whatever the bottom number is (4/5 → 0.4) | MA.Y5.F.9.k5 |
+| `whole_not_exchanged` | Exchanges for tenths but forgets to take one from the ones (3 − 0.425 → 3.575) | MA.Y5.F.10.k2 |
+| `rows_as_percent` | Counts full rows or parts of ten as single per cents (2 rows → 2%) | MA.Y5.F.11.k1 |
+| `numerator_as_percent` | Uses the top number as the percentage (7/10 → 7%) | MA.Y5.F.11.k2 |
+| `denominator_as_percent` | Uses the bottom number as the percentage (1/5 → 5%) | MA.Y5.F.11.k2 |
+| `tenths_as_percent` | Reads the decimal digits as the percentage without thinking of hundredths (0.3 → 3%) | MA.Y5.F.11.k3 |
+| `digits_as_percent` | Puts the digits of the fraction together to make the percentage (1/4 → 14%) | MA.Y5.F.12.k1 |
+| `percent_as_denominator` | Puts the percentage on the bottom of the fraction (20% → 1/20) | MA.Y5.F.12.k1 |
+| `equal_picked_wrongly` | Says a fraction and a percentage are equal without changing them to the same form | MA.Y5.F.12.k2 |
+| `divided_by_percent` | Divides by the percentage number itself (20% of 60 → 60 ÷ 20) | MA.Y5.F.12.k3 |
+| `percent_as_amount` | Gives the percentage number as the amount (40% of 30 → 40) | MA.Y5.F.12.k3 |
+| `bigger_percent_wins` | Thinks the bigger percentage always gives the bigger amount, whatever it is a percentage of | MA.Y5.F.12.k3 |
 
 ## Y6
 

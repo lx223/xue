@@ -1,0 +1,365 @@
+{
+  "unit": "MA.Y5.MD.8.k2",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y5 maths statutory text (OGL): recognise and use square numbers and cube numbers, and the notation for squared (2) and cubed (3)",
+    "KP description MA.Y5.MD.8.k2"
+  ],
+  "meta": {
+    "title": "Small numbers up high"
+  },
+  "intro": "Today: work out numbers like 5² and 4³.",
+  "win": "You can use squared and cubed signs, {name}!",
+  "parentTip": "write 5² on a sticky note. What does the small 2 tell you to do?",
+  "episode": {
+    "id": "md8-k2-main",
+    "title": "What the small number means",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "5² = 5 × 5 = 25"
+          }
+        },
+        "say": "Tiles for {setting} make a 5 by 5 square. We can write 5 × 5 as 5 squared.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "2³ = 2 × 2 × 2 = 8"
+          }
+        },
+        "say": "This small 3 means cubed. Write the number three times, then multiply.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "4²",
+                "4 × 4",
+                "16"
+              ],
+              [
+                "4³",
+                "4 × 4 × 4",
+                "64"
+              ]
+            ],
+            "header": [
+              "Write",
+              "Means",
+              "Value"
+            ]
+          }
+        },
+        "say": "4 squared is 16. For 4 cubed, multiply by 4 once more: 64.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "3³"
+          }
+        },
+        "say": "3 times 3 is 9, so 3 cubed is 9! What is it really?",
+        "seconds": 7,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "3³"
+            }
+          },
+          "answer": 27,
+          "diagnose": [
+            {
+              "response": 9,
+              "key": "multiplied_by_power"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 3 × 3 × 3 = 27.",
+            "multiplied_by_power": "That's what I said! But cubed means 3 × 3 × 3. That's 27.",
+            "other": "3 cubed is 3 × 3 × 3. 9 × 3 = 27."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "7² + 10"
+          }
+        },
+        "say": "Your turn. Work out 7 squared, then add 10.",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "7² + 10"
+            }
+          },
+          "answer": 59,
+          "diagnose": [
+            {
+              "response": 24,
+              "key": "multiplied_by_power"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 7 × 7 = 49, and 49 + 10 = 59.",
+            "multiplied_by_power": "7 squared is 7 × 7, not 7 × 2. 49 + 10 = 59.",
+            "other": "7 squared is 49. Add 10 to get 59."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "md8-k2-reteach",
+    "title": "Write it out",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "6² → 6 × 6 → 36"
+          }
+        },
+        "say": "Swap the small number for a multiplication. Then work it out.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "5³ → 5 × 5 × 5 → 125"
+          }
+        },
+        "say": "5 × 5 is 25. Then 25 × 5 is 125.",
+        "seconds": 6
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              2,
+              12
+            ]
+          },
+          "e": {
+            "int": [
+              2,
+              3
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "e": 2,
+            "n": {
+              "int": [
+                3,
+                9
+              ]
+            }
+          },
+          "3": {
+            "e": 3,
+            "n": {
+              "int": [
+                2,
+                10
+              ]
+            }
+          }
+        },
+        "where": [
+          "e == 2 || n <= 5 || n == 10",
+          "n > 2 || e == 3"
+        ],
+        "rep": "symbols",
+        "prompt": "{n}{(e == 2 ? '²' : '³')} =",
+        "say": "What is {n} {(e == 2 ? 'squared' : 'cubed')}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "text",
+            "text": "{n}{(e == 2 ? '²' : '³')}"
+          }
+        },
+        "answer": "n ** e",
+        "answerText": "{((answer) >= 1000000 ? str(floor((answer) / 1000000)) + ',' + slice(str(1000 + floor((answer) / 1000) % 1000), 1) + ',' + slice(str(1000 + (answer) % 1000), 1) : ((answer) >= 10000 ? str(floor((answer) / 1000)) + ',' + slice(str(1000 + (answer) % 1000), 1) : str((answer))))}",
+        "explain": "{n} {(e == 2 ? 'squared' : 'cubed')} is {join(repeat(str(n), e), ' × ')} = {n ** e}.",
+        "misconceptions": [
+          {
+            "id": "multiplied_by_power",
+            "when": "response == (n * e) && (abs(num(n * e) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(n * e) - num(answer)) != 1) ? answer : (n * e)"
+          },
+          {
+            "id": "one_layer_only",
+            "when": "response == (n * n) && (e == 3) && (abs(num(n * n) - num(answer)) != 1) && response != answer",
+            "example": "((n * n) == (n * e) && (abs(num(n * e) - num(answer)) != 1)) || !(e == 3) || !(abs(num(n * n) - num(answer)) != 1) ? answer : (n * n)"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "a": {
+            "int": [
+              3,
+              10
+            ]
+          },
+          "b": {
+            "int": [
+              2,
+              10
+            ]
+          },
+          "f": {
+            "int": [
+              1,
+              3
+            ]
+          },
+          "o": {
+            "choose": [
+              1,
+              -1
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "f": 1,
+            "o": 1,
+            "a": {
+              "int": [
+                3,
+                6
+              ]
+            }
+          },
+          "3": {
+            "f": {
+              "int": [
+                2,
+                3
+              ]
+            },
+            "a": {
+              "int": [
+                6,
+                12
+              ]
+            }
+          }
+        },
+        "where": [
+          "a * a + o * b ** f > 0",
+          "f < 3 || b <= 4",
+          "a != b"
+        ],
+        "rep": "symbols",
+        "prompt": "Work out {a}² {o == 1 ? '+' : '−'} {b}{f == 1 ? '' : f == 2 ? '²' : '³'}.",
+        "say": "Work out {a} squared {o == 1 ? 'plus' : 'minus'} {b}{f == 1 ? '' : f == 2 ? ' squared' : ' cubed'}.",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "text",
+            "text": "{a}² {o == 1 ? '+' : '−'} {b}{f == 1 ? '' : f == 2 ? '²' : '³'}"
+          }
+        },
+        "answer": "a * a + o * b ** f",
+        "answerText": "{((answer) >= 1000000 ? str(floor((answer) / 1000000)) + ',' + slice(str(1000 + floor((answer) / 1000) % 1000), 1) + ',' + slice(str(1000 + (answer) % 1000), 1) : ((answer) >= 10000 ? str(floor((answer) / 1000)) + ',' + slice(str(1000 + (answer) % 1000), 1) : str((answer))))}",
+        "explain": "{a}² = {a * a}{f > 1 ? ' and ' + b + (f == 2 ? '²' : '³') + ' = ' + b ** f : ''}. {a * a} {o == 1 ? '+' : '−'} {b ** f} = {a * a + o * b ** f}.",
+        "misconceptions": [
+          {
+            "id": "multiplied_by_power",
+            "when": "response == (a * 2 + o * b * f) && (a * 2 + o * b * f > 0) && (abs(num(a * 2 + o * b * f) - num(answer)) != 1) && response != answer",
+            "example": "!(a * 2 + o * b * f > 0) || !(abs(num(a * 2 + o * b * f) - num(answer)) != 1) ? answer : (a * 2 + o * b * f)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "band": 1,
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              3,
+              12
+            ]
+          }
+        },
+        "rep": "array",
+        "prompt": "This square shows {n}². What is {n}²?",
+        "say": "This square shows {n} squared. How many dots is that?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "array",
+            "rows": "{n}",
+            "cols": "{n}"
+          }
+        },
+        "answer": "n * n",
+        "answerText": "{((answer) >= 1000000 ? str(floor((answer) / 1000000)) + ',' + slice(str(1000 + floor((answer) / 1000) % 1000), 1) + ',' + slice(str(1000 + (answer) % 1000), 1) : ((answer) >= 10000 ? str(floor((answer) / 1000)) + ',' + slice(str(1000 + (answer) % 1000), 1) : str((answer))))}",
+        "explain": "{n}² means {n} × {n} = {n * n}.",
+        "misconceptions": [
+          {
+            "id": "multiplied_by_power",
+            "when": "response == (n * 2) && (abs(num(n * 2) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(n * 2) - num(answer)) != 1) ? answer : (n * 2)"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "multiplied_by_power",
+      "description": "Multiplies the number by the small raised number (3³ → 9)",
+      "reaction": "The small number isn't a times. It says how many to multiply together: {answer}.",
+      "hint": "How many times do you write the number?"
+    },
+    {
+      "id": "one_layer_only",
+      "description": "Finds one layer and forgets to multiply by the number of layers",
+      "reaction": "That's squared. Cubed means multiply once more: {answer}.",
+      "hint": "Is the small number a 2 or a 3?"
+    }
+  ]
+}
