@@ -659,6 +659,136 @@ Added by the Y5 coordinator (wave B) from authors' proposals; each checked again
 | `divided_by_percent` | Divides by the percentage number itself (20% of 60 → 60 ÷ 20) | MA.Y5.F.12.k3 |
 | `percent_as_amount` | Gives the percentage number as the amount (40% of 30 → 40) | MA.Y5.F.12.k3 |
 | `bigger_percent_wins` | Thinks the bigger percentage always gives the bigger amount, whatever it is a percentage of | MA.Y5.F.12.k3 |
+| `decimal_as_small_units` | Reads the digits after the point as that many small units (3.4 km → 3004 m) | MA.Y5.M.1.k2 |
+| `zero_place_missed` | Misses a 0 after the decimal point, so reads hundredths as tenths (2.05 l → 2500 ml) | MA.Y5.M.1.k4 |
+| `split_wrong_place` | Splits the number after the wrong digit, using the wrong size for the bigger unit (2350 g → 23 kg 50 g) | MA.Y5.M.1.k5 |
+| `added_the_rate` | Adds the matching amount once instead of multiplying (5 kg → 5 + 2.2 = 7.2 lb) | MA.Y5.M.2.k3 |
+| `equivalents_reversed` | Thinks the smaller of two matching units is the bigger one (1 pound heavier than 1 kg) | MA.Y5.M.2.k3 |
+| `doubled_one_side` | Doubles the length but adds the width only once (9 by 4 → 22) | MA.Y5.M.3.k1 |
+| `scale_ignored` | Counts the squares on a plan but forgets how much each one is worth | MA.Y5.M.3.k2 |
+| `known_sides_given` | Adds the sides it can see and gives that as the missing side | MA.Y5.M.3.k3 |
+| `cost_by_area` | Uses the area to find a cost when the material goes round the edge | MA.Y5.M.3.k4 |
+| `parts_left_out` | Counts only the whole squares and leaves out the part ones | MA.Y5.M.4.k1 |
+| `length_unit_for_area` | Gives an area in a length unit such as cm instead of cm² | MA.Y5.M.4.k2 |
+| `overlap_counted_twice` | Splits an L-shape but uses a full side for the second part, so one corner is counted twice | MA.Y5.M.4.k6 |
+| `part_added_not_removed` | Adds the hole or gap instead of taking it away | MA.Y5.M.4.k6 |
+| `back_row_missed` | Counts only the front row of a cube shape | MA.Y5.M.5.k2 |
+| `counted_bottom_only` | Counts only the bottom layer | MA.Y5.M.5.k2 |
+| `minutes_over_60` | Leaves more than 60 minutes in a time instead of changing 60 of them to an hour (3 h 75 min) | MA.Y5.M.6.k2 |
+| `minutes_swapped_round` | Takes the smaller number of minutes from the bigger one, whichever way round they are (3 h 10 min − 1 h 25 min → 2 h 15 min) | MA.Y5.M.6.k2 |
+| `hour_not_added` | Changes 60 minutes to an hour but forgets to add that hour on | MA.Y5.M.6.k2 |
+| `one_part_missed` | Leaves out one of the times in the story | MA.Y5.M.6.k2 |
+| `denominator_as_minutes` | Reads the bottom number of the fraction as the number of minutes (1/5 of an hour → 5 minutes) | MA.Y5.M.6.k3 |
+| `hour_rounded_up` | Reads the hour the short hand is nearly at, not the one it has passed | MA.Y5.M.6.k5 |
+| `decimal_parts_separate` | Multiplies or adds the parts after the point as if they were whole numbers (4 × 3.4 → 12.16) | MA.Y5.M.7.k2 |
+| `added_the_whole` | Adds the whole and a part when the other part is missing | MA.Y5.M.7.k4 |
+| `point_lost_in_answer` | Works with tenths as whole numbers and leaves out the decimal point at the end (3.2 ÷ 4 → 8) | MA.Y5.M.7.k4 |
+| `spent_not_left` | Gives the amount spent instead of what is left | MA.Y5.M.7.k5 |
+| `rounded_wrong_way` | Rounds down when it should round up, or up when it should round down | MA.Y5.M.7.k5 |
+| `pence_ignored_in_change` | Takes away only the pounds and copies the pence into the change (£6 − £3.40 → £3.40) | MA.Y5.M.7.k5 |
+| `zero_ignored` | Misses a 0 between the pounds and pence (reads £3.05 as £3.50) | MA.Y5.M.7.k5 |
+| `ends_forgotten` | Counts the faces round a prism and forgets the two ends | MA.Y5.GS.1.k2 |
+| `six_squares_is_cube` | Thinks any six joined squares fold into a cube | MA.Y5.GS.1.k3 |
+| `reflex_missed` | Names the smaller angle between the lines when the bigger one is marked, or calls an angle over 180° obtuse | MA.Y5.GS.2.k1 |
+| `estimate_wrong_side_of_90` | Gives an estimate over 90° for an angle that opens less than a right angle, or under 90° for a wider one | MA.Y5.GS.2.k2 |
+| `half_turn_total` | Shares 180° instead of 360° to find part of a full turn | MA.Y5.GS.2.k3 |
+| `denominator_as_degrees` | Uses the bottom number of the fraction as degrees (1/8 of a turn → 80°) | MA.Y5.GS.2.k3 |
+| `wrong_scale` | Reads the other scale on a protractor (40° read as 140°) | MA.Y5.GS.3.k1 |
+| `counted_back_marks` | Counts the small marks back from the next ten instead of on from the last one | MA.Y5.GS.3.k1 |
+| `wrong_angle_total` | Uses 180° for a full turn, or 360° for a straight line | MA.Y5.GS.4a.k1 |
+| `known_angles_given` | Adds the angles that are given and stops | MA.Y5.GS.4a.k1 |
+| `right_angle_missed` | Leaves out the right angle, which has a small square and no number | MA.Y5.GS.4a.k1 |
+| `line_is_100` | Thinks angles on a straight line make 100° | MA.Y5.GS.4b.k1 |
+| `one_angle_missed` | Takes away only one of the angles it knows | MA.Y5.GS.4b.k1 |
+| `quarter_turns_miscounted` | Counts one right angle too many or too few in a turn | MA.Y5.GS.4c.k1 |
+| `turned_wrong_way` | Turns anticlockwise instead of clockwise | MA.Y5.GS.4c.k1 |
+| `corner_is_180` | Uses 180° for the corner of a rectangle instead of 90° | MA.Y5.GS.5.k2 |
+| `squares_and_rectangles_mixed` | Thinks things that are only true of squares are true of every rectangle | MA.Y5.GS.5.k2 |
+| `found_length_only` | Finds the length and stops before the last step | MA.Y5.GS.5.k2 |
+| `inside_corner_missed` | Misses a side beside a corner that points inwards | MA.Y5.GS.6.k1 |
+| `turned_shape_is_irregular` | Thinks a regular shape stops being regular when it is turned | MA.Y5.GS.6.k2 |
+| `moves_mixed_up` | Mixes up translation (slide), reflection (flip) and rotation (turn) | MA.Y5.GP.1.k1 |
+| `size_changes_in_move` | Thinks a shape changes size or angles when it is moved | MA.Y5.GP.1.k2 |
+| `rise_fall_swapped` | Mixes up where a graph goes up and where it goes down | MA.Y5.S.1.k1 |
+| `repeat_left_out` | Leaves out a point because its value is the same as the one before | MA.Y5.S.1.k2 |
+| `flat_means_stopped` | Reads a flat part of a graph as going down to nothing | MA.Y5.S.1.k2 |
+| `wrong_column_read` | Reads the right row but the wrong column of a table | MA.Y5.S.2.k1 |
+| `row_for_column` | Adds a row when the question is about a column, or a column when it is about a row | MA.Y5.S.2.k1 |
+| `gave_total` | Gives the total instead of the missing part | MA.Y5.S.2.k1 |
+| `known_parts_added` | Adds the parts it can see and stops | MA.Y5.S.2.k1 |
+| `bundles_as_ones` | Counts each bundle of five tally marks as 1 | MA.Y5.S.2.k2 |
+| `frequencies_added_only` | Adds the frequencies without multiplying by the value in each row | MA.Y5.S.2.k2 |
+| `bus_already_gone` | Picks a bus or train that left before they arrived | MA.Y5.S.2.k3 |
+| `wrong_leg_read` | Measures from the first stop instead of the stop where the trip starts | MA.Y5.S.2.k3 |
+| `values_not_people` | Counts the numbers along the bottom instead of the dots | MA.Y5.EXT.1.k2 |
+| `included_the_edge` | Counts the number itself when the question says more than or less than it | MA.Y5.EXT.1.k2 |
+| `leaf_only` | Reads only the leaf and forgets the stem | MA.Y5.EXT.1.k3 |
+| `stem_leaf_added` | Adds the stem and the leaf instead of reading tens and ones | MA.Y5.EXT.1.k3 |
+| `stem_for_count` | Gives the stem number when asked how many leaves it has | MA.Y5.EXT.1.k3 |
+| `stems_counted` | Counts the rows instead of the leaves | MA.Y5.EXT.1.k3 |
+| `leaves_not_ordered` | Writes the leaves in the order of the list, not from smallest to biggest | MA.Y5.EXT.1.k3 |
+| `whole_number_as_leaf` | Writes the whole number as a leaf instead of only the ones digit | MA.Y5.EXT.1.k3 |
+| `slices_all_equal` | Thinks every slice of a pie chart is the same size | MA.Y5.EXT.1.k4 |
+| `equal_share_of_slices` | Shares the total equally between the slices | MA.Y5.EXT.1.k4 |
+| `slice_total_misread` | Mixes up half and a quarter of the circle | MA.Y5.EXT.1.k4 |
+| `divided_by_denominator_only` | Finds one part and forgets to multiply by the top number | MA.Y5.EXT.1.k4 |
+| `pie_for_everything` | Chooses a pie chart when the data does not show parts of one whole | MA.Y5.EXT.1.k5 |
+| `line_for_groups` | Chooses a line graph for separate groups that do not change over time | MA.Y5.EXT.1.k5 |
+| `bar_for_everything` | Chooses a bar chart for every kind of data | MA.Y5.EXT.1.k5 |
+| `part_to_part_chance` | Compares one colour with the other, instead of with all the balls | MA.Y5.EXT.2.k1 |
+| `other_outcome` | Gives the chance of the other result | MA.Y5.EXT.2.k1 |
+| `number_as_ways` | Uses the number on the face as the number of ways to get it | MA.Y5.EXT.2.k1 |
+| `group_size_for_prediction` | Gives the number of red balls instead of the number of picks | MA.Y5.EXT.2.k1 |
+| `median_not_ordered` | Picks the middle number without putting the numbers in order | MA.Y5.EXT.2.k2 |
+| `biggest_for_mode` | Gives the biggest number as the mode | MA.Y5.EXT.2.k2 |
+| `first_gap_used` | Finds the rule from the first two numbers only | MA.Y5.EXT.3.k1 |
+| `rule_added_instead` | Adds when the rule takes away | MA.Y5.EXT.3.k1 |
+| `adds_the_multiplier` | Adds the number when the rule is to multiply by it | MA.Y5.EXT.3.k1 |
+| `one_property_enough` | Checks one thing, such as being even, and thinks that is enough to be in the pattern | MA.Y5.EXT.3.k2 |
+| `next_term_blamed` | Blames the number after the mistake, because the jump to it looks wrong | MA.Y5.EXT.3.k2 |
+| `first_number_only` | Decides from the first number only and ignores the rule | MA.Y5.EXT.3.k2 |
+| `one_jump_too_many` | Adds one jump too many, by counting the first one as a jump | MA.Y5.EXT.3.k3 |
+| `times_the_place` | Multiplies the first number by how many there are | MA.Y5.EXT.3.k3 |
+| `next_only` | Gives the next number instead of the one asked for | MA.Y5.EXT.3.k3 |
+| `letter_as_digit` | Puts the number beside the other digit (5n with n = 3 becomes 53) | MA.Y5.EXT.4.k1 |
+| `wrong_undo` | Uses adding or taking away to undo multiplying or dividing | MA.Y5.EXT.4.k2 |
+| `wrong_story_operation` | Chooses the wrong operation for the story | MA.Y5.EXT.4.k2 |
+| `one_pair_rule` | Finds a rule that works for the first pair and does not test the others | MA.Y5.EXT.4.k3 |
+| `rule_half_done` | Does the multiplying but forgets the second part of the rule | MA.Y5.EXT.4.k3 |
+| `put_in_wrong_way` | Uses the rule forwards when it needs to be undone | MA.Y5.EXT.4.k3 |
+| `undo_half_done` | Undoes only one part of a two-part rule | MA.Y5.EXT.4.k3 |
+| `wrong_direction_moved` | Adds for every move, even left or down | MA.Y5.EXT.5.k2 |
+| `fourth_corner_above` | Puts the last corner straight above the first, even when the sides slant | MA.Y5.EXT.5.k3 |
+| `line_names_mixed` | Mixes up line, line segment and ray | MA.Y5.EXT.6.k1 |
+| `crossing_is_perpendicular` | Calls any two lines that cross perpendicular | MA.Y5.EXT.6.k1 |
+| `parallel_perp_swapped` | Mixes up the words parallel and perpendicular | MA.Y5.EXT.6.k1 |
+| `side_names_mixed` | Mixes up equilateral, isosceles and scalene | MA.Y5.EXT.6.k2 |
+| `acute_by_two` | Calls a triangle acute-angled because two of its angles are acute | MA.Y5.EXT.6.k2 |
+| `turned_not_congruent` | Thinks a shape is not congruent when it has been turned or flipped | MA.Y5.EXT.6.k3 |
+| `same_look_congruent` | Thinks shapes are congruent when they look alike, even if the sizes differ | MA.Y5.EXT.6.k3 |
+| `stretched_congruent` | Picks a shape that has been stretched or squashed | MA.Y5.EXT.6.k3 |
+| `diagonals_as_mirrors` | Counts the diagonals of a rectangle as lines of symmetry | MA.Y5.EXT.6.k4 |
+| `one_line_only` | Finds one line of symmetry and stops looking | MA.Y5.EXT.6.k4 |
+| `doubled_lines` | Counts every line twice, once from each end | MA.Y5.EXT.6.k4 |
+| `order_is_sides` | Thinks the order of rotational symmetry is always the number of sides | MA.Y5.EXT.6.k5 |
+| `flipped_not_turned` | Reflects the shape instead of rotating it | MA.Y5.EXT.6.k5 |
+| `one_move_only` | Does the first move and forgets the second | MA.Y5.EXT.6.k5 |
+| `ratio_order_swapped` | Writes the two numbers of a ratio in the wrong order | MA.Y5.EXT.7.k1 |
+| `part_to_whole_ratio` | Compares one part with the total instead of with the other part | MA.Y5.EXT.7.k1 |
+| `added_same_ratio` | Adds the same amount to both numbers instead of multiplying both | MA.Y5.EXT.7.k1 |
+| `ratio_part_only` | Gives the number from the ratio and forgets there are more groups | MA.Y5.EXT.7.k1 |
+| `division_flipped` | Puts the number of shares on top and the amount on the bottom | MA.Y5.EXT.8.k1 |
+| `one_whole_shared` | Shares only one whole when there are more | MA.Y5.EXT.8.k1 |
+| `rounded_up_share` | Goes past the answer to the next whole number | MA.Y5.EXT.8.k1 |
+| `cost_ignored` | Gives all the money taken and forgets what it cost | MA.Y5.EXT.9.k1 |
+| `profit_on_one` | Finds the profit on one thing and stops | MA.Y5.EXT.9.k1 |
+| `added_cost` | Adds the cost to the price instead of taking it away | MA.Y5.EXT.9.k1 |
+| `one_of_each_cost` | Counts a price once when several were bought | MA.Y5.EXT.9.k1 |
+| `biggest_payment_best` | Picks the plan with the bigger weekly amount without working out the totals | MA.Y5.EXT.9.k1 |
+| `head_start_wins` | Picks the plan with money at the start without working out the totals | MA.Y5.EXT.9.k1 |
+| `half_the_sum` | Halves the total and ignores the second clue | MA.Y5.EXT.10.k1 |
+| `not_halved_after` | Takes off the extra but forgets to halve what is left | MA.Y5.EXT.10.k1 |
+| `shared_by_times` | Divides by the number of times and forgets the smaller number is a part too | MA.Y5.EXT.10.k1 |
 
 ## Y6
 
