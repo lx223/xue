@@ -168,11 +168,11 @@ jobs:
         with:
           fail-on-severity: high
 
-  # The one check the branch rules need to require. It passes only if every job in `needs` succeeded: failed, cancelled
+  # The one check the branch rules need to require, by this name. It passes only if every job in `needs` succeeded: failed, cancelled
   # and skipped all count as not passed. It also fails if a job is missing from `needs`, so add new jobs there.
   # Outside pull requests it is skipped under another name, because GitHub counts a skipped required check as passed.
-  all-checks:
-    name: ${{ github.event_name == 'pull_request' && 'All checks passed' || 'All checks (pull requests only)' }}
+  presubmit:
+    name: ${{ github.event_name == 'pull_request' && 'presubmit' || 'presubmit (pull requests only)' }}
     if: always() && github.event_name == 'pull_request'
     needs: [test, build, content, playwright-image, e2e, e2e-desktop, dependencies]
     runs-on: ubuntu-latest
@@ -185,7 +185,7 @@ jobs:
         run: |
           jobs=$(yq -o=json '.jobs | keys' .github/workflows/ci.yml)
           jq -nr --argjson needs "$NEEDS" --argjson jobs "$jobs" '
-            ($jobs - ["all-checks", "deploy"] - ($needs | keys) | .[] | "\(.): missing from the needs of all-checks"),
+            ($jobs - ["presubmit", "deploy"] - ($needs | keys) | .[] | "\(.): missing from the needs of presubmit"),
             ($needs | to_entries[] | select(.value.result != "success") | "\(.key): \(.value.result)")
           ' | tee problems.txt
           test ! -s problems.txt
