@@ -35,6 +35,16 @@ export function computeMastery(events: TutorEvent[], curriculum: Curriculum): Ma
   }
   const sorted = [...events].sort((a, b) => a.at - b.at);
   for (const e of sorted) {
+    if (e.type === "topic_checked") {
+      // One wrong answer isn't forgetting. Ask again soon: the mixed review decides, with its second question.
+      for (const id of e.revisit) {
+        const unit = findUnit(curriculum, id);
+        const m = unit && out.get(unit.id);
+        if (!m || !isSecureOrBetter(m) || m.nextReview === undefined) continue;
+        m.nextReview = Math.min(m.nextReview, e.at + masteryRule(unit).revisitAfterDays * DAY);
+      }
+      continue;
+    }
     if (!("unit" in e)) continue;
     const unit = findUnit(curriculum, e.unit); // also accepts old ids via curriculum.aliases
     const m = unit && out.get(unit.id);

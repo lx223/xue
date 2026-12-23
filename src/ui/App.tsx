@@ -2,11 +2,11 @@ import { Button } from "@ui-sdk/react/button";
 import { Toast, ToastClose, ToastDescription, ToastRegion, ToastTitle } from "@ui-sdk/react/toast";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { configureSharing, reportGrownUps, reportProblem, reportSetup, watchForCrashes } from "../analytics";
-import type { UnitId } from "../core/curriculum/types";
-import type { SessionSummary } from "../core/session/session";
+import type { SessionEnd } from "../core/session/session";
 import { Buddy } from "./Buddy";
 import { Home } from "./Home";
 import { Setup } from "./Setup";
+import type { Activity } from "./session-deps";
 import { lessonsKey, loadProfile, loadServices, type Profile, saveProfile, scopeFor, services } from "./services";
 
 // Downloaded after the home screen is showing, so a phone gets something to look at first.
@@ -52,7 +52,7 @@ function Screens() {
   const [screen, setScreen] = useState<Screen>("home");
 
   const [place, setPlace] = useState<string | null>(null); // open in the chooser: a subject ("EN") or a topic ("EN.WR")
-  const [chosen, setChosen] = useState<UnitId | undefined>(); // the lesson picked there; none = Pip picks
+  const [activity, setActivity] = useState<Activity | undefined>(); // chosen there; none = Pip picks
 
   const [loaded, setLoaded] = useState<string | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
@@ -101,7 +101,7 @@ function Screens() {
       <Home
         name={profile.name}
         onStart={() => {
-          setChosen(undefined);
+          setActivity(undefined);
           setScreen("session");
         }}
         onChoose={() => {
@@ -121,8 +121,8 @@ function Screens() {
         ready={loaded === lessons}
         place={place}
         onPlace={setPlace}
-        onLesson={(unit) => {
-          setChosen(unit);
+        onStart={(a) => {
+          setActivity(a);
           setScreen("session");
         }}
         onTables={() => void importTables().then(() => setScreen("tables"), failed)}
@@ -135,11 +135,13 @@ function Screens() {
   if (screen === "session")
     return (
       <SessionScreen
+        key={activity?.kind} // practising straight after a topic check is a new session
         profile={profile}
-        chosen={chosen}
-        onExit={(summary?: SessionSummary) => {
-          if (!summary) services.log.append({ type: "session_ended", stopped: true }, services.clock.now());
-          setScreen(chosen ? "choose" : "home");
+        activity={activity}
+        onExit={(end?: SessionEnd) => {
+          if (!end) services.log.append({ type: "session_ended", stopped: true }, services.clock.now());
+          if (end?.practiseNext) setActivity({ kind: "practice", unit: end.practiseNext });
+          else setScreen(activity ? "choose" : "home");
         }}
       />
     );
