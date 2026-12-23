@@ -165,6 +165,8 @@ To switch it on for the live site:
 
 **New versions.** Opening Pip online always gives the newest. A Pip that is left open looks for a new release every 15 minutes, and when it comes back to the front. When all of it has downloaded, the home screen and Grown-ups offer **Update**. It never shows during a lesson, and progress is kept.
 
+**Icons.** `public/icon-3d-*.png` are pictures of the 3D Pip. The maskable one keeps Pip inside the middle 80%, because Android cuts it to a circle. To change them, give the files new names: Chrome [only looks at the names](https://developer.chrome.com/blog/improvements-to-web-app-updates). An app already on an iPhone or iPad [keeps its old icon](https://bugs.webkit.org/show_bug.cgi?id=216197) until it is removed and added again.
+
 There is no service worker in `npm run dev`. To try it, run `npm run build` and `npm run preview`.
 
 ## Importing the knowledge-point map
