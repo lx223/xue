@@ -60,6 +60,8 @@ src/core/buddy        scripted lines with slots
 src/core/parent       parent report and weekly note
 src/core/tables       times tables, 1 × 1 to 9 × 9: facts.ts (facts, tricks, hints), memory.ts (how well each fact is known),
                       round.ts (one round, as a generator of steps); screens in src/ui/tables
+src/core/piano        the piano: notes.ts, score.ts (reads a tune written as text), songs.ts, course.ts (lessons), play.ts (marks playing),
+                      listen.ts (which note a microphone hears), progress.ts; screens, sound and sheet music in src/ui/piano
 src/core/pip          decorations.ts (what Pip can wear), wardrobe.ts (how they are earned)
 src/content/packs     content packs, JSON only: packs/<SUBJECT>/<YEAR>/<knowledge-point id>.json (npv2/ = the original six)
 src/visuals           shared SVG views used by scenes AND widgets: blocks (H/T/O), place-value chart (H/T/O),
@@ -202,7 +204,7 @@ A subject is a two-letter code: `MA`, `EN`, `SC` or `CO`. To add one, put its na
 
 ## Choosing what to learn
 
-**Let's learn!** lets Pip pick the lesson. **Choose what to learn** opens the subjects, then a subject's topics. Maths also has times tables. A topic is offered if it has lessons in the child's year (`src/core/planner/topics.ts`, `src/ui/choose`). A topic is a curriculum strand. Give a new strand its child-facing name in `TOPIC_LABELS`.
+**Let's learn!** lets Pip pick the lesson. **Choose what to learn** opens the subjects, then a subject's topics. Maths also has times tables, and the piano has a card of its own. A topic is offered if it has lessons in the child's year (`src/core/planner/topics.ts`, `src/ui/choose`). A topic is a curriculum strand. Give a new strand its child-facing name in `TOPIC_LABELS`.
 
 A chosen lesson (`SessionDeps.chosen`) differs from one Pip picks:
 - There is no quick check first. It is still offered the next time Pip picks.
@@ -229,6 +231,19 @@ A topic's **Topic check** (`src/core/session/topic-check.ts`) opens once four of
 - **To go to 12 × 12,** raise `MAX_FACTOR` in `src/core/tables/facts.ts`, add the new tables to `LEARN_ORDER`, `TRICKS` and `hintText`, and allow 3-digit answers in `src/ui/tables/TableRound.tsx`.
 
 To change the flow, edit `src/core/session/flows.ts`.
+
+## Piano
+
+**Piano**, a card of its own under **Choose what to learn**, teaches a complete beginner of any year. Nine lessons go from finding middle C to tunes for both hands, one new finger or rhythm at a time, with 19 songs. The order follows the usual first piano book.
+
+- **Two ways to play.** The first time, the child chooses:
+  - **Keys on the screen**, for a child with no piano. A phone held upright shows only the keys a song needs, so each is wide enough to tap.
+  - **My own piano or keyboard**. No keys on the screen, only the music (a lesson shows a small picture of where a new key is). Pip hears the piano through a cable or Bluetooth (Web MIDI, which Safari doesn't have, so not on an iPhone or iPad) or the microphone. With neither, the child taps when they have played.
+- **The microphone** is on only while the piano screens are open. `listen.ts` works out the pitch on the device. Nothing is recorded or sent, and `public/privacy.html` promises that. It hears one note at a time, and may take a note for the one an octave away, so only the letter is marked.
+- **Three stars a song:** played with help, read from the notes alone (three quarters right first time), and played in time with Pip (60%). `piano_lesson_done` and `piano_song_played` events hold the progress. They have no `unit`, so they don't affect lesson mastery or the reward.
+- **To add a song,** add it to `src/core/piano/songs.ts` (the text format is explained in `score.ts`) and to a lesson in `course.ts`. The tests check that its bars add up and that it uses only notes and rhythms already taught.
+- **Only use tunes that are out of copyright,** with an arrangement of our own. In the UK that means 70 years after the writer's death. John Thompson (*Easiest Piano Course*, "小汤") died in 1963, so his own pieces and arrangements are protected here until the end of 2033 and can't be copied.
+- **Credits.** Piano sounds: [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) by Alexander Holm, CC BY 3.0 (`public/licenses/salamander-piano.txt`). Music symbols: [Bravura](https://github.com/steinbergmedia/bravura), SIL Open Font License (`public/licenses/bravura-OFL.txt`).
 
 ## Checks and deploys
 
