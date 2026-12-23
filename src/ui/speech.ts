@@ -1,13 +1,14 @@
-// Text-to-speech via the browser (free, offline on iPad/Mac). Swap for pre-generated audio later; same interface.
+// Pip's speech. The grown-up's choice of natural voice (src/ui/voice) once it is ready, otherwise the browser's own voice.
 
 import { reportProblem } from "../analytics";
+import * as natural from "./voice/natural";
 
 let voice: SpeechSynthesisVoice | undefined;
 // ?mute=1 turns speech off (for silent testing / automated checks).
 let muted = typeof location !== "undefined" && new URLSearchParams(location.search).get("mute") === "1";
 
 /**
- * Pip's voice: British if there is one, else any English. Only voices that run on the device: an online voice
+ * The browser's voice: British if there is one, else any English. Only voices that run on the device: an online voice
  * (localService false, such as Chrome's "Google UK English Female") sends the text, child's name included, to a company.
  */
 export function pickVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | undefined {
@@ -54,6 +55,7 @@ export const isMuted = () => muted;
 let stoppedAt = -1; // the generation that was stopped, so a line still waiting for a voice stays unsaid
 export function stopSpeaking() {
   stoppedAt = generation;
+  natural.stopNaturalVoice();
   if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
 }
 
@@ -109,14 +111,36 @@ export function readInTurn(lines: string[], onLine: (i: number) => void, delayMs
   };
 }
 
+/** Use this voice from now on (an id from voice/voices.ts). Nothing is downloaded while speech is off. */
+export function chooseVoice(id: string) {
+  if (!muted) natural.chooseVoice(id);
+}
+
 /** Speak a line; resolves when finished (or after an estimate if TTS is unavailable). */
 export function speak(text: string): Promise<void> {
   generation++;
-  current = speakNow(text);
+  natural.stopNaturalVoice();
+  current = !muted && natural.naturalVoiceReady() ? speakNaturally(text) : speakOnDevice(text);
   return current;
 }
 
-async function speakNow(text: string): Promise<void> {
+async function speakNaturally(text: string): Promise<void> {
+  const mine = generation;
+  const outOfDate = () => generation !== mine || stoppedAt === mine;
+  if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel(); // an earlier line, from before the voice was ready
+  if ((await natural.sayNaturally(text, outOfDate)) || outOfDate()) return;
+  return speakOnDevice(text);
+}
+
+/** Say a line in the browser's own voice, for a grown-up choosing between voices. */
+export function speakInDeviceVoice(text: string): Promise<void> {
+  generation++;
+  natural.stopNaturalVoice();
+  current = speakOnDevice(text);
+  return current;
+}
+
+async function speakOnDevice(text: string): Promise<void> {
   const mine = generation;
   const estimate = Math.min(9000, 600 + text.split(/\s+/).length * 330);
   const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));

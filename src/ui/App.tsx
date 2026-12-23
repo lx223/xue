@@ -7,6 +7,8 @@ import { wardrobe } from "../core/pip/wardrobe";
 import { Buddy } from "./Buddy";
 import { Home } from "./Home";
 import { Setup } from "./Setup";
+import { chooseVoice } from "./speech";
+import { DEFAULT_VOICE } from "./voice/voices";
 import { Welcome } from "./Welcome";
 import { canDressUp, loadStage } from "./pip-look";
 import type { Activity } from "./session-deps";
@@ -18,15 +20,17 @@ const importParent = () => import("./ParentPage");
 const importChoose = () => import("./choose/ChooseScreen");
 const importDress = () => import("./dress/DressScreen");
 const importTables = () => import("./tables/TablesScreen");
+const importPiano = () => import("./piano/PianoScreen");
 const SessionScreen = lazy(() => importSession().then((m) => ({ default: m.SessionScreen })));
 const ParentPage = lazy(() => importParent().then((m) => ({ default: m.ParentPage })));
 const ChooseScreen = lazy(() => importChoose().then((m) => ({ default: m.ChooseScreen })));
 const DressScreen = lazy(() => importDress().then((m) => ({ default: m.DressScreen })));
 const TablesScreen = lazy(() => importTables().then((m) => ({ default: m.TablesScreen })));
+const PianoScreen = lazy(() => importPiano().then((m) => ({ default: m.PianoScreen })));
 
 const shareAs = (p: Profile | null) => configureSharing(p && { sharing: p.sharing, year: scopeFor(p).year });
 
-type Screen = "home" | "choose" | "session" | "tables" | "dress" | "parent";
+type Screen = "home" | "choose" | "session" | "tables" | "piano" | "dress" | "parent";
 
 const choicesNow = () => wardrobe(services.log.all()).choices;
 
@@ -93,6 +97,12 @@ function Screens() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lessons]);
 
+  // Pip's voice is a big download, so it waits until the lessons are in.
+  const voice = profile && loaded ? (profile.voice ?? DEFAULT_VOICE) : null;
+  useEffect(() => {
+    if (voice) chooseVoice(voice);
+  }, [voice]);
+
   const startSession = (chosen?: Activity) => {
     choicesBefore.current = choicesNow();
     importDress().catch(() => {}); // ready for the end of the session; if it fails, endSession copes
@@ -155,9 +165,11 @@ function Screens() {
         onPlace={setPlace}
         onStart={startSession}
         onTables={() => void importTables().then(() => setScreen("tables"), failed)}
+        onPiano={() => void importPiano().then(() => setScreen("piano"), failed)}
         onExit={() => setScreen("home")}
       />
     );
+  if (screen === "piano") return <PianoScreen profile={profile} onExit={() => setScreen("choose")} />;
   if (screen === "tables") return <TablesScreen profile={profile} onDress={() => dressUp(true, "tables")} onExit={() => setScreen("choose")} />; // needs no lessons
   if (screen === "dress") return <DressScreen earned={dressing.earned} onExit={() => setScreen(dressing.back)} />;
   if (loaded !== lessons) return <Loading />;
