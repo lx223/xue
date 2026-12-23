@@ -2,6 +2,8 @@ import { Button } from "@ui-sdk/react/button";
 import { useEffect, useRef, useState } from "react";
 import { wardrobe } from "../core/pip/wardrobe";
 import { Buddy } from "./Buddy";
+import { HomeInstall } from "./install/Install";
+import { useUpdate } from "../offline";
 import { useStage } from "./pip-look";
 import { type Profile, services } from "./services";
 import { BuddySays } from "./SpeechBubble";
@@ -17,6 +19,7 @@ interface HomeProps {
 }
 
 export function Home({ profile, onStart, onChoose, onDress, onGrownUps }: HomeProps) {
+  const update = useUpdate();
   const [gifts] = useState(() => wardrobe(services.log.all()).choices);
   const flat = useStage() === null; // this browser can't show decorations, so don't offer them
   const { name } = profile;
@@ -24,6 +27,11 @@ export function Home({ profile, onStart, onChoose, onDress, onGrownUps }: HomePr
   const timeUp = left === 0;
   return (
     <div className="home">
+      {update && (
+        <Button className="btn-update" onClick={update}>
+          ✨ There's a new Pip! <strong>Update</strong>
+        </Button>
+      )}
       {timeUp ? (
         <>
           <h1>All done for today!</h1>
@@ -59,6 +67,7 @@ export function Home({ profile, onStart, onChoose, onDress, onGrownUps }: HomePr
           )}
         </Button>
       </div>
+      <HomeInstall childName={name} />
       <HoldButton label="Grown-ups" onDone={onGrownUps} />
     </div>
   );

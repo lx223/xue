@@ -22,6 +22,7 @@ export default defineConfig({
     screenshot: "only-on-failure",
     locale: "en-GB",
     timezoneId: "Europe/London",
+    serviceWorkers: "block", // each test starts afresh, without a download in the background; e2e/offline.spec.ts allows them
   },
   // Chrome, Safari (WebKit) and Firefox, plus the phones and tablets children use.
   projects: [

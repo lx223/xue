@@ -20,6 +20,7 @@ import { SUBJECTS, YEARS } from "../core/curriculum/ids";
 import { SharingSwitch } from "./Sharing";
 import { Buddy } from "./Buddy";
 import { DEFAULT_YEAR } from "../core/planner/scope";
+import { InstallCard, PasteCard } from "./install/Install";
 import { NameSound, PacePicker, VoicePicker } from "./voice/VoicePicker";
 import { DEFAULT_VOICE, type Pace } from "./voice/voices";
 
@@ -190,6 +191,8 @@ export function Setup({ onDone }: { onDone: (p: Profile) => void }) {
           <p className="gu-lead">Now for a grown-up. Takes a minute. Then hand the device to your child.</p>
         </div>
       </div>
+      <InstallCard />
+      <PasteCard />
       <div className="gu-card">
         <ProfileForm onSave={onDone} askSharing={CAN_SHARE} />
       </div>

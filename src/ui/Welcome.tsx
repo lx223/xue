@@ -5,6 +5,7 @@ import type { Look } from "../core/pip/decorations";
 import type { PipView } from "../pip3d/stage";
 import { Buddy } from "./Buddy";
 import { BodyButtons, ColourButtons, Spinner } from "./dress/parts";
+import { PasteCard } from "./install/Install";
 import { setLook, useLook, useStage } from "./pip-look";
 import { Bubble, useSpoken } from "./SpeechBubble";
 
@@ -23,6 +24,7 @@ export function Welcome({ onDone }: { onDone: () => void }) {
 
   return (
     <div className="dr-page wl-page">
+      <PasteCard small />
       <h1>Choose your Pip</h1>
       <div className="dr-columns">
         <div className="dr-pip">

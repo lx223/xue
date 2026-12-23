@@ -2,11 +2,12 @@
 import { existsSync } from "node:fs";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { offline } from "./src/offline/plugin.ts";
 
 export default defineConfig(({ mode }) => ({
   // Relative URLs, so the build works at any address: github.io/xue/, a custom domain or a local preview.
   base: "./",
-  plugins: [react()],
+  plugins: [react(), offline()],
   // __APP_VERSION__ says which release a problem was reported from (src/analytics). GitHub Actions sets the commit.
   define: {
     __APP_VERSION__: JSON.stringify(process.env.GITHUB_SHA?.slice(0, 7) ?? "local"),
