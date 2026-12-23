@@ -1,0 +1,397 @@
+{
+  "unit": "MA.Y6.EXT.6.k3",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y6 maths guidance (OGL): logic and problem-solving strategies: ordering from clues and Venn-diagram problems; Roman numerals review (extension)",
+    "KP description MA.Y6.EXT.6.k3"
+  ],
+  "meta": {
+    "title": "Letters that count"
+  },
+  "intro": "Today: read Roman numerals, even in years.",
+  "win": "You can read any Roman numeral, {name}!",
+  "parentTip": "write the year you were born in Roman numerals.",
+  "episode": {
+    "id": "ext6-k3-main",
+    "title": "Seven letters",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "1",
+                "5",
+                "10",
+                "50",
+                "100",
+                "500",
+                "1000"
+              ]
+            ],
+            "header": [
+              "I",
+              "V",
+              "X",
+              "L",
+              "C",
+              "D",
+              "M"
+            ]
+          }
+        },
+        "say": "An old stone at {setting} says MCMXLVI. Those are Roman numerals. Each letter is worth a number.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "LXVII = 50 + 10 + 5 + 1 + 1 = 67"
+          }
+        },
+        "say": "When the letters go from big to small, add them up.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "4",
+                "9",
+                "40",
+                "90",
+                "400",
+                "900"
+              ]
+            ],
+            "header": [
+              "IV",
+              "IX",
+              "XL",
+              "XC",
+              "CD",
+              "CM"
+            ]
+          }
+        },
+        "say": "When a smaller letter comes first, take it away. So CM is 1000 − 100 = 900.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "M CM XL VI"
+          }
+        },
+        "say": "M is 1000 and CM is 1100... so it's 2166! What year is it really?",
+        "seconds": 7,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "M CM XL VI"
+            }
+          },
+          "answer": 1946,
+          "diagnose": [
+            {
+              "response": 2166,
+              "key": "roman_order_ignored"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 1000 + 900 + 40 + 6 = 1946.",
+            "roman_order_ignored": "CM is 900 and XL is 40, because the small letter comes first. 1946.",
+            "other": "Split it up: M is 1000, CM is 900, XL is 40 and VI is 6. That's 1946."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "MMXXIV"
+          }
+        },
+        "say": "Your turn. Which year is this?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "MMXXIV"
+            }
+          },
+          "answer": 2024,
+          "diagnose": [
+            {
+              "response": 2026,
+              "key": "roman_order_ignored"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 2000 + 20 + 4 = 2024.",
+            "roman_order_ignored": "IV is 4, because the I comes first. So 2024.",
+            "other": "MM is 2000, XX is 20 and IV is 4. That's 2024."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "ext6-k3-reteach",
+    "title": "Cut it into places",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "M",
+                "CM",
+                "XL",
+                "VI"
+              ],
+              [
+                "1000",
+                "900",
+                "40",
+                "6"
+              ]
+            ],
+            "header": [
+              "Thousands",
+              "Hundreds",
+              "Tens",
+              "Ones"
+            ]
+          }
+        },
+        "say": "Cut the numeral into thousands, hundreds, tens and ones. Then read each part.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "I",
+                "II",
+                "III",
+                "IV",
+                "V"
+              ]
+            ],
+            "header": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ]
+          }
+        },
+        "say": "Tens and hundreds follow the same pattern: X, XX, XXX, XL, L.",
+        "seconds": 6
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              11,
+              2030
+            ]
+          },
+          "M": "at(['', 'M', 'MM'], floor(n / 1000))",
+          "R": "M + at(['', 'C', 'CC', 'CCC', 'CD', 'D', 'DC', 'DCC', 'DCCC', 'CM'], digit(n, 2)) + at(['', 'X', 'XX', 'XXX', 'XL', 'L', 'LX', 'LXX', 'LXXX', 'XC'], digit(n, 1)) + at(['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'], digit(n, 0))"
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                11,
+                99
+              ]
+            }
+          },
+          "2": {
+            "n": {
+              "int": [
+                101,
+                899
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "choose": [
+                1914,
+                1945,
+                1949,
+                1954,
+                1966,
+                1969,
+                1984,
+                1990,
+                1994,
+                1999,
+                2004,
+                2009,
+                2014,
+                2019,
+                2024,
+                1840,
+                1492,
+                1649,
+                1940
+              ]
+            }
+          }
+        },
+        "where": [
+          "len(filter([floor(n / 1000), digit(n, 2), digit(n, 1), digit(n, 0)], it > 0)) >= 2",
+          "len(R) <= 9"
+        ],
+        "rep": "symbols",
+        "prompt": "What number is {R}?",
+        "say": "What number do these Roman numerals make?",
+        "widget": {
+          "type": "number-entry"
+        },
+        "answer": "n",
+        "answerText": "{((answer) >= 1000000 ? str(floor((answer) / 1000000)) + ',' + slice(str(1000 + floor((answer) / 1000) % 1000), 1) + ',' + slice(str(1000 + (answer) % 1000), 1) : ((answer) >= 10000 ? str(floor((answer) / 1000)) + ',' + slice(str(1000 + (answer) % 1000), 1) : str((answer))))}",
+        "explain": "{R} is {join(filter([floor(n / 1000) * 1000, digit(n, 2) * 100, digit(n, 1) * 10, digit(n, 0)], it > 0), ' + ')} = {n}.",
+        "misconceptions": [
+          {
+            "id": "roman_order_ignored",
+            "when": "response == (n + (digit(n, 0) == 4 || digit(n, 0) == 9 ? 2 : 0) + (digit(n, 1) == 4 || digit(n, 1) == 9 ? 20 : 0) + (digit(n, 2) == 4 || digit(n, 2) == 9 ? 200 : 0)) && (abs(num(n + (digit(n, 0) == 4 || digit(n, 0) == 9 ? 2 : 0) + (digit(n, 1) == 4 || digit(n, 1) == 9 ? 20 : 0) + (digit(n, 2) == 4 || digit(n, 2) == 9 ? 200 : 0)) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(n + (digit(n, 0) == 4 || digit(n, 0) == 9 ? 2 : 0) + (digit(n, 1) == 4 || digit(n, 1) == 9 ? 20 : 0) + (digit(n, 2) == 4 || digit(n, 2) == 9 ? 200 : 0)) - num(answer)) != 1) ? answer : (n + (digit(n, 0) == 4 || digit(n, 0) == 9 ? 2 : 0) + (digit(n, 1) == 4 || digit(n, 1) == 9 ? 20 : 0) + (digit(n, 2) == 4 || digit(n, 2) == 9 ? 200 : 0))"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "band": 1,
+      "params": {
+        "vars": {
+          "NL": "[4, 6, 9, 11, 40, 60, 90, 110, 400, 600, 900, 1100]",
+          "RL": "['IV', 'VI', 'IX', 'XI', 'XL', 'LX', 'XC', 'CX', 'CD', 'DC', 'CM', 'MC']",
+          "r": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "w": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "S": "at([[at(NL, 4 * r + 1), at(NL, 4 * r), at(NL, 4 * r + 2)], [at(NL, 4 * r + 2), at(NL, 4 * r + 3), at(NL, 4 * r)], [at(NL, 4 * r + 3), at(NL, 4 * r + 1), at(NL, 4 * r + 2)]], w)"
+        },
+        "rep": "symbols",
+        "prompt": "Match each number to its Roman numerals.",
+        "widget": {
+          "type": "match-pairs",
+          "left": "{map(S, '' + it)}",
+          "right": "{map(sorted(S), at(RL, indexOf(NL, it)))}"
+        },
+        "answer": "map(S, ['' + it, at(RL, indexOf(NL, it))])",
+        "answerText": "{at(S, 0)} is {at(RL, indexOf(NL, at(S, 0)))}",
+        "explain": "A smaller letter in front means take away. A smaller letter after means add."
+      }
+    },
+    {
+      "generator": "template",
+      "band": 3,
+      "params": {
+        "vars": {
+          "n": {
+            "choose": [
+              1840,
+              1849,
+              1854,
+              1890,
+              1894,
+              1904,
+              1909,
+              1914,
+              1924,
+              1929,
+              1934,
+              1940
+            ]
+          },
+          "d": {
+            "int": [
+              6,
+              75
+            ]
+          },
+          "M": "at(['', 'M', 'MM'], floor(n / 1000))",
+          "R": "M + at(['', 'C', 'CC', 'CCC', 'CD', 'D', 'DC', 'DCC', 'DCCC', 'CM'], digit(n, 2)) + at(['', 'X', 'XX', 'XXX', 'XL', 'L', 'LX', 'LXX', 'LXXX', 'XC'], digit(n, 1)) + at(['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'], digit(n, 0))"
+        },
+        "rep": "text-passage",
+        "prompt": "A clock tower was built in {R}. A bridge was built {d} years later. In which year was the bridge built?",
+        "say": "A clock tower has its year in Roman numerals. A bridge was built {d} years later. In which year was the bridge built?",
+        "widget": {
+          "type": "number-entry"
+        },
+        "answer": "n + d",
+        "answerText": "{((answer) >= 1000000 ? str(floor((answer) / 1000000)) + ',' + slice(str(1000 + floor((answer) / 1000) % 1000), 1) + ',' + slice(str(1000 + (answer) % 1000), 1) : ((answer) >= 10000 ? str(floor((answer) / 1000)) + ',' + slice(str(1000 + (answer) % 1000), 1) : str((answer))))}",
+        "explain": "{R} is {n}. {n} + {d} = {n + d}.",
+        "misconceptions": [
+          {
+            "id": "roman_order_ignored",
+            "when": "response == (n + (digit(n, 0) == 4 || digit(n, 0) == 9 ? 2 : 0) + (digit(n, 1) == 4 || digit(n, 1) == 9 ? 20 : 0) + (digit(n, 2) == 4 || digit(n, 2) == 9 ? 200 : 0) + d) && (abs(num(n + (digit(n, 0) == 4 || digit(n, 0) == 9 ? 2 : 0) + (digit(n, 1) == 4 || digit(n, 1) == 9 ? 20 : 0) + (digit(n, 2) == 4 || digit(n, 2) == 9 ? 200 : 0) + d) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(n + (digit(n, 0) == 4 || digit(n, 0) == 9 ? 2 : 0) + (digit(n, 1) == 4 || digit(n, 1) == 9 ? 20 : 0) + (digit(n, 2) == 4 || digit(n, 2) == 9 ? 200 : 0) + d) - num(answer)) != 1) ? answer : (n + (digit(n, 0) == 4 || digit(n, 0) == 9 ? 2 : 0) + (digit(n, 1) == 4 || digit(n, 1) == 9 ? 20 : 0) + (digit(n, 2) == 4 || digit(n, 2) == 9 ? 200 : 0) + d)"
+          },
+          {
+            "id": "first_step_only",
+            "when": "response == (n) && (abs(num(n) - num(answer)) != 1) && response != answer",
+            "example": "((n) == (n + (digit(n, 0) == 4 || digit(n, 0) == 9 ? 2 : 0) + (digit(n, 1) == 4 || digit(n, 1) == 9 ? 20 : 0) + (digit(n, 2) == 4 || digit(n, 2) == 9 ? 200 : 0) + d) && (abs(num(n + (digit(n, 0) == 4 || digit(n, 0) == 9 ? 2 : 0) + (digit(n, 1) == 4 || digit(n, 1) == 9 ? 20 : 0) + (digit(n, 2) == 4 || digit(n, 2) == 9 ? 200 : 0) + d) - num(answer)) != 1)) || !(abs(num(n) - num(answer)) != 1) ? answer : (n)"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "roman_order_ignored",
+      "description": "Ignores which side of the V or X an I is on, so treats IV and VI (or IX and XI) as the same (reads IV as 6, or picks XI for 9)",
+      "reaction": "A smaller letter in front means take away. It is {answer}.",
+      "hint": "Is there a smaller letter in front of a bigger one?"
+    },
+    {
+      "id": "first_step_only",
+      "description": "Finds the first missing angle and stops",
+      "reaction": "That's a step on the way. The answer is {answer}.",
+      "hint": "What does the question ask for next?"
+    }
+  ]
+}

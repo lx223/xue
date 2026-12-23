@@ -1055,3 +1055,128 @@ Added by the Y6 coordinator (wave B) from authors' proposals; each checked again
 | `whole_box_given` | Gives how many the full box holds instead of how many more are needed | MA.Y6.M.7.k1 |
 | `divided_by_one` | Divides the volume by just one of the two edges it knows | MA.Y6.M.7.k3 |
 | `one_way_only` | Counts how many fit along one edge but not the other | MA.Y6.M.7.k3 |
+| `smaller_angle_given` | Gives the smaller angle when the reflex one is asked for | MA.Y6.GS.1.k1 |
+| `line_not_turn` | Uses 180° where 360° is needed, or the other way round | MA.Y6.GS.1.k1 |
+| `hundred_slip` | Makes a slip of 100 when taking away from 360 | MA.Y6.GS.1.k2 |
+| `looks_right_shape` | Matches one of the clues but not all of them | MA.Y6.GS.1.k3 |
+| `base_only` | Counts only the parts on one end or the base | MA.Y6.GS.2.k2 |
+| `prism_for_pyramid` | Uses the prism rule for a pyramid, or the pyramid rule for a prism | MA.Y6.GS.2.k2 |
+| `edges_given_back` | Gives the number of edges back | MA.Y6.GS.2.k2 |
+| `neighbour_is_opposite` | Picks a face that ends up next to it, not opposite | MA.Y6.GS.2.k3 |
+| `towers_as_columns` | Counts every tower instead of what shows from the front | MA.Y6.GS.2.k4 |
+| `view_mirrored` | Picks the view the wrong way round, as in a mirror | MA.Y6.GS.2.k4 |
+| `front_row_only` | Draws only the front row and forgets taller towers behind | MA.Y6.GS.2.k4 |
+| `front_for_side` | Gives the front view for the side view | MA.Y6.GS.2.k4 |
+| `heights_added` | Adds the towers that stand one behind the other | MA.Y6.GS.2.k4 |
+| `small_angle_names_it` | Names a triangle acute because two of its angles are acute | MA.Y6.GS.3.k1 |
+| `triangle_names_mixed` | Mixes up equilateral, isosceles and scalene | MA.Y6.GS.3.k1 |
+| `total_360` | Uses 360° for the angles in a triangle | MA.Y6.GS.3.k2 |
+| `quads_mixed` | Mixes up four-sided shapes that look alike | MA.Y6.GS.3.k3 |
+| `total_180` | Uses 180° for a four-sided shape | MA.Y6.GS.3.k4 |
+| `opposite_for_next` | Mixes up the angle opposite and the angle next to it in a parallelogram | MA.Y6.GS.3.k4 |
+| `sides_as_triangles` | Uses one triangle for each side instead of two fewer | MA.Y6.GS.3.k5 |
+| `one_too_few` | Takes away 1 from the number of sides instead of 2 | MA.Y6.GS.3.k5 |
+| `stopped_at_sum` | Finds the total of the angles but doesn't share it | MA.Y6.GS.3.k5 |
+| `turn_shared` | Shares 360° between the angles, whatever the shape | MA.Y6.GS.3.k5 |
+| `tilt_hides_right_angle` | Misses a right angle because the lines are tilted | MA.Y6.GS.3.k7 |
+| `copied_relation` | Thinks two lines perpendicular to the same line are perpendicular to each other | MA.Y6.GS.3.k7 |
+| `first_word_only` | Uses only the first fact | MA.Y6.GS.3.k7 |
+| `radius_diameter_same` | Mixes up the radius and the diameter | MA.Y6.GS.4.k1 |
+| `one_tin_only` | Finds the width of one circle and stops | MA.Y6.GS.4.k1 |
+| `other_side_named` | Names the angle on the other side of the lines, not the one marked | MA.Y6.GS.5.k1 |
+| `near_border_rounded` | Treats an angle close to 90° or 180° as exactly that | MA.Y6.GS.5.k1 |
+| `opposite_used` | Thinks every angle at a crossing is equal | MA.Y6.GS.5.k2 |
+| `wrong_total` | Uses 360° where the angles make a straight line, or 180° for a full turn | MA.Y6.GS.5.k2 |
+| `added_not_subtracted` | Adds the known part to the whole | MA.Y6.GS.5.k3 |
+| `bigger_part_given` | Gives the bigger part for the smaller one | MA.Y6.GS.5.k3 |
+| `right_angle_ignored` | Misses the square mark that shows a right angle | MA.Y6.GS.5.k4 |
+| `line_for_corner` | Uses 180° when the angles make a right angle | MA.Y6.GS.5.k5 |
+| `exchange_forgotten` | Takes the tens from 100 instead of 90 | MA.Y6.GS.5.k5 |
+| `difference_from_total` | Takes the difference from the total and stops | MA.Y6.GS.5.k5 |
+| `outside_as_inside` | Uses the angle outside the triangle as if it were inside | MA.Y6.GS.5.k6 |
+| `first_step_only` | Finds the first missing angle and stops | MA.Y6.GS.5.k6 |
+| `adjacent_used` | Gives the angle next to it for the one straight across | MA.Y6.GS.5.k2 |
+| `quadrants_mixed` | Numbers the quadrants in the wrong order | MA.Y6.GP.1.k1 |
+| `axis_in_a_quadrant` | Puts a point on an axis into a quadrant | MA.Y6.GP.1.k1 |
+| `squares_not_scale` | Counts squares and doesn't read the scale | MA.Y6.GP.1.k2 |
+| `coordinate_for_distance` | Gives a coordinate for the distance between two points | MA.Y6.GP.1.k2 |
+| `minus_dropped` | Leaves out the minus sign for left or down | MA.Y6.GP.1.k3 |
+| `signs_swapped` | Puts the minus sign on the wrong number | MA.Y6.GP.1.k4 |
+| `lost_the_minus` | Ignores the minus signs when comparing numbers | MA.Y6.GP.1.k4 |
+| `wrong_mirror_axis` | Reflects in the other axis | MA.Y6.GP.2.k1 |
+| `both_signs_changed` | Changes the sign of both numbers for one reflection | MA.Y6.GP.2.k3 |
+| `order_changed` | Does the moves in the wrong order | MA.Y6.GP.2.k4 |
+| `opposite_moves_added` | Adds a move right and a move left together | MA.Y6.GP.2.k4 |
+| `percent_as_number` | Reads a percentage as the number of people | MA.Y6.S.1.k1 |
+| `part_of_part` | Finds a part of the number given, when that number is already the part | MA.Y6.S.1.k1 |
+| `shared_by_groups` | Shares 360° equally between the groups, not the people | MA.Y6.S.1.k2 |
+| `angle_as_number` | Reads the angle of a slice as the number of people | MA.Y6.S.1.k2 |
+| `votes_as_degrees` | Uses the number of votes as the angle | MA.Y6.S.1.k2 |
+| `change_for_value` | Gives how much it changed when asked for the value | MA.Y6.S.1.k3 |
+| `highest_not_steepest` | Chooses the highest part of a line instead of the steepest | MA.Y6.S.1.k3 |
+| `steep_flat_mixed` | Mixes up what a steep part and a flat part of a line mean | MA.Y6.S.1.k3 |
+| `one_crossing_only` | Reads one time from the graph instead of the time between two | MA.Y6.S.1.k3 |
+| `scale_too_small` | Chooses a scale step that needs far too many lines | MA.Y6.S.1.k4 |
+| `scale_too_big` | Chooses a scale step so big that the graph is squashed | MA.Y6.S.1.k4 |
+| `previous_value_given` | Gives the value before, not the one asked for | MA.Y6.S.1.k4 |
+| `total_not_halved` | Adds the two values but does not halve | MA.Y6.S.1.k4 |
+| `total_not_shared` | Adds the values and stops | MA.Y6.S.2.k1 |
+| `middle_value_for_mean` | Gives the middle value of the list as the mean | MA.Y6.S.2.k1 |
+| `wrong_count` | Divides by the wrong number of values | MA.Y6.S.2.k1 |
+| `multiplied_for_mean` | Multiplies the total by how many there are | MA.Y6.S.2.k1 |
+| `subtracted_for_mean` | Takes how many from the total instead of sharing | MA.Y6.S.2.k1 |
+| `ignored_frequency` | Finds the mean of the labels and ignores how many times each one happened | MA.Y6.S.2.k2 |
+| `mean_as_missing` | Gives the mean as the missing number | MA.Y6.S.2.k3 |
+| `sum_of_known` | Gives the total of the known numbers | MA.Y6.S.2.k3 |
+| `mean_of_mean` | Finds the mean of the old mean and the new number | MA.Y6.S.2.k3 |
+| `divided_for_total` | Divides the mean when asked for the total | MA.Y6.S.2.k3 |
+| `one_series_only` | Reads one colour and forgets the other bars | MA.Y6.EXT.1.k2 |
+| `wrong_colour_bar` | Reads the bar of the other colour | MA.Y6.EXT.1.k2 |
+| `dots_for_total` | Counts the dots when asked for the total of the values | MA.Y6.EXT.1.k3 |
+| `labels_added` | Adds the numbers along the bottom | MA.Y6.EXT.1.k3 |
+| `rows_counted` | Counts the rows of a frequency table instead of adding the frequencies | MA.Y6.EXT.1.k4 |
+| `group_edge_missed` | Puts numbers at the edge of a group in the wrong place | MA.Y6.EXT.1.k4 |
+| `one_row_too_many` | Includes the edge row when the question says fewer than | MA.Y6.EXT.1.k4 |
+| `two_results_even_chance` | Thinks two possible results are always equally likely | MA.Y6.EXT.2.k1 |
+| `result_not_scaled` | Repeats the first result without scaling it up | MA.Y6.EXT.2.k2 |
+| `scale_only` | Gives how many times bigger the new number is | MA.Y6.EXT.2.k2 |
+| `added_not_scaled` | Adds the extra tries instead of scaling | MA.Y6.EXT.2.k2 |
+| `result_as_contents` | Gives the number of picks for the number in the bag | MA.Y6.EXT.2.k2 |
+| `frequency_for_mode` | Gives how many times the mode happens, not the mode itself | MA.Y6.EXT.3.k1 |
+| `biggest_for_range` | Gives the biggest number as the range | MA.Y6.EXT.3.k1 |
+| `range_as_number` | Gives the range as one of the numbers | MA.Y6.EXT.3.k1 |
+| `range_from_biggest` | Adds the range to the biggest known number | MA.Y6.EXT.3.k1 |
+| `any_number_question` | Thinks every question with a number answer is statistical, or misses that answers will vary | MA.Y6.EXT.3.k2 |
+| `biased_sample` | Picks a sample that leaves out whole groups | MA.Y6.EXT.3.k2 |
+| `big_means_fair` | Thinks a big sample is always a fair one | MA.Y6.EXT.3.k2 |
+| `order_for_angle` | Gives the order when asked for the angle | MA.Y6.EXT.4.k2 |
+| `inside_angle_for_turn` | Gives the angle inside the shape for the angle of turn | MA.Y6.EXT.4.k2 |
+| `angle_for_order` | Gives the angle when asked for the order | MA.Y6.EXT.4.k2 |
+| `fold_and_turn_mixed` | Mixes up lines of symmetry and rotational symmetry | MA.Y6.EXT.4.k2 |
+| `added_for_difference` | Adds when the question says take away | MA.Y6.EXT.5.k1 |
+| `wrong_way_put_right` | Rounds the number, then puts it right in the wrong direction | MA.Y6.EXT.5.k1 |
+| `near_whole_used` | Uses the rounded number and forgets to put it right | MA.Y6.EXT.5.k1 |
+| `cost_not_change` | Gives the cost when asked for the change | MA.Y6.EXT.5.k2 |
+| `one_item_only` | Uses only one of the two amounts | MA.Y6.EXT.5.k2 |
+| `part_left_out` | Leaves out one part of the story | MA.Y6.EXT.5.k2 |
+| `wrong_number_used` | Uses a number from the wrong part of the story | MA.Y6.EXT.5.k2 |
+| `same_way_change` | Changes both numbers the same way to keep a total | MA.Y6.EXT.5.k3 |
+| `total_in_gap` | Writes the total in the gap | MA.Y6.EXT.5.k3 |
+| `over_under_ignored` | Looks at only one of the two numbers | MA.Y6.EXT.5.k3 |
+| `near_means_equal` | Thinks a sum near a whole number is equal to it | MA.Y6.EXT.5.k3 |
+| `clues_not_linked` | Doesn't join two clues to make a new fact | MA.Y6.EXT.6.k1 |
+| `order_turned_round` | Puts the order back to front | MA.Y6.EXT.6.k1 |
+| `behind_in_front_mixed` | Mixes up in front of and behind | MA.Y6.EXT.6.k1 |
+| `clue_numbers_ordered` | Puts the last thing named at the wrong end without checking its size | MA.Y6.EXT.6.k1 |
+| `overlap_left_out` | Leaves out the people in the overlap | MA.Y6.EXT.6.k2 |
+| `overlap_included` | Includes the overlap when the question says just one | MA.Y6.EXT.6.k2 |
+| `outside_forgotten` | Leaves out the people outside both circles | MA.Y6.EXT.6.k2 |
+| `counted_twice` | Counts the people in the overlap twice | MA.Y6.EXT.6.k2 |
+| `total_for_overlap` | Adds the two groups instead of finding the overlap | MA.Y6.EXT.6.k2 |
+| `difference_for_overlap` | Takes one group from the other to find the overlap | MA.Y6.EXT.6.k2 |
+| `credit_is_free` | Thinks paying by credit card or in parts costs nothing extra | MA.Y6.EXT.7.k1 |
+| `payment_not_accepted` | Picks a way to pay that won't work there | MA.Y6.EXT.7.k1 |
+| `credit_debit_mixed` | Mixes up a debit card and a credit card | MA.Y6.EXT.7.k1 |
+| `total_not_extra` | Gives the total paid, not the extra | MA.Y6.EXT.7.k1 |
+| `last_line_as_balance` | Reads the last amount as the balance | MA.Y6.EXT.7.k2 |
+| `started_again_each_line` | Starts again from the first amount on every line | MA.Y6.EXT.7.k2 |
