@@ -1,4 +1,4 @@
-# Pip — a maths buddy (prototype)
+# Pip — a learning buddy (prototype)
 
 A web app a 6–7 year old opens on their own. Pip, the buddy, finds something they haven't learnt yet, teaches it in a short animated episode with "your turn" moments, practises it, checks it, and re-checks it days later to prove it stuck.
 
