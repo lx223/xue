@@ -2,7 +2,7 @@
 import type { Midi } from "../../core/piano/notes";
 import type { Score } from "../../core/piano/score";
 import type { BackingNote } from "../../core/piano/songs";
-import { isMuted } from "../speech";
+import { isMuted, onMuteChange } from "../speech";
 
 /** Recordings of eleven keys (public/licenses/salamander-piano.txt). The keys between them play the nearest one, faster or slower. */
 const FILES = import.meta.glob<string>("./sounds/*.mp3", { eager: true, query: "?url", import: "default" });
@@ -36,6 +36,7 @@ function context(): AudioContext {
   out.gain.value = isMuted() ? 0 : 0.9;
   return ctx;
 }
+onMuteChange(() => void (ctx && context())); // a tune that is playing goes quiet, and comes back in time
 
 /** Call from a tap: browsers keep sound off until the page has been touched, and phones switch it off again in the background. */
 export function wakeSound() {
