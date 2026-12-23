@@ -37,7 +37,7 @@ export const test = base.extend<{ page: Page }>({
   page: async ({ page }, runTest) => {
     const problems: string[] = [];
     page.on("pageerror", (e) => problems.push(`page error: ${e.message}`));
-    page.on("console", (m) => m.type() === "error" && problems.push(`console error: ${m.text()}`));
+    page.on("console", (m) => m.type() === "error" && problems.push(`console error: ${m.text()} ${m.location().url}`));
     page.on("response", (r) => r.status() >= 400 && problems.push(`${r.status()} ${r.url()}`));
     requests.set(page, []);
     await page.route("**/posthog/**", (route) => {

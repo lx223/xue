@@ -1,6 +1,8 @@
 import { Button } from "@ui-sdk/react/button";
 import { useEffect, useRef, useState } from "react";
 import { Buddy } from "./Buddy";
+import { HomeInstall } from "./install/Install";
+import { useUpdate } from "../offline";
 
 interface HomeProps {
   name: string;
@@ -10,8 +12,14 @@ interface HomeProps {
 }
 
 export function Home({ name, onStart, onChoose, onGrownUps }: HomeProps) {
+  const update = useUpdate();
   return (
     <div className="home">
+      {update && (
+        <Button className="btn-update" onClick={update}>
+          ✨ There's a new Pip! <strong>Update</strong>
+        </Button>
+      )}
       <div className="home-buddy">
         <Buddy mood="wave" size={260} />
       </div>
@@ -22,6 +30,7 @@ export function Home({ name, onStart, onChoose, onGrownUps }: HomeProps) {
       <Button className="btn btn-choice" onClick={onChoose}>
         Choose what to learn
       </Button>
+      <HomeInstall childName={name} />
       <HoldButton label="Grown-ups" onDone={onGrownUps} />
     </div>
   );

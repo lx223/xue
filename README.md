@@ -66,6 +66,7 @@ src/scenes            registry.ts + library/*.tsx: each scene = component + para
                       ScenePlayer.tsx (plays a scene, or shows it stopped at one frame)
 src/widgets           registry.ts + kinds/<interaction>.tsx: one widget per SPEC interaction type, Placeholder fallback
 src/analytics         what may be shared with us, and the switch for it (see "Analytics")
+src/offline           keeps Pip on the device and offers new versions (see "Installing, offline and updates")
 src/ui                screens: home, choose (topics and lessons), session, episode player, grown-ups, setup
 ```
 
@@ -104,6 +105,21 @@ To switch it on for the live site:
 1. Create a PostHog project for Pip alone, in the EU region, and turn on **Cookieless tracking** (Settings → Web analytics). Without that, PostHog discards every event.
 2. In this repository's Settings → Secrets and variables → Actions → **Variables**, add `VITE_POSTHOG_KEY` with the project's key. The key is public, so it isn't a secret.
 3. Run the CI workflow on `main` to rebuild and deploy.
+
+## Installing, offline and updates
+
+**Get the app** (home screen, setup, and Grown-ups → Settings) puts Pip on the home screen, dock or desktop. The code is in `src/ui/install`.
+- Chrome, Edge and most Android browsers show their own question. Elsewhere, Pip shows the steps for that device.
+- On iPhone, iPad and in Safari on a Mac, an installed app [can't see what the browser saved](https://bugs.webkit.org/show_bug.cgi?id=181849). So a new family is told to install Pip before setting it up, and others get **Copy progress** in the browser and **Paste progress** in the app. That moves everything in `localStorage` whose name starts with `tutor.`, so give new keys that start.
+
+**Offline.** `src/offline/sw.ts` is the service worker. `src/offline/plugin.ts` builds it as `sw.js`, with the list of the release's files in it.
+- Once the lessons have loaded, it keeps the app (about 450 KB compressed), every picture in one file (350 KB) and the lessons the child needs. Later releases download only the files that changed.
+- Online, the page always comes from the network. With no connection, or after 3 seconds without an answer, the kept one opens.
+- A `.wasm` file is kept once it has been used. Anything outside `assets/` and the pictures isn't touched, so large downloads such as a voice must look after themselves, in a cache of their own.
+
+**New versions.** Opening Pip online always gives the newest. A Pip that is left open looks for a new release every 15 minutes, and when it comes back to the front. When all of it has downloaded, the home screen and Grown-ups offer **Update**. It never shows during a lesson, and progress is kept.
+
+There is no service worker in `npm run dev`. To try it, run `npm run build` and `npm run preview`.
 
 ## Importing the knowledge-point map
 
@@ -220,6 +236,7 @@ npm run test:e2e -- --project=chrome --headed           # watch it happen
 ```
 
 - Projects (`playwright.config.ts`): `chrome`, `safari`, `firefox`, `android-phone`, `iphone`, `ipad`. CI runs them all on Linux, plus `safari` on a Mac and `chrome` on Windows.
+- Service workers are off, except in `e2e/offline.spec.ts`, which has its own web server to switch off or give a new release.
 - Any browser error, or a file that fails to load, fails the test.
 - `play()` in `e2e/pip.ts` works through a session step by step. It reads the expected answer from `window.__step`, then enters it by tapping the widget. That hook and `?seed=` (the same questions every run) exist only in dev and in the tests' own build (`src/ui/checks.ts`), not in the real one.
 - If a test meets a widget it can't answer yet, it says so: add the widget to `enterAnswer()`.

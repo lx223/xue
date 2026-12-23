@@ -11,6 +11,8 @@ import type { Reward } from "../core/session/session";
 import { OffsetClock } from "../core/util/clock";
 import type { LoadReport } from "../catalog";
 import { ALIASES } from "../curriculum";
+import { keepOffline } from "../offline";
+import { openedAsApp } from "./install/device";
 
 export interface Profile {
   name: string;
@@ -59,11 +61,14 @@ export async function loadServices(p: Profile | null): Promise<void> {
   // Imported here, not at the top: the catalog pulls in every scene and generator, which the home screen doesn't need.
   const { loadCatalog } = await import("../catalog");
   if (!p) return; // not set up yet: which lessons to download depends on the child's year
-  const cat = await loadCatalog(subjectsFor(p), 0, { upToYear: nextYear(p.year ?? DEFAULT_YEAR) });
+  const upToYear = nextYear(p.year ?? DEFAULT_YEAR);
+  const cat = await loadCatalog(subjectsFor(p), 0, { upToYear });
   if (mine !== latestLoad) return; // the year or subjects changed meanwhile
   services.curriculum = cat.curriculum;
   services.packs = cat.packs;
   services.report = cat.report;
+  void keepOffline(subjectsFor(p), upToYear); // last, so it never slows down what the child is waiting for
+  if (openedAsApp()) void navigator.storage?.persist?.(); // ask the browser not to clear progress when space runs short
 }
 
 export function loadProfile(): Profile | null {

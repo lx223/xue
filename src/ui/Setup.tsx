@@ -19,6 +19,7 @@ import { type Profile, subjectsFor } from "./services";
 import { SUBJECTS, YEARS } from "../core/curriculum/ids";
 import { SharingSwitch } from "./Sharing";
 import { DEFAULT_YEAR } from "../core/planner/scope";
+import { InstallCard, PasteCard } from "./install/Install";
 
 export const yearLabel = (y: string) => (y === "R" ? "Reception" : `Year ${y.slice(1)}`);
 
@@ -172,6 +173,8 @@ export function Setup({ onDone }: { onDone: (p: Profile) => void }) {
     <div className="gu-page">
       <h1>Set up Pip</h1>
       <p className="gu-lead">For a grown-up. Takes a minute. Then hand the device to your child.</p>
+      <InstallCard />
+      <PasteCard />
       <div className="gu-card">
         <ProfileForm onSave={onDone} askSharing={CAN_SHARE} />
       </div>
