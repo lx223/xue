@@ -37,7 +37,11 @@ export const test = base.extend<{ page: Page }>({
   page: async ({ page }, runTest) => {
     const problems: string[] = [];
     page.on("pageerror", (e) => problems.push(`page error: ${e.message}`));
-    page.on("console", (m) => m.type() === "error" && problems.push(`console error: ${m.text()} ${m.location().url}`));
+    page.on("console", (m) => {
+      const { url } = m.location();
+      // Offline, Safari asks for the manifest again and can't have it. Only installing needs it. (If it were missing online, that's a 404, below.)
+      if (m.type() === "error" && !url.endsWith("/manifest.webmanifest")) problems.push(`console error: ${m.text()} ${url}`);
+    });
     page.on("response", (r) => r.status() >= 400 && problems.push(`${r.status()} ${r.url()}`));
     requests.set(page, []);
     await page.route("**/posthog/**", (route) => {
