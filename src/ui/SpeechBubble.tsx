@@ -4,18 +4,8 @@ import type { Mood } from "../core/stages/types";
 import { Buddy } from "./Buddy";
 import { speak } from "./speech";
 
-/** Buddy + bubble. Speaks the line when it changes; tap 🔊 to hear it again. Calls onSpoken when done. */
-export function BuddySays({
-  line,
-  mood = "happy",
-  onSpoken,
-  size = 120,
-}: {
-  line: string;
-  mood?: Mood;
-  onSpoken?: () => void;
-  size?: number;
-}) {
+/** Speaks the line when it changes. `talking` while it is being said; `say` says it again. */
+export function useSpoken(line: string, onSpoken?: () => void) {
   const [talking, setTalking] = useState(false);
   const cb = useRef(onSpoken);
   cb.current = onSpoken;
@@ -40,17 +30,34 @@ export function BuddySays({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [line]);
 
+  return { talking, say };
+}
+
+interface BuddySaysProps {
+  line: string;
+  mood?: Mood;
+  onSpoken?: () => void;
+  size?: number;
+}
+
+/** Buddy + bubble. Speaks the line when it changes; tap 🔊 to hear it again. Calls onSpoken when done. */
+export function BuddySays({ line, mood = "happy", onSpoken, size = 120 }: BuddySaysProps) {
+  const { talking, say } = useSpoken(line, onSpoken);
   return (
     <div className="buddy-says">
       <Buddy mood={mood} talking={talking} size={size} />
-      {line && (
-        <div className="bubble">
-          <p>{line}</p>
-          <Button className="btn-icon" onClick={say} aria-label="say it again">
-            🔊
-          </Button>
-        </div>
-      )}
+      {line && <Bubble line={line} onSay={say} />}
+    </div>
+  );
+}
+
+export function Bubble({ line, onSay }: { line: string; onSay: () => void }) {
+  return (
+    <div className="bubble">
+      <p>{line}</p>
+      <Button className="btn-icon" onClick={onSay} aria-label="say it again">
+        🔊
+      </Button>
     </div>
   );
 }

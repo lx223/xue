@@ -1,5 +1,5 @@
 import type { TutorEventBody } from "../src/core/events/types";
-import { expect, expectFits, history, openAs, openGrownUps, play, SAM, test } from "./pip";
+import { expect, expectFits, history, openAs, openGrownUps, play, SAM, skipDressUp, test } from "./pip";
 
 test("a child picks a topic and a lesson, with no quick check first", async ({ page }) => {
   await openAs(page, SAM, []);
@@ -30,6 +30,7 @@ test("a child picks a topic and a lesson, with no quick check first", async ({ p
   expect([...units]).toEqual(["MA.Y2.NPV.2.k4"]);
   expect([...stages]).toEqual(["check"]); // no placement
 
+  await skipDressUp(page);
   // Back where they were, with that lesson marked.
   await expect(page.getByRole("heading", { name: "Numbers" })).toBeVisible();
   await expect(page.getByRole("button", { name: /Split a number into tens and ones.*learnt/ })).toBeVisible();

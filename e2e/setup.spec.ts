@@ -1,7 +1,8 @@
-import { expect, history, openAs, openGrownUps, openPip, play, SAM, startSession, test } from "./pip";
+import { chooseYourPip, expect, history, openAs, openGrownUps, openPip, play, SAM, startSession, test } from "./pip";
 
 test("a grown-up sets up Pip, and it is remembered next time", async ({ page }) => {
   await openPip(page);
+  await chooseYourPip(page);
   await expect(page.getByRole("heading", { name: "Set up Pip" })).toBeVisible();
   const start = page.getByRole("button", { name: "Start" });
   await expect(start).toBeDisabled(); // no name yet

@@ -1,11 +1,14 @@
 import { Button } from "@ui-sdk/react/button";
 import { Toast, ToastClose, ToastDescription, ToastRegion, ToastTitle } from "@ui-sdk/react/toast";
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { configureSharing, reportGrownUps, reportProblem, reportSetup, watchForCrashes } from "../analytics";
 import type { SessionEnd } from "../core/session/session";
+import { wardrobe } from "../core/pip/wardrobe";
 import { Buddy } from "./Buddy";
 import { Home } from "./Home";
 import { Setup } from "./Setup";
+import { Welcome } from "./Welcome";
+import { canDressUp, loadStage } from "./pip-look";
 import type { Activity } from "./session-deps";
 import { lessonsKey, loadProfile, loadServices, type Profile, saveProfile, scopeFor, services } from "./services";
 
@@ -13,17 +16,21 @@ import { lessonsKey, loadProfile, loadServices, type Profile, saveProfile, scope
 const importSession = () => import("./SessionScreen");
 const importParent = () => import("./ParentPage");
 const importChoose = () => import("./choose/ChooseScreen");
+const importDress = () => import("./dress/DressScreen");
 const importTables = () => import("./tables/TablesScreen");
 const importPiano = () => import("./piano/PianoScreen");
 const SessionScreen = lazy(() => importSession().then((m) => ({ default: m.SessionScreen })));
 const ParentPage = lazy(() => importParent().then((m) => ({ default: m.ParentPage })));
 const ChooseScreen = lazy(() => importChoose().then((m) => ({ default: m.ChooseScreen })));
+const DressScreen = lazy(() => importDress().then((m) => ({ default: m.DressScreen })));
 const TablesScreen = lazy(() => importTables().then((m) => ({ default: m.TablesScreen })));
 const PianoScreen = lazy(() => importPiano().then((m) => ({ default: m.PianoScreen })));
 
 const shareAs = (p: Profile | null) => configureSharing(p && { sharing: p.sharing, year: scopeFor(p).year });
 
-type Screen = "home" | "choose" | "session" | "tables" | "piano" | "parent";
+type Screen = "home" | "choose" | "session" | "tables" | "piano" | "dress" | "parent";
+
+const choicesNow = () => wardrobe(services.log.all()).choices;
 
 export function App() {
   return (
@@ -52,13 +59,19 @@ function Screens() {
   });
   useEffect(watchForCrashes, []);
   const [screen, setScreen] = useState<Screen>("home");
+  const [welcomed, setWelcomed] = useState(false); // a new child has chosen their Pip
 
   const [place, setPlace] = useState<string | null>(null); // open in the chooser: a subject ("EN") or a topic ("EN.WR")
   const [activity, setActivity] = useState<Activity | undefined>(); // chosen there; none = Pip picks
 
+  const [dressing, setDressing] = useState<{ earned: boolean; back: Screen }>({ earned: false, back: "home" });
+  const choicesBefore = useRef(0); // decorations the child could already choose when the session started
+
   const [loaded, setLoaded] = useState<string | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
   const lessons = lessonsKey(profile);
+
+  useEffect(() => void loadStage(), []); // Pip is flat until this is ready
 
   // Curriculum + packs load behind the setup and home screens; load again when the child's year or subjects change.
   // Reloading or closing the page also fails its downloads, and Safari says so just before the page goes. Nothing is wrong
@@ -82,12 +95,33 @@ function Screens() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lessons]);
 
+  const startSession = (chosen?: Activity) => {
+    choicesBefore.current = choicesNow();
+    importDress().catch(() => {}); // ready for the end of the session; if it fails, endSession copes
+    setActivity(chosen);
+    setScreen("session");
+  };
+  const endSession = (end?: SessionEnd) => {
+    if (!end) services.log.append({ type: "session_ended", stopped: true }, services.clock.now());
+    if (end?.practiseNext) return setActivity({ kind: "practice", unit: end.practiseNext });
+    const back = activity ? "choose" : "home";
+    if (!end || !canDressUp() || choicesNow() <= choicesBefore.current) return setScreen(back);
+    // Straight to the new decoration, without a glimpse of the screen in between.
+    setDressing({ earned: true, back });
+    importDress().then(() => setScreen("dress"), () => setScreen(back));
+  };
+  const dressUp = (earned: boolean, back: Screen) => {
+    setDressing({ earned, back });
+    void importDress().then(() => setScreen("dress"), failed);
+  };
+
   const updateProfile = (p: Profile) => {
     saveProfile(p);
     shareAs(p);
     setProfile(p);
   };
 
+  if (!profile && !welcomed) return <Welcome onDone={() => setWelcomed(true)} />;
   if (!profile)
     return (
       <Setup
@@ -102,10 +136,8 @@ function Screens() {
     return (
       <Home
         name={profile.name}
-        onStart={() => {
-          setActivity(undefined);
-          setScreen("session");
-        }}
+        onStart={() => startSession()}
+        onDress={() => dressUp(false, "home")}
         onChoose={() => {
           setPlace(null);
           void importChoose().then(() => setScreen("choose"), failed);
@@ -123,17 +155,15 @@ function Screens() {
         ready={loaded === lessons}
         place={place}
         onPlace={setPlace}
-        onStart={(a) => {
-          setActivity(a);
-          setScreen("session");
-        }}
+        onStart={startSession}
         onTables={() => void importTables().then(() => setScreen("tables"), failed)}
         onPiano={() => void importPiano().then(() => setScreen("piano"), failed)}
         onExit={() => setScreen("home")}
       />
     );
-  if (screen === "tables") return <TablesScreen profile={profile} onExit={() => setScreen("choose")} />; // needs no lessons
   if (screen === "piano") return <PianoScreen profile={profile} onExit={() => setScreen("choose")} />;
+  if (screen === "tables") return <TablesScreen profile={profile} onDress={() => dressUp(true, "tables")} onExit={() => setScreen("choose")} />; // needs no lessons
+  if (screen === "dress") return <DressScreen earned={dressing.earned} onExit={() => setScreen(dressing.back)} />;
   if (loaded !== lessons) return <Loading />;
 
   if (screen === "session")
@@ -142,11 +172,7 @@ function Screens() {
         key={activity?.kind} // practising straight after a topic check is a new session
         profile={profile}
         activity={activity}
-        onExit={(end?: SessionEnd) => {
-          if (!end) services.log.append({ type: "session_ended", stopped: true }, services.clock.now());
-          if (end?.practiseNext) setActivity({ kind: "practice", unit: end.practiseNext });
-          else setScreen(activity ? "choose" : "home");
-        }}
+        onExit={endSession}
       />
     );
 

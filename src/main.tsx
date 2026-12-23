@@ -9,6 +9,7 @@ import "./ui/grownups.css";
 import "./ui/touch.css"; // phone and tablet rules override the rest
 import "./ui/choose/choose.css";
 import "./ui/piano/piano.css";
+import "./ui/dress/dress.css";
 import "./ui/tables/tables.css"; // after touch.css: times tables has its own phone and tablet layouts
 
 const Gallery = lazy(() => import("./widgets/Gallery").then((m) => ({ default: m.Gallery })));

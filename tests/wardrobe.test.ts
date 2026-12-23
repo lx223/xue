@@ -1,0 +1,110 @@
+// Collecting decorations for Pip: what earns one, and that nothing is ever taken away.
+import { createElement as h } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { Box3, type Object3D } from "three";
+import { BODIES, COLOURS, DECORATIONS, findDecoration, type Look, PLAIN, SLOTS } from "../src/core/pip/decorations";
+import { FACTS_PER_CHOICE, onlyOwned, toggle, wardrobe } from "../src/core/pip/wardrobe";
+import type { TutorEvent, TutorEventBody } from "../src/core/events/types";
+import { ALL_FACTS } from "../src/core/tables/facts";
+import { DAY } from "../src/core/util/clock";
+import { allParts, buildSpecies } from "../src/pip3d/bodies";
+import { buildDecoration } from "../src/pip3d/decorations";
+import { clay } from "../src/pip3d/parts";
+import { Buddy } from "../src/ui/Buddy";
+import { parseLook } from "../src/ui/pip-look";
+
+const history = (...bodies: TutorEventBody[]) => bodies.map((b, i) => ({ ...b, id: String(i), at: i }) as TutorEvent);
+const quiz = (unit: string, outcome: string): TutorEventBody => ({ type: "stage_result", unit, stage: "quiz", outcome });
+const chose = (decoration: string): TutorEventBody => ({ type: "decoration_chosen", decoration });
+const fact = (i: number, correct = true, attempt: 1 | 2 = 1): TutorEventBody => ({ type: "fact_answered", ...ALL_FACTS[i], form: "product", attempt, correct, ms: 1, response: 0 });
+const learnFacts = (n: number) => Array.from({ length: n }, (_, i) => [fact(i), fact(i)]).flat();
+const choices = (...b: TutorEventBody[]) => wardrobe(history(...b)).choices;
+
+describe("earning a decoration", () => {
+  it("gives a new child one choice", () => {
+    expect(choices()).toBe(1);
+    expect(choices(chose("crown"))).toBe(0);
+  });
+
+  it("gives one for each lesson learnt, once", () => {
+    expect(choices(quiz("a", "pass"), quiz("b", "pass"))).toBe(3);
+    expect(choices(quiz("a", "pass"), quiz("a", "pass"))).toBe(2);
+    expect(choices(quiz("a", "fail"))).toBe(1);
+    expect(choices({ type: "stage_result", unit: "a", stage: "check", outcome: "known" })).toBe(2);
+  });
+
+  it("gives one for every few times tables facts", () => {
+    expect(choices(...learnFacts(FACTS_PER_CHOICE - 1))).toBe(1);
+    expect(choices(...learnFacts(FACTS_PER_CHOICE))).toBe(2);
+  });
+
+  it("never takes one back when something is forgotten", () => {
+    const learnt = [quiz("a", "pass"), ...learnFacts(FACTS_PER_CHOICE)];
+    const before = choices(...learnt);
+    const forgotten: TutorEventBody[] = [{ type: "stage_result", unit: "a", stage: "revisit", outcome: "fail" }, fact(0, false), fact(0, false, 2)];
+    expect(choices(...learnt, ...forgotten)).toBe(before);
+  });
+
+  it("doesn't depend on when the child plays", () => {
+    const events = history(quiz("a", "pass"), chose("crown"));
+    const later = events.map((e, i) => ({ ...e, at: e.at + i * 400 * DAY }));
+    expect(wardrobe(later)).toEqual(wardrobe(events));
+  });
+
+  it("stops offering choices once everything is collected", () => {
+    const lessons = Array.from({ length: 100 }, (_, i) => quiz(`u${i}`, "pass"));
+    expect(choices(...lessons, ...DECORATIONS.map((d) => chose(d.id)))).toBe(0);
+    expect(choices(...lessons)).toBe(DECORATIONS.length);
+  });
+});
+
+describe("what Pip wears", () => {
+  const crown = findDecoration("crown")!;
+  const scarf = findDecoration("scarf")!;
+
+  it("puts one thing in each place, and takes it off again", () => {
+    const both = toggle(toggle(PLAIN, crown), scarf);
+    expect(both.worn).toEqual({ hat: "crown", neck: "scarf" });
+    expect(toggle(both, findDecoration("top-hat")!).worn).toEqual({ hat: "top-hat", neck: "scarf" });
+    expect(toggle(both, crown).worn).toEqual({ neck: "scarf" });
+  });
+
+  it("only keeps what the child owns", () => {
+    const look: Look = { body: "cat", colour: "pink", worn: { hat: "crown", neck: "scarf" } };
+    expect(onlyOwned(look, new Set(["scarf"]))).toEqual({ body: "cat", colour: "pink", worn: { neck: "scarf" } });
+  });
+
+  it("reads a saved look, and ignores what it doesn't know", () => {
+    expect(parseLook(JSON.stringify({ body: "unicorn", colour: "pink", worn: { hat: "crown", neck: "gone", face: "scarf" } }))).toEqual({ body: "unicorn", colour: "pink", worn: { hat: "crown" } });
+    expect(parseLook('{"colour":"pink","worn":{}}'), "saved before there were bodies").toEqual({ body: "pip", colour: "pink", worn: {} });
+    expect(parseLook('{"body":"gone"}').body).toBe("pip");
+    for (const bad of [null, "", "{", "null", "3"]) expect(parseLook(bad)).toEqual(PLAIN);
+    expect(parseLook('{"colour":"tartan"}')).toEqual(PLAIN);
+  });
+
+  it("draws Pip flat until 3D is ready", () => {
+    expect(renderToStaticMarkup(h(Buddy, { mood: "wow" }))).toContain('<svg viewBox="0 0 200 200"');
+  });
+});
+
+describe("the catalogue", () => {
+  it("has different ids and a choice for every place", () => {
+    expect(new Set(DECORATIONS.map((d) => d.id)).size).toBe(DECORATIONS.length);
+    for (const slot of SLOTS) expect(DECORATIONS.filter((d) => d.slot === slot).length, slot).toBeGreaterThanOrEqual(4);
+    expect(new Set(COLOURS.map((c) => c.id)).size).toBe(COLOURS.length);
+    expect(new Set(BODIES.map((b) => b.id)).size).toBe(BODIES.length);
+  });
+
+  const fits = (shape: Object3D) => {
+    const box = new Box3().setFromObject(shape);
+    expect(box.isEmpty()).toBe(false);
+    expect(box.max.y).toBeLessThanOrEqual(1.9);
+    expect(box.min.y).toBeGreaterThanOrEqual(-1.15);
+    expect(Math.max(-box.min.x, box.max.x)).toBeLessThanOrEqual(1.7);
+  };
+  it.each(DECORATIONS.map((d) => [d.id]))("%s fits in Pip's picture", (id) => fits(buildDecoration(id)));
+  it.each(BODIES.map((b) => [b.id]))("%s fits in Pip's picture", (id) => {
+    const paint = clay("#ffffff");
+    fits(allParts(buildSpecies(id, { skin: paint, pale: paint, dark: paint })));
+  });
+});

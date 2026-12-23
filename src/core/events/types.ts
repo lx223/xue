@@ -62,6 +62,8 @@ export type TutorEventBody =
   | { type: "piano_lesson_done"; lesson: string }
   /** `heard` is how Pip knew: from the screen, a cable, the microphone, or because the child said so. */
   | { type: "piano_song_played"; song: string; way: Way; notes: number; right: number; heard: "screen" | "midi" | "mic" | "child" }
+  /** A decoration for Pip that the child chose to keep (an id from src/core/pip/decorations.ts). */
+  | { type: "decoration_chosen"; decoration: string }
   | { type: "reflect"; unit: UnitId; confidence: 1 | 2 | 3 };
 
 export type TutorEvent = Base & TutorEventBody;

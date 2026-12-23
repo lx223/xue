@@ -19,6 +19,8 @@ export interface FactMemory {
   /** When to ask again. Unset at level 0: ask in the next round. */
   nextReview?: number;
   lastAt: number;
+  /** When it was first learnt. Kept even if the fact is forgotten later. */
+  learntAt?: number;
   /** Questions missed at the first try, ever. */
   misses: number;
 }
@@ -61,6 +63,7 @@ export function computeFacts(events: TutorEvent[]): FactMemories {
 function climb(m: FactMemory, at: number) {
   m.level = Math.min(m.level + 1, GAP_DAYS.length);
   m.hits = 0;
+  m.learntAt ??= at;
   m.nextReview = at + GAP_DAYS[m.level - 1] * DAY;
 }
 
