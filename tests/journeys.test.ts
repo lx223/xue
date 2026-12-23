@@ -22,7 +22,10 @@ import { makeRng } from "../src/core/util/rng";
 import { alwaysRight, alwaysWrong, drive, type Policy } from "./helpers";
 
 /** Years in which every lesson is on a journey. Add a year here once it is finished. */
-const FINISHED: string[] = ["SC.R", "SC.Y1", "SC.Y2", "SC.Y3", "SC.Y4", "SC.Y5", "SC.Y6"];
+const FINISHED: string[] = [
+  ...["MA.R", "MA.Y1", "MA.Y2", "MA.Y3"],
+  ...["SC.R", "SC.Y1", "SC.Y2", "SC.Y3", "SC.Y4", "SC.Y5", "SC.Y6"],
+];
 
 const { curriculum: C, packs } = await loadCatalog(Object.keys(SUBJECTS)); // the packs have their own tests
 const teachable = (u: string) => packs[u] !== undefined;
