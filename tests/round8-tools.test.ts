@@ -438,3 +438,24 @@ describe("KS2 gallery demos", () => {
     }
   });
 });
+
+describe("widget text and number lines that would look wrong", () => {
+  it("labelEvery counts in the line's own units, so it can't be longer than the line", () => {
+    const line = { min: 0, max: 1, step: 0.1 };
+    const place = (x: object) => widgetProblems({ type: "number-line-place", ...line, ...x } as never, "w", 0.4);
+    expect(place({ labelEvery: 0.5 })).toEqual([]);
+    expect(place({ labelEvery: 1 })).toEqual([]);
+    expect(place({ labelEvery: 5 }).join()).toMatch(/longer than the line/);
+    expect(place({ labelEvery: 5, unmarked: true })).toEqual([]);
+    const shown = (labelEvery: number) =>
+      widgetProblems({ type: "number-entry", show: { kind: "number_line", ...line, labelEvery } } as never, "w", 4);
+    expect(shown(1)).toEqual([]);
+    expect(shown(10).join()).toMatch(/longer than the line/);
+  });
+
+  it("fill-blanks text has no doubled braces left in it", () => {
+    const blank = (text: string) => widgetProblems({ type: "fill-blanks", text, blanks: [{ input: "number" }] } as never, "w", [4]);
+    expect(blank("1/2 = {0}/8")).toEqual([]);
+    expect(blank("1/2 = {{0}}/8").join()).toMatch(/stray braces/);
+  });
+});

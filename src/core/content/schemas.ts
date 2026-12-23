@@ -3,6 +3,7 @@
 // tests/widgets.test.ts checks the two sides match.
 import { check, s, type Schema } from "../schema";
 import type { AnswerCheck, WidgetSpec } from "./types";
+import { lineObject } from "./line-values";
 import { VISUAL_SCHEMA } from "./visual-schema";
 import { MORE_WIDGET_SPECS, option } from "./widget-specs";
 
@@ -111,6 +112,8 @@ const BASE_WIDGET_SPECS: Record<Exclude<WidgetSpec["type"], keyof typeof MORE_WI
       }
       if (slots.length !== spec.blanks.length || slots.some((n, i) => n !== i))
         out.push(`text must contain {0}…{${spec.blanks.length - 1}} once each, in order`);
+      if (/\{\{|\}\}/.test(spec.text))
+        out.push(`text would show stray braces: in a whole "{expression}", write a blank as {0}, not {{0}}`);
       if (!Array.isArray(a) || a.length !== spec.blanks.length) out.push(`answer must have one entry per blank`);
       return out;
     },
@@ -144,7 +147,7 @@ const BASE_WIDGET_SPECS: Record<Exclude<WidgetSpec["type"], keyof typeof MORE_WI
         : [`answer must pair every left card with a right card`],
   },
   "number-line-place": {
-    schema: s.obj({
+    schema: lineObject({
       type: s.lit("number-line-place"),
       show,
       min: s.num(),

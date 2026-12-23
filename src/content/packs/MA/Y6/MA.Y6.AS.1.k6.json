@@ -1,0 +1,394 @@
+{
+  "unit": "MA.Y6.AS.1.k6",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y6 maths statutory text (OGL): solve addition and subtraction multi-step problems in contexts, deciding which operations and methods to use and why",
+    "KP description MA.Y6.AS.1.k6"
+  ],
+  "meta": {
+    "title": "Swap and group"
+  },
+  "intro": "Today: reorder numbers to add quickly in your head.",
+  "win": "You can add in a clever order, {name}!",
+  "parentTip": "add up a shopping list in your head. Which prices go together well?",
+  "episode": {
+    "id": "as1-k6-main",
+    "title": "Look for friends",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "2700 + 1850 + 300"
+          }
+        },
+        "say": "Three groups came to {setting}: 2700, 1850 and 300 people. How many altogether?",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "2700 + 300 + 1850"
+          }
+        },
+        "say": "Adding works in any order. 2700 and 300 are friends: they make 3000.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "3000 + 1850 = 4850"
+          }
+        },
+        "say": "Now it's easy: 4850. Same numbers, better order.",
+        "seconds": 5
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "5000 − 1200 − 800"
+          }
+        },
+        "say": "1200 − 800 is 400, so 5000 − 400 = 4600! What is it really?",
+        "seconds": 7,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "5000 − 1200 − 800"
+            }
+          },
+          "answer": 3000,
+          "diagnose": [
+            {
+              "response": 4600,
+              "key": "grouped_subtraction"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Both are taken away. That's 2000 in all: 3000.",
+            "grouped_subtraction": "I grouped them the wrong way! Both go: 1200 + 800 = 2000. So 3000 is left.",
+            "other": "Take away 1200 and 800. That's 2000 altogether, so 3000 is left."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "460 + 375 + 40 + 125"
+          }
+        },
+        "say": "Your turn. Find the friends, then add.",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "460 + 375 + 40 + 125"
+            }
+          },
+          "answer": 1000,
+          "diagnose": [
+            {
+              "response": 500,
+              "key": "one_step_only"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 460 + 40 = 500 and 375 + 125 = 500.",
+            "one_step_only": "That's one pair. The other pair makes 500 too: 1000.",
+            "other": "460 and 40 make 500. 375 and 125 make 500. Together, 1000."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as1-k6-reteach",
+    "title": "Move the blocks",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "bar_model",
+            "bars": [
+              {
+                "parts": [
+                  {
+                    "value": "2700",
+                    "size": 27
+                  },
+                  {
+                    "value": "300",
+                    "size": 6
+                  },
+                  {
+                    "value": "1850",
+                    "size": 19
+                  }
+                ],
+                "total": "4850"
+              }
+            ]
+          }
+        },
+        "say": "Slide the bar's parts into any order. The whole stays the same length.",
+        "seconds": 6
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "a + b = b + a"
+        },
+        "say": "That rule is for adding. In taking away, the first number has to stay first.",
+        "seconds": 7
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "u": {
+            "int": [
+              110,
+              890
+            ],
+            "step": 10
+          },
+          "st": 1000,
+          "a": "t * st - u",
+          "b": "u",
+          "m": {
+            "int": [
+              1150,
+              4850
+            ],
+            "step": 50
+          }
+        },
+        "bands": {
+          "1": {
+            "st": 100,
+            "u": {
+              "int": [
+                15,
+                85
+              ],
+              "step": 5
+            },
+            "m": {
+              "int": [
+                150,
+                480
+              ],
+              "step": 10
+            }
+          },
+          "3": {
+            "t": {
+              "int": [
+                11,
+                39
+              ]
+            },
+            "m": {
+              "int": [
+                1125,
+                8875
+              ],
+              "step": 125
+            }
+          }
+        },
+        "where": [
+          "m % 1000 != 0"
+        ],
+        "rep": "symbols",
+        "prompt": "Add these in the easiest order: {(a >= 1000000 ? str(floor(a / 1000000)) + ',' + slice(str(1000 + floor(a / 1000) % 1000), 1) + ',' + slice(str(1000 + a % 1000), 1) : (a >= 10000 ? str(floor(a / 1000)) + ',' + slice(str(1000 + a % 1000), 1) : str(a)))} + {m} + {b}.",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "text",
+            "text": "{(a >= 1000000 ? str(floor(a / 1000000)) + ',' + slice(str(1000 + floor(a / 1000) % 1000), 1) + ',' + slice(str(1000 + a % 1000), 1) : (a >= 10000 ? str(floor(a / 1000)) + ',' + slice(str(1000 + a % 1000), 1) : str(a)))} + {m} + {b}"
+          }
+        },
+        "answer": "a + b + m",
+        "answerText": "{((answer) >= 1000000 ? str(floor((answer) / 1000000)) + ',' + slice(str(1000 + floor((answer) / 1000) % 1000), 1) + ',' + slice(str(1000 + (answer) % 1000), 1) : ((answer) >= 10000 ? str(floor((answer) / 1000)) + ',' + slice(str(1000 + (answer) % 1000), 1) : str((answer))))}",
+        "explain": "{(a >= 1000000 ? str(floor(a / 1000000)) + ',' + slice(str(1000 + floor(a / 1000) % 1000), 1) + ',' + slice(str(1000 + a % 1000), 1) : (a >= 10000 ? str(floor(a / 1000)) + ',' + slice(str(1000 + a % 1000), 1) : str(a)))} and {b} make {((a + b) >= 1000000 ? str(floor((a + b) / 1000000)) + ',' + slice(str(1000 + floor((a + b) / 1000) % 1000), 1) + ',' + slice(str(1000 + (a + b) % 1000), 1) : ((a + b) >= 10000 ? str(floor((a + b) / 1000)) + ',' + slice(str(1000 + (a + b) % 1000), 1) : str((a + b))))}. Then {((a + b) >= 1000000 ? str(floor((a + b) / 1000000)) + ',' + slice(str(1000 + floor((a + b) / 1000) % 1000), 1) + ',' + slice(str(1000 + (a + b) % 1000), 1) : ((a + b) >= 10000 ? str(floor((a + b) / 1000)) + ',' + slice(str(1000 + (a + b) % 1000), 1) : str((a + b))))} + {m} = {(answer >= 1000000 ? str(floor(answer / 1000000)) + ',' + slice(str(1000 + floor(answer / 1000) % 1000), 1) + ',' + slice(str(1000 + answer % 1000), 1) : (answer >= 10000 ? str(floor(answer / 1000)) + ',' + slice(str(1000 + answer % 1000), 1) : str(answer)))}.",
+        "misconceptions": [
+          {
+            "id": "one_step_only",
+            "when": "response == (a + b) && (abs(num(a + b) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(a + b) - num(answer)) != 1) ? answer : (a + b)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          },
+          {
+            "id": "no_regroup",
+            "when": "response == (a + b + m - st / 10) && (abs(num(a + b + m - st / 10) - num(answer)) != 1) && response != answer",
+            "example": "((a + b + m - st / 10) == (a + b) && (abs(num(a + b) - num(answer)) != 1)) || !(abs(num(a + b + m - st / 10) - num(answer)) != 1) ? answer : (a + b + m - st / 10)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "band": 2,
+      "params": {
+        "vars": {
+          "a2": {
+            "int": [
+              1300,
+              4900
+            ],
+            "step": 50
+          },
+          "b": {
+            "int": [
+              1200,
+              4900
+            ],
+            "step": 50
+          },
+          "d": {
+            "int": [
+              20,
+              90
+            ],
+            "step": 10
+          },
+          "b2": "b - d"
+        },
+        "where": [
+          "a2 != b",
+          "a2 != b2"
+        ],
+        "rep": "symbols",
+        "prompt": "Fill the gap to make both sides equal.",
+        "widget": {
+          "type": "fill-blanks",
+          "text": "{'{0} + ' + b + ' = ' + b2 + ' + ' + a2}",
+          "blanks": [
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[b2 + a2 - b]",
+        "explain": "{b2} is {b - b2} less than {b}, so the gap is {b - b2} less than {a2}: {b2 + a2 - b}.",
+        "misconceptions": [
+          {
+            "id": "same_change_not_opposite",
+            "when": "response == ([a2 + d]) && (abs(num([a2 + d]) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num([a2 + d]) - num(answer)) != 1) ? answer : ([a2 + d])"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "band": 1,
+      "params": {
+        "vars": {
+          "t": {
+            "int": [
+              2,
+              6
+            ]
+          },
+          "u": {
+            "int": [
+              150,
+              850
+            ],
+            "step": 50
+          },
+          "a": "t * 1000 - u",
+          "b": "u",
+          "m": {
+            "int": [
+              1200,
+              3900
+            ],
+            "step": 100
+          }
+        },
+        "where": [
+          "m % 1000 != 0"
+        ],
+        "rep": "part-whole",
+        "prompt": "Three parts make a whole. What is the whole?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "part_whole",
+            "whole": null,
+            "parts": [
+              "{a}",
+              "{m}",
+              "{b}"
+            ]
+          }
+        },
+        "answer": "a + b + m",
+        "answerText": "{((answer) >= 1000000 ? str(floor((answer) / 1000000)) + ',' + slice(str(1000 + floor((answer) / 1000) % 1000), 1) + ',' + slice(str(1000 + (answer) % 1000), 1) : ((answer) >= 10000 ? str(floor((answer) / 1000)) + ',' + slice(str(1000 + (answer) % 1000), 1) : str((answer))))}",
+        "explain": "{a} + {b} = {((a + b) >= 1000000 ? str(floor((a + b) / 1000000)) + ',' + slice(str(1000 + floor((a + b) / 1000) % 1000), 1) + ',' + slice(str(1000 + (a + b) % 1000), 1) : ((a + b) >= 10000 ? str(floor((a + b) / 1000)) + ',' + slice(str(1000 + (a + b) % 1000), 1) : str((a + b))))}, then add {m}: {(answer >= 1000000 ? str(floor(answer / 1000000)) + ',' + slice(str(1000 + floor(answer / 1000) % 1000), 1) + ',' + slice(str(1000 + answer % 1000), 1) : (answer >= 10000 ? str(floor(answer / 1000)) + ',' + slice(str(1000 + answer % 1000), 1) : str(answer)))}.",
+        "misconceptions": [
+          {
+            "id": "one_step_only",
+            "when": "response == (a + b) && (abs(num(a + b) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(a + b) - num(answer)) != 1) ? answer : (a + b)"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "one_step_only",
+      "description": "Stops after the first calculation of a two-step problem, or adds only two of three numbers (12, +5, −4 → 17)",
+      "reaction": "That's one pair. Add the other number too: {answer}.",
+      "hint": "Have you used every number?"
+    },
+    {
+      "id": "no_regroup",
+      "description": "Doesn't turn ten ones into a new ten (47 + 6 → 43 or 413)",
+      "reaction": "Check the exchange. The total is {answer}.",
+      "hint": "Did a column make ten or more?"
+    },
+    {
+      "id": "grouped_subtraction",
+      "description": "Groups the numbers being taken away by subtracting them (5000 − 1200 − 800 → 5000 − 400)",
+      "reaction": "Both numbers are taken away. It is {answer}.",
+      "hint": "How much is taken away in all?"
+    },
+    {
+      "id": "same_change_not_opposite",
+      "description": "Changes both numbers in a sum the same way to keep the total, instead of opposite ways",
+      "reaction": "If one number goes down, the other goes up. The gap is {answer}.",
+      "hint": "Is the other side's number bigger or smaller?"
+    }
+  ]
+}

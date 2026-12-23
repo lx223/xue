@@ -1,0 +1,385 @@
+{
+  "unit": "MA.Y4.EXT.4.k2",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y4 maths guidance (OGL): early algebra: equations, unknowns and simple expressions with letters (extension; previews Y6 algebra)",
+    "KP description MA.Y4.EXT.4.k2"
+  ],
+  "meta": {
+    "title": "Find the letter"
+  },
+  "intro": "Today: find the number a letter stands for.",
+  "win": "You can solve for a letter, {name}!",
+  "parentTip": "hide some coins in your hand. Say 'n add 3 makes 8'. How many are hidden?",
+  "episode": {
+    "id": "ext4-k2-main",
+    "title": "Undo it",
+    "beats": [
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "n + 7 = 15"
+        },
+        "say": "Some {items} are in a bag. Add 7 more and there are 15. How many are in the bag?",
+        "seconds": 9
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "bar_model",
+            "bars": [
+              {
+                "parts": [
+                  {
+                    "value": null,
+                    "size": 8
+                  },
+                  {
+                    "value": 7,
+                    "size": 7
+                  }
+                ],
+                "total": 15
+              }
+            ]
+          }
+        },
+        "say": "Undo the add 7. Take 7 away from 15 and you get 8. So n = 8.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "+",
+                "−"
+              ],
+              [
+                "−",
+                "+"
+              ],
+              [
+                "×",
+                "÷"
+              ],
+              [
+                "÷",
+                "×"
+              ]
+            ],
+            "header": [
+              "To undo",
+              "Do this"
+            ]
+          }
+        },
+        "say": "Each operation has an opposite that undoes it.",
+        "seconds": 5
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "n − 6 = 10"
+        },
+        "say": "I see a minus, so 10 − 6 = 4! What is n really?",
+        "seconds": 7,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "n − 6 = 10"
+            }
+          },
+          "answer": 16,
+          "diagnose": [
+            {
+              "response": 4,
+              "key": "same_operation_again"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 16 − 6 = 10. Undo take away 6 by adding 6.",
+            "same_operation_again": "That's what I did! But 4 − 6 isn't 10. Undo it: 10 + 6 = 16.",
+            "other": "Undo take away 6 by adding 6. 10 + 6 = 16."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "5 × y = 35"
+        },
+        "say": "Your turn. What number is y?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "5 × y = 35"
+            }
+          },
+          "answer": 7,
+          "diagnose": [
+            {
+              "response": 175,
+              "key": "same_operation_again"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 35 ÷ 5 = 7.",
+            "same_operation_again": "You multiplied again. Undo it by dividing: 35 ÷ 5 = 7.",
+            "other": "Undo times 5 by dividing. 35 ÷ 5 = 7."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "ext4-k2-reteach",
+    "title": "Put it back in",
+    "beats": [
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "8 + 7 = 15"
+        },
+        "say": "Check by putting your number in place of the letter. Is it true?",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "bar_model",
+            "bars": [
+              {
+                "parts": [
+                  {
+                    "value": null,
+                    "size": 7
+                  },
+                  {
+                    "value": null,
+                    "size": 7
+                  },
+                  {
+                    "value": null,
+                    "size": 7
+                  },
+                  {
+                    "value": null,
+                    "size": 7
+                  },
+                  {
+                    "value": null,
+                    "size": 7
+                  }
+                ],
+                "total": 35
+              }
+            ]
+          }
+        },
+        "say": "For 5 times y, 35 is shared into 5 equal parts. Each part is 7.",
+        "seconds": 7
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "L": {
+            "choose": [
+              "n",
+              "a",
+              "x",
+              "y"
+            ]
+          },
+          "k": {
+            "int": [
+              0,
+              3
+            ]
+          },
+          "a": {
+            "int": [
+              3,
+              20
+            ]
+          },
+          "b": {
+            "int": [
+              3,
+              12
+            ]
+          },
+          "E": "at([L + ' + ' + b + ' = ' + (a + b), L + ' − ' + b + ' = ' + a, b + ' × ' + L + ' = ' + a * b, L + ' ÷ ' + b + ' = ' + a], k)",
+          "ans": "at([a, a + b, a, a * b], k)"
+        },
+        "bands": {
+          "1": {
+            "k": 0,
+            "a": {
+              "int": [
+                3,
+                12
+              ]
+            },
+            "b": {
+              "int": [
+                2,
+                9
+              ]
+            }
+          },
+          "3": {
+            "k": {
+              "choose": [
+                1,
+                2,
+                3
+              ]
+            },
+            "a": {
+              "int": [
+                6,
+                12
+              ]
+            },
+            "b": {
+              "int": [
+                4,
+                12
+              ]
+            }
+          }
+        },
+        "where": [
+          "a != b",
+          "k < 2 || a <= 12"
+        ],
+        "rep": "symbols",
+        "prompt": "{E}. What is {L}?",
+        "widget": {
+          "type": "number-entry"
+        },
+        "answer": "ans",
+        "explain": "Undo it: {at([(a + b) + ' − ' + b, a + ' + ' + b, a * b + ' ÷ ' + b, a + ' × ' + b], k)} = {ans}. So {L} = {ans}.",
+        "misconceptions": [
+          {
+            "id": "same_operation_again",
+            "when": "response == (at([a + 2 * b, a - b, a * b * b, a / b], k)) && ((k != 1 || a > b) && (k != 3 || a % b == 0)) && response != answer",
+            "example": "!((k != 1 || a > b) && (k != 3 || a % b == 0)) ? answer : (at([a + 2 * b, a - b, a * b * b, a / b], k))",
+            "overlapOk": "using the same operation again can land on a small number"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the letter comes first or is multiplied, so it must be undone",
+          "when": "k > 0"
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "L": {
+            "choose": [
+              "n",
+              "a",
+              "x",
+              "y"
+            ]
+          },
+          "m": {
+            "int": [
+              2,
+              6
+            ]
+          },
+          "v": {
+            "int": [
+              3,
+              12
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "m": {
+              "int": [
+                2,
+                4
+              ]
+            },
+            "v": {
+              "int": [
+                3,
+                8
+              ]
+            }
+          },
+          "3": {
+            "m": {
+              "int": [
+                6,
+                9
+              ]
+            },
+            "v": {
+              "int": [
+                7,
+                12
+              ]
+            }
+          }
+        },
+        "where": [
+          "m != v"
+        ],
+        "rep": "bar-model",
+        "prompt": "What is the value of {L}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "bar_model",
+            "bars": [
+              {
+                "parts": "{map(range(1, m), {value: L, size: 1})}",
+                "total": "{m * v}"
+              }
+            ]
+          }
+        },
+        "answer": "v",
+        "explain": "{m} equal parts make {m * v}. {m * v} ÷ {m} = {v}.",
+        "misconceptions": [
+          {
+            "id": "same_operation_again",
+            "when": "response == (m * v - m) && (abs(num(m * v - m) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(m * v - m) - num(answer)) != 1) ? answer : (m * v - m)"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "same_operation_again",
+      "description": "Uses the same operation again instead of undoing it (n − 6 = 10, so 10 − 6 = 4)",
+      "reaction": "Undo the operation instead. It is {answer}.",
+      "hint": "What is the opposite of that operation?"
+    }
+  ]
+}

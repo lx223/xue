@@ -85,3 +85,38 @@ Ids for computing packs. The rules and format are in `misconceptions.md`. An id 
 | `free_to_take` | Thinks anything online is free to use |
 | `footprint_only_posts` | Thinks a digital footprint is only what you post yourself |
 | `bullying_is_teasing` | Thinks repeated unkindness online is only joking, or the target should put up with it |
+
+## Y5
+
+| id | meaning |
+|---|---|
+| `if_always_runs` | Runs the blocks inside an if even when the condition is false |
+| `if_stops_program` | Thinks the program ends when an if condition is false |
+| `boundary_included` | Treats 'less than' or 'more than' as including the number itself |
+| `both_branches_run` | Runs both the if and the else blocks |
+| `branches_swapped` | Takes the else path when the condition is true |
+| `search_is_live` | Thinks a search engine looks through the whole web at the moment you search |
+| `rank_is_truth` | Thinks results are ranked by how true they are, or by a person |
+| `filter_deletes` | Thinks filtering deletes the records that are hidden |
+| `sort_changes_data` | Mixes up sorting (changing the order) and filtering (choosing which to show) |
+| `scam_looks_bad` | Thinks scams are easy to spot because they look bad |
+| `popular_is_true` | Thinks something must be true because many people shared or liked it |
+
+## Y6
+
+| id | meaning |
+|---|---|
+| `set_adds` | Treats set as adding to the variable instead of replacing its value |
+| `change_replaces` | Treats change as replacing the value instead of adding to it |
+| `old_value_kept` | Uses the value from the start instead of the latest one |
+| `variable_is_name` | Reads the variable's name as its value |
+| `change_before_loop_once` | Counts a change inside a loop only once |
+| `packets_travel_together` | Thinks a message travels as one piece, by one route |
+| `internet_is_only_web` | Thinks web pages are the only thing the internet carries |
+| `ai_knows` | Thinks an AI chatbot knows facts and is always right |
+| `ai_feels` | Thinks an AI chatbot has feelings or is a friend |
+| `formula_is_text` | Copies the number into the cell instead of a formula, so it doesn't update |
+| `formula_wrong_cell` | Uses the wrong row or column in a formula |
+| `online_free_to_use` | Thinks pictures and text can be put on your own web page without a licence or credit |
+| `likes_are_worth` | Thinks likes and followers show what a person is worth |
+| `secret_must_be_kept` | Thinks a promise to keep an online secret must never be broken |

@@ -9,12 +9,12 @@ import { defineWidget } from "../types";
 export const widget = defineWidget("code-read", ({ spec, onAnswer }) => {
   const [cell, setCell] = useState<{ x: number; y: number }>();
   const [path, setPath] = useState<string>();
-  const { code, world, tap } = spec;
+  const { code, world, tap, inputs } = spec;
   return (
     <div className="widget-choice">
       {spec.show && <VisualView visual={spec.show} />}
       <div className="w-code">
-        <CodeList code={code} picked={path} onTap={tap === "block" ? (r) => setPath(r.path) : undefined} />
+        <CodeList code={code} inputs={inputs} picked={path} onTap={tap === "block" ? (r) => setPath(r.path) : undefined} />
         {world && (
           <div className="v-world" style={{ width: worldWidth(world) }}>
             <WorldSVG world={world} picked={cell} onTap={tap === "cell" ? setCell : undefined} />

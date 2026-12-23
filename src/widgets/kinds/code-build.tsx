@@ -1,8 +1,9 @@
 // Put a program together: tap a block to add it at the marked place, tap a placed block to move, change or remove it.
-// Run shows what the program does, as often as the child likes, before Check hands it in.
+// Run shows what the program does, as often as the child likes, before Check hands it in. When the program is tried
+// with several inputs or answers, each press of Run moves on to the next one.
 import { Button } from "@ui-sdk/react/button";
 import { useEffect, useState } from "react";
-import { blockText, codeRows, runProgram, type CodeBlock, type CodeRow, type RunResult } from "../../core/code/program";
+import { blockText, codeRows, inputsText, runProgram, type CodeBlock, type CodeRow, type RunResult } from "../../core/code/program";
 import { bump, insertAt, moveBlock, removeAt, slotAfter, type Slot } from "../../core/code/edit";
 import { speak } from "../../ui/speech";
 import { BlockFace, blockClass, CodeList, poseOf, WorldSVG, worldWidth } from "../../visuals/code";
@@ -17,7 +18,8 @@ export const widget = defineWidget("code-build", ({ spec, onAnswer }) => {
   const [code, setCode] = useState<CodeBlock[]>(spec.start ?? []);
   const [slot, setSlot] = useState<Slot>({ list: "", index: spec.start?.length ?? 0 });
   const [picked, setPicked] = useState<string>();
-  const [run, setRun] = useState<{ result: RunResult; step: number }>();
+  const [run, setRun] = useState<{ result: RunResult; step: number; test?: string }>();
+  const [tries, setTries] = useState(0);
   const [stuck, setStuck] = useState(false); // a block uses a variable that nothing has set yet
 
   useEffect(() => {
@@ -58,8 +60,12 @@ export const widget = defineWidget("code-build", ({ spec, onAnswer }) => {
   };
 
   const start = () => {
+    const cases = spec.cases ?? [];
+    const now = cases.length ? tries % cases.length : 0;
+    const given = [inputsText(cases[now]?.inputs), cases[now]?.answers?.length ? `you type ${cases[now].answers.join(", then ")}` : ""].filter(Boolean).join(", ");
+    setTries(tries + 1);
     try {
-      setRun({ result: runProgram(code, { world, ...spec.cases?.[0] }), step: 0 });
+      setRun({ result: runProgram(code, { world, ...cases[now] }), step: 0, test: given && `${cases.length > 1 ? `Test ${now + 1} of ${cases.length}: ` : ""}${given}` });
     } catch {
       setStuck(true);
     }
@@ -67,7 +73,7 @@ export const widget = defineWidget("code-build", ({ spec, onAnswer }) => {
 
   const at = run && run.step > 0 ? run.result.trace[run.step - 1] : undefined;
   const done = run && run.step >= run.result.trace.length;
-  const said = stuck ? "It stopped. A block uses something that isn't set yet." : done && run.result.endless ? "It never stops!" : done && run.result.bumped ? "Bump! The robot hit something." : (at?.out.join("  •  ") || undefined);
+  const said = stuck ? "It stopped. A block uses something that isn't set yet." : done && run.result.endless ? "It never stops!" : done && run.result.bumped ? "Bump! The robot hit something." : (at?.out.join("  •  ") || (done && !world ? "Nothing happens." : undefined));
   const pickedBlock = codeRows(code).find((r) => r.path === picked)?.block;
   const hasNumber = !!picked && (bump(code, picked, 1) !== undefined || bump(code, picked, -1) !== undefined);
 
@@ -107,6 +113,7 @@ export const widget = defineWidget("code-build", ({ spec, onAnswer }) => {
           ))}
         </div>
       </div>
+      {run?.test && <p className="cb-in">{run.test}</p>}
       <p className="w-code-said" aria-live="polite">{said}</p>
       <div className="w-code-go">
         <Button className="btn btn-soft" disabled={!code.length} onClick={start}>

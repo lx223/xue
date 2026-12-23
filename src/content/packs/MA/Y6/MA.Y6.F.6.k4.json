@@ -1,0 +1,454 @@
+{
+  "unit": "MA.Y6.F.6.k4",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y6 maths statutory text (OGL): associate a fraction with division and calculate decimal fraction equivalents [for example, 0.375] for a simple fraction [for example, 3/8]",
+    "KP description MA.Y6.F.6.k4"
+  ],
+  "meta": {
+    "title": "Decimal into fraction"
+  },
+  "intro": "Today: write decimals as simple fractions.",
+  "win": "You can turn decimals into fractions, {name}!",
+  "parentTip": "find a decimal on a label, such as 0.75 litres. What fraction is it?",
+  "episode": {
+    "id": "f6-k4-main",
+    "title": "Read the last place",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "0.36 = 36/100"
+          }
+        },
+        "say": "A path to {setting} is 0.36 of a mile. The last digit is in the hundredths. So it's 36 hundredths.",
+        "seconds": 9
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "36/100 = 9/25"
+          }
+        },
+        "say": "Now simplify. 36 and 100 share 4. Divide both: 9/25.",
+        "seconds": 5
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "0.375 = 375/1000 = 3/8"
+          }
+        },
+        "say": "Three places means thousandths. 375 and 1000 share 125. So it's 3/8.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "0.05"
+          }
+        },
+        "say": "There's a 5, so 5 tenths. That's 1/2! What is it really, in its simplest form?",
+        "seconds": 8,
+        "yourTurn": {
+          "widget": {
+            "type": "exact-entry",
+            "format": "fraction",
+            "show": {
+              "kind": "text",
+              "text": "0.05"
+            },
+            "simplest": true
+          },
+          "answer": {
+            "n": 1,
+            "d": 20
+          },
+          "check": {
+            "kind": "fraction",
+            "simplest": true
+          },
+          "diagnose": [
+            {
+              "response": {
+                "n": 1,
+                "d": 2
+              },
+              "key": "zero_after_point_ignored"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 5 hundredths is 5/100, which is 1/20.",
+            "zero_after_point_ignored": "I didn't see the zero! 0.05 is 5 hundredths: 1/20.",
+            "other": "The 5 is in the hundredths place: 5/100 = 1/20."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "2.4"
+          }
+        },
+        "say": "Your turn. Write it as a mixed number in its simplest form.",
+        "seconds": 6,
+        "yourTurn": {
+          "widget": {
+            "type": "exact-entry",
+            "format": "mixed",
+            "show": {
+              "kind": "text",
+              "text": "2.4"
+            },
+            "simplest": true
+          },
+          "answer": {
+            "w": 2,
+            "n": 2,
+            "d": 5
+          },
+          "check": {
+            "kind": "fraction",
+            "mixed": "required",
+            "simplest": true
+          },
+          "diagnose": [
+            {
+              "response": {
+                "w": 2,
+                "n": 4,
+                "d": 10
+              },
+              "key": "not_simplest"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 4/10 is 2/5, so 2 2/5.",
+            "not_simplest": "That's equal, but 4/10 can be simpler: 2 2/5.",
+            "other": "2 wholes and 4 tenths. 4/10 = 2/5, so 2 2/5."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "f6-k4-reteach",
+    "title": "Say it out loud",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "0.7",
+                "7 tenths",
+                "7/10"
+              ],
+              [
+                "0.35",
+                "35 hundredths",
+                "35/100"
+              ],
+              [
+                "0.125",
+                "125 thousandths",
+                "125/1000"
+              ]
+            ],
+            "header": [
+              "Decimal",
+              "Say",
+              "Fraction"
+            ]
+          }
+        },
+        "say": "Say the decimal by its last place. That tells you the bottom number.",
+        "seconds": 6
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "1 place: 10. 2 places: 100. 3 places: 1000"
+        },
+        "say": "Count the places after the point. That's how many zeros go on the bottom.",
+        "seconds": 7
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "P": {
+            "choose": [
+              10,
+              100
+            ]
+          },
+          "h": {
+            "int": [
+              1,
+              99
+            ]
+          },
+          "x": "h / P",
+          "g": "gcd(h, P)"
+        },
+        "bands": {
+          "1": {
+            "P": 10,
+            "h": {
+              "int": [
+                1,
+                9
+              ]
+            }
+          },
+          "2": {
+            "P": 100,
+            "h": {
+              "int": [
+                12,
+                98
+              ]
+            }
+          },
+          "3": {
+            "P": {
+              "choose": [
+                100,
+                1000,
+                1000
+              ]
+            },
+            "h": {
+              "choose": [
+                2,
+                4,
+                5,
+                6,
+                8,
+                125,
+                375,
+                625,
+                875,
+                24,
+                36,
+                48,
+                72,
+                96
+              ]
+            }
+          }
+        },
+        "where": [
+          "h < P",
+          "h % 10 != 0",
+          "g > 1 || P == 10"
+        ],
+        "rep": "symbols",
+        "prompt": "Write {x} as a fraction in its simplest form.",
+        "widget": {
+          "type": "exact-entry",
+          "format": "fraction",
+          "show": {
+            "kind": "text",
+            "text": "{str(x)}"
+          },
+          "simplest": true
+        },
+        "answer": "frac(h / g, P / g)",
+        "check": {
+          "kind": "fraction",
+          "simplest": true
+        },
+        "answerText": "{h / g}/{P / g}",
+        "explain": "{x} is {h}/{P}. {g > 1 ? 'Divide both by ' + g + ': ' + h / g + '/' + P / g : 'That is as simple as it gets'}.",
+        "misconceptions": [
+          {
+            "id": "not_simplest",
+            "when": "response == ({n: h, d: P}) && (g > 1) && response != answer",
+            "example": "!(g > 1) ? answer : ({n: h, d: P})",
+            "overlapOk": "leaving out the last step always gives an equal fraction"
+          },
+          {
+            "id": "zero_after_point_ignored",
+            "when": "response == (frac(h, P / 10)) && (h < P / 10) && (abs(num(frac(h, P / 10)) - num(answer)) != 1) && response != answer",
+            "example": "((frac(h, P / 10)) == ({n: h, d: P}) && (g > 1)) || !(h < P / 10) || !(abs(num(frac(h, P / 10)) - num(answer)) != 1) ? answer : (frac(h, P / 10))"
+          }
+        ],
+        "band3Trap": {
+          "reason": "a zero after the point, or a third place, changes the bottom number",
+          "when": "P == 1000 || h < 10",
+          "rules": [
+            "zero_after_point_ignored"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "band": 2,
+      "params": {
+        "vars": {
+          "P": {
+            "choose": [
+              10,
+              100
+            ]
+          },
+          "w": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "h": {
+            "int": [
+              2,
+              98
+            ]
+          },
+          "g": "gcd(h, P)"
+        },
+        "where": [
+          "h < P",
+          "h % 10 != 0"
+        ],
+        "rep": "symbols",
+        "prompt": "Write {round(w + h / P, 2)} as a mixed number in its simplest form.",
+        "widget": {
+          "type": "exact-entry",
+          "format": "mixed",
+          "show": {
+            "kind": "text",
+            "text": "{str(round(w + h / P, 2))}"
+          },
+          "simplest": true
+        },
+        "answer": "{w: w, n: h / g, d: P / g}",
+        "check": {
+          "kind": "fraction",
+          "mixed": "required",
+          "simplest": true
+        },
+        "answerText": "{w} {h / g}/{P / g}",
+        "explain": "The whole part is {w}. The rest is {h}/{P}{g > 1 ? ' = ' + h / g + '/' + P / g : ''}. So it is {w} {h / g}/{P / g}.",
+        "misconceptions": [
+          {
+            "id": "not_simplest",
+            "when": "response == ({w: w, n: h, d: P}) && (g > 1) && response != answer",
+            "example": "!(g > 1) ? answer : ({w: w, n: h, d: P})",
+            "overlapOk": "leaving out the last step always gives an equal fraction"
+          },
+          {
+            "id": "whole_dropped",
+            "when": "response == ({n: h / g, d: P / g}) && (abs(num({n: h / g, d: P / g}) - num(answer)) != 1) && response != answer",
+            "example": "(({n: h / g, d: P / g}) == ({w: w, n: h, d: P}) && (g > 1)) || !(abs(num({n: h / g, d: P / g}) - num(answer)) != 1) ? answer : ({n: h / g, d: P / g})",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "band": 1,
+      "params": {
+        "vars": {
+          "h": {
+            "int": [
+              5,
+              95
+            ],
+            "step": 5
+          },
+          "g": "gcd(h, 100)"
+        },
+        "where": [
+          "h != 50"
+        ],
+        "rep": "grid",
+        "prompt": "Which fraction is shaded? Choose the simplest form.",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "fraction",
+            "shape": "grid",
+            "parts": 100,
+            "shaded": "{h}",
+            "rows": 10
+          },
+          "options": [
+            {
+              "label": "{h / g}/{100 / g}",
+              "value": "{h / g}/{100 / g}"
+            },
+            {
+              "label": "{h}/100",
+              "value": "{h}/100"
+            },
+            {
+              "label": "{100 - h}/100",
+              "value": "{100 - h}/100"
+            }
+          ]
+        },
+        "answer": "(h / g) + '/' + (100 / g)",
+        "explain": "{h} of the 100 squares are shaded: {h}/100. Divide both by {g}: {answer}.",
+        "misconceptions": [
+          {
+            "id": "not_simplest",
+            "when": "response == (h + '/100') && (abs(num(h + '/100') - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(h + '/100') - num(answer)) != 1) ? answer : (h + '/100')"
+          },
+          {
+            "id": "left_over_part",
+            "when": "response == ((100 - h) + '/100') && (abs(num((100 - h) + '/100') - num(answer)) != 1) && response != answer",
+            "example": "(((100 - h) + '/100') == (h + '/100') && (abs(num(h + '/100') - num(answer)) != 1)) || !(abs(num((100 - h) + '/100') - num(answer)) != 1) ? answer : ((100 - h) + '/100')"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "not_simplest",
+      "description": "Divides the numerator and denominator by a common factor that isn't the biggest, so the fraction is equal but not in its simplest form (8/12 → 4/6)",
+      "reaction": "It can be simpler: {answer}.",
+      "hint": "Do the top and bottom share a factor?"
+    },
+    {
+      "id": "zero_after_point_ignored",
+      "description": "Thinks a zero straight after the point changes nothing, so treats 2.05 as equal to 2.5",
+      "reaction": "There's a zero after the point. So it is {answer}.",
+      "hint": "Which place is the last digit in?"
+    },
+    {
+      "id": "whole_dropped",
+      "description": "Leaves out the whole-number part of a mixed number when reading, converting or calculating (reads 2 3/4 as 3/4; 11/4 → 3/4; 2 3/10 → 30/100)",
+      "reaction": "Don't lose the whole number: {answer}.",
+      "hint": "What is in front of the point?"
+    },
+    {
+      "id": "left_over_part",
+      "description": "Finds the parts that are left instead of the fraction asked for (3/4 of 24 → 6 left)",
+      "reaction": "That's the part that isn't shaded. Shaded is {answer}.",
+      "hint": "Which squares are coloured in?"
+    }
+  ]
+}

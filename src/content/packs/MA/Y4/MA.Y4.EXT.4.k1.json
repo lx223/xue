@@ -1,0 +1,388 @@
+{
+  "unit": "MA.Y4.EXT.4.k1",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y4 maths guidance (OGL): early algebra: equations, unknowns and simple expressions with letters (extension; previews Y6 algebra)",
+    "KP description MA.Y4.EXT.4.k1"
+  ],
+  "meta": {
+    "title": "Equation or not?"
+  },
+  "intro": "Today: spot an equation by its equals sign.",
+  "win": "You can spot an equation, {name}!",
+  "parentTip": "write some number sentences. Which ones have an equals sign?",
+  "episode": {
+    "id": "ext4-k1-main",
+    "title": "Look for the balance",
+    "beats": [
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "5 + n = 12",
+          "sub": "equation"
+        },
+        "say": "The {items} are hidden in a box, so call the number n. This is an equation, because it has an equals sign.",
+        "seconds": 10
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "5 + n",
+          "sub": "expression"
+        },
+        "say": "This has no equals sign. It is an expression. It's like part of a sentence.",
+        "seconds": 7
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "9 = 4 + 5"
+        },
+        "say": "An equation says that two sides are worth the same. The equals sign can be anywhere.",
+        "seconds": 8
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "7 = n + 2"
+        },
+        "say": "The answer isn't at the end, so this isn't an equation! What is it really?",
+        "seconds": 7,
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "text",
+              "text": "7 = n + 2"
+            },
+            "options": [
+              {
+                "label": "equation",
+                "value": "equation"
+              },
+              {
+                "label": "expression",
+                "value": "expression"
+              }
+            ]
+          },
+          "answer": "equation",
+          "diagnose": [
+            {
+              "response": "expression",
+              "key": "equals_must_be_last"
+            }
+          ],
+          "react": {
+            "correct": "Yes! It has an equals sign, so it is an equation.",
+            "equals_must_be_last": "That's what I said! But the equals sign can go anywhere. It's an equation.",
+            "other": "Look for the equals sign. It's there, so it is an equation."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "3 × a − 1"
+        },
+        "say": "Your turn. Is this an equation or an expression?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "show": {
+              "kind": "text",
+              "text": "3 × a − 1"
+            },
+            "options": [
+              {
+                "label": "equation",
+                "value": "equation"
+              },
+              {
+                "label": "expression",
+                "value": "expression"
+              }
+            ]
+          },
+          "answer": "expression",
+          "diagnose": [
+            {
+              "response": "equation",
+              "key": "letter_means_equation"
+            }
+          ],
+          "react": {
+            "correct": "Yes! There is no equals sign.",
+            "letter_means_equation": "It has a letter, but no equals sign. So it's an expression.",
+            "other": "There's no equals sign, so it is an expression."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "ext4-k1-reteach",
+    "title": "Balance scales",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "5 + n = 12",
+                "5 + n"
+              ],
+              [
+                "10 = 2 × 5",
+                "2 × 5"
+              ]
+            ],
+            "header": [
+              "With =",
+              "Without ="
+            ]
+          }
+        },
+        "say": "Equations have two sides, like balance scales. Expressions have only one part.",
+        "seconds": 6
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "= means the same as"
+        },
+        "say": "If there's an equals sign, it's an equation.",
+        "seconds": 5
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "a": {
+            "int": [
+              2,
+              12
+            ]
+          },
+          "b": {
+            "int": [
+              2,
+              12
+            ]
+          },
+          "L": {
+            "choose": [
+              "n",
+              "a",
+              "x",
+              "y"
+            ]
+          },
+          "k": {
+            "int": [
+              0,
+              5
+            ]
+          },
+          "E": "at([a + ' + ' + L + ' = ' + (a + b), (a + b) + ' = ' + L + ' + ' + a, a * b + ' = ' + a + ' × ' + b, a + ' + ' + L, a + ' × ' + L + ' − ' + b, a + ' × ' + b], k)"
+        },
+        "bands": {
+          "1": {
+            "k": {
+              "choose": [
+                0,
+                0,
+                3,
+                5
+              ]
+            }
+          },
+          "3": {
+            "k": {
+              "choose": [
+                1,
+                2,
+                4,
+                4
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "Is {E} an equation or an expression?",
+        "widget": {
+          "type": "single-choice",
+          "options": [
+            {
+              "label": "equation",
+              "value": "equation"
+            },
+            {
+              "label": "expression",
+              "value": "expression"
+            }
+          ]
+        },
+        "answer": "k < 3 ? 'equation' : 'expression'",
+        "explain": "{k < 3 ? 'It has an equals sign, so it is an equation' : 'It has no equals sign, so it is an expression'}.",
+        "shuffle": false,
+        "misconceptions": [
+          {
+            "id": "equals_must_be_last",
+            "when": "response == ('expression') && (k == 1 || k == 2) && (abs(num('expression') - num(answer)) != 1) && response != answer",
+            "example": "!(k == 1 || k == 2) || !(abs(num('expression') - num(answer)) != 1) ? answer : ('expression')"
+          },
+          {
+            "id": "letter_means_equation",
+            "when": "response == ('equation') && (k == 3 || k == 4) && (abs(num('equation') - num(answer)) != 1) && response != answer",
+            "example": "(('equation') == ('expression') && (k == 1 || k == 2) && (abs(num('expression') - num(answer)) != 1)) || !(k == 3 || k == 4) || !(abs(num('equation') - num(answer)) != 1) ? answer : ('equation')"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the equals sign comes first, or there is a letter but no equals sign",
+          "when": "k != 0"
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "band": 1,
+      "params": {
+        "vars": {
+          "a": {
+            "int": [
+              2,
+              12
+            ]
+          },
+          "b": {
+            "int": [
+              2,
+              12
+            ]
+          },
+          "L": {
+            "choose": [
+              "n",
+              "a",
+              "x",
+              "y"
+            ]
+          }
+        },
+        "where": [
+          "a != b"
+        ],
+        "rep": "text-passage",
+        "prompt": "Which one is an equation?",
+        "widget": {
+          "type": "single-choice",
+          "options": [
+            {
+              "label": "{a} + {L} = {a + b}",
+              "value": "{a} + {L} = {a + b}"
+            },
+            {
+              "label": "{a} + {L}",
+              "value": "{a} + {L}"
+            },
+            {
+              "label": "{b} × {a}",
+              "value": "{b} × {a}"
+            }
+          ]
+        },
+        "answer": "a + ' + ' + L + ' = ' + (a + b)",
+        "explain": "Only one of them has an equals sign: {answer}.",
+        "misconceptions": [
+          {
+            "id": "letter_means_equation",
+            "when": "response == (a + ' + ' + L) && (abs(num(a + ' + ' + L) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(a + ' + ' + L) - num(answer)) != 1) ? answer : (a + ' + ' + L)"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "band": 3,
+      "params": {
+        "vars": {
+          "a": {
+            "int": [
+              3,
+              12
+            ]
+          },
+          "b": {
+            "int": [
+              3,
+              12
+            ]
+          },
+          "L": {
+            "choose": [
+              "n",
+              "a",
+              "x"
+            ]
+          }
+        },
+        "where": [
+          "a != b",
+          "a != 2 * b"
+        ],
+        "rep": "symbols",
+        "prompt": "Which equation is true when {L} = {b}?",
+        "widget": {
+          "type": "single-choice",
+          "options": [
+            {
+              "label": "{a + b} = {a} + {L}",
+              "value": "{a + b} = {a} + {L}"
+            },
+            {
+              "label": "{a} × {L} = {a + b}",
+              "value": "{a} × {L} = {a + b}"
+            },
+            {
+              "label": "{L} + {b} = {a}",
+              "value": "{L} + {b} = {a}"
+            }
+          ]
+        },
+        "answer": "(a + b) + ' = ' + a + ' + ' + L",
+        "explain": "Put {b} in place of {L}: {a} + {b} = {a + b}. Both sides match.",
+        "misconceptions": [
+          {
+            "id": "equals_must_be_last",
+            "when": "response == (a + ' × ' + L + ' = ' + (a + b)) && (abs(num(a + ' × ' + L + ' = ' + (a + b)) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(a + ' × ' + L + ' = ' + (a + b)) - num(answer)) != 1) ? answer : (a + ' × ' + L + ' = ' + (a + b))"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "equals_must_be_last",
+      "description": "Thinks an equation must end with '= answer', so doesn't accept 7 = n + 2",
+      "reaction": "The equals sign can go anywhere. It is {answer}.",
+      "hint": "Can you see an equals sign?"
+    },
+    {
+      "id": "letter_means_equation",
+      "description": "Thinks anything with a letter in it is an equation",
+      "reaction": "A letter isn't enough. Look for the equals sign: {answer}.",
+      "hint": "Is there an equals sign?"
+    }
+  ]
+}

@@ -1,0 +1,447 @@
+{
+  "unit": "MA.Y5.NPV.5.k2",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y5 maths statutory text (OGL): solve number problems and practical problems that involve all of the above",
+    "KP description MA.Y5.NPV.5.k2"
+  ],
+  "meta": {
+    "title": "Rounding detective"
+  },
+  "intro": "Today: find the mystery number from rounding clues.",
+  "win": "You are a rounding detective, {name}!",
+  "parentTip": "think of a number and round it. Can someone find the smallest and largest it could be?",
+  "episode": {
+    "id": "npv5-k2-main",
+    "title": "Work backwards",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "? rounds to 4000"
+          }
+        },
+        "say": "A sign says about 4000 {items}, to the nearest thousand. What could the real number be?",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 3000,
+            "max": 5000,
+            "step": 500,
+            "labelEvery": 10,
+            "arrow": 4000
+          }
+        },
+        "say": "Anything from 3500 up to just under 4500 rounds to 4000.",
+        "seconds": 6
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "3500 to 4499"
+        },
+        "say": "The smallest is 3,500, because halfway rounds up. The largest whole number is 4499.",
+        "seconds": 7
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "rounds to 600 (nearest 100)"
+          }
+        },
+        "say": "What's the largest whole number? 650 is halfway, so 650! What is it really?",
+        "seconds": 7,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "largest that rounds to 600"
+            }
+          },
+          "answer": 649,
+          "diagnose": [
+            {
+              "response": 650,
+              "key": "halfway_included"
+            },
+            {
+              "response": 600,
+              "key": "range_from_multiple"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 650 would round up to 700. So 649.",
+            "halfway_included": "That's what I said! But 650 rounds up to 700. One less is 649.",
+            "range_from_multiple": "600 rounds to 600, but so do bigger numbers. Go up to 649.",
+            "other": "650 rounds up to 700. The number just before it is 649."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "rounds to 7000 (nearest 1000)"
+          }
+        },
+        "say": "Your turn. What is the smallest whole number that rounds to 7000?",
+        "seconds": 6,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "smallest that rounds to 7000"
+            }
+          },
+          "answer": 6500,
+          "diagnose": [
+            {
+              "response": 6995,
+              "key": "used_ten_range"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 6500 is halfway, and halfway rounds up.",
+            "used_ten_range": "That is for the nearest 10. For the nearest 1000, go back 500: 6500.",
+            "other": "Halfway between 6000 and 7000 is 6500. It rounds up to 7000."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv5-k2-reteach",
+    "title": "Halfway marks",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 500,
+            "max": 700,
+            "step": 50,
+            "labelEvery": 10,
+            "arrow": 600
+          }
+        },
+        "say": "Mark halfway on each side of 600. That's 550 and 650.",
+        "seconds": 6
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "550 in, 650 out"
+        },
+        "say": "The lower mark rounds up to 600. The upper mark rounds up to 700, so it's out.",
+        "seconds": 8
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "k": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "p": {
+            "choose": [
+              10,
+              100,
+              1000
+            ]
+          },
+          "q": {
+            "int": [
+              2,
+              60
+            ]
+          },
+          "m": "p * q"
+        },
+        "bands": {
+          "1": {
+            "p": {
+              "choose": [
+                10,
+                100
+              ]
+            },
+            "k": 0,
+            "q": {
+              "int": [
+                2,
+                9
+              ]
+            }
+          },
+          "3": {
+            "p": {
+              "choose": [
+                1000,
+                10000
+              ]
+            },
+            "k": {
+              "choose": [
+                0,
+                1,
+                1
+              ]
+            }
+          }
+        },
+        "rep": "number-line",
+        "prompt": "What is the {k == 0 ? 'smallest' : 'largest'} whole number that rounds to {(m >= 1000000 ? str(floor(m / 1000000)) + ',' + slice(str(1000 + floor(m / 1000) % 1000), 1) + ',' + slice(str(1000 + m % 1000), 1) : (m >= 10000 ? str(floor(m / 1000)) + ',' + slice(str(1000 + m % 1000), 1) : str(m)))} to the nearest {(p >= 1000000 ? str(floor(p / 1000000)) + ',' + slice(str(1000 + floor(p / 1000) % 1000), 1) + ',' + slice(str(1000 + p % 1000), 1) : (p >= 10000 ? str(floor(p / 1000)) + ',' + slice(str(1000 + p % 1000), 1) : str(p)))}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "number_line",
+            "min": "{m - p}",
+            "max": "{m + p}",
+            "step": "{p / 2}",
+            "labelEvery": 2,
+            "arrow": "{m}"
+          }
+        },
+        "answer": "k == 0 ? m - p / 2 : m + p / 2 - 1",
+        "answerText": "{((answer) >= 1000000 ? str(floor((answer) / 1000000)) + ',' + slice(str(1000 + floor((answer) / 1000) % 1000), 1) + ',' + slice(str(1000 + (answer) % 1000), 1) : ((answer) >= 10000 ? str(floor((answer) / 1000)) + ',' + slice(str(1000 + (answer) % 1000), 1) : str((answer))))}",
+        "explain": "Halfway {k == 0 ? 'below' : 'above'} is {((k == 0 ? m - p / 2 : m + p / 2) >= 1000000 ? str(floor((k == 0 ? m - p / 2 : m + p / 2) / 1000000)) + ',' + slice(str(1000 + floor((k == 0 ? m - p / 2 : m + p / 2) / 1000) % 1000), 1) + ',' + slice(str(1000 + (k == 0 ? m - p / 2 : m + p / 2) % 1000), 1) : ((k == 0 ? m - p / 2 : m + p / 2) >= 10000 ? str(floor((k == 0 ? m - p / 2 : m + p / 2) / 1000)) + ',' + slice(str(1000 + (k == 0 ? m - p / 2 : m + p / 2) % 1000), 1) : str((k == 0 ? m - p / 2 : m + p / 2))))}. {k == 0 ? 'Halfway rounds up, so it counts' : 'Halfway rounds up to the next one, so take one less: ' + ((m + p / 2 - 1) >= 1000000 ? str(floor((m + p / 2 - 1) / 1000000)) + ',' + slice(str(1000 + floor((m + p / 2 - 1) / 1000) % 1000), 1) + ',' + slice(str(1000 + (m + p / 2 - 1) % 1000), 1) : ((m + p / 2 - 1) >= 10000 ? str(floor((m + p / 2 - 1) / 1000)) + ',' + slice(str(1000 + (m + p / 2 - 1) % 1000), 1) : str((m + p / 2 - 1))))}.",
+        "misconceptions": [
+          {
+            "id": "halfway_included",
+            "when": "response == (m + p / 2) && (k == 1) && response != answer",
+            "example": "!(k == 1) ? answer : (m + p / 2)",
+            "overlapOk": "it is one more than the answer, and it is the same error every time"
+          },
+          {
+            "id": "range_from_multiple",
+            "when": "response == (m) && (abs(num(m) - num(answer)) != 1) && response != answer",
+            "example": "((m) == (m + p / 2) && (k == 1)) || !(abs(num(m) - num(answer)) != 1) ? answer : (m)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          },
+          {
+            "id": "used_ten_range",
+            "when": "response == (k == 0 ? m - 5 : m + 4) && (p > 10) && (abs(num(k == 0 ? m - 5 : m + 4) - num(answer)) != 1) && response != answer",
+            "example": "((k == 0 ? m - 5 : m + 4) == (m + p / 2) && (k == 1)) || ((k == 0 ? m - 5 : m + 4) == (m) && (abs(num(m) - num(answer)) != 1)) || !(p > 10) || !(abs(num(k == 0 ? m - 5 : m + 4) - num(answer)) != 1) ? answer : (k == 0 ? m - 5 : m + 4)"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the largest number is one below halfway",
+          "when": "k == 1"
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "p": {
+            "choose": [
+              100,
+              1000
+            ]
+          },
+          "q": {
+            "int": [
+              3,
+              60
+            ]
+          },
+          "m": "p * q",
+          "r": {
+            "int": [
+              1,
+              40
+            ]
+          },
+          "s": {
+            "int": [
+              1,
+              40
+            ]
+          },
+          "t": {
+            "int": [
+              1,
+              40
+            ]
+          },
+          "u": {
+            "choose": [
+              -1,
+              1
+            ]
+          },
+          "n1": "m + u * (p / 2 - r * p / 100)",
+          "n2": "m + p / 2 + s * p / 100",
+          "n3": "m - p / 2 - t * p / 100"
+        },
+        "bands": {
+          "1": {
+            "p": 100,
+            "q": {
+              "int": [
+                3,
+                9
+              ]
+            },
+            "r": {
+              "int": [
+                20,
+                40
+              ]
+            }
+          },
+          "3": {
+            "p": 1000,
+            "r": {
+              "int": [
+                1,
+                6
+              ]
+            },
+            "s": {
+              "int": [
+                0,
+                6
+              ]
+            },
+            "t": {
+              "int": [
+                1,
+                6
+              ]
+            }
+          }
+        },
+        "rep": "text-passage",
+        "prompt": "My number is {(n1 >= 1000000 ? str(floor(n1 / 1000000)) + ',' + slice(str(1000 + floor(n1 / 1000) % 1000), 1) + ',' + slice(str(1000 + n1 % 1000), 1) : (n1 >= 10000 ? str(floor(n1 / 1000)) + ',' + slice(str(1000 + n1 % 1000), 1) : str(n1)))}, {(n2 >= 1000000 ? str(floor(n2 / 1000000)) + ',' + slice(str(1000 + floor(n2 / 1000) % 1000), 1) + ',' + slice(str(1000 + n2 % 1000), 1) : (n2 >= 10000 ? str(floor(n2 / 1000)) + ',' + slice(str(1000 + n2 % 1000), 1) : str(n2)))} or {(n3 >= 1000000 ? str(floor(n3 / 1000000)) + ',' + slice(str(1000 + floor(n3 / 1000) % 1000), 1) + ',' + slice(str(1000 + n3 % 1000), 1) : (n3 >= 10000 ? str(floor(n3 / 1000)) + ',' + slice(str(1000 + n3 % 1000), 1) : str(n3)))}. It rounds to {(m >= 1000000 ? str(floor(m / 1000000)) + ',' + slice(str(1000 + floor(m / 1000) % 1000), 1) + ',' + slice(str(1000 + m % 1000), 1) : (m >= 10000 ? str(floor(m / 1000)) + ',' + slice(str(1000 + m % 1000), 1) : str(m)))} to the nearest {p}. Which is it?",
+        "say": "My number is one of these. It rounds to {(m >= 1000000 ? str(floor(m / 1000000)) + ',' + slice(str(1000 + floor(m / 1000) % 1000), 1) + ',' + slice(str(1000 + m % 1000), 1) : (m >= 10000 ? str(floor(m / 1000)) + ',' + slice(str(1000 + m % 1000), 1) : str(m)))} to the nearest {p}. Which is it?",
+        "widget": {
+          "type": "single-choice",
+          "options": [
+            {
+              "label": "{(n1 >= 1000000 ? str(floor(n1 / 1000000)) + ',' + slice(str(1000 + floor(n1 / 1000) % 1000), 1) + ',' + slice(str(1000 + n1 % 1000), 1) : (n1 >= 10000 ? str(floor(n1 / 1000)) + ',' + slice(str(1000 + n1 % 1000), 1) : str(n1)))}",
+              "value": "{(n1 >= 1000000 ? str(floor(n1 / 1000000)) + ',' + slice(str(1000 + floor(n1 / 1000) % 1000), 1) + ',' + slice(str(1000 + n1 % 1000), 1) : (n1 >= 10000 ? str(floor(n1 / 1000)) + ',' + slice(str(1000 + n1 % 1000), 1) : str(n1)))}"
+            },
+            {
+              "label": "{(n2 >= 1000000 ? str(floor(n2 / 1000000)) + ',' + slice(str(1000 + floor(n2 / 1000) % 1000), 1) + ',' + slice(str(1000 + n2 % 1000), 1) : (n2 >= 10000 ? str(floor(n2 / 1000)) + ',' + slice(str(1000 + n2 % 1000), 1) : str(n2)))}",
+              "value": "{(n2 >= 1000000 ? str(floor(n2 / 1000000)) + ',' + slice(str(1000 + floor(n2 / 1000) % 1000), 1) + ',' + slice(str(1000 + n2 % 1000), 1) : (n2 >= 10000 ? str(floor(n2 / 1000)) + ',' + slice(str(1000 + n2 % 1000), 1) : str(n2)))}"
+            },
+            {
+              "label": "{(n3 >= 1000000 ? str(floor(n3 / 1000000)) + ',' + slice(str(1000 + floor(n3 / 1000) % 1000), 1) + ',' + slice(str(1000 + n3 % 1000), 1) : (n3 >= 10000 ? str(floor(n3 / 1000)) + ',' + slice(str(1000 + n3 % 1000), 1) : str(n3)))}",
+              "value": "{(n3 >= 1000000 ? str(floor(n3 / 1000000)) + ',' + slice(str(1000 + floor(n3 / 1000) % 1000), 1) + ',' + slice(str(1000 + n3 % 1000), 1) : (n3 >= 10000 ? str(floor(n3 / 1000)) + ',' + slice(str(1000 + n3 % 1000), 1) : str(n3)))}"
+            }
+          ]
+        },
+        "answer": "(n1 >= 1000000 ? str(floor(n1 / 1000000)) + ',' + slice(str(1000 + floor(n1 / 1000) % 1000), 1) + ',' + slice(str(1000 + n1 % 1000), 1) : (n1 >= 10000 ? str(floor(n1 / 1000)) + ',' + slice(str(1000 + n1 % 1000), 1) : str(n1)))",
+        "explain": "{(n1 >= 1000000 ? str(floor(n1 / 1000000)) + ',' + slice(str(1000 + floor(n1 / 1000) % 1000), 1) + ',' + slice(str(1000 + n1 % 1000), 1) : (n1 >= 10000 ? str(floor(n1 / 1000)) + ',' + slice(str(1000 + n1 % 1000), 1) : str(n1)))} is between {((m - p / 2) >= 1000000 ? str(floor((m - p / 2) / 1000000)) + ',' + slice(str(1000 + floor((m - p / 2) / 1000) % 1000), 1) + ',' + slice(str(1000 + (m - p / 2) % 1000), 1) : ((m - p / 2) >= 10000 ? str(floor((m - p / 2) / 1000)) + ',' + slice(str(1000 + (m - p / 2) % 1000), 1) : str((m - p / 2))))} and {((m + p / 2) >= 1000000 ? str(floor((m + p / 2) / 1000000)) + ',' + slice(str(1000 + floor((m + p / 2) / 1000) % 1000), 1) + ',' + slice(str(1000 + (m + p / 2) % 1000), 1) : ((m + p / 2) >= 10000 ? str(floor((m + p / 2) / 1000)) + ',' + slice(str(1000 + (m + p / 2) % 1000), 1) : str((m + p / 2))))}, so it rounds to {(m >= 1000000 ? str(floor(m / 1000000)) + ',' + slice(str(1000 + floor(m / 1000) % 1000), 1) + ',' + slice(str(1000 + m % 1000), 1) : (m >= 10000 ? str(floor(m / 1000)) + ',' + slice(str(1000 + m % 1000), 1) : str(m)))}. The others don't.",
+        "misconceptions": [
+          {
+            "id": "halfway_included",
+            "when": "response == ((n2 >= 1000000 ? str(floor(n2 / 1000000)) + ',' + slice(str(1000 + floor(n2 / 1000) % 1000), 1) + ',' + slice(str(1000 + n2 % 1000), 1) : (n2 >= 10000 ? str(floor(n2 / 1000)) + ',' + slice(str(1000 + n2 % 1000), 1) : str(n2)))) && (s <= 6) && (abs(num((n2 >= 1000000 ? str(floor(n2 / 1000000)) + ',' + slice(str(1000 + floor(n2 / 1000) % 1000), 1) + ',' + slice(str(1000 + n2 % 1000), 1) : (n2 >= 10000 ? str(floor(n2 / 1000)) + ',' + slice(str(1000 + n2 % 1000), 1) : str(n2)))) - num(answer)) != 1) && response != answer",
+            "example": "!(s <= 6) || !(abs(num((n2 >= 1000000 ? str(floor(n2 / 1000000)) + ',' + slice(str(1000 + floor(n2 / 1000) % 1000), 1) + ',' + slice(str(1000 + n2 % 1000), 1) : (n2 >= 10000 ? str(floor(n2 / 1000)) + ',' + slice(str(1000 + n2 % 1000), 1) : str(n2)))) - num(answer)) != 1) ? answer : ((n2 >= 1000000 ? str(floor(n2 / 1000000)) + ',' + slice(str(1000 + floor(n2 / 1000) % 1000), 1) + ',' + slice(str(1000 + n2 % 1000), 1) : (n2 >= 10000 ? str(floor(n2 / 1000)) + ',' + slice(str(1000 + n2 % 1000), 1) : str(n2))))",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "band": 3,
+      "params": {
+        "vars": {
+          "p": {
+            "choose": [
+              100,
+              1000
+            ]
+          },
+          "q": {
+            "int": [
+              3,
+              30
+            ]
+          },
+          "m": "p * q",
+          "a": {
+            "int": [
+              5,
+              49
+            ]
+          },
+          "b": {
+            "int": [
+              1,
+              30
+            ]
+          }
+        },
+        "rep": "symbols",
+        "prompt": "Which numbers round to {(m >= 1000000 ? str(floor(m / 1000000)) + ',' + slice(str(1000 + floor(m / 1000) % 1000), 1) + ',' + slice(str(1000 + m % 1000), 1) : (m >= 10000 ? str(floor(m / 1000)) + ',' + slice(str(1000 + m % 1000), 1) : str(m)))} to the nearest {p}? Choose all of them.",
+        "widget": {
+          "type": "multi-choice",
+          "options": [
+            {
+              "label": "{((m - p / 2) >= 1000000 ? str(floor((m - p / 2) / 1000000)) + ',' + slice(str(1000 + floor((m - p / 2) / 1000) % 1000), 1) + ',' + slice(str(1000 + (m - p / 2) % 1000), 1) : ((m - p / 2) >= 10000 ? str(floor((m - p / 2) / 1000)) + ',' + slice(str(1000 + (m - p / 2) % 1000), 1) : str((m - p / 2))))}",
+              "value": "{((m - p / 2) >= 1000000 ? str(floor((m - p / 2) / 1000000)) + ',' + slice(str(1000 + floor((m - p / 2) / 1000) % 1000), 1) + ',' + slice(str(1000 + (m - p / 2) % 1000), 1) : ((m - p / 2) >= 10000 ? str(floor((m - p / 2) / 1000)) + ',' + slice(str(1000 + (m - p / 2) % 1000), 1) : str((m - p / 2))))}"
+            },
+            {
+              "label": "{((m + p / 2) >= 1000000 ? str(floor((m + p / 2) / 1000000)) + ',' + slice(str(1000 + floor((m + p / 2) / 1000) % 1000), 1) + ',' + slice(str(1000 + (m + p / 2) % 1000), 1) : ((m + p / 2) >= 10000 ? str(floor((m + p / 2) / 1000)) + ',' + slice(str(1000 + (m + p / 2) % 1000), 1) : str((m + p / 2))))}",
+              "value": "{((m + p / 2) >= 1000000 ? str(floor((m + p / 2) / 1000000)) + ',' + slice(str(1000 + floor((m + p / 2) / 1000) % 1000), 1) + ',' + slice(str(1000 + (m + p / 2) % 1000), 1) : ((m + p / 2) >= 10000 ? str(floor((m + p / 2) / 1000)) + ',' + slice(str(1000 + (m + p / 2) % 1000), 1) : str((m + p / 2))))}"
+            },
+            {
+              "label": "{((m + a * p / 100) >= 1000000 ? str(floor((m + a * p / 100) / 1000000)) + ',' + slice(str(1000 + floor((m + a * p / 100) / 1000) % 1000), 1) + ',' + slice(str(1000 + (m + a * p / 100) % 1000), 1) : ((m + a * p / 100) >= 10000 ? str(floor((m + a * p / 100) / 1000)) + ',' + slice(str(1000 + (m + a * p / 100) % 1000), 1) : str((m + a * p / 100))))}",
+              "value": "{((m + a * p / 100) >= 1000000 ? str(floor((m + a * p / 100) / 1000000)) + ',' + slice(str(1000 + floor((m + a * p / 100) / 1000) % 1000), 1) + ',' + slice(str(1000 + (m + a * p / 100) % 1000), 1) : ((m + a * p / 100) >= 10000 ? str(floor((m + a * p / 100) / 1000)) + ',' + slice(str(1000 + (m + a * p / 100) % 1000), 1) : str((m + a * p / 100))))}"
+            },
+            {
+              "label": "{((m - p / 2 - b * p / 100) >= 1000000 ? str(floor((m - p / 2 - b * p / 100) / 1000000)) + ',' + slice(str(1000 + floor((m - p / 2 - b * p / 100) / 1000) % 1000), 1) + ',' + slice(str(1000 + (m - p / 2 - b * p / 100) % 1000), 1) : ((m - p / 2 - b * p / 100) >= 10000 ? str(floor((m - p / 2 - b * p / 100) / 1000)) + ',' + slice(str(1000 + (m - p / 2 - b * p / 100) % 1000), 1) : str((m - p / 2 - b * p / 100))))}",
+              "value": "{((m - p / 2 - b * p / 100) >= 1000000 ? str(floor((m - p / 2 - b * p / 100) / 1000000)) + ',' + slice(str(1000 + floor((m - p / 2 - b * p / 100) / 1000) % 1000), 1) + ',' + slice(str(1000 + (m - p / 2 - b * p / 100) % 1000), 1) : ((m - p / 2 - b * p / 100) >= 10000 ? str(floor((m - p / 2 - b * p / 100) / 1000)) + ',' + slice(str(1000 + (m - p / 2 - b * p / 100) % 1000), 1) : str((m - p / 2 - b * p / 100))))}"
+            }
+          ]
+        },
+        "answer": "[((m - p / 2) >= 1000000 ? str(floor((m - p / 2) / 1000000)) + ',' + slice(str(1000 + floor((m - p / 2) / 1000) % 1000), 1) + ',' + slice(str(1000 + (m - p / 2) % 1000), 1) : ((m - p / 2) >= 10000 ? str(floor((m - p / 2) / 1000)) + ',' + slice(str(1000 + (m - p / 2) % 1000), 1) : str((m - p / 2)))), ((m + a * p / 100) >= 1000000 ? str(floor((m + a * p / 100) / 1000000)) + ',' + slice(str(1000 + floor((m + a * p / 100) / 1000) % 1000), 1) + ',' + slice(str(1000 + (m + a * p / 100) % 1000), 1) : ((m + a * p / 100) >= 10000 ? str(floor((m + a * p / 100) / 1000)) + ',' + slice(str(1000 + (m + a * p / 100) % 1000), 1) : str((m + a * p / 100))))]",
+        "explain": "They go from {((m - p / 2) >= 1000000 ? str(floor((m - p / 2) / 1000000)) + ',' + slice(str(1000 + floor((m - p / 2) / 1000) % 1000), 1) + ',' + slice(str(1000 + (m - p / 2) % 1000), 1) : ((m - p / 2) >= 10000 ? str(floor((m - p / 2) / 1000)) + ',' + slice(str(1000 + (m - p / 2) % 1000), 1) : str((m - p / 2))))} up to just under {((m + p / 2) >= 1000000 ? str(floor((m + p / 2) / 1000000)) + ',' + slice(str(1000 + floor((m + p / 2) / 1000) % 1000), 1) + ',' + slice(str(1000 + (m + p / 2) % 1000), 1) : ((m + p / 2) >= 10000 ? str(floor((m + p / 2) / 1000)) + ',' + slice(str(1000 + (m + p / 2) % 1000), 1) : str((m + p / 2))))}. The lower halfway number is in, and the upper one is out."
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "halfway_included",
+      "description": "Includes the upper halfway number, which really rounds up (says 75 is the largest that rounds to 70)",
+      "reaction": "The upper halfway number rounds up to the next one. So it is {answer}.",
+      "hint": "Does halfway round up or down?"
+    },
+    {
+      "id": "range_from_multiple",
+      "description": "Thinks the rounded number itself is the smallest or largest it could have been (300 for 300)",
+      "reaction": "Other numbers round there too. Go as far as you can: {answer}.",
+      "hint": "How far can you go before it rounds somewhere else?"
+    },
+    {
+      "id": "used_ten_range",
+      "description": "Uses the 5 below and 4 above for tens when rounding to 100 or 1000 (says 295 is the smallest that rounds to 300)",
+      "reaction": "That works for the nearest 10. This time the answer is {answer}.",
+      "hint": "What is half of the place you are rounding to?"
+    }
+  ]
+}

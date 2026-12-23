@@ -1,0 +1,789 @@
+{
+  "unit": "CO.Y5.PRG.2.k2",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22, computing",
+  "sources": [
+    "NC computing statutory text (OGL): design, write and debug programs that accomplish specific goals, including controlling or simulating physical systems; solve problems by decomposing them into smaller parts",
+    "KP description CO.Y5.PRG.2.k2"
+  ],
+  "intro": "Today: we build a quiz show.",
+  "win": "You built a quiz, {name}!",
+  "parentTip": "write three quiz questions each. What should the program say for a right answer? And for a wrong one?",
+  "episode": {
+    "id": "prg2-k2-main",
+    "title": "Make a quiz with input",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "ask",
+                "text": "What is 6 × 7?",
+                "var": "answer"
+              }
+            ]
+          }
+        },
+        "seconds": 9,
+        "say": "Ask puts a question on the screen and waits. The answer is kept so I can use it."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "ask",
+                "text": "What is 6 × 7?",
+                "var": "answer"
+              },
+              {
+                "do": "if",
+                "cond": "answer == 42",
+                "then": [
+                  {
+                    "do": "say",
+                    "text": "Correct"
+                  }
+                ],
+                "else": [
+                  {
+                    "do": "say",
+                    "text": "Not quite"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "seconds": 4,
+        "say": "Then an if checks it."
+      },
+      {
+        "scene": "CodeRun",
+        "props": {
+          "code": [
+            {
+              "do": "ask",
+              "text": "What is 6 × 7?",
+              "var": "answer"
+            },
+            {
+              "do": "if",
+              "cond": "answer == 42",
+              "then": [
+                {
+                  "do": "say",
+                  "text": "Correct"
+                }
+              ],
+              "else": [
+                {
+                  "do": "say",
+                  "text": "Not quite"
+                }
+              ]
+            }
+          ],
+          "answers": [
+            42
+          ]
+        },
+        "seconds": 6,
+        "say": "Let's test it with 42."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "ask",
+                "text": "How many legs has a spider?",
+                "var": "answer"
+              },
+              {
+                "do": "if",
+                "cond": "answer == 8",
+                "then": [
+                  {
+                    "do": "say",
+                    "text": "Correct"
+                  }
+                ],
+                "else": [
+                  {
+                    "do": "say",
+                    "text": "Not quite"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "seconds": 9,
+        "say": "I put the if before the ask. It said Not quite before I typed anything! What's the right order?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "options": [
+              {
+                "label": "ask, then if",
+                "value": "ask, then if"
+              },
+              {
+                "label": "if, then ask",
+                "value": "if, then ask"
+              }
+            ]
+          },
+          "answer": "ask, then if",
+          "react": {
+            "correct": "Yes! You need an answer before you can check it.",
+            "other": "Ask first. Then there's an answer to check."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "5 × 5",
+          "sub": "ask, then check"
+        },
+        "seconds": 4,
+        "say": "Your turn. Finish the quiz.",
+        "yourTurn": {
+          "widget": {
+            "type": "code-build",
+            "palette": [
+              {
+                "do": "ask",
+                "text": "What is 5 × 5?",
+                "var": "answer"
+              },
+              {
+                "do": "if",
+                "cond": "answer == 25",
+                "then": [],
+                "else": []
+              },
+              {
+                "do": "say",
+                "text": "Correct"
+              },
+              {
+                "do": "say",
+                "text": "Not quite"
+              }
+            ],
+            "cases": [
+              {
+                "answers": [
+                  25
+                ]
+              },
+              {
+                "answers": [
+                  20
+                ]
+              }
+            ]
+          },
+          "answer": [
+            {
+              "do": "ask",
+              "text": "What is 5 × 5?",
+              "var": "answer"
+            },
+            {
+              "do": "if",
+              "cond": "answer == 25",
+              "then": [
+                {
+                  "do": "say",
+                  "text": "Correct"
+                }
+              ],
+              "else": [
+                {
+                  "do": "say",
+                  "text": "Not quite"
+                }
+              ]
+            }
+          ],
+          "react": {
+            "correct": "Yes! That's a working quiz question.",
+            "other": "Ask first. Then the if, with Correct in the first path and Not quite in else."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "prg2-k2-reteach",
+    "title": "Another way to see it",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "icon",
+                "icon": "speech-balloon"
+              },
+              {
+                "kind": "icon",
+                "icon": "ear"
+              },
+              {
+                "kind": "icon",
+                "icon": "speech-balloon"
+              }
+            ]
+          }
+        },
+        "seconds": 6,
+        "say": "A quiz host asks, listens, then replies. The program does the same."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "header": [
+              "Type",
+              "It should say"
+            ],
+            "rows": [
+              [
+                "8",
+                "Correct"
+              ],
+              [
+                "6",
+                "Not quite"
+              ]
+            ]
+          }
+        },
+        "seconds": 6,
+        "say": "Test it twice: once with a right answer, once with a wrong one."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "code-blocks",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Build a quiz question about days in a week.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "ask",
+                  "text": "How many days in a week?",
+                  "var": "answer"
+                },
+                {
+                  "do": "if",
+                  "cond": "answer == 7",
+                  "then": [],
+                  "else": []
+                },
+                {
+                  "do": "say",
+                  "text": "Correct"
+                },
+                {
+                  "do": "say",
+                  "text": "Not quite"
+                }
+              ],
+              "cases": [
+                {
+                  "answers": [
+                    7
+                  ]
+                },
+                {
+                  "answers": [
+                    8
+                  ]
+                }
+              ]
+            },
+            "answer": [
+              {
+                "do": "ask",
+                "text": "How many days in a week?",
+                "var": "answer"
+              },
+              {
+                "do": "if",
+                "cond": "answer == 7",
+                "then": [
+                  {
+                    "do": "say",
+                    "text": "Correct"
+                  }
+                ],
+                "else": [
+                  {
+                    "do": "say",
+                    "text": "Not quite"
+                  }
+                ]
+              }
+            ],
+            "explain": "Ask first. Then check for 7.",
+            "answerText": "ask, then if answer = 7: Correct, else: Not quite"
+          },
+          {
+            "band": 1,
+            "prompt": "Build a quiz question about 9 × 3.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "ask",
+                  "text": "What is 9 × 3?",
+                  "var": "answer"
+                },
+                {
+                  "do": "if",
+                  "cond": "answer == 27",
+                  "then": [],
+                  "else": []
+                },
+                {
+                  "do": "say",
+                  "text": "Correct"
+                },
+                {
+                  "do": "say",
+                  "text": "Not quite"
+                }
+              ],
+              "cases": [
+                {
+                  "answers": [
+                    27
+                  ]
+                },
+                {
+                  "answers": [
+                    28
+                  ]
+                }
+              ]
+            },
+            "answer": [
+              {
+                "do": "ask",
+                "text": "What is 9 × 3?",
+                "var": "answer"
+              },
+              {
+                "do": "if",
+                "cond": "answer == 27",
+                "then": [
+                  {
+                    "do": "say",
+                    "text": "Correct"
+                  }
+                ],
+                "else": [
+                  {
+                    "do": "say",
+                    "text": "Not quite"
+                  }
+                ]
+              }
+            ],
+            "explain": "Ask first. Then check for 27.",
+            "answerText": "ask, then if answer = 27: Correct, else: Not quite"
+          },
+          {
+            "band": 2,
+            "prompt": "Build a quiz question about a hexagon. Say Correct or Not quite.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "ask",
+                  "text": "How many sides has a hexagon?",
+                  "var": "answer"
+                },
+                {
+                  "do": "if",
+                  "cond": "answer == 6",
+                  "then": [],
+                  "else": []
+                },
+                {
+                  "do": "say",
+                  "text": "Correct"
+                },
+                {
+                  "do": "say",
+                  "text": "Not quite"
+                }
+              ],
+              "cases": [
+                {
+                  "answers": [
+                    6
+                  ]
+                },
+                {
+                  "answers": [
+                    7
+                  ]
+                }
+              ]
+            },
+            "answer": [
+              {
+                "do": "ask",
+                "text": "How many sides has a hexagon?",
+                "var": "answer"
+              },
+              {
+                "do": "if",
+                "cond": "answer == 6",
+                "then": [
+                  {
+                    "do": "say",
+                    "text": "Correct"
+                  }
+                ],
+                "else": [
+                  {
+                    "do": "say",
+                    "text": "Not quite"
+                  }
+                ]
+              }
+            ],
+            "explain": "A hexagon has 6 sides. Correct goes in the first path.",
+            "answerText": "ask, then if answer = 6: Correct, else: Not quite"
+          },
+          {
+            "band": 2,
+            "prompt": "Build a quiz question about 100 ÷ 4. Say Correct or Not quite.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "ask",
+                  "text": "What is 100 ÷ 4?",
+                  "var": "answer"
+                },
+                {
+                  "do": "if",
+                  "cond": "answer == 25",
+                  "then": [],
+                  "else": []
+                },
+                {
+                  "do": "say",
+                  "text": "Correct"
+                },
+                {
+                  "do": "say",
+                  "text": "Not quite"
+                }
+              ],
+              "cases": [
+                {
+                  "answers": [
+                    25
+                  ]
+                },
+                {
+                  "answers": [
+                    26
+                  ]
+                }
+              ]
+            },
+            "answer": [
+              {
+                "do": "ask",
+                "text": "What is 100 ÷ 4?",
+                "var": "answer"
+              },
+              {
+                "do": "if",
+                "cond": "answer == 25",
+                "then": [
+                  {
+                    "do": "say",
+                    "text": "Correct"
+                  }
+                ],
+                "else": [
+                  {
+                    "do": "say",
+                    "text": "Not quite"
+                  }
+                ]
+              }
+            ],
+            "explain": "100 ÷ 4 = 25. Not quite goes in else.",
+            "answerText": "ask, then if answer = 25: Correct, else: Not quite"
+          },
+          {
+            "band": 3,
+            "prompt": "Build a quiz question about 8 × 7. It should always say Bye at the end.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "ask",
+                  "text": "What is 8 × 7?",
+                  "var": "answer"
+                },
+                {
+                  "do": "if",
+                  "cond": "answer == 56",
+                  "then": [],
+                  "else": []
+                },
+                {
+                  "do": "say",
+                  "text": "Correct"
+                },
+                {
+                  "do": "say",
+                  "text": "Not quite"
+                },
+                {
+                  "do": "say",
+                  "text": "Bye"
+                }
+              ],
+              "cases": [
+                {
+                  "answers": [
+                    56
+                  ]
+                },
+                {
+                  "answers": [
+                    57
+                  ]
+                }
+              ]
+            },
+            "answer": [
+              {
+                "do": "ask",
+                "text": "What is 8 × 7?",
+                "var": "answer"
+              },
+              {
+                "do": "if",
+                "cond": "answer == 56",
+                "then": [
+                  {
+                    "do": "say",
+                    "text": "Correct"
+                  }
+                ],
+                "else": [
+                  {
+                    "do": "say",
+                    "text": "Not quite"
+                  }
+                ]
+              },
+              {
+                "do": "say",
+                "text": "Bye"
+              }
+            ],
+            "explain": "Bye goes below the if, so it runs for every answer.",
+            "answerText": "ask, then if answer = 56: Correct, else: Not quite, then Bye"
+          },
+          {
+            "band": 3,
+            "prompt": "Build a quiz question about spiders. It should always say Bye at the end.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "ask",
+                  "text": "How many legs has a spider?",
+                  "var": "answer"
+                },
+                {
+                  "do": "if",
+                  "cond": "answer == 8",
+                  "then": [],
+                  "else": []
+                },
+                {
+                  "do": "say",
+                  "text": "Correct"
+                },
+                {
+                  "do": "say",
+                  "text": "Not quite"
+                },
+                {
+                  "do": "say",
+                  "text": "Bye"
+                }
+              ],
+              "cases": [
+                {
+                  "answers": [
+                    8
+                  ]
+                },
+                {
+                  "answers": [
+                    9
+                  ]
+                }
+              ]
+            },
+            "answer": [
+              {
+                "do": "ask",
+                "text": "How many legs has a spider?",
+                "var": "answer"
+              },
+              {
+                "do": "if",
+                "cond": "answer == 8",
+                "then": [
+                  {
+                    "do": "say",
+                    "text": "Correct"
+                  }
+                ],
+                "else": [
+                  {
+                    "do": "say",
+                    "text": "Not quite"
+                  }
+                ]
+              },
+              {
+                "do": "say",
+                "text": "Bye"
+              }
+            ],
+            "explain": "Bye goes below the if, not inside a path.",
+            "answerText": "ask, then if answer = 8: Correct, else: Not quite, then Bye"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "What does an ask block do?",
+            "options": [
+              "shows a question and waits for an answer",
+              "gives you a point"
+            ],
+            "answer": "shows a question and waits for an answer",
+            "explain": "It keeps the answer so the program can use it."
+          },
+          {
+            "band": 1,
+            "prompt": "What is the input to a quiz program?",
+            "options": [
+              "the answer you type",
+              "the word Correct"
+            ],
+            "answer": "the answer you type",
+            "explain": "You put it in. Correct is output.",
+            "wrong": [
+              {
+                "answer": "the word Correct",
+                "id": "input_output_mixed"
+              }
+            ]
+          },
+          {
+            "band": 2,
+            "prompt": "Plan one quiz question. Put the steps in order.",
+            "order": [
+              "Ask the question",
+              "Store the answer",
+              "Check the answer",
+              "Say if it's right"
+            ],
+            "explain": "Ask, store, check, reply.",
+            "ends": [
+              "first",
+              "last"
+            ]
+          },
+          {
+            "band": 2,
+            "prompt": "Which test finds more bugs?",
+            "options": [
+              "a right answer and a wrong one",
+              "the right answer twice",
+              "no test"
+            ],
+            "answer": "a right answer and a wrong one",
+            "explain": "You need to see both paths work."
+          },
+          {
+            "band": 3,
+            "prompt": "The answer is Paris. A player types paris and it says Not quite. What's going on?",
+            "options": [
+              "the program compares letters exactly",
+              "the player is wrong",
+              "the quiz is broken for ever"
+            ],
+            "answer": "the program compares letters exactly",
+            "explain": "Capital P and small p are different to this program. A good quiz accepts both."
+          },
+          {
+            "band": 3,
+            "prompt": "Your quiz says Correct for every answer. What should you look at first?",
+            "options": [
+              "the condition in the if",
+              "the colour of the screen",
+              "the question's spelling"
+            ],
+            "answer": "the condition in the if",
+            "explain": "If the condition is always true, else never runs."
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "input_output_mixed",
+      "description": "Calls a screen an input because you look at it",
+      "reaction": "Input goes in. Output comes out.",
+      "hint": "Does it send something to the computer, or to you?"
+    }
+  ]
+}

@@ -88,6 +88,42 @@ export function TableView({
   );
 }
 
+/** Split a label into lines of about `max` letters, at the spaces. */
+export function wrapWords(text: string, max: number): string[] {
+  const lines: string[] = [];
+  for (const word of text.split(" ")) {
+    const last = lines.at(-1);
+    if (last !== undefined && last.length + 1 + word.length <= max) lines[lines.length - 1] = `${last} ${word}`;
+    else lines.push(word);
+  }
+  return lines;
+}
+
+/** Words in a Venn region: one under another, because side by side they run into each other. Outside, they fill the two bottom corners. */
+function VennWords({ items, x, y, max, bottom, left }: { items: (string | number)[]; x: number; y: number; max: number; bottom?: number; left?: number }) {
+  const LINE = 25;
+  const GAP = 7;
+  const columns = left === undefined ? [{ x, items }] : [{ x, items: items.filter((_, i) => i % 2 === 0) }, { x: left, items: items.filter((_, i) => i % 2 === 1) }];
+  return columns.map((c) => {
+    const labels = c.items.map((it) => wrapWords(String(it), max));
+    const height = labels.reduce((h, l) => h + l.length * LINE, 0) + GAP * (labels.length - 1);
+    let top = bottom === undefined ? y - height / 2 : bottom - height;
+    return labels.map((l, i) => {
+      const at = top;
+      top += l.length * LINE + GAP;
+      return (
+        <text key={`${c.x}${i}`} textAnchor="middle" fontSize={20} fontWeight={800} fill={C.ink}>
+          {l.map((t, j) => (
+            <tspan key={j} x={c.x} y={at + j * LINE + 19}>
+              {t}
+            </tspan>
+          ))}
+        </text>
+      );
+    });
+  });
+}
+
 /** Two- or three-set Venn diagram; items are written in their regions. */
 export function VennSVG({ sets, regions }: { sets: string[]; regions: Record<string, (string | number)[]> }) {
   const three = sets.length === 3;
@@ -124,6 +160,7 @@ export function VennSVG({ sets, regions }: { sets: string[]; regions: Record<str
       {Object.entries(regions).map(([k, items]) => {
         const a = anchor[k];
         if (!a) return null;
+        if (items.some((it) => String(it).length > 4)) return <VennWords key={k} items={items} x={a.x} bottom={k === "outside" ? H - 18 : undefined} y={a.y} max={three || k.length === 2 ? 11 : 14} left={k === "outside" ? W - a.x : undefined} />;
         const cols = Math.min(3, items.length);
         return items.map((it, i) => (
           <text

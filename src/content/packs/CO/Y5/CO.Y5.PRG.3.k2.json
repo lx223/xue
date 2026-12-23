@@ -1,0 +1,707 @@
+{
+  "unit": "CO.Y5.PRG.3.k2",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22, computing",
+  "sources": [
+    "NC computing statutory text (OGL): use logical reasoning to explain how some simple algorithms work and to detect and correct errors in algorithms and programs",
+    "KP description CO.Y5.PRG.3.k2"
+  ],
+  "intro": "Today: bugs that hide in one path.",
+  "win": "You found a sneaky bug, {name}!",
+  "parentTip": "write an if with a bug on purpose. Which input shows the bug? Swap with someone.",
+  "episode": {
+    "id": "prg3-k2-main",
+    "title": "Debug programs with choices",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "if",
+                "cond": "answer == 9",
+                "then": [
+                  {
+                    "do": "say",
+                    "text": "Correct"
+                  }
+                ]
+              },
+              {
+                "do": "say",
+                "text": "Not quite"
+              }
+            ]
+          }
+        },
+        "seconds": 7,
+        "say": "I tested my quiz with a wrong answer. It said Not quite. Great, it works!"
+      },
+      {
+        "scene": "CodeRun",
+        "props": {
+          "code": [
+            {
+              "do": "if",
+              "cond": "answer == 9",
+              "then": [
+                {
+                  "do": "say",
+                  "text": "Correct"
+                }
+              ]
+            },
+            {
+              "do": "say",
+              "text": "Not quite"
+            }
+          ],
+          "inputs": {
+            "answer": 9
+          }
+        },
+        "seconds": 8,
+        "say": "Then Ffion typed 9, the right answer. Correct AND Not quite! I only tested one path."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "if",
+                "cond": "answer == 9",
+                "then": [
+                  {
+                    "do": "say",
+                    "text": "Correct"
+                  }
+                ],
+                "else": [
+                  {
+                    "do": "say",
+                    "text": "Not quite"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "seconds": 6,
+        "say": "Not quite should be in an else. Then only one of them runs."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "if",
+                "cond": "temperature > 18",
+                "then": [
+                  {
+                    "do": "act",
+                    "text": "heater on"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "seconds": 8,
+        "say": "The heater comes on when it's hot! I wrote temperature > 18. What should it be?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "options": [
+              {
+                "label": "temperature < 18",
+                "value": "temperature < 18"
+              },
+              {
+                "label": "temperature = 18",
+                "value": "temperature = 18"
+              }
+            ]
+          },
+          "answer": "temperature < 18",
+          "react": {
+            "correct": "Yes! Heat when it's below 18.",
+            "other": "The heater is for cold days, so it needs less than."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "if",
+                "cond": "age > 8",
+                "then": [
+                  {
+                    "do": "say",
+                    "text": "Hop on"
+                  }
+                ],
+                "else": [
+                  {
+                    "do": "say",
+                    "text": "Sorry"
+                  }
+                ]
+              }
+            ],
+            "inputs": {
+              "age": 8
+            }
+          }
+        },
+        "seconds": 10,
+        "say": "Your turn. Children aged 8 or more can ride. Chloe is 8 and it said Sorry! Which block has the bug?",
+        "yourTurn": {
+          "widget": {
+            "type": "code-read",
+            "code": [
+              {
+                "do": "if",
+                "cond": "age > 8",
+                "then": [
+                  {
+                    "do": "say",
+                    "text": "Hop on"
+                  }
+                ],
+                "else": [
+                  {
+                    "do": "say",
+                    "text": "Sorry"
+                  }
+                ]
+              }
+            ],
+            "tap": "block"
+          },
+          "answer": "0",
+          "react": {
+            "correct": "Yes! 8 isn't more than 8. It needs ≥.",
+            "other": "8 is not more than 8. The condition should be age ≥ 8."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "prg3-k2-reteach",
+    "title": "Another way to see it",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "header": [
+              "Test"
+            ],
+            "rows": [
+              [
+                "clearly true"
+              ],
+              [
+                "clearly false"
+              ],
+              [
+                "on the edge"
+              ]
+            ]
+          }
+        },
+        "seconds": 5,
+        "say": "Test three ways: true, false, and right on the edge."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "which path",
+          "sub": "goes wrong?"
+        },
+        "seconds": 6,
+        "say": "If only one path is wrong, look only at that path."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "code-blocks",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "It should say Too cold when it's below 5. Which block is wrong?",
+            "widget": {
+              "type": "code-read",
+              "code": [
+                {
+                  "do": "if",
+                  "cond": "temperature > 5",
+                  "then": [
+                    {
+                      "do": "say",
+                      "text": "Too cold"
+                    }
+                  ]
+                }
+              ],
+              "tap": "block"
+            },
+            "answer": "0",
+            "explain": "Below means less than, so it should be < 5.",
+            "answerText": "if temperature > 5"
+          },
+          {
+            "band": 1,
+            "prompt": "The paths are the wrong way round. Fix it: Correct when the answer is 10.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "if",
+                  "cond": "answer == 10",
+                  "then": [],
+                  "else": []
+                },
+                {
+                  "do": "say",
+                  "text": "Correct"
+                },
+                {
+                  "do": "say",
+                  "text": "Not quite"
+                }
+              ],
+              "start": [
+                {
+                  "do": "if",
+                  "cond": "answer == 10",
+                  "then": [
+                    {
+                      "do": "say",
+                      "text": "Not quite"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "do": "say",
+                      "text": "Correct"
+                    }
+                  ]
+                }
+              ],
+              "cases": [
+                {
+                  "inputs": {
+                    "answer": 10
+                  }
+                },
+                {
+                  "inputs": {
+                    "answer": 4
+                  }
+                }
+              ]
+            },
+            "answer": [
+              {
+                "do": "if",
+                "cond": "answer == 10",
+                "then": [
+                  {
+                    "do": "say",
+                    "text": "Correct"
+                  }
+                ],
+                "else": [
+                  {
+                    "do": "say",
+                    "text": "Not quite"
+                  }
+                ]
+              }
+            ],
+            "explain": "Correct belongs in the first path.",
+            "answerText": "if answer = 10: Correct, else: Not quite"
+          },
+          {
+            "band": 2,
+            "prompt": "It should always say Bye. Fix it.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "if",
+                  "cond": "score > 10",
+                  "then": []
+                },
+                {
+                  "do": "say",
+                  "text": "Great score"
+                },
+                {
+                  "do": "say",
+                  "text": "Bye"
+                }
+              ],
+              "start": [
+                {
+                  "do": "if",
+                  "cond": "score > 10",
+                  "then": [
+                    {
+                      "do": "say",
+                      "text": "Great score"
+                    },
+                    {
+                      "do": "say",
+                      "text": "Bye"
+                    }
+                  ]
+                }
+              ],
+              "cases": [
+                {
+                  "inputs": {
+                    "score": 20
+                  }
+                },
+                {
+                  "inputs": {
+                    "score": 3
+                  }
+                },
+                {
+                  "inputs": {
+                    "score": 10
+                  }
+                }
+              ]
+            },
+            "answer": [
+              {
+                "do": "if",
+                "cond": "score > 10",
+                "then": [
+                  {
+                    "do": "say",
+                    "text": "Great score"
+                  }
+                ]
+              },
+              {
+                "do": "say",
+                "text": "Bye"
+              }
+            ],
+            "explain": "Bye must be below the if, not inside it.",
+            "answerText": "move say Bye below the if"
+          },
+          {
+            "band": 2,
+            "prompt": "You need 10 points or more to win. With 10, it says Keep going. Which block is wrong?",
+            "widget": {
+              "type": "code-read",
+              "code": [
+                {
+                  "do": "if",
+                  "cond": "points > 10",
+                  "then": [
+                    {
+                      "do": "say",
+                      "text": "You win"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "do": "say",
+                      "text": "Keep going"
+                    }
+                  ]
+                }
+              ],
+              "tap": "block"
+            },
+            "answer": "0",
+            "explain": "10 is not more than 10. It needs points ≥ 10.",
+            "answerText": "if points > 10"
+          },
+          {
+            "band": 3,
+            "prompt": "It should open the gate only if the code is right, and always lock again. Fix it.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "if",
+                  "cond": "code == 42",
+                  "then": []
+                },
+                {
+                  "do": "act",
+                  "text": "open gate"
+                },
+                {
+                  "do": "act",
+                  "text": "lock gate"
+                }
+              ],
+              "start": [
+                {
+                  "do": "act",
+                  "text": "open gate"
+                },
+                {
+                  "do": "if",
+                  "cond": "code == 42",
+                  "then": [
+                    {
+                      "do": "act",
+                      "text": "lock gate"
+                    }
+                  ]
+                }
+              ],
+              "cases": [
+                {
+                  "inputs": {
+                    "code": 42
+                  }
+                },
+                {
+                  "inputs": {
+                    "code": 7
+                  }
+                }
+              ]
+            },
+            "answer": [
+              {
+                "do": "if",
+                "cond": "code == 42",
+                "then": [
+                  {
+                    "do": "act",
+                    "text": "open gate"
+                  }
+                ]
+              },
+              {
+                "do": "act",
+                "text": "lock gate"
+              }
+            ],
+            "explain": "Open goes inside the if. Lock goes below it.",
+            "answerText": "if code = 42: open gate. Then lock gate"
+          },
+          {
+            "band": 3,
+            "prompt": "It should say Hot over 25, Cold under 10, and Mild for the rest. Which block is wrong?",
+            "widget": {
+              "type": "code-read",
+              "code": [
+                {
+                  "do": "if",
+                  "cond": "temperature > 25",
+                  "then": [
+                    {
+                      "do": "say",
+                      "text": "Hot"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "do": "if",
+                      "cond": "temperature > 10",
+                      "then": [
+                        {
+                          "do": "say",
+                          "text": "Cold"
+                        }
+                      ],
+                      "else": [
+                        {
+                          "do": "say",
+                          "text": "Mild"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "tap": "block"
+            },
+            "answer": "0.e0",
+            "explain": "Cold means under 10, so it should be < 10.",
+            "answerText": "if temperature > 10"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "table",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Which test shows the bug? It should say Win for 5 or more.",
+            "options": [
+              "5",
+              "9"
+            ],
+            "answer": "5",
+            "explain": "9 works. 5 is on the edge, and 5 > 5 is false.",
+            "show": {
+              "kind": "code",
+              "code": [
+                {
+                  "do": "if",
+                  "cond": "score > 5",
+                  "then": [
+                    {
+                      "do": "say",
+                      "text": "Win"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "do": "say",
+                      "text": "Lose"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "band": 1,
+            "prompt": "It says Correct for every answer. Which test would show that?",
+            "options": [
+              "a wrong answer",
+              "a right answer"
+            ],
+            "answer": "a wrong answer",
+            "explain": "The bug is in the path for wrong answers."
+          },
+          {
+            "band": 2,
+            "prompt": "What's the bug?",
+            "options": [
+              "two ifs run, so it can say both",
+              "the numbers are too big",
+              "Medium is spelt wrong"
+            ],
+            "answer": "two ifs run, so it can say both",
+            "explain": "20 is more than 10 and more than 5. An else would fix it.",
+            "show": {
+              "kind": "code",
+              "code": [
+                {
+                  "do": "if",
+                  "cond": "number > 10",
+                  "then": [
+                    {
+                      "do": "say",
+                      "text": "Big"
+                    }
+                  ]
+                },
+                {
+                  "do": "if",
+                  "cond": "number > 5",
+                  "then": [
+                    {
+                      "do": "say",
+                      "text": "Medium"
+                    }
+                  ]
+                }
+              ],
+              "inputs": {
+                "number": 20
+              }
+            }
+          },
+          {
+            "band": 2,
+            "prompt": "Which row shows a bug? The rule is: free if under 4.",
+            "options": [
+              "age 4: Free",
+              "age 3: Free",
+              "age 5: Pay"
+            ],
+            "answer": "age 4: Free",
+            "explain": "4 is not under 4, so it should be Pay.",
+            "wrong": [
+              {
+                "answer": "age 5: Pay",
+                "id": "boundary_included"
+              }
+            ]
+          },
+          {
+            "band": 3,
+            "prompt": "A door should open if the card is right or the guard says yes. It needs both now. What's wrong?",
+            "options": [
+              "and is used, but it should be or",
+              "the door is too heavy",
+              "there's no loop"
+            ],
+            "answer": "and is used, but it should be or",
+            "explain": "And needs both to be true. Or needs just one.",
+            "show": {
+              "kind": "code",
+              "code": [
+                {
+                  "do": "if",
+                  "cond": "card_right && guard_says_yes",
+                  "then": [
+                    {
+                      "do": "act",
+                      "text": "open door"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "band": 3,
+            "prompt": "You fix one bug and a test that worked now fails. What should you do?",
+            "options": [
+              "test every path again after each change",
+              "stop testing",
+              "undo everything for ever"
+            ],
+            "answer": "test every path again after each change",
+            "explain": "A fix can break something else, so run all your tests again."
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "boundary_included",
+      "description": "Says 18 is less than 18",
+      "reaction": "Equal isn't less than or more than.",
+      "hint": "Is it smaller than the number, or the same?"
+    }
+  ]
+}

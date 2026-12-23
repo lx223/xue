@@ -1,0 +1,366 @@
+{
+  "unit": "MA.Y6.F.10.k1",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y6 maths statutory text (OGL): solve problems which require answers to be rounded to specified degrees of accuracy",
+    "KP description MA.Y6.F.10.k1"
+  ],
+  "meta": {
+    "title": "Nearest one, tenth or hundredth"
+  },
+  "intro": "Today: round decimals to the place you're asked for.",
+  "win": "You can round to any place, {name}!",
+  "parentTip": "look at a runner's time, such as 9.87 seconds. Round it to the nearest tenth.",
+  "episode": {
+    "id": "f10-k1-main",
+    "title": "Look one place along",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 3.4,
+            "max": 3.5,
+            "step": 0.01,
+            "labelEvery": 0.05,
+            "marks": [
+              3.47
+            ]
+          }
+        },
+        "say": "A slide at {setting} is 3.47 metres long. To the nearest tenth, is that 3.4 or 3.5?",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "3.47 → 3.5"
+          }
+        },
+        "say": "3.47 is past halfway, so it's nearer 3.5. The hundredths digit told us: 7 is 5 or more.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "whole number",
+                "tenths",
+                "3"
+              ],
+              [
+                "tenth",
+                "hundredths",
+                "3.5"
+              ],
+              [
+                "hundredth",
+                "thousandths",
+                "3.47"
+              ]
+            ],
+            "header": [
+              "Round to the nearest",
+              "Look at the",
+              "3.472 becomes"
+            ]
+          }
+        },
+        "say": "Find the place you want. Then look at the digit just after it.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "2.96 to the nearest tenth"
+          }
+        },
+        "say": "The 6 says round up. 9 tenths goes up to 10 tenths, so 2.10! What is it really?",
+        "seconds": 8,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "2.96 to the nearest tenth"
+            },
+            "allowDecimal": true
+          },
+          "answer": 3,
+          "diagnose": [
+            {
+              "response": 2.1,
+              "key": "nine_rounded_no_exchange"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 10 tenths make a whole one. So 3.0.",
+            "nine_rounded_no_exchange": "2.1 is nowhere near 2.96! 10 tenths make 1 whole. So 3.0.",
+            "other": "9 tenths and 1 more is a whole one. 2.96 rounds to 3.0."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "5.283 to the nearest hundredth"
+          }
+        },
+        "say": "Your turn. Look at the thousandths.",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "5.283 to the nearest hundredth"
+            },
+            "allowDecimal": true
+          },
+          "answer": 5.28,
+          "diagnose": [
+            {
+              "response": 5.3,
+              "key": "rounded_wrong_place"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 3 thousandths is less than 5, so it stays 5.28.",
+            "rounded_wrong_place": "That's to the nearest tenth. Hundredths are the second place: 5.28.",
+            "other": "The thousandths digit is 3. That's less than 5, so 5.28."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "f10-k1-reteach",
+    "title": "Which is it nearer?",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 5.2,
+            "max": 5.3,
+            "step": 0.01,
+            "labelEvery": 0.05,
+            "marks": [
+              5.28
+            ]
+          }
+        },
+        "say": "5.283 sits just past 5.28. It's nearer 5.28 than 5.29.",
+        "seconds": 5
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "5 or more, round up"
+        },
+        "say": "Less than 5, the digit you want stays the same.",
+        "seconds": 5
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "p": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "w": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "a": {
+            "int": [
+              1,
+              8
+            ]
+          },
+          "t": {
+            "choose": [
+              1,
+              2,
+              3,
+              4,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          "lo": "p == 0 ? w : round(w + a / 10, 1)",
+          "x": "p == 0 ? round(w + t / 10, 1) : round(w + a / 10 + t / 100, 2)"
+        },
+        "bands": {
+          "1": {
+            "p": 0
+          },
+          "2": {
+            "p": 1
+          },
+          "3": {
+            "p": 1,
+            "a": {
+              "choose": [
+                8,
+                9
+              ]
+            },
+            "t": {
+              "choose": [
+                1,
+                2,
+                5,
+                5,
+                6,
+                7
+              ]
+            }
+          }
+        },
+        "rep": "number-line",
+        "prompt": "Round {x} to the nearest {p == 0 ? 'whole number' : 'tenth'}.",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "number_line",
+            "min": "{lo}",
+            "max": "{lo + (p == 0 ? 1 : 0.1)}",
+            "step": "{p == 0 ? 0.1 : 0.01}",
+            "labelEvery": "{p == 0 ? 1 : 0.1}",
+            "marks": "{[x]}"
+          },
+          "allowDecimal": true
+        },
+        "answer": "round(x, p)",
+        "answerText": "{answer}",
+        "explain": "The {at(['tenths', 'hundredths'], p)} digit is {t}, so round {t >= 5 ? 'up' : 'down'}: {round(x, p)}.",
+        "misconceptions": [
+          {
+            "id": "truncated_not_rounded",
+            "when": "response == (lo) && (t >= 5) && (abs(num(lo) - num(answer)) != 1) && response != answer",
+            "example": "!(t >= 5) || !(abs(num(lo) - num(answer)) != 1) ? answer : (lo)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          },
+          {
+            "id": "rounded_wrong_place",
+            "when": "response == (round(x, 0)) && (p == 1 && round(x, 0) != round(x, 1)) && (abs(num(round(x, 0)) - num(answer)) != 1) && response != answer",
+            "example": "((round(x, 0)) == (lo) && (t >= 5) && (abs(num(lo) - num(answer)) != 1)) || !(p == 1 && round(x, 0) != round(x, 1)) || !(abs(num(round(x, 0)) - num(answer)) != 1) ? answer : (round(x, 0))",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          },
+          {
+            "id": "always_rounded_up",
+            "when": "response == (round(lo + (p == 0 ? 1 : 0.1), 1)) && (t < 5) && (abs(num(round(lo + (p == 0 ? 1 : 0.1), 1)) - num(answer)) != 1) && response != answer",
+            "example": "((round(lo + (p == 0 ? 1 : 0.1), 1)) == (lo) && (t >= 5) && (abs(num(lo) - num(answer)) != 1)) || ((round(lo + (p == 0 ? 1 : 0.1), 1)) == (round(x, 0)) && (p == 1 && round(x, 0) != round(x, 1)) && (abs(num(round(x, 0)) - num(answer)) != 1)) || !(t < 5) || !(abs(num(round(lo + (p == 0 ? 1 : 0.1), 1)) - num(answer)) != 1) ? answer : (round(lo + (p == 0 ? 1 : 0.1), 1))",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "band": 2,
+      "params": {
+        "vars": {
+          "p": {
+            "int": [
+              1,
+              2
+            ]
+          },
+          "q": {
+            "int": [
+              1111,
+              9889
+            ]
+          },
+          "x": "q / 1000",
+          "t": "p == 2 ? q % 10 : floor(q / 10) % 10"
+        },
+        "where": [
+          "q % 10 != 0",
+          "t != 5 || q % 10 > 0",
+          "floor(q / 10) % 10 != 0",
+          "floor(q / 100) % 10 != 0",
+          "!(p == 1 && t == 4 && q % 10 >= 5)"
+        ],
+        "rep": "symbols",
+        "prompt": "Round {x} to the nearest {at(['whole number', 'tenth', 'hundredth'], p)}.",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "text",
+            "text": "{str(x)}"
+          },
+          "allowDecimal": true
+        },
+        "answer": "round(x, p)",
+        "answerText": "{answer}",
+        "explain": "The digit after that place is {t}. {t >= 5 ? 'Round up' : 'It stays the same'}: {round(x, p)}.",
+        "misconceptions": [
+          {
+            "id": "truncated_not_rounded",
+            "when": "response == (floor(x * 10 ** p + 0.0001) / 10 ** p) && (t >= 5) && (abs(num(floor(x * 10 ** p + 0.0001) / 10 ** p) - num(answer)) != 1) && response != answer",
+            "example": "!(t >= 5) || !(abs(num(floor(x * 10 ** p + 0.0001) / 10 ** p) - num(answer)) != 1) ? answer : (floor(x * 10 ** p + 0.0001) / 10 ** p)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          },
+          {
+            "id": "rounded_wrong_place",
+            "when": "response == (round(x, 3 - p)) && (round(x, 3 - p) != round(x, p)) && (abs(num(round(x, 3 - p)) - num(answer)) != 1) && response != answer",
+            "example": "((round(x, 3 - p)) == (floor(x * 10 ** p + 0.0001) / 10 ** p) && (t >= 5) && (abs(num(floor(x * 10 ** p + 0.0001) / 10 ** p) - num(answer)) != 1)) || !(round(x, 3 - p) != round(x, p)) || !(abs(num(round(x, 3 - p)) - num(answer)) != 1) ? answer : (round(x, 3 - p))",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "truncated_not_rounded",
+      "description": "Drops the decimal part instead of rounding to the nearest whole number, even when it is 0.5 or more (estimates 4.7 × 6 as 4 × 6 = 24, not 5 × 6 = 30)",
+      "reaction": "The next digit is 5 or more, so round up: {answer}.",
+      "hint": "What is the digit just after the place you want?"
+    },
+    {
+      "id": "rounded_wrong_place",
+      "description": "Rounds to a different place from the one asked (asked for the nearest million, rounds 7,248,516 to 7,200,000)",
+      "reaction": "That's a different place. It is {answer}.",
+      "hint": "Which place does the question ask for?"
+    },
+    {
+      "id": "always_rounded_up",
+      "description": "Always goes to the next multiple up, even when the one below is nearer (7,248,516 to the nearest million → 8,000,000)",
+      "reaction": "The next digit is less than 5, so it is {answer}.",
+      "hint": "Which end is the mark nearer to?"
+    },
+    {
+      "id": "nine_rounded_no_exchange",
+      "description": "Rounding a 9 up, writes 0 but doesn't add 1 to the next place (6997 to the nearest ten → 6900; 3,962,000 to the nearest hundred thousand → 3,000,000)",
+      "reaction": "Ten in a place makes one in the next place up: {answer}.",
+      "hint": "What happens when 9 goes up by 1?"
+    }
+  ]
+}

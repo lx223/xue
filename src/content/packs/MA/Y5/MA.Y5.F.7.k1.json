@@ -1,0 +1,420 @@
+{
+  "unit": "MA.Y5.F.7.k1",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y5 maths statutory text (OGL): recognise and use thousandths and relate them to tenths, hundredths and decimal equivalents",
+    "KP description MA.Y5.F.7.k1"
+  ],
+  "meta": {
+    "title": "Say it, write it"
+  },
+  "intro": "Today: read and write decimals in words.",
+  "win": "You can read any decimal aloud, {name}!",
+  "parentTip": "read the weights on food packets aloud, such as 1.05 kg. Say each digit after the point.",
+  "episode": {
+    "id": "f7-k1-main",
+    "title": "One digit at a time",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "4",
+                ".",
+                "2",
+                "0",
+                "6"
+              ]
+            ],
+            "header": [
+              "O",
+              ".",
+              "t",
+              "h",
+              "th"
+            ]
+          }
+        },
+        "say": "A race to {setting} took 4.206 minutes. How do we say that?",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "four point two zero six"
+          }
+        },
+        "say": "Say the whole number, then point. Then say each digit by itself.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "206/1000 → 206 thousandths"
+          }
+        },
+        "say": "We can also say four and two hundred and six thousandths. The last place names it.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "three point zero five"
+          }
+        },
+        "say": "I'll write 3.5. What number is it really?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "three point zero five"
+            },
+            "allowDecimal": true
+          },
+          "answer": 3.05,
+          "diagnose": [
+            {
+              "response": 3.5,
+              "key": "zero_place_skipped"
+            }
+          ],
+          "react": {
+            "correct": "Yes! The zero goes straight after the point: 3.05.",
+            "zero_place_skipped": "That's what I wrote! But I missed the zero. It's 3.05.",
+            "other": "Write every digit you hear, with the zero as well: 3.05."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "six and seven hundredths"
+          }
+        },
+        "say": "Your turn. Write this number.",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "six and seven hundredths"
+            },
+            "allowDecimal": true
+          },
+          "answer": 6.07,
+          "diagnose": [
+            {
+              "response": 6.7,
+              "key": "no_zero_placeholder"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 7 goes in the hundredths place: 6.07.",
+            "no_zero_placeholder": "That's 7 tenths. 7 hundredths needs a 0 first: 6.07.",
+            "other": "Hundredths go in the second place after the point: 6.07."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "f7-k1-reteach",
+    "title": "Fill the chart",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "1",
+                ".",
+                "0",
+                "8",
+                "5"
+              ]
+            ],
+            "header": [
+              "O",
+              ".",
+              "t",
+              "h",
+              "th"
+            ]
+          }
+        },
+        "say": "One and eighty-five thousandths. The last digit goes in the thousandths column.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "1.085"
+          }
+        },
+        "say": "No tenths, so put a 0 there. We say one point zero eight five.",
+        "seconds": 7
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "DW": "['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']",
+          "p": {
+            "int": [
+              1,
+              3
+            ]
+          },
+          "w": {
+            "int": [
+              0,
+              19
+            ]
+          },
+          "t": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "h": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "m": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "x": "p == 1 ? round(w + m / 10, 1) : p == 2 ? round(w + t / 10 + m / 100, 2) : round(w + t / 10 + h / 100 + m / 1000, 3)",
+          "W": "(words(floor(x)) + ' point ' + join(map(range(1, p), at(DW, digit(round(x * 10 ** p), p - it))), ' '))"
+        },
+        "bands": {
+          "1": {
+            "p": {
+              "choose": [
+                1,
+                2
+              ]
+            },
+            "t": {
+              "int": [
+                1,
+                9
+              ]
+            },
+            "w": {
+              "int": [
+                0,
+                9
+              ]
+            }
+          },
+          "3": {
+            "p": {
+              "choose": [
+                2,
+                3
+              ]
+            },
+            "t": 0
+          }
+        },
+        "rep": "text-passage",
+        "prompt": "Write {W} as a number.",
+        "widget": {
+          "type": "number-entry",
+          "allowDecimal": true
+        },
+        "answer": "x",
+        "answerText": "{x}",
+        "explain": "Write each digit as you hear it: {x}.",
+        "misconceptions": [
+          {
+            "id": "zero_place_skipped",
+            "when": "response == (p == 2 ? round(w + m / 10, 1) : round(w + h / 10 + m / 100, 2)) && (t == 0 && p > 1) && (abs(num(p == 2 ? round(w + m / 10, 1) : round(w + h / 10 + m / 100, 2)) - num(answer)) != 1) && response != answer",
+            "example": "!(t == 0 && p > 1) || !(abs(num(p == 2 ? round(w + m / 10, 1) : round(w + h / 10 + m / 100, 2)) - num(answer)) != 1) ? answer : (p == 2 ? round(w + m / 10, 1) : round(w + h / 10 + m / 100, 2))"
+          }
+        ],
+        "band3Trap": {
+          "reason": "there is a zero straight after the point",
+          "when": "t == 0 && p > 1",
+          "rules": [
+            "zero_place_skipped"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "band": 2,
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "v": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "A": "words(n)",
+          "W": "[words(v) + ' and ' + A + ' tenths', words(v) + ' and ' + A + ' hundredths', words(v) + ' and ' + A + ' thousandths']",
+          "N": "[str(round(v + n / 10, 1)), str(round(v + n / 100, 2)), str(round(v + n / 1000, 3))]",
+          "S": "[0, 1, 2]"
+        },
+        "rep": "text-passage",
+        "prompt": "Match the words to the numbers.",
+        "widget": {
+          "type": "match-pairs",
+          "left": "{map(S, at(W, it))}",
+          "right": "{map(sorted(S), at(N, it))}"
+        },
+        "answer": "map(S, [at(W, it), at(N, it)])",
+        "answerText": "{join(map(S, at(W, it) + ' = ' + at(N, it)), ', ')}",
+        "explain": "Tenths have one place after the point, hundredths two and thousandths three."
+      }
+    },
+    {
+      "generator": "template",
+      "band": 1,
+      "params": {
+        "vars": {
+          "DW": "['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']",
+          "p": "2",
+          "w": {
+            "int": [
+              1,
+              19
+            ]
+          },
+          "t": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "m": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "x": "round(w + t / 10 + m / 100, 2)",
+          "W": "(words(floor(x)) + ' point ' + join(map(range(1, p), at(DW, digit(round(x * 10 ** p), p - it))), ' '))",
+          "W2": "words(w) + ' point ' + words(10 * t + m)",
+          "W3": "words(w) + ' point ' + at(DW, m) + ' ' + at(DW, t)"
+        },
+        "where": [
+          "t != m"
+        ],
+        "rep": "place-value-chart",
+        "prompt": "How do we say this number?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "table",
+            "rows": [
+              [
+                "{w}",
+                ".",
+                "{t}",
+                "{m}"
+              ]
+            ],
+            "header": [
+              "O",
+              ".",
+              "t",
+              "h"
+            ]
+          },
+          "options": [
+            {
+              "label": "{W}",
+              "value": "{W}"
+            },
+            {
+              "label": "{W2}",
+              "value": "{W2}"
+            },
+            {
+              "label": "{W3}",
+              "value": "{W3}"
+            }
+          ]
+        },
+        "answer": "W",
+        "explain": "Say the whole number, then point, then each digit: {W}.",
+        "misconceptions": [
+          {
+            "id": "digits_as_decimal",
+            "when": "response == (W2) && (abs(num(W2) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(W2) - num(answer)) != 1) ? answer : (W2)"
+          },
+          {
+            "id": "digits_swapped",
+            "when": "response == (W3) && (abs(num(W3) - num(answer)) != 1) && response != answer",
+            "example": "((W3) == (W2) && (abs(num(W2) - num(answer)) != 1)) || !(abs(num(W3) - num(answer)) != 1) ? answer : (W3)"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "zero_place_skipped",
+      "description": "Skips a zero digit when naming places, so the hundreds digit is read one place too low (says the 5 in 503 is worth 50)",
+      "reaction": "Don't skip the zero. It is {answer}.",
+      "hint": "Which digit comes straight after the point?"
+    },
+    {
+      "id": "no_zero_placeholder",
+      "description": "Leaves out the 0 that holds the tenths place (4/100 → 0.4)",
+      "reaction": "That is tenths. A 0 must hold the tenths place: {answer}.",
+      "hint": "Which place do hundredths go in?"
+    },
+    {
+      "id": "digits_as_decimal",
+      "description": "Writes the numerator and denominator as the digits of a decimal (1/4 → 1.4)",
+      "reaction": "After the point, say each digit by itself: {answer}.",
+      "hint": "How do we say the digits after the point?"
+    },
+    {
+      "id": "digits_swapped",
+      "description": "Writes the hundredths digit before the tenths digit (62 hundredths → 0.26)",
+      "reaction": "Say the tenths digit first: {answer}.",
+      "hint": "Which digit comes straight after the point?"
+    }
+  ]
+}

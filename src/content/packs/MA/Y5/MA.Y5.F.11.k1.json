@@ -1,0 +1,304 @@
+{
+  "unit": "MA.Y5.F.11.k1",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y5 maths statutory text (OGL): recognise the per cent symbol (%) and understand that per cent relates to 'number of parts per hundred', and write percentages as a fraction with denominator 100, and as a decimal",
+    "KP description MA.Y5.F.11.k1"
+  ],
+  "meta": {
+    "title": "Out of a hundred"
+  },
+  "intro": "Today: find out what per cent means.",
+  "win": "You know what per cent means, {name}!",
+  "parentTip": "look for % signs on food packets. What is out of 100?",
+  "episode": {
+    "id": "f11-k1-main",
+    "title": "Per cent means out of 100",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "fraction",
+            "shape": "grid",
+            "parts": 100,
+            "shaded": 35,
+            "rows": 10
+          }
+        },
+        "say": "A floor at {setting} has 100 tiles. 35 of them are blue.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "35 out of 100 = 35%"
+          }
+        },
+        "say": "Per cent means out of every hundred. So 35 per cent of the tiles are blue.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "100% is all of it"
+          }
+        },
+        "say": "All 100 tiles is 100%. Half of them is 50%.",
+        "seconds": 5
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "fraction",
+            "shape": "grid",
+            "parts": 100,
+            "shaded": 20,
+            "rows": 10
+          }
+        },
+        "say": "2 full rows, so 2%! What per cent is really shaded?",
+        "seconds": 6,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "fraction",
+              "shape": "grid",
+              "parts": 100,
+              "shaded": 20,
+              "rows": 10
+            },
+            "unit": "%"
+          },
+          "answer": 20,
+          "diagnose": [
+            {
+              "response": 2,
+              "key": "rows_as_percent"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 2 rows is 20 squares out of 100.",
+            "rows_as_percent": "That's what I said! But each row has 10 squares. It's 20%.",
+            "other": "Count squares, not rows. 2 rows of 10 is 20 squares: 20%."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "fraction",
+            "shape": "grid",
+            "parts": 100,
+            "shaded": 62,
+            "rows": 10
+          }
+        },
+        "say": "Your turn. What per cent is not shaded?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "fraction",
+              "shape": "grid",
+              "parts": 100,
+              "shaded": 62,
+              "rows": 10
+            },
+            "unit": "%"
+          },
+          "answer": 38,
+          "diagnose": [
+            {
+              "response": 62,
+              "key": "answered_other_part"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 100 − 62 = 38.",
+            "answered_other_part": "That's the shaded part. The rest is 38%.",
+            "other": "62% is shaded. The rest is 100 − 62 = 38%."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "f11-k1-reteach",
+    "title": "A bar of ten parts",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "fraction",
+            "shape": "rect",
+            "parts": 10,
+            "shaded": 4
+          }
+        },
+        "say": "This bar has 10 parts. The whole bar is 100%, so each part is 10%.",
+        "seconds": 7
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "4 parts → 40%"
+          }
+        },
+        "say": "4 parts are shaded: 4 × 10 is 40%.",
+        "seconds": 5
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "k": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "n": {
+            "int": [
+              11,
+              95
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "k": 0
+          },
+          "3": {
+            "k": 1
+          }
+        },
+        "rep": "grid",
+        "prompt": "What per cent is {k == 0 ? 'shaded' : 'not shaded'}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "fraction",
+            "shape": "grid",
+            "parts": 100,
+            "shaded": "{n}",
+            "rows": 10
+          },
+          "unit": "%"
+        },
+        "answer": "k == 0 ? n : 100 - n",
+        "explain": "{n} out of 100 are shaded, so {n}% is shaded{k == 1 ? ' and ' + (100 - n) + '% is not' : ''}.",
+        "misconceptions": [
+          {
+            "id": "answered_other_part",
+            "when": "response == (k == 0 ? 100 - n : n) && (abs(num(k == 0 ? 100 - n : n) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(k == 0 ? 100 - n : n) - num(answer)) != 1) ? answer : (k == 0 ? 100 - n : n)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          },
+          {
+            "id": "rows_as_percent",
+            "when": "response == (n / 10) && (n % 10 == 0 && k == 0) && (abs(num(n / 10) - num(answer)) != 1) && response != answer",
+            "example": "((n / 10) == (k == 0 ? 100 - n : n) && (abs(num(k == 0 ? 100 - n : n) - num(answer)) != 1)) || !(n % 10 == 0 && k == 0) || !(abs(num(n / 10) - num(answer)) != 1) ? answer : (n / 10)"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "band": 2,
+      "params": {
+        "vars": {
+          "t": {
+            "int": [
+              1,
+              9
+            ]
+          }
+        },
+        "rep": "bar-model",
+        "prompt": "What per cent of the bar is shaded?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "fraction",
+            "shape": "rect",
+            "parts": 10,
+            "shaded": "{t}"
+          },
+          "unit": "%"
+        },
+        "answer": "10 * t",
+        "explain": "The whole bar is 100%. Each part is 10%, so {plural(t, 'part')} {t == 1 ? 'is' : 'are'} {10 * t}%.",
+        "misconceptions": [
+          {
+            "id": "rows_as_percent",
+            "when": "response == (t) && (abs(num(t) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(t) - num(answer)) != 1) ? answer : (t)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          },
+          {
+            "id": "answered_other_part",
+            "when": "response == (100 - 10 * t) && (abs(num(100 - 10 * t) - num(answer)) != 1) && response != answer",
+            "example": "((100 - 10 * t) == (t) && (abs(num(t) - num(answer)) != 1)) || !(abs(num(100 - 10 * t) - num(answer)) != 1) ? answer : (100 - 10 * t)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "band": 1,
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              5,
+              95
+            ]
+          }
+        },
+        "rep": "grid",
+        "prompt": "Shade {n}% of the square.",
+        "widget": {
+          "type": "shade-fraction",
+          "shape": "grid",
+          "parts": 100,
+          "rows": 10
+        },
+        "answer": "frac(n, 100)",
+        "answerText": "{n} squares",
+        "explain": "{n}% is {n} out of 100. Shade {n} squares."
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "answered_other_part",
+      "description": "Answers with the other part of the whole, such as how many were given away instead of how many are left",
+      "reaction": "That's the other part. It should be {answer}%.",
+      "hint": "Does it ask for shaded or not shaded?"
+    },
+    {
+      "id": "rows_as_percent",
+      "description": "Counts full rows or parts of ten as single per cents (2 rows → 2%)",
+      "reaction": "Each of those is worth 10%. So it is {answer}%.",
+      "hint": "How many per cent is one row or part worth?"
+    }
+  ]
+}

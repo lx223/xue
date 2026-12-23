@@ -13,6 +13,9 @@ export function barSlots(bars: BarSpec[]): { bar: number; part: number | "total"
 }
 
 const sizeOf = (p: BarSpec["parts"][number]) => p.size ?? (typeof p.value === "number" && p.value > 0 ? p.value : 1);
+/** Long numbers in short parts shrink so no digit is cut off; short ones keep the full size. `share` is the part's
+ * fraction of the longest bar, and 8.5 is about how many characters fit across that bar in the narrowest layout. */
+export const fitText = (text: string, share: number) => Math.max(0.45, Math.min(1, (share * 8.5) / Math.max(1, text.length)));
 
 export function BarModelView({
   bars,
@@ -25,6 +28,8 @@ export function BarModelView({
   // All bars share one scale so comparison bars line up.
   const widths = bars.map((b) => b.parts.reduce((n, p) => n + sizeOf(p), 0));
   const widest = Math.max(...widths, 1);
+  // The names share one width too, or a longer name would push its bar out of line with the others.
+  const nameWidth = Math.max(0, ...bars.map((b) => b.label?.length ?? 0)) * 0.62;
   let k = 0;
   const slot = () => {
     const i = k++;
@@ -36,7 +41,7 @@ export function BarModelView({
         const totalSlot = b.total === null ? slot() : null;
         return (
           <div key={bi} className="v-bar-row">
-            {bars.some((x) => x.label) && <div className="v-bar-name">{b.label ?? ""}</div>}
+            {bars.some((x) => x.label) && <div className="v-bar-name" style={{ minWidth: `${nameWidth}em` }}>{b.label ?? ""}</div>}
             <div className="v-bar-track">
               {b.total !== undefined && (
                 <div className="v-bar-total" style={{ width: `${(widths[bi] / widest) * 100}%` }}>
@@ -47,7 +52,7 @@ export function BarModelView({
               <div className="v-bar" style={{ width: `${(widths[bi] / widest) * 100}%` }}>
                 {b.parts.map((p, pi) => (
                   <div key={pi} className={`v-bar-part tone-${pi % 4}`} style={{ flexGrow: sizeOf(p), flexBasis: 0 }}>
-                    {p.value === null ? slot() : <span>{p.value}</span>}
+                    {p.value === null ? slot() : <span style={{ fontSize: `${fitText(String(p.value), sizeOf(p) / widest)}em` }}>{p.value}</span>}
                     {p.label && <small>{p.label}</small>}
                   </div>
                 ))}

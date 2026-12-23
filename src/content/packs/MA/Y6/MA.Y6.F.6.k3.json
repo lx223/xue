@@ -1,0 +1,389 @@
+{
+  "unit": "MA.Y6.F.6.k3",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y6 maths statutory text (OGL): associate a fraction with division and calculate decimal fraction equivalents [for example, 0.375] for a simple fraction [for example, 3/8]",
+    "KP description MA.Y6.F.6.k3"
+  ],
+  "meta": {
+    "title": "Fraction into decimal"
+  },
+  "intro": "Today: write any fraction as a decimal.",
+  "win": "You can turn fractions into decimals, {name}!",
+  "parentTip": "work out 5/8 as a decimal. Is it more or less than 0.6?",
+  "episode": {
+    "id": "f6-k3-main",
+    "title": "Two ways to do it",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "3/20 = 15/100 = 0.15"
+          }
+        },
+        "say": "3/20 of the lamps at {setting} are red. If you can make the bottom 10 or 100, do that. It's 0.15.",
+        "seconds": 10
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "5/8 = 5 ÷ 8 = 0.625"
+          }
+        },
+        "say": "8 doesn't go into 100. So divide: 5 ÷ 8 is 0.625.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "2 5/8 = 2.625"
+          }
+        },
+        "say": "For a mixed number, the whole stays in front. 2 5/8 is 2.625.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "1/8"
+          }
+        },
+        "say": "The bottom is 8, so it's 0.8! What decimal is it really?",
+        "seconds": 6,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "1/8"
+            },
+            "allowDecimal": true
+          },
+          "answer": 0.125,
+          "diagnose": [
+            {
+              "response": 0.8,
+              "key": "denominator_as_decimal"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 1 ÷ 8 = 0.125.",
+            "denominator_as_decimal": "I used the bottom number! 0.8 is nearly 1. One eighth is only 0.125.",
+            "other": "1/8 means 1 ÷ 8. That's half of 0.25: 0.125."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "3 7/20"
+          }
+        },
+        "say": "Your turn. Write it as a decimal.",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "3 7/20"
+            },
+            "allowDecimal": true
+          },
+          "answer": 3.35,
+          "diagnose": [
+            {
+              "response": 0.35,
+              "key": "whole_dropped"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 7/20 is 35/100, so 3.35.",
+            "whole_dropped": "Don't lose the 3! It's 3.35.",
+            "other": "7/20 = 35/100 = 0.35. With the 3, that's 3.35."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "f6-k3-reteach",
+    "title": "Build from ones you know",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "1/2",
+                "0.5"
+              ],
+              [
+                "1/4",
+                "0.25"
+              ],
+              [
+                "1/8",
+                "0.125"
+              ],
+              [
+                "1/5",
+                "0.2"
+              ]
+            ],
+            "header": [
+              "Fraction",
+              "Decimal"
+            ]
+          }
+        },
+        "say": "Halve each time: 0.5, 0.25, 0.125. Learn these four.",
+        "seconds": 5
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "3/8 = 3 × 0.125 = 0.375"
+          }
+        },
+        "say": "Then count up in them. 3 eighths is 3 lots of 0.125.",
+        "seconds": 6
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "DS": "['x', 'x', 'half', 'third', 'quarter', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth', 'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth', 'seventeenth', 'eighteenth', 'nineteenth', 'twentieth', 'twenty-first', 'twenty-second', 'twenty-third', 'twenty-fourth', 'twenty-fifth', 'twenty-sixth', 'twenty-seventh', 'twenty-eighth', 'twenty-ninth', 'thirtieth', 'thirty-first', 'thirty-second', 'thirty-third', 'thirty-fourth', 'thirty-fifth', 'thirty-sixth', 'thirty-seventh', 'thirty-eighth', 'thirty-ninth', 'fortieth']",
+          "d": {
+            "choose": [
+              2,
+              4,
+              5,
+              8,
+              10,
+              20,
+              25
+            ]
+          },
+          "n": {
+            "int": [
+              1,
+              24
+            ]
+          },
+          "fa": "d == 25 ? (n == 1 ? 'one twenty-fifth' : words(n) + ' twenty-fifths') : d == 20 ? (n == 1 ? 'one twentieth' : words(n) + ' twentieths') : (words(n) + ' ' + (n == 1 ? (d == 100 ? 'hundredth' : at(DS, d)) : (d == 2 ? 'halves' : (d == 100 ? 'hundredth' : at(DS, d)) + 's')))",
+          "w": 0
+        },
+        "bands": {
+          "1": {
+            "d": {
+              "choose": [
+                2,
+                4,
+                5,
+                10
+              ]
+            }
+          },
+          "2": {
+            "d": {
+              "choose": [
+                4,
+                5,
+                20,
+                25
+              ]
+            }
+          },
+          "3": {
+            "d": {
+              "choose": [
+                8,
+                8,
+                20
+              ]
+            },
+            "w": {
+              "int": [
+                1,
+                9
+              ]
+            }
+          }
+        },
+        "where": [
+          "n < d",
+          "gcd(n, d) == 1"
+        ],
+        "rep": "symbols",
+        "prompt": "Write {w > 0 ? w + ' ' : ''}{n}/{d} as a decimal.",
+        "say": "Write {w > 0 ? w + ' and ' : ''}{fa} as a decimal.",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "text",
+            "text": "{w > 0 ? w + ' ' : ''}{n}/{d}"
+          },
+          "allowDecimal": true
+        },
+        "answer": "round(w + n / d, 3)",
+        "answerText": "{round(w + n / d, 3)}",
+        "explain": "{n}/{d} is {n} ÷ {d} = {round(n / d, 3)}{w > 0 ? '. With the ' + w + ', that is ' + round(w + n / d, 3) : ''}.",
+        "misconceptions": [
+          {
+            "id": "denominator_as_decimal",
+            "when": "response == (round(w + d / (d < 10 ? 10 : 100), 2)) && (abs(num(round(w + d / (d < 10 ? 10 : 100), 2)) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(round(w + d / (d < 10 ? 10 : 100), 2)) - num(answer)) != 1) ? answer : (round(w + d / (d < 10 ? 10 : 100), 2))",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          },
+          {
+            "id": "numerator_as_tenths",
+            "when": "response == (round(w + n / 10, 1)) && (n < 10 && d != 10) && (abs(num(round(w + n / 10, 1)) - num(answer)) != 1) && response != answer",
+            "example": "((round(w + n / 10, 1)) == (round(w + d / (d < 10 ? 10 : 100), 2)) && (abs(num(round(w + d / (d < 10 ? 10 : 100), 2)) - num(answer)) != 1)) || !(n < 10 && d != 10) || !(abs(num(round(w + n / 10, 1)) - num(answer)) != 1) ? answer : (round(w + n / 10, 1))",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          },
+          {
+            "id": "whole_dropped",
+            "when": "response == (round(n / d, 3)) && (w > 0) && (abs(num(round(n / d, 3)) - num(answer)) != 1) && response != answer",
+            "example": "((round(n / d, 3)) == (round(w + d / (d < 10 ? 10 : 100), 2)) && (abs(num(round(w + d / (d < 10 ? 10 : 100), 2)) - num(answer)) != 1)) || ((round(n / d, 3)) == (round(w + n / 10, 1)) && (n < 10 && d != 10) && (abs(num(round(w + n / 10, 1)) - num(answer)) != 1)) || !(w > 0) || !(abs(num(round(n / d, 3)) - num(answer)) != 1) ? answer : (round(n / d, 3))",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "band": 2,
+      "params": {
+        "vars": {
+          "FL": "['1/8', '1/5', '1/4', '3/8', '2/5', '1/2', '3/5', '5/8', '3/4', '4/5', '7/8']",
+          "DL": "[0.125, 0.2, 0.25, 0.375, 0.4, 0.5, 0.6, 0.625, 0.75, 0.8, 0.875]",
+          "i": {
+            "int": [
+              0,
+              10
+            ]
+          },
+          "j": {
+            "int": [
+              0,
+              10
+            ]
+          },
+          "k": {
+            "int": [
+              0,
+              10
+            ]
+          },
+          "S": "[i, j, k]"
+        },
+        "where": [
+          "len(unique(S)) == 3",
+          "S != sorted(S)"
+        ],
+        "rep": "symbols",
+        "prompt": "Match each fraction to its decimal.",
+        "widget": {
+          "type": "match-pairs",
+          "left": "{map(S, at(FL, it))}",
+          "right": "{map(sorted(S), str(at(DL, it)))}"
+        },
+        "answer": "map(S, [at(FL, it), str(at(DL, it))])",
+        "explain": "Divide the top by the bottom. For example, {at(FL, i)} is {at(DL, i)}."
+      }
+    },
+    {
+      "generator": "template",
+      "band": 1,
+      "params": {
+        "vars": {
+          "d": {
+            "choose": [
+              4,
+              5,
+              10
+            ]
+          },
+          "n": {
+            "int": [
+              1,
+              9
+            ]
+          }
+        },
+        "where": [
+          "n < d"
+        ],
+        "rep": "fraction-shape",
+        "prompt": "What decimal is shaded?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "fraction",
+            "shape": "rect",
+            "parts": "{d}",
+            "shaded": "{n}"
+          },
+          "allowDecimal": true
+        },
+        "answer": "round(n / d, 3)",
+        "answerText": "{round(n / d, 3)}",
+        "explain": "{n} of the {d} parts {n == 1 ? 'is' : 'are'} shaded: {n} ÷ {d} = {round(n / d, 3)}.",
+        "misconceptions": [
+          {
+            "id": "numerator_as_tenths",
+            "when": "response == (n / 10) && (d != 10) && (abs(num(n / 10) - num(answer)) != 1) && response != answer",
+            "example": "!(d != 10) || !(abs(num(n / 10) - num(answer)) != 1) ? answer : (n / 10)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          },
+          {
+            "id": "denominator_as_decimal",
+            "when": "response == (d / 10) && (d != 10) && (abs(num(d / 10) - num(answer)) != 1) && response != answer",
+            "example": "((d / 10) == (n / 10) && (d != 10) && (abs(num(n / 10) - num(answer)) != 1)) || !(d != 10) || !(abs(num(d / 10) - num(answer)) != 1) ? answer : (d / 10)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "denominator_as_decimal",
+      "description": "Uses the denominator as the tenths digit (1/4 → 0.4)",
+      "reaction": "Divide the top by the bottom. It is {answer}.",
+      "hint": "Is the fraction close to 0 or close to 1?"
+    },
+    {
+      "id": "numerator_as_tenths",
+      "description": "Uses the top number as tenths, whatever the bottom number is (4/5 → 0.4)",
+      "reaction": "The top only counts tenths if the bottom is 10. It is {answer}.",
+      "hint": "What size are the parts?"
+    },
+    {
+      "id": "whole_dropped",
+      "description": "Leaves out the whole-number part of a mixed number when reading, converting or calculating (reads 2 3/4 as 3/4; 11/4 → 3/4; 2 3/10 → 30/100)",
+      "reaction": "Don't lose the whole number: {answer}.",
+      "hint": "Is it more or less than 1?"
+    }
+  ]
+}

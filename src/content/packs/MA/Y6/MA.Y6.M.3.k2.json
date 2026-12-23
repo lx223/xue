@@ -1,0 +1,406 @@
+{
+  "unit": "MA.Y6.M.3.k2",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y6 maths statutory text (OGL): convert between miles and kilometres",
+    "KP description MA.Y6.M.3.k2"
+  ],
+  "meta": {
+    "title": "Swap metric and imperial"
+  },
+  "intro": "Today: use a rate to change between unit families.",
+  "win": "You can use any rate, {name}!",
+  "parentTip": "how many inches long is a 30 cm ruler? Check with 1 inch is about 2.5 cm.",
+  "episode": {
+    "id": "m3-k2-main",
+    "title": "Use the rate",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "1 inch",
+                "about 2.5 cm"
+              ],
+              [
+                "1 pound",
+                "about 450 g"
+              ],
+              [
+                "1 pint",
+                "about 570 ml"
+              ],
+              [
+                "1 gallon",
+                "about 4.5 litres"
+              ]
+            ],
+            "header": [
+              "Imperial",
+              "Metric"
+            ]
+          }
+        },
+        "say": "An old recipe from {setting} uses pounds and pints. These rates help us change them.",
+        "seconds": 7
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "6 inches ≈ 6 × 2.5 = 15 cm"
+          },
+          "caption": "≈ means about"
+        },
+        "say": "1 inch is about 2.5 cm. So 6 inches is 6 lots of 2.5 cm. That's 15 cm.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "36 litres ÷ 4.5 = 8 gallons"
+          }
+        },
+        "say": "Going the other way, divide. How many 4.5s are in 36? 8. So 8 gallons.",
+        "seconds": 7
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "20 cm.   1 inch ≈ 2.5 cm"
+          }
+        },
+        "say": "Times by 2.5. 20 × 2.5 = 50 inches! How many inches is it really?",
+        "seconds": 7,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "20 cm.   1 inch ≈ 2.5 cm"
+            },
+            "unit": "inches"
+          },
+          "answer": 8,
+          "diagnose": [
+            {
+              "response": 50,
+              "key": "converted_wrong_way"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 20 ÷ 2.5 = 8 inches.",
+            "converted_wrong_way": "That would be longer than my arm! Inches are bigger, so divide: 8.",
+            "other": "How many 2.5s are in 20? 8. An inch is longer than a cm, so there are fewer."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "4 kg.   1 kg ≈ 2.2 pounds"
+          }
+        },
+        "say": "Your turn. About how many pounds is that?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "4 kg.   1 kg ≈ 2.2 pounds"
+            },
+            "unit": "pounds",
+            "allowDecimal": true
+          },
+          "answer": 8.8,
+          "diagnose": [
+            {
+              "response": 6.2,
+              "key": "rate_added"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 4 × 2.2 = 8.8 pounds.",
+            "rate_added": "You added. There are 4 lots of 2.2: 8.8.",
+            "other": "Each kg is 2.2 pounds. 4 × 2.2 = 8.8."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "m3-k2-reteach",
+    "title": "Build a table",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "cm",
+                2.5,
+                5,
+                10,
+                25
+              ]
+            ],
+            "header": [
+              "Inches",
+              1,
+              2,
+              4,
+              10
+            ]
+          }
+        },
+        "say": "Double, double again, or times by ten. You can build any amount.",
+        "seconds": 6
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "know 1, want many: multiply"
+        },
+        "say": "And if you want to know how many ones there are, divide by the rate.",
+        "seconds": 7
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "i": {
+            "int": [
+              0,
+              5
+            ]
+          },
+          "L1": "['1 inch', '1 kg', '1 foot', '1 gallon', '1 ounce', '1 litre']",
+          "AW": "['inches', 'kg', 'feet', 'gallons', 'ounces', 'litres']",
+          "BB": "['cm', 'pounds', 'cm', 'litres', 'g', 'pints']",
+          "RR": "[2.5, 2.2, 30, 4.5, 28, 1.75]",
+          "c": "at(RR, i)",
+          "k": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "a": {
+            "int": [
+              2,
+              12
+            ]
+          },
+          "v": "round(a * c, 2)"
+        },
+        "bands": {
+          "1": {
+            "k": 0,
+            "a": {
+              "choose": [
+                2,
+                4,
+                10
+              ]
+            }
+          },
+          "2": {
+            "k": 0,
+            "a": {
+              "int": [
+                3,
+                12
+              ]
+            }
+          },
+          "3": {
+            "k": 1,
+            "a": {
+              "int": [
+                3,
+                20
+              ]
+            }
+          }
+        },
+        "rep": "table",
+        "prompt": "{at(L1, i)} is about {c} {at(BB, i)}. About how many {k == 0 ? at(BB, i) : at(AW, i)} is {k == 0 ? a + ' ' + at(AW, i) : v + ' ' + at(BB, i)}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "table",
+            "header": [
+              "{at(AW, i)}",
+              "{at(BB, i)}"
+            ],
+            "rows": "{k == 0 ? [['1', str(c)], [str(a), '?']] : [['1', str(c)], ['?', str(v)]]}"
+          },
+          "allowDecimal": true
+        },
+        "answer": "k == 0 ? v : a",
+        "answerText": "{answer} {k == 0 ? at(BB, i) : at(AW, i)}",
+        "explain": "{k == 0 ? a + ' × ' + c + ' = ' + v : v + ' ÷ ' + c + ' = ' + a}.",
+        "misconceptions": [
+          {
+            "id": "converted_wrong_way",
+            "when": "response == (k == 0 ? round(a / c, 2) : round(v * c, 2)) && (abs(num(k == 0 ? round(a / c, 2) : round(v * c, 2)) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(k == 0 ? round(a / c, 2) : round(v * c, 2)) - num(answer)) != 1) ? answer : (k == 0 ? round(a / c, 2) : round(v * c, 2))"
+          },
+          {
+            "id": "rate_added",
+            "when": "response == (k == 0 ? round(a + c, 2) : round(v - c, 2)) && (abs(num(k == 0 ? round(a + c, 2) : round(v - c, 2)) - num(answer)) != 1) && response != answer",
+            "example": "((k == 0 ? round(a + c, 2) : round(v - c, 2)) == (k == 0 ? round(a / c, 2) : round(v * c, 2)) && (abs(num(k == 0 ? round(a / c, 2) : round(v * c, 2)) - num(answer)) != 1)) || !(abs(num(k == 0 ? round(a + c, 2) : round(v - c, 2)) - num(answer)) != 1) ? answer : (k == 0 ? round(a + c, 2) : round(v - c, 2))"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "band": 3,
+      "params": {
+        "vars": {
+          "k": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "r": "at([2.5, 4.5, 2.2], k)",
+          "a": {
+            "int": [
+              4,
+              20
+            ],
+            "step": 2
+          },
+          "e": {
+            "int": [
+              3,
+              20
+            ]
+          },
+          "TX": "['1 inch is about 2.5 cm. A plant is ' + a + ' inches tall. It grows ' + e + ' cm. About how many cm tall is it now?', '1 gallon is about 4.5 litres. A tank has ' + a + ' gallons in it. Then ' + e + ' litres more go in. About how many litres is that?', '1 kg is about 2.2 pounds. A bag weighs ' + a + ' kg. A box of ' + e + ' pounds goes in. About how many pounds is that?']"
+        },
+        "where": [
+          "a != e"
+        ],
+        "rep": "text-passage",
+        "prompt": "{at(TX, k)}",
+        "widget": {
+          "type": "number-entry",
+          "unit": "{at(['cm', 'litres', 'pounds'], k)}",
+          "allowDecimal": true
+        },
+        "answer": "round(a * r + e, 2)",
+        "answerText": "{answer} {at(['cm', 'litres', 'pounds'], k)}",
+        "explain": "{a} × {r} = {round(a * r, 2)}. Then {round(a * r, 2)} + {e} = {round(a * r + e, 2)} {at(['cm', 'litres', 'pounds'], k)}.",
+        "misconceptions": [
+          {
+            "id": "units_not_changed",
+            "when": "response == (a + e) && (abs(num(a + e) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(a + e) - num(answer)) != 1) ? answer : (a + e)"
+          },
+          {
+            "id": "last_step_missed",
+            "when": "response == (round(a * r, 2)) && (abs(num(round(a * r, 2)) - num(answer)) != 1) && response != answer",
+            "example": "((round(a * r, 2)) == (a + e) && (abs(num(a + e) - num(answer)) != 1)) || !(abs(num(round(a * r, 2)) - num(answer)) != 1) ? answer : (round(a * r, 2))",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "band": 2,
+      "params": {
+        "vars": {
+          "i": {
+            "int": [
+              0,
+              5
+            ]
+          },
+          "L1": "['1 inch', '1 kg', '1 foot', '1 gallon', '1 ounce', '1 litre']",
+          "AW": "['inches', 'kg', 'feet', 'gallons', 'ounces', 'litres']",
+          "BB": "['cm', 'pounds', 'cm', 'litres', 'g', 'pints']",
+          "RR": "[2.5, 2.2, 30, 4.5, 28, 1.75]",
+          "c": "at(RR, i)",
+          "a": {
+            "int": [
+              2,
+              12
+            ]
+          },
+          "v": "round(a * c, 2)",
+          "x1": "round(v * c, 1)"
+        },
+        "where": [
+          "x1 != a + 3"
+        ],
+        "rep": "symbols",
+        "prompt": "Which is about the same as {v} {at(BB, i)}?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "table",
+            "rows": "{[[at(L1, i), 'about ' + c + ' ' + at(BB, i)]]}"
+          },
+          "options": "{unique([a + ' ' + at(AW, i), x1 + ' ' + at(AW, i), (a + 3) + ' ' + at(AW, i)])}"
+        },
+        "answer": "a + ' ' + at(AW, i)",
+        "explain": "{v} ÷ {c} = {a}. So it is about {a} {at(AW, i)}.",
+        "misconceptions": [
+          {
+            "id": "converted_wrong_way",
+            "when": "response == (x1 + ' ' + at(AW, i)) && (abs(num(x1 + ' ' + at(AW, i)) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(x1 + ' ' + at(AW, i)) - num(answer)) != 1) ? answer : (x1 + ' ' + at(AW, i))"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "converted_wrong_way",
+      "description": "Divides where it should multiply when changing to a smaller place (says 4 tenths = 0.4 hundredths, not 40 hundredths)",
+      "reaction": "Smaller units need more of them, and bigger units need fewer: {answer}.",
+      "hint": "Will there be more of them, or fewer?"
+    },
+    {
+      "id": "rate_added",
+      "description": "Adds or takes away the rate instead of multiplying or dividing",
+      "reaction": "The rate is for each one, so multiply or divide: {answer}.",
+      "hint": "How many lots of the rate are there?"
+    },
+    {
+      "id": "units_not_changed",
+      "description": "Works with the numbers as they are, although the units are different",
+      "reaction": "The units don't match. Change one of them first: {answer}.",
+      "hint": "Are both amounts in the same unit?"
+    },
+    {
+      "id": "last_step_missed",
+      "description": "Stops before the last step",
+      "reaction": "One more step. The answer is {answer}.",
+      "hint": "What is the question asking for at the end?"
+    }
+  ]
+}

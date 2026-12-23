@@ -16,7 +16,7 @@ import type { CodeBlock } from "../code/program";
 import type { AnswerCheck, BarSpec, MoreWidgetSpec, Respond } from "./types";
 import { COLOUR_NAMES, PICTURE_NAMES } from "./picture-names";
 import { CLOCK_FACE_PROPS, COIN_SCHEMA, GRID_SCHEMA, visualRef } from "./visual-schema";
-import { lineNum, lineValue } from "./line-values";
+import { lineNum, lineObject, lineValue } from "./line-values";
 import { WRITTEN_METHODS, writtenLayout, writtenProblems } from "../items/written";
 
 const writtenAnswer = (w: { method: string; a: number; b: number }) =>
@@ -131,7 +131,7 @@ const def = <K extends T>(
 export const MORE_WIDGET_SPECS: Record<T, SpecDef> = {
   "number-line-read": {
     ...respondDef("number-line-read", {
-      line: s.obj({
+      line: lineObject({
         min: s.num(),
         max: s.num(),
         step: s.opt(s.num({ min: 0 })),

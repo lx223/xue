@@ -1,0 +1,379 @@
+{
+  "unit": "MA.Y6.AS.2.k1",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y6 maths statutory text (OGL): use estimation to check answers to calculations and determine, in the context of a problem, an appropriate degree of accuracy",
+    "KP description MA.Y6.AS.2.k1"
+  ],
+  "meta": {
+    "title": "Choose how to round"
+  },
+  "intro": "Today: round big numbers to estimate totals and differences.",
+  "win": "You can estimate with big numbers, {name}!",
+  "parentTip": "ask how many steps each person walks in a day. Estimate the family's total.",
+  "episode": {
+    "id": "as2-k1-main",
+    "title": "Pick a helpful place",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "248,700 + 51,900"
+          }
+        },
+        "say": "248,700 people visited {setting} last year. 51,900 have come so far this year. About how many is that?",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "250,000 + 50,000 = 300,000"
+          }
+        },
+        "say": "Round both to the nearest ten thousand. The sum is easy: about 300,000.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "hundred thousand",
+                "300,000"
+              ],
+              [
+                "ten thousand",
+                "300,000"
+              ],
+              [
+                "thousand",
+                "301,000"
+              ]
+            ],
+            "header": [
+              "Round to the nearest",
+              "Estimate"
+            ]
+          }
+        },
+        "say": "The exact total is 300,600. Smaller places give closer estimates, but harder sums.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "67,400 − 28,900"
+          }
+        },
+        "say": "60,000 − 20,000 = 40,000. Easy! What is the estimate to the nearest thousand?",
+        "seconds": 7,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "67,400 − 28,900"
+            }
+          },
+          "answer": 38000,
+          "diagnose": [
+            {
+              "response": 40000,
+              "key": "truncated_estimate"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 67,000 − 29,000 = 38,000.",
+            "truncated_estimate": "I just kept the first digits! 67,000 − 29,000 = 38,000 is much closer.",
+            "other": "67,400 is about 67,000 and 28,900 is about 29,000. 67,000 − 29,000 = 38,000."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "384,000 + 219,000"
+          }
+        },
+        "say": "Your turn. Estimate to the nearest hundred thousand.",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "384,000 + 219,000"
+            }
+          },
+          "answer": 600000,
+          "diagnose": [
+            {
+              "response": 500000,
+              "key": "truncated_estimate"
+            },
+            {
+              "response": 603000,
+              "key": "exact_not_estimate"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 400,000 + 200,000 = 600,000.",
+            "truncated_estimate": "384,000 is nearer 400,000. So it's 600,000.",
+            "exact_not_estimate": "That's exact! Round first: 400,000 + 200,000.",
+            "other": "384,000 is about 400,000 and 219,000 is about 200,000. Together, 600,000."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "as2-k1-reteach",
+    "title": "See the nearest ones",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 200000,
+            "max": 400000,
+            "step": 10000,
+            "labelEvery": 50000,
+            "marks": [
+              219000,
+              384000
+            ]
+          }
+        },
+        "say": "219,000 is near 200,000. 384,000 is near 400,000.",
+        "seconds": 5
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "200,000 + 400,000 = 600,000"
+          }
+        },
+        "say": "Now add the friendly numbers. The estimate is 600,000.",
+        "seconds": 5
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "p": {
+            "choose": [
+              1000,
+              10000
+            ]
+          },
+          "a": {
+            "int": [
+              12001,
+              98999
+            ]
+          },
+          "b": {
+            "int": [
+              12001,
+              98999
+            ]
+          },
+          "ra": "(floor(a / p + 0.5) * p)",
+          "rb": "(floor(b / p + 0.5) * p)",
+          "s": {
+            "choose": [
+              1,
+              -1
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "s": 1,
+            "p": 1000,
+            "a": {
+              "int": [
+                2001,
+                19999
+              ]
+            },
+            "b": {
+              "int": [
+                2001,
+                9999
+              ]
+            }
+          },
+          "3": {
+            "p": {
+              "choose": [
+                10000,
+                100000
+              ]
+            },
+            "a": {
+              "int": [
+                350001,
+                899999
+              ]
+            },
+            "b": {
+              "int": [
+                150001,
+                489999
+              ]
+            }
+          }
+        },
+        "where": [
+          "a % p != 0",
+          "b % p != 0",
+          "ra + s * rb >= 2 * p"
+        ],
+        "rep": "symbols",
+        "prompt": "Round to the nearest {(p >= 1000000 ? str(floor(p / 1000000)) + ',' + slice(str(1000 + floor(p / 1000) % 1000), 1) + ',' + slice(str(1000 + p % 1000), 1) : (p >= 10000 ? str(floor(p / 1000)) + ',' + slice(str(1000 + p % 1000), 1) : str(p)))} to estimate {(a >= 1000000 ? str(floor(a / 1000000)) + ',' + slice(str(1000 + floor(a / 1000) % 1000), 1) + ',' + slice(str(1000 + a % 1000), 1) : (a >= 10000 ? str(floor(a / 1000)) + ',' + slice(str(1000 + a % 1000), 1) : str(a)))} {s == 1 ? '+' : '−'} {(b >= 1000000 ? str(floor(b / 1000000)) + ',' + slice(str(1000 + floor(b / 1000) % 1000), 1) + ',' + slice(str(1000 + b % 1000), 1) : (b >= 10000 ? str(floor(b / 1000)) + ',' + slice(str(1000 + b % 1000), 1) : str(b)))}.",
+        "widget": {
+          "type": "number-entry"
+        },
+        "answer": "ra + s * rb",
+        "answerText": "{((answer) >= 1000000 ? str(floor((answer) / 1000000)) + ',' + slice(str(1000 + floor((answer) / 1000) % 1000), 1) + ',' + slice(str(1000 + (answer) % 1000), 1) : ((answer) >= 10000 ? str(floor((answer) / 1000)) + ',' + slice(str(1000 + (answer) % 1000), 1) : str((answer))))}",
+        "explain": "{(ra >= 1000000 ? str(floor(ra / 1000000)) + ',' + slice(str(1000 + floor(ra / 1000) % 1000), 1) + ',' + slice(str(1000 + ra % 1000), 1) : (ra >= 10000 ? str(floor(ra / 1000)) + ',' + slice(str(1000 + ra % 1000), 1) : str(ra)))} {s == 1 ? '+' : '−'} {(rb >= 1000000 ? str(floor(rb / 1000000)) + ',' + slice(str(1000 + floor(rb / 1000) % 1000), 1) + ',' + slice(str(1000 + rb % 1000), 1) : (rb >= 10000 ? str(floor(rb / 1000)) + ',' + slice(str(1000 + rb % 1000), 1) : str(rb)))} = {(answer >= 1000000 ? str(floor(answer / 1000000)) + ',' + slice(str(1000 + floor(answer / 1000) % 1000), 1) + ',' + slice(str(1000 + answer % 1000), 1) : (answer >= 10000 ? str(floor(answer / 1000)) + ',' + slice(str(1000 + answer % 1000), 1) : str(answer)))}.",
+        "misconceptions": [
+          {
+            "id": "truncated_estimate",
+            "when": "response == (a - a % p + s * (b - b % p)) && (a - a % p + s * (b - b % p) > 0) && (abs(num(a - a % p + s * (b - b % p)) - num(answer)) != 1) && response != answer",
+            "example": "!(a - a % p + s * (b - b % p) > 0) || !(abs(num(a - a % p + s * (b - b % p)) - num(answer)) != 1) ? answer : (a - a % p + s * (b - b % p))"
+          },
+          {
+            "id": "exact_not_estimate",
+            "when": "response == (a + s * b) && (abs(num(a + s * b) - num(answer)) != 1) && response != answer",
+            "example": "((a + s * b) == (a - a % p + s * (b - b % p)) && (a - a % p + s * (b - b % p) > 0) && (abs(num(a - a % p + s * (b - b % p)) - num(answer)) != 1)) || !(abs(num(a + s * b) - num(answer)) != 1) ? answer : (a + s * b)"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "band": 2,
+      "params": {
+        "vars": {
+          "p": 10000,
+          "a": {
+            "int": [
+              150001,
+              899999
+            ]
+          },
+          "b": {
+            "int": [
+              50001,
+              489999
+            ]
+          },
+          "ra": "(floor(a / p + 0.5) * p)",
+          "rb": "(floor(b / p + 0.5) * p)",
+          "s": {
+            "choose": [
+              1,
+              -1
+            ]
+          }
+        },
+        "where": [
+          "a % p != 0",
+          "b % p != 0",
+          "ra + s * rb >= 20000",
+          "s == 1 || 2 * rb != 3 * p"
+        ],
+        "rep": "text-passage",
+        "prompt": "{at(['One film sold ' + (a >= 1000000 ? str(floor(a / 1000000)) + ',' + slice(str(1000 + floor(a / 1000) % 1000), 1) + ',' + slice(str(1000 + a % 1000), 1) : (a >= 10000 ? str(floor(a / 1000)) + ',' + slice(str(1000 + a % 1000), 1) : str(a))) + ' tickets and another sold ' + (b >= 1000000 ? str(floor(b / 1000000)) + ',' + slice(str(1000 + floor(b / 1000) % 1000), 1) + ',' + slice(str(1000 + b % 1000), 1) : (b >= 10000 ? str(floor(b / 1000)) + ',' + slice(str(1000 + b % 1000), 1) : str(b))) + '. Which is the best estimate of the total?', 'A town had ' + (a >= 1000000 ? str(floor(a / 1000000)) + ',' + slice(str(1000 + floor(a / 1000) % 1000), 1) + ',' + slice(str(1000 + a % 1000), 1) : (a >= 10000 ? str(floor(a / 1000)) + ',' + slice(str(1000 + a % 1000), 1) : str(a))) + ' people. Now it has ' + (b >= 1000000 ? str(floor(b / 1000000)) + ',' + slice(str(1000 + floor(b / 1000) % 1000), 1) + ',' + slice(str(1000 + b % 1000), 1) : (b >= 10000 ? str(floor(b / 1000)) + ',' + slice(str(1000 + b % 1000), 1) : str(b))) + ' fewer. Which is the best estimate of the people now?'], s == 1 ? 0 : 1)}",
+        "widget": {
+          "type": "single-choice",
+          "options": [
+            {
+              "label": "{((ra + s * rb) >= 1000000 ? str(floor((ra + s * rb) / 1000000)) + ',' + slice(str(1000 + floor((ra + s * rb) / 1000) % 1000), 1) + ',' + slice(str(1000 + (ra + s * rb) % 1000), 1) : ((ra + s * rb) >= 10000 ? str(floor((ra + s * rb) / 1000)) + ',' + slice(str(1000 + (ra + s * rb) % 1000), 1) : str((ra + s * rb))))}",
+              "value": "{((ra + s * rb) >= 1000000 ? str(floor((ra + s * rb) / 1000000)) + ',' + slice(str(1000 + floor((ra + s * rb) / 1000) % 1000), 1) + ',' + slice(str(1000 + (ra + s * rb) % 1000), 1) : ((ra + s * rb) >= 10000 ? str(floor((ra + s * rb) / 1000)) + ',' + slice(str(1000 + (ra + s * rb) % 1000), 1) : str((ra + s * rb))))}"
+            },
+            {
+              "label": "{((ra + s * rb + 3 * p) >= 1000000 ? str(floor((ra + s * rb + 3 * p) / 1000000)) + ',' + slice(str(1000 + floor((ra + s * rb + 3 * p) / 1000) % 1000), 1) + ',' + slice(str(1000 + (ra + s * rb + 3 * p) % 1000), 1) : ((ra + s * rb + 3 * p) >= 10000 ? str(floor((ra + s * rb + 3 * p) / 1000)) + ',' + slice(str(1000 + (ra + s * rb + 3 * p) % 1000), 1) : str((ra + s * rb + 3 * p))))}",
+              "value": "{((ra + s * rb + 3 * p) >= 1000000 ? str(floor((ra + s * rb + 3 * p) / 1000000)) + ',' + slice(str(1000 + floor((ra + s * rb + 3 * p) / 1000) % 1000), 1) + ',' + slice(str(1000 + (ra + s * rb + 3 * p) % 1000), 1) : ((ra + s * rb + 3 * p) >= 10000 ? str(floor((ra + s * rb + 3 * p) / 1000)) + ',' + slice(str(1000 + (ra + s * rb + 3 * p) % 1000), 1) : str((ra + s * rb + 3 * p))))}"
+            },
+            {
+              "label": "{((s == 1 ? 10 * (ra + rb) : ra + rb) >= 1000000 ? str(floor((s == 1 ? 10 * (ra + rb) : ra + rb) / 1000000)) + ',' + slice(str(1000 + floor((s == 1 ? 10 * (ra + rb) : ra + rb) / 1000) % 1000), 1) + ',' + slice(str(1000 + (s == 1 ? 10 * (ra + rb) : ra + rb) % 1000), 1) : ((s == 1 ? 10 * (ra + rb) : ra + rb) >= 10000 ? str(floor((s == 1 ? 10 * (ra + rb) : ra + rb) / 1000)) + ',' + slice(str(1000 + (s == 1 ? 10 * (ra + rb) : ra + rb) % 1000), 1) : str((s == 1 ? 10 * (ra + rb) : ra + rb))))}",
+              "value": "{((s == 1 ? 10 * (ra + rb) : ra + rb) >= 1000000 ? str(floor((s == 1 ? 10 * (ra + rb) : ra + rb) / 1000000)) + ',' + slice(str(1000 + floor((s == 1 ? 10 * (ra + rb) : ra + rb) / 1000) % 1000), 1) + ',' + slice(str(1000 + (s == 1 ? 10 * (ra + rb) : ra + rb) % 1000), 1) : ((s == 1 ? 10 * (ra + rb) : ra + rb) >= 10000 ? str(floor((s == 1 ? 10 * (ra + rb) : ra + rb) / 1000)) + ',' + slice(str(1000 + (s == 1 ? 10 * (ra + rb) : ra + rb) % 1000), 1) : str((s == 1 ? 10 * (ra + rb) : ra + rb))))}"
+            }
+          ]
+        },
+        "answer": "((ra + s * rb) >= 1000000 ? str(floor((ra + s * rb) / 1000000)) + ',' + slice(str(1000 + floor((ra + s * rb) / 1000) % 1000), 1) + ',' + slice(str(1000 + (ra + s * rb) % 1000), 1) : ((ra + s * rb) >= 10000 ? str(floor((ra + s * rb) / 1000)) + ',' + slice(str(1000 + (ra + s * rb) % 1000), 1) : str((ra + s * rb))))",
+        "explain": "{(a >= 1000000 ? str(floor(a / 1000000)) + ',' + slice(str(1000 + floor(a / 1000) % 1000), 1) + ',' + slice(str(1000 + a % 1000), 1) : (a >= 10000 ? str(floor(a / 1000)) + ',' + slice(str(1000 + a % 1000), 1) : str(a)))} is about {(ra >= 1000000 ? str(floor(ra / 1000000)) + ',' + slice(str(1000 + floor(ra / 1000) % 1000), 1) + ',' + slice(str(1000 + ra % 1000), 1) : (ra >= 10000 ? str(floor(ra / 1000)) + ',' + slice(str(1000 + ra % 1000), 1) : str(ra)))} and {(b >= 1000000 ? str(floor(b / 1000000)) + ',' + slice(str(1000 + floor(b / 1000) % 1000), 1) + ',' + slice(str(1000 + b % 1000), 1) : (b >= 10000 ? str(floor(b / 1000)) + ',' + slice(str(1000 + b % 1000), 1) : str(b)))} is about {(rb >= 1000000 ? str(floor(rb / 1000000)) + ',' + slice(str(1000 + floor(rb / 1000) % 1000), 1) + ',' + slice(str(1000 + rb % 1000), 1) : (rb >= 10000 ? str(floor(rb / 1000)) + ',' + slice(str(1000 + rb % 1000), 1) : str(rb)))}. So the answer is about {answer}.",
+        "misconceptions": [
+          {
+            "id": "estimate_too_big",
+            "when": "response == (((ra + s * rb + 3 * p) >= 1000000 ? str(floor((ra + s * rb + 3 * p) / 1000000)) + ',' + slice(str(1000 + floor((ra + s * rb + 3 * p) / 1000) % 1000), 1) + ',' + slice(str(1000 + (ra + s * rb + 3 * p) % 1000), 1) : ((ra + s * rb + 3 * p) >= 10000 ? str(floor((ra + s * rb + 3 * p) / 1000)) + ',' + slice(str(1000 + (ra + s * rb + 3 * p) % 1000), 1) : str((ra + s * rb + 3 * p))))) && (abs(num(((ra + s * rb + 3 * p) >= 1000000 ? str(floor((ra + s * rb + 3 * p) / 1000000)) + ',' + slice(str(1000 + floor((ra + s * rb + 3 * p) / 1000) % 1000), 1) + ',' + slice(str(1000 + (ra + s * rb + 3 * p) % 1000), 1) : ((ra + s * rb + 3 * p) >= 10000 ? str(floor((ra + s * rb + 3 * p) / 1000)) + ',' + slice(str(1000 + (ra + s * rb + 3 * p) % 1000), 1) : str((ra + s * rb + 3 * p))))) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(((ra + s * rb + 3 * p) >= 1000000 ? str(floor((ra + s * rb + 3 * p) / 1000000)) + ',' + slice(str(1000 + floor((ra + s * rb + 3 * p) / 1000) % 1000), 1) + ',' + slice(str(1000 + (ra + s * rb + 3 * p) % 1000), 1) : ((ra + s * rb + 3 * p) >= 10000 ? str(floor((ra + s * rb + 3 * p) / 1000)) + ',' + slice(str(1000 + (ra + s * rb + 3 * p) % 1000), 1) : str((ra + s * rb + 3 * p))))) - num(answer)) != 1) ? answer : (((ra + s * rb + 3 * p) >= 1000000 ? str(floor((ra + s * rb + 3 * p) / 1000000)) + ',' + slice(str(1000 + floor((ra + s * rb + 3 * p) / 1000) % 1000), 1) + ',' + slice(str(1000 + (ra + s * rb + 3 * p) % 1000), 1) : ((ra + s * rb + 3 * p) >= 10000 ? str(floor((ra + s * rb + 3 * p) / 1000)) + ',' + slice(str(1000 + (ra + s * rb + 3 * p) % 1000), 1) : str((ra + s * rb + 3 * p)))))"
+          },
+          {
+            "id": "zeros_miscounted",
+            "when": "response == (((10 * (ra + rb)) >= 1000000 ? str(floor((10 * (ra + rb)) / 1000000)) + ',' + slice(str(1000 + floor((10 * (ra + rb)) / 1000) % 1000), 1) + ',' + slice(str(1000 + (10 * (ra + rb)) % 1000), 1) : ((10 * (ra + rb)) >= 10000 ? str(floor((10 * (ra + rb)) / 1000)) + ',' + slice(str(1000 + (10 * (ra + rb)) % 1000), 1) : str((10 * (ra + rb)))))) && (s == 1) && (abs(num(((10 * (ra + rb)) >= 1000000 ? str(floor((10 * (ra + rb)) / 1000000)) + ',' + slice(str(1000 + floor((10 * (ra + rb)) / 1000) % 1000), 1) + ',' + slice(str(1000 + (10 * (ra + rb)) % 1000), 1) : ((10 * (ra + rb)) >= 10000 ? str(floor((10 * (ra + rb)) / 1000)) + ',' + slice(str(1000 + (10 * (ra + rb)) % 1000), 1) : str((10 * (ra + rb)))))) - num(answer)) != 1) && response != answer",
+            "example": "((((10 * (ra + rb)) >= 1000000 ? str(floor((10 * (ra + rb)) / 1000000)) + ',' + slice(str(1000 + floor((10 * (ra + rb)) / 1000) % 1000), 1) + ',' + slice(str(1000 + (10 * (ra + rb)) % 1000), 1) : ((10 * (ra + rb)) >= 10000 ? str(floor((10 * (ra + rb)) / 1000)) + ',' + slice(str(1000 + (10 * (ra + rb)) % 1000), 1) : str((10 * (ra + rb)))))) == (((ra + s * rb + 3 * p) >= 1000000 ? str(floor((ra + s * rb + 3 * p) / 1000000)) + ',' + slice(str(1000 + floor((ra + s * rb + 3 * p) / 1000) % 1000), 1) + ',' + slice(str(1000 + (ra + s * rb + 3 * p) % 1000), 1) : ((ra + s * rb + 3 * p) >= 10000 ? str(floor((ra + s * rb + 3 * p) / 1000)) + ',' + slice(str(1000 + (ra + s * rb + 3 * p) % 1000), 1) : str((ra + s * rb + 3 * p))))) && (abs(num(((ra + s * rb + 3 * p) >= 1000000 ? str(floor((ra + s * rb + 3 * p) / 1000000)) + ',' + slice(str(1000 + floor((ra + s * rb + 3 * p) / 1000) % 1000), 1) + ',' + slice(str(1000 + (ra + s * rb + 3 * p) % 1000), 1) : ((ra + s * rb + 3 * p) >= 10000 ? str(floor((ra + s * rb + 3 * p) / 1000)) + ',' + slice(str(1000 + (ra + s * rb + 3 * p) % 1000), 1) : str((ra + s * rb + 3 * p))))) - num(answer)) != 1)) || !(s == 1) || !(abs(num(((10 * (ra + rb)) >= 1000000 ? str(floor((10 * (ra + rb)) / 1000000)) + ',' + slice(str(1000 + floor((10 * (ra + rb)) / 1000) % 1000), 1) + ',' + slice(str(1000 + (10 * (ra + rb)) % 1000), 1) : ((10 * (ra + rb)) >= 10000 ? str(floor((10 * (ra + rb)) / 1000)) + ',' + slice(str(1000 + (10 * (ra + rb)) % 1000), 1) : str((10 * (ra + rb)))))) - num(answer)) != 1) ? answer : (((10 * (ra + rb)) >= 1000000 ? str(floor((10 * (ra + rb)) / 1000000)) + ',' + slice(str(1000 + floor((10 * (ra + rb)) / 1000) % 1000), 1) + ',' + slice(str(1000 + (10 * (ra + rb)) % 1000), 1) : ((10 * (ra + rb)) >= 10000 ? str(floor((10 * (ra + rb)) / 1000)) + ',' + slice(str(1000 + (10 * (ra + rb)) % 1000), 1) : str((10 * (ra + rb))))))"
+          },
+          {
+            "id": "wrong_operation",
+            "when": "response == (((ra + rb) >= 1000000 ? str(floor((ra + rb) / 1000000)) + ',' + slice(str(1000 + floor((ra + rb) / 1000) % 1000), 1) + ',' + slice(str(1000 + (ra + rb) % 1000), 1) : ((ra + rb) >= 10000 ? str(floor((ra + rb) / 1000)) + ',' + slice(str(1000 + (ra + rb) % 1000), 1) : str((ra + rb))))) && (s == -1) && (abs(num(((ra + rb) >= 1000000 ? str(floor((ra + rb) / 1000000)) + ',' + slice(str(1000 + floor((ra + rb) / 1000) % 1000), 1) + ',' + slice(str(1000 + (ra + rb) % 1000), 1) : ((ra + rb) >= 10000 ? str(floor((ra + rb) / 1000)) + ',' + slice(str(1000 + (ra + rb) % 1000), 1) : str((ra + rb))))) - num(answer)) != 1) && response != answer",
+            "example": "((((ra + rb) >= 1000000 ? str(floor((ra + rb) / 1000000)) + ',' + slice(str(1000 + floor((ra + rb) / 1000) % 1000), 1) + ',' + slice(str(1000 + (ra + rb) % 1000), 1) : ((ra + rb) >= 10000 ? str(floor((ra + rb) / 1000)) + ',' + slice(str(1000 + (ra + rb) % 1000), 1) : str((ra + rb))))) == (((ra + s * rb + 3 * p) >= 1000000 ? str(floor((ra + s * rb + 3 * p) / 1000000)) + ',' + slice(str(1000 + floor((ra + s * rb + 3 * p) / 1000) % 1000), 1) + ',' + slice(str(1000 + (ra + s * rb + 3 * p) % 1000), 1) : ((ra + s * rb + 3 * p) >= 10000 ? str(floor((ra + s * rb + 3 * p) / 1000)) + ',' + slice(str(1000 + (ra + s * rb + 3 * p) % 1000), 1) : str((ra + s * rb + 3 * p))))) && (abs(num(((ra + s * rb + 3 * p) >= 1000000 ? str(floor((ra + s * rb + 3 * p) / 1000000)) + ',' + slice(str(1000 + floor((ra + s * rb + 3 * p) / 1000) % 1000), 1) + ',' + slice(str(1000 + (ra + s * rb + 3 * p) % 1000), 1) : ((ra + s * rb + 3 * p) >= 10000 ? str(floor((ra + s * rb + 3 * p) / 1000)) + ',' + slice(str(1000 + (ra + s * rb + 3 * p) % 1000), 1) : str((ra + s * rb + 3 * p))))) - num(answer)) != 1)) || ((((ra + rb) >= 1000000 ? str(floor((ra + rb) / 1000000)) + ',' + slice(str(1000 + floor((ra + rb) / 1000) % 1000), 1) + ',' + slice(str(1000 + (ra + rb) % 1000), 1) : ((ra + rb) >= 10000 ? str(floor((ra + rb) / 1000)) + ',' + slice(str(1000 + (ra + rb) % 1000), 1) : str((ra + rb))))) == (((10 * (ra + rb)) >= 1000000 ? str(floor((10 * (ra + rb)) / 1000000)) + ',' + slice(str(1000 + floor((10 * (ra + rb)) / 1000) % 1000), 1) + ',' + slice(str(1000 + (10 * (ra + rb)) % 1000), 1) : ((10 * (ra + rb)) >= 10000 ? str(floor((10 * (ra + rb)) / 1000)) + ',' + slice(str(1000 + (10 * (ra + rb)) % 1000), 1) : str((10 * (ra + rb)))))) && (s == 1) && (abs(num(((10 * (ra + rb)) >= 1000000 ? str(floor((10 * (ra + rb)) / 1000000)) + ',' + slice(str(1000 + floor((10 * (ra + rb)) / 1000) % 1000), 1) + ',' + slice(str(1000 + (10 * (ra + rb)) % 1000), 1) : ((10 * (ra + rb)) >= 10000 ? str(floor((10 * (ra + rb)) / 1000)) + ',' + slice(str(1000 + (10 * (ra + rb)) % 1000), 1) : str((10 * (ra + rb)))))) - num(answer)) != 1)) || !(s == -1) || !(abs(num(((ra + rb) >= 1000000 ? str(floor((ra + rb) / 1000000)) + ',' + slice(str(1000 + floor((ra + rb) / 1000) % 1000), 1) + ',' + slice(str(1000 + (ra + rb) % 1000), 1) : ((ra + rb) >= 10000 ? str(floor((ra + rb) / 1000)) + ',' + slice(str(1000 + (ra + rb) % 1000), 1) : str((ra + rb))))) - num(answer)) != 1) ? answer : (((ra + rb) >= 1000000 ? str(floor((ra + rb) / 1000000)) + ',' + slice(str(1000 + floor((ra + rb) / 1000) % 1000), 1) + ',' + slice(str(1000 + (ra + rb) % 1000), 1) : ((ra + rb) >= 10000 ? str(floor((ra + rb) / 1000)) + ',' + slice(str(1000 + (ra + rb) % 1000), 1) : str((ra + rb)))))"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "truncated_estimate",
+      "description": "Keeps only the leading digits instead of rounding to the nearest (5,870 + 3,240 ≈ 5,000 + 3,000)",
+      "reaction": "You cut the numbers short. Round to the nearest, and it's {answer}.",
+      "hint": "Is each number nearer to the one above or below?"
+    },
+    {
+      "id": "exact_not_estimate",
+      "description": "Works out the exact answer when asked for an estimate from rounded numbers (gives 28.2 for \"round 4.7, then multiply by 6\")",
+      "reaction": "That's the exact answer. Round first: {answer}.",
+      "hint": "Did you round before you worked it out?"
+    },
+    {
+      "id": "estimate_too_big",
+      "description": "Gives an estimate far bigger than the real thing",
+      "reaction": "That's too big. Round each number first: {answer}.",
+      "hint": "What does each number round to?"
+    },
+    {
+      "id": "zeros_miscounted",
+      "description": "Uses the times-table fact but ends with too many or too few zeros (400 × 30 → 1200; 500 × 40 → 2000, missing the 0 in 5 × 4 = 20; 48,000 ÷ 60 → 80)",
+      "reaction": "That has one zero too many. It is about {answer}.",
+      "hint": "Is the answer in the ten thousands or the hundred thousands?"
+    },
+    {
+      "id": "wrong_operation",
+      "description": "Jumps the wrong way: back to add, or on to subtract",
+      "reaction": "There are fewer now, so subtract: {answer}.",
+      "hint": "Should the answer be bigger or smaller than the first number?"
+    }
+  ]
+}

@@ -1,0 +1,443 @@
+{
+  "unit": "MA.Y6.NPV.3.k2",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y6 maths statutory text (OGL): use negative numbers in context, and calculate intervals across zero",
+    "KP description MA.Y6.NPV.3.k2"
+  ],
+  "meta": {
+    "title": "Find it on the line"
+  },
+  "intro": "Today: read and mark negative numbers on number lines.",
+  "win": "You can find any number on a line, {name}!",
+  "parentTip": "draw a line from −10 to 10. Point to a mark. What number is it?",
+  "episode": {
+    "id": "npv3-k2-main",
+    "title": "Count from zero",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": -10,
+            "max": 10,
+            "step": 1,
+            "labelEvery": 5,
+            "marks": [
+              -4
+            ]
+          }
+        },
+        "say": "A path at {setting} is a number line. Zero is in the middle. Left of zero, the numbers are negative.",
+        "seconds": 9
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": -10,
+            "max": 10,
+            "step": 1,
+            "labelEvery": 5,
+            "marks": [
+              -4
+            ]
+          }
+        },
+        "say": "From 0, count left: −1, −2, −3, −4. The mark is at −4.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": -20,
+            "max": 20,
+            "step": 2,
+            "labelEvery": 10,
+            "marks": [
+              -14
+            ]
+          }
+        },
+        "say": "Check what each step is worth. Here it's 2. From −10, two steps left is −14.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": -10,
+            "max": 0,
+            "step": 1,
+            "labelEvery": 5,
+            "marks": [
+              -3
+            ]
+          }
+        },
+        "say": "It's 2 steps right of −5, so that's −7! What number is it really?",
+        "seconds": 7,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "number_line",
+              "min": -10,
+              "max": 0,
+              "step": 1,
+              "labelEvery": 5,
+              "marks": [
+                -3
+              ]
+            },
+            "allowNegative": true
+          },
+          "answer": -3,
+          "diagnose": [
+            {
+              "response": -7,
+              "key": "negative_counted_wrong_way"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Right of −5 is nearer to zero: −4, then −3.",
+            "negative_counted_wrong_way": "I counted the wrong way! Right goes up towards zero: −4, −3.",
+            "other": "Going right, the numbers get closer to zero: −5, −4, −3."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "−8"
+          }
+        },
+        "say": "Your turn. Put −8 on the line.",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-line-place",
+            "min": -20,
+            "max": 20,
+            "step": 2,
+            "labelEvery": 10
+          },
+          "answer": -8,
+          "diagnose": [
+            {
+              "response": -12,
+              "key": "negative_counted_wrong_way"
+            },
+            {
+              "response": 8,
+              "key": "wrong_sign"
+            }
+          ],
+          "react": {
+            "correct": "Yes! One step right of −10.",
+            "negative_counted_wrong_way": "That's −12. Going right from −10 brings you to −8.",
+            "wrong_sign": "That's 8. −8 is on the left of zero.",
+            "other": "Each step is 2. −10, then one step right is −8."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "npv3-k2-reteach",
+    "title": "Turn it upright",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "thermometer",
+            "min": -20,
+            "max": 20,
+            "major": 10,
+            "minor": 2,
+            "value": -14,
+            "unit": "°C"
+          }
+        },
+        "say": "A thermometer is a number line standing up. Below 0, the numbers go down: −2, −4, −6.",
+        "seconds": 8
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "right is bigger, left is smaller"
+        },
+        "say": "On any number line, moving right makes the number bigger, even below zero.",
+        "seconds": 6
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "st": 1,
+          "n": {
+            "int": [
+              -9,
+              9
+            ]
+          },
+          "v": "n * st",
+          "S": "((v) < 0 ? '−' + abs(v) : '' + (v))"
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                -9,
+                4
+              ]
+            }
+          },
+          "2": {
+            "st": {
+              "choose": [
+                2,
+                5
+              ]
+            },
+            "n": {
+              "choose": [
+                -9,
+                -8,
+                -7,
+                -6,
+                -4,
+                -3,
+                -2,
+                -1,
+                3,
+                7
+              ]
+            }
+          },
+          "3": {
+            "st": {
+              "choose": [
+                5,
+                10,
+                20,
+                50
+              ]
+            },
+            "n": {
+              "choose": [
+                -9,
+                -8,
+                -7,
+                -6,
+                -4,
+                -3,
+                -2,
+                -1
+              ]
+            }
+          }
+        },
+        "where": [
+          "n % 5 != 0"
+        ],
+        "rep": "number-line",
+        "prompt": "What number does the arrow point to?",
+        "widget": {
+          "type": "number-line-read",
+          "line": {
+            "min": "{-10 * st}",
+            "max": "{10 * st}",
+            "step": "{st}",
+            "labelEvery": "{5 * st}",
+            "arrow": "{v}"
+          },
+          "allowNegative": true
+        },
+        "answer": "v",
+        "answerText": "{S}",
+        "explain": "Each step is {st}. Count from {n < -5 ? '−' + 5 * st : 'zero'}: it is {S}.",
+        "misconceptions": [
+          {
+            "id": "wrong_sign",
+            "when": "response == (-v) && (abs(num(-v) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(-v) - num(answer)) != 1) ? answer : (-v)"
+          },
+          {
+            "id": "scale_by_ones",
+            "when": "response == (n) && (st > 1) && (abs(num(n) - num(answer)) != 1) && response != answer",
+            "example": "((n) == (-v) && (abs(num(-v) - num(answer)) != 1)) || !(st > 1) || !(abs(num(n) - num(answer)) != 1) ? answer : (n)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          },
+          {
+            "id": "negative_counted_wrong_way",
+            "when": "response == (n < -5 ? -10 * st + (n < 0 ? -(n + 5) * st - 0 : 0) - 0 : -5 * st - (n + 5) * st) && (n < 0 && n > -5) && (abs(num(n < -5 ? -10 * st + (n < 0 ? -(n + 5) * st - 0 : 0) - 0 : -5 * st - (n + 5) * st) - num(answer)) != 1) && response != answer",
+            "example": "((n < -5 ? -10 * st + (n < 0 ? -(n + 5) * st - 0 : 0) - 0 : -5 * st - (n + 5) * st) == (-v) && (abs(num(-v) - num(answer)) != 1)) || ((n < -5 ? -10 * st + (n < 0 ? -(n + 5) * st - 0 : 0) - 0 : -5 * st - (n + 5) * st) == (n) && (st > 1) && (abs(num(n) - num(answer)) != 1)) || !(n < 0 && n > -5) || !(abs(num(n < -5 ? -10 * st + (n < 0 ? -(n + 5) * st - 0 : 0) - 0 : -5 * st - (n + 5) * st) - num(answer)) != 1) ? answer : (n < -5 ? -10 * st + (n < 0 ? -(n + 5) * st - 0 : 0) - 0 : -5 * st - (n + 5) * st)"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "st": 1,
+          "n": {
+            "int": [
+              -9,
+              9
+            ]
+          },
+          "v": "n * st",
+          "S": "((v) < 0 ? '−' + abs(v) : '' + (v))"
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                -9,
+                -1
+              ]
+            }
+          },
+          "2": {
+            "st": {
+              "choose": [
+                2,
+                5
+              ]
+            }
+          },
+          "3": {
+            "st": {
+              "choose": [
+                5,
+                10,
+                20
+              ]
+            },
+            "n": {
+              "int": [
+                -9,
+                -1
+              ]
+            }
+          }
+        },
+        "where": [
+          "n % 5 != 0"
+        ],
+        "rep": "number-line",
+        "prompt": "Put {S} on the line.",
+        "widget": {
+          "type": "number-line-place",
+          "min": "{-10 * st}",
+          "max": "{10 * st}",
+          "step": "{st}",
+          "labelEvery": "{5 * st}"
+        },
+        "answer": "v",
+        "answerText": "{S}",
+        "explain": "Each step is {st}. {S} is {abs(n)} {abs(n) == 1 ? 'step' : 'steps'} {v < 0 ? 'left' : 'right'} of zero.",
+        "misconceptions": [
+          {
+            "id": "wrong_sign",
+            "when": "response == (-v) && (abs(num(-v) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(-v) - num(answer)) != 1) ? answer : (-v)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "band": 2,
+      "params": {
+        "vars": {
+          "a": {
+            "int": [
+              6,
+              18
+            ]
+          },
+          "b": {
+            "int": [
+              2,
+              16
+            ]
+          },
+          "S": "((b - a) < 0 ? '−' + abs(b - a) : '' + (b - a))"
+        },
+        "where": [
+          "b < a",
+          "a % 2 == 0",
+          "b % 2 == 0"
+        ],
+        "rep": "thermometer",
+        "prompt": "A number line stands up like a ladder. You are {a} below zero and climb {b}. Where are you?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "thermometer",
+            "min": "{-20}",
+            "max": "{20}",
+            "major": 10,
+            "minor": 2,
+            "value": "{-a}",
+            "unit": "°C"
+          },
+          "allowNegative": true
+        },
+        "answer": "b - a",
+        "answerText": "{S}",
+        "explain": "From −{a}, climb {b}: you reach {S}.",
+        "misconceptions": [
+          {
+            "id": "wrong_sign",
+            "when": "response == (a - b) && (abs(num(a - b) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(a - b) - num(answer)) != 1) ? answer : (a - b)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          },
+          {
+            "id": "negative_counted_wrong_way",
+            "when": "response == (-(a + b)) && (abs(num(-(a + b)) - num(answer)) != 1) && response != answer",
+            "example": "((-(a + b)) == (a - b) && (abs(num(a - b) - num(answer)) != 1)) || !(abs(num(-(a + b)) - num(answer)) != 1) ? answer : (-(a + b))"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "wrong_sign",
+      "description": "Gives a number with the wrong sign: drops the negative sign or adds one where none belongs (reads −6 °C as 6 °C; 12 m below sea level → 12; 6 m above → −6)",
+      "reaction": "Look at which side of zero it is: {answer}.",
+      "hint": "Is it left of zero or right of zero?"
+    },
+    {
+      "id": "scale_by_ones",
+      "description": "Counts each unlabelled mark as 1 when the marks go up in 2s, 5s or 10s (reads 14 as 12 on a scale marked in 2s)",
+      "reaction": "Each step is worth more than 1. It is {answer}.",
+      "hint": "How much does each step go up by?"
+    },
+    {
+      "id": "negative_counted_wrong_way",
+      "description": "Counts from a label on the negative side in the wrong direction (reads the mark 3 to the right of −20 as −23, not −17; reads −14 °C as −6 °C)",
+      "reaction": "Moving right goes up towards zero. It is {answer}.",
+      "hint": "Which way do the numbers get bigger?"
+    }
+  ]
+}

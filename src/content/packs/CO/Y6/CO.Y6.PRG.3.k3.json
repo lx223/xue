@@ -1,0 +1,395 @@
+{
+  "unit": "CO.Y6.PRG.3.k3",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22, computing",
+  "sources": [
+    "NC computing statutory text (OGL): use logical reasoning to explain how some simple algorithms work and to detect and correct errors in algorithms and programs",
+    "KP description CO.Y6.PRG.3.k3"
+  ],
+  "intro": "Today: two right answers. Which is better?",
+  "win": "You can compare algorithms, {name}!",
+  "parentTip": "play guess my number from 1 to 100. Can you always do it in 7 guesses?",
+  "episode": {
+    "id": "prg3-k3-main",
+    "title": "Compare two ways to solve it",
+    "beats": [
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "1, 2, 3, 4 ..."
+        },
+        "seconds": 10,
+        "say": "I'm thinking of a number from 1 to 100. You could guess 1, 2, 3, 4... That might take 100 goes!"
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "header": [
+              "Guess",
+              "Numbers left"
+            ],
+            "rows": [
+              [
+                "start",
+                "100"
+              ],
+              [
+                "1st",
+                "about 50"
+              ],
+              [
+                "2nd",
+                "about 25"
+              ],
+              [
+                "3rd",
+                "about 12"
+              ]
+            ]
+          }
+        },
+        "seconds": 7,
+        "say": "Or guess 50. Too big? Now it's 1 to 49. Every guess throws away half."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "100 or 7?",
+          "sub": "both work"
+        },
+        "seconds": 6,
+        "say": "Seven guesses is always enough. Both ways work. One takes far fewer steps."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "icon",
+                "icon": "thinking-face"
+              },
+              {
+                "kind": "icon",
+                "icon": "stopwatch"
+              }
+            ]
+          }
+        },
+        "seconds": 8,
+        "say": "I said both algorithms are the same, because both get the answer. What did I leave out?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "options": [
+              {
+                "label": "how many steps they take",
+                "value": "how many steps they take"
+              },
+              {
+                "label": "what colour they are",
+                "value": "what colour they are"
+              }
+            ]
+          },
+          "answer": "how many steps they take",
+          "react": {
+            "correct": "Yes! Fewer steps saves time and power.",
+            "other": "They both work, but one takes many fewer steps."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "icon",
+            "icon": "books"
+          }
+        },
+        "seconds": 6,
+        "say": "Your turn. Which way finds a word in a paper dictionary quicker?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "options": [
+              {
+                "label": "open the middle, then choose a half",
+                "value": "open the middle, then choose a half"
+              },
+              {
+                "label": "read every page from the start",
+                "value": "read every page from the start"
+              }
+            ]
+          },
+          "answer": "open the middle, then choose a half",
+          "react": {
+            "correct": "Yes! It's in order, so you can skip half each time.",
+            "other": "The words are in order. So open the middle and skip half."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "prg3-k3-reteach",
+    "title": "Another way to see it",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "icon",
+                "icon": "house"
+              },
+              {
+                "kind": "icon",
+                "icon": "footprints"
+              },
+              {
+                "kind": "icon",
+                "icon": "school"
+              }
+            ]
+          }
+        },
+        "seconds": 6,
+        "say": "Two paths to school. Both get you there. One is shorter."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "header": [
+              "Compare"
+            ],
+            "rows": [
+              [
+                "Does it work?"
+              ],
+              [
+                "How many steps?"
+              ],
+              [
+                "Easy to read?"
+              ]
+            ]
+          }
+        },
+        "seconds": 6,
+        "say": "Ask: does it always work? How many steps? Is it easy to read?"
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              3,
+              6
+            ]
+          },
+          "k": 0,
+          "a": {
+            "int": [
+              1,
+              4
+            ]
+          },
+          "longer": "k == 0 ? n : 2 * n",
+          "shorter": "k == 0 ? 2 : 3",
+          "loop": "k == 0 ? [{do: 'repeat', times: n, body: [{do: 'move', steps: a}]}] : [{do: 'repeat', times: n, body: [{do: 'move', steps: a}, {do: 'right'}]}]",
+          "one": "k == 0 ? [{do: 'move', steps: a}] : [{do: 'move', steps: a}, {do: 'right'}]",
+          "full": "n == 3 ? one + one + one : n == 4 ? one + one + one + one : n == 5 ? one + one + one + one + one : one + one + one + one + one + one"
+        },
+        "bands": {
+          "2": {
+            "n": {
+              "int": [
+                4,
+                6
+              ]
+            }
+          },
+          "3": {
+            "k": 1,
+            "n": {
+              "int": [
+                3,
+                4
+              ]
+            }
+          }
+        },
+        "where": [
+          "n != a",
+          "longer - shorter != a",
+          "longer - shorter != n"
+        ],
+        "rep": "grid",
+        "prompt": "How many fewer blocks does the loop version use?",
+        "widget": {
+          "type": "number-entry",
+          "show": "{{kind: 'row', items: [{kind: 'code', code: full}, {kind: 'code', code: loop}]}}"
+        },
+        "answer": "longer - shorter",
+        "explain": "The long one has {longer} blocks. The loop version has {shorter}. {longer} − {shorter} = {longer - shorter}.",
+        "band3Trap": {
+          "reason": "the pattern has two blocks",
+          "when": "k == 1"
+        }
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "table",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Both go the same way. Which is easier to change to moves of 5?",
+            "options": [
+              "the loop, with one block to change",
+              "the long one, with four"
+            ],
+            "answer": "the loop, with one block to change",
+            "explain": "You change one number, not four.",
+            "show": {
+              "kind": "row",
+              "items": [
+                {
+                  "kind": "code",
+                  "code": [
+                    {
+                      "do": "repeat",
+                      "times": 4,
+                      "body": [
+                        {
+                          "do": "move",
+                          "steps": 2
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "code",
+                  "code": [
+                    {
+                      "do": "move",
+                      "steps": 2
+                    },
+                    {
+                      "do": "move",
+                      "steps": 2
+                    },
+                    {
+                      "do": "move",
+                      "steps": 2
+                    },
+                    {
+                      "do": "move",
+                      "steps": 2
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "band": 1,
+            "prompt": "Way A takes 100 steps. Way B takes 7. Both work. Which is more efficient?",
+            "options": [
+              "Way B",
+              "Way A"
+            ],
+            "answer": "Way B",
+            "explain": "Efficient means it does the job with fewer steps."
+          },
+          {
+            "band": 2,
+            "prompt": "When does guess the middle not work for finding a card?",
+            "options": [
+              "when the cards aren't in order",
+              "when there are 100 cards",
+              "when it's a red card"
+            ],
+            "answer": "when the cards aren't in order",
+            "explain": "You can only throw away half if you know which half it's in."
+          },
+          {
+            "band": 2,
+            "prompt": "1 to 8, always guessing the middle. What's the most guesses you could need?",
+            "options": [
+              "4",
+              "8",
+              "1"
+            ],
+            "answer": "4",
+            "explain": "8 numbers: after each guess there are at most 4, 2, then 1 left.",
+            "show": {
+              "kind": "table",
+              "header": [
+                "Guess",
+                "Most left after"
+              ],
+              "rows": [
+                [
+                  "1st",
+                  "4"
+                ],
+                [
+                  "2nd",
+                  "2"
+                ],
+                [
+                  "3rd",
+                  "1"
+                ],
+                [
+                  "4th",
+                  "found"
+                ]
+              ]
+            }
+          },
+          {
+            "band": 3,
+            "prompt": "To find the tallest of 10 children, how many comparisons do you need?",
+            "options": [
+              "9",
+              "10",
+              "100"
+            ],
+            "answer": "9",
+            "explain": "Compare the tallest so far with each of the other 9."
+          },
+          {
+            "band": 3,
+            "prompt": "Way A is quick, but wrong for the number 0. Way B is slower, and always right. Which should a hospital use?",
+            "options": [
+              "Way B, until A is fixed",
+              "Way A, it's quicker",
+              "either one"
+            ],
+            "answer": "Way B, until A is fixed",
+            "explain": "An algorithm must be right first. Then make it quicker."
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": []
+}

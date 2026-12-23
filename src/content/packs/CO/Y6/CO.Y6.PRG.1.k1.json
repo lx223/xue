@@ -1,0 +1,415 @@
+{
+  "unit": "CO.Y6.PRG.1.k1",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22, computing",
+  "sources": [
+    "NC computing statutory text (OGL): use sequence, selection, and repetition in programs; work with variables and various forms of input and output",
+    "KP description CO.Y6.PRG.1.k1"
+  ],
+  "intro": "Today: programs that remember.",
+  "win": "You know what a variable is, {name}!",
+  "parentTip": "find variables in a game: score, lives, time left. What changes each one?",
+  "episode": {
+    "id": "prg1-k1-main",
+    "title": "Store a value in a variable",
+    "beats": [
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "Score: ?"
+        },
+        "seconds": 6,
+        "say": "My game needs to remember the score. Where do I keep it?"
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "header": [
+              "Variable",
+              "Value"
+            ],
+            "rows": [
+              [
+                "score",
+                "0"
+              ]
+            ]
+          }
+        },
+        "seconds": 8,
+        "say": "In a variable. It's like a labelled box. The label is score. The value inside is 0."
+      },
+      {
+        "scene": "CodeRun",
+        "props": {
+          "code": [
+            {
+              "do": "set",
+              "var": "score",
+              "to": 5
+            },
+            {
+              "do": "set",
+              "var": "score",
+              "to": 3
+            },
+            {
+              "do": "say",
+              "text": "Score: {score}"
+            }
+          ]
+        },
+        "seconds": 6,
+        "say": "Set puts a value in the box. The old value is thrown away."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "set",
+                "var": "score",
+                "to": 3
+              },
+              {
+                "do": "set",
+                "var": "score",
+                "to": 5
+              }
+            ]
+          }
+        },
+        "seconds": 9,
+        "say": "score was 3. Then: set score to 5. I said that makes 8! What is really in the box?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "code",
+              "code": [
+                {
+                  "do": "set",
+                  "var": "score",
+                  "to": 3
+                },
+                {
+                  "do": "set",
+                  "var": "score",
+                  "to": 5
+                }
+              ]
+            }
+          },
+          "answer": 5,
+          "diagnose": [
+            {
+              "response": 8,
+              "key": "set_adds"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Set replaces the old value.",
+            "other": "Set throws out the 3 and puts in 5.",
+            "set_adds": "I added them too! But set replaces."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "code",
+            "code": [
+              {
+                "do": "set",
+                "var": "name",
+                "to": "'Ana'"
+              },
+              {
+                "do": "say",
+                "text": "Hello {name}"
+              }
+            ]
+          }
+        },
+        "seconds": 4,
+        "say": "Your turn. What does this say?",
+        "yourTurn": {
+          "widget": {
+            "type": "single-choice",
+            "options": [
+              {
+                "label": "Hello name",
+                "value": "Hello name"
+              },
+              {
+                "label": "Hello Ana",
+                "value": "Hello Ana"
+              },
+              {
+                "label": "Hello",
+                "value": "Hello"
+              }
+            ]
+          },
+          "answer": "Hello Ana",
+          "diagnose": [
+            {
+              "response": "Hello name",
+              "key": "variable_is_name"
+            }
+          ],
+          "react": {
+            "correct": "Yes! It looks inside the box.",
+            "other": "It uses the value in the box, which is Ana. So: Hello Ana.",
+            "variable_is_name": "That's the label. Look inside the box!"
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "prg1-k1-reteach",
+    "title": "Another way to see it",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "icon",
+            "icon": "trophy"
+          }
+        },
+        "seconds": 9,
+        "say": "A scoreboard has one space for a number. Put up a new number, and the old one comes down."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "variable",
+          "sub": "its value can vary"
+        },
+        "seconds": 8,
+        "say": "One name, one value at a time. The value can vary. That's why it's called a variable."
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "a": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "b": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "c": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "t": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "k": 0,
+          "nm": "at(['score', 'lives', 'coins'], t)",
+          "p": "k == 0 ? [{do: 'set', var: nm, to: a}, {do: 'set', var: nm, to: b}, {do: 'say', text: '{' + nm + '}'}] : [{do: 'set', var: nm, to: a}, {do: 'set', var: 'bonus', to: c}, {do: 'set', var: nm, to: b}, {do: 'say', text: '{' + nm + '}'}]"
+        },
+        "bands": {
+          "3": {
+            "k": 1
+          }
+        },
+        "where": [
+          "a != b",
+          "a != c",
+          "b != c",
+          "a + b != c"
+        ],
+        "rep": "code-blocks",
+        "prompt": "What does it say at the end?",
+        "widget": {
+          "type": "code-read",
+          "code": "{p}"
+        },
+        "answer": "b",
+        "explain": "The last set wins. {nm} is {b}.",
+        "misconceptions": [
+          {
+            "id": "set_adds",
+            "when": "response == a + b",
+            "example": "a + b"
+          },
+          {
+            "id": "old_value_kept",
+            "when": "response == a",
+            "example": "a",
+            "overlapOk": "the first value is the misconception"
+          }
+        ],
+        "band3Trap": {
+          "reason": "a second variable gets in the way",
+          "when": "k == 1"
+        }
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "table",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "What is a variable?",
+            "options": [
+              "a named place to store a value",
+              "a kind of robot"
+            ],
+            "answer": "a named place to store a value",
+            "explain": "Its value can change while the program runs."
+          },
+          {
+            "band": 1,
+            "prompt": "Which name is best for a variable that counts lives?",
+            "options": [
+              "lives",
+              "x"
+            ],
+            "answer": "lives",
+            "explain": "A clear name tells people what is stored."
+          },
+          {
+            "band": 2,
+            "prompt": "Set score to 0, then say it.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "set",
+                  "var": "score",
+                  "to": 0
+                },
+                {
+                  "do": "say",
+                  "text": "Score: {score}"
+                }
+              ]
+            },
+            "answer": [
+              {
+                "do": "set",
+                "var": "score",
+                "to": 0
+              },
+              {
+                "do": "say",
+                "text": "Score: {score}"
+              }
+            ],
+            "explain": "Set it first, so there is a value to say.",
+            "rep": "code-blocks",
+            "answerText": "set score to 0, then say Score"
+          },
+          {
+            "band": 2,
+            "prompt": "What is wrong with this program?",
+            "options": [
+              "it uses score before it's set",
+              "the number is too big",
+              "it needs a loop"
+            ],
+            "answer": "it uses score before it's set",
+            "explain": "There is nothing in the box yet when it tries to say it.",
+            "show": {
+              "kind": "code",
+              "code": [
+                {
+                  "do": "say",
+                  "text": "Score: {score}"
+                },
+                {
+                  "do": "set",
+                  "var": "score",
+                  "to": 10
+                }
+              ]
+            }
+          },
+          {
+            "band": 3,
+            "prompt": "Which of these would you store in a variable?",
+            "options": [
+              "the number of lives left",
+              "the name of the game's inventor, which never changes",
+              "the colour of the box it came in"
+            ],
+            "answer": "the number of lives left",
+            "explain": "It changes while you play, so the program must remember it."
+          },
+          {
+            "band": 3,
+            "prompt": "Set a to 4. Set b to a. Set a to 9. What is b?",
+            "options": [
+              "4",
+              "9",
+              "13"
+            ],
+            "answer": "4",
+            "explain": "b got a copy of 4. Changing a later doesn't change b.",
+            "show": {
+              "kind": "code",
+              "code": [
+                {
+                  "do": "set",
+                  "var": "a",
+                  "to": 4
+                },
+                {
+                  "do": "set",
+                  "var": "b",
+                  "to": "a"
+                },
+                {
+                  "do": "set",
+                  "var": "a",
+                  "to": 9
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "old_value_kept",
+      "description": "Uses score = 0 all the way through",
+      "reaction": "The value has moved on since then.",
+      "hint": "What is the newest value?"
+    },
+    {
+      "id": "set_adds",
+      "description": "Says score is 8 after 'set score to 5' when it was 3",
+      "reaction": "Set throws the old value away.",
+      "hint": "Does it say set, or change?"
+    }
+  ]
+}
