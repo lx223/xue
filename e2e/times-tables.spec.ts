@@ -1,30 +1,4 @@
-import type { Page } from "@playwright/test";
-import { expect, history, openAs, openGrownUps, openTimesTables, SAM, test } from "./pip";
-
-/** Answer times-table questions from what is on screen until the round ends. `slipOn` gets one "added instead" answer. */
-async function playRound(page: Page, slipOn?: string) {
-  const done = page.getByRole("button", { name: "All done" });
-  const sum = page.locator(".tt-question .tt-equation");
-  const next = page.locator(".tt-round .btn-go");
-  let slipped = false;
-  for (;;) {
-    await expect(sum.or(next)).toBeVisible();
-    if (await done.isVisible()) return;
-    if (!(await sum.isVisible())) {
-      await next.click();
-      continue;
-    }
-    const [a, b] = (await sum.innerText()).match(/\d+/g)!.map(Number);
-    const slip = !slipped && slipOn === `${a} × ${b}`;
-    for (const d of String(slip ? a + b : a * b)) await page.locator(".tt-question .key", { hasText: d }).click();
-    await page.getByRole("button", { name: "check", exact: true }).click();
-    if (slip) {
-      slipped = true;
-      await expect(page.locator(".bubble")).toContainText(`That's ${a} add ${b}.`);
-      await expect(page.getByRole("img", { name: `${a} rows of ${b}` })).toBeVisible();
-    }
-  }
-}
+import { expect, history, openAs, openGrownUps, openTimesTables, playRound, SAM, test } from "./pip";
 
 test("a child learns times tables facts, and they are remembered", async ({ page }) => {
   await openAs(page, SAM);
