@@ -49,13 +49,14 @@ src/core/events       append-only event log (the source of truth) + migrate.ts (
 src/core/learner      mastery per unit, folded from events
 src/core/planner      planner: what's allowed next (skips units with no content; scope.ts = school year + subjects)
                       · picker: chooses within that
+src/core/journeys     lessons joined into journeys: order, a child's place on one, checks (see "Journeys")
 src/core/items        registry.ts + generators/*.ts (code generators and the data-driven "template" generator),
                       expr.ts (safe expression language), words.ts (number words)
 src/core/grader       answer checks: number (±tolerance), text (normalised), choice, set, list, pairs, point, tens/ones, blanks
 src/core/content      pack types, schemas (visuals, widget specs), validate.ts (pack checks at load)
 src/core/stages       check, teach, practise, quiz, reflect (one interface, generator-based)
 src/core/session      flows (stage lists + branch rules), the session runner, placement.ts (quick check),
-                      mixed-review.ts (due re-checks)
+                      mixed-review.ts (due re-checks), finale.ts (the end of a journey)
 src/core/buddy        scripted lines with slots
 src/core/parent       parent report and weekly note
 src/core/tables       times tables, 1 × 1 to 9 × 9: facts.ts (facts, tricks, hints), memory.ts (how well each fact is known),
@@ -64,6 +65,7 @@ src/core/piano        the piano: notes.ts, score.ts (reads a tune written as tex
                       listen.ts (which note a microphone hears), progress.ts; screens, sound and sheet music in src/ui/piano
 src/core/pip          decorations.ts (what Pip can wear), wardrobe.ts (how they are earned)
 src/content/packs     content packs, JSON only: packs/<SUBJECT>/<YEAR>/<knowledge-point id>.json (npv2/ = the original six)
+src/content/journeys  journeys, JSON only: journeys/<SUBJECT>/<YEAR>.json
 src/visuals           shared SVG views used by scenes AND widgets: blocks (H/T/O), place-value chart (H/T/O),
                       part-whole, number line, ten frame, objects, array, equation, number, words, text
 src/scenes            registry.ts + library/*.tsx: each scene = component + param schema; timeline.ts (the clock scenes draw from),
@@ -77,7 +79,7 @@ src/ui                screens: home, choose (topics and lessons), dress (dressin
 
 **IDs.** A teachable unit is a knowledge point, so its id is the knowledge point's id, for example `MA.Y2.NPV.2.k1`. Old ids (`NPV.2-u1`…) are listed in `src/curriculum/aliases.json`. On load, the browser log (`tutor.events.v1`) is copied to `tutor.events.v2` with the ids rewritten. v1 is kept as a backup. Aliases are applied again on every load, so later renames in the map carry a child's progress forward.
 
-**Order and prerequisites.** Units are ordered by year, then subject (MA, EN, SC, CO), then file order. If a prerequisite has no content, the planner looks through it to that unit's own prerequisites, so a gap in content never blocks a child. Prerequisites that point into files that aren't loaded are kept as `externalPrereqs` and give a warning, not an error. A unit with no pack is never offered. The planner reports it in `eligible().noContent`.
+**Order and prerequisites.** Units are ordered by year, then subject (MA, EN, SC, CO), then journey order (file order for lessons with no journey). If a prerequisite has no content, the planner looks through it to that unit's own prerequisites, so a gap in content never blocks a child. Prerequisites that point into files that aren't loaded are kept as `externalPrereqs` and give a warning, not an error. A unit with no pack is never offered. The planner reports it in `eligible().noContent`.
 
 **UI components:** [UI SDK](https://github.com/vercel-labs/ui) (`@ui-sdk/react`, Vercel Labs, beta `0.1.0-beta.26`). It provides unstyled, accessible parts that are styled through `data-slot` and state attributes. `src/ui/styles.css` gives the child screens Pip's look, and `src/ui/grownups.css` (scoped to `.gu-*`) gives the grown-up pages theirs. The bundled docs are in `node_modules/@ui-sdk/react/docs`. Versions are pinned.
 
@@ -104,6 +106,26 @@ Children collect decorations by learning, and dress Pip in them. Pip wears them 
 - What was chosen is in the event log (`decoration_chosen`). What Pip has on now is in `tutor.pip.v1`.
 
 To add a decoration, add it to `DECORATIONS` in `src/core/pip/decorations.ts` and its shape to `src/pip3d/decorations.ts`. To add a body, add it to `BODIES` there and its shape to `src/pip3d/bodies.ts`. `tests/wardrobe.test.ts` checks that both fit in the picture. Never rename an id: it is in children's saved history.
+
+## Journeys
+
+A lesson teaches one small idea. A **journey** joins 3 to 9 of them into a story with a big question, so a child can see where they are going: "How can you count a huge pile without getting lost?". Journeys are data, one file per subject and year (`src/content/journeys/MA/Y2.json`), listed in teaching order. The lessons, their ids and children's progress stay as they are.
+
+- **Order.** Pip teaches a year's lessons in journey order, then any lesson that has no journey. A lesson comes after the lessons it builds on.
+- **Around a lesson.** The first lesson starts with the journey's `open`. The others start with their `link`, which joins them to the lesson before and replaces the pack's intro. If the lesson before isn't learnt (the child chose this one), Pip uses the pack's intro. After a lesson is learnt, `next` hints at the one to come. All of these are shown on the journey's map.
+- **Finale.** Once every lesson is learnt, Pip's next session is the finale (`src/core/session/finale.ts`): a story in 3 to 8 steps, each a question on one of the lessons. A child gets two tries, and adds a `piece` to the picture either way. A miss brings that lesson's next re-check forward, as in a topic check. A step without an `item` asks one of its lesson's hardest questions.
+- **Topics.** `area` says which topic a journey is listed under. It can have lessons from other strands.
+
+| Field | What it is |
+|---|---|
+| `id` | `<SUBJECT>.<YEAR>.<slug>`. Don't change it: finished journeys are remembered by it. |
+| `area` | a strand code with a name in `TOPIC_LABELS` |
+| `title`, `icon`, `question` | what the child sees; `icon` is from `src/core/content/icon-names.ts` |
+| `open` | Pip's line that starts the story |
+| `lessons` | `{ unit, link, next }`: no `link` on the first, no `next` on the last |
+| `finale` | `title`, `intro`, `steps` (`{ say, piece, unit, item? }`) and `win`, which answers the big question |
+
+Lines may use `{name}`. Don't write "last time" or "yesterday" in a `link`: the gap may be a minute or a month. `item` is `{ generator, params }`, as in a pack, asked at band 3. `tests/journeys.test.ts` checks every journey, and that the years listed in it have no lesson left out. A journey with a problem is left out of the app, and its lessons are taught without it.
 
 ## Remembering what was learnt
 
@@ -198,13 +220,13 @@ In the app (and in `npm test`) a pack with problems is dropped and reported in G
 
 A subject is a two-letter code: `MA`, `EN`, `SC` or `CO`. To add one, put its name in `SUBJECTS` (`src/core/curriculum/ids.ts`), its data folder in `SUBJECT_DIRS` (`src/curriculum/index.ts`) and `SUBJECT_DIR` (`scripts/content-coverage.mjs`), its picture in `SUBJECT_ICONS` and its topics in `TOPIC_LABELS` (`src/core/planner/topics.ts`), and a line in the Content job of `ci.yml`.
 
-- **Taking turns.** When Pip picks, the next new lesson comes from the subject taught longest ago (`takeTurns` in `src/core/planner/planner.ts`). A lesson that was forgotten at a re-check goes first, whatever its subject.
+- **Taking turns.** When Pip picks, a subject keeps its turn for three new lessons, and for a fourth if that finishes a journey. Then it is the turn of the subject taught longest ago (`takeTurns` in `src/core/planner/planner.ts`). Within a subject, Pip carries on with the journey the child is on. A lesson that was forgotten at a re-check goes first, whatever its subject.
 - **Downloads.** The app loads only the child's subjects, up to the school year after theirs. Grown-ups → Content loads one subject at a time, every year.
 - **A year with nothing written yet** in a subject: a primary child isn't offered that subject. After Year 6 they get the nearest earlier year.
 
 ## Choosing what to learn
 
-**Let's learn!** lets Pip pick the lesson. **Choose what to learn** opens the subjects, then a subject's topics. Maths also has times tables, and the piano has a card of its own. A topic is offered if it has lessons in the child's year (`src/core/planner/topics.ts`, `src/ui/choose`). A topic is a curriculum strand. Give a new strand its child-facing name in `TOPIC_LABELS`.
+**Let's learn!** lets Pip pick the lesson. **Choose what to learn** opens the subjects, then a subject's topics. Maths also has times tables, and the piano has a card of its own. A topic is offered if it has lessons in the child's year (`src/core/planner/topics.ts`, `src/ui/choose`). Its page lists its journeys, and a subject's page offers to carry on with the journey the child is on. A topic is a curriculum strand. Give a new strand its child-facing name in `TOPIC_LABELS`.
 
 A chosen lesson (`SessionDeps.chosen`) differs from one Pip picks:
 - There is no quick check first. It is still offered the next time Pip picks.

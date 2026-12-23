@@ -133,6 +133,7 @@ export function validatePack(pack: ContentPack, ctx: ValidateContext, file?: str
     const params = spec.params ?? {};
     if ("band" in params) return P(`${where}.params.band: band belongs on the item spec ({generator, params, band}), not inside params`);
     const pp = check(g.params, params, `${where}.params`);
+    if (!pp.length) pp.push(...(g.packProblems?.(params) ?? []).map((m) => `${where}.params.${m}`));
     if (pp.length) return r.problems.push(...pp);
     for (const id of g.emits(params)) {
       emitted.add(id);

@@ -4,6 +4,7 @@
 // crash a session. Check them with `npm run content:check`.
 import type { ContentPack } from "../core/content/types";
 import { yearRank } from "../core/curriculum/ids";
+import type { Journey } from "../core/journeys/types";
 
 const lazyPacks = import.meta.glob<ContentPack>("./packs/**/*.json", { import: "default" });
 
@@ -24,6 +25,17 @@ export async function loadPackFiles(subjects?: string[], upToYear?: string): Pro
     return (!subjects || subjects.includes(subject)) && (!upToYear || yearRank(year) <= yearRank(upToYear));
   });
   return Object.fromEntries(await Promise.all(wanted.map(async ([file, load]) => [file, await load()] as const)));
+}
+
+const lazyJourneys = import.meta.glob<Journey[]>("./journeys/*/*.json", { import: "default" });
+
+/** Journeys by "<SUBJECT>.<YEAR>" (journeys/MA/Y2.json → "MA.Y2"), before validation, for the same subjects and years as the packs. */
+export async function loadJourneyFiles(subjects?: string[], upToYear?: string): Promise<Record<string, Journey[]>> {
+  const wanted = Object.entries(lazyJourneys).flatMap(([file, load]) => {
+    const [, subject, year] = /journeys\/([A-Z]{2})\/([^/]+)\.json$/.exec(file)!;
+    return (!subjects || subjects.includes(subject)) && (!upToYear || yearRank(year) <= yearRank(upToYear)) ? [{ folder: `${subject}.${year}`, load }] : [];
+  });
+  return Object.fromEntries(await Promise.all(wanted.map(async ({ folder, load }) => [folder, await load()] as const)));
 }
 
 export { THEMES } from "./themes";

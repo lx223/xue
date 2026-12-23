@@ -1,11 +1,20 @@
 import type { Unit, UnitId } from "../curriculum/types";
 import type { Answer, ContentPack, Episode, Theme } from "../content/types";
+import type { IconName } from "../content/icon-names";
+import type { JourneyView } from "../journeys/journeys";
 import type { AskStage, StageName, TutorEventBody } from "../events/types";
 import type { Item } from "../items/types";
 import type { LineBank } from "../buddy/lines";
 import type { Rng } from "../util/rng";
 
 export type Mood = "happy" | "thinking" | "wow" | "oops" | "wave";
+
+/** The part of a finale's story that a question belongs to. */
+export interface Story {
+  text: string;
+  /** One for each step. Those of the steps before this one are filled in. */
+  pieces: IconName[];
+}
 
 /** What the UI is asked to show next. The UI never decides flow; it renders steps and sends responses. */
 export type Step = StepBody & {
@@ -16,9 +25,13 @@ export type Step = StepBody & {
 type StepBody =
   | { kind: "say"; line: string; mood: Mood; cta?: string }
   | { kind: "episode"; episode: Episode; unit: Unit; reteach: boolean }
-  | { kind: "item"; item: Item; stage: AskStage; attempt: number; hint?: string; progress: [number, number] }
+  | { kind: "item"; item: Item; stage: AskStage; attempt: number; hint?: string; progress: [number, number]; story?: Story }
   | { kind: "feedback"; correct: boolean; line: string; mood: Mood }
   | { kind: "reflect"; line: string }
+  /** The child's journey: before a lesson, with what it is about, and after it, with a hint of what comes next. */
+  | { kind: "journey"; line: string; mood: Mood; cta: string; view: JourneyView }
+  /** The first and last screens of a finale. */
+  | { kind: "finale"; at: "start" | "end"; line: string; mood: Mood; title: string; question: string; icon: IconName; pieces: IconName[] }
   | { kind: "celebrate"; line: string; stars: number }
   /** How a topic check went, and lessons to practise: answered with `continue`, or `practise` for one of them. */
   | { kind: "results"; line: string; mood: Mood; correct: number; total: number; revisit: { unit: UnitId; title: string }[] };

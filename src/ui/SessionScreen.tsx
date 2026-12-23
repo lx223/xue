@@ -20,6 +20,7 @@ import { EpisodePlayer } from "./EpisodePlayer";
 import { BuddySays } from "./SpeechBubble";
 import { StepDots } from "./StepDots";
 import { UI_CHECKS } from "./checks";
+import { FinaleScreen, JourneyScreen, Pieces } from "./journey/JourneyPath";
 import type { Profile } from "./services";
 import { type Activity, startSession } from "./session-deps";
 import { stopSpeaking } from "./speech";
@@ -31,6 +32,7 @@ const STAGE_LABEL: Record<string, string> = {
   quiz: "Show me!",
   revisit: "Remember?",
   topic: "Topic check",
+  finale: "Big finish",
 };
 
 const FACES = [
@@ -38,6 +40,12 @@ const FACES = [
   { value: 2, face: "🙂", label: "OK" },
   { value: 1, face: "😕", label: "Tricky" },
 ] as const;
+
+/** What Pip says with a question. A finale's story is read before the first try only. */
+function itemLine({ item, hint, story, attempt }: Extract<Step, { kind: "item" }>): string {
+  if (hint) return `${item.say} Hint: ${hint}`;
+  return story && attempt === 1 ? `${story.text} ${item.say}` : item.say;
+}
 
 interface SessionProps {
   profile: Profile;
@@ -108,6 +116,9 @@ export function SessionScreen({ profile, activity, onExit }: SessionProps) {
         </div>
       )}
 
+      {step.kind === "journey" && <JourneyScreen key={n} step={step} onDone={cont} />}
+      {step.kind === "finale" && <FinaleScreen key={n} step={step} onDone={cont} />}
+
       {step.kind === "episode" && (
         <EpisodePlayer
           key={n}
@@ -121,10 +132,14 @@ export function SessionScreen({ profile, activity, onExit }: SessionProps) {
       {step.kind === "item" && (
         <div className="item-screen" key={n}>
           <div className="item-top">
-            <BuddySays line={step.hint ? `${step.item.say} Hint: ${step.hint}` : step.item.say} mood="thinking" />
+            <BuddySays line={itemLine(step)} mood="thinking" />
             <div className="item-meta">
               <span className="pill">{STAGE_LABEL[step.stage] ?? step.stage}</span>
-              <StepDots value={step.progress[0] - 1} max={step.progress[1]} label="Question progress" />
+              {step.story ? (
+                <Pieces pieces={step.story.pieces} won={step.progress[0] - 1} />
+              ) : (
+                <StepDots value={step.progress[0] - 1} max={step.progress[1]} label="Question progress" />
+              )}
             </div>
           </div>
           <h2 className="prompt">{step.item.prompt}</h2>

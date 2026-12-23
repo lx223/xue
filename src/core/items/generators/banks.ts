@@ -154,10 +154,12 @@ const QUESTION_BANK = s.custom("question-bank params", (v, p) => {
       for (const a of [q.answer, ...(q.wrong ?? []).map((w) => w.answer)].flat()) if (!values.includes(String(a))) out.push(`${at}: ${JSON.stringify(a)} is not one of the options`);
     }
   });
-  // A fixed `band` on the item spec isn't visible here, so a bank must always be able to serve all three.
-  for (const b of [1, 2, 3]) if (forBand(questions, b).length < 2) out.push(`${p}.questions: band ${b} needs at least 2 questions`);
   return out;
 });
+
+/** A lesson asks several, so a bank needs a choice at every band. (A fixed `band` on the item spec isn't visible here.) */
+const tooFew = (params: Record<string, unknown>) =>
+  [1, 2, 3].flatMap((b) => (forBand((params as unknown as QuestionBankParams).questions, b).length < 2 ? [`questions: band ${b} needs at least 2 questions`] : []));
 
 /** Lists inside a written-out widget that the child sees in a mixed order. */
 const MIXED = ["options", "shapes", "items", "right", "labels", "cards", "tiles"];
@@ -379,6 +381,7 @@ export const generators: GeneratorDef[] = [
     name: "question-bank",
     generate: questionBank,
     params: QUESTION_BANK,
+    packProblems: tooFew,
     emits: (p) => [...new Set((p as unknown as QuestionBankParams).questions.flatMap((q) => (q.wrong ?? []).map((w) => w.id)))],
     reps: (p) => [...new Set((p as unknown as QuestionBankParams).questions.map((q) => q.rep ?? (p as unknown as QuestionBankParams).rep))],
     band3Trap: "band 3 asks only the questions written for it (the tricky cases)",

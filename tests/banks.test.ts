@@ -62,7 +62,7 @@ describe("question-bank", () => {
     expect(read("SC.Y4.LIV.1.k2")).toBeUndefined();
   });
   it("rejects a bank that can't work", () => {
-    expect(problems("question-bank", { rep: "picture", questions: two(1) })).toMatch(/band 2 needs at least 2/);
+    expect(GENERATOR_DEFS["question-bank"].packProblems!({ rep: "picture", questions: two(1) }).join()).toMatch(/band 2 needs at least 2/);
     const q = (x: object) => ({ rep: "picture", questions: [{ prompt: "?", explain: "x", ...x }, { prompt: "!", explain: "x", statement: "A", answer: true }] });
     expect(problems("question-bank", q({ options: ["a", "b"], answer: "c" }))).toMatch(/"c" is not one of the options/);
     expect(problems("question-bank", q({ options: ["a", "b"], statement: "x", answer: true }))).toMatch(/exactly one of/);

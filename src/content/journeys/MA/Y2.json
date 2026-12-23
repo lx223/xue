@@ -1,0 +1,219 @@
+[
+  {
+    "id": "MA.Y2.tens-and-ones",
+    "area": "NPV",
+    "title": "Pip's pencil factory",
+    "icon": "pencil",
+    "question": "How can you count a huge pile without getting lost?",
+    "open": "Welcome to my pencil factory, {name}! The machine makes pencils all day, and now there's a gigantic pile. Shops keep asking how many I have, and I keep losing count! Can you help me find a better way?",
+    "lessons": [
+      {
+        "unit": "MA.Y2.NPV.2.k1",
+        "next": "Now we can make tens. Next, let's use them on a really big pile!"
+      },
+      {
+        "unit": "MA.Y2.NPV.3.k1",
+        "link": "You can turn loose ones into tens. That's how we'll beat the big pile: boxes of ten first, then the ones left over.",
+        "next": "We can count the pile. But how do we write that number on the label?"
+      },
+      {
+        "unit": "MA.Y2.NPV.2.k2",
+        "link": "You can count a pile in tens and ones. Now let's turn those tens and ones into a number we can write on a label.",
+        "next": "Every shop draws its order differently. Can you read them all?"
+      },
+      {
+        "unit": "MA.Y2.NPV.3.k2",
+        "link": "You know that tens and ones make a number. The shops send their orders as pictures, so let's read tens and ones from blocks and ten frames.",
+        "next": "Uh-oh. One order has no loose pencils at all. What do we write then?"
+      },
+      {
+        "unit": "MA.Y2.NPV.2.k6",
+        "link": "You can read a number from a picture. But what if there are four full boxes and no loose pencils? We need a zero to hold the empty place.",
+        "next": "A 4 on the label could mean 4 pencils or 40! How do you tell?"
+      },
+      {
+        "unit": "MA.Y2.NPV.2.k3",
+        "link": "Zero showed us that places matter. Now look at the other digits: the same digit is worth more in one place than in another.",
+        "next": "Now you know what each digit is worth. Can you pull a number apart?"
+      },
+      {
+        "unit": "MA.Y2.NPV.2.k4",
+        "link": "You know what each digit is worth. So you can take a number apart: the tens in one part, the ones in the other.",
+        "next": "What if we open one of the boxes? Is it still the same number of pencils?"
+      },
+      {
+        "unit": "MA.Y2.NPV.2.k5",
+        "link": "You can split a number into its tens and its ones. Now let's open a box of ten and split the same number in a new way."
+      }
+    ],
+    "finale": {
+      "title": "Open the factory shop",
+      "intro": "The shop opens today, {name}! The shelves are empty and customers are waiting. Let's use everything you know about tens and ones to get ready.",
+      "steps": [
+        {
+          "say": "First, fill the shelves. The machine has dropped pencils all over the floor!",
+          "piece": "package",
+          "unit": "MA.Y2.NPV.3.k1",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "t": {
+                  "int": [
+                    4,
+                    8
+                  ]
+                },
+                "o": {
+                  "int": [
+                    2,
+                    9
+                  ]
+                }
+              },
+              "where": [
+                "t != o"
+              ],
+              "rep": "text-passage",
+              "prompt": "{t} full boxes of ten and {o} loose pencils. How many pencils?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "10 * t + o",
+              "explain": "{t} tens make {10 * t}, and {o} more makes {10 * t + o}."
+            }
+          }
+        },
+        {
+          "say": "Now the price labels. This shelf has boxes, but no loose pencils.",
+          "piece": "label",
+          "unit": "MA.Y2.NPV.2.k6",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "t": {
+                  "int": [
+                    3,
+                    9
+                  ]
+                }
+              },
+              "rep": "text-passage",
+              "prompt": "{t} boxes of ten and no loose pencils. Which label is right?",
+              "widget": {
+                "type": "single-choice",
+                "options": "{[t, 10 + t, 10 * t, 100 + t]}"
+              },
+              "answer": "10 * t",
+              "explain": "{t} tens and 0 ones is {10 * t}. The zero holds the ones place."
+            }
+          }
+        },
+        {
+          "say": "The door has a secret code. You need to know what a digit is worth.",
+          "piece": "door",
+          "unit": "MA.Y2.NPV.2.k3",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "t": {
+                  "int": [
+                    2,
+                    9
+                  ]
+                },
+                "o": {
+                  "int": [
+                    1,
+                    9
+                  ]
+                },
+                "n": "10 * t + o"
+              },
+              "where": [
+                "t != o"
+              ],
+              "rep": "text-passage",
+              "prompt": "The code is {n}. How much is the {t} worth?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "10 * t",
+              "explain": "The {t} is in the tens place, so it's worth {10 * t}."
+            }
+          }
+        },
+        {
+          "say": "Here comes the first customer! She wants her pencils in full boxes, with the rest in a bag.",
+          "piece": "shopping-cart",
+          "unit": "MA.Y2.NPV.2.k4",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "t": {
+                  "int": [
+                    3,
+                    9
+                  ]
+                },
+                "o": {
+                  "int": [
+                    1,
+                    9
+                  ]
+                },
+                "n": "10 * t + o"
+              },
+              "where": [
+                "t != o"
+              ],
+              "rep": "text-passage",
+              "prompt": "She wants {n} pencils. {10 * t} go in boxes. How many go in the bag?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "o",
+              "explain": "{n} is {10 * t} and {o}, so {o} go in the bag."
+            }
+          }
+        },
+        {
+          "say": "The last customer has a tiny car. Only some of the boxes fit, so the rest must go loose.",
+          "piece": "money-bag",
+          "unit": "MA.Y2.NPV.2.k5",
+          "item": {
+            "generator": "template",
+            "params": {
+              "vars": {
+                "t": {
+                  "int": [
+                    4,
+                    8
+                  ]
+                },
+                "o": {
+                  "int": [
+                    1,
+                    8
+                  ]
+                },
+                "n": "10 * t + o"
+              },
+              "rep": "text-passage",
+              "prompt": "He wants {n} pencils, but only {t - 1} boxes fit. How many go loose?",
+              "widget": {
+                "type": "number-entry"
+              },
+              "answer": "10 + o",
+              "explain": "{t - 1} boxes hold {10 * (t - 1)}. {n} is {10 * (t - 1)} and {10 + o}, so {10 + o} go loose."
+            }
+          }
+        }
+      ],
+      "win": "The shop is open, {name}! So how do you count a huge pile without getting lost? Make tens, count the tens, then add the ones. You did it with every single pencil!"
+    }
+  }
+]
