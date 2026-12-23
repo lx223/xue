@@ -18,6 +18,7 @@ npm run test:e2e            # the built app in real browsers (see "End-to-end te
 npm run typecheck
 npm run lint                # a few rules for mistakes that type-check but don't work (.oxlintrc.json)
 npm run build               # static build in dist/ (relative URLs: host at any address, such as GitHub Pages)
+npm run voice:fetch         # download Pip's natural voices (66 MB) first, or the build leaves them out
 npm run curriculum:import   # copy the knowledge-point map into the app (see below)
 npm run content:check       # validate every pack strictly, lints included (for content authors)
 npm run content:coverage -- --year Y3   # which knowledge points of a year have packs, missing, extras
@@ -30,7 +31,7 @@ npm run content:coverage -- --year Y3   # which knowledge points of a year have 
   - settings
   - testing tools that jump the clock forward so re-checks come due
 - `?mute=1` turns speech off.
-- `voice-trial.html` lets a grown-up try a more natural voice (Phonon, about 70 MB) on their own device, and time it. Pip doesn't use it yet. The code is in `src/voice-trial/`, and nothing in the app links to it.
+- `voice-trial.html` lets a grown-up try a more natural voice (Phonon, about 70 MB) on their own device, and time it. It has every British voice, and takes the files from Hugging Face. The code is in `src/voice-trial/`, and nothing in the app links to it.
 - `?storyboard=<kp id>[,<kp id>…]` shows a pack's episode and re-teach beats as stills, with Pip's lines and the your-turn widgets, then its questions with their answers. It is meant for reviewers, and is also linked from Grown-ups → Content.
 
 ## Architecture
@@ -267,10 +268,22 @@ npm run test:e2e -- --project=chrome --headed           # watch it happen
 - After a session in which a lesson was learnt, call `skipDressUp()`: Pip offers a new decoration before going back.
 - If a test meets a widget it can't answer yet, it says so: add the widget to `enterAnswer()`.
 
+## Pip's voice
+
+A grown-up chooses Pip's voice at setup or in Grown-ups → Settings. There are six natural British voices (Pippa is the default) and the device's own. All of them work on the device, so what Pip says is not sent anywhere.
+
+- The natural voices are [Phonon](https://huggingface.co/gradium/phonon-31m-en) 31M through `phonon-tts` (Apache 2.0, `public/licenses/phonon-Apache-2.0.txt`), run by the browser's processor in a worker. One model serves every voice.
+- The files (about 65 MB) are served from our own site. The app downloads them in the background in 2 MB pieces and keeps each piece, so a download that stops partway carries on at the next visit (`src/ui/voice/download.ts`, Cache API store `pip-voice`). They are too big for git: `npm run voice:fetch` puts them in `public/voice/`, and CI does that before each build. A build without them doesn't offer the choice.
+- The download starts after the lessons are in, and gives way to them. There is none when the browser reports mobile data or data saving, or with `?mute=1`.
+- Pip uses the device's voice until the natural one is ready, and if it fails. If the device is too slow, or the page ran out of memory while starting the voice, that is remembered and Settings offers to try again (`src/ui/voice/natural.ts`).
+- Phonon misreads some sums, fractions and money, so `src/ui/voice/spoken.ts` turns those into words first.
+- `public/voice-samples/` has a short recording of each voice for the Hear buttons, made with the same model.
+
 ## Known gaps
 
 - Content needs review by a person. White Rose step names are approximate.
 - Browser speech voices vary by device. An iPad needs a tap before it will speak (the Start button provides it).
+- The natural voices haven't been timed on real tablets and phones. They mispronounce some names, such as Aoife.
 - Pip only uses voices that run on the device, because online ones send the text (and the child's name) to a company. A device with no English voice of its own shows the words without sound.
 - A session stopped half-way restarts that unit's flow next time.
 - The tap-cubes bundling widget is custom SVG, not a UI SDK part (there's no ready-made equivalent).

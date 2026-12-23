@@ -22,6 +22,8 @@ export interface Profile {
   subjects?: string[];
   /** Learning time a grown-up allows each day, in minutes. Missing = no limit. */
   dailyMinutes?: number;
+  /** Pip's voice, an id from voice/voices.ts. Missing = the default one. */
+  voice?: string;
   /** Whether a grown-up lets Pip share how lessons go. Missing until they have been told about it: nothing is sent. */
   sharing?: boolean;
 }
