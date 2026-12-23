@@ -1,0 +1,539 @@
+{
+  "unit": "MA.Y6.M.2.k2",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y6 maths statutory text (OGL): use, read, write and convert between standard units, converting measurements of length, mass, volume and time from a smaller unit of measure to a larger unit, and vice versa, using decimal notation to up to three decimal places",
+    "KP description MA.Y6.M.2.k2"
+  ],
+  "meta": {
+    "title": "Grams with a decimal point"
+  },
+  "intro": "Today: change masses with up to three decimal places.",
+  "win": "You can write any mass two ways, {name}!",
+  "parentTip": "find the mass on a food packet. Write it in kilograms.",
+  "episode": {
+    "id": "m2-k2-main",
+    "title": "A thousand grams",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "scale",
+            "max": 5,
+            "major": 1,
+            "minor": 0.1,
+            "unit": "kg",
+            "value": 2.3
+          }
+        },
+        "say": "The scales at {setting} say 2.3 kg. How many grams is that?",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "2.3 × 1000 = 2300 g"
+          }
+        },
+        "say": "1 kg is 1000 g. Grams are smaller, so multiply: 2300 g.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "85 g ÷ 1000 = 0.085 kg"
+          }
+        },
+        "say": "An apple is 85 g. Divide by 1000 to get kilograms. The digits move 3 places right.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "1.6 kg"
+          }
+        },
+        "say": "1 kg is 1000 g, and 6 more is 1006 g! How many grams is it really?",
+        "seconds": 8,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "1.6 kg"
+            },
+            "unit": "g"
+          },
+          "answer": 1600,
+          "diagnose": [
+            {
+              "response": 1006,
+              "key": "decimal_as_small_units"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 0.6 kg is 600 g.",
+            "decimal_as_small_units": "The 6 is tenths of a kg! That's 600 g. So 1600.",
+            "other": "0.6 of a kilogram is 600 g. So 1.6 kg is 1600 g."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "3045 g"
+          }
+        },
+        "say": "Your turn. How many kilograms is that?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "3045 g"
+            },
+            "unit": "kg",
+            "allowDecimal": true
+          },
+          "answer": 3.045,
+          "diagnose": [
+            {
+              "response": 3.45,
+              "key": "zero_place_dropped"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 3 kg and 45 g is 3.045 kg.",
+            "zero_place_dropped": "That's 3450 g. 45 g is 0.045 kg, so 3.045.",
+            "other": "3045 ÷ 1000 = 3.045. Keep the zero to hold the place."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "m2-k2-reteach",
+    "title": "Whole kilos and grams",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "1600",
+                "1 kg 600 g",
+                "1.6"
+              ],
+              [
+                "1060",
+                "1 kg 60 g",
+                "1.06"
+              ],
+              [
+                "1006",
+                "1 kg 6 g",
+                "1.006"
+              ]
+            ],
+            "header": [
+              "Grams",
+              "kg and g",
+              "kg"
+            ]
+          }
+        },
+        "say": "Watch where the 6 goes. 600 g, 60 g and 6 g give three different decimals.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 1,
+            "step": 0.1,
+            "labelEvery": 0.5,
+            "marks": [
+              0.6
+            ]
+          }
+        },
+        "say": "Each step on this line is 0.1 kg, or 100 g. 0.6 kg is 6 steps: 600 g.",
+        "seconds": 8
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "j": 0,
+          "BG": "['kg']",
+          "SM": "['g']",
+          "FA": "[1000]",
+          "B": "at(BG, j)",
+          "S": "at(SM, j)",
+          "f": "at(FA, j)",
+          "w": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "rr": {
+            "int": [
+              1,
+              999
+            ]
+          },
+          "r": "rr % f",
+          "sm": "w * f + r",
+          "bg": "round(sm / f, 3)",
+          "k": {
+            "int": [
+              0,
+              1
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "w": {
+              "int": [
+                1,
+                9
+              ]
+            },
+            "rr": {
+              "int": [
+                100,
+                900
+              ],
+              "step": 100
+            }
+          },
+          "2": {
+            "rr": {
+              "int": [
+                1,
+                999
+              ]
+            },
+            "w": {
+              "int": [
+                1,
+                9
+              ]
+            }
+          },
+          "3": {
+            "w": {
+              "int": [
+                0,
+                9
+              ]
+            },
+            "rr": {
+              "choose": [
+                4,
+                6,
+                8,
+                12,
+                25,
+                35,
+                48,
+                52,
+                60,
+                75,
+                80,
+                90
+              ]
+            }
+          }
+        },
+        "where": [
+          "r > 0"
+        ],
+        "rep": "symbols",
+        "prompt": "Change {k == 0 ? bg + ' ' + B : (sm >= 1000000 ? str(floor(sm / 1000000)) + ',' + slice(str(1000 + floor(sm / 1000) % 1000), 1) + ',' + slice(str(1000 + sm % 1000), 1) : (sm >= 10000 ? str(floor(sm / 1000)) + ',' + slice(str(1000 + sm % 1000), 1) : str(sm))) + ' ' + S} to {k == 0 ? S : B}.",
+        "widget": {
+          "type": "number-entry",
+          "unit": "{k == 0 ? S : B}",
+          "allowDecimal": true
+        },
+        "answer": "k == 0 ? sm : bg",
+        "answerText": "{k == 0 ? (sm >= 1000000 ? str(floor(sm / 1000000)) + ',' + slice(str(1000 + floor(sm / 1000) % 1000), 1) + ',' + slice(str(1000 + sm % 1000), 1) : (sm >= 10000 ? str(floor(sm / 1000)) + ',' + slice(str(1000 + sm % 1000), 1) : str(sm))) + ' ' + S : bg + ' ' + B}",
+        "explain": "1 {B == 'litres' ? 'litre' : B} is {(f >= 1000000 ? str(floor(f / 1000000)) + ',' + slice(str(1000 + floor(f / 1000) % 1000), 1) + ',' + slice(str(1000 + f % 1000), 1) : (f >= 10000 ? str(floor(f / 1000)) + ',' + slice(str(1000 + f % 1000), 1) : str(f)))} {S}. {k == 0 ? bg + ' × ' + (f >= 1000000 ? str(floor(f / 1000000)) + ',' + slice(str(1000 + floor(f / 1000) % 1000), 1) + ',' + slice(str(1000 + f % 1000), 1) : (f >= 10000 ? str(floor(f / 1000)) + ',' + slice(str(1000 + f % 1000), 1) : str(f))) + ' = ' + (sm >= 1000000 ? str(floor(sm / 1000000)) + ',' + slice(str(1000 + floor(sm / 1000) % 1000), 1) + ',' + slice(str(1000 + sm % 1000), 1) : (sm >= 10000 ? str(floor(sm / 1000)) + ',' + slice(str(1000 + sm % 1000), 1) : str(sm))) : (sm >= 1000000 ? str(floor(sm / 1000000)) + ',' + slice(str(1000 + floor(sm / 1000) % 1000), 1) + ',' + slice(str(1000 + sm % 1000), 1) : (sm >= 10000 ? str(floor(sm / 1000)) + ',' + slice(str(1000 + sm % 1000), 1) : str(sm))) + ' ÷ ' + (f >= 1000000 ? str(floor(f / 1000000)) + ',' + slice(str(1000 + floor(f / 1000) % 1000), 1) + ',' + slice(str(1000 + f % 1000), 1) : (f >= 10000 ? str(floor(f / 1000)) + ',' + slice(str(1000 + f % 1000), 1) : str(f))) + ' = ' + bg}.",
+        "misconceptions": [
+          {
+            "id": "wrong_factor",
+            "when": "response == (k == 0 ? (f == 1000 ? round(sm / 10, 2) : sm * 10) : round(sm / (f == 1000 ? 100 : f * 10), 4)) && (abs(num(k == 0 ? (f == 1000 ? round(sm / 10, 2) : sm * 10) : round(sm / (f == 1000 ? 100 : f * 10), 4)) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(k == 0 ? (f == 1000 ? round(sm / 10, 2) : sm * 10) : round(sm / (f == 1000 ? 100 : f * 10), 4)) - num(answer)) != 1) ? answer : (k == 0 ? (f == 1000 ? round(sm / 10, 2) : sm * 10) : round(sm / (f == 1000 ? 100 : f * 10), 4))"
+          },
+          {
+            "id": "decimal_as_small_units",
+            "when": "response == (w * f + (r % 100 == 0 ? r / 100 : r % 10 == 0 ? r / 10 : r)) && (k == 0 && r % 10 == 0) && (abs(num(w * f + (r % 100 == 0 ? r / 100 : r % 10 == 0 ? r / 10 : r)) - num(answer)) != 1) && response != answer",
+            "example": "((w * f + (r % 100 == 0 ? r / 100 : r % 10 == 0 ? r / 10 : r)) == (k == 0 ? (f == 1000 ? round(sm / 10, 2) : sm * 10) : round(sm / (f == 1000 ? 100 : f * 10), 4)) && (abs(num(k == 0 ? (f == 1000 ? round(sm / 10, 2) : sm * 10) : round(sm / (f == 1000 ? 100 : f * 10), 4)) - num(answer)) != 1)) || !(k == 0 && r % 10 == 0) || !(abs(num(w * f + (r % 100 == 0 ? r / 100 : r % 10 == 0 ? r / 10 : r)) - num(answer)) != 1) ? answer : (w * f + (r % 100 == 0 ? r / 100 : r % 10 == 0 ? r / 10 : r))"
+          },
+          {
+            "id": "converted_wrong_way",
+            "when": "response == (sm * f) && (k == 1) && (abs(num(sm * f) - num(answer)) != 1) && response != answer",
+            "example": "((sm * f) == (k == 0 ? (f == 1000 ? round(sm / 10, 2) : sm * 10) : round(sm / (f == 1000 ? 100 : f * 10), 4)) && (abs(num(k == 0 ? (f == 1000 ? round(sm / 10, 2) : sm * 10) : round(sm / (f == 1000 ? 100 : f * 10), 4)) - num(answer)) != 1)) || ((sm * f) == (w * f + (r % 100 == 0 ? r / 100 : r % 10 == 0 ? r / 10 : r)) && (k == 0 && r % 10 == 0) && (abs(num(w * f + (r % 100 == 0 ? r / 100 : r % 10 == 0 ? r / 10 : r)) - num(answer)) != 1)) || !(k == 1) || !(abs(num(sm * f) - num(answer)) != 1) ? answer : (sm * f)"
+          }
+        ],
+        "band3Trap": {
+          "reason": "there is a 0 straight after the decimal point",
+          "when": "r < f / 10"
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "band": 1,
+      "params": {
+        "vars": {
+          "j": 0,
+          "BG": "['kg']",
+          "SM": "['g']",
+          "FA": "[1000]",
+          "B": "at(BG, j)",
+          "S": "at(SM, j)",
+          "f": "at(FA, j)",
+          "w": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "rr": {
+            "int": [
+              1,
+              999
+            ]
+          },
+          "r": "rr % f",
+          "sm": "w * f + r",
+          "bg": "round(sm / f, 3)",
+          "k": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "OK": "k == 0 ? (sm >= 1000000 ? str(floor(sm / 1000000)) + ',' + slice(str(1000 + floor(sm / 1000) % 1000), 1) + ',' + slice(str(1000 + sm % 1000), 1) : (sm >= 10000 ? str(floor(sm / 1000)) + ',' + slice(str(1000 + sm % 1000), 1) : str(sm))) + ' ' + S : bg + ' ' + B",
+          "X1": "k == 0 ? ((sm * 10) >= 1000000 ? str(floor((sm * 10) / 1000000)) + ',' + slice(str(1000 + floor((sm * 10) / 1000) % 1000), 1) + ',' + slice(str(1000 + (sm * 10) % 1000), 1) : ((sm * 10) >= 10000 ? str(floor((sm * 10) / 1000)) + ',' + slice(str(1000 + (sm * 10) % 1000), 1) : str((sm * 10)))) + ' ' + S : round(sm / f * 10, 3) + ' ' + B",
+          "X2": "k == 0 ? round(sm / 10, 2) + ' ' + S : round(sm / f / 10, 4) + ' ' + B"
+        },
+        "where": [
+          "r > 0"
+        ],
+        "rep": "symbols",
+        "prompt": "Which is the same as {k == 0 ? bg + ' ' + B : (sm >= 1000000 ? str(floor(sm / 1000000)) + ',' + slice(str(1000 + floor(sm / 1000) % 1000), 1) + ',' + slice(str(1000 + sm % 1000), 1) : (sm >= 10000 ? str(floor(sm / 1000)) + ',' + slice(str(1000 + sm % 1000), 1) : str(sm))) + ' ' + S}?",
+        "widget": {
+          "type": "single-choice",
+          "options": "{unique([OK, X1, X2])}"
+        },
+        "answer": "OK",
+        "explain": "1 {B == 'litres' ? 'litre' : B} is {(f >= 1000000 ? str(floor(f / 1000000)) + ',' + slice(str(1000 + floor(f / 1000) % 1000), 1) + ',' + slice(str(1000 + f % 1000), 1) : (f >= 10000 ? str(floor(f / 1000)) + ',' + slice(str(1000 + f % 1000), 1) : str(f)))} {S}, so {k == 0 ? 'multiply' : 'divide'} by {(f >= 1000000 ? str(floor(f / 1000000)) + ',' + slice(str(1000 + floor(f / 1000) % 1000), 1) + ',' + slice(str(1000 + f % 1000), 1) : (f >= 10000 ? str(floor(f / 1000)) + ',' + slice(str(1000 + f % 1000), 1) : str(f)))}: {OK}.",
+        "misconceptions": [
+          {
+            "id": "ten_times_out",
+            "when": "response == (X1) && (abs(num(X1) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(X1) - num(answer)) != 1) ? answer : (X1)"
+          },
+          {
+            "id": "ten_times_out",
+            "when": "response == (X2) && (abs(num(X2) - num(answer)) != 1) && response != answer",
+            "example": "((X2) == (X1) && (abs(num(X1) - num(answer)) != 1)) || !(abs(num(X2) - num(answer)) != 1) ? answer : (X2)"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "band": 2,
+      "params": {
+        "vars": {
+          "j": 0,
+          "BG": "['kg']",
+          "SM": "['g']",
+          "FA": "[1000]",
+          "B": "at(BG, j)",
+          "S": "at(SM, j)",
+          "f": "at(FA, j)",
+          "w": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "rr": {
+            "int": [
+              1,
+              999
+            ]
+          },
+          "r": "rr % f",
+          "sm": "w * f + r",
+          "bg": "round(sm / f, 3)",
+          "w2": {
+            "int": [
+              0,
+              30
+            ]
+          },
+          "r3": {
+            "int": [
+              1,
+              999
+            ]
+          },
+          "r2": "r3 % f",
+          "s2": "w2 * f + r2"
+        },
+        "where": [
+          "r > 0",
+          "r2 > 0",
+          "s2 != sm"
+        ],
+        "rep": "table",
+        "prompt": "Fill in the table.",
+        "widget": {
+          "type": "table-fill",
+          "header": [
+            "{B}",
+            "{S}"
+          ],
+          "rows": "{[[str(bg), null], [null, (s2 >= 1000000 ? str(floor(s2 / 1000000)) + ',' + slice(str(1000 + floor(s2 / 1000) % 1000), 1) + ',' + slice(str(1000 + s2 % 1000), 1) : (s2 >= 10000 ? str(floor(s2 / 1000)) + ',' + slice(str(1000 + s2 % 1000), 1) : str(s2)))]]}"
+        },
+        "answer": "[sm, round(s2 / f, 3)]",
+        "answerText": "{(sm >= 1000000 ? str(floor(sm / 1000000)) + ',' + slice(str(1000 + floor(sm / 1000) % 1000), 1) + ',' + slice(str(1000 + sm % 1000), 1) : (sm >= 10000 ? str(floor(sm / 1000)) + ',' + slice(str(1000 + sm % 1000), 1) : str(sm)))} and {round(s2 / f, 3)}",
+        "explain": "1 {B == 'litres' ? 'litre' : B} is {(f >= 1000000 ? str(floor(f / 1000000)) + ',' + slice(str(1000 + floor(f / 1000) % 1000), 1) + ',' + slice(str(1000 + f % 1000), 1) : (f >= 10000 ? str(floor(f / 1000)) + ',' + slice(str(1000 + f % 1000), 1) : str(f)))} {S}. {bg} × {(f >= 1000000 ? str(floor(f / 1000000)) + ',' + slice(str(1000 + floor(f / 1000) % 1000), 1) + ',' + slice(str(1000 + f % 1000), 1) : (f >= 10000 ? str(floor(f / 1000)) + ',' + slice(str(1000 + f % 1000), 1) : str(f)))} = {(sm >= 1000000 ? str(floor(sm / 1000000)) + ',' + slice(str(1000 + floor(sm / 1000) % 1000), 1) + ',' + slice(str(1000 + sm % 1000), 1) : (sm >= 10000 ? str(floor(sm / 1000)) + ',' + slice(str(1000 + sm % 1000), 1) : str(sm)))}, and {(s2 >= 1000000 ? str(floor(s2 / 1000000)) + ',' + slice(str(1000 + floor(s2 / 1000) % 1000), 1) + ',' + slice(str(1000 + s2 % 1000), 1) : (s2 >= 10000 ? str(floor(s2 / 1000)) + ',' + slice(str(1000 + s2 % 1000), 1) : str(s2)))} ÷ {(f >= 1000000 ? str(floor(f / 1000000)) + ',' + slice(str(1000 + floor(f / 1000) % 1000), 1) + ',' + slice(str(1000 + f % 1000), 1) : (f >= 10000 ? str(floor(f / 1000)) + ',' + slice(str(1000 + f % 1000), 1) : str(f)))} = {round(s2 / f, 3)}.",
+        "misconceptions": [
+          {
+            "id": "ten_times_out",
+            "when": "response == ([sm * 10, round(s2 / f * 10, 3)]) && (abs(num([sm * 10, round(s2 / f * 10, 3)]) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num([sm * 10, round(s2 / f * 10, 3)]) - num(answer)) != 1) ? answer : ([sm * 10, round(s2 / f * 10, 3)])"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "band": 3,
+      "params": {
+        "vars": {
+          "j": 0,
+          "BG": "['kg']",
+          "SM": "['g']",
+          "FA": "[1000]",
+          "B": "at(BG, j)",
+          "S": "at(SM, j)",
+          "f": "at(FA, j)",
+          "w": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "rr": {
+            "int": [
+              1,
+              999
+            ]
+          },
+          "r": "rr % f",
+          "sm": "w * f + r",
+          "bg": "round(sm / f, 3)",
+          "g": {
+            "int": [
+              1500,
+              9500
+            ],
+            "step": 500
+          }
+        },
+        "where": [
+          "r > 0",
+          "g > sm"
+        ],
+        "rep": "text-passage",
+        "prompt": "A bag of flour is {g / 1000} kg. {bg} {B} is used. How many grams are left?",
+        "widget": {
+          "type": "number-entry",
+          "unit": "{S}",
+          "allowDecimal": true
+        },
+        "answer": "g - sm",
+        "answerText": "{((answer) >= 1000000 ? str(floor((answer) / 1000000)) + ',' + slice(str(1000 + floor((answer) / 1000) % 1000), 1) + ',' + slice(str(1000 + (answer) % 1000), 1) : ((answer) >= 10000 ? str(floor((answer) / 1000)) + ',' + slice(str(1000 + (answer) % 1000), 1) : str((answer))))} {S}",
+        "explain": "{g / 1000} kg is {(g >= 1000000 ? str(floor(g / 1000000)) + ',' + slice(str(1000 + floor(g / 1000) % 1000), 1) + ',' + slice(str(1000 + g % 1000), 1) : (g >= 10000 ? str(floor(g / 1000)) + ',' + slice(str(1000 + g % 1000), 1) : str(g)))} g and {bg} kg is {(sm >= 1000000 ? str(floor(sm / 1000000)) + ',' + slice(str(1000 + floor(sm / 1000) % 1000), 1) + ',' + slice(str(1000 + sm % 1000), 1) : (sm >= 10000 ? str(floor(sm / 1000)) + ',' + slice(str(1000 + sm % 1000), 1) : str(sm)))} g. {(g >= 1000000 ? str(floor(g / 1000000)) + ',' + slice(str(1000 + floor(g / 1000) % 1000), 1) + ',' + slice(str(1000 + g % 1000), 1) : (g >= 10000 ? str(floor(g / 1000)) + ',' + slice(str(1000 + g % 1000), 1) : str(g)))} − {(sm >= 1000000 ? str(floor(sm / 1000000)) + ',' + slice(str(1000 + floor(sm / 1000) % 1000), 1) + ',' + slice(str(1000 + sm % 1000), 1) : (sm >= 10000 ? str(floor(sm / 1000)) + ',' + slice(str(1000 + sm % 1000), 1) : str(sm)))} = {((g - sm) >= 1000000 ? str(floor((g - sm) / 1000000)) + ',' + slice(str(1000 + floor((g - sm) / 1000) % 1000), 1) + ',' + slice(str(1000 + (g - sm) % 1000), 1) : ((g - sm) >= 10000 ? str(floor((g - sm) / 1000)) + ',' + slice(str(1000 + (g - sm) % 1000), 1) : str((g - sm))))} g.",
+        "misconceptions": [
+          {
+            "id": "zero_place_dropped",
+            "when": "response == (g - (w * 1000 + (r < 10 ? r * 100 : r < 100 ? r * 10 : r))) && (r < 100 && g > w * 1000 + (r < 10 ? r * 100 : r * 10)) && (abs(num(g - (w * 1000 + (r < 10 ? r * 100 : r < 100 ? r * 10 : r))) - num(answer)) != 1) && response != answer",
+            "example": "!(r < 100 && g > w * 1000 + (r < 10 ? r * 100 : r * 10)) || !(abs(num(g - (w * 1000 + (r < 10 ? r * 100 : r < 100 ? r * 10 : r))) - num(answer)) != 1) ? answer : (g - (w * 1000 + (r < 10 ? r * 100 : r < 100 ? r * 10 : r)))"
+          },
+          {
+            "id": "used_not_left",
+            "when": "response == (sm) && (abs(num(sm) - num(answer)) != 1) && response != answer",
+            "example": "((sm) == (g - (w * 1000 + (r < 10 ? r * 100 : r < 100 ? r * 10 : r))) && (r < 100 && g > w * 1000 + (r < 10 ? r * 100 : r * 10)) && (abs(num(g - (w * 1000 + (r < 10 ? r * 100 : r < 100 ? r * 10 : r))) - num(answer)) != 1)) || !(abs(num(sm) - num(answer)) != 1) ? answer : (sm)"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "decimal_as_small_units",
+      "description": "Reads the digits after the point as that many small units (3.4 km → 3004 m)",
+      "reaction": "The digits after the point are part of a whole one: {answer}.",
+      "hint": "What is one tenth of the big unit worth?"
+    },
+    {
+      "id": "wrong_factor",
+      "description": "Uses the wrong number to change units (3 m → 3000 cm)",
+      "reaction": "Check how many small units make one big unit. It is {answer}.",
+      "hint": "How many of the small units make one big unit?"
+    },
+    {
+      "id": "converted_wrong_way",
+      "description": "Divides where it should multiply when changing to a smaller place (says 4 tenths = 0.4 hundredths, not 40 hundredths)",
+      "reaction": "Smaller units need more of them, and bigger units need fewer: {answer}.",
+      "hint": "Will there be more of them, or fewer?"
+    },
+    {
+      "id": "zero_place_dropped",
+      "description": "Leaves out a zero that holds a decimal place (3 kg 45 g → 3.45 kg)",
+      "reaction": "The zero holds the place: {answer}.",
+      "hint": "How many tenths of a kilogram are there?"
+    },
+    {
+      "id": "used_not_left",
+      "description": "Gives the amount used when the question asks what is left",
+      "reaction": "That's what is used. What's left is {answer}.",
+      "hint": "Does it ask what is used, or what is left?"
+    },
+    {
+      "id": "ten_times_out",
+      "description": "Moves the digits one place too many or too few",
+      "reaction": "The digits have moved the wrong number of places: {answer}.",
+      "hint": "How many places should the digits move?"
+    }
+  ]
+}

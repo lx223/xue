@@ -1,0 +1,399 @@
+{
+  "unit": "MA.Y6.ALG.3.k3",
+  "version": "0.1.0",
+  "reviewed": false,
+  "draftedBy": "content agent (Claude), 2026-12-22",
+  "sources": [
+    "NC Y6 maths statutory text (OGL): express missing number problems algebraically",
+    "KP description MA.Y6.ALG.3.k3"
+  ],
+  "meta": {
+    "title": "Undo to find n"
+  },
+  "intro": "Today: use inverses to solve equations.",
+  "win": "You can solve one-step equations, {name}!",
+  "parentTip": "say: I'm thinking of a number. Divided by 6 it's 7. What is it?",
+  "episode": {
+    "id": "alg3-k3-main",
+    "title": "Do the opposite",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "n ÷ 6 = 12"
+          }
+        },
+        "say": "Some pencils were shared by 6 classes at {setting}. Each got 12. How many pencils were there?",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "n = 12 × 6 = 72"
+          }
+        },
+        "say": "n was divided by 6. Multiplying undoes dividing. So n is 12 × 6 = 72.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "check: 72 ÷ 6 = 12 ✓"
+          }
+        },
+        "say": "Always put your answer back in. 72 ÷ 6 is 12. It works.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "30 − n = 18"
+          }
+        },
+        "say": "I see a take away, so I add: 30 + 18 = 48! What is n really?",
+        "seconds": 8,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "30 − n = 18"
+            }
+          },
+          "answer": 12,
+          "diagnose": [
+            {
+              "response": 48,
+              "key": "added_when_unknown_taken"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 30 − 12 = 18.",
+            "added_when_unknown_taken": "30 − 48 isn't 18! n is the part taken off: 30 − 18 = 12.",
+            "other": "n is what was taken away. 30 − 18 = 12."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "text",
+            "text": "84 = 7n"
+          }
+        },
+        "say": "Your turn. What is n?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "84 = 7n"
+            }
+          },
+          "answer": 12,
+          "diagnose": [
+            {
+              "response": 588,
+              "key": "same_operation_again"
+            },
+            {
+              "response": 77,
+              "key": "wrong_undo"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 84 ÷ 7 = 12.",
+            "same_operation_again": "That does the same thing again. Undo × 7 with ÷ 7: 12.",
+            "wrong_undo": "7n means 7 times n. So divide by 7: 12.",
+            "other": "7n means 7 × n. Undo it by dividing: 84 ÷ 7 = 12."
+          }
+        }
+      }
+    ]
+  },
+  "reteach": {
+    "id": "alg3-k3-reteach",
+    "title": "Which one is n?",
+    "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "bar_model",
+            "bars": [
+              {
+                "parts": [
+                  {
+                    "value": 18,
+                    "size": 18
+                  },
+                  {
+                    "value": "n",
+                    "size": 12
+                  }
+                ],
+                "total": 30
+              }
+            ]
+          }
+        },
+        "say": "30 − n = 18. The whole is 30 and one part is 18. So n is the other part: 12.",
+        "seconds": 10
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "n − 8 = 5",
+                "5 + 8 = 13"
+              ],
+              [
+                "20 − n = 5",
+                "20 − 5 = 15"
+              ]
+            ],
+            "header": [
+              "Equation",
+              "n is"
+            ]
+          }
+        },
+        "say": "Look where n is. If n is the whole, add. If n is a part, take away.",
+        "seconds": 8
+      }
+    ]
+  },
+  "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "k": {
+            "int": [
+              0,
+              4
+            ]
+          },
+          "a": {
+            "int": [
+              2,
+              90
+            ]
+          },
+          "n": {
+            "int": [
+              3,
+              96
+            ]
+          },
+          "w": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "r": "at([n + a, n - a, a * n, n / a, a - n], k)",
+          "LH": "at(['n + ' + a, 'n − ' + a, a + 'n', 'n ÷ ' + a, a + ' − n'], k)",
+          "TX": "w == 0 ? LH + ' = ' + r : r + ' = ' + LH"
+        },
+        "bands": {
+          "1": {
+            "k": {
+              "choose": [
+                0,
+                2
+              ]
+            },
+            "w": 0,
+            "a": {
+              "int": [
+                2,
+                9
+              ]
+            },
+            "n": {
+              "int": [
+                3,
+                30
+              ]
+            }
+          },
+          "2": {
+            "k": {
+              "int": [
+                0,
+                3
+              ]
+            },
+            "w": 0,
+            "n": {
+              "int": [
+                6,
+                60
+              ]
+            }
+          },
+          "3": {
+            "k": {
+              "choose": [
+                1,
+                3,
+                4,
+                4,
+                2
+              ]
+            },
+            "n": {
+              "int": [
+                12,
+                144
+              ]
+            }
+          }
+        },
+        "where": [
+          "k != 1 || n > a",
+          "k < 2 || k == 4 || a <= 12",
+          "k != 2 || n <= 30",
+          "k != 3 || (n % a == 0 && n / a > 1)",
+          "k != 4 || a > n",
+          "n != a",
+          "r != n"
+        ],
+        "rep": "symbols",
+        "prompt": "{TX}. What is n?",
+        "widget": {
+          "type": "number-entry"
+        },
+        "answer": "n",
+        "answerText": "{((answer) >= 1000000 ? str(floor((answer) / 1000000)) + ',' + slice(str(1000 + floor((answer) / 1000) % 1000), 1) + ',' + slice(str(1000 + (answer) % 1000), 1) : ((answer) >= 10000 ? str(floor((answer) / 1000)) + ',' + slice(str(1000 + (answer) % 1000), 1) : str((answer))))}",
+        "explain": "{at(['Undo + ' + a + ': ' + r + ' − ' + a, 'Undo − ' + a + ': ' + r + ' + ' + a, 'Undo × ' + a + ': ' + r + ' ÷ ' + a, 'Undo ÷ ' + a + ': ' + r + ' × ' + a, 'n is the part taken away: ' + a + ' − ' + r], k)} = {n}.",
+        "misconceptions": [
+          {
+            "id": "same_operation_again",
+            "when": "response == (at([r + a, r - a, r * a, r / a, 0], k)) && (k < 3 && (k != 1 || r > a) || k == 3 && r % a == 0 && r / a > 0) && (abs(num(at([r + a, r - a, r * a, r / a, 0], k)) - num(answer)) != 1) && response != answer",
+            "example": "!(k < 3 && (k != 1 || r > a) || k == 3 && r % a == 0 && r / a > 0) || !(abs(num(at([r + a, r - a, r * a, r / a, 0], k)) - num(answer)) != 1) ? answer : (at([r + a, r - a, r * a, r / a, 0], k))",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          },
+          {
+            "id": "wrong_undo",
+            "when": "response == (k == 2 ? r - a : r + a) && (k == 2 && r > a || k == 3) && (abs(num(k == 2 ? r - a : r + a) - num(answer)) != 1) && response != answer",
+            "example": "((k == 2 ? r - a : r + a) == (at([r + a, r - a, r * a, r / a, 0], k)) && (k < 3 && (k != 1 || r > a) || k == 3 && r % a == 0 && r / a > 0) && (abs(num(at([r + a, r - a, r * a, r / a, 0], k)) - num(answer)) != 1)) || !(k == 2 && r > a || k == 3) || !(abs(num(k == 2 ? r - a : r + a) - num(answer)) != 1) ? answer : (k == 2 ? r - a : r + a)"
+          },
+          {
+            "id": "added_when_unknown_taken",
+            "when": "response == (a + r) && (k == 4) && (abs(num(a + r) - num(answer)) != 1) && response != answer",
+            "example": "((a + r) == (at([r + a, r - a, r * a, r / a, 0], k)) && (k < 3 && (k != 1 || r > a) || k == 3 && r % a == 0 && r / a > 0) && (abs(num(at([r + a, r - a, r * a, r / a, 0], k)) - num(answer)) != 1)) || ((a + r) == (k == 2 ? r - a : r + a) && (k == 2 && r > a || k == 3) && (abs(num(k == 2 ? r - a : r + a) - num(answer)) != 1)) || !(k == 4) || !(abs(num(a + r) - num(answer)) != 1) ? answer : (a + r)"
+          }
+        ],
+        "band3Trap": {
+          "reason": "n may be the number taken away"
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "band": 1,
+      "params": {
+        "vars": {
+          "k": {
+            "int": [
+              0,
+              3
+            ]
+          },
+          "a": {
+            "int": [
+              3,
+              12
+            ]
+          },
+          "n": {
+            "int": [
+              4,
+              120
+            ]
+          },
+          "r": "at([n + a, n - a, a * n, n / a], k)",
+          "TX": "at(['n + ' + a, 'n − ' + a, a + 'n', 'n ÷ ' + a], k) + ' = ' + r"
+        },
+        "where": [
+          "k != 3 || n % a == 0 && n / a > 1",
+          "k != 1 || n > a",
+          "n != a"
+        ],
+        "rep": "table",
+        "prompt": "Which step solves {TX}?",
+        "widget": {
+          "type": "single-choice",
+          "options": [
+            {
+              "label": "add {a}",
+              "value": "add {a}"
+            },
+            {
+              "label": "take away {a}",
+              "value": "take away {a}"
+            },
+            {
+              "label": "multiply by {a}",
+              "value": "multiply by {a}"
+            },
+            {
+              "label": "divide by {a}",
+              "value": "divide by {a}"
+            }
+          ]
+        },
+        "answer": "at(['take away ' + a, 'add ' + a, 'divide by ' + a, 'multiply by ' + a], k)",
+        "explain": "{at(['Taking away undoes adding', 'Adding undoes taking away', 'Dividing undoes multiplying', 'Multiplying undoes dividing'], k)}. So {answer} on both sides.",
+        "shuffle": false,
+        "misconceptions": [
+          {
+            "id": "same_operation_again",
+            "when": "response == (at(['add ' + a, 'take away ' + a, 'multiply by ' + a, 'divide by ' + a], k)) && (abs(num(at(['add ' + a, 'take away ' + a, 'multiply by ' + a, 'divide by ' + a], k)) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(at(['add ' + a, 'take away ' + a, 'multiply by ' + a, 'divide by ' + a], k)) - num(answer)) != 1) ? answer : (at(['add ' + a, 'take away ' + a, 'multiply by ' + a, 'divide by ' + a], k))"
+          },
+          {
+            "id": "wrong_undo",
+            "when": "response == (at(['add ' + a, 'take away ' + a, 'take away ' + a, 'add ' + a], k)) && (k > 1) && (abs(num(at(['add ' + a, 'take away ' + a, 'take away ' + a, 'add ' + a], k)) - num(answer)) != 1) && response != answer",
+            "example": "((at(['add ' + a, 'take away ' + a, 'take away ' + a, 'add ' + a], k)) == (at(['add ' + a, 'take away ' + a, 'multiply by ' + a, 'divide by ' + a], k)) && (abs(num(at(['add ' + a, 'take away ' + a, 'multiply by ' + a, 'divide by ' + a], k)) - num(answer)) != 1)) || !(k > 1) || !(abs(num(at(['add ' + a, 'take away ' + a, 'take away ' + a, 'add ' + a], k)) - num(answer)) != 1) ? answer : (at(['add ' + a, 'take away ' + a, 'take away ' + a, 'add ' + a], k))"
+          }
+        ]
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "same_operation_again",
+      "description": "Uses the same operation again instead of undoing it (n − 6 = 10, so 10 − 6 = 4)",
+      "reaction": "That does the same thing again. Undo it instead: {answer}.",
+      "hint": "What is the opposite of the sign you see?"
+    },
+    {
+      "id": "wrong_undo",
+      "description": "Uses adding or taking away to undo multiplying or dividing",
+      "reaction": "Multiplying and dividing undo each other: {answer}.",
+      "hint": "Which operation undoes this one?"
+    },
+    {
+      "id": "added_when_unknown_taken",
+      "description": "Adds when the unknown is the number being taken away (30 − n = 18 → 48)",
+      "reaction": "n is the part taken away: {answer}.",
+      "hint": "Is n the whole, or the part taken off?"
+    }
+  ]
+}
