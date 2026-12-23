@@ -8,6 +8,7 @@ import { computeFacts, type FactMemories, learntInTable, MIX_MIN_MET, nextUp, ty
 import { BuddySays } from "../SpeechBubble";
 import { type Profile, services } from "../services";
 import { speak } from "../speech";
+import { isTimeUp } from "../time/learning-time";
 import { ArrayPicture } from "./ArrayPicture";
 import { NumberSquare, SquareKey } from "./NumberSquare";
 import { TableRound } from "./TableRound";
@@ -16,12 +17,14 @@ interface TablesProps {
   profile: Profile;
   /** The child earned a decoration for Pip and wants to choose it now. */
   onDress: () => void;
+  /** The child wants another round, or has finished one, and today's time is up. */
+  onTimeUp: () => void;
   onExit: () => void;
 }
 
-export function TablesScreen({ profile, onDress, onExit }: TablesProps) {
+export function TablesScreen({ profile, onDress, onTimeUp, onExit }: TablesProps) {
   const [round, setRound] = useState<{ plan: RoundPlan; id: number } | null>(null);
-  const start = (plan: RoundPlan) => setRound((r) => ({ plan, id: (r?.id ?? 0) + 1 }));
+  const start = (plan: RoundPlan) => (isTimeUp(profile) ? onTimeUp() : setRound((r) => ({ plan, id: (r?.id ?? 0) + 1 })));
 
   if (round)
     return (
@@ -30,7 +33,7 @@ export function TablesScreen({ profile, onDress, onExit }: TablesProps) {
         plan={round.plan}
         profile={profile}
         onDress={onDress}
-        onExit={() => setRound(null)}
+        onExit={() => (isTimeUp(profile) ? onTimeUp() : setRound(null))}
         onAgain={() => start(nextUp(computeFacts(services.log.all()), services.clock.now()))}
       />
     );

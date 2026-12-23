@@ -74,13 +74,14 @@ src/widgets           registry.ts + kinds/<interaction>.tsx: one widget per SPEC
 src/pip3d             Pip in 3D: body.ts (the character and moods), decorations.ts (one shape per decoration),
                       stage.ts (draws Pip into any canvas on the page)
 src/analytics         what may be shared with us, and the switch for it (see "Analytics")
+src/core/time         learning time by day and subject, and the daily limit; counted in the browser by src/ui/time
 src/offline           keeps Pip on the device and offers new versions (see "Installing, offline and updates")
 src/ui                screens: home, choose (topics and lessons), dress (dressing Pip up), session, episode player, grown-ups, setup
 ```
 
 **IDs.** A teachable unit is a knowledge point, so its id is the knowledge point's id, for example `MA.Y2.NPV.2.k1`. Old ids (`NPV.2-u1`…) are listed in `src/curriculum/aliases.json`. On load, the browser log (`tutor.events.v1`) is copied to `tutor.events.v2` with the ids rewritten. v1 is kept as a backup. Aliases are applied again on every load, so later renames in the map carry a child's progress forward.
 
-**Order and prerequisites.** Units are ordered by year, then subject (MA, EN, SC, CO), then journey order (file order for lessons with no journey). If a prerequisite has no content, the planner looks through it to that unit's own prerequisites, so a gap in content never blocks a child. Prerequisites that point into files that aren't loaded are kept as `externalPrereqs` and give a warning, not an error. A unit with no pack is never offered. The planner reports it in `eligible().noContent`.
+**Order and prerequisites.** Units are ordered by year, then subject (MA, EN, SC, CO), then journey order (file order for lessons with no journey). If a prerequisite has no content, the planner looks through it to that unit's own prerequisites, so a gap in content never blocks a child. A prerequisite in a subject the child isn't learning in Pip counts as met: they learn it elsewhere. Prerequisites that point into files that aren't loaded are kept as `externalPrereqs` and give a warning, not an error. A unit with no pack is never offered. The planner reports it in `eligible().noContent`.
 
 **UI components:** [UI SDK](https://github.com/vercel-labs/ui) (`@ui-sdk/react`, Vercel Labs, beta `0.1.0-beta.26`). It provides unstyled, accessible parts that are styled through `data-slot` and state attributes. `src/ui/styles.css` gives the child screens Pip's look, and `src/ui/grownups.css` (scoped to `.gu-*`) gives the grown-up pages theirs. The bundled docs are in `node_modules/@ui-sdk/react/docs`. Versions are pinned.
 
@@ -164,6 +165,8 @@ To switch it on for the live site:
 - A `.wasm` file is kept once it has been used. Anything outside `assets/` and the pictures isn't touched, so large downloads such as a voice must look after themselves, in a cache of their own.
 
 **New versions.** Opening Pip online always gives the newest. A Pip that is left open looks for a new release every 15 minutes, and when it comes back to the front. When all of it has downloaded, the home screen and Grown-ups offer **Update**. It never shows during a lesson, and progress is kept.
+
+**Icons.** `public/icon-3d-*.png` are pictures of the 3D Pip. The maskable one keeps Pip inside the middle 80%, because Android cuts it to a circle. To change them, give the files new names: Chrome [only looks at the names](https://developer.chrome.com/blog/improvements-to-web-app-updates). An app already on an iPhone or iPad [keeps its old icon](https://bugs.webkit.org/show_bug.cgi?id=216197) until it is removed and added again.
 
 There is no service worker in `npm run dev`. To try it, run `npm run build` and `npm run preview`.
 
@@ -282,6 +285,15 @@ To change the flow, edit `src/core/session/flows.ts`.
 - **To add a song,** add it to `src/core/piano/songs.ts` (the text format is explained in `score.ts`) and to a lesson in `course.ts`. The tests check that its bars add up and that it uses only notes and rhythms already taught.
 - **Only use tunes that are out of copyright,** with an arrangement of our own. In the UK that means 70 years after the writer's death. John Thompson (*Easiest Piano Course*, "小汤") died in 1963, so his own pieces and arrangements are protected here until the end of 2033 and can't be copied.
 - **Credits.** Piano sounds: [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) by Alexander Holm, CC BY 3.0 (`public/licenses/salamander-piano.txt`). Music symbols: [Bravura](https://github.com/steinbergmedia/bravura), SIL Open Font License (`public/licenses/bravura-OFL.txt`).
+
+## Learning time
+
+Grown-ups → Progress shows how long the child has learnt each day, by subject. In Settings a grown-up can set a daily limit.
+
+- **What counts.** Lessons, practice, checks, times tables rounds, and piano lessons and songs, while they are on screen. Menus and dressing up Pip don't count. Two minutes after the last sign of the child, counting stops until the next one (`IDLE_MS` in `src/core/time/learning-time.ts`). A sign is a tap, a key, a mouse move, the next part of a lesson, or a note played on or by the piano.
+- **A new module** calls `useLearningTime(area)` in the component that teaches or plays, and adds its area to `AREAS`. It calls `stillLearning()` when it can tell the child is there without a touch, for example when it hears a note. Before it starts something and when something ends, it checks `isTimeUp(profile)` and goes to the home screen if so.
+- **When the time is up,** the child finishes what they are on. Then the home screen says so and offers no more lessons until the next day. A grown-up can allow 15 more minutes in Progress.
+- Times are in `tutor.time.v1` on the device, apart from the event log, which would otherwise grow with every few seconds. They aren't in the list of what Pip shares (see "Analytics").
 
 ## Checks and deploys
 

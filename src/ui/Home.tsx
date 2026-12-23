@@ -5,20 +5,26 @@ import { Buddy } from "./Buddy";
 import { HomeInstall } from "./install/Install";
 import { useUpdate } from "../offline";
 import { useStage } from "./pip-look";
-import { services } from "./services";
+import { type Profile, services } from "./services";
+import { BuddySays } from "./SpeechBubble";
+import { timeLog, useTimeLeft } from "./time/learning-time";
+import { inWords, MINUTE, timeToday } from "../core/time/learning-time";
 
 interface HomeProps {
-  name: string;
+  profile: Profile;
   onStart: () => void;
   onChoose: () => void;
   onDress: () => void;
   onGrownUps: () => void;
 }
 
-export function Home({ name, onStart, onChoose, onDress, onGrownUps }: HomeProps) {
+export function Home({ profile, onStart, onChoose, onDress, onGrownUps }: HomeProps) {
   const update = useUpdate();
   const [gifts] = useState(() => wardrobe(services.log.all()).choices);
   const flat = useStage() === null; // this browser can't show decorations, so don't offer them
+  const { name } = profile;
+  const left = useTimeLeft(profile);
+  const timeUp = left === 0;
   return (
     <div className="home">
       {update && (
@@ -26,17 +32,31 @@ export function Home({ name, onStart, onChoose, onDress, onGrownUps }: HomeProps
           ✨ There's a new Pip! <strong>Update</strong>
         </Button>
       )}
-      <div className="home-buddy">
-        <Buddy mood="wave" size={260} />
-      </div>
-      <h1>Hi {name}!</h1>
-      <Button className="btn btn-go btn-huge" onClick={onStart}>
-        Let's learn! ▶
-      </Button>
+      {timeUp ? (
+        <>
+          <h1>All done for today!</h1>
+          <div className="time-up">
+            <BuddySays line={`You learnt for ${inWords(timeToday(timeLog(), services.clock.now()))} today, ${name}. See you tomorrow!`} mood="wave" size={200} />
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="home-buddy">
+            <Buddy mood="wave" size={260} />
+          </div>
+          <h1>Hi {name}!</h1>
+          {left !== null && <p className="home-time">{inWords(Math.ceil(left / MINUTE) * MINUTE)} left today</p>}
+          <Button className="btn btn-go btn-huge" onClick={onStart}>
+            Let's learn! ▶
+          </Button>
+        </>
+      )}
       <div className="home-more">
-        <Button className="btn btn-choice" onClick={onChoose}>
-          Choose what to learn
-        </Button>
+        {!timeUp && (
+          <Button className="btn btn-choice" onClick={onChoose}>
+            Choose what to learn
+          </Button>
+        )}
         {/* Hidden, not removed: the other buttons would move just as a child taps one, and the tap would miss. */}
         <Button className="btn btn-choice btn-dress" style={flat ? { visibility: "hidden" } : undefined} aria-label={gifts ? `Dress up Pip, ${gifts} to choose` : undefined} onClick={onDress}>
           Dress up Pip

@@ -14,6 +14,7 @@ import { Widget } from "../widgets/Widget";
 import { UI_CHECKS } from "./checks";
 import { BuddySays } from "./SpeechBubble";
 import { StepDots } from "./StepDots";
+import { stillLearning } from "./time/learning-time";
 
 export interface YourTurnResult {
   correct: boolean;
@@ -66,6 +67,7 @@ export function EpisodePlayer({
 
   useEffect(() => {
     flags.current = { anim: false, speech: false };
+    stillLearning(); // watching counts, though nobody touches the screen
   }, [i, replay]);
 
   const answer = (a: Answer) => {
