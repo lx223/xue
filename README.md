@@ -230,8 +230,8 @@ npm run test:e2e -- --project=chrome --headed           # watch it happen
 A grown-up chooses Pip's voice at setup or in Grown-ups → Settings. There are six natural British voices (Pippa is the default) and the device's own. All of them work on the device, so what Pip says is not sent anywhere.
 
 - The natural voices are [Phonon](https://huggingface.co/gradium/phonon-31m-en) 31M through `phonon-tts` (Apache 2.0, `public/licenses/phonon-Apache-2.0.txt`), run by the browser's processor in a worker. One model serves every voice.
-- The files (about 65 MB) are served from our own site and kept in the browser's cache. They are too big for git: `npm run voice:fetch` puts them in `public/voice/`, and CI does that before each build. A build without them doesn't offer the choice.
-- The app downloads them after the lessons. It doesn't when the browser reports mobile data or data saving, or with `?mute=1`.
+- The files (about 65 MB) are served from our own site. The app downloads them in the background in 2 MB pieces and keeps each piece, so a download that stops partway carries on at the next visit (`src/ui/voice/download.ts`, Cache API store `pip-voice`). They are too big for git: `npm run voice:fetch` puts them in `public/voice/`, and CI does that before each build. A build without them doesn't offer the choice.
+- The download starts after the lessons are in, and gives way to them. There is none when the browser reports mobile data or data saving, or with `?mute=1`.
 - Pip uses the device's voice until the natural one is ready, and if it fails. If the device is too slow, or the page ran out of memory while starting the voice, that is remembered and Settings offers to try again (`src/ui/voice/natural.ts`).
 - Phonon misreads some sums, fractions and money, so `src/ui/voice/spoken.ts` turns those into words first.
 - `public/voice-samples/` has a short recording of each voice for the Hear buttons, made with the same model.

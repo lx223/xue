@@ -20,17 +20,8 @@ export const VOICES: Voice[] = [
 export const DEVICE_VOICE = "device";
 export const DEFAULT_VOICE = VOICES[0].id;
 
-/** Resolved against the page, not this script. */
-const FOLDER = "voice/phonon-31m-v1";
-const at = (file: string) => new URL(`${FOLDER}/${file}`, document.baseURI).href;
-
-/** Where the site keeps the model and voices, in the form phonon-tts takes. */
-export const voiceFiles = () => ({
-  weights: { q8: at("model.q8.gguf") },
-  tokenizer: at("tokenizer.json"),
-  config: at("config.json"),
-  voices: Object.fromEntries(VOICES.map((v) => [v.id, at(`${v.id}.safetensors`)])),
-});
+/** Where the site keeps the model and voices, resolved against the page rather than this script. */
+export const voiceFolder = () => new URL("voice/phonon-31m-v1/", document.baseURI).href;
 
 /** A short recording of each voice, so a grown-up can hear it before the big download. */
 export const sampleUrl = (id: string) => new URL(`voice-samples/${id}.mp3`, document.baseURI).href;

@@ -32,6 +32,7 @@ describe("the words Phonon is given", () => {
 describe("the natural voice", () => {
   let secondsOfWork: number; // to make the test line, which lasts 2 seconds
   let load: () => Promise<unknown>;
+  let download: (url: string) => Promise<Blob>;
   const loads = vi.fn();
   const played = vi.fn();
   const onDevice = vi.fn();
@@ -47,7 +48,12 @@ describe("the natural voice", () => {
       await new Promise((r) => setTimeout(r, secondsOfWork * 1000));
       return new Float32Array(48_000);
     };
-    load = async () => ({ sampleRate: 24_000, synth, dispose: () => {} });
+    load = async () => {
+      const voices: string[] = [];
+      return { sampleRate: 24_000, voices, addVoice: async (id: string) => void voices.push(id), synth, dispose: () => {} };
+    };
+    download = async () => new Blob(["file"]);
+    vi.doMock("../src/ui/voice/download", () => ({ downloadFile: (url: string) => download(url), clearOldFiles: async () => {} }));
     vi.doMock("phonon-tts", () => ({ PhononTTS: { load: (o: unknown) => (loads(o), load()) } }));
     vi.doMock("../src/ui/voice/player", () => ({
       audioRunning: async () => true,
@@ -100,10 +106,26 @@ describe("the natural voice", () => {
     expect(loads).not.toHaveBeenCalled();
     chooseVoice("hugh");
     await vi.advanceTimersByTimeAsync(5000);
+    let arrives = () => {};
+    download = () => new Promise((r) => (arrives = () => r(new Blob(["freya"]))));
     chooseVoice("freya");
-    await speak("hello");
-    expect(played).toHaveBeenCalledWith("hello", "freya");
+    await speak("one");
+    arrives();
+    await vi.advanceTimersByTimeAsync(100);
+    await speak("two");
+    expect(played.mock.calls).toEqual([["one", "hugh"], ["two", "freya"]]); // the old voice until the new one is here
     expect(loads).toHaveBeenCalledTimes(1);
+  });
+  it("starts afresh when a grown-up changes their mind twice during the download", async () => {
+    download = () => new Promise(() => {}); // never arrives
+    const { chooseVoice, speak } = await open();
+    await vi.advanceTimersByTimeAsync(100);
+    chooseVoice("device");
+    download = async () => new Blob(["file"]);
+    chooseVoice("hugh");
+    await vi.advanceTimersByTimeAsync(5000);
+    await speak("hello");
+    expect(played).toHaveBeenCalledWith("hello", "hugh");
   });
   it("gives up on a slow device, and remembers", async () => {
     secondsOfWork = 1.9;
@@ -129,8 +151,8 @@ describe("the natural voice", () => {
     expect(loads).not.toHaveBeenCalled();
     expect(storage.get("tutor.voice.trouble")).toBe("crashed");
   });
-  it("tries again next time after a failed download", async () => {
-    load = () => Promise.reject(new Error("offline"));
+  it("tries again next time if a file is missing", async () => {
+    download = () => Promise.reject(new Error("HTTP 404"));
     const { speak } = await open();
     await vi.advanceTimersByTimeAsync(5000);
     await speak("hello");
@@ -145,5 +167,68 @@ describe("the natural voice", () => {
     });
     await speak("hello");
     expect(onDevice).toHaveBeenCalledWith("hello");
+  });
+});
+
+describe("the background download", () => {
+  const file = new Uint8Array(5_000_000).map((_, i) => i % 251);
+  let kept: Map<string, Response>;
+  let asked: string[];
+  let online: boolean;
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.doUnmock("../src/ui/voice/download");
+    vi.resetModules();
+    kept = new Map();
+    asked = [];
+    online = true;
+    vi.stubGlobal("addEventListener", () => {});
+    vi.stubGlobal("removeEventListener", () => {});
+    vi.stubGlobal("caches", {
+      open: async () => ({
+        match: async (k: string) => kept.get(k)?.clone(),
+        put: async (k: string, r: Response) => void kept.set(k, r),
+      }),
+    });
+    vi.stubGlobal("fetch", async (_: string, o: { headers: { Range: string } }) => {
+      asked.push(o.headers.Range);
+      if (!online) throw new TypeError("Failed to fetch");
+      const [from, to] = o.headers.Range.slice(6).split("-").map(Number);
+      return new Response(file.slice(from, to + 1), { status: 206, headers: { "content-range": `bytes ${from}-${to}/${file.length}` } });
+    });
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+  const same = async (b: Blob) => Buffer.from(await b.arrayBuffer()).equals(Buffer.from(file));
+
+  it("carries on from the pieces it has, and then needs no connection", async () => {
+    const { downloadFile } = await import("../src/ui/voice/download");
+    const leaving = new AbortController();
+    await downloadFile("https://pip.example/m", leaving.signal);
+    kept.delete("https://pip.example/m?from=4000000"); // as if the child had left before the last piece
+    asked = [];
+    expect(await same(await downloadFile("https://pip.example/m", leaving.signal))).toBe(true);
+    expect(asked).toEqual(["bytes=4000000-5999999"]);
+    online = false;
+    expect(await same(await downloadFile("https://pip.example/m", leaving.signal))).toBe(true);
+  });
+  it("waits and tries again when the connection drops", async () => {
+    const { downloadFile } = await import("../src/ui/voice/download");
+    online = false;
+    const got = downloadFile("https://pip.example/m", new AbortController().signal);
+    await vi.advanceTimersByTimeAsync(20_000);
+    online = true;
+    await vi.advanceTimersByTimeAsync(300_000);
+    expect(await same(await got)).toBe(true);
+  });
+  it("takes the whole file from a server that ignores ranges, and stops at a missing one", async () => {
+    const { downloadFile } = await import("../src/ui/voice/download");
+    vi.stubGlobal("fetch", async () => new Response(file));
+    expect(await same(await downloadFile("https://pip.example/m", new AbortController().signal))).toBe(true);
+    kept.clear();
+    vi.stubGlobal("fetch", async () => new Response("", { status: 404 }));
+    await expect(downloadFile("https://pip.example/m", new AbortController().signal)).rejects.toThrow("HTTP 404");
   });
 });
