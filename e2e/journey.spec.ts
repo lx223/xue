@@ -61,6 +61,7 @@ test("the subject offers to carry on with the journey", async ({ page }) => {
   await openAs(page, onlyMaths, before(2));
   await page.getByRole("button", { name: "Choose what to learn" }).click();
   await page.getByRole("button", { name: /^Carry on: Pip's pencil factory/ }).click();
+  await expect(page.locator(".session")).toBeVisible();
   const step = await play(page, {}, (s) => s.kind === "journey");
   expect(step?.kind === "journey" && step.view.lessons.find((l) => l.state === "now")?.unit).toBe(LESSONS[2]);
 });
