@@ -2,14 +2,14 @@ import { Button } from "@ui-sdk/react/button";
 import { Toast, ToastClose, ToastDescription, ToastRegion, ToastTitle } from "@ui-sdk/react/toast";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { configureSharing, reportGrownUps, reportProblem, reportSetup, watchForCrashes } from "../analytics";
-import type { UnitId } from "../core/curriculum/types";
-import type { SessionSummary } from "../core/session/session";
+import type { SessionEnd } from "../core/session/session";
 import { wardrobe } from "../core/pip/wardrobe";
 import { Buddy } from "./Buddy";
 import { Home } from "./Home";
 import { Setup } from "./Setup";
 import { Welcome } from "./Welcome";
 import { canDressUp, loadStage } from "./pip-look";
+import type { Activity } from "./session-deps";
 import { lessonsKey, loadProfile, loadServices, type Profile, saveProfile, scopeFor, services } from "./services";
 
 // Downloaded after the home screen is showing, so a phone gets something to look at first.
@@ -60,7 +60,7 @@ function Screens() {
   const [welcomed, setWelcomed] = useState(false); // a new child has chosen their Pip
 
   const [place, setPlace] = useState<string | null>(null); // open in the chooser: a subject ("EN") or a topic ("EN.WR")
-  const [chosen, setChosen] = useState<UnitId | undefined>(); // the lesson picked there; none = Pip picks
+  const [activity, setActivity] = useState<Activity | undefined>(); // chosen there; none = Pip picks
 
   const [dressing, setDressing] = useState<{ earned: boolean; back: Screen }>({ earned: false, back: "home" });
   const choicesBefore = useRef(0); // decorations the child could already choose when the session started
@@ -93,16 +93,17 @@ function Screens() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lessons]);
 
-  const startSession = (unit?: UnitId) => {
+  const startSession = (chosen?: Activity) => {
     choicesBefore.current = choicesNow();
     importDress().catch(() => {}); // ready for the end of the session; if it fails, endSession copes
-    setChosen(unit);
+    setActivity(chosen);
     setScreen("session");
   };
-  const endSession = (summary?: SessionSummary) => {
-    if (!summary) services.log.append({ type: "session_ended", stopped: true }, services.clock.now());
-    const back = chosen ? "choose" : "home";
-    if (!summary || !canDressUp() || choicesNow() <= choicesBefore.current) return setScreen(back);
+  const endSession = (end?: SessionEnd) => {
+    if (!end) services.log.append({ type: "session_ended", stopped: true }, services.clock.now());
+    if (end?.practiseNext) return setActivity({ kind: "practice", unit: end.practiseNext });
+    const back = activity ? "choose" : "home";
+    if (!end || !canDressUp() || choicesNow() <= choicesBefore.current) return setScreen(back);
     // Straight to the new decoration, without a glimpse of the screen in between.
     setDressing({ earned: true, back });
     importDress().then(() => setScreen("dress"), () => setScreen(back));
@@ -152,7 +153,7 @@ function Screens() {
         ready={loaded === lessons}
         place={place}
         onPlace={setPlace}
-        onLesson={startSession}
+        onStart={startSession}
         onTables={() => void importTables().then(() => setScreen("tables"), failed)}
         onExit={() => setScreen("home")}
       />
@@ -164,8 +165,9 @@ function Screens() {
   if (screen === "session")
     return (
       <SessionScreen
+        key={activity?.kind} // practising straight after a topic check is a new session
         profile={profile}
-        chosen={chosen}
+        activity={activity}
         onExit={endSession}
       />
     );

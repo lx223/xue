@@ -42,7 +42,13 @@ export interface SessionDeps {
   chosen?: UnitId;
 }
 
-export interface SessionSummary {
+/** What the app should do once a session has ended. */
+export interface SessionEnd {
+  /** Go straight on to practising this lesson. */
+  practiseNext?: UnitId;
+}
+
+export interface SessionSummary extends SessionEnd {
   reviewed: UnitId[];
   learnt?: UnitId;
   result?: string;
@@ -124,7 +130,7 @@ export function* runSession(d: SessionDeps): Generator<Step, SessionSummary, Ste
     if (result === "secure" || result === "known") {
       yield { kind: "celebrate", stars: 1, line: pack.win.replace("{name}", name) };
     } else if (plan.main.flow === "again") {
-      yield { kind: "say", mood: "happy", line: line(d.lines, "again_done", d.rng, { name, unitTitle: u.title.toLowerCase() }) };
+      yield { kind: "say", mood: "happy", line: line(d.lines, "again_done", d.rng, { name }) };
     }
   } else if (plan.reviews.length === 0) {
     yield { kind: "say", mood: "wow", line: line(d.lines, "all_done", d.rng, { name }) };
