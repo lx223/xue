@@ -111,6 +111,11 @@ Ids for science packs. The rules and format are in `misconceptions.md`. An id is
 | `all_metal_magnetic` | Thinks every metal sticks to a magnet |
 | `like_poles_attract` | Thinks the same poles attract |
 | `magnet_must_touch` | Thinks a magnet works only when it touches something |
+| `mixture_makes_new` | Thinks mixing always makes a new material, or that a mixture can't be separated |
+| `still_means_no_force` | Thinks a still object has no forces on it |
+| `heavy_same_speed_up` | Thinks heavy and light things need the same push |
+| `all_change_fast` | Thinks land never changes, or only changes suddenly |
+| `fire_is_alive` | Thinks fire, clouds or cars are alive because they move or grow |
 
 ## Y4
 
@@ -140,6 +145,11 @@ Ids for science packs. The rules and format are in `misconceptions.md`. An id is
 | `gap_still_works` | Thinks a circuit works with a gap, or with one wire |
 | `open_switch_on` | Thinks an open switch means on (like an open door or tap) |
 | `conductor_wrong` | Thinks only shiny things, or no plastics or all hard things, conduct |
+| `new_look_new_substance` | Thinks a change of shape or state makes a new substance |
+| `magnet_strength_size` | Thinks a bigger magnet is always stronger, or that distance doesn't matter |
+| `static_is_magnetism` | Thinks static electricity is the same as magnetism |
+| `planet_order_swap` | Mixes up the order of the planets |
+| `colour_names_rock` | Thinks colour is enough to identify a rock or mineral |
 
 ## Y5
 
