@@ -1,10 +1,11 @@
 // Choosing Pip's voice. Tests run muted, and a muted app never downloads the 65 MB voice: tests/voice.test.ts covers using it.
-import { expect, expectFits, openAs, openGrownUps, openPip, SAM, test } from "./pip";
+import { chooseYourPip, expect, expectFits, openAs, openGrownUps, openPip, SAM, test } from "./pip";
 
 const savedVoice = "JSON.parse(localStorage.getItem('tutor.profile.v1')).voice";
 
 test("a grown-up hears a voice and chooses it at setup", async ({ page }) => {
   await openPip(page);
+  await chooseYourPip(page);
   await expect(page.getByRole("radio", { name: /^Pippa/ })).toBeChecked();
   const sample = page.waitForRequest("**/voice-samples/hugh.mp3");
   await page.getByRole("button", { name: "Hear Hugh" }).click();
