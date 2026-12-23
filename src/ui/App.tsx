@@ -1,7 +1,7 @@
 import { Button } from "@ui-sdk/react/button";
 import { Toast, ToastClose, ToastDescription, ToastRegion, ToastTitle } from "@ui-sdk/react/toast";
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { configureSharing, reportGrownUps, reportProblem, reportSetup, watchForCrashes } from "../analytics";
+import { configureSharing, reportProblem, reportSetup, watchForCrashes } from "../analytics";
 import type { SessionEnd } from "../core/session/session";
 import { wardrobe } from "../core/pip/wardrobe";
 import { Buddy } from "./Buddy";
@@ -17,13 +17,13 @@ import { lessonsKey, loadProfile, loadServices, type Profile, saveProfile, scope
 
 // Downloaded after the home screen is showing, so a phone gets something to look at first.
 const importSession = () => import("./SessionScreen");
-const importParent = () => import("./ParentPage");
+const importParent = () => import("./pin/GrownUps");
 const importChoose = () => import("./choose/ChooseScreen");
 const importDress = () => import("./dress/DressScreen");
 const importTables = () => import("./tables/TablesScreen");
 const importPiano = () => import("./piano/PianoScreen");
 const SessionScreen = lazy(() => importSession().then((m) => ({ default: m.SessionScreen })));
-const ParentPage = lazy(() => importParent().then((m) => ({ default: m.ParentPage })));
+const GrownUps = lazy(() => importParent().then((m) => ({ default: m.GrownUps })));
 const ChooseScreen = lazy(() => importChoose().then((m) => ({ default: m.ChooseScreen })));
 const DressScreen = lazy(() => importDress().then((m) => ({ default: m.DressScreen })));
 const TablesScreen = lazy(() => importTables().then((m) => ({ default: m.TablesScreen })));
@@ -162,10 +162,7 @@ function Screens() {
           setPlace(null);
           void importChoose().then(() => open("choose"), failed);
         }}
-        onGrownUps={() => void importParent().then(() => {
-          setScreen("parent");
-          reportGrownUps();
-        }, failed)}
+        onGrownUps={() => void importParent().then(() => setScreen("parent"), failed)}
       />
     );
   if (screen === "choose")
@@ -196,7 +193,7 @@ function Screens() {
       />
     );
 
-  return <ParentPage profile={profile} onProfile={updateProfile} onClose={() => setScreen("home")} />;
+  return <GrownUps profile={profile} onProfile={updateProfile} onClose={() => setScreen("home")} />;
 }
 
 /** Shown when a child taps Start before the lessons have finished downloading. */

@@ -19,6 +19,11 @@ import { type Profile, subjectsFor } from "./services";
 import { SUBJECTS, YEARS } from "../core/curriculum/ids";
 import { SharingSwitch } from "./Sharing";
 import { Buddy } from "./Buddy";
+import { isPin } from "../core/pin/pin";
+import { DEFAULT_LIMIT } from "../core/time/learning-time";
+import { setPin } from "./pin/lock";
+import { PinField } from "./pin/PinField";
+import { LimitSelect } from "./time/LearningTimeCard";
 import { DEFAULT_YEAR } from "../core/planner/scope";
 import { InstallCard, PasteCard } from "./install/Install";
 import { NameSound, PacePicker, VoicePicker } from "./voice/VoicePicker";
@@ -45,13 +50,14 @@ export function ProfileForm({
   onSave,
   saveLabel = "Start",
   showSubjects = false,
-  askSharing = false,
+  firstTime = false,
 }: {
   initial?: Profile;
   onSave: (p: Profile) => void;
   saveLabel?: string;
   showSubjects?: boolean;
-  askSharing?: boolean;
+  /** Also ask what Settings has separate cards for: the daily limit, a PIN and sharing. */
+  firstTime?: boolean;
 }) {
   const [name, setName] = useState(initial?.name ?? "");
   const [year, setYear] = useState(initial?.year ?? DEFAULT_YEAR);
@@ -61,16 +67,21 @@ export function ProfileForm({
   const [goal, setGoal] = useState<number | null>(initial?.reward?.goal ?? 3);
   const [text, setText] = useState(initial?.reward?.text ?? "a trip to the park");
   const [sharing, setSharing] = useState(true);
+  const [dailyMinutes, setDailyMinutes] = useState(DEFAULT_LIMIT);
+  const [pin, setTyped] = useState("");
   const [voice, setVoice] = useState(initial?.voice ?? DEFAULT_VOICE);
   const [pace, setPace] = useState<Pace>(initial?.pace ?? "normal");
   const [nameSound, setNameSound] = useState(initial?.nameSound ?? "");
+
+  const pinOk = pin === "" || isPin(pin);
 
   return (
     <form
       className="gu-form"
       onSubmit={(e) => {
         e.preventDefault();
-        if (!name.trim()) return;
+        if (!name.trim() || !pinOk) return;
+        if (pin) setPin(pin);
         onSave({
           ...initial,
           name: name.trim(),
@@ -81,7 +92,8 @@ export function ProfileForm({
           pace,
           nameSound: nameSound.trim() || undefined,
           reward: rewardOn ? { goal: goal ?? 3, text: text.trim() || "a treat" } : undefined,
-          ...(askSharing ? { sharing } : {}),
+          ...(firstTime ? { dailyMinutes } : {}),
+          ...(firstTime && CAN_SHARE ? { sharing } : {}),
         });
       }}
     >
@@ -169,9 +181,20 @@ export function ProfileForm({
         )}
       </FieldSet>
 
-      {askSharing && <SharingSwitch checked={sharing} onChange={setSharing} />}
+      {firstTime && (
+        <>
+          <Field>
+            <FieldLabel>Learning time each day</FieldLabel>
+            <LimitSelect value={dailyMinutes} onChange={setDailyMinutes} />
+            <FieldDescription>When it's up, your child finishes the lesson they are on, and Pip says goodbye until tomorrow.</FieldDescription>
+          </Field>
+          <PinField value={pin} onChange={setTyped} label="PIN for grown-ups (optional)" />
+        </>
+      )}
 
-      <Button type="submit" className="gu-button gu-primary" disabled={!name.trim()}>
+      {firstTime && CAN_SHARE && <SharingSwitch checked={sharing} onChange={setSharing} />}
+
+      <Button type="submit" className="gu-button gu-primary" disabled={!name.trim() || !pinOk}>
         {saveLabel}
       </Button>
       <p className="gu-fine">
@@ -194,7 +217,7 @@ export function Setup({ onDone }: { onDone: (p: Profile) => void }) {
       <InstallCard />
       <PasteCard />
       <div className="gu-card">
-        <ProfileForm onSave={onDone} askSharing={CAN_SHARE} />
+        <ProfileForm onSave={onDone} firstTime />
       </div>
     </div>
   );

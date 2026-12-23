@@ -7,7 +7,7 @@ import { useUpdate } from "../offline";
 import { useStage } from "./pip-look";
 import { type Profile, services } from "./services";
 import { BuddySays } from "./SpeechBubble";
-import { timeLog, useTimeLeft } from "./time/learning-time";
+import { limitOf, timeLog, useTimeLeft } from "./time/learning-time";
 import { inWords, MINUTE, timeToday } from "../core/time/learning-time";
 
 interface HomeProps {
@@ -38,6 +38,7 @@ export function Home({ profile, onStart, onChoose, onDress, onGrownUps }: HomePr
           <div className="time-up">
             <BuddySays line={`You learnt for ${inWords(timeToday(timeLog(), services.clock.now()))} today, ${name}. See you tomorrow!`} mood="wave" size={200} />
           </div>
+          <p className="time-why">Grown-ups: the limit is {inWords(limitOf(profile) * MINUTE)} a day. You can change it, or allow more time today.</p>
         </>
       ) : (
         <>
