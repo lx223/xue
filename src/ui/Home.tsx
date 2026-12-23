@@ -29,16 +29,15 @@ export function Home({ name, onStart, onChoose, onDress, onGrownUps }: HomeProps
         <Button className="btn btn-choice" onClick={onChoose}>
           Choose what to learn
         </Button>
-        {!flat && (
-          <Button className="btn btn-choice btn-dress" aria-label={gifts ? `Dress up Pip, ${gifts} to choose` : undefined} onClick={onDress}>
-            Dress up Pip
-            {gifts > 0 && (
-              <span className="btn-gift" aria-hidden>
-                {gifts}
-              </span>
-            )}
-          </Button>
-        )}
+        {/* Hidden, not removed: the other buttons would move just as a child taps one, and the tap would miss. */}
+        <Button className="btn btn-choice btn-dress" style={flat ? { visibility: "hidden" } : undefined} aria-label={gifts ? `Dress up Pip, ${gifts} to choose` : undefined} onClick={onDress}>
+          Dress up Pip
+          {gifts > 0 && (
+            <span className="btn-gift" aria-hidden>
+              {gifts}
+            </span>
+          )}
+        </Button>
       </div>
       <HoldButton label="Grown-ups" onDone={onGrownUps} />
     </div>

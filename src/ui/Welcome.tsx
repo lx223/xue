@@ -33,10 +33,11 @@ export function Welcome({ onDone }: { onDone: () => void }) {
             <Bubble line={said || HELLO} onSay={said ? say : () => setSaid(HELLO)} />
           </div>
         </div>
-        <div className="wl-choices">
-          {stage !== null && (
+        {/* Nothing to tap until it is known what fits here, or a button could move away from the finger. */}
+        <div className="wl-choices" style={stage === undefined ? { visibility: "hidden" } : undefined}>
+          {stage && (
             <div className="dr-grid" role="group" aria-label="What Pip is">
-              {stage && <BodyButtons stage={stage} look={look} pip={pip} onPick={pick} />}
+              <BodyButtons stage={stage} look={look} pip={pip} onPick={pick} />
             </div>
           )}
           <div className="wl-colours" role="group" aria-label="Colour">

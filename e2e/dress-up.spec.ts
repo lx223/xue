@@ -139,3 +139,22 @@ test("deleting progress also undresses Pip", async ({ page }) => {
   await page.getByRole("button", { name: "Delete progress" }).click();
   expect(await saved(page)).toEqual({ body: "pip", colour: "teal", worn: {} });
 });
+
+test("nothing moves under a child's finger when the browser turns out not to draw 3D", async ({ page }) => {
+  await page.addInitScript(() => {
+    const get = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, ...args: Parameters<typeof get>) {
+      return args[0].startsWith("webgl") ? null : get.apply(this, args);
+    } as typeof get;
+  });
+  let arrive = () => {};
+  const held = new Promise<void>((r) => (arrive = r));
+  await page.route(/\/stage-[^/]+\.js$/, (route) => held.then(() => route.continue()));
+  await openAs(page, SAM);
+  const choose = page.getByRole("button", { name: "Choose what to learn" });
+  await expect(dressUp(page)).toBeVisible();
+  const before = await choose.boundingBox();
+  arrive();
+  await expect(dressUp(page)).toHaveCount(0);
+  expect(await choose.boundingBox()).toEqual(before);
+});
