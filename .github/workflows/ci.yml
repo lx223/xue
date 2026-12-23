@@ -40,6 +40,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
+      # Pip's natural voices, about 66 MB from Hugging Face. Kept between runs, so a deploy rarely depends on that site.
+      - uses: actions/cache@v6
+        with:
+          path: public/voice
+          key: voice-${{ hashFiles('scripts/fetch-voice.mjs') }}
+      - run: npm run voice:fetch
       - run: npm run build
         env:
           VITE_POSTHOG_KEY: ${{ vars.VITE_POSTHOG_KEY }} # without it, the app has no analytics at all

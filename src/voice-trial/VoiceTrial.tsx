@@ -3,7 +3,7 @@ import type { PhononTTS } from "phonon-tts";
 import { useState } from "react";
 import { Buddy } from "../ui/Buddy";
 import { speak, stopSpeaking } from "../ui/speech";
-import { say, stopPlaying, summarise, type Timing, unlockAudio } from "./player";
+import { say, stopPlaying, summarise, type Timing, unlockAudio } from "../ui/voice/player";
 import { fetchBritishVoices, trialLines, type TrialVoice } from "./voices";
 
 type Device = "cpu" | "webgpu";

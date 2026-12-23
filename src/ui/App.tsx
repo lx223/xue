@@ -7,6 +7,8 @@ import type { SessionSummary } from "../core/session/session";
 import { Buddy } from "./Buddy";
 import { Home } from "./Home";
 import { Setup } from "./Setup";
+import { chooseVoice } from "./speech";
+import { DEFAULT_VOICE } from "./voice/voices";
 import { lessonsKey, loadProfile, loadServices, type Profile, saveProfile, scopeFor, services } from "./services";
 
 // Downloaded after the home screen is showing, so a phone gets something to look at first.
@@ -79,6 +81,12 @@ function Screens() {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lessons]);
+
+  // Pip's voice is a big download, so it waits until the lessons are in.
+  const voice = profile && loaded ? (profile.voice ?? DEFAULT_VOICE) : null;
+  useEffect(() => {
+    if (voice) chooseVoice(voice);
+  }, [voice]);
 
   const updateProfile = (p: Profile) => {
     saveProfile(p);
