@@ -41,11 +41,27 @@ const STRETCH = 2048; // samples, about 45 ms: enough for the lowest note in the
 /** From striking a key to hearing it, roughly: the stretch has to fill with the new sound, twice. */
 export const MIC_DELAY_S = 0.06;
 
-/** Calls `onNote` for each note the microphone hears. Deaf while Pip is talking, whose voice has a pitch too. */
-export async function listen(onNote: (m: Midi) => void): Promise<Ear> {
+/** What this website may do with the microphone, where the browser says. It never makes the browser ask. */
+export async function micPermission(): Promise<PermissionStatus | undefined> {
+  try {
+    return await navigator.permissions.query({ name: "microphone" });
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * Turns the microphone on, and calls `onNote` for each note it hears. Deaf while Pip is talking, whose voice has a pitch too.
+ * `onLost`: it was unplugged, or someone took the permission back.
+ */
+export async function listen(onNote: (m: Midi) => void, onLost: () => void): Promise<Ear> {
   setAudioUse("play-and-record");
   // The browser's clean-up is made for voices, and takes a held piano note for background noise.
-  const mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+  const mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }).catch((e: unknown) => {
+    setAudioUse("playback");
+    throw e;
+  });
+  for (const t of mic.getTracks()) t.onended = onLost; // not called by our own stop()
   const ctx = new AudioContext();
   void ctx.resume().catch(() => undefined);
   const analyser = ctx.createAnalyser();

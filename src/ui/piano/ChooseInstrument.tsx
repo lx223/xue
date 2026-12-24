@@ -23,7 +23,7 @@ export function ChooseInstrument({ onChoose, onExit }: { onChoose: (c: Choice) =
             <Option
               icon="🎤"
               title="Let Pip listen"
-              text="For any piano. Pip uses the microphone. The sound is checked on this device, and never recorded or sent."
+              text="For any piano. Pip asks for the microphone when you start to play. The sound is never recorded or sent."
               onPick={() => onChoose({ heard: "mic" })}
             />
           )}
@@ -32,7 +32,7 @@ export function ChooseInstrument({ onChoose, onExit }: { onChoose: (c: Choice) =
       ) : (
         <div className="pn-choices">
           <Option icon="📱" title="Keys on the screen" text="No piano needed. Tap the keys here." onPick={() => onChoose({ heard: "screen" })} />
-          <Option icon="🎹" title="My own piano or keyboard" text="The screen shows only the music." onPick={() => setOwn(true)} />
+          <Option icon="🎹" title="My own piano or keyboard" text="Pip can listen to it. The screen shows only the music." onPick={() => setOwn(true)} />
         </div>
       )}
     </div>

@@ -17,6 +17,7 @@ import { Stars } from "./Stars";
 import { keyRange, useRoom } from "./size";
 import { perform, type Performance, pressKey } from "./sound";
 import { type NoteState, Stave } from "./Stave";
+import { WhenListening } from "./WhenListening";
 
 const WAY_TEXT: Record<Way, { icon: string; title: string; text: string }> = {
   help: { icon: "🤝", title: "Play with help", text: "Pip shows you each note, and waits." },
@@ -103,14 +104,17 @@ export function SongScreen({ song, instrument, profile, onTimeUp, onExit }: Song
 
       {phase.kind === "listen" && <Listen song={song} bpm={bpm} instrument={instrument} onEnd={ready} />}
 
-      {phase.kind === "play" &&
-        (phase.way === "time" ? (
-          <PlayInTime key={phase.go} song={song} bpm={bpm} instrument={instrument} onEnd={(right) => finish("time", right)} />
-        ) : instrument.heard === "child" ? (
-          <PlayUnheard key={phase.go} song={song} way={phase.way} onEnd={() => finish(phase.way, total)} />
-        ) : (
-          <PlayAndWait key={phase.go} song={song} way={phase.way} instrument={instrument} onEnd={(right) => finish(phase.way, right)} />
-        ))}
+      {phase.kind === "play" && (
+        <WhenListening key={phase.go} instrument={instrument}>
+          {phase.way === "time" ? (
+            <PlayInTime song={song} bpm={bpm} instrument={instrument} onEnd={(right) => finish("time", right)} />
+          ) : instrument.heard === "child" ? (
+            <PlayUnheard song={song} way={phase.way} onEnd={() => finish(phase.way, total)} />
+          ) : (
+            <PlayAndWait song={song} way={phase.way} instrument={instrument} onEnd={(right) => finish(phase.way, right)} />
+          )}
+        </WhenListening>
+      )}
 
       {phase.kind === "done" && (
         <Done song={song} result={phase.result} heard={instrument.heard !== "child"} stars={starsFor(progress, song.id)} next={suggested} onPlay={play} onExit={onExit} />
