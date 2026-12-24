@@ -107,12 +107,13 @@ async function fakeMicrophone(page: Page, answer: "yes" | "no") {
     const w = window as unknown as MicWindow;
     w.asked = 0;
     w.answer = first;
-    navigator.mediaDevices.getUserMedia = () => {
+    // On the prototypes, because Safari can throw navigator.mediaDevices away and make another, without the changes.
+    MediaDevices.prototype.getUserMedia = () => {
       w.asked++;
       if (w.answer === "no") return Promise.reject(new DOMException("Permission denied", "NotAllowedError"));
       return Promise.resolve(new AudioContext().createMediaStreamDestination().stream);
     };
-    navigator.permissions.query = () => Promise.resolve({ state: w.answer === "no" ? "denied" : "granted", onchange: null } as PermissionStatus);
+    Permissions.prototype.query = () => Promise.resolve({ state: w.answer === "no" ? "denied" : "granted", onchange: null } as PermissionStatus);
   }, answer);
 }
 const timesAsked = (page: Page) => page.evaluate(() => (window as unknown as MicWindow).asked);
