@@ -99,21 +99,80 @@ test("with their own keyboard plugged in, there are no keys on the screen", asyn
   await expect(page.locator(".bubble")).toContainText("You read 10 of 11 notes first time!");
 });
 
-test("without a cable or a microphone, the child says when they have played", async ({ page }) => {
-  await page.addInitScript(() => {
-    navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException("Permission denied", "NotAllowedError"));
-  });
+type MicWindow = Window & { asked: number; answer: "yes" | "no" };
+
+/** Stands in for the browser's question about the microphone, answered with `answer`. */
+async function fakeMicrophone(page: Page, answer: "yes" | "no") {
+  await page.addInitScript((first) => {
+    const w = window as unknown as MicWindow;
+    w.asked = 0;
+    w.answer = first;
+    navigator.mediaDevices.getUserMedia = () => {
+      w.asked++;
+      if (w.answer === "no") return Promise.reject(new DOMException("Permission denied", "NotAllowedError"));
+      return Promise.resolve(new AudioContext().createMediaStreamDestination().stream);
+    };
+    navigator.permissions.query = () => Promise.resolve({ state: w.answer === "no" ? "denied" : "granted", onchange: null } as PermissionStatus);
+  }, answer);
+}
+const timesAsked = (page: Page) => page.evaluate(() => (window as unknown as MicWindow).asked);
+
+test("Pip asks for the microphone only when the child is about to play, and again after a no", async ({ page }) => {
+  await fakeMicrophone(page, "no");
+  await openAs(page, SAM);
+  await openPiano(page);
+  // someone who began with the keys on the screen can still find it
+  await page.getByRole("button", { name: /^📱 Keys on the screen/ }).click();
+  await page.getByRole("button", { name: /let Pip listen/i }).click();
+  await expect(page.getByText("Pip listens when I play.")).toBeVisible();
+  await page.getByRole("button", { name: /^Hello, Middle C/ }).click();
+  await expect(page.getByRole("button", { name: /Play with help/ })).toBeVisible();
+  expect(await timesAsked(page)).toBe(0);
+
+  await page.getByRole("button", { name: /Play with help/ }).click();
+  await expect(page.locator(".bubble")).toContainText("I'm not allowed to hear your piano yet.");
+  await expect(page.getByRole("region", { name: "How to allow the microphone" })).toBeVisible();
+  await expectFits(page, "microphone help");
+  expect(await timesAsked(page)).toBe(1);
+
+  await page.evaluate(() => ((window as unknown as MicWindow).answer = "yes"));
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect(page.getByText("middle C: right thumb")).toBeVisible();
+  expect(await timesAsked(page)).toBe(2);
+});
+
+test("a lesson asks for the microphone at its first key to play", async ({ page }) => {
+  await fakeMicrophone(page, "yes");
   await openAs(page, SAM);
   await openPiano(page);
   await page.getByRole("button", { name: /My own piano or keyboard/ }).click();
   await page.getByRole("button", { name: /Let Pip listen/ }).click();
-  await expect(page.getByText("Pip isn't allowed to hear it")).toBeVisible();
+  await page.getByRole("button", { name: "Lesson 1" }).click();
+  for (const step of stepsFor(LESSONS[0], makeRng(1))) {
+    await expect(page.locator(".bubble")).toContainText(step.line);
+    if (step.kind === "press" || step.kind === "find") break;
+    expect(await timesAsked(page)).toBe(0);
+    if (step.kind === "beats") await page.getByRole("group", { name: "beats" }).getByRole("button", { name: String(step.answer) }).click();
+    await next(page);
+  }
+  await expect(page.getByText("Play it on your piano.")).toBeVisible();
+  expect(await timesAsked(page)).toBe(1);
+});
 
+test("without a cable or a microphone, the child says when they have played", async ({ page }) => {
+  await fakeMicrophone(page, "no");
+  await openAs(page, SAM);
+  await openPiano(page);
+  await page.getByRole("button", { name: /My own piano or keyboard/ }).click();
+  await page.getByRole("button", { name: /Let Pip listen/ }).click();
   await page.getByRole("button", { name: /^Hot Cross Buns/ }).click();
   await page.getByRole("button", { name: /Play with help/ }).click();
+  await page.getByRole("button", { name: "Play without it" }).click();
+
   await expect(page.getByRole("group", { name: "piano keys" })).toHaveCount(0);
   const line = page.getByRole("button", { name: "Next line" });
   const done = page.getByRole("button", { name: "I played it all" });
+  await expect(line.or(done)).toBeVisible();
   while (!(await done.isVisible())) await line.click();
   await done.click();
   await expect(page.locator(".bubble")).toContainText("Here's your star.");

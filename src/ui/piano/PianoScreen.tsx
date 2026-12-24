@@ -10,6 +10,7 @@ import { type Profile, services } from "../services";
 import { stopSpeaking } from "../speech";
 import { isTimeUp } from "../time/learning-time";
 import { ChooseInstrument } from "./ChooseInstrument";
+import { canListen } from "./ears";
 import { type Instrument, useInstrument } from "./instrument";
 import { LessonRunner } from "./LessonRunner";
 import { SongScreen } from "./SongScreen";
@@ -28,7 +29,11 @@ interface PianoProps {
 export function PianoScreen({ profile, onTimeUp, onExit }: PianoProps) {
   const instrument = useInstrument();
   const [place, setPlace] = useState<Place>({ kind: "home" });
-  const go = (to: Place) => (isTimeUp(profile) ? onTimeUp() : setPlace(to));
+  const go = (to: Place) => {
+    if (isTimeUp(profile)) return onTimeUp();
+    if (to.kind === "home" || to.kind === "choose") instrument.rest();
+    setPlace(to);
+  };
   const home = () => go({ kind: "home" });
   useEffect(() => {
     setAudioUse("playback");
@@ -126,19 +131,22 @@ function PlayingOn({ instrument, onChange }: { instrument: Instrument; onChange:
           ? "🔌 My keyboard is plugged in."
           : "🔌 Plug your keyboard in and switch it on."
         : heard === "mic"
-          ? state === "ready"
-            ? "🎤 Pip is listening to my piano."
-            : "🎤 Pip is asking to use the microphone…"
+          ? "🎤 My own piano. Pip listens when I play."
           : "🎹 My own piano";
   return (
     <div className="pn-playing-on">
       <p role="status">
         {status}
-        {(heard === "midi" || heard === "mic") && state === "ready" && <b> {last === undefined ? "Play a note to try it." : `I heard ${keyName(last)}!`}</b>}
+        {heard === "midi" && state === "ready" && <b> {last === undefined ? "Play a note to try it." : `I heard ${keyName(last)}!`}</b>}
       </p>
       {heard === "midi" && (
         <Button className="btn btn-soft" aria-pressed={!!soundHere} onClick={() => choose({ heard: "midi", soundHere: !soundHere })}>
           {soundHere ? "🔊 Sound from this device" : "🔈 Sound from my keyboard"}
+        </Button>
+      )}
+      {(heard === "screen" || heard === "child") && canListen() && (
+        <Button className="btn btn-soft" onClick={() => choose({ heard: "mic" })}>
+          🎤 {own ? "Let Pip listen" : "Play a real piano, and let Pip listen"}
         </Button>
       )}
       <Button className="btn btn-soft" onClick={onChange}>

@@ -1,6 +1,6 @@
 // One piano lesson: something new to look at and hear, keys to find, then on to its first song.
 import { Button } from "@ui-sdk/react/button";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { type Lesson, type LessonStep, stepsFor } from "../../core/piano/course";
 import { keyName, letterOf, type Midi, whereIs } from "../../core/piano/notes";
 import { parseScore } from "../../core/piano/score";
@@ -17,6 +17,7 @@ import { Keyboard } from "./Keyboard";
 import { keyRange, useRoom } from "./size";
 import { perform, type Performance, pressKey } from "./sound";
 import { Stave } from "./Stave";
+import { WhenListening } from "./WhenListening";
 
 interface LessonRunnerProps {
   lesson: Lesson;
@@ -43,7 +44,9 @@ export function LessonRunner({ lesson, profile, instrument, onExit, onSong }: Le
       </Button>
       <StepDots value={at} max={steps.length} label="Lesson progress" />
       {at < steps.length ? (
-        <Step key={at} step={steps[at]} lesson={lesson} instrument={instrument} onNext={next} />
+        <Listening key={at} step={steps[at]} instrument={instrument}>
+          <Step step={steps[at]} lesson={lesson} instrument={instrument} onNext={next} />
+        </Listening>
       ) : (
         <div className="screen-center celebrate">
           <BuddySays line={`Well done, ${profile.name}! You're ready to play ${song.title}.`} mood="wow" size={170} />
@@ -54,6 +57,11 @@ export function LessonRunner({ lesson, profile, instrument, onExit, onSong }: Le
       )}
     </div>
   );
+}
+
+/** Only finding a key needs Pip to hear the piano. */
+function Listening({ step, instrument, children }: { step: LessonStep; instrument: Instrument; children: ReactNode }) {
+  return step.kind === "press" || step.kind === "find" ? <WhenListening instrument={instrument}>{children}</WhenListening> : children;
 }
 
 interface StepProps {
