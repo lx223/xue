@@ -4,6 +4,7 @@ import { type BodyId, colourOf, type DecorationId, type Look, SLOTS } from "../c
 import type { Mood } from "../core/stages/types";
 import { buildSpecies, type Species } from "./bodies";
 import { buildDecoration } from "./decorations";
+import { FIT } from "./outfits";
 import { ball, BODY, clay, front, group, mesh, onFront, tube, type Vec } from "./parts";
 
 export interface Pose {
@@ -65,13 +66,14 @@ export function buildPip(): Pip {
 
   const arms = [-1, 1].map((s) => {
     const upper = mesh(new CapsuleGeometry(0.12, 0.26, 8, 20), skin, [0, -0.18, 0]);
-    upper.name = "arm";
-    const arm = group(upper, ball(0.14, paws, [0, -0.35, 0]));
+    const paw = ball(0.14, paws, [0, -0.35, 0]);
+    const arm = group(upper, paw);
     arm.position.set(s * 0.88, -0.36, 0.16);
     body.add(arm);
-    return arm;
+    return { arm, upper, paw };
   });
-  for (const s of [-1, 1]) root.add(ball([0.27, 0.15, 0.34], paws, [s * 0.4, -0.93, 0.2]));
+  const feet = group(...[-1, 1].map((s) => ball([0.27, 0.15, 0.34], paws, [s * 0.4, -0.93, 0.2])));
+  root.add(feet);
 
   const sparkles = group(...[[-1.25, 1.05, 0.13], [1.3, 0.75, 0.1], [1.12, 1.25, 0.08]].map(([x, y, r]) => ball([r * 0.4, r, r * 0.4], clay("#ffc83d", { emissive: "#ff9d00", emissiveIntensity: 0.5 }), [x, y, 0.2])));
   sparkles.add(...sparkles.children.map((c) => {
@@ -85,8 +87,11 @@ export function buildPip(): Pip {
   let species: Species;
   const wardrobe = new Map<DecorationId, Object3D>();
   const wearing = group(); // with what the body adds: ears, tail and so on
+  const shoes = group(); // stay on the ground while the body breathes
   body.add(wearing);
+  root.add(shoes);
   let holding = false;
+  let armsOut = false;
 
   return {
     root,
@@ -96,20 +101,34 @@ export function buildPip(): Pip {
       pale.color.set(c.light);
       paws.color.set(c.dark);
       wearing.clear();
+      shoes.clear();
       species = bodies.get(look.body) ?? buildSpecies(look.body, { skin, pale, dark: paws });
       bodies.set(look.body, species);
-      for (const part of [...(species.ears ?? []), ...(species.parts ?? [])]) wearing.add(part);
-      for (const slot of SLOTS) if (!look.worn[slot]) for (const part of species.under?.[slot] ?? []) wearing.add(part);
-      for (const part of species.tall ?? []) part.scale.y = look.worn.hat === "space-helmet" ? 0.55 : 1;
-      if (species.horn) species.horn.visible = look.worn.hat !== "unicorn-horn";
-      tummy.visible = !species.plainTummy;
-      for (const arm of arms) (arm.getObjectByName("arm") as Mesh).material = species.darkArms ? paws : skin;
+      for (const ear of species.ears ?? []) wearing.add(ear);
+      const worn = SLOTS.flatMap((slot) => look.worn[slot] ?? []);
+      const fits = worn.map((id) => FIT[id] ?? {});
+      const hood = fits.some((f) => f.hood);
+      const hidden = new Set<Object3D>(hood ? species.hair : []);
       for (const slot of SLOTS) {
         const id = look.worn[slot];
-        if (!id) continue;
+        if (id && !FIT[id]?.beside) for (const part of species.under?.[slot] ?? []) hidden.add(part);
+      }
+      for (const part of [...(species.parts ?? []), ...Object.values(species.under ?? {}).flat()]) if (!hidden.has(part)) wearing.add(part);
+      for (const part of species.tall ?? []) part.scale.y = look.worn.hat === "space-helmet" ? 0.55 : 1;
+      if (species.horn) species.horn.visible = look.worn.hat !== "unicorn-horn";
+      tummy.visible = !species.plainTummy && !look.worn.suit;
+      feet.visible = !look.worn.feet;
+      const sleeves = fits.find((f) => f.sleeves)?.sleeves;
+      for (const { upper, paw } of arms) {
+        upper.material = sleeves ?? (species.darkArms ? paws : skin);
+        upper.scale.set(sleeves ? 1.15 : 1, 1, sleeves ? 1.15 : 1);
+        paw.material = fits.find((f) => f.gloves)?.gloves ?? paws;
+      }
+      armsOut = fits.some((f) => f.armsOut);
+      for (const id of worn) {
         let d = wardrobe.get(id);
         if (!d) wardrobe.set(id, (d = buildDecoration(id)));
-        wearing.add(d);
+        (id === look.worn.feet ? shoes : wearing).add(d);
       }
       holding = !!look.worn.hand;
     },
@@ -140,12 +159,12 @@ export function buildPip(): Pip {
 
       for (const tooth of species.teeth ?? []) tooth.visible = mouths.smile.visible;
 
-      const [held, free] = arms;
-      held.rotation.set(-0.35, 0, holding ? -1.15 : -0.45 - (mood === "wow" ? 1.7 : 0));
+      const [held, free] = arms.map((a) => a.arm);
+      held.rotation.set(-0.35, 0, holding ? -1.15 : armsOut ? -1.05 : -0.45 - (mood === "wow" ? 1.7 : 0));
       const raised = mood === "wave" || mood === "wow";
       free.position.y = raised ? -0.12 : -0.36;
       held.position.y = mood === "wow" && !holding ? -0.12 : -0.36;
-      free.rotation.set(-0.35, 0, mood === "wave" ? 2.3 + sin(t * 7) * 0.3 : mood === "wow" ? 2.15 : 0.45);
+      free.rotation.set(-0.35, 0, mood === "wave" ? 2.3 + sin(t * 7) * 0.3 : mood === "wow" ? 2.15 : armsOut ? 1.05 : 0.45);
 
       sparkles.visible = mood === "wow";
       sparkles.scale.setScalar(1 + sin(t * 5) * 0.06);

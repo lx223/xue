@@ -1,10 +1,11 @@
 // Draws Pip into any number of canvases with one WebGL context: phones allow only a few, and each Pip on screen
 // would otherwise need its own. Each picture is drawn off screen, then copied to the canvas that wants it.
 import { Box3, DirectionalLight, HemisphereLight, PCFShadowMap, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from "three";
-import { type BodyId, type ColourId, type DecorationId, findDecoration, type Look, PLAIN } from "../core/pip/decorations";
+import { type BodyId, type ColourId, type DecorationId, findDecoration, type Look, type Outfit, PLAIN, wearing } from "../core/pip/decorations";
 import type { Mood } from "../core/stages/types";
 import { buildPip, type Pip, type Pose } from "./body";
 import { buildDecoration } from "./decorations";
+import { FIT } from "./outfits";
 
 /** The part of the scene a view shows, in Pip's units (see parts.ts). Matched by .buddy-3d in src/ui/styles.css. */
 const VIEW = { size: 3.42, centreY: 0.36 };
@@ -141,10 +142,16 @@ export class Stage {
     return this.once(`${body} ${colour}`, (canvas) => this.drawOnce({ ...PLAIN, body, colour }, -0.25, 0.32, canvas));
   }
 
-  /** A picture of one decoration for its button. Things for Pip's back are shown on Pip: alone, they are hard to make out. */
+  /** A picture of this Pip in a whole outfit. */
+  outfitPicture(outfit: Outfit, body: BodyId, colour: ColourId): HTMLCanvasElement {
+    return this.once(`${outfit.id} ${body} ${colour}`, (canvas) => this.drawOnce({ body, colour, worn: wearing(outfit) }, -0.25, 0.32, canvas));
+  }
+
+  /** A picture of one decoration for its button. Clothes and things for Pip's back are shown on Pip: alone, they are hard to make out. */
   picture(id: DecorationId): HTMLCanvasElement {
     return this.once(id, (canvas) => {
-      if (findDecoration(id)?.slot === "back") return this.drawOnce({ ...PLAIN, worn: { back: id } }, ANGLE[id] ?? 0, 0.18, canvas);
+      const slot = findDecoration(id)!.slot;
+      if (slot === "suit" || (slot === "back" && !FIT[id]?.beside)) return this.drawOnce({ ...PLAIN, worn: { [slot]: id } }, ANGLE[id] ?? -0.25, 0.18, canvas);
       const scene = new Scene();
       lights(scene, false);
       const item = buildDecoration(id);
@@ -257,7 +264,7 @@ function rendererName(gl: WebGL2RenderingContext): string {
 }
 
 /** How far to turn each decoration for its picture. */
-const ANGLE: Partial<Record<DecorationId, number>> = { cape: Math.PI - 0.6, "dino-spikes": Math.PI / 2 + 0.55, "rocket-pack": 0.45, "round-glasses": -0.25, "star-glasses": -0.25, "hero-mask": -0.2, "butterfly-wings": 0.2, "space-helmet": -0.2, "pirate-hat": -0.2, "bow-tie": 0 };
+const ANGLE: Partial<Record<DecorationId, number>> = { cape: Math.PI - 0.6, "dino-spikes": Math.PI / 2 + 0.55, "rocket-pack": 0.45, "royal-cape": Math.PI - 0.6, tiara: -0.15, "dino-hood": -0.3, "round-glasses": -0.25, "star-glasses": -0.25, "hero-mask": -0.2, "butterfly-wings": 0.2, "space-helmet": -0.2, "pirate-hat": -0.2, "bow-tie": 0 };
 
 /** A camera that sees `size` units, from slightly above. */
 function camera(size = VIEW.size, look = new Vector3(0, VIEW.centreY, 0)) {

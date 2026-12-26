@@ -105,11 +105,12 @@ The first page a new family sees is **Choose your Pip** (`src/ui/Welcome.tsx`): 
 Children collect decorations by learning, and dress Pip in them. Pip wears them on every screen, lessons included.
 
 - **Earning** (`src/core/pip/wardrobe.ts`): a new child has one choice. Each lesson learnt gives one more, and so does every fifth times tables fact learnt.
+- **Outfits** (`OUTFITS` in `src/core/pip/decorations.ts`): some decorations make a set, such as an astronaut's helmet, suit, boots, rocket pack and flag. The pieces are earned one at a time like the rest, and can be mixed. A child can try a whole outfit on at any time, and Pip puts it all on when the last piece is kept. Every child is offered every outfit.
 - **The child chooses** which decoration to keep, and can try on any of them first. Nothing is random, nothing runs out, and forgetting a lesson or staying away takes nothing back. Keep it that way.
 - It is separate from the grown-up's reward, which counts lessons the child knows now.
 - What was chosen is in the event log (`decoration_chosen`). What Pip has on now is in `tutor.pip.v1`.
 
-To add a decoration, add it to `DECORATIONS` in `src/core/pip/decorations.ts` and its shape to `src/pip3d/decorations.ts`. To add a body, add it to `BODIES` there and its shape to `src/pip3d/bodies.ts`. `tests/wardrobe.test.ts` checks that both fit in the picture. Never rename an id: it is in children's saved history.
+To add a decoration, add it to `DECORATIONS` in `src/core/pip/decorations.ts` and its shape to `src/pip3d/decorations.ts`, or to `src/pip3d/outfits.ts` for a piece of an outfit. If it changes the body under it (sleeves, a hood), say so in `FIT` there. To add a body, add it to `BODIES` there and its shape to `src/pip3d/bodies.ts`. `tests/wardrobe.test.ts` checks that both fit in the picture. Never rename an id: it is in children's saved history.
 
 ## Journeys
 

@@ -2,7 +2,7 @@
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Box3, type Object3D } from "three";
-import { BODIES, COLOURS, DECORATIONS, findDecoration, type Look, PLAIN, SLOTS } from "../src/core/pip/decorations";
+import { BODIES, COLOURS, DECORATIONS, findDecoration, type Look, OUTFITS, PLAIN, SLOTS, wearing } from "../src/core/pip/decorations";
 import { FACTS_PER_CHOICE, onlyOwned, toggle, wardrobe } from "../src/core/pip/wardrobe";
 import type { TutorEvent, TutorEventBody } from "../src/core/events/types";
 import { ALL_FACTS } from "../src/core/tables/facts";
@@ -93,6 +93,16 @@ describe("the catalogue", () => {
     for (const slot of SLOTS) expect(DECORATIONS.filter((d) => d.slot === slot).length, slot).toBeGreaterThanOrEqual(4);
     expect(new Set(COLOURS.map((c) => c.id)).size).toBe(COLOURS.length);
     expect(new Set(BODIES.map((b) => b.id)).size).toBe(BODIES.length);
+  });
+
+  it("has outfits whose pieces can all be worn together, with clothes and shoes", () => {
+    for (const o of OUTFITS) {
+      const worn = wearing(o);
+      expect(Object.values(worn), o.id).toEqual(o.pieces);
+      for (const slot of ["hat", "suit", "feet", "hand"] as const) expect(worn[slot], `${o.id}: ${slot}`).toBeDefined();
+    }
+    const pieces = OUTFITS.flatMap((o) => o.pieces);
+    expect(new Set(pieces).size, "a piece belongs to one outfit").toBe(pieces.length);
   });
 
   const fits = (shape: Object3D) => {

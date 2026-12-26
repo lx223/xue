@@ -24,6 +24,8 @@ export interface Species {
   tall?: Object3D[];
   /** Two horns would be odd, so this one goes when Pip wears the other. */
   horn?: Object3D;
+  /** Tucked away inside a hood. */
+  hair?: Object3D[];
   /** Seen only when Pip smiles. */
   teeth?: Object3D[];
   /** Arms in the dark colour. */
@@ -83,14 +85,16 @@ const BUILD: Record<BodyId, (s: Skin) => Species> = {
       return ball([0.15, 0.22, 0.15], clay(RAINBOW[i % RAINBOW.length]), [x, y, z], [-a - 0.5, 0, turn]);
     };
     const mane = (places: number[]) => places.flatMap((a) => [lock(a, Math.round(a * 3), -0.07, 0.3), lock(a + 0.17, Math.round(a * 3) + 2, 0.08, -0.3)]);
+    const neckHair = mane([0.95, 1.3]);
     const strands = RAINBOW.map((c, i) => {
       const out = i * 0.09;
       return tail([[0.2, -0.42, -0.72], [0.75, -0.3 + out * 0.6, -0.75], [1.2 + out * 0.2, -0.45 + out, -0.55], [1.32 + out * 0.4, -0.86 + out * 1.2, -0.35]], 0.12, 0.05, clay(c));
     });
     return {
       ears: both(() => at(group(ball([0.15, 0.32, 0.1], skin, [0, 0.22, 0]), ball([0.075, 0.19, 0.05], pale, [0, 0.21, 0.07])), [0.52, 0.74, 0.05])),
-      parts: [...nostrils("#9f5f80"), horn, ...mane([0.95, 1.3])],
+      parts: [...nostrils("#9f5f80"), horn, ...neckHair],
       horn,
+      hair: [horn, ...neckHair],
       under: {
         hat: [lock(-0.3, 0, -0.17, 0.7), lock(-0.28, 4, 0.18, -0.7), ...[0, 0.3, 0.6].map((a, i) => lock(a, i, (i % 2 ? 1 : -1) * 0.06, i % 2 ? -0.3 : 0.3))],
         back: [...mane([1.65, 2]), ...strands],
@@ -122,8 +126,9 @@ const BUILD: Record<BodyId, (s: Skin) => Species> = {
     });
     return {
       ears: both((s) => group(tail([[0, -0.05, 0], [0, 0.16, 0], [s * 0.06, 0.34, -0.03], [s * 0.02, 0.5, -0.08]], 0.13, 0.03, bone))).map((e) => at(e, [0.5, 0.74, 0.08])),
-      parts: [...nostrils(INK), ...ridges],
+      parts: nostrils(INK),
       under: {
+        suit: ridges,
         hat: [spike(-0.25, 0.2), spike(0.15, 0.25), spike(0.58, 0.28)],
         back: [spike(1.02, 0.28), spike(1.44, 0.24), ...wings, tail([[0.25, -0.62, -0.55], [0.75, -0.82, -0.62], [1.15, -0.8, -0.45], [1.36, -0.5, -0.3], [1.36, -0.25, -0.25]], 0.25, 0.06, skin), at(slab(spade, 0.05, dark, 0.03), [1.36, -0.16, -0.25])],
       },
@@ -149,10 +154,12 @@ const BUILD: Record<BodyId, (s: Skin) => Species> = {
       const a = -0.42 + (i / (n - 1)) * (PI + 0.84); // from one cheek, over the head, to the other
       return { x: cos(a), tuft: ball([0.24, 0.3, 0.2], dark, [cos(a) * 0.98, 0.1 + sin(a) * 0.86, 0.02 - (i % 2) * 0.14], [0, 0, a - PI / 2]) };
     });
+    const cheeks = mane.filter((m) => Math.abs(m.x) > 0.6).map((m) => m.tuft);
     const tuft = ball([0.17, 0.24, 0.17], dark, [1.38, -0.02, -0.3], [0, 0, -0.3]);
     return {
       ears: both(() => at(group(ball([0.2, 0.2, 0.12], skin, [0, 0.12, 0]), ball([0.11, 0.11, 0.05], pale, [0, 0.12, 0.09])), [0.6, 0.76, 0.24])),
-      parts: [nose("#6b3a2a", 1.25), ...both((s) => group(...[[0.26, 0.12], [0.34, 0.06], [0.24, 0.05]].map(([x, y]) => onFront(ball([0.016, 0.016, 0.01], clay(INK)), s * x, y)))), ...mane.filter((m) => Math.abs(m.x) > 0.6).map((m) => m.tuft)],
+      parts: [nose("#6b3a2a", 1.25), ...both((s) => group(...[[0.26, 0.12], [0.34, 0.06], [0.24, 0.05]].map(([x, y]) => onFront(ball([0.016, 0.016, 0.01], clay(INK)), s * x, y)))), ...cheeks],
+      hair: cheeks,
       under: {
         hat: mane.filter((m) => Math.abs(m.x) <= 0.6).map((m) => m.tuft),
         back: [tail([[0.3, -0.6, -0.65], [0.85, -0.8, -0.62], [1.25, -0.6, -0.45], [1.36, -0.15, -0.3]], 0.11, 0.09, skin), tuft],
@@ -172,13 +179,15 @@ const BUILD: Record<BodyId, (s: Skin) => Species> = {
     panel.moveTo(-w + r, -h);
     for (const [x, y, from] of [[w - r, -h + r, -PI / 2], [w - r, h - r, 0], [-w + r, h - r, PI / 2], [-w + r, -h + r, PI]]) panel.absarc(x, y, r, from, from + PI / 2, false);
     const chest = group(slab(panel, 0.04, metal, 0.02), ...["#ff5a6e", "#ffd23f", "#3ddc84"].map((c, i) => ball([0.065, 0.065, 0.04], glow(c), [-0.18 + i * 0.18, 0, 0.045])));
+    const chestPart = at(chest, [0, -0.5, 0.875], [0.12, 0, 0]);
     return {
       parts: [
         ...both((s) => group(mesh(new CylinderGeometry(0.2, 0.24, 0.18, 32), metal, [s * 0.99, 0.36, 0], [0, 0, -s * (PI / 2)]), mesh(new CylinderGeometry(0.1, 0.1, 0.1, 24), dark, [s * 1.1, 0.36, 0], [0, 0, PI / 2]))),
         ...both((s) => onFront(ball([0.04, 0.04, 0.02], metal), s * 0.62, 0.62)),
       ],
       under: {
-        neck: [at(chest, [0, -0.5, 0.875], [0.12, 0, 0])],
+        neck: [chestPart],
+        suit: [chestPart],
         hat: [mesh(new CylinderGeometry(0.17, 0.21, 0.1, 32), metal, [0, 0.95, 0]), mesh(new CylinderGeometry(0.028, 0.028, 0.36, 12), metal, [0, 1.16, 0]), ball(0.11, glow("#ff5a6e"), [0, 1.38, 0])],
       },
     };

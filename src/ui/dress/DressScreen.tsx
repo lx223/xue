@@ -3,7 +3,7 @@
 import { Button } from "@ui-sdk/react/button";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
 import { useRef, useState } from "react";
-import { type DecorationId, DECORATIONS, type Look, type Slot } from "../../core/pip/decorations";
+import { type DecorationId, DECORATIONS, findDecoration, type Look, type Outfit, OUTFITS, type Slot, wearing } from "../../core/pip/decorations";
 import { onlyOwned, toggle, type Wardrobe, wardrobe } from "../../core/pip/wardrobe";
 import type { PipView } from "../../pip3d/stage";
 import { Buddy } from "../Buddy";
@@ -12,15 +12,15 @@ import { services } from "../services";
 import { Bubble, useSpoken } from "../SpeechBubble";
 import { BodyButtons, ColourButtons, Picture, Spinner } from "./parts";
 
-type Item = (typeof DECORATIONS)[number];
+type Item = NonNullable<ReturnType<typeof findDecoration>>;
+
+const hasAll = ({ owned }: Wardrobe, o: Outfit) => o.pieces.every((id) => owned.has(id));
 
 /** `picture` stands for the whole shelf on its tab. */
-const SHELVES: { slot: Slot; label: string; picture: DecorationId }[] = [
-  { slot: "hat", label: "Hats", picture: "party-hat" },
-  { slot: "face", label: "Face", picture: "star-glasses" },
-  { slot: "neck", label: "Neck", picture: "bow-tie" },
-  { slot: "back", label: "Back", picture: "butterfly-wings" },
-  { slot: "hand", label: "Hand", picture: "balloon" },
+const SHELVES: { id: string; label: string; slots: Slot[]; picture: DecorationId }[] = [
+  { id: "head", label: "Head", slots: ["hat", "face"], picture: "party-hat" },
+  { id: "clothes", label: "Clothes", slots: ["suit", "neck", "feet"], picture: "bow-tie" },
+  { id: "extras", label: "Extras", slots: ["back", "hand"], picture: "balloon" },
 ];
 
 interface DressProps {
@@ -34,10 +34,14 @@ export function DressScreen({ earned, onExit }: DressProps) {
   const look = useLook();
   const [closet, setCloset] = useState<Wardrobe>(() => wardrobe(services.log.all()));
   const [trying, setTrying] = useState<Item | null>(null); // on Pip, but not the child's yet
+  const [outfit, setOutfit] = useState<Outfit>(() => OUTFITS.find((o) => !hasAll(closet, o)) ?? OUTFITS[0]); // its pieces are on show
+  const [modelling, setModelling] = useState(false); // Pip has all of that outfit on, but it isn't all the child's yet
   const [said, setSaid] = useState<string | null>(null);
   const [happy, setHappy] = useState(false);
+  const [tab, setTab] = useState("outfits"); // only the open shelf is drawn: every picture on it takes time
   const pip = useRef<PipView | null>(null);
 
+  const shown: Look = modelling ? { ...look, worn: wearing(outfit) } : trying ? toggle(look, trying) : look;
   const line = trying ? tryingLine(trying, closet.choices) : (said ?? hello(closet, earned));
   const { talking, say } = useSpoken(line);
 
@@ -45,8 +49,21 @@ export function DressScreen({ earned, onExit }: DressProps) {
     pip.current?.hop();
     if (item.slot === "back") pip.current?.spin(2 * Math.PI); // or the child would hardly see it
   };
+  const tapOutfit = (next: Outfit) => {
+    const on = modelling && next === outfit;
+    setHappy(false);
+    setTrying(null);
+    setOutfit(next);
+    setModelling(!on && !hasAll(closet, next));
+    if (hasAll(closet, next)) setLook({ ...look, worn: wearing(next) });
+    setSaid(on ? null : hasAll(closet, next) ? next.iAm : `${next.iAm} ${closet.choices > 0 ? "Choose a piece to keep." : "Learn new things to collect it all."}`);
+    if (on) return;
+    pip.current?.hop();
+    pip.current?.spin(2 * Math.PI);
+  };
   const tap = (item: Item) => {
     setHappy(false);
+    setModelling(false);
     const on = trying?.id === item.id || look.worn[item.slot] === item.id;
     if (!on) puton(item);
     if (closet.owned.has(item.id)) {
@@ -61,6 +78,7 @@ export function DressScreen({ earned, onExit }: DressProps) {
   const pick = (next: Look, line: string) => {
     setLook(next);
     setTrying(null);
+    setModelling(false);
     setHappy(false);
     setSaid(line);
   };
@@ -68,9 +86,10 @@ export function DressScreen({ earned, onExit }: DressProps) {
     services.log.append({ type: "decoration_chosen", decoration: item.id }, services.clock.now());
     const now = wardrobe(services.log.all());
     setCloset(now);
-    setLook(onlyOwned(toggle(look, item), now.owned));
+    const finished = OUTFITS.find((o) => o.pieces.includes(item.id) && hasAll(now, o));
+    setLook(finished ? { ...look, worn: wearing(finished) } : onlyOwned(toggle(look, item), now.owned));
     setTrying(null);
-    setSaid(`Thank you! I love my ${item.name.toLowerCase()}!`);
+    setSaid(finished ? `That's everything! ${finished.iAm}` : `Thank you! I love my ${item.name.toLowerCase()}!`);
     setHappy(true);
     puton(item);
   };
@@ -87,6 +106,15 @@ export function DressScreen({ earned, onExit }: DressProps) {
         )}
       </div>
     );
+  const tile = (d: Item) => {
+    const owned = closet.owned.has(d.id);
+    return (
+      <Button key={d.id} className="dr-item" data-owned={owned || undefined} aria-pressed={shown.worn[d.slot] === d.id} aria-label={owned ? d.name : `${d.name}, not collected yet`} onClick={() => tap(d)}>
+        <Picture of={stage.picture(d.id)} />
+        <span>{d.name}</span>
+      </Button>
+    );
+  };
   return (
     <div className="dr-page">
       <Button className="btn-exit" aria-label="back" onClick={onExit}>
@@ -96,7 +124,7 @@ export function DressScreen({ earned, onExit }: DressProps) {
       <div className="dr-columns">
         <div className="dr-pip">
           <Spinner pip={pip} colour={look.colour}>
-            <Buddy mood={happy ? "wow" : "happy"} talking={talking} size={260} look={trying ? toggle(look, trying) : look} viewRef={pip} />
+            <Buddy mood={happy ? "wow" : "happy"} talking={talking} size={260} look={shown} viewRef={pip} />
           </Spinner>
           <div className="dr-says">
             <Bubble line={line} onSay={say} />
@@ -113,10 +141,14 @@ export function DressScreen({ earned, onExit }: DressProps) {
           </div>
         </div>
 
-        <Tabs defaultValue="hat" className="dr-shelves">
+        <Tabs value={tab} onValueChange={(v) => setTab(String(v))} className="dr-shelves">
           <TabsList aria-label="What to change" className="dr-tabs">
+            <TabsTab value="outfits" className="dr-tab">
+              <Picture of={stage.outfitPicture(OUTFITS[0], look.body, look.colour)} />
+              Outfits
+            </TabsTab>
             {SHELVES.map((s) => (
-              <TabsTab key={s.slot} value={s.slot} className="dr-tab">
+              <TabsTab key={s.id} value={s.id} className="dr-tab">
                 <Picture of={stage.picture(s.picture)} />
                 {s.label}
               </TabsTab>
@@ -130,22 +162,30 @@ export function DressScreen({ earned, onExit }: DressProps) {
               Colour
             </TabsTab>
           </TabsList>
-          {SHELVES.map((s) => (
-            <TabsPanel key={s.slot} value={s.slot} className="dr-grid">
-              {DECORATIONS.filter((d) => d.slot === s.slot).map((d) => {
-                const owned = closet.owned.has(d.id);
-                const on = trying?.id === d.id || (!(trying?.slot === d.slot) && look.worn[d.slot] === d.id);
+          <TabsPanel value="outfits" className="dr-outfits">
+            <div className="dr-sets" role="group" aria-label="Outfits">
+              {OUTFITS.map((o) => {
+                const got = o.pieces.filter((id) => closet.owned.has(id)).length;
                 return (
-                  <Button key={d.id} className="dr-item" data-owned={owned || undefined} aria-pressed={on} aria-label={owned ? d.name : `${d.name}, not collected yet`} onClick={() => tap(d)}>
-                    <Picture of={stage.picture(d.id)} />
-                    <span>{d.name}</span>
+                  <Button key={o.id} className="dr-set" aria-pressed={o === outfit} aria-label={`${o.name}, ${got} of ${o.pieces.length} collected`} onClick={() => tapOutfit(o)}>
+                    <Picture of={stage.outfitPicture(o, look.body, look.colour)} />
+                    <span>{o.name}</span>
+                    <span className="dr-count" data-all={got === o.pieces.length || undefined}>
+                      {got === o.pieces.length ? "✓" : `${got} of ${o.pieces.length}`}
+                    </span>
                   </Button>
                 );
               })}
+            </div>
+            <div className="dr-grid">{tab === "outfits" && outfit.pieces.map((id) => tile(findDecoration(id)!))}</div>
+          </TabsPanel>
+          {SHELVES.map((s) => (
+            <TabsPanel key={s.id} value={s.id} className="dr-grid">
+              {tab === s.id && s.slots.flatMap((slot) => DECORATIONS.filter((d) => d.slot === slot)).map(tile)}
             </TabsPanel>
           ))}
           <TabsPanel value="body" className="dr-grid">
-            <BodyButtons stage={stage} look={look} pip={pip} onPick={pick} />
+            {tab === "body" && <BodyButtons stage={stage} look={look} pip={pip} onPick={pick} />}
           </TabsPanel>
           <TabsPanel value="colour" className="dr-grid">
             <ColourButtons look={look} pip={pip} onPick={pick} />
