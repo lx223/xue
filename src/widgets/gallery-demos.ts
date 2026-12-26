@@ -728,6 +728,26 @@ export const GALLERY: GalleryDemo[] = [
     },
   },
   {
+    type: "pegboard",
+    title: "Pull the corners",
+    unit: "MA.Y4.GS.1.k1",
+    params: {
+      vars: { i: { int: [0, 1] } },
+      rep: "shape-2d",
+      prompt: "Pull a corner to make {at(['a right-angled', 'an obtuse-angled'], i)} triangle.",
+      widget: {
+        type: "pegboard",
+        figure: "shape",
+        start: { at: [[1, 4], [5, 4], [3, 1]] },
+        says: ["sides", "angles"],
+        goals: [{ largest: "{at(['right', 'obtuse'], i)}" }],
+      },
+      answer: "{at: [[1, 4], [5, 4], [1 - i, 1]]}",
+      answerText: "{at(['one square corner', 'one corner wider than square'], i)}",
+      explain: "The biggest angle gives the triangle its name.",
+    },
+  },
+  {
     type: "word-swap",
     title: "Be the editor",
     unit: "EN.Y3.CMP.3.k1",

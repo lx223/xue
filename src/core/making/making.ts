@@ -1,8 +1,9 @@
-// The tools children make things with: a keyboard, a camera, a film, a recording, a drawing, a website, a piece of writing. Each has its own small engine beside this
+// The tools children make things with: a keyboard, a camera, a film, a recording, a drawing, a website, a piece of writing, a pegboard. Each has its own small engine beside this
 // file. All of them are marked the same way: by the first goal that the finished work doesn't meet.
 import { check, s, type Schema } from "../schema";
 import { DRAW_GOAL, DRAW_TOOLS, DRAW_WORK, type DrawGoal, drawingIs, type DrawTool, type DrawWork } from "./drawing";
 import { FILM_GOAL, FILM_WORK, type FilmGoal, filmIs, type FilmWork } from "./film";
+import { PEG_GOAL, PEG_PROPS, PEG_WORK, type PegGoal, pegIs, pegProblems, type PegProps, type PegWork } from "./pegboard";
 import { PHOTO_GOAL, PHOTO_TOOLS, PHOTO_WORK, type PhotoGoal, photoIs, type PhotoTool, type PhotoWork, SCENE, type Scene } from "./photo";
 import { lettersOf, PEN, type Pen, SENTENCE_GOAL, SENTENCE_WORK, type SentenceGoal, sentenceIs, type SentenceWork, wordsOf } from "./punctuation";
 import { SOUND_GOAL, SOUND_WORK, type SoundGoal, soundIs, type SoundWork } from "./sound";
@@ -32,9 +33,11 @@ export type MakerSpec =
   | { type: "punctuate"; start: SentenceWork; goals: SentenceGoal[]; pens: Pen[]; means?: Meaning[] }
   /** Be the editor: swap words in a piece of writing, or take them out. */
   | ({ type: "word-swap"; start: SwapWork; goals: SwapGoal[] } & SwapProps)
+  /** Pull the corners of a shape, an angle or two lines from peg to peg. `says`: what the board says about it as it changes. */
+  | ({ type: "pegboard"; start: PegWork; goals: PegGoal[] } & PegProps)
   /** Visit a website, and add links (their words come from `words`) and pictures. */
   | { type: "website"; start: SiteWork; goals: SiteGoal[]; address: string; words?: string[]; pictures?: WebPicture[] };
-export type Made = TypeWork | PhotoWork | FilmWork | SoundWork | DrawWork | SiteWork | SentenceWork | SwapWork;
+export type Made = TypeWork | PhotoWork | FilmWork | SoundWork | DrawWork | SiteWork | SentenceWork | SwapWork | PegWork;
 export type MakerType = MakerSpec["type"];
 
 interface Maker {
@@ -52,6 +55,7 @@ export const MAKERS: Record<MakerType, Maker> = {
   "shape-drawing": { work: DRAW_WORK, goal: DRAW_GOAL, props: { tools: s.arr(s.str(DRAW_TOOLS), 1) }, meets: drawingIs },
   punctuate: { work: SENTENCE_WORK, goal: SENTENCE_GOAL, props: { pens: s.arr(s.str(PEN), 1, 8), means: s.opt(s.arr(s.obj({ text: s.arr(s.text(), 1), pictures: s.arr(s.str(ICON_NAMES), 1, 5), says: s.text() }), 1, 4)) }, meets: sentenceIs },
   "word-swap": { work: SWAP_WORK, goal: SWAP_GOAL, props: SWAP_PROPS, meets: swapIs },
+  pegboard: { work: PEG_WORK, goal: PEG_GOAL, props: PEG_PROPS, meets: pegIs },
   website: { work: SITE_WORK, goal: SITE_GOAL, props: SITE_PROPS, meets: siteIs },
 };
 
@@ -77,6 +81,7 @@ export function madeProblems(spec: MakerSpec, answer: unknown): string[] {
     if ((now.light ?? 0) !== (spec.start.light ?? 0) && !spec.tools.some((t) => t === "light" || t === "lamp")) out.push(`the answer needs the tool "light" or "lamp"`);
   }
   if (spec.type === "website") out.push(...siteProblems(spec.start, spec.words, spec.pictures), ...siteProblems(answer as SiteWork, spec.words, spec.pictures, spec.start));
+  if (spec.type === "pegboard") out.push(...pegProblems(spec, answer as PegWork));
   if (spec.type === "word-swap") out.push(...swapProblems(spec, answer as SwapWork));
   if (spec.type === "punctuate") {
     const [from, to] = [spec.start.text, (answer as SentenceWork).text];

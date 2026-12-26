@@ -3,7 +3,7 @@
 import type { Page } from "@playwright/test";
 import type { Circuit } from "../src/core/circuit/circuit";
 import type { WidgetSpec } from "../src/core/content/types";
-import { buildCircuit, expect, expectFits, history, openAs, type PipWindow, play, SAM, skipDressUp, test } from "./pip";
+import { buildCircuit, expect, expectFits, history, make, openAs, type PipWindow, play, SAM, skipDressUp, test } from "./pip";
 
 async function openPosterLesson(page: Page) {
   await openAs(page, SAM, []);
@@ -564,4 +564,42 @@ test("words are cut, and the count goes down", async ({ page }) => {
   await cut("Basically,");
   await expect(page.getByText("24 words.")).toBeVisible();
   await expect(writing.getByRole("button", { name: "put words back here" })).toBeVisible();
+});
+
+async function openShapesLesson(page: Page, year: string, title: string) {
+  await openAs(page, { ...SAM, year }, []);
+  await page.getByRole("button", { name: "Choose what to learn" }).click();
+  await page.getByRole("button", { name: /^Maths/ }).click();
+  await page.getByRole("button", { name: /^Shapes/ }).click({ timeout: 30_000 });
+  await page.getByRole("button", { name: title }).click();
+  await expect(page.locator(".session")).toBeVisible();
+  await play(page, { knows: () => false }, (s) => s.kind === "episode");
+}
+
+test("a triangle's name changes as its corner is pulled", async ({ page }) => {
+  await openShapesLesson(page, "Y4", "Triangles by their angles");
+  const says = page.locator(".pg-says");
+  await expect(says).toHaveText("Acute-angled");
+  await button(page, "Check ✓").click();
+  await expect(bubble(page)).toContainText("Pull C until it's straight above A");
+  const beat = await page.evaluate(() => (window as PipWindow).__beat!.yourTurn!);
+  await make(page, beat.widget as never, beat.answer as never); // pulled along with the mouse
+  await expect(says).toHaveText("Right-angled");
+  await expect(bubble(page)).toContainText("One square corner gives it the name");
+  await expectFits(page, "the pegboard");
+});
+
+test("an angle is opened with the arrow keys, and undone", async ({ page }) => {
+  await openShapesLesson(page, "Y5", "Meet reflex angles");
+  const says = page.locator(".pg-says");
+  await expect(says).toHaveText("Acute, 45°");
+  await page.getByRole("button", { name: "corner A, column 6, row 1" }).focus();
+  for (let i = 0; i < 2; i++) await page.keyboard.press("ArrowLeft");
+  await expect(says).toHaveText("Right angle, 90°");
+  await button(page, "Undo").click();
+  await expect(says).toHaveText("Acute, about 63°");
+  await page.getByRole("button", { name: "corner A, column 5, row 1" }).focus();
+  for (let i = 0; i < 2; i++) await page.keyboard.press("ArrowLeft");
+  await expect(says).toHaveText("Obtuse, about 117°");
+  await expect(bubble(page)).toContainText("Obtuse: between 90 and 180 degrees."); // no need to check it
 });
