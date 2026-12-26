@@ -9,7 +9,7 @@ import { BuddySays } from "../SpeechBubble";
 import { type Profile, services } from "../services";
 import { stopSpeaking } from "../speech";
 import { isTimeUp, stillLearning, useLearningTime } from "../time/learning-time";
-import { MIC_DELAY_S } from "./ears";
+import type { Played } from "./ears";
 import { type Instrument, usePlayed } from "./instrument";
 import { Hearing } from "./Hearing";
 import { Keyboard, type Mark } from "./Keyboard";
@@ -226,21 +226,26 @@ function PlayAndWait({ song, way, instrument, onEnd }: { song: Song; way: Way; i
   const wanted = score.notes[Math.min(turn.at, score.notes.length - 1)];
   const { own, heard } = instrument;
 
-  const play = (m: Midi) => {
+  /** Says whether it was the right note. */
+  const play = ({ midi: m, sure, ringing }: Omit<Played, "ago">): boolean => {
     const now = latest.current;
-    if (now.at >= score.notes.length) return;
+    if (now.at >= score.notes.length) return false;
     const { midi } = score.notes[now.at];
+    const before = now.at > 0 ? letterOf(score.notes[now.at - 1].midi) : undefined;
+    // A first guess is no good for the same note twice: it may be the first one, still ringing.
+    if (!sure && (letterOf(m) !== letterOf(midi) || letterOf(m) === before)) return false;
     let played = m;
     if (heard === "mic") {
       // A microphone can hear the right note an octave out, or the last note still ringing.
       if (letterOf(m) === letterOf(midi)) played = midi;
-      else if (now.at > 0 && letterOf(m) === letterOf(score.notes[now.at - 1].midi)) return;
+      else if (ringing && letterOf(m) === before) return false;
     }
     const next = playNote(score, now, played);
     latest.current = next;
     setTurn(next);
     setMark((was) => ({ midi: played, kind: next.at > now.at ? "right" : "wrong", n: (was?.n ?? 0) + 1 }));
     if (next.at === score.notes.length) setTimeout(() => onEnd(next.right), 700); // let the last note sound
+    return next.at > now.at;
   };
   usePlayed(instrument, play);
 
@@ -255,7 +260,7 @@ function PlayAndWait({ song, way, instrument, onEnd }: { song: Song; way: Way; i
       <p className="pn-caption" data-slip={turn.slip !== undefined || undefined} role="status">
         {caption}
       </p>
-      {own ? <Hearing instrument={instrument} notes={score.notes.map((n) => n.midi)} glow={glow} mark={mark} /> : <SongKeys song={song} letters={help} glow={glow} onPress={play} />}
+      {own ? <Hearing instrument={instrument} notes={score.notes.map((n) => n.midi)} glow={glow} mark={mark} /> : <SongKeys song={song} letters={help} glow={glow} onPress={(midi) => play({ midi, sure: true })} />}
     </div>
   );
 }
@@ -297,13 +302,16 @@ function PlayInTime({ song, bpm, instrument, onEnd }: { song: Song; bpm: number;
   const begin = () => perform(score, { bpm, countIn: countIn(score), ticks: true, backing: heard === "mic" ? [] : backingFor(song) });
   const { note, count, running } = usePerformance(song, begin, () => (unheard ? setOver(true) : onEnd(marker.hit.size)));
 
-  const play = (m: Midi) => {
+  /** Says whether it was in time for a note. */
+  const play = ({ midi: m, ago, sure }: Played): boolean => {
     const beat = running.current?.beat();
-    if (beat === undefined) return;
-    const seconds = (beat * 60) / bpm - (heard === "mic" ? MIC_DELAY_S : 0);
+    if (beat === undefined) return false;
+    const seconds = (beat * 60) / bpm - ago;
     const tries = heard === "mic" ? [m, m + 12, m - 12] : [m];
     const hit = tries.find((t) => marker.press(t, seconds) !== undefined);
+    if (hit === undefined && !sure) return false;
     setMark((was) => ({ midi: hit ?? m, kind: hit === undefined ? "heard" : "right", n: (was?.n ?? 0) + 1 }));
+    return hit !== undefined;
   };
   usePlayed(instrument, play);
 
@@ -334,7 +342,7 @@ function PlayInTime({ song, bpm, instrument, onEnd }: { song: Song; bpm: number;
           "🎵 Missed one? Keep going!"
         )}
       </p>
-      {!own ? <SongKeys song={song} letters glow={[]} onPress={play} /> : !unheard && <Hearing instrument={instrument} notes={score.notes.map((n) => n.midi)} mark={mark} />}
+      {!own ? <SongKeys song={song} letters glow={[]} onPress={(midi) => play({ midi, ago: 0, sure: true })} /> : !unheard && <Hearing instrument={instrument} notes={score.notes.map((n) => n.midi)} mark={mark} />}
     </div>
   );
 }
