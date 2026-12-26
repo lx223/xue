@@ -491,18 +491,18 @@ test("a website gets a way in and a way out of every page", async ({ page }) => 
 });
 
 /** From home to an English lesson's first step. */
-async function openPunctuationLesson(page: Page, year: string, title: string) {
+async function openEnglishLesson(page: Page, year: string, title: string, topic = /^Sentences and punctuation/) {
   await openAs(page, { ...SAM, year }, []);
   await page.getByRole("button", { name: "Choose what to learn" }).click();
   await page.getByRole("button", { name: /^English/ }).click();
-  await page.getByRole("button", { name: /^Sentences and punctuation/ }).click({ timeout: 30_000 });
+  await page.getByRole("button", { name: topic }).click({ timeout: 30_000 });
   await page.getByRole("button", { name: title }).click();
   await expect(page.locator(".session")).toBeVisible();
   await play(page, { knows: () => false }, (s) => s.kind === "episode");
 }
 
 test("one comma saves Grandma", async ({ page }) => {
-  await openPunctuationLesson(page, "Y4", "Commas for openers and names");
+  await openEnglishLesson(page, "Y4", "Commas for openers and names");
   await expect(page.getByText("Grandma is the dinner!")).toBeVisible();
   await expect(button(page, "comma")).toBeDisabled(); // no word is picked yet
   await button(page, "Let's").click();
@@ -519,7 +519,7 @@ test("one comma saves Grandma", async ({ page }) => {
 });
 
 test("two words stuck together are pulled apart, between the right letters", async ({ page }) => {
-  await openPunctuationLesson(page, "Y1", "Where one word stops");
+  await openEnglishLesson(page, "Y1", "Where one word stops");
   await button(page, "Mycat").click();
   await button(page, "put in a gap").click();
   await button(page, "between c and a, place 3").click();
@@ -531,4 +531,37 @@ test("two words stuck together are pulled apart, between the right letters", asy
   await expectFits(page, "the letters");
   await button(page, "between y and c, place 2").click();
   await expect(bubble(page)).toContainText("Now I can read it");
+});
+
+test("a tired verb is swapped, and the cat stays asleep", async ({ page }) => {
+  await openEnglishLesson(page, "Y3", "Swap in a stronger verb", /^Writing/);
+  const writing = page.getByRole("group", { name: "the writing" });
+  const words = page.getByRole("group", { name: "words to swap in" });
+  await writing.getByRole("button", { name: "went" }).click();
+  await words.getByRole("button", { name: "stomped" }).click();
+  await expect(page.getByText("The cat is awake.")).toBeVisible();
+  await button(page, "Check ✓").click();
+  await expect(bubble(page)).toContainText("Which one keeps it asleep?");
+  await words.getByRole("button", { name: "tiptoed" }).click();
+  await expect(bubble(page)).toContainText("I can almost hear the hush");
+  await expectFits(page, "the writing");
+});
+
+test("words are cut, and the count goes down", async ({ page }) => {
+  await openEnglishLesson(page, "Y6", "Cut it!", /^Writing/);
+  const writing = page.getByRole("group", { name: "the writing" });
+  const cut = async (words: string) => {
+    await writing.getByRole("button", { name: words }).click();
+    await button(page, "✂ Take it out").click();
+  };
+  await cut("I had pizza for tea.");
+  await cut("It was exciting.");
+  await button(page, "Next ▶").click();
+  await cut("Windows are made of glass.");
+  await cut(", not open");
+  await button(page, "Next ▶").click();
+  await expect(page.getByText("25 words. Aim for 18 or fewer.")).toBeVisible();
+  await cut("Basically,");
+  await expect(page.getByText("24 words.")).toBeVisible();
+  await expect(writing.getByRole("button", { name: "put words back here" })).toBeVisible();
 });

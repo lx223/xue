@@ -6,6 +6,7 @@ import { cutSide, lighten, type PhotoWork, type Scene, spoilerGone, subjectWhole
 import { allOf, cutOut, setMusic, soundIs, type SoundWork, split, trim } from "../src/core/making/sound";
 import { rubOut, type, typed } from "../src/core/making/typing";
 import { mark, type Pen, putInside, sentenceIs, takeApostrophe, wordsOf, wordText } from "../src/core/making/punctuation";
+import { swapIs, swapProblems, swapText } from "../src/core/making/swapping";
 import { addRow, follow, giveCredit, linksFrom, reachable, removeRow, siteIs, type SiteWork } from "../src/core/making/website";
 
 describe("typing", () => {
@@ -162,6 +163,23 @@ describe("a sentence to mend", () => {
     const w = on("In June, leo went to Wales");
     expect(sentenceIs(w, { capitals: ["june", "wales"], small: ["to"], on: [{ word: "June", mark: "," }], word: "leo", words: 6 })).toBe(true);
     for (const goal of [{ capitals: ["leo"] }, { small: ["wales"] }, { ends: "." }, { word: "Leo" }, { words: 7 }, { text: ["In June, Leo went to Wales."] }]) expect(sentenceIs(w, goal)).toBe(false);
+  });
+});
+
+describe("swapping words", () => {
+  const spec = { parts: ["The ", ["big", ""], " dog ", ["went", "ran"], ". ", ["It rained. ", ""], "He barked."], start: { picked: ["big", "went", "It rained. "] } };
+  it("reads well when words are taken out", () => {
+    expect(swapText(spec.parts, spec.start)).toBe("The big dog went. It rained. He barked.");
+    expect(swapText(spec.parts, { picked: ["", "ran", ""] })).toBe("The dog ran. He barked.");
+    expect(swapText(["Stop", [" now", ""], "!"], { picked: [""] })).toBe("Stop!");
+  });
+  it("knows which words are right, how many are new, and how long it is", () => {
+    const w = { picked: ["", "ran", "It rained. "] };
+    expect(swapIs(w, { are: [{ place: 1, words: ["ran", "flew"] }], changed: 2, atMost: 7 }, spec)).toBe(true);
+    for (const goal of [{ are: [{ place: 2, words: [""] }] }, { changed: 3 }, { atMost: 6 }]) expect(swapIs(w, goal, spec)).toBe(false);
+  });
+  it("finds words that the child can't choose", () => {
+    expect(swapProblems({ ...spec, goals: [{ are: [{ place: 1, words: ["flew"] }] }] }, { picked: ["big", "sat", ""] })).toEqual([`the answer has "sat" in place 1, which isn't a choice there`, `"flew" isn't a choice in place 1`]);
   });
 });
 

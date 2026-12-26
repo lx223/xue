@@ -13,6 +13,7 @@ import { type Made, MAKERS, type MakerSpec } from "../src/core/making/making";
 import { type DrawWork, withGroup } from "../src/core/making/drawing";
 import { allOf, type SoundWork } from "../src/core/making/sound";
 import { mark, type Pen, PEN_NAMES, putInside, type SentenceWork, takeApostrophe, wordsOf } from "../src/core/making/punctuation";
+import type { SwapWork } from "../src/core/making/swapping";
 import type { SiteWork } from "../src/core/making/website";
 import { type PhotoWork, SIDES } from "../src/core/making/photo";
 import type { TypeWork } from "../src/core/making/typing";
@@ -205,6 +206,9 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
       if (await check.isVisible()) await check.click(); // options that are read aloud: a tap picks, Check answers
       return;
     }
+    case "multi-choice":
+      for (const v of answer as string[]) await root.locator(".btn-choice").nth(widget.options.findIndex((o) => o.value === v)).click();
+      return check.click();
     case "true-false":
       return root.locator(answer === "true" ? ".tf-true" : ".tf-false").click();
     case "drag-sort": {
@@ -329,6 +333,7 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
     case "shape-drawing":
     case "website":
     case "punctuate":
+    case "word-swap":
       if (answer !== widget.start) await make(page, widget, answer as Made);
       return check.click();
     default:
@@ -534,7 +539,7 @@ export async function workFiles(page: Page, widget: Extract<WidgetSpec, { type: 
 
 /** Make with the tool what the answer made, one tap at a time. Leaves the step unmarked. */
 export async function make(page: Page, widget: Extract<WidgetSpec, { type: MakerSpec["type"] }>, answer: Made) {
-  const root = page.locator(".ty, .ph, .sm, .se, .sd, .ws, .pu");
+  const root = page.locator(".ty, .ph, .sm, .se, .sd, .ws, .pu, .sw");
   const press = (name: string | RegExp) => root.getByRole("button", { name, exact: true }).click();
   if (widget.type === "typing") {
     let now = widget.start.text;
@@ -662,6 +667,12 @@ export async function make(page: Page, widget: Extract<WidgetSpec, { type: Maker
         }
       }
     }
+  } else if (widget.type === "word-swap") {
+    for (const [i, word] of (answer as SwapWork).picked.entries()) {
+      if (word === widget.start.picked[i]) continue;
+      await root.locator(".sw-page button").nth(i).click();
+      await root.locator(".sw-choices").getByRole("button", { name: word.trim() || "✂ Take it out", exact: true }).click();
+    }
   } else if (widget.type === "punctuate") {
     const want = wordsOf((answer as SentenceWork).text);
     let work = widget.start;
@@ -733,10 +744,11 @@ export async function make(page: Page, widget: Extract<WidgetSpec, { type: Maker
 export function wrongAnswer(a: Answer, widget: WidgetSpec): Answer {
   if (widget.type === "single-choice" || widget.type === "audio-choice") return widget.options!.find((o) => o.value !== a)!.value;
   if (widget.type === "word-build" || widget.type === "sentence-build") return [...(a as string[])].reverse();
-  if (["text-editor", "circuit-build", "spreadsheet", "file-desk", "typing", "photo-editor", "stop-motion", "sound-editor", "shape-drawing", "website", "punctuate"].includes(widget.type)) return (widget as Extract<WidgetSpec, { type: "text-editor" }>).start; // handed in as it was
+  if (["text-editor", "circuit-build", "spreadsheet", "file-desk", "typing", "photo-editor", "stop-motion", "sound-editor", "shape-drawing", "website", "punctuate", "word-swap"].includes(widget.type)) return (widget as Extract<WidgetSpec, { type: "text-editor" }>).start; // handed in as it was
   if (widget.type === "database") return (widget.start ??= {});
   if (widget.type === "magnet-lab") return widget.start ?? { tried: [] };
   if (widget.type === "light-lab") return (widget.start ??= startOf(widget)); // handed in as it was
+  if (widget.type === "multi-choice") return [widget.options.find((o) => !(a as string[]).includes(o.value))?.value ?? (a as string[])[0]];
   if (widget.type === "highlight-text") return Array.isArray(a) ? [String(a) === "0" ? "1" : "0"] : a === "0" ? "1" : "0";
   if (widget.type === "true-false") return a === "true" ? "false" : "true";
   if (widget.type === "drag-sort") return (a as [string, string][]).map(([item, bucket]) => [item, widget.buckets.find((b) => b.value !== bucket)!.value]);
