@@ -64,7 +64,7 @@ test("the quick check can be skipped part-way, and isn't offered again", async (
   expect((await history(page)).find((e) => e.type === "placement_done")).toMatchObject({ probed: 0, skipped: true });
 
   await page.reload();
-  await startSession(page);
+  await expect(page.locator(".session")).toBeVisible({ timeout: 30_000 });
   const lesson = await play(page, {}, (s) => s.kind === "item");
   expect(lesson).toMatchObject({ stage: "check" });
 });

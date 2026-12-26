@@ -46,8 +46,7 @@ test("guessing is slowed down, even after a reload", async ({ page }) => {
   await openGrownUps(page);
   for (const guess of ["0000", "1111", "2222", "3333", "4444"]) await enter(page, guess);
   await expect(page.getByText("Too many tries. Try again in 5 minutes.")).toBeVisible();
-  await page.reload();
-  await openGrownUps(page);
+  await page.reload(); // it asks again
   await enter(page, "4826");
   await expect(progress(page)).toHaveCount(0);
 });

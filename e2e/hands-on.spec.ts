@@ -281,10 +281,6 @@ test("mirrors and cards send a beam of light to its target", async ({ page }) =>
 
 async function openComputingLesson(page: Page, year: string, topic: RegExp, title: string) {
   await openAs(page, { ...SAM, year }, []);
-  await openLesson(page, topic, title);
-}
-/** From home to the lesson's first step. */
-async function openLesson(page: Page, topic: RegExp, title: string) {
   await page.getByRole("button", { name: "Choose what to learn" }).click();
   await page.getByRole("button", { name: /^Computing/ }).click();
   await page.getByRole("button", { name: topic }).click({ timeout: 30_000 });
@@ -330,7 +326,7 @@ test("files are opened, named and tidied into folders, in the lesson and in the 
   await button(page, "open work 3").click();
   await expect(bubble(page)).toContainText("There it is!");
   await page.reload(); // and from the start, all the way
-  await openLesson(page, /^Making things on a computer/, "Name files and use folders");
+  await expect(page.locator(".session")).toBeVisible({ timeout: 30_000 });
   let asked = 0;
   await play(page, { sees: (s) => void (s.kind === "item" && s.item.widget.type === "file-desk" && asked++) });
   expect(asked).toBeGreaterThan(0);

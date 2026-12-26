@@ -8,44 +8,47 @@ import { computeFacts, type FactMemories, learntInTable, MIX_MIN_MET, nextUp, ty
 import { BuddySays } from "../SpeechBubble";
 import { type Profile, services } from "../services";
 import { speak } from "../speech";
-import { isTimeUp } from "../time/learning-time";
 import { ArrayPicture } from "./ArrayPicture";
 import { NumberSquare, SquareKey } from "./NumberSquare";
 import { TableRound } from "./TableRound";
 
 interface TablesProps {
   profile: Profile;
+  /** The round being played. Without one, the child chooses. */
+  round?: RoundPlan;
+  onRound: (plan: RoundPlan) => void;
+  /** Another round, straight after one. */
+  onAgain: (plan: RoundPlan) => void;
   /** The child earned a decoration for Pip and wants to choose it now. */
   onDress: () => void;
-  /** The child wants another round, or has finished one, and today's time is up. */
-  onTimeUp: () => void;
   onExit: () => void;
 }
 
-export function TablesScreen({ profile, onDress, onTimeUp, onExit }: TablesProps) {
-  const [round, setRound] = useState<{ plan: RoundPlan; id: number } | null>(null);
-  const start = (plan: RoundPlan) => (isTimeUp(profile) ? onTimeUp() : setRound((r) => ({ plan, id: (r?.id ?? 0) + 1 })));
-
-  if (round)
+export function TablesScreen({ profile, round, onRound, onAgain, onDress, onExit }: TablesProps) {
+  // A link can ask for a mixed round before there is anything to mix.
+  const [playable] = useState(() => round?.kind === "table" || (round?.kind === "mix" && metIn(computeFacts(services.log.all())) >= MIX_MIN_MET));
+  if (round && playable)
     return (
       <TableRound
-        key={round.id}
-        plan={round.plan}
+        plan={round}
         profile={profile}
         onDress={onDress}
-        onExit={() => (isTimeUp(profile) ? onTimeUp() : setRound(null))}
-        onAgain={() => start(nextUp(computeFacts(services.log.all()), services.clock.now()))}
+        onExit={onExit}
+        onAgain={() => onAgain(nextUp(computeFacts(services.log.all()), services.clock.now()))}
       />
     );
-  return <TablesHome profile={profile} onStart={start} onExit={onExit} />;
+  return <TablesHome profile={profile} onStart={onRound} onExit={onExit} />;
 }
+
+/** How many facts the child has met. */
+const metIn = (facts: FactMemories) => ALL_FACTS.filter((f) => facts.has(factKey(f))).length;
 
 function TablesHome({ profile, onStart, onExit }: { profile: Profile; onStart: (p: RoundPlan) => void; onExit: () => void }) {
   const [facts] = useState(() => computeFacts(services.log.all()));
   const [picked, setPicked] = useState<Fact | null>(null);
   const [showing, setShowing] = useState(false); // apart from `picked`, so the picture stays while the dialog fades out
   const [next] = useState(() => nextUp(facts, services.clock.now()));
-  const met = ALL_FACTS.filter((f) => facts.has(factKey(f))).length;
+  const met = metIn(facts);
 
   return (
     <div className="tt-home">

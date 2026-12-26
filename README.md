@@ -100,6 +100,23 @@ src/ui                screens: home, choose (topics and lessons), dress (dressin
 
 **First load.** The home and setup screens don't import the engine, widgets or packs. Those download behind them (`src/ui/App.tsx`), with packs in one file per subject and year (`vite.config.ts`). Keep `src/ui/services.ts` and `Home.tsx` free of static imports from `src/catalog.ts`, `src/widgets` and `src/scenes`.
 
+**Links.** Every screen has a link, so a refresh, a bookmark or the browser's back button leads to the same place. `src/ui/route.ts` turns links into screens and back; `src/ui/navigation.ts` keeps the browser's history.
+
+| Link | Screen |
+|---|---|
+| `#/choose`, `#/choose/EN`, `#/choose/EN.WR` | subjects, a subject's topics, a topic's lessons |
+| `#/lesson` | a lesson Pip picks. Once it starts, the link changes to that lesson's |
+| `#/lesson/<unit>`, `#/practice/<unit>` | one lesson, or just its practice |
+| `#/topic-check/<topic>`, `#/finale/<journey>` | a topic check, or the end of a journey |
+| `#/times-tables`, `#/times-tables/7`, `#/times-tables/mix` | times tables, and a round |
+| `#/piano`, `#/piano/lesson/<id>`, `#/piano/song/<id>`, `#/piano/instrument` | the piano |
+| `#/dress-up`, `#/grown-ups`, `#/grown-ups/settings` | dressing up Pip, and Grown-ups and its tabs |
+
+- A lesson, check or round that is refreshed starts again from its beginning. What was already answered is kept in the event log.
+- A link doesn't get round the daily limit or the PIN. One to something that isn't there, or isn't open to the child yet, leads to the nearest screen that is.
+- ✕ goes back to where the screen was opened from. The back button does too, and never into a lesson that is over.
+- **A new screen** needs a case in each function in `route.ts` and a line in `importScreen` in `src/ui/App.tsx`. Move between screens with `useNavigation()`, not with state of your own.
+
 **Lesson animation:** [Motion](https://motion.dev) (`motion`, MIT) runs the playback clock and supplies the springs. A scene keeps no animation state: it reads the current frame from `useTimeline()` and draws that moment, using `springAt()` for movement. That is what lets the storyboard and the tests show any moment of a lesson. Timings are in frames, 30 to a second, but playback draws at the screen's own rate, so `frame` can be fractional: never compare it with `===`.
 
 **Pip:** use `<Buddy>` (`src/ui/Buddy.tsx`) wherever Pip appears. It draws Pip in 3D with [three.js](https://threejs.org) (MIT), wearing whatever the child chose. Everything is built from code, so there are no model files and no artwork licences to track. three.js is about 140 KB compressed and downloads after the home screen shows.

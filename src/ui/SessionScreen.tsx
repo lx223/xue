@@ -23,8 +23,10 @@ import { Cheer } from "./cheer/Cheer";
 import { Confetti } from "./cheer/Confetti";
 import { UI_CHECKS } from "./checks";
 import { FinaleScreen, JourneyScreen, Pieces } from "./journey/JourneyPath";
-import { type Profile, subjectsFor } from "./services";
-import { type Activity, startSession } from "./session-deps";
+import type { UnitId } from "../core/curriculum/types";
+import type { Activity } from "./route";
+import { type Profile, services, subjectsFor } from "./services";
+import { startSession } from "./session-deps";
 import { stopSpeaking } from "./speech";
 import { useLearningTime } from "./time/learning-time";
 
@@ -50,20 +52,26 @@ function itemLine({ item, hint, story, attempt }: Extract<Step, { kind: "item" }
   return story && attempt === 1 ? `${story.text} ${item.say}` : item.say;
 }
 
+/** Whether this step teaches or tests the session's lesson, rather than something from before it. */
+const isLesson = (s: Step) => s.kind === "episode" || (s.kind === "item" && ["check", "practise", "quiz"].includes(s.stage));
+
 interface SessionProps {
   profile: Profile;
   /** What the child chose to do. Without it, Pip picks. */
   activity?: Activity;
+  /** The lesson Pip picked has begun. */
+  onPicked: (unit: UnitId) => void;
   /** Called without an end when the child stops part-way. */
   onExit: (end?: SessionEnd) => void;
 }
 
-export function SessionScreen({ profile, activity, onExit }: SessionProps) {
+export function SessionScreen({ profile, activity, onPicked, onExit }: SessionProps) {
   const gen = useRef<Generator<Step, SessionEnd, StepResponse> | null>(null);
   const [step, setStep] = useState<Step | null>(null);
   const [n, setN] = useState(0); // forces remount of step UI
   const [stopping, setStopping] = useState(false); // "Stop for today?" is open
   const shownAt = useRef(Date.now());
+  const over = useRef(false);
 
   // Pip's words between questions count towards the subject before them.
   const subject = useRef(subjectsFor(profile)[0]);
@@ -74,6 +82,7 @@ export function SessionScreen({ profile, activity, onExit }: SessionProps) {
   const advance = (r: StepResponse) => {
     const res = gen.current!.next(r);
     if (res.done) {
+      over.current = true;
       stopSpeaking();
       onExit(res.value);
       return;
@@ -84,14 +93,24 @@ export function SessionScreen({ profile, activity, onExit }: SessionProps) {
   };
 
   useEffect(() => {
-    gen.current = startSession(profile, activity);
+    const session = startSession(profile, activity);
+    if (!session) return onExit();
+    gen.current = session;
     advance({ type: "continue" });
     return () => {
       stopSpeaking();
+      if (!over.current) services.log.append({ type: "session_ended", stopped: true }, services.clock.now()); // with ✕ or the back button
       if (UI_CHECKS) (window as unknown as { __step?: Step | null }).__step = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // From here on, a refresh should bring back this lesson. Pip might pick another one, now that this one has been started.
+  const picked = !activity && step && isLesson(step) ? unit : undefined;
+  useEffect(() => {
+    if (picked) onPicked(picked);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once for each lesson
+  }, [picked]);
 
   if (UI_CHECKS) (window as unknown as { __step?: Step | null }).__step = step; // for automated UI checks
   if (!step) return null;

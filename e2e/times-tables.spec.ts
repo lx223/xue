@@ -10,7 +10,6 @@ test("a child learns times tables facts, and they are remembered", async ({ page
 
   // Learnt either way round, and still there after a reload.
   await page.reload();
-  await openTimesTables(page);
   await expect(page.getByRole("button", { name: "9 times table, 3 of 9 learnt" })).toBeVisible();
   await expect(page.getByRole("button", { name: "9 × 3 = 27: Learnt" })).toBeVisible();
   expect((await history(page)).filter((e) => e.type === "fact_answered" && !e.correct)).toMatchObject([{ a: 3, b: 9, response: 12 }]);

@@ -1,14 +1,14 @@
 // The piano: choose what to play on, then the lessons and their songs. Lessons run in LessonRunner, songs in SongScreen.
 import { Button } from "@ui-sdk/react/button";
 import { useEffect, useState } from "react";
-import { type Lesson, LESSONS } from "../../core/piano/course";
+import { LESSONS } from "../../core/piano/course";
 import { keyName } from "../../core/piano/notes";
 import { computePiano, nextUp, type PianoProgress, starsFor, WAYS } from "../../core/piano/progress";
-import { type SongId, songById } from "../../core/piano/songs";
+import { type SongId, songById, SONGS } from "../../core/piano/songs";
 import { BuddySays } from "../SpeechBubble";
+import type { PianoPlace } from "../route";
 import { type Profile, services } from "../services";
 import { stopSpeaking } from "../speech";
-import { isTimeUp } from "../time/learning-time";
 import { ChooseInstrument } from "./ChooseInstrument";
 import { canListen } from "./ears";
 import { type Instrument, useInstrument } from "./instrument";
@@ -17,24 +17,27 @@ import { SongScreen } from "./SongScreen";
 import { setAudioUse, sleepSound, wakeSound } from "./sound";
 import { Stars } from "./Stars";
 
-type Place = { kind: "home" } | { kind: "choose" } | { kind: "lesson"; lesson: Lesson } | { kind: "song"; song: SongId };
-
 interface PianoProps {
   profile: Profile;
-  /** The child wants to start something, or has finished it, and today's time is up. */
+  place: PianoPlace;
+  onPlace: (to: PianoPlace) => void;
+  /** Straight on from a lesson to its song. */
+  onNext: (to: PianoPlace) => void;
+  /** The child wants to play a song again, and today's time is up. */
   onTimeUp: () => void;
   onExit: () => void;
 }
 
-export function PianoScreen({ profile, onTimeUp, onExit }: PianoProps) {
+export function PianoScreen({ profile, place, onPlace, onNext, onTimeUp, onExit }: PianoProps) {
   const instrument = useInstrument();
-  const [place, setPlace] = useState<Place>({ kind: "home" });
-  const go = (to: Place) => {
-    if (isTimeUp(profile)) return onTimeUp();
-    if (to.kind === "home" || to.kind === "choose") instrument.rest();
-    setPlace(to);
-  };
-  const home = () => go({ kind: "home" });
+  // Undefined for a link to one that isn't there: the list of lessons opens instead.
+  const lesson = place.kind === "lesson" ? LESSONS.find((l) => l.id === place.lesson) : undefined;
+  const song = place.kind === "song" ? SONGS.find((s) => s.id === place.song) : undefined;
+  const playing = !!(lesson ?? song);
+  useEffect(() => {
+    if (!playing) instrument.rest();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- when the child leaves a lesson or song
+  }, [playing]);
   useEffect(() => {
     setAudioUse("playback");
     wakeSound();
@@ -50,25 +53,25 @@ export function PianoScreen({ profile, onTimeUp, onExit }: PianoProps) {
         <ChooseInstrument
           onChoose={(c) => {
             instrument.choose(c);
-            home();
+            if (place.kind === "choose") onExit();
           }}
-          onExit={instrument.heard === null ? onExit : home}
+          onExit={onExit}
         />
-      ) : place.kind === "lesson" ? (
-        <LessonRunner key={place.lesson.id} lesson={place.lesson} profile={profile} instrument={instrument} onExit={home} onSong={(song) => go({ kind: "song", song })} />
-      ) : place.kind === "song" ? (
-        <SongScreen key={place.song} song={songById(place.song)} instrument={instrument} profile={profile} onTimeUp={onTimeUp} onExit={home} />
+      ) : lesson ? (
+        <LessonRunner key={lesson.id} lesson={lesson} profile={profile} instrument={instrument} onExit={onExit} onSong={(id) => onNext({ kind: "song", song: id })} />
+      ) : song ? (
+        <SongScreen key={song.id} song={song} instrument={instrument} profile={profile} onTimeUp={onTimeUp} onExit={onExit} />
       ) : (
-        <PianoHome instrument={instrument} onPlace={go} onExit={onExit} />
+        <PianoHome instrument={instrument} onPlace={onPlace} onExit={onExit} />
       )}
     </div>
   );
 }
 
-function PianoHome({ instrument, onPlace, onExit }: { instrument: Instrument; onPlace: (p: Place) => void; onExit: () => void }) {
+function PianoHome({ instrument, onPlace, onExit }: { instrument: Instrument; onPlace: (p: PianoPlace) => void; onExit: () => void }) {
   const [progress] = useState(() => computePiano(services.log.all()));
   const next = nextUp(progress);
-  const goNext = () => onPlace(next.kind === "lesson" ? { kind: "lesson", lesson: next.lesson } : next);
+  const goNext = () => onPlace(next.kind === "lesson" ? { kind: "lesson", lesson: next.lesson.id } : next);
   return (
     <div className="pn-page">
       <Button className="btn-exit" aria-label="back" onClick={onExit}>
@@ -83,7 +86,7 @@ function PianoHome({ instrument, onPlace, onExit }: { instrument: Instrument; on
       <ol className="pn-lessons">
         {LESSONS.map((lesson, i) => (
           <li key={lesson.id} className="pn-lesson" data-done={progress.lessons.has(lesson.id) || undefined}>
-            <Button className="pn-lesson-start" onClick={() => onPlace({ kind: "lesson", lesson })}>
+            <Button className="pn-lesson-start" onClick={() => onPlace({ kind: "lesson", lesson: lesson.id })}>
               <span className="pn-number">{i + 1}</span>
               <span className="pn-lesson-text">
                 <b>{lesson.title}</b>

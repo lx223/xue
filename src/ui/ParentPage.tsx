@@ -31,6 +31,7 @@ import { InstallCard } from "./install/Install";
 import { useUpdate } from "../offline";
 import { setLook } from "./pip-look";
 import { PinCard } from "./pin/PinField";
+import type { ParentTab } from "./route";
 import { type Profile, services, subjectsFor } from "./services";
 import { SharingNotice, SharingSwitch } from "./Sharing";
 import { PianoReport } from "./piano/PianoReport";
@@ -48,8 +49,15 @@ const STATE: Record<MasteryState, { label: string; tone: string }> = {
 
 const fmt = (t?: number) => (t ? new Date(t).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }) : "—");
 
-export function ParentPage({ profile, onProfile, onClose }: { profile: Profile; onProfile: (p: Profile) => void; onClose: () => void }) {
-  const [tab, setTab] = useState("progress");
+interface ParentPageProps {
+  profile: Profile;
+  onProfile: (p: Profile) => void;
+  tab: ParentTab;
+  onTab: (tab: ParentTab) => void;
+  onClose: () => void;
+}
+
+export function ParentPage({ profile, onProfile, tab, onTab, onClose }: ParentPageProps) {
   const update = useUpdate();
   const [version, setVersion] = useState(0);
   const bump = () => setVersion((v) => v + 1);
@@ -70,7 +78,7 @@ export function ParentPage({ profile, onProfile, onClose }: { profile: Profile; 
 
   return (
     <div className="gu-page">
-      <Tabs value={tab} onValueChange={(v) => setTab(String(v))} className="gu-tabs">
+      <Tabs value={tab} onValueChange={(v) => onTab(v as ParentTab)} className="gu-tabs">
         <header className="gu-head">
           <h1>Grown-ups</h1>
           <TabsList aria-label="Grown-ups sections" className="gu-tablist">
@@ -102,7 +110,7 @@ export function ParentPage({ profile, onProfile, onClose }: { profile: Profile; 
 
         <TabsPanel value="progress">
           {!profile.year && <AskYear profile={profile} onProfile={onProfile} />}
-          <LearningTimeCard profile={profile} onSetLimit={() => setTab("settings")} />
+          <LearningTimeCard profile={profile} onSetLimit={() => onTab("settings")} />
           <section className="gu-card">
             <h2>This week</h2>
             <p className="gu-note">{report.weeklyNote}</p>

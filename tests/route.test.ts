@@ -1,0 +1,49 @@
+import { HOME, linkOf, parentOf, type Route, routeOf } from "../src/ui/route";
+
+const SCREENS: [string, Route][] = [
+  ["", HOME],
+  ["#/choose", { at: "choose" }],
+  ["#/choose/EN", { at: "choose", place: "EN" }],
+  ["#/choose/EN.WR", { at: "choose", place: "EN.WR" }],
+  ["#/lesson", { at: "session" }],
+  ["#/lesson/MA.Y2.NPV.2.k4", { at: "session", activity: { kind: "lesson", unit: "MA.Y2.NPV.2.k4" } }],
+  ["#/practice/MA.Y2.NPV.2.k4", { at: "session", activity: { kind: "practice", unit: "MA.Y2.NPV.2.k4" } }],
+  ["#/topic-check/MA.NPV", { at: "session", activity: { kind: "topic_check", topic: "MA.NPV" } }],
+  ["#/finale/MA.Y2.tens-and-ones", { at: "session", activity: { kind: "finale", journey: "MA.Y2.tens-and-ones" } }],
+  ["#/times-tables", { at: "tables" }],
+  ["#/times-tables/7", { at: "tables", round: { kind: "table", table: 7 } }],
+  ["#/times-tables/mix", { at: "tables", round: { kind: "mix" } }],
+  ["#/piano", { at: "piano", place: { kind: "home" } }],
+  ["#/piano/instrument", { at: "piano", place: { kind: "choose" } }],
+  ["#/piano/lesson/middle-c", { at: "piano", place: { kind: "lesson", lesson: "middle-c" } }],
+  ["#/piano/song/ode-to-joy", { at: "piano", place: { kind: "song", song: "ode-to-joy" } }],
+  ["#/dress-up", { at: "dress" }],
+  ["#/grown-ups", { at: "parent", tab: "progress" }],
+  ["#/grown-ups/settings", { at: "parent", tab: "settings" }],
+];
+
+test.each(SCREENS)("%s is a link to a screen and back", (link, route) => {
+  expect(linkOf(route)).toBe(link);
+  expect(routeOf(link)).toEqual(route);
+});
+
+test.each([
+  ["#/nowhere", ""],
+  ["#/%", ""],
+  ["#top", ""],
+  ["#/practice", ""],
+  ["#/times-tables/77", "#/times-tables"],
+  ["#/piano/lesson", "#/piano"],
+  ["#/grown-ups/secrets", "#/grown-ups"],
+])("%s, which makes no sense, leads somewhere that does", (link, to) => {
+  expect(linkOf(routeOf(link))).toBe(to);
+});
+
+test("closing screens opened by a link always ends up at home", () => {
+  for (const [link, start] of SCREENS) {
+    let route = start;
+    for (let i = 0; i < 5 && route.at !== "home"; i++) route = parentOf(route);
+    expect(route, link).toEqual(HOME);
+  }
+  expect(parentOf(routeOf("#/lesson/EN.Y1.WR.1.k1"))).toEqual({ at: "choose", place: "EN" });
+});

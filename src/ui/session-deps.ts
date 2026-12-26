@@ -1,8 +1,10 @@
 // What a session needs from the app. Kept apart from services.ts because it pulls in every widget, and services.ts is
 // part of the first download.
 import type { UnitId } from "../core/curriculum/types";
-import type { Journey } from "../core/journeys/types";
-import type { Topic } from "../core/planner/topics";
+import { findUnit } from "../core/curriculum/graph";
+import { viewJourney } from "../core/journeys/journeys";
+import { computeMastery } from "../core/learner/mastery";
+import { topicsFor } from "../core/planner/topics";
 import { runFinaleSession } from "../core/session/finale";
 import { runPractice } from "../core/session/practice";
 import { runSession, type SessionDeps, type SessionEnd } from "../core/session/session";
@@ -12,22 +14,36 @@ import { makeRng } from "../core/util/rng";
 import { THEMES } from "../content/themes";
 import { canRender } from "../widgets/registry";
 import { sessionSeed } from "./checks";
+import type { Activity } from "./route";
 import { type Profile, scopeFor, services } from "./services";
 
-/** What the child chose to do. */
-export type Activity = { kind: "lesson" | "practice"; unit: UnitId } | { kind: "topic_check"; topic: Topic } | { kind: "finale"; journey: Journey };
-
-/** The session for what the child chose. Without a choice, Pip picks. */
-export function startSession(p: Profile, activity?: Activity): Generator<Step, SessionEnd, StepResponse> {
-  switch (activity?.kind) {
-    case "practice":
-      return runPractice(sessionDeps(p), activity.unit);
-    case "topic_check":
-      return runTopicCheck(sessionDeps(p), activity.topic, scopeFor(p).year);
-    case "finale":
-      return runFinaleSession(sessionDeps(p), activity.journey);
-    default:
-      return runSession(sessionDeps(p, activity?.unit));
+/**
+ * The session for what the child chose. Without a choice, Pip picks. Undefined if there is no such thing for this child, or
+ * it isn't open to them yet: a link can be old, or meant for another child.
+ */
+export function startSession(p: Profile, activity?: Activity): Generator<Step, SessionEnd, StepResponse> | undefined {
+  if (!activity) return runSession(sessionDeps(p));
+  const { curriculum, packs, log, clock } = services;
+  const teachable = (u: UnitId) => packs[u] !== undefined;
+  switch (activity.kind) {
+    case "lesson":
+    case "practice": {
+      const { kind, unit } = activity;
+      if (!teachable(unit) || !findUnit(curriculum, unit)) return undefined;
+      return kind === "practice" ? runPractice(sessionDeps(p), unit) : runSession(sessionDeps(p, unit));
+    }
+    case "topic_check": {
+      const events = log.all();
+      const topics = topicsFor(curriculum, computeMastery(events, curriculum), scopeFor(p), teachable, clock.now(), events);
+      const topic = topics.find((t) => t.id === activity.topic && t.lessonsToCheck === 0);
+      return topic && runTopicCheck(sessionDeps(p), topic, scopeFor(p).year);
+    }
+    case "finale": {
+      const events = log.all();
+      const journey = curriculum.journeys?.find((j) => j.id === activity.journey);
+      const open = journey && viewJourney(curriculum, journey, computeMastery(events, curriculum), events).finale !== "locked";
+      return open ? runFinaleSession(sessionDeps(p), journey) : undefined;
+    }
   }
 }
 
