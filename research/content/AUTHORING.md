@@ -160,8 +160,8 @@ A beat can be a step that Pip and the child do together: the widget is on screen
 ```
 
 - A miss gets its `react` line and another go, on the same work. After two misses Pip offers **Show me**. So `other` says how to do it, and never only that it's wrong.
-- `"carry": true` starts the widget from what the child made in the beat before, so a lesson builds one thing. Both beats must be `together`, with the same widget, and it must be one that takes a `start` (`text-editor`, `code-build`, `base-10-build`, `clock-set`). Write `start` anyway: it is what the check and the storyboard use.
-- Any widget works. With `text-editor`, Pip reacts as soon as the step is right. With the others, the child presses Check. A widget can do the same by calling `onWork` with the child's work each time it changes.
+- `"carry": true` starts the widget from what the child made in the beat before, so a lesson builds one thing. Both beats must be `together`, with the same widget, and it must be one that takes a `start` (`text-editor`, `circuit-build`, `code-build`, `base-10-build`, `clock-set`). Write `start` anyway: it is what the check and the storyboard use.
+- Any widget works. With `text-editor` and `circuit-build`, Pip reacts as soon as the step is right. With the others, the child presses Check. A widget can do the same by calling `onWork` with the child's work each time it changes.
 
 Shape of a lesson: a real thing to make or fix, one new idea in each step, Pip's planted mistake as a step to put right, and a last step that is the child's own. Name the idea after they have done it ("It leans over! Leaning letters are called italic."), not before.
 
@@ -846,6 +846,75 @@ Give exactly one of `options`, `statement`, `order` or `widget`. An option or ca
 
 ### Moving diagrams
 The `Animate` scene takes a diagram (`w`, `h`, `elements`) whose elements may also have `at` / `until` (when they appear and go, 0–1 of the beat), `move: {x, y, from?, to?}`, `orbit: {x, y, turns?, tilt?}` and `shake`. Use it when the movement is the idea (water climbing a stem, the Moon going round the Earth). The storyboard shows the last frame.
+
+### The circuit kit (`circuit-build`)
+One loop of places, and a tray of parts to put in them. The circuit does what a real one would: bulbs glow, buzzers buzz and motors turn, more with more cells and less when more parts share the push. Tapping a switch presses it. Things tried in the loop are listed as "It works" or "It's off".
+
+| Param | |
+|---|---|
+| `start` | `{"loop": [4 to 8 pieces]}`, clockwise from the top left: one on each side, the rest along the top and bottom. Pieces: `wire gap cell cell-back bulb buzzer motor switch-open switch-closed`, or a thing to test |
+| `tray` | `wire gap cell bulb buzzer motor switch` and things to test, up to 10. `gap` is "take out". `[]`: the child can only press the switches |
+| `goals` | 1 to 6, each one checked: any circuit that meets them all is right |
+| `symbols` | draws it as a circuit diagram, and leaves the names off the tray |
+| `turn` | tapping a cell turns it round |
+
+Things to test: steel spoon, steel key, copper coin, gold ring, steel paper clip, steel bolt, pencil lead (dimmer than metal), plastic spoon, shiny plastic spoon (looks just like the steel one), plastic ruler, wooden log, glass cup, rubber glove, rubber balloon, wax crayon, wool scarf, clay brick. Also steel scissors, steel can, gold crown and plastic bottle. Add more in `src/core/things.ts`.
+
+The answer is one right circuit, `{"loop": […], "tested"?: […]}`.
+
+| Goal | Met when |
+|---|---|
+| `{"works": true}` or `false` | its bulbs, buzzers and motors are on, or it has some and they are off |
+| `{"parts": {"bulb": 2, "gap": 0}}` | it has exactly this many of each one named: `cell bulb buzzer motor switch wire gap` |
+| `{"push": "more"}` or `"less"` | each bulb, buzzer or motor gets more or less than at the start of the step |
+| `{"holds": ["steel key"]}` | one of these is in the loop |
+| `{"tested": ["steel key", "clay brick"]}` | each has been tried while the rest of the circuit worked, so it was a fair test |
+
+A goal's `key` works as in the text editor (§16). Let the child find out first: "I say a tiny gap doesn't matter. Take out one piece of wire, and see if I'm right!"
+
+### The magnet lab (`magnet-lab`)
+A magnet to play with, in one of two places. Dragging, tapping and the arrow keys all work.
+
+- **On a table:** `"things": [1 to 8 things]`, the same names as in the circuit kit. Magnetic things jump onto the magnet when an end comes near, and what was tried is listed as "It sticks" or "It doesn't". `"card": true` lays a sheet of card over them; the magnet works through it.
+- **On a track:** `"other": "NS" | "SN" | "steel"` is the bar at the far end, by its poles from left to right. The child pushes their own magnet up to it, and can turn either one round. `"hide": true` hides what the bar is. `"start": {"mine": "SN"}` sets which way round the child's magnet begins (`NS` if left out).
+
+The answer says what was done: `{"tried": […], "stuck": […]}` on a table, `{"mine", "other", "touching", "seen": ["S attract", "N repel"]}` on a track. `seen` names the end of the child's magnet that faced the bar.
+
+| Goal | Met when |
+|---|---|
+| `{"tried": […]}`, `{"stuck": […]}` | the magnet has been near each of these; each of these is on it |
+| `{"saw": "repel", "end"?: "S"}` | the bars did this, with this end of the child's magnet facing |
+| `{"bothEnds": true}` | both ends of the child's magnet have been tried |
+| `{"touching": true}` | the bars are together now |
+
+Only steel things are magnetic here. Steel never repels: that is how a child tells a magnet from plain steel.
+
+### The light lab (`light-lab`)
+Light to play with, in one of three places. Give exactly one of `box`, `shadow` or `beam`.
+
+- **A dark box:** `"box": [1 to 6 things]`, looked at through a peephole. The lid can be open, open a crack, or shut. In the dark only things that make their own light can be seen (`torch`, `phone screen`). `"torch": true` adds a torch that shines in through the side.
+- **A shadow theatre:** `"shadow": [1 to 4 things]`. A thing 8 cm tall is held 10, 20, 30 or 40 cm from a torch, in front of a sheet 60 cm away, so its shadow is 48, 24, 16 or 12 cm tall. Card, brick and teddy make a dark shadow, tissue paper a faint one, and clear plastic and glass hardly any. `"measure": true` adds a ruler and a table to fill in; `"rays": true` draws the edges of the light.
+- **A beam:** `"beam"` is a board at night, in rows of squares.
+
+| Square | What it is |
+|---|---|
+| `>` `<` `^` `v` | the torch, one to a board. `"turn": true` lets the child turn it. |
+| `/` `\` | a mirror: a tap turns it to the other one. In JSON, `\` is written `\\`. |
+| `E` `G` | Pip's eye, a gem: where the light must get to |
+| `B` `R` | a book, a rock: rough, so they scatter light every way, once |
+| `#` | a black block, which stops light |
+| `\|` | a card as tall as the board. Fill the whole column. `"holes": [1, 0]` gives the row of the hole in each card, from the left; a tap moves it down. |
+
+The answer says how things are and what was done: `{"thing", "lid", "torch", "dark": […]}` for the box, `{"thing", "cm", "shadows": […], "sizes": […]}` for shadows, and `{"beam": [rows], "holes": […]}` for a beam. `start` has the same shape; without it the first thing is in the open box, nothing is in front of the torch, and the board is as given.
+
+| Goal | Met when |
+|---|---|
+| `{"thing"}`, `{"lid"}`, `{"torch"}`, `{"cm"}` | that is how things are now |
+| `{"dark": […]}` | each of these has been looked for with the lid shut and the torch off |
+| `{"shadows": […]}`, `{"sizes": [10, 20]}` | each shadow has been seen; the shadow has been measured at each distance |
+| `{"hits": true}` | the light gets to every eye and gem on the board |
+
+No candles in the box: children might copy it.
 
 ### Science rules
 - **True now and true later.** Don't teach a simplification that must be unlearned: not "heavy things sink", "plants eat soil", "the Sun moves round us", "all metals are magnetic", "electricity gets used up". Say "most", "many" or "usually" when there are exceptions, and never key an exception as wrong.

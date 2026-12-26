@@ -20,7 +20,7 @@ export interface YourTurnResult {
 /** Which of the your-turn's `react` lines fits this response. */
 export function reactionKey(yt: YourTurn, response: Answer, check: AnswerCheck | undefined = yt.check ?? defaultCheck(yt.widget)): { key: string; correct: boolean } {
   if (answersEqual(expectedAnswer(yt), response, check)) return { key: "correct", correct: true };
-  const goal = check?.kind === "document" ? missingGoal(check, response)?.key : undefined;
+  const goal = check && "goals" in check ? missingGoal(check, response)?.key : undefined;
   const key = goal ?? yt.diagnose?.find((x) => answersEqual(x.response, response, check))?.key;
   return { key: key && yt.react[key] ? key : "other", correct: false };
 }

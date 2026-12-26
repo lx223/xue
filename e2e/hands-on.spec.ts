@@ -1,6 +1,8 @@
-// Lessons where the child does the thing: Pip and the child make a poster in the text editor, one step at a time.
+// Lessons where the child does the thing: a poster made with Pip in the text editor, and circuits built and tested.
 import type { Page } from "@playwright/test";
-import { expect, expectFits, history, openAs, play, SAM, skipDressUp, test } from "./pip";
+import type { Circuit } from "../src/core/circuit/circuit";
+import type { WidgetSpec } from "../src/core/content/types";
+import { buildCircuit, expect, expectFits, history, openAs, type PipWindow, play, SAM, skipDressUp, test } from "./pip";
 
 async function openPosterLesson(page: Page) {
   await openAs(page, SAM, []);
@@ -94,4 +96,184 @@ test("the questions after it are done in the editor too", async ({ page }) => {
   expect(widgets).toContain("text-editor");
   await skipDressUp(page);
   await expect(page.getByRole("button", { name: /Change how your writing looks.*learnt/ })).toBeVisible();
+});
+
+async function openCircuitLesson(page: Page, title: string, year = "Y4") {
+  await openAs(page, { ...SAM, year }, []);
+  await page.getByRole("button", { name: "Choose what to learn" }).click();
+  await page.getByRole("button", { name: /^Science/ }).click();
+  await page.getByRole("button", { name: /^(Electricity|Circuits)/ }).click({ timeout: 30_000 });
+  await page.getByRole("button", { name: title }).click();
+  await expect(page.locator(".session")).toBeVisible();
+}
+
+/** Do the circuit step on screen the way its answer does. */
+async function doStep(page: Page) {
+  const { widget, answer } = (await page.evaluate(() => (window as PipWindow).__beat!.yourTurn))!;
+  await buildCircuit(page, widget as Extract<WidgetSpec, { type: "circuit-build" }>, answer as Circuit);
+}
+
+test("a child builds a circuit, breaks it and mends it", async ({ page }) => {
+  await openCircuitLesson(page, "Build a loop");
+  await play(page, { knows: () => false }, (s) => s.kind === "episode");
+  const place = (n: number) => page.getByRole("button", { name: new RegExp(`^place ${n}:`) });
+  const part = (name: string) => page.getByRole("group", { name: "parts to use" }).getByRole("button", { name, exact: true });
+  const says = page.locator(".ck-says");
+  await expectFits(page, "the first step");
+
+  // drag the bulb into a gap
+  await part("bulb").scrollIntoViewIfNeeded();
+  const [from, to] = [(await part("bulb").boundingBox())!, (await place(1).boundingBox())!];
+  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 5 });
+  await page.mouse.up();
+  await expect(place(1)).toHaveAccessibleName("place 1: bulb");
+  await expect(says).toHaveText("The bulb is off.");
+  await button(page, "Next ▶").click();
+
+  // nothing done yet: a hint, and another go
+  await button(page, "Check ✓").click();
+  await expect(bubble(page)).toContainText("Tap the wire. Then tap a gap.");
+  await place(2).click(); // the place first, then the part
+  await part("wire").click();
+  await expect(bubble(page)).toContainText("Still off!");
+  await button(page, "Next ▶").click();
+  await part("wire").click();
+  await place(4).click();
+  await expect(says).toHaveText("The bulb is lit.");
+  await expect(bubble(page)).toContainText("A circuit needs one complete loop.");
+  await button(page, "Next ▶").click();
+  await part("take out").click();
+  await place(2).click();
+  await expect(says).toHaveText("The bulb is off.");
+  await button(page, "Next ▶").click();
+
+  await doStep(page);
+  await expect(says).toHaveText("The bulb glows a little. The buzzer buzzes quietly.");
+  await button(page, "Next ▶").click();
+  const turns = (await history(page)).filter((e) => e.type === "your_turn");
+  expect(turns.map((t) => t.reaction)).toEqual(["correct", "other", "correct", "correct", "correct"]);
+});
+
+test("things tested in a circuit are written down", async ({ page }) => {
+  await openCircuitLesson(page, "Let it flow or stop it");
+  await play(page, { knows: () => false }, (s) => s.kind === "episode");
+  await doStep(page);
+  await button(page, "Next ▶").click();
+  await doStep(page);
+  const results = page.getByRole("group", { name: "your results" });
+  await expect(results.locator("[data-lit=true] li")).toHaveText(["steel key", "copper coin", "steel paper clip"]);
+  await expect(results.locator("[data-lit=false] li")).toHaveText(["plastic spoon", "wooden log", "rubber glove"]);
+  await expect(bubble(page)).toContainText("Everything that works is made of metal.");
+  await expectFits(page, "the results");
+});
+
+test("circuit diagrams are built from symbols, in the lesson and in the questions after it", async ({ page }) => {
+  await openCircuitLesson(page, "Draw it like an engineer", "Y6");
+  let warmUps = 0;
+  await play(page, { knows: () => warmUps++ > 1, sees: (s) => (s.kind === "item" ? expectFits(page, s.item.widget.type) : undefined) }); // two misses first, so that it is taught
+  await skipDressUp(page);
+  await expect(page.getByRole("button", { name: /Draw it like an engineer.*learnt/ })).toBeVisible();
+});
+
+test("a magnet pulls steel across the table, and two magnets push apart", async ({ page }) => {
+  await openAs(page, { ...SAM, year: "Y3" }, []);
+  await page.getByRole("button", { name: "Choose what to learn" }).click();
+  await page.getByRole("button", { name: /^Science/ }).click();
+  await page.getByRole("button", { name: /^Forces and magnets/ }).click({ timeout: 30_000 });
+  await page.getByRole("button", { name: /^Mission magnet/ }).click();
+  await page.getByRole("button", { name: "Meet the magnets" }).click();
+  await expect(page.locator(".session")).toBeVisible();
+  await play(page, { knows: () => false }, (s) => s.kind === "episode");
+  const thing = (name: string) => page.locator(".mg").getByRole("button", { name });
+  await expectFits(page, "the table");
+
+  // drag the magnet towards the clip: it jumps on before they touch
+  const magnet = page.getByRole("button", { name: /^your magnet/ });
+  const [from, to] = [(await magnet.boundingBox())!, (await thing("steel paper clip").boundingBox())!];
+  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(to.x + to.width / 2 + from.width * 0.6, to.y + to.height * 0.8, { steps: 8 });
+  await page.mouse.up();
+  await expect(thing("steel paper clip, on the magnet")).toBeVisible();
+  for (const t of ["wooden log", "rubber glove"]) await thing(t).click();
+  if (await thing("steel key, on the magnet").isHidden()) await thing("steel key").click(); // it may have jumped on as the magnet went by
+  await expect(bubble(page)).toContainText("It pulls some things towards it.");
+  await button(page, "Next ▶").click();
+
+  await button(page, "Push together").click();
+  await expect(bubble(page)).toContainText("Snap!");
+  await button(page, "Next ▶").click();
+  await magnet.focus();
+  await button(page, "Turn mine").click();
+  await magnet.focus();
+  for (let i = 0; i < 20; i++) await page.keyboard.press("ArrowRight");
+  await expect(page.getByText("They push apart. They repel!")).toBeVisible();
+  await expect(bubble(page)).toContainText("Magnets can do both.");
+  await expectFits(page, "the track");
+});
+
+async function openLightLesson(page: Page, year: string, title: string) {
+  await openAs(page, { ...SAM, year }, []);
+  await page.getByRole("button", { name: "Choose what to learn" }).click();
+  await page.getByRole("button", { name: /^Science/ }).click();
+  await page.getByRole("button", { name: /^Light/ }).click({ timeout: 30_000 });
+  await page.getByRole("button", { name: title }).click();
+  await expect(page.locator(".session")).toBeVisible();
+  await play(page, { knows: () => false }, (s) => s.kind === "episode");
+}
+
+test("a child looks into a dark box, and only the torch can be seen", async ({ page }) => {
+  await openLightLesson(page, "Y3", "No light, no sight");
+  await expectFits(page, "the box");
+  await button(page, "Shut").click();
+  await expect(bubble(page)).toContainText("It's gone black!");
+  await button(page, "Next ▶").click();
+  await button(page, "A crack").click();
+  await expect(bubble(page)).toContainText("a faint shape");
+  await button(page, "Next ▶").click();
+  await button(page, "gold crown").click(); // with the lid open it doesn't count
+  await button(page, "Check ✓").click();
+  await expect(bubble(page)).toContainText("keep the lid shut");
+  await button(page, "Shut").click();
+  for (const t of ["apple", "torch"]) await button(page, t).click();
+  await expect(bubble(page)).toContainText("Only the torch!");
+  await expect(page.getByRole("group", { name: "your results" })).toContainText(/Seen in the dark\s*torch\s*Not seen\s*gold crown\s*apple/);
+});
+
+test("a shadow grows as the dragon is dragged to the torch", async ({ page }) => {
+  await openLightLesson(page, "Y3", "Growing and shrinking shadows");
+  await expectFits(page, "the shadow theatre");
+  const dragon = page.getByRole("slider", { name: /^card dragon/ });
+  const shadow = page.getByTestId("shadow");
+  await expect(shadow).toHaveAttribute("data-size", "16");
+  const box = (await dragon.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x - box.width * 4, box.y + box.height / 2, { steps: 6 });
+  await expect(shadow).toHaveAttribute("data-size", "48"); // it grows on the way, before letting go
+  await page.mouse.up();
+  await expect(bubble(page)).toContainText("It's a giant!");
+  await button(page, "Next ▶").click();
+  await dragon.focus();
+  for (const key of ["ArrowLeft", "ArrowLeft", "ArrowRight", "ArrowRight", "ArrowRight"]) await page.keyboard.press(key);
+  await expect(bubble(page)).toContainText("48, 24, 16, 12.");
+  await expect(page.getByRole("table", { name: "your measurements" })).not.toContainText("?");
+});
+
+test("mirrors and cards send a beam of light to its target", async ({ page }) => {
+  await openLightLesson(page, "Y6", "Straight as an arrow");
+  await expectFits(page, "the cards");
+  await page.getByRole("button", { name: /^card 2,/ }).click();
+  await expect(page.getByText("No light reaches your eye.")).toBeVisible();
+  for (let i = 0; i < 2; i++) await page.getByRole("button", { name: /^card 3,/ }).click();
+  await expect(bubble(page)).toContainText("light travels in straight lines");
+  await button(page, "Next ▶").click();
+  await page.getByRole("button", { name: "hit the card and stop" }).click({ timeout: 20_000 });
+  await button(page, "Next ▶").click();
+  for (const m of ["3,0", "3,3", "1,3", "1,1"]) await page.getByRole("button", { name: `mirror ${m}: turn it` }).click(); // the last ones lie under the beam
+  await expect(page.getByText("The light reaches the gem!")).toBeVisible();
+  await expect(bubble(page)).toContainText("At each mirror it reflected.");
+  await expectFits(page, "the mirrors");
 });

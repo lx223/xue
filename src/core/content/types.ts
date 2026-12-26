@@ -4,7 +4,11 @@ import type { LengthObject, UnitMeasureProps } from "./measure-units";
 import type { IconName } from "./icon-names";
 import type { ColourName, PictureName } from "./picture-names";
 import type { CodeBlock, ProgramCheck, World } from "../code/program";
+import type { Circuit, CircuitGoal, TrayPiece } from "../circuit/circuit";
 import type { DocGoal, DocRow } from "../doc/doc";
+import type { LightGoal, LightLab, LightWork } from "../light/light";
+import type { MagnetGoal, MagnetWork, Other } from "../magnets/magnets";
+import type { Thing } from "../things";
 import type { DocTool } from "../doc/schema";
 import type { Box, Plan, Scoop } from "../solids/cubes";
 import type { NetName } from "../solids/nets";
@@ -474,6 +478,37 @@ export type MoreWidgetSpec =
       /** What the picture button offers. */
       pictures?: IconName[];
     }
+  /** Build and change a series circuit that works as a real one would. Right when it meets every goal. */
+  | {
+      type: "circuit-build";
+      show?: Visual;
+      start: Circuit;
+      goals: CircuitGoal[];
+      /** The parts and things the child can put in. With none, only the switches (and cells, with `turn`) can be changed. */
+      tray: TrayPiece[];
+      /** Draw it as a circuit diagram, with symbols and no names. */
+      symbols?: boolean;
+      /** Tapping a cell turns it round. */
+      turn?: boolean;
+    }
+  /** Try out a magnet: on a table of `things`, or on a track with another bar (`other`). Right when it meets every goal. */
+  | {
+      type: "magnet-lab";
+      show?: Visual;
+      goals: MagnetGoal[];
+      /** What lies on the table. */
+      things?: Thing[];
+      /** Lay a sheet of card between the things and the magnet. */
+      card?: boolean;
+      /** On a track instead: the bar at the far end. */
+      other?: Other;
+      /** Don't say what the bar is, or which end is which. */
+      hide?: boolean;
+      /** What the child has done already. */
+      start?: MagnetWork;
+    }
+  /** Try out light, in one of three labs: a dark `box`, a `shadow` on a sheet, or a `beam` round mirrors. Right when it meets every goal. */
+  | ({ type: "light-lab"; show?: Visual; goals: LightGoal[] } & LightLab)
   | ({
       type: "touch-count";
       show?: Visual;
@@ -548,7 +583,7 @@ export interface Dims {
 }
 
 /** What a child submits (and what a perfect child would submit, for `Item.answer`). */
-export type Answer = number | string | TensOnes | Point | Time | Fraction | Dims | (string | number)[] | [string, string][] | Point[] | MixedNumber | StdForm | Surd | CodeBlock[] | DocRow[];
+export type Answer = number | string | TensOnes | Point | Time | Fraction | Dims | (string | number)[] | [string, string][] | Point[] | MixedNumber | StdForm | Surd | CodeBlock[] | DocRow[] | Circuit | MagnetWork | LightWork;
 
 /** How to compare a response with the expected answer. Inferred from the answer's shape when absent. */
 export type AnswerCheck =
@@ -593,6 +628,10 @@ export type AnswerCheck =
   | ({ kind: "program" } & ProgramCheck)
   /** A page from the text editor: right when it meets every goal (core/doc/doc.ts). `start` is the page before the child's work. */
   | { kind: "document"; goals: DocGoal[]; start?: DocRow[] }
+  /** A circuit: right when it meets every goal (core/circuit/circuit.ts). `start` is the circuit before the child's work. */
+  | { kind: "circuit"; goals: CircuitGoal[]; start: Circuit }
+  | { kind: "magnets"; goals: MagnetGoal[] }
+  | { kind: "light"; goals: LightGoal[] }
   /** Any response that makes `when` true is right ("give an example of…", counterexamples). `when` sees `response` and `answer`. */
   | { kind: "rule"; when: string }
   /** Several solutions: "x = 3 or x = −2", "x = ±√5", "none". Expected: a list of numbers or the same text. */

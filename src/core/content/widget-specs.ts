@@ -10,8 +10,15 @@ import { canMake, fewestCoins, purseHas } from "../grader/money";
 import { gcd2, surd } from "../items/maths";
 import { programProblem, runProgram, codeRows } from "../code/program";
 import { ANSWERS_SCHEMA, BLOCK_NAMES, INPUTS_SCHEMA, PROGRAM_SCHEMA, WORLD_SCHEMA } from "../code/schema";
+import { flip, isCircuit, slotFor, unmetGoal as unmetCircuitGoal } from "../circuit/circuit";
+import { CIRCUIT_GOALS_SCHEMA, CIRCUIT_SCHEMA, TRAY_SCHEMA } from "../circuit/schema";
 import { isDoc, readDoc, unmetGoal } from "../doc/doc";
 import { DOC_SCHEMA, DOC_TOOLS, GOALS_SCHEMA, type DocTool } from "../doc/schema";
+import { boardProblems, isLightWork, sameBoard, startOf, unmetGoal as unmetLightGoal } from "../light/light";
+import { LAB_SCHEMA, LIGHT_GOALS_SCHEMA, LIGHT_WORK_SCHEMA } from "../light/schema";
+import { isMagnetWork, pushTogether, turned, unmetGoal as unmetMagnetGoal } from "../magnets/magnets";
+import { MAGNET_GOALS_SCHEMA, MAGNET_WORK_SCHEMA, OTHER_SCHEMA, TABLE_SCHEMA } from "../magnets/schema";
+import { isMagnetic } from "../things";
 import { check, s, type Schema } from "../schema";
 import { splitText } from "./text";
 import type { CodeBlock } from "../code/program";
@@ -740,6 +747,70 @@ export const MORE_WIDGET_SPECS: Record<T, SpecDef> = {
       }
       for (const t of needs) if (!spec.tools.includes(t)) out.push(`a goal needs the tool "${t}"`);
       if (spec.tools.includes("picture") !== !!spec.pictures) out.push(`the picture tool and the pictures it offers go together`);
+      return out;
+    },
+  }),
+
+  "magnet-lab": def("magnet-lab", {
+    schema: s.obj({ type: s.lit("magnet-lab"), show, goals: MAGNET_GOALS_SCHEMA, things: s.opt(TABLE_SCHEMA), card: s.opt(s.bool()), other: s.opt(OTHER_SCHEMA), hide: s.opt(s.bool()), start: s.opt(MAGNET_WORK_SCHEMA) }),
+    check: (spec) => ({ kind: "magnets", goals: spec.goals }),
+    answerProblems: (spec, a) => {
+      const bad = check(MAGNET_WORK_SCHEMA, a, "answer");
+      if (bad.length || !isMagnetWork(a)) return bad;
+      const { things, other, goals, start } = spec;
+      if (!things === !other) return [`give things for a table, or other for a track`];
+      const missing = unmetMagnetGoal(a, goals);
+      const out = missing ? [`the answer doesn't meet the goal ${JSON.stringify(missing)}`] : [];
+      if (!unmetMagnetGoal(start ?? {}, goals)) out.push(`the start already meets every goal`);
+      for (const t of [...(a.tried ?? []), ...(a.stuck ?? [])]) if (!things?.includes(t)) out.push(`"${t}" isn't on the table`);
+      for (const t of a.stuck ?? []) if (!isMagnetic(t)) out.push(`a magnet doesn't pull "${t}"`);
+      // either bar can be turned, so any pole can face any other; but plain steel never repels
+      const canSee = other ? (["NS", "SN"] as const).flatMap((mine) => (other === "steel" ? [other] : [other, turned(other)]).flatMap((o) => pushTogether({ mine, other: o }).seen!)) : [];
+      for (const x of a.seen ?? []) if (!canSee.includes(x)) out.push(`"${x}" can't happen with this bar`);
+      return out;
+    },
+  }),
+
+  "light-lab": def("light-lab", {
+    schema: s.obj({ type: s.lit("light-lab"), show, goals: LIGHT_GOALS_SCHEMA, ...LAB_SCHEMA }),
+    check: (spec) => ({ kind: "light", goals: spec.goals }),
+    answerProblems: (spec, a) => {
+      const bad = check(LIGHT_WORK_SCHEMA, a, "answer");
+      if (bad.length || !isLightWork(a)) return bad;
+      if ([spec.box, spec.shadow, spec.beam].filter(Boolean).length !== 1) return [`give one of box, shadow or beam`];
+      const start = startOf(spec);
+      const missing = unmetLightGoal(a, spec.goals);
+      const out = missing ? [`the answer doesn't meet the goal ${JSON.stringify(missing)}`] : [];
+      if (!unmetLightGoal(start, spec.goals)) out.push(`the start already meets every goal`);
+      const things = spec.box ?? spec.shadow ?? [];
+      for (const t of [a.thing, start.thing, ...(a.dark ?? []), ...(a.shadows ?? [])]) if (t && !things.includes(t)) out.push(`"${t}" isn't one of the things to try`);
+      if (spec.box && !spec.torch && (a.torch || start.torch)) out.push(`the box has no torch: set torch`);
+      if (spec.beam) {
+        out.push(...boardProblems(spec.beam, spec.holes));
+        if (!a.beam || !sameBoard(spec.beam, a.beam, spec.turn)) out.push(`the answer's board must be the spec's, with only mirrors${spec.turn ? " and the torch" : ""} turned`);
+        if ((a.holes ?? []).length !== (spec.holes ?? []).length) out.push(`the answer must give a hole for each card`);
+      }
+      return out;
+    },
+  }),
+
+  "circuit-build": def("circuit-build", {
+    schema: s.obj({ type: s.lit("circuit-build"), show, start: CIRCUIT_SCHEMA, goals: CIRCUIT_GOALS_SCHEMA, tray: TRAY_SCHEMA, symbols: s.opt(s.bool()), turn: s.opt(s.bool()) }),
+    check: (spec) => ({ kind: "circuit", goals: spec.goals, start: spec.start }),
+    answerProblems: (spec, a) => {
+      const bad = check(CIRCUIT_SCHEMA, a, "answer");
+      if (bad.length || !isCircuit(a)) return bad;
+      const { start, goals, tray } = spec;
+      if (a.loop.length !== start.loop.length) return [`the answer has ${a.loop.length} places round the loop, and the start has ${start.loop.length}`];
+      const missing = unmetCircuitGoal(a, goals, start);
+      const out = missing ? [`the answer doesn't meet the goal ${JSON.stringify(missing)}`] : [];
+      if (!unmetCircuitGoal(start, goals, start)) out.push(`the start already meets every goal`);
+      a.loop.forEach((x, i) => {
+        const turned = spec.turn || !x.startsWith("cell") ? flip(start, i).loop[i] : undefined;
+        const canPlace = tray.some((p) => slotFor(p) === x || flip({ loop: [slotFor(p)] }, 0).loop[0] === x);
+        if (x !== start.loop[i] && x !== turned && !canPlace) out.push(`the answer needs "${x}" at place ${i + 1}, and the tray doesn't have it`);
+      });
+      for (const t of goals.flatMap((g) => g.tested ?? [])) if (!tray.includes(t) && !start.loop.includes(t)) out.push(`a goal needs "${t}" tested, and the tray doesn't have it`);
       return out;
     },
   }),
