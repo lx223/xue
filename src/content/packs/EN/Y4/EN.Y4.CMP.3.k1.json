@@ -18,107 +18,319 @@
     "title": "Word-by-word builder",
     "beats": [
       {
-        "scene": "Caption",
-        "props": {
-          "text": "who + did what + where + when"
-        },
-        "say": "Start there. Then move bits about."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "The old dog slept under the table all day. / All day, the old dog slept under the table."
-        },
-        "say": "Same words, two good orders."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "duck",
-            "alt": "duck"
-          }
-        },
-        "say": "I built, \"The boy fed the ducks in his pyjamas.\" The ducks were wearing pyjamas?! What's a clearer order?",
+        "say": "The boy fed the ducks in his pyjamas. The ducks were wearing pyjamas?! Make it clear that it's the boy.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "duck",
-              "alt": "duck"
+            "type": "sentence-train",
+            "trucks": [
+              {
+                "id": "t0",
+                "text": "the boy",
+                "pictures": [
+                  "boy"
+                ]
+              },
+              {
+                "id": "t1",
+                "text": "fed"
+              },
+              {
+                "id": "t2",
+                "text": "the ducks"
+              },
+              {
+                "id": "t3",
+                "text": "in his pyjamas",
+                "job": "how"
+              }
+            ],
+            "means": [
+              {
+                "when": {
+                  "says": [
+                    "The boy fed the ducks in his pyjamas."
+                  ]
+                },
+                "pictures": [
+                  "duck",
+                  "duck",
+                  "t-shirt"
+                ],
+                "says": "Very smart ducks!"
+              },
+              {
+                "when": {
+                  "says": [
+                    "In his pyjamas, the boy fed the ducks."
+                  ]
+                },
+                "pictures": [
+                  "boy",
+                  "t-shirt",
+                  "duck",
+                  "duck"
+                ],
+                "says": "Ah, that makes sense."
+              }
+            ],
+            "start": {
+              "trucks": [
+                "t0",
+                "t1",
+                "t2",
+                "t3"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "In his pyjamas, the boy fed the ducks.",
-                "value": "In his pyjamas, the boy fed the ducks."
-              },
-              {
-                "label": "The boy in the ducks fed his pyjamas.",
-                "value": "The boy in the ducks fed his pyjamas."
-              },
-              {
-                "label": "The ducks fed the boy.",
-                "value": "The ducks fed the boy."
+                "says": [
+                  "In his pyjamas, the boy fed the ducks."
+                ]
               }
             ]
           },
-          "answer": "In his pyjamas, the boy fed the ducks.",
-          "diagnose": [
-            {
-              "response": "The boy in the ducks fed his pyjamas.",
-              "key": "nonsense_accepted"
-            },
-            {
-              "response": "The ducks fed the boy.",
-              "key": "wrong_letter_order"
-            }
-          ],
+          "answer": {
+            "trucks": [
+              "t3",
+              "t0",
+              "t1",
+              "t2"
+            ]
+          },
           "react": {
-            "correct": "Yes! Now we know who's wearing them.",
-            "other": "Put \"in his pyjamas\" next to the boy.",
-            "nonsense_accepted": "Even worse!",
-            "wrong_letter_order": "All the right letters! Now check the order: {answer}."
+            "correct": "Now the pyjamas are next to the boy.",
+            "other": "Put the pyjamas right beside the one who's wearing them."
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "Put the chunks in order.",
+        "say": "Same trucks, but the wrong way round! Who should be doing the creeping?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "drag-order",
-            "items": [
+            "type": "sentence-train",
+            "trucks": [
               {
-                "label": "The hungry fox",
-                "value": "The hungry fox"
+                "id": "t0",
+                "text": "the sleeping farmer"
               },
               {
-                "label": "the sleeping farmer.",
-                "value": "the sleeping farmer."
+                "id": "t1",
+                "text": "crept past"
               },
               {
-                "label": "crept past",
-                "value": "crept past"
+                "id": "t2",
+                "text": "the hungry fox"
               }
             ],
-            "ends": [
-              "first",
-              "last"
+            "means": [
+              {
+                "when": {
+                  "says": [
+                    "The sleeping farmer crept past the hungry fox."
+                  ]
+                },
+                "pictures": [
+                  "farmer",
+                  "zzz",
+                  "fox"
+                ],
+                "says": "Asleep, and creeping?"
+              },
+              {
+                "when": {
+                  "says": [
+                    "The hungry fox crept past the sleeping farmer."
+                  ]
+                },
+                "pictures": [
+                  "fox",
+                  "farmer",
+                  "zzz"
+                ],
+                "says": "Shh!"
+              }
+            ],
+            "start": {
+              "trucks": [
+                "t0",
+                "t1",
+                "t2"
+              ]
+            },
+            "goals": [
+              {
+                "says": [
+                  "The hungry fox crept past the sleeping farmer."
+                ]
+              }
             ]
           },
-          "answer": [
-            "The hungry fox",
-            "crept past",
-            "the sleeping farmer."
-          ],
+          "answer": {
+            "trucks": [
+              "t2",
+              "t1",
+              "t0"
+            ]
+          },
           "react": {
-            "correct": "Yes!",
-            "other": "Who? Did what? Past whom?"
+            "correct": "Say it aloud, and you'll hear when it makes sense.",
+            "other": "Can a sleeping farmer creep?"
+          }
+        }
+      },
+      {
+        "say": "Start small, then build! Make this into a sentence with at least four trucks.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "sentence-train",
+            "trucks": [
+              {
+                "id": "t0",
+                "text": "a dragon",
+                "job": "who",
+                "pictures": [
+                  "dragon"
+                ]
+              },
+              {
+                "id": "t1",
+                "text": "sneezed",
+                "job": "does"
+              },
+              {
+                "id": "t2",
+                "text": "last night",
+                "job": "when",
+                "pictures": [
+                  "night-with-stars"
+                ]
+              },
+              {
+                "id": "t3",
+                "text": "behind the school",
+                "job": "where",
+                "pictures": [
+                  "school"
+                ]
+              },
+              {
+                "id": "t4",
+                "text": "very loudly",
+                "job": "how",
+                "pictures": [
+                  "speaker-high-volume"
+                ]
+              },
+              {
+                "id": "t5",
+                "text": "on my homework",
+                "job": "where",
+                "pictures": [
+                  "memo"
+                ]
+              }
+            ],
+            "start": {
+              "trucks": [
+                "t0",
+                "t1"
+              ]
+            },
+            "goals": [
+              {
+                "jobs": [
+                  [
+                    "when",
+                    "who",
+                    "does",
+                    "where"
+                  ],
+                  [
+                    "when",
+                    "who",
+                    "does",
+                    "how"
+                  ],
+                  [
+                    "where",
+                    "who",
+                    "does",
+                    "how"
+                  ],
+                  [
+                    "where",
+                    "who",
+                    "does",
+                    "when"
+                  ],
+                  [
+                    "how",
+                    "who",
+                    "does",
+                    "where"
+                  ],
+                  [
+                    "how",
+                    "who",
+                    "does",
+                    "when"
+                  ],
+                  [
+                    "who",
+                    "does",
+                    "where",
+                    "when"
+                  ],
+                  [
+                    "who",
+                    "does",
+                    "how",
+                    "where"
+                  ],
+                  [
+                    "who",
+                    "does",
+                    "how",
+                    "when"
+                  ],
+                  [
+                    "who",
+                    "does",
+                    "where",
+                    "how"
+                  ],
+                  [
+                    "who",
+                    "does",
+                    "how",
+                    "where",
+                    "when"
+                  ],
+                  [
+                    "when",
+                    "who",
+                    "does",
+                    "how",
+                    "where"
+                  ]
+                ]
+              }
+            ]
+          },
+          "answer": {
+            "trucks": [
+              "t2",
+              "t0",
+              "t1",
+              "t5"
+            ]
+          },
+          "react": {
+            "correct": "From two trucks to a whole scene. That's how writers build!",
+            "other": "Add when, where or how. The dragon must still sneeze."
           }
         }
       }
@@ -331,6 +543,337 @@
             ],
             "answer": "Out of the tiny box jumped a full-grown lion.",
             "explain": "We have to wait for the lion until the very end."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Put it in order.",
+            "widget": {
+              "type": "sentence-train",
+              "trucks": [
+                {
+                  "id": "t0",
+                  "text": "across the ice"
+                },
+                {
+                  "id": "t1",
+                  "text": "slid"
+                },
+                {
+                  "id": "t2",
+                  "text": "the penguin",
+                  "pictures": [
+                    "penguin"
+                  ]
+                }
+              ],
+              "start": {
+                "trucks": [
+                  "t0",
+                  "t1",
+                  "t2"
+                ]
+              },
+              "goals": [
+                {
+                  "says": [
+                    "The penguin slid across the ice."
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "trucks": [
+                "t2",
+                "t1",
+                "t0"
+              ]
+            },
+            "answerText": "The penguin slid across the ice.",
+            "explain": "The penguin did the sliding."
+          },
+          {
+            "band": 1,
+            "prompt": "Make it longer. Say when.",
+            "widget": {
+              "type": "sentence-train",
+              "trucks": [
+                {
+                  "id": "t0",
+                  "text": "we",
+                  "job": "who"
+                },
+                {
+                  "id": "t1",
+                  "text": "sang",
+                  "job": "does"
+                },
+                {
+                  "id": "t2",
+                  "text": "after school",
+                  "job": "when"
+                },
+                {
+                  "id": "t3",
+                  "text": "the piano",
+                  "job": "who"
+                }
+              ],
+              "start": {
+                "trucks": [
+                  "t0",
+                  "t1"
+                ]
+              },
+              "goals": [
+                {
+                  "says": [
+                    "After school, we sang.",
+                    "We sang after school."
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "trucks": [
+                "t2",
+                "t0",
+                "t1"
+              ]
+            },
+            "answerText": "After school, we sang.",
+            "explain": "After school tells us when."
+          },
+          {
+            "band": 2,
+            "prompt": "The hat belongs to Nan, not the horse! Make it clear.",
+            "widget": {
+              "type": "sentence-train",
+              "trucks": [
+                {
+                  "id": "t0",
+                  "text": "Nan",
+                  "pictures": [
+                    "old-woman"
+                  ]
+                },
+                {
+                  "id": "t1",
+                  "text": "rode"
+                },
+                {
+                  "id": "t2",
+                  "text": "the horse",
+                  "pictures": [
+                    "horse"
+                  ]
+                },
+                {
+                  "id": "t3",
+                  "text": "in her best hat",
+                  "job": "how"
+                }
+              ],
+              "start": {
+                "trucks": [
+                  "t0",
+                  "t1",
+                  "t2",
+                  "t3"
+                ]
+              },
+              "goals": [
+                {
+                  "says": [
+                    "In her best hat, Nan rode the horse."
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "trucks": [
+                "t3",
+                "t0",
+                "t1",
+                "t2"
+              ]
+            },
+            "answerText": "In her best hat, Nan rode the horse.",
+            "explain": "Put the hat next to Nan."
+          },
+          {
+            "band": 2,
+            "prompt": "Put it in order.",
+            "widget": {
+              "type": "sentence-train",
+              "trucks": [
+                {
+                  "id": "t0",
+                  "text": "chased"
+                },
+                {
+                  "id": "t1",
+                  "text": "the postman"
+                },
+                {
+                  "id": "t2",
+                  "text": "down the street"
+                },
+                {
+                  "id": "t3",
+                  "text": "our tiny dog"
+                }
+              ],
+              "start": {
+                "trucks": [
+                  "t0",
+                  "t1",
+                  "t2",
+                  "t3"
+                ]
+              },
+              "goals": [
+                {
+                  "says": [
+                    "Our tiny dog chased the postman down the street."
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "trucks": [
+                "t3",
+                "t0",
+                "t1",
+                "t2"
+              ]
+            },
+            "answerText": "Our tiny dog chased the postman down the street.",
+            "explain": "The dog did the chasing."
+          },
+          {
+            "band": 3,
+            "prompt": "Make it longer. Say where and when.",
+            "widget": {
+              "type": "sentence-train",
+              "trucks": [
+                {
+                  "id": "t0",
+                  "text": "the band",
+                  "job": "who"
+                },
+                {
+                  "id": "t1",
+                  "text": "played",
+                  "job": "does",
+                  "pictures": [
+                    "guitar"
+                  ]
+                },
+                {
+                  "id": "t2",
+                  "text": "in the park",
+                  "job": "where"
+                },
+                {
+                  "id": "t3",
+                  "text": "last Sunday",
+                  "job": "when"
+                },
+                {
+                  "id": "t4",
+                  "text": "because",
+                  "job": "join"
+                }
+              ],
+              "start": {
+                "trucks": [
+                  "t0",
+                  "t1"
+                ]
+              },
+              "goals": [
+                {
+                  "says": [
+                    "Last Sunday, the band played in the park.",
+                    "In the park, the band played last Sunday.",
+                    "The band played in the park last Sunday.",
+                    "The band played last Sunday in the park."
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "trucks": [
+                "t3",
+                "t0",
+                "t1",
+                "t2"
+              ]
+            },
+            "answerText": "Last Sunday, the band played in the park.",
+            "explain": "In the park is where. Last Sunday is when."
+          },
+          {
+            "band": 3,
+            "prompt": "The telescope belongs to Ravi. Make it clear.",
+            "widget": {
+              "type": "sentence-train",
+              "trucks": [
+                {
+                  "id": "t0",
+                  "text": "Ravi"
+                },
+                {
+                  "id": "t1",
+                  "text": "saw"
+                },
+                {
+                  "id": "t2",
+                  "text": "an alien"
+                },
+                {
+                  "id": "t3",
+                  "text": "with his telescope",
+                  "job": "how",
+                  "pictures": [
+                    "telescope"
+                  ]
+                }
+              ],
+              "start": {
+                "trucks": [
+                  "t0",
+                  "t1",
+                  "t2",
+                  "t3"
+                ]
+              },
+              "goals": [
+                {
+                  "says": [
+                    "With his telescope, Ravi saw an alien."
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "trucks": [
+                "t3",
+                "t0",
+                "t1",
+                "t2"
+              ]
+            },
+            "answerText": "With his telescope, Ravi saw an alien.",
+            "explain": "Put the telescope next to Ravi."
           }
         ]
       }

@@ -18,110 +18,225 @@
     "title": "Glue for sentences",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "and   but   or   so"
-          }
-        },
-        "say": "These join two ideas that could stand alone."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "[when]: time / [if]: maybe / [because]: reason / [although]: surprise"
-          }
-        },
-        "say": "Each of these tells you how the ideas fit."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "I wrote, \"I love swimming because I hate getting wet.\" Does that make sense?! Which word fits better?",
+        "say": "I love swimming because I hate getting wet. That makes no sense! Change the coupling.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "sentence-train",
+            "trucks": [
               {
-                "label": "although",
-                "value": "although"
+                "id": "t0",
+                "text": "I love swimming",
+                "stuck": true,
+                "pictures": [
+                  "person-swimming"
+                ]
               },
               {
-                "label": "because",
-                "value": "because"
+                "id": "t1",
+                "text": "because",
+                "job": "join"
               },
               {
-                "label": "so",
-                "value": "so"
-              }
-            ]
-          },
-          "answer": "although",
-          "diagnose": [
-            {
-              "response": "because",
-              "key": "conjunction_mixup"
-            },
-            {
-              "response": "so",
-              "key": "conjunction_mixup"
-            }
-          ],
-          "react": {
-            "correct": "Yes! Although shows a surprise.",
-            "other": "The two ideas pull different ways, so use although.",
-            "conjunction_mixup": "That word joins them in a different way. We need {answer}."
-          }
-        }
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "coat",
-            "alt": "coat"
-          }
-        },
-        "say": "\"You'll be cold ___ you don't wear a coat.\" Which joining word is missing?",
-        "yourTurn": {
-          "widget": {
-            "show": {
-              "kind": "icon",
-              "icon": "coat",
-              "alt": "coat"
-            },
-            "type": "fill-blanks",
-            "text": "{0}",
-            "blanks": [
+                "id": "t2",
+                "text": "I hate getting wet",
+                "stuck": true,
+                "pictures": [
+                  "droplet"
+                ]
+              },
               {
-                "input": "text"
-              }
-            ]
-          },
-          "answer": [
-            "if"
-          ],
-          "check": {
-            "kind": "blanks",
-            "blanks": [
+                "id": "t3",
+                "text": "although",
+                "job": "join"
+              },
               {
-                "kind": "text",
-                "accept": [
-                  "when",
-                  "because"
+                "id": "t4",
+                "text": "so",
+                "job": "join"
+              }
+            ],
+            "start": {
+              "trucks": [
+                "t0",
+                "t1",
+                "t2"
+              ]
+            },
+            "goals": [
+              {
+                "says": [
+                  "I love swimming although I hate getting wet."
                 ]
               }
             ]
           },
+          "answer": {
+            "trucks": [
+              "t0",
+              "t3",
+              "t2"
+            ]
+          },
           "react": {
-            "correct": "Yes! It might happen, or it might not.",
-            "other": "One thing depends on the other. If you don't wear a coat, you'll be cold."
+            "correct": "Although shows a surprise. These joining words are called conjunctions.",
+            "other": "I hate getting wet, but I still swim. Which word shows a surprise?"
+          }
+        }
+      },
+      {
+        "say": "Now warn me! Will I be cold? It depends on my coat.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "sentence-train",
+            "trucks": [
+              {
+                "id": "t0",
+                "text": "you'll be cold",
+                "stuck": true,
+                "pictures": [
+                  "cold-face"
+                ]
+              },
+              {
+                "id": "t1",
+                "text": "you don't wear a coat",
+                "stuck": true,
+                "pictures": [
+                  "coat"
+                ]
+              },
+              {
+                "id": "t2",
+                "text": "if",
+                "job": "join"
+              },
+              {
+                "id": "t3",
+                "text": "but",
+                "job": "join"
+              },
+              {
+                "id": "t4",
+                "text": "so",
+                "job": "join"
+              }
+            ],
+            "start": {
+              "trucks": [
+                "t0",
+                "t1"
+              ]
+            },
+            "goals": [
+              {
+                "says": [
+                  "You'll be cold if you don't wear a coat."
+                ]
+              }
+            ]
+          },
+          "answer": {
+            "trucks": [
+              "t0",
+              "t2",
+              "t1"
+            ]
+          },
+          "react": {
+            "correct": "If tells us that it might happen, or it might not.",
+            "other": "Being cold depends on the coat. Which word shows that?"
+          }
+        }
+      },
+      {
+        "say": "Now it's your story. I ran home. Why? Or what happened next?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "sentence-train",
+            "trucks": [
+              {
+                "id": "t0",
+                "text": "I ran home",
+                "job": "idea",
+                "pictures": [
+                  "house"
+                ]
+              },
+              {
+                "id": "t1",
+                "text": "it was raining",
+                "job": "idea",
+                "pictures": [
+                  "cloud-with-rain"
+                ]
+              },
+              {
+                "id": "t2",
+                "text": "my shoe fell off",
+                "job": "idea",
+                "pictures": [
+                  "running-shoe"
+                ]
+              },
+              {
+                "id": "t3",
+                "text": "a dog chased me",
+                "job": "idea",
+                "pictures": [
+                  "dog"
+                ]
+              },
+              {
+                "id": "t4",
+                "text": "because",
+                "job": "join"
+              },
+              {
+                "id": "t5",
+                "text": "but",
+                "job": "join"
+              },
+              {
+                "id": "t6",
+                "text": "so",
+                "job": "join"
+              }
+            ],
+            "start": {
+              "trucks": [
+                "t0"
+              ]
+            },
+            "goals": [
+              {
+                "jobs": [
+                  [
+                    "idea",
+                    "join",
+                    "idea"
+                  ],
+                  [
+                    "join",
+                    "idea",
+                    "idea"
+                  ]
+                ]
+              }
+            ]
+          },
+          "answer": {
+            "trucks": [
+              "t0",
+              "t4",
+              "t1"
+            ]
+          },
+          "react": {
+            "correct": "Two ideas, one coupling. That's a longer sentence!",
+            "other": "You need another idea, and a joining word between them."
           }
         }
       }
@@ -422,6 +537,365 @@
               }
             ],
             "explain": "If it snows... if you need help."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Give a reason. Couple the ideas together.",
+            "widget": {
+              "type": "sentence-train",
+              "trucks": [
+                {
+                  "id": "t0",
+                  "text": "I'm smiling",
+                  "stuck": true
+                },
+                {
+                  "id": "t1",
+                  "text": "it's my birthday",
+                  "stuck": true,
+                  "pictures": [
+                    "birthday-cake"
+                  ]
+                },
+                {
+                  "id": "t2",
+                  "text": "because",
+                  "job": "join"
+                },
+                {
+                  "id": "t3",
+                  "text": "or",
+                  "job": "join"
+                }
+              ],
+              "start": {
+                "trucks": [
+                  "t0",
+                  "t1"
+                ]
+              },
+              "goals": [
+                {
+                  "says": [
+                    "I'm smiling because it's my birthday."
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "trucks": [
+                "t0",
+                "t2",
+                "t1"
+              ]
+            },
+            "answerText": "I'm smiling because it's my birthday.",
+            "explain": "Because gives a reason."
+          },
+          {
+            "band": 1,
+            "prompt": "Show that the two ideas are different.",
+            "widget": {
+              "type": "sentence-train",
+              "trucks": [
+                {
+                  "id": "t0",
+                  "text": "Jo likes cats",
+                  "stuck": true,
+                  "pictures": [
+                    "cat"
+                  ]
+                },
+                {
+                  "id": "t1",
+                  "text": "I like dogs",
+                  "stuck": true,
+                  "pictures": [
+                    "dog"
+                  ]
+                },
+                {
+                  "id": "t2",
+                  "text": "but",
+                  "job": "join"
+                },
+                {
+                  "id": "t3",
+                  "text": "if",
+                  "job": "join"
+                }
+              ],
+              "start": {
+                "trucks": [
+                  "t0",
+                  "t1"
+                ]
+              },
+              "goals": [
+                {
+                  "says": [
+                    "Jo likes cats but I like dogs."
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "trucks": [
+                "t0",
+                "t2",
+                "t1"
+              ]
+            },
+            "answerText": "Jo likes cats but I like dogs.",
+            "explain": "But shows a difference."
+          },
+          {
+            "band": 2,
+            "prompt": "Change the joining word.",
+            "widget": {
+              "type": "sentence-train",
+              "trucks": [
+                {
+                  "id": "t0",
+                  "text": "wash your hands",
+                  "stuck": true,
+                  "pictures": [
+                    "soap"
+                  ]
+                },
+                {
+                  "id": "t1",
+                  "text": "after",
+                  "job": "join"
+                },
+                {
+                  "id": "t2",
+                  "text": "you eat",
+                  "stuck": true,
+                  "pictures": [
+                    "fork-and-knife"
+                  ]
+                },
+                {
+                  "id": "t3",
+                  "text": "before",
+                  "job": "join"
+                },
+                {
+                  "id": "t4",
+                  "text": "but",
+                  "job": "join"
+                }
+              ],
+              "start": {
+                "trucks": [
+                  "t0",
+                  "t1",
+                  "t2"
+                ]
+              },
+              "goals": [
+                {
+                  "says": [
+                    "Wash your hands before you eat."
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "trucks": [
+                "t0",
+                "t3",
+                "t2"
+              ]
+            },
+            "answerText": "Wash your hands before you eat.",
+            "explain": "Clean hands come first."
+          },
+          {
+            "band": 2,
+            "prompt": "Change the joining word.",
+            "widget": {
+              "type": "sentence-train",
+              "trucks": [
+                {
+                  "id": "t0",
+                  "text": "the bus was late",
+                  "stuck": true,
+                  "pictures": [
+                    "bus"
+                  ]
+                },
+                {
+                  "id": "t1",
+                  "text": "because",
+                  "job": "join"
+                },
+                {
+                  "id": "t2",
+                  "text": "we walked",
+                  "stuck": true,
+                  "pictures": [
+                    "person-walking"
+                  ]
+                },
+                {
+                  "id": "t3",
+                  "text": "so",
+                  "job": "join"
+                },
+                {
+                  "id": "t4",
+                  "text": "or",
+                  "job": "join"
+                }
+              ],
+              "start": {
+                "trucks": [
+                  "t0",
+                  "t1",
+                  "t2"
+                ]
+              },
+              "goals": [
+                {
+                  "says": [
+                    "The bus was late so we walked."
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "trucks": [
+                "t0",
+                "t3",
+                "t2"
+              ]
+            },
+            "answerText": "The bus was late so we walked.",
+            "explain": "The late bus led to the walk."
+          },
+          {
+            "band": 3,
+            "prompt": "Change the joining word.",
+            "widget": {
+              "type": "sentence-train",
+              "trucks": [
+                {
+                  "id": "t0",
+                  "text": "she finished the race",
+                  "stuck": true
+                },
+                {
+                  "id": "t1",
+                  "text": "because",
+                  "job": "join"
+                },
+                {
+                  "id": "t2",
+                  "text": "her foot hurt",
+                  "stuck": true
+                },
+                {
+                  "id": "t3",
+                  "text": "although",
+                  "job": "join"
+                },
+                {
+                  "id": "t4",
+                  "text": "so",
+                  "job": "join"
+                }
+              ],
+              "start": {
+                "trucks": [
+                  "t0",
+                  "t1",
+                  "t2"
+                ]
+              },
+              "goals": [
+                {
+                  "says": [
+                    "She finished the race although her foot hurt."
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "trucks": [
+                "t0",
+                "t3",
+                "t2"
+              ]
+            },
+            "answerText": "She finished the race although her foot hurt.",
+            "explain": "A sore foot makes it a surprise."
+          },
+          {
+            "band": 3,
+            "prompt": "Change the joining word.",
+            "widget": {
+              "type": "sentence-train",
+              "trucks": [
+                {
+                  "id": "t0",
+                  "text": "I read my book",
+                  "stuck": true
+                },
+                {
+                  "id": "t1",
+                  "text": "so",
+                  "job": "join"
+                },
+                {
+                  "id": "t2",
+                  "text": "I waited",
+                  "stuck": true
+                },
+                {
+                  "id": "t3",
+                  "text": "while",
+                  "job": "join"
+                },
+                {
+                  "id": "t4",
+                  "text": "if",
+                  "job": "join"
+                }
+              ],
+              "start": {
+                "trucks": [
+                  "t0",
+                  "t1",
+                  "t2"
+                ]
+              },
+              "goals": [
+                {
+                  "says": [
+                    "I read my book while I waited."
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "trucks": [
+                "t0",
+                "t3",
+                "t2"
+              ]
+            },
+            "answerText": "I read my book while I waited.",
+            "explain": "Both happened at the same time."
           }
         ]
       }

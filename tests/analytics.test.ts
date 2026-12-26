@@ -128,8 +128,8 @@ describe("the filter before the network", () => {
   const captured = (event: string, properties: Record<string, unknown>): CaptureResult => ({ uuid: "u", event, properties, $set: { name: NAME }, $set_once: { $initial_referrer: "x" } });
 
   it("lets through only listed events and details", () => {
-    const e = captured("grown_ups_opened", { token: "t", distinct_id: "$posthog_cookieless", $cookieless_mode: true, $raw_user_agent: "UA", $host: "h", $current_url: "https://x/?a", $referrer: "r", $screen_width: 1, $timezone: "Europe/London", name: NAME });
-    expect(onlyListed(e)).toEqual({ uuid: "u", event: "grown_ups_opened", timestamp: undefined, properties: { token: "t", distinct_id: "$posthog_cookieless", $cookieless_mode: true, $raw_user_agent: "UA", $host: "h" } });
+    const e = captured("grown_ups_opened", { token: "t", distinct_id: "$posthog_cookieless", $cookieless_mode: true, $raw_user_agent: "UA", $host: "h", $current_url: "https://x/?a", $referrer: "r", $screen_width: 1, $timezone: "Europe/London", name: NAME, app: "other" });
+    expect(onlyListed(e)).toEqual({ uuid: "u", event: "grown_ups_opened", timestamp: undefined, properties: { token: "t", distinct_id: "$posthog_cookieless", $cookieless_mode: true, $raw_user_agent: "UA", $host: "h", app: "pip" } });
     for (const other of ["$pageview", "$autocapture", "$identify", "$exception", "toString"]) expect(onlyListed(captured(other, {}))).toBeNull();
   });
 

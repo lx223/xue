@@ -8,12 +8,15 @@ import { clean } from "./events";
  */
 const FROM_POSTHOG = ["token", "distinct_id", "$cookieless_mode", "$process_person_profile", "$raw_user_agent", "$host", "$browser", "$os", "$device_type", "$lib", "$lib_version", "$insert_id", "$time"];
 
+/** Our products share one PostHog project, and `app` tells their events apart. */
+const APP = "pip";
+
 /** The last stop before the network: only listed events, with only listed details. */
 export function onlyListed(e: CaptureResult | null): CaptureResult | null {
   const details = e && clean(e.event, e.properties);
   if (!details) return null;
   const added = FROM_POSTHOG.flatMap((k) => (k in e.properties ? [[k, e.properties[k]]] : []));
-  return { uuid: e.uuid, event: e.event, timestamp: e.timestamp, properties: { ...Object.fromEntries(added), ...details } };
+  return { uuid: e.uuid, event: e.event, timestamp: e.timestamp, properties: { ...Object.fromEntries(added), ...details, app: APP } };
 }
 
 export function start(key: string, host: string) {

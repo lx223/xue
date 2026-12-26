@@ -55,7 +55,7 @@ src/core/magnets      the magnet lab: what sticks, what two bars do, and the goa
 src/core/sheet        the spreadsheet: formulas, and the goals a sheet is marked by
 src/core/database     the database: sorting, filtering and adding records, and the goals it is marked by
 src/core/files        files and folders: opening, naming, saving, filing away, and the goals they are marked by
-src/core/making       tools to make things with: a keyboard, a camera, stop-motion, sound, shapes, a website, punctuation, swapping words, a pegboard for shapes, a lucky dip for chance, slides, turns and flips, and a balance scale
+src/core/making       tools to make things with: a keyboard, a camera, stop-motion, sound, shapes, a website, punctuation, swapping words, a train of sentence parts, a pegboard for shapes, a lucky dip for chance, slides, turns and flips, and a balance scale
 src/core/doc          pages of the text editor: editing them, and the goals they are marked by
 src/core/journeys     lessons joined into journeys: order, a child's place on one, checks (see "Journeys")
 src/core/items        registry.ts + generators/*.ts (code generators and the data-driven "template" generator),
@@ -186,10 +186,7 @@ When a build has a PostHog key, Pip sends a few summaries of how lessons go, so 
 - PostHog runs in cookieless mode: it stores nothing on the device and can't link one day to the next. Everything it can collect by itself is off, and it downloads only when there is something to send.
 - Nothing is sent in development, in a build without a key, or while the test clock is moved. The Playwright build sends to a stand-in on the test server (`.env.e2e`).
 
-To switch it on for the live site:
-1. Create a PostHog project for Pip alone, in the EU region, and turn on **Cookieless tracking** (Settings → Web analytics). Without that, PostHog discards every event.
-2. In this repository's Settings → Secrets and variables → Actions → **Variables**, add `VITE_POSTHOG_KEY` with the project's key. The key is public, so it isn't a secret.
-3. Run the CI workflow on `main` to rebuild and deploy.
+The live site's key is in `.github/workflows/ci.yml`. It is public, so it isn't a secret. It belongs to a PostHog project (EU region) that other products use too, so every Pip event carries `app: pip`: filter by that in PostHog. The project must have **Cookieless tracking** on (Settings → Web analytics), or PostHog discards every event.
 
 ## Installing, offline and updates
 

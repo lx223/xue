@@ -18,109 +18,218 @@
     "title": "Simple, compound, complex",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "simple: one main clause / compound: main + main (and, but, or, so) / complex: main + subordinate (because, when, if...)"
-          }
-        },
-        "say": "Count the clauses. Look at the joiner."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "[When the bell rang,] <the class cheered>."
-          }
-        },
-        "say": "One can stand alone. The other needs help!"
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "\"It's a very long sentence, so it's complex.\" I counted the words! What should I count?",
+        "say": "Make a compound sentence: two main clauses, side by side.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "sentence-train",
+            "trucks": [
               {
-                "label": "the clauses",
-                "value": "the clauses"
+                "id": "t0",
+                "text": "the tide came in",
+                "job": "idea",
+                "pictures": [
+                  "water-wave"
+                ]
               },
               {
-                "label": "the commas",
-                "value": "the commas"
+                "id": "t1",
+                "text": "our castle fell",
+                "job": "idea"
               },
               {
-                "label": "the letters",
-                "value": "the letters"
+                "id": "t2",
+                "text": "so",
+                "job": "join",
+                "comma": true
+              },
+              {
+                "id": "t3",
+                "text": "when",
+                "job": "join"
+              },
+              {
+                "id": "t4",
+                "text": "in the end",
+                "job": "when"
+              }
+            ],
+            "signs": {
+              "idea": "clause",
+              "join": "conjunction"
+            },
+            "start": {
+              "trucks": [
+                "t0",
+                "t1"
+              ]
+            },
+            "goals": [
+              {
+                "says": [
+                  "The tide came in, so our castle fell."
+                ]
               }
             ]
           },
-          "answer": "the clauses",
-          "diagnose": [
-            {
-              "response": "the commas",
-              "key": "clause_count_mixup"
-            }
-          ],
+          "answer": {
+            "trucks": [
+              "t0",
+              "t2",
+              "t1"
+            ]
+          },
           "react": {
-            "correct": "Yes! Long doesn't mean complex.",
-            "other": "Look for verbs with their own subjects. Each one's a clause.",
-            "clause_count_mixup": "I tried. It didn't help."
+            "correct": "So joins equals. Each clause could stand alone: that's compound.",
+            "other": "And, but, or and so join equals. Which one is here?"
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "Zak was tired, but he kept going."
-          }
-        },
-        "say": "Which type is this?",
+        "say": "Same clauses, but now make it complex. One clause must lean on the other.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "marked",
-              "text": "Zak was tired, but he kept going."
+            "type": "sentence-train",
+            "trucks": [
+              {
+                "id": "t0",
+                "text": "the tide came in",
+                "job": "idea",
+                "pictures": [
+                  "water-wave"
+                ]
+              },
+              {
+                "id": "t1",
+                "text": "so",
+                "job": "join",
+                "comma": true
+              },
+              {
+                "id": "t2",
+                "text": "our castle fell",
+                "job": "idea"
+              },
+              {
+                "id": "t3",
+                "text": "when",
+                "job": "join"
+              },
+              {
+                "id": "t4",
+                "text": "and",
+                "job": "join",
+                "comma": true
+              }
+            ],
+            "signs": {
+              "idea": "clause",
+              "join": "conjunction"
             },
-            "options": [
+            "start": {
+              "trucks": [
+                "t0",
+                "t1",
+                "t2"
+              ]
+            },
+            "goals": [
               {
-                "label": "compound",
-                "value": "compound"
-              },
-              {
-                "label": "simple",
-                "value": "simple"
-              },
-              {
-                "label": "complex",
-                "value": "complex"
+                "jobs": [
+                  [
+                    "idea",
+                    "join",
+                    "idea"
+                  ],
+                  [
+                    "join",
+                    "idea",
+                    "idea"
+                  ]
+                ],
+                "has": [
+                  "t3"
+                ]
               }
             ]
           },
-          "answer": "compound",
-          "diagnose": [
-            {
-              "response": "simple",
-              "key": "clause_count_mixup"
-            },
-            {
-              "response": "complex",
-              "key": "clause_count_mixup"
-            }
-          ],
+          "answer": {
+            "trucks": [
+              "t2",
+              "t3",
+              "t0"
+            ]
+          },
           "react": {
-            "correct": "Yes! Main clause, but, main clause.",
-            "other": "Zak was tired. He kept going. Both can stand alone, joined with \"but\".",
-            "clause_count_mixup": "Count the verbs that have someone doing them. It's {answer}."
+            "correct": "When makes one clause lean on the other. That's complex!",
+            "other": "Which conjunction makes a clause that can't stand alone?"
+          }
+        }
+      },
+      {
+        "say": "It's very long, so I said that this one is complex. Count the clauses, and make it simple!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "sentence-train",
+            "trucks": [
+              {
+                "id": "t0",
+                "text": "the very old, very slow train crawled into the station",
+                "job": "idea",
+                "pictures": [
+                  "locomotive"
+                ]
+              },
+              {
+                "id": "t1",
+                "text": "and",
+                "job": "join",
+                "comma": true
+              },
+              {
+                "id": "t2",
+                "text": "we all cheered",
+                "job": "idea",
+                "pictures": [
+                  "clapping-hands"
+                ]
+              },
+              {
+                "id": "t3",
+                "text": "because",
+                "job": "join"
+              }
+            ],
+            "signs": {
+              "idea": "clause",
+              "join": "conjunction"
+            },
+            "start": {
+              "trucks": [
+                "t0",
+                "t1",
+                "t2"
+              ]
+            },
+            "goals": [
+              {
+                "says": [
+                  "The very old, very slow train crawled into the station.",
+                  "We all cheered."
+                ]
+              }
+            ]
+          },
+          "answer": {
+            "trucks": [
+              "t0"
+            ]
+          },
+          "react": {
+            "correct": "One clause is simple, however long it is. Count clauses, not words!",
+            "other": "A simple sentence has one clause."
           }
         }
       }
@@ -385,6 +494,344 @@
               }
             ],
             "explain": "Long, long, long. Bang!"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Make it a compound sentence.",
+            "widget": {
+              "type": "sentence-train",
+              "trucks": [
+                {
+                  "id": "t0",
+                  "text": "I like tea",
+                  "stuck": true
+                },
+                {
+                  "id": "t1",
+                  "text": "my brother likes milk",
+                  "stuck": true,
+                  "pictures": [
+                    "glass-of-milk"
+                  ]
+                },
+                {
+                  "id": "t2",
+                  "text": "but",
+                  "job": "join",
+                  "comma": true
+                },
+                {
+                  "id": "t3",
+                  "text": "because",
+                  "job": "join"
+                }
+              ],
+              "start": {
+                "trucks": [
+                  "t0",
+                  "t1"
+                ]
+              },
+              "goals": [
+                {
+                  "says": [
+                    "I like tea, but my brother likes milk."
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "trucks": [
+                "t0",
+                "t2",
+                "t1"
+              ]
+            },
+            "answerText": "I like tea, but my brother likes milk.",
+            "explain": "But joins two main clauses."
+          },
+          {
+            "band": 1,
+            "prompt": "Make it a complex sentence.",
+            "widget": {
+              "type": "sentence-train",
+              "trucks": [
+                {
+                  "id": "t0",
+                  "text": "we stayed in",
+                  "stuck": true
+                },
+                {
+                  "id": "t1",
+                  "text": "it was icy",
+                  "stuck": true,
+                  "pictures": [
+                    "ice"
+                  ]
+                },
+                {
+                  "id": "t2",
+                  "text": "because",
+                  "job": "join"
+                },
+                {
+                  "id": "t3",
+                  "text": "and",
+                  "job": "join",
+                  "comma": true
+                }
+              ],
+              "start": {
+                "trucks": [
+                  "t0",
+                  "t1"
+                ]
+              },
+              "goals": [
+                {
+                  "says": [
+                    "We stayed in because it was icy."
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "trucks": [
+                "t0",
+                "t2",
+                "t1"
+              ]
+            },
+            "answerText": "We stayed in because it was icy.",
+            "explain": "Because it was icy can't stand alone."
+          },
+          {
+            "band": 2,
+            "prompt": "Turn this compound sentence into a complex one.",
+            "widget": {
+              "type": "sentence-train",
+              "trucks": [
+                {
+                  "id": "t0",
+                  "text": "she was tired",
+                  "stuck": true
+                },
+                {
+                  "id": "t1",
+                  "text": "but",
+                  "job": "join",
+                  "comma": true
+                },
+                {
+                  "id": "t2",
+                  "text": "she kept going",
+                  "stuck": true
+                },
+                {
+                  "id": "t3",
+                  "text": "although",
+                  "job": "join"
+                },
+                {
+                  "id": "t4",
+                  "text": "so",
+                  "job": "join",
+                  "comma": true
+                }
+              ],
+              "start": {
+                "trucks": [
+                  "t0",
+                  "t1",
+                  "t2"
+                ]
+              },
+              "goals": [
+                {
+                  "says": [
+                    "Although she was tired, she kept going."
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "trucks": [
+                "t3",
+                "t0",
+                "t2"
+              ]
+            },
+            "answerText": "Although she was tired, she kept going.",
+            "explain": "Although makes the first clause lean on the second."
+          },
+          {
+            "band": 2,
+            "prompt": "Make it a simple sentence.",
+            "widget": {
+              "type": "sentence-train",
+              "trucks": [
+                {
+                  "id": "t0",
+                  "text": "the door opened",
+                  "job": "idea",
+                  "pictures": [
+                    "door"
+                  ]
+                },
+                {
+                  "id": "t1",
+                  "text": "and",
+                  "job": "join",
+                  "comma": true
+                },
+                {
+                  "id": "t2",
+                  "text": "a cold wind rushed in",
+                  "job": "idea"
+                }
+              ],
+              "start": {
+                "trucks": [
+                  "t0",
+                  "t1",
+                  "t2"
+                ]
+              },
+              "goals": [
+                {
+                  "says": [
+                    "The door opened.",
+                    "A cold wind rushed in."
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "trucks": [
+                "t0"
+              ]
+            },
+            "answerText": "The door opened.",
+            "explain": "A simple sentence has one clause."
+          },
+          {
+            "band": 3,
+            "prompt": "Make it complex, with the leaning clause first.",
+            "widget": {
+              "type": "sentence-train",
+              "trucks": [
+                {
+                  "id": "t0",
+                  "text": "the show began",
+                  "job": "idea"
+                },
+                {
+                  "id": "t1",
+                  "text": "the lights dimmed",
+                  "job": "idea"
+                },
+                {
+                  "id": "t2",
+                  "text": "when",
+                  "job": "join"
+                },
+                {
+                  "id": "t3",
+                  "text": "and",
+                  "job": "join",
+                  "comma": true
+                }
+              ],
+              "start": {
+                "trucks": [
+                  "t0",
+                  "t1"
+                ]
+              },
+              "goals": [
+                {
+                  "says": [
+                    "When the lights dimmed, the show began.",
+                    "When the show began, the lights dimmed."
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "trucks": [
+                "t2",
+                "t1",
+                "t0"
+              ]
+            },
+            "answerText": "When the lights dimmed, the show began.",
+            "explain": "A comma follows the leaning clause."
+          },
+          {
+            "band": 3,
+            "prompt": "Turn this complex sentence into a compound one.",
+            "widget": {
+              "type": "sentence-train",
+              "trucks": [
+                {
+                  "id": "t0",
+                  "text": "because",
+                  "job": "join"
+                },
+                {
+                  "id": "t1",
+                  "text": "the road was flooded",
+                  "stuck": true
+                },
+                {
+                  "id": "t2",
+                  "text": "we turned back",
+                  "stuck": true
+                },
+                {
+                  "id": "t3",
+                  "text": "so",
+                  "job": "join",
+                  "comma": true
+                },
+                {
+                  "id": "t4",
+                  "text": "although",
+                  "job": "join"
+                }
+              ],
+              "start": {
+                "trucks": [
+                  "t0",
+                  "t1",
+                  "t2"
+                ]
+              },
+              "goals": [
+                {
+                  "says": [
+                    "The road was flooded, so we turned back."
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "trucks": [
+                "t1",
+                "t3",
+                "t2"
+              ]
+            },
+            "answerText": "The road was flooded, so we turned back.",
+            "explain": "So joins two main clauses."
           }
         ]
       }
