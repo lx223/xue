@@ -4,13 +4,12 @@
 // The middle of the Earth is (0, 0, 0) and its radius is 1. North is up (+y) and the Sun is far away along −x.
 // Sizes and distances are not to scale: the real Moon would be 60 Earth radii away.
 import {
-  BufferGeometry, DirectionalLight, Float32BufferAttribute, Group, HemisphereLight, type Intersection, Matrix4, Mesh, PerspectiveCamera, Plane, Points, PointsMaterial,
-  Quaternion, Raycaster, Scene, TorusGeometry, Vector2, Vector3, CylinderGeometry, type WebGLRenderer,
+  BufferGeometry, Color, CylinderGeometry, DirectionalLight, Float32BufferAttribute, Group, HemisphereLight, type Intersection, Matrix4, Mesh, type MeshStandardMaterial, PerspectiveCamera, Plane, Points,
+  PointsMaterial, Quaternion, Raycaster, Scene, TorusGeometry, Vector2, Vector3, type WebGLRenderer,
 } from "three";
-import { type Look } from "../core/pip/decorations";
-import type { Mood } from "../core/stages/types";
+import type { Look } from "../core/pip/decorations";
 import { buildPip } from "../pip3d/body";
-import { between, wrap } from "./phases";
+import { between, wrap } from "../core/space/phases";
 import { buildEarth, buildMoon, buildSun, dot, flat, glow } from "./planets";
 
 const { PI, atan2, cos, exp, max, min, sin, tan } = Math;
@@ -26,6 +25,8 @@ const SUN_R = 2.1;
 const HOME = { lon: -2, lat: 53 };
 const PIP = 0.42;
 
+const NIGHT = "#120d33"; // as --night in space3d.css
+
 /** Things only the view from space shows, such as the Moon's path. */
 const EXTRAS = 1;
 
@@ -36,10 +37,46 @@ const moonAt = (angle: number) => {
   return new Vector3(-cos(a) * cos(TILT), -cos(a) * sin(TILT), sin(a)).multiplyScalar(ORBIT_R);
 };
 
-export class MoonScene {
+/** What one picture shows. The scene is shared: each picture on the page has a Shot of its own, and sets it up before drawing. */
+export interface Shot {
   /** Degrees since new moon. Moves smoothly towards `aim`. */
   angle: number;
-  private aim: number;
+  aim: number;
+  place: Place;
+  /** 0 in space, 1 beside Pip. */
+  flown: number;
+  /** Which way the child has turned the view from space, in degrees. No `up` yet: chosen to suit the picture's shape. */
+  round: number;
+  up?: number;
+  /** Width over height. */
+  aspect: number;
+  /** Show the Earth's shadow. */
+  shadow: boolean;
+  /** Show the white ring that says "drag me". */
+  handle: boolean;
+  look: Look;
+}
+
+/** A tall picture has room for a rounder path. */
+const upFor = (s: Shot) => s.up ?? (s.aspect > 1.25 ? 27 : 40);
+
+/** Turn the view from space, by a distance dragged in pixels. */
+export function turnView(s: Shot, dx: number, dy: number) {
+  s.round = max(-75, min(75, s.round - dx * 0.3));
+  s.up = max(6, min(86, upFor(s) + dy * 0.3));
+}
+
+/** Move a shot on by `dt` seconds: the Moon slides to where the child put it, and the view flies between its two places. */
+export function advance(s: Shot, dt: number, calm: boolean) {
+  s.angle += between(s.angle, s.aim) * (calm ? 1 : 1 - exp(-dt * 12));
+  const goal = s.place === "earth" ? 1 : 0;
+  const left = goal - s.flown;
+  s.flown = calm ? goal : s.flown + Math.sign(left) * min(Math.abs(left), dt / 1.5);
+}
+
+export class MoonScene {
+  private shot!: Shot;
+  private dressed?: Look;
   private space = new Scene();
   /** Pip has lights of their own, or the Earth's night would hide them. */
   private front = new Scene();
@@ -55,23 +92,9 @@ export class MoonScene {
   private ring: Mesh;
   private halo: Mesh;
   private shade: Mesh;
-  private place: Place = "space";
-  private flown = 0; // 0 in space, 1 beside Pip
-  /** Which way the child has turned the view from space. */
-  private look = { round: 0, up: 0 }; // `up` is set by the first resize()
-  private mood: Mood = "happy";
-  private moodAt = 0;
-  private hopAt = -9;
-  private turn = 0;
-  private facing = false;
-  private started = false;
 
-  constructor(
-    angle: number,
-    look: Look,
-    private calm: boolean,
-  ) {
-    this.angle = this.aim = angle;
+  constructor() {
+    this.space.background = new Color(NIGHT);
     const { earth, clouds } = buildEarth();
     [this.earth, this.clouds] = [earth, clouds];
     this.moon.scale.setScalar(MOON_R);
@@ -101,7 +124,6 @@ export class MoonScene {
     for (const extra of [ball, flare, air, this.ring, this.halo, this.shade]) extra.layers.set(EXTRAS);
     for (const cam of [this.from.space, this.from.earth, this.flying]) cam.layers.enable(EXTRAS);
 
-    this.pip.dress(look);
     this.pip.root.scale.setScalar(PIP);
     this.stand.add(this.pip.root);
     const key = new DirectionalLight("#fff6e8", 2.2);
@@ -109,42 +131,19 @@ export class MoonScene {
     this.front.add(this.stand, new HemisphereLight("#ffffff", "#ffe9d2", 2.2), key);
   }
 
-  /** Move the Moon. `now` skips the slide. */
-  moveTo(angle: number, now = false) {
-    this.aim = this.angle + between(this.angle, angle);
-    if (now || this.calm) this.angle = this.aim;
-  }
-
-  goTo(place: Place) {
-    this.place = place;
-    if (this.calm) this.flown = place === "earth" ? 1 : 0;
-  }
-
-  showShadow(on: boolean) {
-    this.shade.visible = on;
-  }
-
-  /** The white ring that says "drag me". */
-  showHandle(on: boolean) {
-    this.halo.visible = on;
-  }
-
-  feel(mood: Mood, t: number) {
-    if (mood === "wow") this.hopAt = t;
-    this.mood = mood;
-    this.moodAt = t;
-    this.facing = mood !== "happy";
-  }
-
-  /** Turn the view from space, by a distance dragged in pixels. */
-  turnView(dx: number, dy: number) {
-    this.look.round = max(-75, min(75, this.look.round - dx * 0.3));
-    this.look.up = max(6, min(86, this.look.up + dy * 0.3));
+  /** Give back the memory the painted maps take on the graphics chip. They go back by themselves if the scene is drawn again. */
+  rest() {
+    this.space.traverse((o) => {
+      if (!(o instanceof Mesh)) return;
+      const m = o.material as MeshStandardMaterial;
+      m.map?.dispose();
+      m.bumpMap?.dispose();
+    });
   }
 
   /** The Moon's angle for a point on the picture (−1 to 1 each way), or null if it isn't near the Moon's path. */
   angleUnder(x: number, y: number, grabbing: boolean): number | null {
-    if (this.flown > 0.5) return null;
+    if (this.shot.flown > 0.5) return null;
     const ray = new Raycaster();
     ray.setFromCamera(new Vector2(x, y), this.from.space);
     const hits: Intersection[] = [];
@@ -165,25 +164,30 @@ export class MoonScene {
     const cam = this.camera();
     const spot = (v: Vector3) => {
       const p = v.project(cam);
-      return this.flown < 0.05 && Math.abs(p.x) < 0.97 && Math.abs(p.y) < 0.97 ? { x: (p.x + 1) / 2, y: (1 - p.y) / 2 } : undefined;
+      return this.shot.flown < 0.05 && Math.abs(p.x) < 0.97 && Math.abs(p.y) < 0.97 ? { x: (p.x + 1) / 2, y: (1 - p.y) / 2 } : undefined;
     };
     const m = this.moon.position;
     return { Sun: spot(new Vector3(this.sun.position.x, -SUN_R - 0.45, 0)), Earth: Math.hypot(m.x, m.z - 1.2) < 1.9 ? undefined : spot(new Vector3(0, -1.42, 0)), Moon: spot(new Vector3(m.x, m.y - MOON_R * 1.5 - 0.5, m.z)) };
   }
 
-  /** Move everything on by `dt` seconds. True while something is still moving. */
-  step(dt: number, t: number): boolean {
-    const slide = this.calm || !this.started ? 1 : 1 - exp(-dt * 12);
-    this.angle += (this.aim - this.angle) * slide;
-    const goal = this.place === "earth" ? 1 : 0;
-    this.flown = this.calm ? goal : max(0, min(1, this.flown + Math.sign(goal - this.flown) * min(Math.abs(goal - this.flown), dt / 1.5)));
+  /** Put everything where this shot has it. `t` is the time in seconds, for the small movements; 0 keeps everything still. */
+  set(shot: Shot, t: number) {
+    this.shot = shot;
+    if (this.dressed !== shot.look) {
+      this.dressed = shot.look;
+      this.pip.dress({ ...shot.look, worn: { ...shot.look.worn, hat: "space-helmet" } });
+    }
+    this.shade.visible = shot.shadow;
+    this.halo.visible = shot.handle;
+    this.widen(this.from.space, shot.aspect);
+    this.widen(this.from.earth, shot.aspect);
 
-    const at = moonAt(this.angle);
+    const at = moonAt(shot.angle);
     this.moon.position.copy(at);
     this.moon.rotation.y = atan2(at.z, -at.x); // the same side always faces us
     // The Earth turns to the hour when the Moon is highest in Pip's sky.
     this.earth.rotation.y = atan2(-at.z, at.x) - HOME.lon * RAD;
-    this.clouds.rotation.y = this.earth.rotation.y + (this.calm ? 0 : t * 0.012);
+    this.clouds.rotation.y = this.earth.rotation.y + t * 0.012;
 
     const south = new Vector3(at.x, 0, at.z).normalize();
     const up = south.clone().multiplyScalar(cos(HOME.lat * RAD)).setY(sin(HOME.lat * RAD));
@@ -192,32 +196,25 @@ export class MoonScene {
     this.stand.position.copy(up).multiplyScalar(1 + 1.04 * PIP);
 
     this.aimCameras(up, ahead);
-    // Pip watches the Moon, and turns round to talk to the child.
-    const toChild = this.camera().position.clone().sub(this.stand.position).applyQuaternion(this.stand.quaternion.clone().invert());
-    const turnTo = this.facing ? atan2(toChild.x, toChild.z) : 0;
-    this.turn += (between(this.turn / RAD, turnTo / RAD) * RAD) * (this.calm ? 1 : 1 - exp(-dt * 6));
-    this.pip.pose({ mood: this.mood, talking: false, t: this.calm ? 0 : t, since: this.calm ? Infinity : t - this.moodAt, turn: this.turn, hop: this.calm ? 1 : min(1, (t - this.hopAt) / 0.5) });
-    this.pip.root.position.y *= PIP;
+    this.pip.pose({ mood: "happy", talking: false, t, since: Infinity, turn: 0, hop: 1 });
 
     this.halo.position.copy(at);
     this.halo.quaternion.copy(this.camera().quaternion);
-    this.halo.scale.setScalar(this.calm ? 1 : 1 + sin(t * 3.4) * 0.07);
-    (this.ring.material as { opacity: number }).opacity = 0.75 * (1 - this.flown * 0.7);
-    this.started = true;
-    return !this.calm || Math.abs(this.aim - this.angle) > 0.01;
+    this.halo.scale.setScalar(1 + sin(t * 3.4) * 0.07);
+    (this.ring.material as { opacity: number }).opacity = 0.75 * (1 - shot.flown * 0.7);
   }
 
   private aimCameras(up: Vector3, ahead: Vector3) {
     const { space, earth } = this.from;
-    // From space: back far enough for the Moon's whole path, and for some of the Sun.
+    // From space: back far enough for the Moon's whole path and some of the Sun, clear of Pip's window at the top right.
     const wide = space.aspect > 1.25;
-    const [left, right] = wide ? [-9.6, 4.6] : [-5.9, 4];
+    const [left, right] = wide ? [-9.2, 7.4] : [-5.9, 4];
     this.sun.position.x = wide ? SUN.x : -7.1; // nearer on a narrow screen, so some of it shows
     const middle = new Vector3((left + right) / 2, wide ? 0.45 : 0.75, 0) /* a little low, to leave room for Pip's window */;
     const halfWidth = tan((space.fov / 2) * RAD) * space.aspect;
-    const steep = sin(this.look.up * RAD);
-    const away = max((right - left) / 2 / halfWidth + ORBIT_R * 0.55, (ORBIT_R * (0.62 + steep * 0.5)) / tan((space.fov / 2) * RAD) + ORBIT_R * 0.6);
-    space.position.setFromSphericalCoords(away, (90 - this.look.up) * RAD, this.look.round * RAD).add(middle);
+    const steep = sin(upFor(this.shot) * RAD);
+    const away = max((right - left) / 2 / halfWidth + ORBIT_R * 0.55, (ORBIT_R * (0.78 + steep * 0.5)) / tan((space.fov / 2) * RAD) + ORBIT_R * 0.6);
+    space.position.setFromSphericalCoords(away, (90 - upFor(this.shot)) * RAD, this.shot.round * RAD).add(middle);
     space.lookAt(middle);
     // From the Earth: over Pip's shoulder, looking up at the Moon.
     earth.position.copy(this.stand.position).addScaledVector(up, 1.4).addScaledVector(ahead, -1.75);
@@ -231,9 +228,10 @@ export class MoonScene {
   /** The camera the big picture is taken with: one of the two places, or somewhere on the way. */
   private camera(): PerspectiveCamera {
     const { space, earth } = this.from;
-    if (this.flown <= 0) return space;
-    if (this.flown >= 1) return earth;
-    const k = this.flown * this.flown * (3 - 2 * this.flown);
+    const { flown } = this.shot;
+    if (flown <= 0) return space;
+    if (flown >= 1) return earth;
+    const k = flown * flown * (3 - 2 * flown);
     const cam = this.flying;
     cam.position.lerpVectors(space.position, earth.position, 1 - (1 - k) ** 1.6);
     cam.quaternion.copy(new Quaternion().slerpQuaternions(space.quaternion, earth.quaternion, k));
@@ -244,44 +242,31 @@ export class MoonScene {
     return cam;
   }
 
-  resize(aspect: number) {
-    this.look.up ||= aspect > 1.25 ? 27 : 40; // a tall picture has room for a rounder path
-    for (const cam of [this.from.space, this.from.earth]) {
-      cam.aspect = aspect;
-      cam.updateProjectionMatrix();
+  /** The small round picture: the Moon as Pip sees it, close up, or the view from space when the big picture is Pip's. */
+  drawWindow(gl: WebGLRenderer) {
+    if (this.shot.place === "space") {
+      this.earth.visible = this.clouds.visible = false;
+      this.paint(gl, this.lens, false);
+      this.earth.visible = this.clouds.visible = true;
+      return;
     }
-  }
-
-  /** The Moon as Pip sees it, close up, in a square of `size` pixels. */
-  drawLens(gl: WebGLRenderer, size: number) {
-    this.earth.visible = this.clouds.visible = false;
-    this.paint(gl, size, size, this.lens, false);
-    this.earth.visible = this.clouds.visible = true;
-  }
-
-  drawFromSpace(gl: WebGLRenderer, size: number) {
     const cam = this.from.space;
     const { aspect } = cam;
-    this.resizeOne(cam, 1);
-    this.paint(gl, size, size, cam, true);
-    this.resizeOne(cam, aspect);
+    this.widen(cam, 1);
+    this.paint(gl, cam);
+    this.widen(cam, aspect);
   }
 
-  draw(gl: WebGLRenderer, w: number, h: number) {
-    this.paint(gl, w, h, this.camera(), true);
+  draw(gl: WebGLRenderer) {
+    this.paint(gl, this.camera());
   }
 
-  private resizeOne(cam: PerspectiveCamera, aspect: number) {
+  private widen(cam: PerspectiveCamera, aspect: number) {
     cam.aspect = aspect;
     cam.updateProjectionMatrix();
   }
 
-  private paint(gl: WebGLRenderer, w: number, h: number, cam: PerspectiveCamera, withPip: boolean) {
-    gl.setViewport(0, 0, w, h);
-    gl.setScissor(0, 0, w, h);
-    gl.setScissorTest(true);
-    gl.autoClear = false;
-    gl.clear();
+  private paint(gl: WebGLRenderer, cam: PerspectiveCamera, withPip = true) {
     gl.render(this.space, cam);
     if (withPip) gl.render(this.front, cam);
   }
