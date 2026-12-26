@@ -9,6 +9,7 @@ import type { DocGoal, DocRow } from "../doc/doc";
 import type { DataGoal, DataWork, Table } from "../database/database";
 import type { DataTool } from "../database/schema";
 import type { DeskGoal, DeskWork } from "../files/files";
+import type { Made, MakerSpec } from "../making/making";
 import type { LightGoal, LightLab, LightWork } from "../light/light";
 import type { MagnetGoal, MagnetWork, Other } from "../magnets/magnets";
 import type { Cells, SheetGoal, SheetWork } from "../sheet/sheet";
@@ -523,6 +524,8 @@ export type MoreWidgetSpec =
       /** The cells the child can change. The others can only be looked at. */
       edit: string[];
     }
+  /** Tools to make things with: a keyboard, a camera, a stop-motion film. Right when the work meets every goal. */
+  | ({ show?: Visual } & MakerSpec)
   /** Files and folders: open them, rename them, file them away, and save a picture. Right when it meets every goal. */
   | {
       type: "file-desk";
@@ -614,7 +617,7 @@ export interface Dims {
 }
 
 /** What a child submits (and what a perfect child would submit, for `Item.answer`). */
-export type Answer = number | string | TensOnes | Point | Time | Fraction | Dims | (string | number)[] | [string, string][] | Point[] | MixedNumber | StdForm | Surd | CodeBlock[] | DocRow[] | Circuit | MagnetWork | LightWork | SheetWork | DataWork | DeskWork;
+export type Answer = number | string | TensOnes | Point | Time | Fraction | Dims | (string | number)[] | [string, string][] | Point[] | MixedNumber | StdForm | Surd | CodeBlock[] | DocRow[] | Circuit | MagnetWork | LightWork | SheetWork | DataWork | DeskWork | Made;
 
 /** How to compare a response with the expected answer. Inferred from the answer's shape when absent. */
 export type AnswerCheck =
@@ -664,6 +667,8 @@ export type AnswerCheck =
   | { kind: "magnets"; goals: MagnetGoal[] }
   | { kind: "light"; goals: LightGoal[] }
   | { kind: "files"; goals: DeskGoal[] }
+  /** Something made with a tool (core/making/making.ts): right when it meets every goal of the widget. */
+  | { kind: "made"; spec: MakerSpec }
   | { kind: "sheet"; goals: SheetGoal[]; start: Cells }
   | { kind: "data"; goals: DataGoal[]; table: Table }
   /** Any response that makes `when` true is right ("give an example of…", counterexamples). `when` sees `response` and `answer`. */

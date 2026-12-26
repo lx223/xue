@@ -18,6 +18,7 @@ import { isDataWork, isNumberField, unmetGoal as unmetDataGoal, valuesOf } from 
 import { DATA_GOALS_SCHEMA, DATA_TOOLS, DATA_WORK_SCHEMA, TABLE_SCHEMA as DATA_TABLE_SCHEMA } from "../database/schema";
 import { isDeskWork, MINE, unmetGoal as unmetDeskGoal } from "../files/files";
 import { DESK_GOALS_SCHEMA, DESK_WORK_SCHEMA, FILE_NAMES, STAMPS } from "../files/schema";
+import { madeProblems, MAKERS, type MakerType } from "../making/making";
 import { boardProblems, isLightWork, sameBoard, startOf, unmetGoal as unmetLightGoal } from "../light/light";
 import { LAB_SCHEMA, LIGHT_GOALS_SCHEMA, LIGHT_WORK_SCHEMA } from "../light/schema";
 import { isMagnetWork, pushTogether, turned, unmetGoal as unmetMagnetGoal } from "../magnets/magnets";
@@ -147,6 +148,14 @@ const def = <K extends T>(
   _type: K,
   d: { schema: Schema; check: AnswerCheck["kind"] | ((spec: Of<K>) => AnswerCheck); answerProblems?: (spec: Of<K>, a: unknown) => string[] },
 ): SpecDef => d as unknown as SpecDef;
+
+/** A tool to make something with (core/making): marked by the goals its work must meet. */
+const maker = (type: MakerType) =>
+  def(type, {
+    schema: s.obj({ type: s.lit(type), show, start: MAKERS[type].work, goals: s.arr(MAKERS[type].goal, 1, 6), ...MAKERS[type].props }),
+    check: (spec) => ({ kind: "made", spec }),
+    answerProblems: madeProblems,
+  });
 
 export const MORE_WIDGET_SPECS: Record<T, SpecDef> = {
   "number-line-read": {
@@ -799,6 +808,13 @@ export const MORE_WIDGET_SPECS: Record<T, SpecDef> = {
       return out;
     },
   }),
+
+  typing: maker("typing"),
+  "photo-editor": maker("photo-editor"),
+  "stop-motion": maker("stop-motion"),
+  "sound-editor": maker("sound-editor"),
+  "shape-drawing": maker("shape-drawing"),
+  website: maker("website"),
 
   "file-desk": def("file-desk", {
     schema: s.obj({ type: s.lit("file-desk"), show, start: DESK_WORK_SCHEMA, goals: DESK_GOALS_SCHEMA, folders: s.opt(FILE_NAMES), names: s.opt(FILE_NAMES), stamps: s.opt(STAMPS), saving: s.opt(s.bool()) }),

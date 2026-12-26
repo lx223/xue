@@ -15,103 +15,191 @@
     "title": "Make a stop-motion animation",
     "beats": [
       {
-        "scene": "Caption",
-        "props": {
-          "text": "frame",
-          "sub": "one still picture"
-        },
-        "seconds": 7,
-        "say": "A film is lots of still pictures, one after another. Each picture is a frame."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "header": [
-              "Step",
-              "Do this"
-            ],
-            "rows": [
-              [
-                1,
-                "take a photo"
-              ],
-              [
-                2,
-                "move the toy a tiny bit"
-              ],
-              [
-                3,
-                "go back to 1"
-              ]
-            ]
-          }
-        },
-        "seconds": 8,
-        "say": "Take a photo. Move the toy a tiny bit. Take another. Do it again and again."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "code",
-            "code": [
-              {
-                "do": "repeat",
-                "times": 24,
-                "body": [
-                  {
-                    "do": "act",
-                    "text": "take a photo"
-                  },
-                  {
-                    "do": "act",
-                    "text": "move the toy a tiny bit"
-                  }
-                ]
-              }
-            ]
-          }
-        },
-        "seconds": 5,
-        "say": "That's a loop! Repeat 24 times: photo, tiny move."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "racing-car"
-          }
-        },
-        "seconds": 10,
-        "say": "My toy car jumped across the screen! I moved it a long way each time. How do I make it smooth?",
+        "say": "Let's make my car drive by itself! Take a photo, press Big jump, and take another. Get 4 photos, then press Play.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "stop-motion",
+            "toy": "racing-car",
+            "start": {
+              "frames": [],
+              "at": 0
+            },
+            "goals": [
               {
-                "label": "move it even further",
-                "value": "move it even further"
+                "frames": 4,
+                "key": "frames"
               },
               {
-                "label": "move it a tiny bit each time",
-                "value": "move it a tiny bit each time"
+                "jumpy": 20,
+                "key": "jumpy"
+              },
+              {
+                "played": true,
+                "key": "play"
               }
             ]
           },
-          "answer": "move it a tiny bit each time",
-          "diagnose": [
-            {
-              "response": "move it even further",
-              "key": "big_jumps_smooth"
-            }
-          ],
+          "answer": {
+            "frames": [
+              {
+                "at": 0
+              },
+              {
+                "at": 30
+              },
+              {
+                "at": 60
+              },
+              {
+                "at": 90
+              }
+            ],
+            "at": 90,
+            "played": true
+          },
           "react": {
-            "correct": "Yes! Small moves look smooth.",
-            "other": "Tiny moves between photos make it smooth.",
-            "big_jumps_smooth": "I tried that! It got even jumpier."
+            "correct": "It moves! But it leaps about. A film is lots of still pictures, and each one is a frame.",
+            "other": "Take a photo, then Big jump. Do that till you have 4 photos.",
+            "frames": "You need 4 photos. Move the car before each one.",
+            "jumpy": "Use Big jump this time. We'll try tiny moves next!",
+            "play": "You have your photos. Press Play!"
+          }
+        }
+      },
+      {
+        "say": "I said bigger jumps make it smooth. Let's test tiny moves! Take 6 photos, with a tiny move each time. Then play it.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "stop-motion",
+            "toy": "racing-car",
+            "start": {
+              "frames": [],
+              "at": 0
+            },
+            "goals": [
+              {
+                "frames": 6,
+                "key": "frames"
+              },
+              {
+                "moving": true,
+                "smooth": 10,
+                "key": "smooth"
+              },
+              {
+                "played": true,
+                "key": "play"
+              }
+            ]
+          },
+          "answer": {
+            "frames": [
+              {
+                "at": 0
+              },
+              {
+                "at": 5
+              },
+              {
+                "at": 10
+              },
+              {
+                "at": 15
+              },
+              {
+                "at": 20
+              },
+              {
+                "at": 25
+              }
+            ],
+            "at": 25,
+            "played": true
+          },
+          "react": {
+            "correct": "So smooth! I was wrong. Tiny moves trick your eyes.",
+            "other": "Take a photo, then Tiny move. Do that till you have 6 photos.",
+            "frames": "You need 6 photos. Make a tiny move before each one.",
+            "smooth": "One move is too big, or the car didn't move. Tap that photo and take it out.",
+            "play": "You have your photos. Press Play!"
+          }
+        }
+      },
+      {
+        "say": "Whoops, my hand got into this film! Press Play and look for it. Then take that photo out.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "stop-motion",
+            "toy": "racing-car",
+            "start": {
+              "frames": [
+                {
+                  "at": 0
+                },
+                {
+                  "at": 5
+                },
+                {
+                  "at": 10,
+                  "hand": true
+                },
+                {
+                  "at": 15
+                },
+                {
+                  "at": 20
+                },
+                {
+                  "at": 25
+                }
+              ],
+              "at": 25
+            },
+            "goals": [
+              {
+                "hands": false,
+                "key": "hands"
+              },
+              {
+                "frames": 5,
+                "key": "frames"
+              },
+              {
+                "played": true,
+                "key": "play"
+              }
+            ]
+          },
+          "answer": {
+            "frames": [
+              {
+                "at": 0
+              },
+              {
+                "at": 5
+              },
+              {
+                "at": 15
+              },
+              {
+                "at": 20
+              },
+              {
+                "at": 25
+              }
+            ],
+            "at": 25,
+            "played": true
+          },
+          "react": {
+            "correct": "Gone! One bad frame is easy to take out.",
+            "other": "Tap the photo with my hand in it. Then press Take out.",
+            "hands": "My hand is still in there. Tap that photo, then press Take out.",
+            "frames": "You took out too many! Take some more photos.",
+            "play": "Now press Play, to see it without my hand."
           }
         }
       },
@@ -438,6 +526,293 @@
                 ]
               ]
             }
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "screen",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Film the train. Take 3 photos, and move it before each new one.",
+            "widget": {
+              "type": "stop-motion",
+              "toy": "train",
+              "start": {
+                "frames": [],
+                "at": 0
+              },
+              "goals": [
+                {
+                  "frames": 3
+                },
+                {
+                  "moving": true
+                }
+              ]
+            },
+            "answer": {
+              "frames": [
+                {
+                  "at": 0
+                },
+                {
+                  "at": 5
+                },
+                {
+                  "at": 10
+                }
+              ],
+              "at": 10
+            },
+            "answerText": "photo, move, photo, move, photo",
+            "explain": "Every photo shows the train in a new place."
+          },
+          {
+            "band": 1,
+            "prompt": "Take out the photo with a hand in it.",
+            "widget": {
+              "type": "stop-motion",
+              "toy": "tractor",
+              "start": {
+                "frames": [
+                  {
+                    "at": 0
+                  },
+                  {
+                    "at": 5,
+                    "hand": true
+                  },
+                  {
+                    "at": 10
+                  },
+                  {
+                    "at": 15
+                  }
+                ],
+                "at": 15
+              },
+              "goals": [
+                {
+                  "hands": false
+                },
+                {
+                  "frames": 3
+                }
+              ]
+            },
+            "answer": {
+              "frames": [
+                {
+                  "at": 0
+                },
+                {
+                  "at": 10
+                },
+                {
+                  "at": 15
+                }
+              ],
+              "at": 15
+            },
+            "answerText": "photo 2",
+            "explain": "One bad frame spoils the trick."
+          },
+          {
+            "band": 2,
+            "prompt": "Make a smooth film with 5 photos.",
+            "widget": {
+              "type": "stop-motion",
+              "toy": "snail",
+              "start": {
+                "frames": [],
+                "at": 0
+              },
+              "goals": [
+                {
+                  "frames": 5
+                },
+                {
+                  "moving": true,
+                  "smooth": 10
+                }
+              ]
+            },
+            "answer": {
+              "frames": [
+                {
+                  "at": 0
+                },
+                {
+                  "at": 5
+                },
+                {
+                  "at": 10
+                },
+                {
+                  "at": 15
+                },
+                {
+                  "at": 20
+                }
+              ],
+              "at": 20
+            },
+            "answerText": "a tiny move between every two photos",
+            "explain": "Tiny moves look smooth."
+          },
+          {
+            "band": 2,
+            "prompt": "Two photos are just the same, so the bus stops. Take one of them out.",
+            "widget": {
+              "type": "stop-motion",
+              "toy": "bus",
+              "start": {
+                "frames": [
+                  {
+                    "at": 0
+                  },
+                  {
+                    "at": 5
+                  },
+                  {
+                    "at": 10
+                  },
+                  {
+                    "at": 10
+                  },
+                  {
+                    "at": 15
+                  }
+                ],
+                "at": 15
+              },
+              "goals": [
+                {
+                  "moving": true
+                },
+                {
+                  "frames": 4
+                }
+              ]
+            },
+            "answer": {
+              "frames": [
+                {
+                  "at": 0
+                },
+                {
+                  "at": 5
+                },
+                {
+                  "at": 10
+                },
+                {
+                  "at": 15
+                }
+              ],
+              "at": 15
+            },
+            "answerText": "photo 3 or photo 4",
+            "explain": "The bus must move between every two photos."
+          },
+          {
+            "band": 3,
+            "prompt": "The last photo makes the tractor leap. Take it out, then add 2 smooth ones.",
+            "widget": {
+              "type": "stop-motion",
+              "toy": "tractor",
+              "start": {
+                "frames": [
+                  {
+                    "at": 0
+                  },
+                  {
+                    "at": 5
+                  },
+                  {
+                    "at": 10
+                  },
+                  {
+                    "at": 60
+                  }
+                ],
+                "at": 10
+              },
+              "goals": [
+                {
+                  "frames": 5
+                },
+                {
+                  "moving": true,
+                  "smooth": 10
+                }
+              ]
+            },
+            "answer": {
+              "frames": [
+                {
+                  "at": 0
+                },
+                {
+                  "at": 5
+                },
+                {
+                  "at": 10
+                },
+                {
+                  "at": 15
+                },
+                {
+                  "at": 20
+                }
+              ],
+              "at": 20
+            },
+            "answerText": "take out photo 4, then two tiny moves",
+            "explain": "Then every move is tiny."
+          },
+          {
+            "band": 3,
+            "prompt": "Film the rabbit leaping all the way across. Use big jumps.",
+            "widget": {
+              "type": "stop-motion",
+              "toy": "rabbit",
+              "start": {
+                "frames": [],
+                "at": 0
+              },
+              "goals": [
+                {
+                  "jumpy": 25
+                },
+                {
+                  "reach": 90
+                }
+              ]
+            },
+            "answer": {
+              "frames": [
+                {
+                  "at": 0
+                },
+                {
+                  "at": 30
+                },
+                {
+                  "at": 60
+                },
+                {
+                  "at": 90
+                }
+              ],
+              "at": 90
+            },
+            "answerText": "a big jump between photos",
+            "explain": "Big moves look like leaps."
           }
         ]
       }

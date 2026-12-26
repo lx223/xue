@@ -8,6 +8,13 @@ import type { CodeBlock } from "../src/core/code/program";
 import type { Answer, WidgetSpec } from "../src/core/content/types";
 import type { DataWork } from "../src/core/database/database";
 import { type DeskWork, MINE } from "../src/core/files/files";
+import { BIG, type FilmWork, TINY } from "../src/core/making/film";
+import { type Made, MAKERS, type MakerSpec } from "../src/core/making/making";
+import { type DrawWork, withGroup } from "../src/core/making/drawing";
+import { allOf, type SoundWork } from "../src/core/making/sound";
+import type { SiteWork } from "../src/core/making/website";
+import { type PhotoWork, SIDES } from "../src/core/making/photo";
+import type { TypeWork } from "../src/core/making/typing";
 import { nameOf, type SheetWork } from "../src/core/sheet/sheet";
 import { SCOOPS } from "../src/core/solids/cubes";
 import { foldsInto } from "../src/core/solids/nets";
@@ -305,6 +312,17 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
     case "file-desk":
       if (answer !== widget.start) await workFiles(page, widget, answer as DeskWork);
       return check.click();
+    case "photo-editor":
+      if (answer !== widget.start) await make(page, widget, answer as Made);
+      else if (!widget.start.taken) await root.getByRole("button", { name: "📷 Take the photo" }).click(); // there must be a photo to check
+      return check.click();
+    case "typing":
+    case "stop-motion":
+    case "sound-editor":
+    case "shape-drawing":
+    case "website":
+      if (answer !== widget.start) await make(page, widget, answer as Made);
+      return check.click();
     default:
       throw new Error(`e2e/pip.ts can't answer a "${widget.type}" widget yet: add it to enterAnswer`);
   }
@@ -506,11 +524,166 @@ export async function workFiles(page: Page, widget: Extract<WidgetSpec, { type: 
   if (answer.open) await show(answer.open, answer.files.find((f) => f.id === answer.open)?.folder);
 }
 
+/** Make with the tool what the answer made, one tap at a time. Leaves the step unmarked. */
+export async function make(page: Page, widget: Extract<WidgetSpec, { type: MakerSpec["type"] }>, answer: Made) {
+  const root = page.locator(".ty, .ph, .sm, .se, .sd, .ws");
+  const press = (name: string | RegExp) => root.getByRole("button", { name, exact: true }).click();
+  if (widget.type === "typing") {
+    let now = widget.start.text;
+    const want = (answer as TypeWork).text;
+    for (; !want.startsWith(now); now = now.slice(0, -1)) await press("delete");
+    for (const c of want.slice(now.length)) {
+      if (/[A-Z]/.test(c)) await press("shift");
+      await press(c === " " ? "space" : c === "\n" ? "enter" : c.toLowerCase());
+    }
+  } else if (widget.type === "photo-editor") {
+    const { start } = widget;
+    const want = answer as PhotoWork;
+    if (!start.taken) {
+      if (want.still && !start.still) await press("Hold still");
+      if (want.close && !start.close) await press("Get close");
+      if ((want.light ?? 0) !== (start.light ?? 0)) await press("Light on");
+      return press("📷 Take the photo");
+    }
+    for (let turn = start.turn ?? 0; turn !== (want.turn ?? 0); turn = (turn + 1) % 4) await press("Turn");
+    for (let light = start.light ?? 0, by = Math.sign((want.light ?? 0) - light); light !== (want.light ?? 0); light += by) await press(by > 0 ? "Brighter" : "Darker");
+    if (want.small && !start.small) await press("Smaller");
+    if (want.cut) await press("Crop");
+    for (const [edge, n] of (want.cut ?? []).entries()) for (let i = start.cut?.[edge] ?? 0; i < n; i++) await press(`cut a strip off the ${SIDES[(edge + (want.turn ?? 0)) % 4]}`);
+  } else if (widget.type === "sound-editor") {
+    const want = answer as SoundWork;
+    const kept = allOf(want);
+    const now = allOf(widget.start);
+    const tap = (sound: string) => root.getByRole("button", { name: new RegExp(`^${sound === "…" ? "silence" : sound}, piece`) }).first().click();
+    for (; now[0] !== kept[0]; now.shift()) await press("Trim start");
+    for (; now.at(-1) !== kept.at(-1); now.pop()) await press("Trim end");
+    for (const [i, sound] of now.entries()) {
+      if (kept.includes(sound)) continue;
+      await tap(sound);
+      await press("Split here");
+      await tap(now[i + 1]);
+      await press("Split here");
+      await tap(sound);
+      await press("Delete piece");
+    }
+    for (let m = widget.start.music ?? 0, by = Math.sign((want.music ?? 0) - m); m !== (want.music ?? 0); m += by) await press(by > 0 ? "Louder" : "Quieter");
+    if (want.played && !widget.start.played) {
+      await press("▶ Listen");
+      await expect(root.locator("[data-on]")).toHaveCount(0, { timeout: 30_000 });
+    }
+  } else if (widget.type === "shape-drawing") {
+    const want = (answer as DrawWork).shapes;
+    const { shapes } = structuredClone(widget.start);
+    const at = (id: string) => shapes.findIndex((x) => x.id === id);
+    for (const x of want) {
+      if (at(x.id) >= 0) continue;
+      if (widget.tools.includes("add")) await press(`add a ${x.kind}`);
+      else {
+        const from = shapes.find((y) => y.kind === x.kind)!;
+        await root.getByRole("button", { name: from.id, exact: true }).focus();
+        await page.keyboard.press("Enter");
+        await press("Copy");
+      }
+      shapes.push({ ...x, group: undefined, x: widget.tools.includes("add") ? 50 : shapes.find((y) => y.kind === x.kind)!.x + 12, y: widget.tools.includes("add") ? 50 : shapes.find((y) => y.kind === x.kind)!.y });
+    }
+    const pick = async (id: string) => {
+      await root.getByRole("button", { name: id, exact: true }).focus(); // it may be under another shape
+      await page.keyboard.press("Enter");
+    };
+    for (const [i, x] of want.entries()) {
+      const was = shapes[at(x.id)];
+      if (was.colour === x.colour && at(x.id) === i) continue;
+      if (was.colour !== x.colour) {
+        await pick(x.id);
+        await press(x.colour);
+      }
+      if (at(x.id) === i || i > 0) continue;
+      await pick(x.id);
+      await press("To back");
+      shapes.unshift(...shapes.splice(at(x.id), 1));
+    }
+    if (want.some((x) => x.group && !shapes[at(x.id)].group)) {
+      await press("Pick all");
+      await press("Group");
+      for (const x of shapes) x.group = "all";
+    }
+    const box = (await root.locator(".sd-page").boundingBox())!;
+    for (const x of want) {
+      const was = shapes[at(x.id)];
+      const [dx, dy] = [x.x - was.x, x.y - was.y];
+      if (!dx && !dy) continue;
+      const covers = (y: (typeof shapes)[number]) => Math.abs(y.x - was.x) < y.size / 2 && Math.abs(y.y - was.y) < y.size / 2;
+      if (shapes.slice(at(x.id) + 1).some(covers)) continue; // its group is moved by another of its shapes
+      const px = (v: number, from: number, size: number) => from + (v / 100) * size;
+      await page.mouse.move(px(was.x, box.x, box.width), px(was.y, box.y, box.height));
+      await page.mouse.down();
+      await page.mouse.move(px(x.x, box.x, box.width), px(x.y, box.y, box.height), { steps: 6 });
+      await page.mouse.up();
+      for (const id of withGroup({ shapes }, x.id)) {
+        shapes[at(id)].x += dx;
+        shapes[at(id)].y += dy;
+      }
+    }
+  } else if (widget.type === "website") {
+    const want = answer as SiteWork;
+    const { start } = widget;
+    const go = (title: string) => root.locator(".ws-map").getByRole("button", { name: new RegExp(`^open the page ${title}\\b`) }).click();
+    let at = start.at;
+    for (const to of (want.been ?? []).filter((p) => !start.been?.includes(p))) {
+      const link = start.pages.find((p) => p.title === at)!.rows.find((r) => "to" in r && r.to === to) as { link: string };
+      await root.getByRole("link", { name: link.link, exact: true }).click();
+      at = to;
+    }
+    for (const [i, p] of want.pages.entries()) {
+      const was = start.pages[i].rows;
+      const has = (rows: typeof was, r: (typeof was)[number]) => rows.some((x) => JSON.stringify(x) === JSON.stringify(r));
+      if (p.rows.length === was.length && p.rows.every((r) => has(was, r))) continue;
+      if (at !== p.title) await go(p.title);
+      at = p.title;
+      for (const r of was) if (!has(p.rows, r)) await press("link" in r ? `take out the link ${r.link}` : "text" in r ? r.text : `take out the ${r.picture.replaceAll("-", " ")}`);
+      for (const r of p.rows) {
+        if (has(was, r) || "text" in r) continue;
+        await press("link" in r ? "Add a link" : "Add a picture");
+        const choices = root.locator(".fd-ask");
+        if ("link" in r) {
+          await choices.getByRole("button", { name: r.link, exact: true }).click();
+          await choices.getByRole("button", { name: r.to, exact: true }).click();
+        } else {
+          await choices.getByRole("button", { name: new RegExp(`^${r.picture.replaceAll("-", " ")}`) }).click();
+          if (r.credit) await press("Say who made it");
+        }
+      }
+    }
+  } else {
+    const want = answer as FilmWork;
+    const { frames } = widget.start;
+    let { at } = widget.start;
+    const same = (i: number) => frames[i]?.at === want.frames[i]?.at && !!frames[i]?.hand === !!want.frames[i]?.hand;
+    let shot = frames.length;
+    if (frames.length) {
+      const bad = frames.findIndex((_, i) => !same(i));
+      await press(new RegExp(`^photo ${bad + 1}\\b`));
+      await press(`Take out photo ${bad + 1}`);
+      if (bad === frames.length - 1) at = frames[bad - 1].at;
+      shot--;
+    }
+    for (const f of want.frames.slice(shot)) {
+      for (; f.at - at >= BIG; at += BIG) await press("Big jump");
+      for (; at < f.at; at += TINY) await press("Tiny move");
+      await press("📷 Take a photo");
+    }
+    if (want.played) {
+      await press("▶ Play");
+      await expect(root.locator("[data-playing]")).toHaveCount(0, { timeout: 10_000 });
+    }
+  }
+}
+
 /** A wrong answer of the right shape. */
 export function wrongAnswer(a: Answer, widget: WidgetSpec): Answer {
   if (widget.type === "single-choice" || widget.type === "audio-choice") return widget.options!.find((o) => o.value !== a)!.value;
   if (widget.type === "word-build" || widget.type === "sentence-build") return [...(a as string[])].reverse();
-  if (["text-editor", "circuit-build", "spreadsheet", "file-desk"].includes(widget.type)) return (widget as Extract<WidgetSpec, { type: "text-editor" }>).start; // handed in as it was
+  if (["text-editor", "circuit-build", "spreadsheet", "file-desk", "typing", "photo-editor", "stop-motion", "sound-editor", "shape-drawing", "website"].includes(widget.type)) return (widget as Extract<WidgetSpec, { type: "text-editor" }>).start; // handed in as it was
   if (widget.type === "database") return (widget.start ??= {});
   if (widget.type === "magnet-lab") return widget.start ?? { tried: [] };
   if (widget.type === "light-lab") return (widget.start ??= startOf(widget)); // handed in as it was
@@ -564,6 +737,7 @@ async function watchEpisode(page: Page) {
     if (together && widget.type === "spreadsheet") await fillSheet(page, widget, answer as SheetWork);
     if (together && widget.type === "database") await askDatabase(page, widget, answer as DataWork);
     if (together && widget.type === "file-desk") await workFiles(page, widget, answer as DeskWork);
+    if (together && widget.type in MAKERS) await make(page, widget as MakerSpec, answer as Made);
     if (!(await page.locator(".together[data-done]").isVisible())) await enterAnswer(page, widget, answer);
     await expect(page.locator(".episode .bubble")).toBeVisible();
     await page.getByRole("button", { name: "Next" }).click();

@@ -12,6 +12,7 @@ import { isProgram, programProblem } from "../code/program";
 import { isCircuit, unmetGoal as unmetCircuitGoal } from "../circuit/circuit";
 import { isDataWork, unmetGoal as unmetDataGoal } from "../database/database";
 import { isDeskWork, unmetGoal as unmetDeskGoal } from "../files/files";
+import { unmetGoal as unmetMadeGoal } from "../making/making";
 import { isLightWork, unmetGoal as unmetLightGoal } from "../light/light";
 import { isMagnetWork, unmetGoal as unmetMagnetGoal } from "../magnets/magnets";
 import { isSheetWork, unmetGoal as unmetSheetGoal } from "../sheet/sheet";
@@ -124,6 +125,7 @@ function equalUnder(check: AnswerCheck, expected: unknown, response: unknown): b
     case "magnets":
     case "light":
     case "files":
+    case "made":
     case "sheet":
     case "data":
       return !missingGoal(check, response);
@@ -245,9 +247,10 @@ function equalUnder(check: AnswerCheck, expected: unknown, response: unknown): b
 }
 
 /** For work marked by what it must have (a page, a circuit, a test): the first goal it doesn't meet. */
-export function missingGoal(check: Extract<AnswerCheck, { kind: "document" | "circuit" | "magnets" | "light" | "files" | "sheet" | "data" }>, response: unknown): { key?: string } | undefined {
+export function missingGoal(check: Extract<AnswerCheck, { kind: "document" | "circuit" | "magnets" | "light" | "files" | "made" | "sheet" | "data" }>, response: unknown): { key?: string } | undefined {
   if (check.kind === "circuit") return isCircuit(response) ? unmetCircuitGoal(response, check.goals, check.start) : {};
   if (check.kind === "magnets") return isMagnetWork(response) ? unmetMagnetGoal(response, check.goals) : {};
+  if (check.kind === "made") return unmetMadeGoal(check.spec, response);
   if (check.kind === "files") return isDeskWork(response) ? unmetDeskGoal(response, check.goals) : {};
   if (check.kind === "sheet") return isSheetWork(response) ? unmetSheetGoal(response, check.goals, check.start) : {};
   if (check.kind === "data") return isDataWork(response) ? unmetDataGoal(check.table, response, check.goals) : {};

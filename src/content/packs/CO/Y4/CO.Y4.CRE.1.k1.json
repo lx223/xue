@@ -15,131 +15,226 @@
     "title": "Record and edit sound",
     "beats": [
       {
-        "scene": "Caption",
-        "props": {
-          "text": "... ... Hello!"
-        },
-        "seconds": 6,
-        "say": "I recorded my show. It starts with 5 seconds of nothing!"
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "header": [
-              "Tool",
-              "What it does"
-            ],
-            "rows": [
-              [
-                "trim",
-                "cuts off the ends"
-              ],
-              [
-                "split",
-                "makes two parts"
-              ],
-              [
-                "fade",
-                "slowly gets quieter"
-              ]
-            ]
-          }
-        },
-        "seconds": 7,
-        "say": "I trim the start. Trimming cuts a bit off the beginning or the end."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "header": [
-              "Track",
-              "0 to 10 s",
-              "10 to 20 s"
-            ],
-            "rows": [
-              [
-                "voice",
-                "Hello!",
-                "news"
-              ],
-              [
-                "music",
-                "tune",
-                "tune"
-              ]
-            ]
-          }
-        },
-        "seconds": 8,
-        "say": "Now I add music under my voice. Two sounds at once are called layers, or tracks."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "speaker-high-volume"
-          }
-        },
-        "seconds": 7,
-        "say": "My music was so loud that nobody could hear me! What should I do?",
+        "say": "Here's my very first podcast! Press Listen. Then tell me if it's perfect.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "sound-editor",
+            "start": {
+              "pieces": [
+                [
+                  "…",
+                  "…",
+                  "Hello!",
+                  "cough",
+                  "I'm Pip."
+                ]
+              ]
+            },
+            "goals": [
               {
-                "label": "shout",
-                "value": "shout"
-              },
-              {
-                "label": "turn the music track down",
-                "value": "turn the music track down"
+                "played": true
               }
             ]
           },
-          "answer": "turn the music track down",
+          "answer": {
+            "pieces": [
+              [
+                "…",
+                "…",
+                "Hello!",
+                "cough",
+                "I'm Pip."
+              ]
+            ],
+            "played": true
+          },
           "react": {
-            "correct": "Yes! Quiet music, clear voice.",
-            "other": "Turn down the music track. The voice should be clear."
+            "correct": "Oh. Two seconds of nothing, and then I coughed! Let's edit it.",
+            "other": "Press Listen, and hear it to the end."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "microphone"
-          }
-        },
-        "seconds": 7,
-        "say": "Your turn. There's a cough in the middle. How do you get rid of it?",
+        "say": "Let's lose the silence at the start. Press Trim start till my show begins with Hello.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "sound-editor",
+            "start": {
+              "pieces": [
+                [
+                  "…",
+                  "…",
+                  "Hello!",
+                  "cough",
+                  "I'm Pip."
+                ]
+              ]
+            },
+            "goals": [
               {
-                "label": "split there and delete the cough",
-                "value": "split there and delete the cough"
+                "starts": "Hello!",
+                "key": "start"
               },
               {
-                "label": "trim the start",
-                "value": "trim the start"
-              },
-              {
-                "label": "make it louder",
-                "value": "make it louder"
+                "keeps": [
+                  "I'm Pip."
+                ],
+                "key": "keep"
               }
             ]
           },
-          "answer": "split there and delete the cough",
+          "answer": {
+            "pieces": [
+              [
+                "Hello!",
+                "cough",
+                "I'm Pip."
+              ]
+            ]
+          },
           "react": {
-            "correct": "Yes! Cut round it and take it out.",
-            "other": "It's in the middle, so split either side and delete that bit."
+            "correct": "Trimmed! Trimming cuts a bit off one end.",
+            "other": "Press Trim start, one second at a time.",
+            "start": "It should start with Hello. Press Undo if you cut too much.",
+            "keep": "You cut out my name! Press Undo to get it back."
+          }
+        }
+      },
+      {
+        "say": "Now my cough. It's in the middle, so trimming can't reach it! Split the wave before it and after it. Then delete that piece.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "sound-editor",
+            "start": {
+              "pieces": [
+                [
+                  "Hello!",
+                  "cough",
+                  "I'm Pip."
+                ]
+              ]
+            },
+            "goals": [
+              {
+                "without": [
+                  "cough"
+                ],
+                "key": "cough"
+              },
+              {
+                "keeps": [
+                  "Hello!",
+                  "I'm Pip."
+                ],
+                "key": "keep"
+              }
+            ]
+          },
+          "answer": {
+            "pieces": [
+              [
+                "Hello!"
+              ],
+              [
+                "I'm Pip."
+              ]
+            ]
+          },
+          "react": {
+            "correct": "No more cough! Splitting makes one piece into two.",
+            "other": "Tap the cough, then Split here. Tap my name, then Split here. Now delete the cough.",
+            "cough": "The cough is still there. Split on both sides of it, then delete that piece.",
+            "keep": "Some of my words have gone! Press Undo to get them back."
+          }
+        }
+      },
+      {
+        "say": "I added music, and made it really loud. Listen! Then mend it, so that people can hear us both.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "sound-editor",
+            "start": {
+              "pieces": [
+                [
+                  "Hello!",
+                  "I'm Pip.",
+                  "I like frogs."
+                ]
+              ],
+              "music": 3
+            },
+            "goals": [
+              {
+                "music": [
+                  1,
+                  2
+                ],
+                "key": "music"
+              }
+            ]
+          },
+          "answer": {
+            "pieces": [
+              [
+                "Hello!",
+                "I'm Pip.",
+                "I like frogs."
+              ]
+            ],
+            "music": 1
+          },
+          "react": {
+            "correct": "Now you can hear me and the music! Two sounds at once are called tracks.",
+            "other": "Press Quieter on the music track.",
+            "music": "Too loud and nobody hears me. Off, and there's no music. Find a level in between."
+          }
+        }
+      },
+      {
+        "say": "Your turn. My next show starts with a bang, and ends with silence. Make it start and end with my words.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "sound-editor",
+            "start": {
+              "pieces": [
+                [
+                  "bang",
+                  "Frogs can jump.",
+                  "Some can climb.",
+                  "…",
+                  "…"
+                ]
+              ]
+            },
+            "goals": [
+              {
+                "starts": "Frogs can jump.",
+                "key": "start"
+              },
+              {
+                "ends": "Some can climb.",
+                "key": "end"
+              }
+            ]
+          },
+          "answer": {
+            "pieces": [
+              [
+                "Frogs can jump.",
+                "Some can climb."
+              ]
+            ]
+          },
+          "react": {
+            "correct": "Perfect! That's ready to share.",
+            "other": "Trim the start, then trim the end.",
+            "start": "It should start with: Frogs can jump.",
+            "end": "It should end with: Some can climb."
           }
         }
       }
@@ -297,6 +392,258 @@
             ],
             "answer": "ask your friend",
             "explain": "A voice belongs to a person, just like a photo does."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "screen",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Cut the silence off the start.",
+            "widget": {
+              "type": "sound-editor",
+              "start": {
+                "pieces": [
+                  [
+                    "…",
+                    "Good morning!",
+                    "Here is the news."
+                  ]
+                ]
+              },
+              "goals": [
+                {
+                  "starts": "Good morning!"
+                },
+                {
+                  "keeps": [
+                    "Here is the news."
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "pieces": [
+                [
+                  "Good morning!",
+                  "Here is the news."
+                ]
+              ]
+            },
+            "answerText": "trim the start once",
+            "explain": "Trim cuts a bit off an end."
+          },
+          {
+            "band": 1,
+            "prompt": "Turn the music on, but keep it quieter than the voice.",
+            "widget": {
+              "type": "sound-editor",
+              "start": {
+                "pieces": [
+                  [
+                    "Once upon a time",
+                    "there was a fox."
+                  ]
+                ],
+                "music": 0
+              },
+              "goals": [
+                {
+                  "music": [
+                    1,
+                    2
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "pieces": [
+                [
+                  "Once upon a time",
+                  "there was a fox."
+                ]
+              ],
+              "music": 1
+            },
+            "answerText": "quiet music",
+            "explain": "The voice must be easy to hear."
+          },
+          {
+            "band": 2,
+            "prompt": "Cut the cough out of the middle.",
+            "widget": {
+              "type": "sound-editor",
+              "start": {
+                "pieces": [
+                  [
+                    "It is sunny",
+                    "cough",
+                    "in Leeds today."
+                  ]
+                ]
+              },
+              "goals": [
+                {
+                  "without": [
+                    "cough"
+                  ]
+                },
+                {
+                  "keeps": [
+                    "It is sunny",
+                    "in Leeds today."
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "pieces": [
+                [
+                  "It is sunny"
+                ],
+                [
+                  "in Leeds today."
+                ]
+              ]
+            },
+            "answerText": "split on both sides, then delete the cough",
+            "explain": "Trimming only reaches the ends."
+          },
+          {
+            "band": 2,
+            "prompt": "Make it start and end with words.",
+            "widget": {
+              "type": "sound-editor",
+              "start": {
+                "pieces": [
+                  [
+                    "…",
+                    "Welcome to our show.",
+                    "Goodbye!",
+                    "bang"
+                  ]
+                ]
+              },
+              "goals": [
+                {
+                  "starts": "Welcome to our show."
+                },
+                {
+                  "ends": "Goodbye!"
+                }
+              ]
+            },
+            "answer": {
+              "pieces": [
+                [
+                  "Welcome to our show.",
+                  "Goodbye!"
+                ]
+              ]
+            },
+            "answerText": "trim the start and the end",
+            "explain": "Each end needs one trim."
+          },
+          {
+            "band": 3,
+            "prompt": "Cut out the bang and the cough. Keep all the words.",
+            "widget": {
+              "type": "sound-editor",
+              "start": {
+                "pieces": [
+                  [
+                    "Owls hunt",
+                    "bang",
+                    "in the dark.",
+                    "cough",
+                    "They hear well."
+                  ]
+                ]
+              },
+              "goals": [
+                {
+                  "without": [
+                    "bang",
+                    "cough"
+                  ]
+                },
+                {
+                  "keeps": [
+                    "Owls hunt",
+                    "in the dark.",
+                    "They hear well."
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "pieces": [
+                [
+                  "Owls hunt"
+                ],
+                [
+                  "in the dark."
+                ],
+                [
+                  "They hear well."
+                ]
+              ]
+            },
+            "answerText": "split round each noise, and delete both",
+            "explain": "Each noise needs its own piece."
+          },
+          {
+            "band": 3,
+            "prompt": "Cut the silence from the middle, and turn the music down.",
+            "widget": {
+              "type": "sound-editor",
+              "start": {
+                "pieces": [
+                  [
+                    "Stop!",
+                    "…",
+                    "Who goes there?"
+                  ]
+                ],
+                "music": 3
+              },
+              "goals": [
+                {
+                  "without": [
+                    "…"
+                  ]
+                },
+                {
+                  "keeps": [
+                    "Stop!",
+                    "Who goes there?"
+                  ]
+                },
+                {
+                  "music": [
+                    1,
+                    2
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "pieces": [
+                [
+                  "Stop!"
+                ],
+                [
+                  "Who goes there?"
+                ]
+              ],
+              "music": 2
+            },
+            "answerText": "split round the silence, delete it, then press Quieter",
+            "explain": "Two jobs, on two tracks."
           }
         ]
       }
