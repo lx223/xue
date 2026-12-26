@@ -728,6 +728,29 @@ export const GALLERY: GalleryDemo[] = [
     },
   },
   {
+    type: "punctuate",
+    title: "Mend a sentence",
+    unit: "EN.Y4.GRM.7.k1",
+    params: {
+      vars: { i: { int: [0, 1] } },
+      rep: "sentence",
+      prompt: "Somebody is talking to {at(['Grandma', 'Grandpa'], i)}. Put the comma in.",
+      widget: {
+        type: "punctuate",
+        start: { text: "Let's eat {at(['Grandma', 'Grandpa'], i)}!" },
+        pens: [",", ".", "!"],
+        means: [
+          { text: ["Let's eat {at(['Grandma', 'Grandpa'], i)}!"], pictures: ["fork-and-knife"], says: "Oh no! That's dinner!" },
+          { text: ["Let's eat, {at(['Grandma', 'Grandpa'], i)}!"], pictures: ["shallow-pan-of-food"], says: "Phew. Dinner for two." },
+        ],
+        goals: [{ text: ["Let's eat, {at(['Grandma', 'Grandpa'], i)}!"] }],
+      },
+      answer: "{text: at(['Let\\'s eat, Grandma!', 'Let\\'s eat, Grandpa!'], i)}",
+      answerText: "a comma before the name",
+      explain: "The comma shows who is being spoken to.",
+    },
+  },
+  {
     type: "file-desk",
     title: "Tidy up files",
     unit: "CO.Y2.CRE.1.k3",

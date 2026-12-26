@@ -12,6 +12,7 @@ import { BIG, type FilmWork, TINY } from "../src/core/making/film";
 import { type Made, MAKERS, type MakerSpec } from "../src/core/making/making";
 import { type DrawWork, withGroup } from "../src/core/making/drawing";
 import { allOf, type SoundWork } from "../src/core/making/sound";
+import { mark, type Pen, PEN_NAMES, putInside, type SentenceWork, takeApostrophe, wordsOf } from "../src/core/making/punctuation";
 import type { SiteWork } from "../src/core/making/website";
 import { type PhotoWork, SIDES } from "../src/core/making/photo";
 import type { TypeWork } from "../src/core/making/typing";
@@ -183,6 +184,12 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
     case "fill-blanks":
       for (const [i, v] of (answer as (string | number)[]).entries()) await root.getByLabel(`blank ${i + 1}`).fill(String(v));
       return check.click();
+    case "text-entry":
+      await root.getByLabel("your answer").fill(answer as string);
+      return check.click();
+    case "highlight-text":
+      for (const unit of [answer as string | string[]].flat()) await root.getByRole("checkbox").nth(Number(unit)).click();
+      return check.click();
     case "tens-ones": {
       const { tens, ones } = answer as { tens: number; ones: number };
       await root.locator(".answer-box.tens").click();
@@ -321,6 +328,7 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
     case "sound-editor":
     case "shape-drawing":
     case "website":
+    case "punctuate":
       if (answer !== widget.start) await make(page, widget, answer as Made);
       return check.click();
     default:
@@ -526,7 +534,7 @@ export async function workFiles(page: Page, widget: Extract<WidgetSpec, { type: 
 
 /** Make with the tool what the answer made, one tap at a time. Leaves the step unmarked. */
 export async function make(page: Page, widget: Extract<WidgetSpec, { type: MakerSpec["type"] }>, answer: Made) {
-  const root = page.locator(".ty, .ph, .sm, .se, .sd, .ws");
+  const root = page.locator(".ty, .ph, .sm, .se, .sd, .ws, .pu");
   const press = (name: string | RegExp) => root.getByRole("button", { name, exact: true }).click();
   if (widget.type === "typing") {
     let now = widget.start.text;
@@ -654,6 +662,48 @@ export async function make(page: Page, widget: Extract<WidgetSpec, { type: Maker
         }
       }
     }
+  } else if (widget.type === "punctuate") {
+    const want = wordsOf((answer as SentenceWork).text);
+    let work = widget.start;
+    const plain = (core: string) => core.replace(/[-']/g, "").toLowerCase();
+    const pick = async (i: number) => {
+      const word = root.locator(".pu-page button").nth(i);
+      if ((await word.getAttribute("aria-pressed")) !== "true") await word.click();
+    };
+    const pen = async (i: number, p: Exclude<Pen, "gap" | "'">) => {
+      await pick(i);
+      await press(PEN_NAMES[p]);
+      work = mark(work, i, p);
+    };
+    const inside = async (i: number, at: number, what: " " | "'") => {
+      await pick(i);
+      await press(what === " " ? PEN_NAMES.gap : PEN_NAMES["'"]);
+      await root.getByRole("button", { name: at === wordsOf(work.text)[i].core.length ? /at the end$/ : new RegExp(`place ${at}$`) }).click();
+      work = putInside(work, i, at, what);
+    };
+    for (const [i, w] of want.entries()) {
+      // The same letters first: gaps and hyphens.
+      for (let now = wordsOf(work.text)[i].core; plain(now) !== plain(w.core); now = wordsOf(work.text)[i].core) {
+        if (plain(now).length < plain(w.core).length) await pen(i, w.core[now.length] === "-" ? "-" : "close");
+        else if (now.includes("-")) await pen(i, "unhyphen");
+        else await inside(i, w.core.length, " ");
+      }
+      const now = () => wordsOf(work.text)[i];
+      if (now().core[0] !== w.core[0]) await pen(i, "capital");
+      if (now().core.indexOf("'") !== w.core.indexOf("'")) {
+        if (now().core.includes("'")) {
+          await pick(i);
+          await press(PEN_NAMES["'"]);
+          work = takeApostrophe(work, i);
+        }
+        if (w.core.includes("'")) await inside(i, w.core.indexOf("'"), "'");
+      }
+      if (now().stop !== w.stop) await pen(i, (w.stop || now().stop) as Pen as ".");
+      for (const m of ["“", "("] as const) if (now().open.includes(m) !== w.open.includes(m)) await pen(i, m);
+      for (const m of ["”", ")"] as const) if (now().close.includes(m) !== w.close.includes(m)) await pen(i, m);
+      if (now().dash !== w.dash) await pen(i, "–");
+    }
+    expect(work, "the driver mended the sentence").toEqual(answer);
   } else {
     const want = answer as FilmWork;
     const { frames } = widget.start;
@@ -683,10 +733,11 @@ export async function make(page: Page, widget: Extract<WidgetSpec, { type: Maker
 export function wrongAnswer(a: Answer, widget: WidgetSpec): Answer {
   if (widget.type === "single-choice" || widget.type === "audio-choice") return widget.options!.find((o) => o.value !== a)!.value;
   if (widget.type === "word-build" || widget.type === "sentence-build") return [...(a as string[])].reverse();
-  if (["text-editor", "circuit-build", "spreadsheet", "file-desk", "typing", "photo-editor", "stop-motion", "sound-editor", "shape-drawing", "website"].includes(widget.type)) return (widget as Extract<WidgetSpec, { type: "text-editor" }>).start; // handed in as it was
+  if (["text-editor", "circuit-build", "spreadsheet", "file-desk", "typing", "photo-editor", "stop-motion", "sound-editor", "shape-drawing", "website", "punctuate"].includes(widget.type)) return (widget as Extract<WidgetSpec, { type: "text-editor" }>).start; // handed in as it was
   if (widget.type === "database") return (widget.start ??= {});
   if (widget.type === "magnet-lab") return widget.start ?? { tried: [] };
   if (widget.type === "light-lab") return (widget.start ??= startOf(widget)); // handed in as it was
+  if (widget.type === "highlight-text") return Array.isArray(a) ? [String(a) === "0" ? "1" : "0"] : a === "0" ? "1" : "0";
   if (widget.type === "true-false") return a === "true" ? "false" : "true";
   if (widget.type === "drag-sort") return (a as [string, string][]).map(([item, bucket]) => [item, widget.buckets.find((b) => b.value !== bucket)!.value]);
   if (widget.type === "moon-orbit") return PHASES.find((p) => p !== a)!;
@@ -699,6 +750,8 @@ export function wrongAnswer(a: Answer, widget: WidgetSpec): Answer {
   if (typeof a === "number") return a + 1;
   if (typeof a === "object" && "tens" in a) return { ...a, ones: a.ones + 1 };
   if (Array.isArray(a) && a.every((x) => typeof x === "number")) return a.map((x) => x + 1);
+  if (typeof a === "string") return a === "9" ? "8" : a === "x" ? "y" : /^\d+$/.test(a) ? "9" : "x"; // typed in
+  if (Array.isArray(a)) return (a as string[]).map((x) => wrongAnswer(x, widget) as string);
   throw new Error(`e2e/pip.ts can't make a wrong answer from ${JSON.stringify(a)} yet`);
 }
 

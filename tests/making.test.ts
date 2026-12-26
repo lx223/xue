@@ -5,6 +5,7 @@ import { madeProblems, type MakerSpec, unmetGoal } from "../src/core/making/maki
 import { cutSide, lighten, type PhotoWork, type Scene, spoilerGone, subjectWhole, turnPhoto } from "../src/core/making/photo";
 import { allOf, cutOut, setMusic, soundIs, type SoundWork, split, trim } from "../src/core/making/sound";
 import { rubOut, type, typed } from "../src/core/making/typing";
+import { mark, type Pen, putInside, sentenceIs, takeApostrophe, wordsOf, wordText } from "../src/core/making/punctuation";
 import { addRow, follow, giveCredit, linksFrom, reachable, removeRow, siteIs, type SiteWork } from "../src/core/making/website";
 
 describe("typing", () => {
@@ -129,6 +130,41 @@ describe("a website", () => {
   });
 });
 
+describe("a sentence to mend", () => {
+  const on = (text: string) => ({ text });
+  it("puts marks on a word, in the right order, and takes them off again", () => {
+    const said = mark(mark(on("Stop said Pip."), 0, "”"), 0, "!");
+    expect(mark(said, 0, "“")).toEqual(on("“Stop!” said Pip."));
+    expect(mark(said, 0, "!")).toEqual(on("Stop” said Pip."));
+    expect(mark(on("Ben (my dog, ran."), 2, ")")).toEqual(on("Ben (my dog), ran."));
+    expect(mark(on("He ran."), 1, "?")).toEqual(on("He ran?"));
+    expect(mark(mark(on("Ben ran"), 0, "–"), 1, ".")).toEqual(on("Ben – ran."));
+    expect(mark(on("“i am.”"), 0, "capital")).toEqual(on("“I am.”"));
+  });
+  it("opens and closes gaps, with a hyphen or without", () => {
+    expect(putInside(on("Mydog is wet."), 0, 2, " ")).toEqual(on("My dog is wet."));
+    expect(mark(on("I s ee you."), 1, "close")).toEqual(on("I see you."));
+    const shark = mark(on("A man eating shark."), 1, "-");
+    expect(shark).toEqual(on("A man-eating shark."));
+    expect(mark(shark, 1, "unhyphen")).toEqual(on("A man eating shark."));
+    expect(mark(mark(on("A ten year old girl."), 1, "-"), 1, "-")).toEqual(on("A ten-year-old girl."));
+    expect(mark(on("The end."), 1, "close")).toEqual(on("The end."));
+  });
+  it("puts an apostrophe between letters or at the end", () => {
+    expect(putInside(on("The dogs' bed."), 2, 1, "'")).toEqual(on("The dogs' b'ed."));
+    expect(putInside(on("The dogs bed."), 1, 4, "'")).toEqual(on("The dogs' bed."));
+    expect(takeApostrophe(on("We did'nt."), 1)).toEqual(on("We didnt."));
+  });
+  it("reads back every sentence just as it is written", () => {
+    for (const text of ["“Who's there?” asked Mei.", "The dogs' bed (a big one) – brown – is full!", "Mum said, “It's late.”"]) expect(wordsOf(text).map(wordText).join(" ")).toBe(text);
+  });
+  it("knows what is still missing", () => {
+    const w = on("In June, leo went to Wales");
+    expect(sentenceIs(w, { capitals: ["june", "wales"], small: ["to"], on: [{ word: "June", mark: "," }], word: "leo", words: 6 })).toBe(true);
+    for (const goal of [{ capitals: ["leo"] }, { small: ["wales"] }, { ends: "." }, { word: "Leo" }, { words: 7 }, { text: ["In June, Leo went to Wales."] }]) expect(sentenceIs(w, goal)).toBe(false);
+  });
+});
+
 describe("marking and checking what was made", () => {
   const spec: MakerSpec = { type: "typing", start: { text: "" }, goals: [{ text: "Sam", key: "sam" }] };
   it("names the goal that isn't met, and refuses another kind of answer", () => {
@@ -144,5 +180,9 @@ describe("marking and checking what was made", () => {
     const home = { at: "Home", pages: [{ title: "Home", rows: [] }, { title: "Shop", rows: [] }] };
     const withLink = { at: "Home", pages: [{ title: "Home", rows: [{ link: "Shop", to: "Shops" }] }, home.pages[1]] };
     expect(madeProblems({ type: "website", address: "a.example", start: home, words: ["Our shop"], goals: [{ link: { from: "Home", to: "Shops" } }] }, withLink)).toEqual([`a link goes to "Shops", which isn't a page`, `the child can't choose the link words "Shop"`]);
+    const hyphen = (from: string, to: string, pens: Pen[]) => madeProblems({ type: "punctuate", start: { text: from }, pens, goals: [{ text: [to] }] }, { text: to });
+    expect(hyphen("It's well known", "It's well-known", ["."])).toEqual([`the answer needs the pen "-"`]);
+    expect(hyphen("It's well-known", "It's well known", ["-"])).toEqual([`the answer needs the pen "unhyphen"`]);
+    expect(hyphen("It's well-known", "It's well known", ["unhyphen"])).toEqual([]);
   });
 });

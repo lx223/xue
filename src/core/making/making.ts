@@ -4,11 +4,18 @@ import { check, s, type Schema } from "../schema";
 import { DRAW_GOAL, DRAW_TOOLS, DRAW_WORK, type DrawGoal, drawingIs, type DrawTool, type DrawWork } from "./drawing";
 import { FILM_GOAL, FILM_WORK, type FilmGoal, filmIs, type FilmWork } from "./film";
 import { PHOTO_GOAL, PHOTO_TOOLS, PHOTO_WORK, type PhotoGoal, photoIs, type PhotoTool, type PhotoWork, SCENE, type Scene } from "./photo";
+import { lettersOf, PEN, type Pen, SENTENCE_GOAL, SENTENCE_WORK, type SentenceGoal, sentenceIs, type SentenceWork, wordsOf } from "./punctuation";
 import { SOUND_GOAL, SOUND_WORK, type SoundGoal, soundIs, type SoundWork } from "./sound";
 import { TYPE_GOAL, TYPE_WORK, typed, type TypeGoal, type TypeWork } from "./typing";
 import { SITE_GOAL, SITE_PROPS, SITE_WORK, type SiteGoal, siteIs, siteProblems, type SiteWork, type WebPicture } from "./website";
 import { ICON_NAMES, type IconName } from "../content/icon-names";
 
+/** What a sentence means when it is written like this: a few pictures, and words to say it. */
+export interface Meaning {
+  text: string[];
+  pictures: IconName[];
+  says: string;
+}
 export type MakerSpec =
   /** Type words on a keyboard. A real keyboard works too. */
   | { type: "typing"; start: TypeWork; goals: TypeGoal[] }
@@ -20,9 +27,11 @@ export type MakerSpec =
   | { type: "sound-editor"; start: SoundWork; goals: SoundGoal[] }
   /** Draw with shapes that can be moved, layered, painted and grouped. */
   | { type: "shape-drawing"; start: DrawWork; goals: DrawGoal[]; tools: DrawTool[] }
+  /** Mend a sentence: capitals, marks and gaps. `means`: what it says now, shown as it changes, for some ways of writing it. */
+  | { type: "punctuate"; start: SentenceWork; goals: SentenceGoal[]; pens: Pen[]; means?: Meaning[] }
   /** Visit a website, and add links (their words come from `words`) and pictures. */
   | { type: "website"; start: SiteWork; goals: SiteGoal[]; address: string; words?: string[]; pictures?: WebPicture[] };
-export type Made = TypeWork | PhotoWork | FilmWork | SoundWork | DrawWork | SiteWork;
+export type Made = TypeWork | PhotoWork | FilmWork | SoundWork | DrawWork | SiteWork | SentenceWork;
 export type MakerType = MakerSpec["type"];
 
 interface Maker {
@@ -38,6 +47,7 @@ export const MAKERS: Record<MakerType, Maker> = {
   "stop-motion": { work: FILM_WORK, goal: FILM_GOAL, props: { toy: s.str(ICON_NAMES) }, meets: filmIs },
   "sound-editor": { work: SOUND_WORK, goal: SOUND_GOAL, props: {}, meets: soundIs },
   "shape-drawing": { work: DRAW_WORK, goal: DRAW_GOAL, props: { tools: s.arr(s.str(DRAW_TOOLS), 1) }, meets: drawingIs },
+  punctuate: { work: SENTENCE_WORK, goal: SENTENCE_GOAL, props: { pens: s.arr(s.str(PEN), 1, 8), means: s.opt(s.arr(s.obj({ text: s.arr(s.text(), 1), pictures: s.arr(s.str(ICON_NAMES), 1, 5), says: s.text() }), 1, 4)) }, meets: sentenceIs },
   website: { work: SITE_WORK, goal: SITE_GOAL, props: SITE_PROPS, meets: siteIs },
 };
 
@@ -63,6 +73,15 @@ export function madeProblems(spec: MakerSpec, answer: unknown): string[] {
     if ((now.light ?? 0) !== (spec.start.light ?? 0) && !spec.tools.some((t) => t === "light" || t === "lamp")) out.push(`the answer needs the tool "light" or "lamp"`);
   }
   if (spec.type === "website") out.push(...siteProblems(spec.start, spec.words, spec.pictures), ...siteProblems(answer as SiteWork, spec.words, spec.pictures, spec.start));
+  if (spec.type === "punctuate") {
+    const [from, to] = [spec.start.text, (answer as SentenceWork).text];
+    if (lettersOf(from) !== lettersOf(to)) out.push(`the answer has other letters than the start`);
+    const count = (text: string, p: Pen) => (p === "capital" ? text.replace(/[^A-Z]/g, "") : p === "gap" || p === "close" ? String(wordsOf(text).length) : text.replace(p === "–" || p === "-" ? new RegExp(`[^${p}]`, "g") : new RegExp(`[^\\${p}]`, "g"), ""));
+    for (const p of PEN) if (p !== "gap" && p !== "close" && p !== "-" && p !== "unhyphen" && count(from, p) !== count(to, p) && !spec.pens.includes(p)) out.push(`the answer needs the pen "${p}"`);
+    const hyphens = count(to, "-").length - count(from, "-").length;
+    if (hyphens && !spec.pens.includes(hyphens > 0 ? "-" : "unhyphen")) out.push(`the answer needs the pen "${hyphens > 0 ? "-" : "unhyphen"}"`);
+    for (const m of spec.means ?? []) for (const t of m.text) if (lettersOf(t) !== lettersOf(from)) out.push(`"${t}" has other letters than the start`);
+  }
   if (spec.type === "shape-drawing") {
     const known = new Set([...spec.start.shapes, ...(answer as DrawWork).shapes].map((x) => x.id));
     for (const { over, on, above, level, same, grouped, kept, right, colours } of spec.goals)
