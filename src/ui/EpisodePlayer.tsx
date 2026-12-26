@@ -1,10 +1,8 @@
 // Plays an episode beat by beat: animation + spoken line, with "your turn" pauses that react to what the child did.
+// Steps that Pip and the child do together are in Together.tsx.
 import { Button } from "@ui-sdk/react/button";
 import { useEffect, useRef, useState } from "react";
-import type { Answer, Beat, Episode, Theme } from "../core/content/types";
-import { answersEqual } from "../core/grader/grade";
-import { defaultCheck } from "../core/content/schemas";
-import { expectedAnswer } from "../core/content/your-turn";
+import type { Answer, Episode, Theme } from "../core/content/types";
 import { fill } from "../core/buddy/lines";
 import { playProps } from "../core/content/flash-beat";
 import type { Mood } from "../core/stages/types";
@@ -15,19 +13,7 @@ import { UI_CHECKS } from "./checks";
 import { BuddySays } from "./SpeechBubble";
 import { StepDots } from "./StepDots";
 import { stillLearning } from "./time/learning-time";
-
-export interface YourTurnResult {
-  correct: boolean;
-  reaction: string;
-}
-
-function reactionKey(beat: Beat, response: Answer): { key: string; correct: boolean } {
-  const yt = beat.yourTurn!;
-  const check = yt.check ?? defaultCheck(yt.widget);
-  if (answersEqual(expectedAnswer(yt), response, check)) return { key: "correct", correct: true };
-  const d = yt.diagnose?.find((x) => answersEqual(x.response, response, check));
-  return { key: d && yt.react[d.key] ? d.key : "other", correct: false };
-}
+import { reactionKey, Together, type YourTurnResult } from "./Together";
 
 export function EpisodePlayer({
   episode,
@@ -45,12 +31,13 @@ export function EpisodePlayer({
   const [reaction, setReaction] = useState<{ line: string; mood: Mood } | null>(null);
   const [replay, setReplay] = useState(0);
   const turns = useRef<YourTurnResult[]>([]);
+  const made = useRef<Answer>(undefined); // what the child made in the last step done together
   const flags = useRef({ anim: false, speech: false });
   const beat = episode.beats[i];
   const vars = { name: childName, item: theme.item, items: theme.items, setting: theme.setting };
   const line = fill(beat.say, vars);
   const frames = Math.max(1, Math.round((beat.seconds ?? 5) * FPS));
-  if (UI_CHECKS) Object.assign(window, { __beat: beat, __phase: phase }); // for automated UI checks
+  if (UI_CHECKS) Object.assign(window, { __beat: beat, __phase: beat.yourTurn?.together ? "together" : phase }); // for automated UI checks
 
   const next = () => {
     setReaction(null);
@@ -70,8 +57,26 @@ export function EpisodePlayer({
     stillLearning(); // watching counts, though nobody touches the screen
   }, [i, replay]);
 
+  if (beat.yourTurn?.together) {
+    return (
+      <Together
+        key={i}
+        yourTurn={beat.yourTurn}
+        line={line}
+        vars={vars}
+        from={beat.yourTurn.carry ? made.current : undefined}
+        progress={<StepDots value={i} max={episode.beats.length} label="Episode progress" />}
+        onDone={(turn, work) => {
+          turns.current.push(turn);
+          made.current = work;
+          next();
+        }}
+      />
+    );
+  }
+
   const answer = (a: Answer) => {
-    const { key, correct } = reactionKey(beat, a);
+    const { key, correct } = reactionKey(beat.yourTurn!, a);
     const text = fill(beat.yourTurn!.react[key], vars);
     turns.current.push({ correct, reaction: key });
     setReaction({ line: text, mood: correct ? "wow" : "oops" });
@@ -106,7 +111,7 @@ export function EpisodePlayer({
         <div className="episode-stage">
           <ScenePlayer
             key={`p${i}-${replay}`}
-            scene={beat.scene}
+            scene={beat.scene!}
             props={{ ...playProps(beat) }}
             shape={theme.shape}
             frames={frames}

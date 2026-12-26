@@ -45,6 +45,8 @@ Ids for computing packs. The rules and format are in `misconceptions.md`. An id 
 | `picture_counted_as_one` | Counts each picture as 1 even when the key says it stands for more |
 | `data_answers_anything` | Thinks a chart can answer questions it has no data about |
 | `changes_words_not_look` | Mixes up changing how text looks with changing what it says |
+| `mixes_up_looks` | Mixes up what bold, italic and underline do |
+| `picks_wrong_words` | Changes other words as well as, or instead of, the ones that needed it |
 | `crop_is_shrink` | Thinks cropping makes the whole picture smaller instead of cutting the edges off |
 | `any_name_will_do` | Thinks any file name or folder will do |
 | `password_for_friends` | Thinks it is fine to share a password with a friend |
@@ -59,6 +61,8 @@ Ids for computing packs. The rules and format are in `misconceptions.md`. An id 
 | `after_loop_repeated` | Repeats blocks that come after the loop as well as those inside it |
 | `pattern_wrong_length` | Picks a pattern that is too short or too long to repeat exactly |
 | `square_needs_three_turns` | Uses the number of blocks drawn or a guess, not the 4 equal sides, for the repeat number of a square |
+| `title_is_any_line` | Leaves the title among the facts instead of putting it first |
+| `picture_any_will_do` | Adds a picture that has nothing to do with the page |
 | `input_output_mixed` | Mixes up input (what goes in) and output (what comes out) |
 | `network_is_wifi` | Thinks a network is only wifi, or only the internet |
 | `long_question_search` | Types a whole chatty sentence into a search instead of the key words |

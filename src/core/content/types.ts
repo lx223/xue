@@ -4,6 +4,8 @@ import type { LengthObject, UnitMeasureProps } from "./measure-units";
 import type { IconName } from "./icon-names";
 import type { ColourName, PictureName } from "./picture-names";
 import type { CodeBlock, ProgramCheck, World } from "../code/program";
+import type { DocGoal, DocRow } from "../doc/doc";
+import type { DocTool } from "../doc/schema";
 import type { Env } from "../items/expr";
 import type { MasteryRule, Rep, UnitId } from "../curriculum/types";
 import type { WrittenMethod } from "../items/written";
@@ -418,6 +420,16 @@ export type MoreWidgetSpec =
       /** Blocks already in place (to finish or to debug). */
       start?: CodeBlock[];
     } & ProgramCheck)
+  /** Write and style a page. Right when the page has everything in `goals`; with none, any page the child is happy with. */
+  | {
+      type: "text-editor";
+      show?: Visual;
+      start: DocRow[];
+      goals: DocGoal[];
+      tools: DocTool[];
+      /** What the picture button offers. */
+      pictures?: IconName[];
+    }
   | ({
       type: "touch-count";
       show?: Visual;
@@ -492,7 +504,7 @@ export interface Dims {
 }
 
 /** What a child submits (and what a perfect child would submit, for `Item.answer`). */
-export type Answer = number | string | TensOnes | Point | Time | Fraction | Dims | (string | number)[] | [string, string][] | Point[] | MixedNumber | StdForm | Surd | CodeBlock[];
+export type Answer = number | string | TensOnes | Point | Time | Fraction | Dims | (string | number)[] | [string, string][] | Point[] | MixedNumber | StdForm | Surd | CodeBlock[] | DocRow[];
 
 /** How to compare a response with the expected answer. Inferred from the answer's shape when absent. */
 export type AnswerCheck =
@@ -535,6 +547,8 @@ export type AnswerCheck =
   | { kind: "joined"; sep?: string; caseSensitive?: boolean; keepPunctuation?: boolean; accept?: string[] } // tiles joined into text
   /** A block program: right when it does what the expected program does, in every case (core/code/program.ts). */
   | ({ kind: "program" } & ProgramCheck)
+  /** A page from the text editor: right when it meets every goal (core/doc/doc.ts). `start` is the page before the child's work. */
+  | { kind: "document"; goals: DocGoal[]; start?: DocRow[] }
   /** Any response that makes `when` true is right ("give an example of…", counterexamples). `when` sees `response` and `answer`. */
   | { kind: "rule"; when: string }
   /** Several solutions: "x = 3 or x = −2", "x = ±√5", "none". Expected: a list of numbers or the same text. */
@@ -564,11 +578,19 @@ export interface YourTurn {
   blocks?: { hundreds?: number; tens: number; ones: number };
   /** equation-entry only: any true sentence with the same numbers is right (opts out of the form-check lint). `true` or the reason. */
   anyTrueSentence?: boolean | string;
+  /**
+   * Pip and the child do this step together. There is no scene to watch first: the widget is there while Pip talks, a miss
+   * gets a hint and another go at the same work, and the step is done when it's right. The beat has no `scene`.
+   */
+  together?: boolean;
+  /** With `together`: the widget starts from what the child made in the beat before (it becomes the widget's `start`). */
+  carry?: boolean;
 }
 
 export interface Beat {
-  scene: SceneName;
-  props: Record<string, unknown>; // validated against the scene's param schema
+  /** Left out only when the child does the step (`yourTurn.together`). */
+  scene?: SceneName;
+  props?: Record<string, unknown>; // validated against the scene's param schema
   say: string; // buddy line; slots: {name} {item} {items} {setting}
   seconds?: number; // animation length (default 5)
   yourTurn?: YourTurn;

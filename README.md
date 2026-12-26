@@ -49,6 +49,7 @@ src/core/events       append-only event log (the source of truth) + migrate.ts (
 src/core/learner      mastery per unit, folded from events
 src/core/planner      planner: what's allowed next (skips units with no content; scope.ts = school year + subjects)
                       · picker: chooses within that
+src/core/doc          pages of the text editor: editing them, and the goals they are marked by
 src/core/journeys     lessons joined into journeys: order, a child's place on one, checks (see "Journeys")
 src/core/items        registry.ts + generators/*.ts (code generators and the data-driven "template" generator),
                       expr.ts (safe expression language), words.ts (number words)
@@ -222,9 +223,10 @@ In the app (and in `npm test`) a pack with problems is dropped and reported in G
   - `CodeRun { code, world?, inputs? }` runs a block program one block at a time. Block programs are data that really runs (`src/core/code`): see `AUTHORING.md` §16.
   - To add a scene, add a file to `src/scenes/library/` that exports `scenes = [defineScene({ name, params, component })]`.
   - `Animate { w, h, elements }` draws a diagram whose parts appear, slide, circle or jiggle.
+- **Doing it together:** a beat with `"together": true` on its `yourTurn` has no scene. The child does the step with Pip, a miss gets a hint and another go, and `carry` passes their work to the next step (`src/ui/Together.tsx`, `AUTHORING.md` §3a). `CO.Y2.CRE.1.k1` teaches bold, italic and underline this way, by making a poster in a text editor (`src/core/doc`).
 - **Letters:** English lessons up to Year 2 are set in [Andika](https://software.sil.org/andika/) (SIL Open Font License, `public/licenses/andika-OFL.txt`), whose letters look the way children are taught to write them.
 - **Icons:** `{ "kind": "icon", "icon": "hedgehog" }` draws a flat picture from `public/icons`, copied from Microsoft's [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT, `public/icons/LICENSE`).
-- **Widgets** are keyed by the SPEC interaction vocabulary, and every SPEC interaction is built (41). Try them all at `?gallery` or in Grown-ups → Widgets. Params, answer shapes and limits: `research/platform/CHANGES.md` → "Widgets". Unknown `other:` types show a placeholder, and items that need it are skipped. Year 7+ items get the calmer "secondary" styling. To add a widget:
+- **Widgets** are keyed by the SPEC interaction vocabulary, and every SPEC interaction is built (45). Try them all at `?gallery` or in Grown-ups → Widgets. Params, answer shapes and limits: `research/platform/CHANGES.md` → "Widgets". Unknown `other:` types show a placeholder, and items that need it are skipped. Year 7+ items get the calmer "secondary" styling. To add a widget:
   1. Add its schema and default answer check to `MORE_WIDGET_SPECS` in `src/core/content/widget-specs.ts`.
   2. Add its type to the `WidgetSpec` union.
   3. Add `src/widgets/kinds/<type>.tsx` and a demo in `src/widgets/gallery-demos.ts`.

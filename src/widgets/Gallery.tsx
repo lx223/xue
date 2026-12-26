@@ -14,7 +14,7 @@ export function demoItem(i: number, seed: number): Item {
   return generateFromTemplate({ rng: makeRng(seed * 101 + i), unit: d.unit, params: d.params as never, seq: seed });
 }
 
-const SECTION_TITLES = { early: "Early years features", early2: "Early years: spoken ends, towers, units, unmarked lines", ks2: "Written methods and KS2 features", secondary: "Secondary maths features", computing: "Computing: block programs and pretend screens" };
+const SECTION_TITLES = { early: "Early years features", early2: "Early years: spoken ends, towers, units, unmarked lines", ks2: "Written methods and KS2 features", secondary: "Secondary maths features", computing: "Computing: block programs, a text editor and pretend screens" };
 /** A heading before the first demo of each feature section. */
 const sectionHead = (k: number): string | undefined => {
   const sec = (ALL_DEMOS[k] as FeatureDemo).section;

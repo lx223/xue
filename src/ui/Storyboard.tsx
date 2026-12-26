@@ -28,9 +28,9 @@ function EpisodeBoard({ episode, theme, label }: { episode: Episode; theme: Them
           const frames = Math.max(1, Math.round((b.seconds ?? 5) * FPS));
           return (
             <li key={i} className="sb-beat" data-scene={b.scene}>
-              <SceneStill scene={b.scene} props={{ ...playProps(b) }} shape={theme.shape} frames={frames} frame={frames} />
+              {b.scene && <SceneStill scene={b.scene} props={{ ...playProps(b) }} shape={theme.shape} frames={frames} frame={frames} />}
               <p className="sb-say">
-                <code>{b.scene}</code> {fill(b.say, vars)}
+                <code>{b.scene ?? "together"}</code> {fill(b.say, vars)}
               </p>
               {b.yourTurn && (
                 <div className="sb-turn">
