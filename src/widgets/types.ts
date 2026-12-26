@@ -3,6 +3,8 @@ import type { Answer, WidgetSpec } from "../core/content/types";
 export interface WidgetProps<S = WidgetSpec> {
   spec: S;
   onAnswer: (a: Answer) => void;
+  /** What the child has made so far, each time it changes. Optional: lets Pip react as soon as a step done together is right. */
+  onWork?: (a: Answer) => void;
   /** Called when the widget can't be used (placeholder). Items then don't count either way. */
   onSkip?: (reason: string) => void;
 }

@@ -119,6 +119,8 @@ A beat = `{ scene, props, say, seconds?, yourTurn? }`. Aim for 4–6 beats, 25�
 | 4 | **Pip's mistake** (your turn) | Pip says the common misconception out loud; the child fixes it. `diagnose` the misconception response → a reaction that agrees "that's what I did!" and explains. |
 | 5 | **Your turn** | A clean example, child does it alone. |
 
+**Doing beats telling.** If the skill is something a child can do on screen, teach it by doing it (§3a), not with this shape.
+
 Reteach: 2–3 beats, a **different** representation from the episode (episode on a number line → reteach with blocks), no your-turn needed, no new content.
 
 **Scenes** (props are validated; unknown props fail):
@@ -143,6 +145,27 @@ Reteach: 2–3 beats, a **different** representation from the episode (episode o
 - Don't give a your-turn's answer in the beat just before it (or two beats before): not in a caption, and not in a table or scene that lists or encodes it (a table putting "home from school" under afternoon before "School ends. When is it?").
 - Every episode `diagnose` must be reachable with that widget: the response must be one the child can enter (on the line's snap `step`, among the options, within the pad's digits); a form check on `equation-entry` makes some diagnosed sentences ungradeable. (lint pending)
 - The reteach uses a different **kind** of picture (blocks ↔ number line ↔ objects ↔ bar model ↔ coins), not the same picture with new numbers.
+
+### 3a. Doing it together
+
+A beat can be a step that Pip and the child do together: the widget is on screen while Pip talks, and there is no scene to watch first. Leave out `scene`, `props` and `seconds`, and add `"together": true`:
+
+```json
+{ "say": "B is for bold. Make the word Today bold.",
+  "yourTurn": {
+    "together": true, "carry": true,
+    "widget": { "type": "text-editor", "start": ["Today at 3"], "goals": [{ "words": "Today", "look": { "bold": true } }], "tools": ["bold"] },
+    "answer": [{ "words": [{ "t": "Today", "bold": true }, "at 3"] }],
+    "react": { "correct": "See how thick it is? That's bold.", "other": "Tap the word Today. Then press B." } } }
+```
+
+- A miss gets its `react` line and another go, on the same work. After two misses Pip offers **Show me**. So `other` says how to do it, and never only that it's wrong.
+- `"carry": true` starts the widget from what the child made in the beat before, so a lesson builds one thing. Both beats must be `together`, with the same widget, and it must be one that takes a `start` (`text-editor`, `code-build`, `base-10-build`, `clock-set`). Write `start` anyway: it is what the check and the storyboard use.
+- Any widget works. With `text-editor`, Pip reacts as soon as the step is right. With the others, the child presses Check. A widget can do the same by calling `onWork` with the child's work each time it changes.
+
+Shape of a lesson: a real thing to make or fix, one new idea in each step, Pip's planted mistake as a step to put right, and a last step that is the child's own. Name the idea after they have done it ("It leans over! Leaning letters are called italic."), not before.
+
+Use it when the skill is an action: making, moving, building, sorting, measuring, setting. Keep scenes to watch for what can't be done on a screen, or can't be seen without them.
 
 ---
 
@@ -864,6 +887,30 @@ A **world** is the robot's grid: `{cols, rows, start: [x, y], dir?, goal?, walls
 Content check refuses a `code-read` answer that isn't where the robot stops, a `code-build` answer that doesn't work or bumps, and a `start` that already works.
 
 In templates: `codeEnd(code, world)` gives the last square, `codeRun(code, world?, inputs?, answers?)` gives `{x, y, dir, vars, out, bumped, stars}`, and `codeCount(code)` the number of blocks.
+
+### The text editor
+`text-editor` is a small word processor. A child taps a word (or slides across several) and presses a button; typing is a line at a time.
+
+| Param | |
+|---|---|
+| `start` | the page: a list of lines. A line is `"plain words"`, `{"t": "words", "bold"?, "italic"?, "underline"?, "size"?: "small" \| "normal" \| "big" \| "huge", "colour"?}`, `{"words": ["mixed", {"t": "looks", "bold": true}]}`, or `{"picture": "<icon name>"}` |
+| `tools` | the buttons: `bold italic underline size colour plain type picture move delete`. Undo is always there |
+| `goals` | what the finished page must have, each one checked. `[]` is a page of their own: anything is right, and the button says "I'm done" |
+| `pictures` | up to 8 icon names for the picture button |
+
+The answer is one right page, in the same form as `start`. Any page that meets every goal is right.
+
+| Goal | Met when |
+|---|---|
+| `{"words": "Cake sale"}` | the words are on the page, on one line |
+| `{"words": "Cake sale", "look": {"bold": true}, "only"?: true}` | they have that look (`big` also accepts huge); `only`: no other word has it |
+| `{"look": {…}}` | some word has it |
+| `{"top": "Cake sale"}` | the first line with words has these |
+| `{"picture": "dog"}` or `{"picture": true}` | that picture, or any |
+| `{"wrote": 2}` | at least 2 words the page didn't start with |
+| `{"colours": 2}`, `{"readable": true}` | at most 2 colours, black included; no yellow or orange words |
+
+In a together step, a goal's `key` names the `react` line to use while it is the first goal missing. In templates, `docWith(page, 'words', {bold: true})` gives a page with a look added, and `docHas(response, {words: 'Cake sale'})` tests one goal in a misconception rule. What a child types stays on the device.
 
 ### Pictures and scenes
 - `{"kind": "code", "code"?, "world"?, "ran"?, "inputs"?, "highlight"?}` draws a program, a grid or both; `ran: true` shows the robot where it stops.

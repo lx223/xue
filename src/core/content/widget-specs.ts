@@ -10,10 +10,13 @@ import { canMake, fewestCoins, purseHas } from "../grader/money";
 import { gcd2, surd } from "../items/maths";
 import { programProblem, runProgram, codeRows } from "../code/program";
 import { ANSWERS_SCHEMA, BLOCK_NAMES, INPUTS_SCHEMA, PROGRAM_SCHEMA, WORLD_SCHEMA } from "../code/schema";
+import { isDoc, readDoc, unmetGoal } from "../doc/doc";
+import { DOC_SCHEMA, DOC_TOOLS, GOALS_SCHEMA, type DocTool } from "../doc/schema";
 import { check, s, type Schema } from "../schema";
 import { splitText } from "./text";
 import type { CodeBlock } from "../code/program";
 import type { AnswerCheck, BarSpec, MoreWidgetSpec, Respond } from "./types";
+import { ICON_NAMES } from "./icon-names";
 import { COLOUR_NAMES, PICTURE_NAMES } from "./picture-names";
 import { CLOCK_FACE_PROPS, COIN_SCHEMA, GRID_SCHEMA, visualRef } from "./visual-schema";
 import { lineNum, lineObject, lineValue } from "./line-values";
@@ -647,6 +650,35 @@ export const MORE_WIDGET_SPECS: Record<T, SpecDef> = {
       const out = why ? [`the answer isn't a right program: ${why}`] : [];
       if (spec.world && runProgram(prog, { world: spec.world, ...spec.cases?.[0] }).bumped) out.push(`the answer bumps into something`);
       if (spec.start && !programProblem(prog, spec.start, spec)) out.push(`the start is already right`);
+      return out;
+    },
+  }),
+
+  "text-editor": def("text-editor", {
+    schema: s.obj({
+      type: s.lit("text-editor"),
+      show,
+      start: DOC_SCHEMA,
+      goals: GOALS_SCHEMA,
+      tools: s.arr(s.str(DOC_TOOLS), 1),
+      pictures: s.opt(s.arr(s.str(ICON_NAMES), 1, 8)),
+    }),
+    check: (spec) => ({ kind: "document", goals: spec.goals, start: spec.start }),
+    answerProblems: (spec, a) => {
+      const bad = check(DOC_SCHEMA, a, "answer");
+      if (bad.length || !isDoc(a)) return bad;
+      const start = readDoc(spec.start);
+      const missing = unmetGoal(readDoc(a), spec.goals, start);
+      const out = missing ? [`the answer doesn't meet the goal ${JSON.stringify(missing)}`] : [];
+      if (spec.goals.length && !unmetGoal(start, spec.goals, start)) out.push(`the start already meets every goal`);
+      const needs = new Set<DocTool>();
+      for (const g of spec.goals) {
+        for (const m of ["bold", "italic", "underline", "colour", "size"] as const) if (g.look?.[m]) needs.add(m);
+        if (g.picture) needs.add("picture");
+        if (g.wrote) needs.add("type");
+      }
+      for (const t of needs) if (!spec.tools.includes(t)) out.push(`a goal needs the tool "${t}"`);
+      if (spec.tools.includes("picture") !== !!spec.pictures) out.push(`the picture tool and the pictures it offers go together`);
       return out;
     },
   }),

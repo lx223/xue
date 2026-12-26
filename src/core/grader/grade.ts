@@ -9,6 +9,7 @@ import { sameInequality, sameSolutions } from "./solutions";
 import { coinsTotal, fewestCoins } from "./money";
 import { evaluate, type Value } from "../items/expr";
 import { isProgram, programProblem } from "../code/program";
+import { type DocGoal, isDoc, readDoc, unmetGoal } from "../doc/doc";
 import { clean, sf as roundSf } from "../items/maths";
 
 export interface Grade {
@@ -112,6 +113,8 @@ function equalUnder(check: AnswerCheck, expected: unknown, response: unknown): b
       return sameInequality(expected, response, check);
     case "program":
       return isProgram(expected) && !programProblem(expected, response, check);
+    case "document":
+      return !missingGoal(check, response);
     case "rule":
       try {
         return !!evaluate(check.when, { response: response as Value, answer: expected as Value });
@@ -227,6 +230,11 @@ function equalUnder(check: AnswerCheck, expected: unknown, response: unknown): b
       return [join(expected), ...(check.accept ?? [])].some((e) => normaliseText(e, check) === r);
     }
   }
+}
+
+/** For a page from the text editor: the first goal it doesn't meet. */
+export function missingGoal(check: Extract<AnswerCheck, { kind: "document" }>, response: unknown): DocGoal | undefined {
+  return isDoc(response) ? unmetGoal(readDoc(response), check.goals, readDoc(check.start ?? [])) : {};
 }
 
 /** True when the response is right. Numbers given as strings ("12") count, as before. */

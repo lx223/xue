@@ -23,11 +23,13 @@ export const letterClass = (unitId: string | undefined) => (/^EN\.(R|Y1|Y2)\./.t
 export function Widget({
   spec,
   onAnswer,
+  onWork,
   onSkip,
   level = "primary",
 }: {
   spec: WidgetSpec | LegacyWidgetSpec;
   onAnswer: (a: Answer) => void;
+  onWork?: (a: Answer) => void;
   onSkip?: (reason: string) => void;
   level?: WidgetLevel;
 }) {
@@ -37,7 +39,7 @@ export function Widget({
     <div className="wroot" data-level={level} data-widget={s.type}>
       <SpeakTiles.Provider value={level === "primary"}>
         <AutoRead.Provider value={true}>
-          {def ? <def.Component spec={s} onAnswer={onAnswer} onSkip={onSkip} /> : <Placeholder spec={s} onAnswer={onAnswer} onSkip={onSkip} />}
+          {def ? <def.Component spec={s} onAnswer={onAnswer} onWork={onWork} onSkip={onSkip} /> : <Placeholder spec={s} onAnswer={onAnswer} onSkip={onSkip} />}
         </AutoRead.Provider>
       </SpeakTiles.Provider>
     </div>

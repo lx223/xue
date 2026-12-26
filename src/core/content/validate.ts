@@ -10,7 +10,7 @@ import { blockedPhraseHits, difficultyParts, FORM_WORDS, harderOnSomePart, lintM
 import type { GeneratorDef, Item } from "../items/types";
 import { check, type Schema } from "../schema";
 import { makeRng } from "../util/rng";
-import { defaultCheck, normaliseWidget, widgetProblems, WIDGET_SPECS } from "./schemas";
+import { defaultCheck, normaliseWidget, takesStart, widgetProblems, WIDGET_SPECS } from "./schemas";
 import type { Beat, ContentPack, Episode, WidgetSpec } from "./types";
 import { blocksProblems, expectedAnswer } from "./your-turn";
 
@@ -262,8 +262,10 @@ export function validatePack(pack: ContentPack, ctx: ValidateContext, file?: str
     }
     ep.beats.forEach((b: Beat, bi) => {
       const where = `${name}.beats[${bi}]`;
-      const scene = ctx.scenes[b.scene];
-      if (!scene) P(`${where}: unknown scene "${b.scene}"`);
+      const scene = b.scene === undefined ? undefined : ctx.scenes[b.scene];
+      if (b.yourTurn?.together) {
+        if (b.scene !== undefined || b.props !== undefined) P(`${where}: a together step has no scene: the widget is there from the start`);
+      } else if (!scene) P(`${where}: ${b.scene === undefined ? "needs a scene, or yourTurn.together" : `unknown scene "${b.scene}"`}`);
       else r.problems.push(...check(scene.params, b.props ?? {}, `${where}.props`));
       if (typeof b.say !== "string" || !b.say.trim()) P(`${where}: empty say`);
       if (ctx.lint) {
@@ -286,11 +288,18 @@ export function validatePack(pack: ContentPack, ctx: ValidateContext, file?: str
         r.warnings.push(lintMsg("form-check", `${where}.yourTurn: equation-entry with no form check. Add check {kind: "equation", …}, or "anyTrueSentence": true`));
       const w = normaliseWidget(yt.widget) as WidgetSpec;
       const want = expectedAnswer(yt);
+      const ck = yt.check ?? defaultCheck(w);
       r.problems.push(...widgetProblems(w, `${where}.yourTurn.widget`, want, unbuilt));
       r.problems.push(...blocksProblems(yt).map((m) => `${where}.yourTurn: ${m}`));
+      if (yt.carry) {
+        const before = ep.beats[bi - 1]?.yourTurn;
+        if (!yt.together || !before?.together) P(`${where}: carry needs together, here and on the beat before`);
+        else if (normaliseWidget(before.widget).type !== w.type) P(`${where}: carry needs the same widget as the beat before`);
+        if (!takesStart(w.type)) P(`${where}: ${w.type} can't carry on from earlier work: it has no start`);
+      }
+      if (ck?.kind === "document") for (const g of ck.goals) if (g.key && !yt.react?.[g.key]) P(`${where}: no reaction for goal key "${g.key}"`);
       if (!yt.react?.correct) P(`${where}: yourTurn.react.correct missing`);
       if (!yt.react?.other) P(`${where}: yourTurn.react.other missing`);
-      const ck = yt.check ?? defaultCheck(w);
       for (const d of yt.diagnose ?? []) {
         if (!yt.react?.[d.key]) P(`${where}: no reaction for diagnose key "${d.key}"`);
         if (answersEqual(want, d.response, ck)) P(`${where}: diagnose response for "${d.key}" is the right answer`);
