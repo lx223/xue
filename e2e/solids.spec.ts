@@ -85,8 +85,19 @@ test("a cube is turned round to find every face, edge and vertex", async ({ page
   await page.mouse.down();
   await page.mouse.move(x + 180, y - 60, { steps: 6 });
   await page.mouse.up();
+  await expect(page.locator(".turn-3d svg")).toHaveAttribute("data-view", "-71 -5"); // as far as the finger went
   await expect(faces).not.toHaveCount(0);
   await expect(badge).toHaveText("faces: 3");
+
+  // a quick finger moves several times before the screen is drawn again
+  await page.locator(".turn-3d svg").evaluate((el) => {
+    const go = (type: string, clientX: number) => el.dispatchEvent(new PointerEvent(type, { pointerId: 9, clientX, clientY: 0, bubbles: true }));
+    el.setPointerCapture = () => {}; // a made-up finger can't be captured
+    go("pointerdown", 0);
+    for (const x of [20, 40, 60, 80, 100]) go("pointermove", x);
+    go("pointerup", 100);
+  });
+  await expect(page.locator(".turn-3d svg")).toHaveAttribute("data-view", "-126 -5");
 
   await enterAnswer(page, { type: "solid-count", solid: "cube", part: "faces" }, 6);
   await expect(bubble(page)).toContainText("6 faces!");

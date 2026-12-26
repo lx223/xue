@@ -271,7 +271,7 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
     case "shape-pick":
       return root.locator(".w-shape-btn").nth(widget.shapes.findIndex((x) => x.value === answer)).click();
     case "solid-count": {
-      // Tap everything in sight, then turn it a little, until enough are marked.
+      // Tap everything in sight, then look from lower down and go all the way round, until enough are marked.
       const unmarked = root.locator(".turn-3d .tap[aria-pressed='false']");
       const count = root.locator(".turn-badge");
       const n = Number(answer);
@@ -279,7 +279,7 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
         while ((await unmarked.count()) && !(await count.innerText()).endsWith(` ${n}`)) await unmarked.first().dispatchEvent("click");
         if ((await count.innerText()).endsWith(` ${n}`)) break;
         const up = await root.locator(".turn-3d svg").getAttribute("data-view");
-        await root.getByRole("button", { name: ["turn it right", "look from lower down", "turn it left", "turn it left"][turns % 4] }).click();
+        await root.getByRole("button", { name: turns % 8 ? "turn it right" : "look from lower down" }).click();
         await expect(root.locator(".turn-3d svg")).not.toHaveAttribute("data-view", up!);
         await expect(root.locator(".turn-3d")).not.toHaveAttribute("data-moving");
       }

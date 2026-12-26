@@ -80,7 +80,7 @@ export function Turn3D({ pieces, radius, about = [0, 0, 0], from, between = [-80
   const [view, setView] = useState(from);
   const [aim, setAim] = useState(from);
   const [held, setHeld] = useState(false);
-  const drag = useRef<{ id: number; x: number; y: number; turned: boolean } | null>(null);
+  const drag = useRef<{ id: number; x: number; y: number; turned: boolean; at: View } | null>(null);
   const dragged = useRef(false);
 
   const clamp = useCallback((v: View): View => ({ round: v.round, up: Math.min(between[1], Math.max(between[0], v.up)) }), [between[0], between[1]]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -97,7 +97,7 @@ export function Turn3D({ pieces, radius, about = [0, 0, 0], from, between = [-80
 
   const down = (e: PointerEvent) => {
     dragged.current = false;
-    if (!drag.current) drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, turned: false };
+    if (!drag.current) drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, turned: false, at: view };
   };
   const move = (e: PointerEvent) => {
     const d = drag.current;
@@ -106,13 +106,14 @@ export function Turn3D({ pieces, radius, about = [0, 0, 0], from, between = [-80
     if (!d.turned) {
       if (Math.hypot(dx, dy) < DRAG_PX) return;
       d.turned = dragged.current = true;
+      d.at = view;
       e.currentTarget.setPointerCapture(e.pointerId); // not before: a captured tap never reaches the face under it
       setHeld(true);
     }
     [d.x, d.y] = [e.clientX, e.clientY];
-    const next = clamp({ round: view.round - dx * 0.55, up: view.up + dy * 0.45 });
-    setView(next);
-    setAim(next);
+    d.at = clamp({ round: d.at.round - dx * 0.55, up: d.at.up + dy * 0.45 }); // not from `view`: a quick finger moves again before it is drawn
+    setView(d.at);
+    setAim(d.at);
   };
   const up = (e: PointerEvent) => {
     if (drag.current?.id !== e.pointerId) return;
