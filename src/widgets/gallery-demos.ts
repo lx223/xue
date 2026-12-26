@@ -965,6 +965,27 @@ export const GALLERY: GalleryDemo[] = [
     },
   },
   {
+    type: "material-lab",
+    title: "Lab bench",
+    unit: "SC.Y5.MAT.3.k2",
+    params: {
+      vars: { i: { int: [0, 1] } },
+      rep: "picture",
+      prompt: "Take the sand out of the water, and then get the {at(['salt', 'sugar'], i)} back.",
+      widget: {
+        type: "material-lab",
+        pot: ["water", "sand", "{at(['salt', 'sugar'], i)}"],
+        tools: ["hot", "cold", "stir", "filter", "lid", "wait"],
+        temps: [20, 60, 100],
+        start: { did: ["stir"] },
+        goals: [{ tray: ["sand"], pot: ["{at(['salt', 'sugar'], i)}"] }],
+      },
+      answer: "{did: ['stir', 'filter', 'hot', 'hot']}",
+      answerText: "Filter it, then heat it until the water has gone.",
+      explain: "The filter catches the sand. What is dissolved goes through, and stays behind when the water evaporates.",
+    },
+  },
+  {
     type: "word-swap",
     title: "Be the editor",
     unit: "EN.Y3.CMP.3.k1",

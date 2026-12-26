@@ -10,6 +10,7 @@ import { makeRng } from "../src/core/util/rng";
 import { act, balanceIs, balanceProblems, type BalanceProps, putOn, SIDES, sideSays, signOf, takeOff, tips } from "../src/core/making/balance";
 import { type NetProps, netIs, netProblems, packetsOf, toggleLink, wayFrom } from "../src/core/making/network";
 import { canCrawl, type FindProps, findIs, findProblems, indexOf, results } from "../src/core/making/searching";
+import { dishNow, labIs, type LabProps, labProblems } from "../src/core/making/materials";
 import { cutStrip, paintOut, pasteIn, relight, thinksNow, trickIs, trickProblems, type TrickProps } from "../src/core/making/tricks";
 import { addClip, dropClip, lengthOf, moveClip, secondsOf, trimClip, videoIs, videoProblems, type VideoProps } from "../src/core/making/video";
 import { actsNow, doAct, goBack, markRow, pretendIs, pretendProblems, type PretendProps, rowsNow } from "../src/core/making/pretend";
@@ -549,6 +550,59 @@ describe("a photo that tricks people", () => {
     expect(trickProblems(lesson, { cut: [0, 3] })).toEqual([]);
     expect(trickProblems(lesson, { cut: [0, 6] })).toEqual(['the answer cuts through "food"']);
     expect(trickProblems(lesson, { gone: ["cup"], label: true })).toHaveLength(2); // it isn't one of the things, and there is no label tool
+  });
+});
+
+describe("a lab bench", () => {
+  const bench = (pot: string[], more: Partial<LabProps> = {}): LabProps => ({ pot, tools: ["hot", "cold", "stir", "sieve", "filter", "magnet", "lid", "balloon", "wait", "light"], temps: [-10, 0, 20, 40, 60, 80, 100], ...more });
+  const after = (spec: LabProps, did: string) => dishNow(spec, { did: did.split(" ").filter(Boolean) });
+  it("melts, boils, condenses and freezes at the real temperatures", () => {
+    const ice = bench(["water"], { temp: -10 });
+    expect(after(ice, "").forms.water).toBe("solid");
+    expect(after(ice, "hot")).toMatchObject({ temp: 0, forms: { water: "solid" }, note: expect.stringContaining("starting to melt") });
+    expect(after(ice, "hot hot").forms.water).toBe("liquid");
+    expect(after(ice, "hot hot cold").forms.water).toBe("liquid"); // just at 0 °C it stays as it was
+    const boiled = after(ice, "hot hot hot hot hot hot");
+    expect([boiled.pot, boiled.air]).toEqual([[], ["water"]]);
+    expect(after(ice, "lid hot hot hot hot hot hot cold").forms.water).toBe("liquid");
+    expect(after(bench(["chocolate", "wax"]), "hot").forms).toEqual({ chocolate: "liquid", wax: "solid" });
+  });
+  it("dissolves only what is soluble, and gives it back when the water goes", () => {
+    const sea = bench(["water", "salt", "sand"]);
+    expect(after(sea, "stir").forms).toMatchObject({ salt: "dissolved", sand: "solid" });
+    expect(after(sea, "stir filter")).toMatchObject({ pot: ["water", "salt"], tray: ["sand"] });
+    expect(after(sea, "stir filter wait").pot).toContain("water");
+    expect(after(sea, "stir filter wait wait")).toMatchObject({ pot: ["salt"], forms: { salt: "solid" }, note: expect.stringContaining("left behind") });
+    expect(after(sea, "stir lid hot hot hot hot").forms).toMatchObject({ water: "gas", salt: "solid" });
+    expect(after(bench(["salt"]), "stir").forms.salt).toBe("solid"); // no water
+  });
+  it("sieves by size, and picks up iron and steel", () => {
+    expect(after(bench(["peas", "flour"]), "sieve")).toMatchObject({ pot: ["flour"], tray: ["peas"] });
+    expect(after(bench(["sand", "filings"]), "sieve").tray).toEqual([]);
+    expect(after(bench(["sand", "filings"]), "magnet")).toMatchObject({ pot: ["sand"], tray: ["filings"] });
+    expect(after(bench(["peas", "flour"]), "filter").tray).toEqual([]); // nothing to drip through
+  });
+  it("makes new materials that don't go back", () => {
+    expect(after(bench(["egg", "butter"]), "hot hot hot cold cold cold")).toMatchObject({ pot: ["cooked-egg", "butter"], forms: { butter: "solid" } });
+    expect(after(bench(["wood", "gravel"]), "light")).toMatchObject({ pot: ["gravel", "ash"], air: ["smoke"] });
+    const fizz = bench(["vinegar"], { shelf: ["bicarbonate"] });
+    expect(after(fizz, "+bicarbonate")).toMatchObject({ pot: ["new-liquid"], air: ["carbon-dioxide"] });
+    expect(after(fizz, "balloon +bicarbonate")).toMatchObject({ air: [], forms: { "carbon-dioxide": "gas" } });
+    expect(after(bench(["water"], { shelf: ["bicarbonate"] }), "+bicarbonate stir").air).toEqual([]);
+  });
+  it("marks what is there now, what it was, and how long it took", () => {
+    const wet = bench(["water"], { temp: 20 });
+    const did = (x: string) => ({ did: x.split(" ") });
+    expect(labIs(did("cold cold hot hot"), { been: ["water:solid"], never: ["water:gas"], form: { water: "liquid" }, temp: 20 }, wet)).toBe(true);
+    expect(labIs(did("wait wait"), { air: ["water"], pot: [], days: 2, waited: 2, tried: 2 }, wet)).toBe(true);
+    expect(labIs(did("wait wait"), { days: 1 }, wet)).toBe(false);
+    expect(labIs(did("lid wait wait wait"), { form: { water: "liquid" }, waited: 3 }, wet)).toBe(true);
+  });
+  it("finds mistakes in a lesson", () => {
+    const lesson = { ...bench(["water"], { shelf: ["salt"], tools: ["stir"] }), start: { did: [] }, goals: [{ form: { salt: "dissolved" as const } }] };
+    expect(labProblems(lesson, { did: ["+salt", "stir"] })).toEqual([]);
+    expect(labProblems(lesson, { did: ["+salt", "+salt", "+sand", "wait"] })).toHaveLength(3); // twice, not on the shelf, not a tool
+    expect(labProblems({ ...lesson, start: { did: ["stir"] } }, { did: ["+salt", "stir"] })).toHaveLength(1);
   });
 });
 

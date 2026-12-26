@@ -827,6 +827,7 @@ export const MORE_WIDGET_SPECS: Record<T, SpecDef> = {
   "search-engine": maker("search-engine"),
   "video-editor": maker("video-editor"),
   "photo-tricks": maker("photo-tricks"),
+  "material-lab": maker("material-lab"),
 
   "file-desk": def("file-desk", {
     schema: s.obj({ type: s.lit("file-desk"), show, start: DESK_WORK_SCHEMA, goals: DESK_GOALS_SCHEMA, folders: s.opt(FILE_NAMES), names: s.opt(FILE_NAMES), stamps: s.opt(STAMPS), saving: s.opt(s.bool()) }),
