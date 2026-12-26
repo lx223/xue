@@ -8,6 +8,7 @@ import { rubOut, type, typed } from "../src/core/making/typing";
 import { mark, type Pen, putInside, sentenceIs, takeApostrophe, wordsOf, wordText } from "../src/core/making/punctuation";
 import { makeRng } from "../src/core/util/rng";
 import { change, chanceIs, chanceProblems, likely, sum, tryIt } from "../src/core/making/chance";
+import { type Dot, type Move, moveIs, moveProblems, type MoveProps, type MoveWork, placeOf, tell } from "../src/core/making/moving";
 import { angleOf, area, describe as says, isShape, meeting, type Peg, pegIs, pegProblems, perimeter, shapeFacts } from "../src/core/making/pegboard";
 import { swapIs, swapProblems, swapText } from "../src/core/making/swapping";
 import { addRow, follow, giveCredit, linksFrom, reachable, removeRow, siteIs, type SiteWork } from "../src/core/making/website";
@@ -277,6 +278,47 @@ describe("a lucky dip", () => {
     expect(chanceProblems({ ...spec, tries: [1] }, { ...bag, got: { blue: 1 } })).toEqual([]);
     expect(chanceProblems(spec, { ...bag, got: { blue: 1 } })).toHaveLength(1);
     expect(chanceProblems({ ...spec, tries: [1], fixed: true }, { in: { red: 1 }, got: { blue: 1 } })).toHaveLength(3);
+  });
+});
+
+describe("slides, turns and flips", () => {
+  const flag: Dot[] = [[0, 0], [0, 4], [2, 4], [2, 2], [1, 2], [1, 0]];
+  const spec: MoveProps = { grid: { x: [-6, 6], y: [-6, 6] }, shape: flag, can: ["slide", "turn", "flip"] };
+  const after = (moves: Move[], more: Partial<MoveProps> = {}) => placeOf({ moves }, { ...spec, ...more });
+  it("moves every corner", () => {
+    expect(after(["right", "right", "down"])[0]).toEqual([2, -1]);
+    expect(after(["clockwise"], { pin: [0, 0] })[1]).toEqual([4, 0]);
+    expect(after(["anticlockwise"], { pin: [0, 0] })[1]).toEqual([-4, 0]);
+    expect(after(["across"], { mirror: { x: -1 } })[2]).toEqual([-4, 4]);
+    expect(after(["over"], { mirror: { y: 0 } })[2]).toEqual([2, -4]);
+  });
+  it("turns and flips on the spot without a point or a mirror", () => {
+    expect(after(["across"])[0]).toEqual([2, 0]);
+    expect(after(["clockwise", "clockwise", "clockwise", "clockwise"])).toEqual(flag);
+    expect(after(["clockwise", "clockwise"])).toEqual(after(["across", "over"]));
+  });
+  it("tells a flip from a turn, and knows where a picture's top is", () => {
+    const flipped = after(["across"]);
+    for (const n of [0, 1, 2, 3]) expect(moveIs({ moves: Array<Move>(n).fill("clockwise") }, { at: flipped }, spec)).toBe(false);
+    const box: MoveProps = { ...spec, shape: [[0, 2], [2, 2], [2, 0], [0, 0]] };
+    const turned = placeOf({ moves: ["clockwise"] }, box);
+    expect(moveIs({ moves: [] }, { at: turned }, box)).toBe(true); // a plain square looks the same
+    expect(moveIs({ moves: [] }, { at: turned }, { ...box, picture: "fish" })).toBe(false);
+  });
+  it("counts steps and turns, and says them", () => {
+    const work: MoveWork = { moves: ["right", "right", "up", "clockwise", "clockwise", "across"] };
+    expect(tell(work)).toEqual(["2 right, 1 up", "2 quarter turns clockwise", "flipped left to right"]);
+    expect(tell({ moves: ["right", "left"] })).toEqual([]);
+    expect(moveIs(work, { atMost: 3, turned: 2 }, spec)).toBe(true);
+    expect(moveIs(work, { atMost: 2 }, spec)).toBe(false);
+    expect(moveIs({ moves: ["anticlockwise"] }, { turned: 3 }, spec)).toBe(false);
+  });
+  it("finds mistakes in a lesson", () => {
+    const lesson = { ...spec, can: ["slide" as const], start: { moves: [] }, goals: [{ atMost: 1 }] };
+    expect(moveProblems(lesson, { moves: ["right"] })).toEqual([]);
+    expect(moveProblems(lesson, { moves: ["across"] })).toHaveLength(1);
+    expect(moveProblems(lesson, { moves: Array<Move>(5).fill("right") })).toEqual(["the answer leaves the grid at move 5"]);
+    expect(moveProblems({ ...lesson, can: ["turn"], shape: [[0, 0], [0, 3], [2, 0]] }, { moves: ["clockwise"] })).toHaveLength(1);
   });
 });
 

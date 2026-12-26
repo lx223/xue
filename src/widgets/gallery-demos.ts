@@ -728,6 +728,28 @@ export const GALLERY: GalleryDemo[] = [
     },
   },
   {
+    type: "shape-moves",
+    title: "Slide, turn, flip",
+    unit: "MA.Y3.GS.2.k4",
+    params: {
+      vars: { i: { int: [0, 1] } },
+      rep: "grid",
+      prompt: "Land the flag on the dashed one.",
+      widget: {
+        type: "shape-moves",
+        grid: { x: [0, 9], y: [0, 6] },
+        shape: [[1, 1], [1, 5], [3, 5], [3, 3], [2, 3], [2, 1]],
+        can: ["slide", "turn", "flip"],
+        target: true,
+        start: { moves: [] },
+        goals: [{ at: "{at([[[8, 5], [8, 1], [6, 1], [6, 3], [7, 3], [7, 5]], [[8, 1], [8, 5], [6, 5], [6, 3], [7, 3], [7, 1]]], i)}" }],
+      },
+      answer: "{moves: at([['right', 'right', 'right', 'right', 'right', 'clockwise', 'clockwise'], ['right', 'right', 'right', 'right', 'right', 'across']], i)}",
+      answerText: "{at(['a slide and a half turn', 'a slide and a flip'], i)}",
+      explain: "Look which way it points, and if it is a mirror picture.",
+    },
+  },
+  {
     type: "lucky-dip",
     title: "Lucky dip",
     unit: "MA.Y3.EXT.5.k2",

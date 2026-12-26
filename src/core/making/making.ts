@@ -1,9 +1,10 @@
-// The tools children make things with: a keyboard, a camera, a film, a recording, a drawing, a website, a piece of writing, a pegboard, a lucky dip. Each has its own small engine beside this
+// The tools children make things with: a keyboard, a camera, a film, a recording, a drawing, a website, a piece of writing, a pegboard, a lucky dip, a shape to move. Each has its own small engine beside this
 // file. All of them are marked the same way: by the first goal that the finished work doesn't meet.
 import { check, s, type Schema } from "../schema";
 import { CHANCE_GOAL, CHANCE_PROPS, CHANCE_WORK, type ChanceGoal, chanceIs, chanceProblems, type ChanceProps, type ChanceWork } from "./chance";
 import { DRAW_GOAL, DRAW_TOOLS, DRAW_WORK, type DrawGoal, drawingIs, type DrawTool, type DrawWork } from "./drawing";
 import { FILM_GOAL, FILM_WORK, type FilmGoal, filmIs, type FilmWork } from "./film";
+import { MOVE_GOAL, MOVE_PROPS, MOVE_WORK, type MoveGoal, moveIs, moveProblems, type MoveProps, type MoveWork } from "./moving";
 import { PEG_GOAL, PEG_PROPS, PEG_WORK, type PegGoal, pegIs, pegProblems, type PegProps, type PegWork } from "./pegboard";
 import { PHOTO_GOAL, PHOTO_TOOLS, PHOTO_WORK, type PhotoGoal, photoIs, type PhotoTool, type PhotoWork, SCENE, type Scene } from "./photo";
 import { lettersOf, PEN, type Pen, SENTENCE_GOAL, SENTENCE_WORK, type SentenceGoal, sentenceIs, type SentenceWork, wordsOf } from "./punctuation";
@@ -38,9 +39,11 @@ export type MakerSpec =
   | ({ type: "pegboard"; start: PegWork; goals: PegGoal[] } & PegProps)
   /** Fill a bag with coloured balls, or paint a spinner, and try it out. What comes up is left to chance. */
   | ({ type: "lucky-dip"; start: ChanceWork; goals: ChanceGoal[] } & ChanceProps)
+  /** Slide, turn and flip a shape or a picture on a grid. */
+  | ({ type: "shape-moves"; start: MoveWork; goals: MoveGoal[] } & MoveProps)
   /** Visit a website, and add links (their words come from `words`) and pictures. */
   | { type: "website"; start: SiteWork; goals: SiteGoal[]; address: string; words?: string[]; pictures?: WebPicture[] };
-export type Made = TypeWork | PhotoWork | FilmWork | SoundWork | DrawWork | SiteWork | SentenceWork | SwapWork | PegWork | ChanceWork;
+export type Made = TypeWork | PhotoWork | FilmWork | SoundWork | DrawWork | SiteWork | SentenceWork | SwapWork | PegWork | ChanceWork | MoveWork;
 export type MakerType = MakerSpec["type"];
 
 interface Maker {
@@ -60,6 +63,7 @@ export const MAKERS: Record<MakerType, Maker> = {
   "word-swap": { work: SWAP_WORK, goal: SWAP_GOAL, props: SWAP_PROPS, meets: swapIs },
   pegboard: { work: PEG_WORK, goal: PEG_GOAL, props: PEG_PROPS, meets: pegIs },
   "lucky-dip": { work: CHANCE_WORK, goal: CHANCE_GOAL, props: CHANCE_PROPS, meets: chanceIs },
+  "shape-moves": { work: MOVE_WORK, goal: MOVE_GOAL, props: MOVE_PROPS, meets: moveIs },
   website: { work: SITE_WORK, goal: SITE_GOAL, props: SITE_PROPS, meets: siteIs },
 };
 
@@ -87,6 +91,7 @@ export function madeProblems(spec: MakerSpec, answer: unknown): string[] {
   if (spec.type === "website") out.push(...siteProblems(spec.start, spec.words, spec.pictures), ...siteProblems(answer as SiteWork, spec.words, spec.pictures, spec.start));
   if (spec.type === "pegboard") out.push(...pegProblems(spec, answer as PegWork));
   if (spec.type === "lucky-dip") out.push(...chanceProblems(spec, answer as ChanceWork));
+  if (spec.type === "shape-moves") out.push(...moveProblems(spec, answer as MoveWork));
   if (spec.type === "word-swap") out.push(...swapProblems(spec, answer as SwapWork));
   if (spec.type === "punctuate") {
     const [from, to] = [spec.start.text, (answer as SentenceWork).text];

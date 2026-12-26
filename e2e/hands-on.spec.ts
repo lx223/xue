@@ -628,3 +628,26 @@ test("a bag is dipped into until the unlikely ball comes out", async ({ page }) 
   await expect(page.locator(".ld-came")).toHaveText("Blue!");
   await expectFits(page, "the bag");
 });
+
+test("a sticker is slid by finger, turned and flipped", async ({ page }) => {
+  await openMathsLesson(page, "Y2", "Slide, turn or flip?", /^Position/, "The robot mouse");
+  const shape = page.locator(".st-shape");
+  const [from, board] = [(await shape.boundingBox())!, (await page.locator(".st-board").boundingBox())!];
+  const square = (board.width / 86) * 10; // 8 squares and the edges
+  const [x, y] = [from.x + from.width / 2, from.y + from.height / 2];
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 5.2 * square, y - 1.9 * square, { steps: 5 }); // it snaps to the squares
+  await page.mouse.up();
+  await expect(page.locator(".st-said")).toHaveText("5 right, 2 up");
+  await expect(bubble(page)).toContainText("That's a slide!");
+  await button(page, "Next ▶").click();
+  for (let i = 0; i < 4; i++) await button(page, "slide right").click();
+  await button(page, "turn anticlockwise").click();
+  await button(page, "Check ✓").click();
+  await expect(bubble(page)).toContainText("It isn't pointing the right way yet");
+  await button(page, "Undo").click();
+  await button(page, "turn clockwise").click();
+  await expect(bubble(page)).toContainText("That's a turn!");
+  await expectFits(page, "the grid");
+});

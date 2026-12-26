@@ -55,7 +55,7 @@ src/core/magnets      the magnet lab: what sticks, what two bars do, and the goa
 src/core/sheet        the spreadsheet: formulas, and the goals a sheet is marked by
 src/core/database     the database: sorting, filtering and adding records, and the goals it is marked by
 src/core/files        files and folders: opening, naming, saving, filing away, and the goals they are marked by
-src/core/making       tools to make things with: a keyboard, a camera, stop-motion, sound, shapes, a website, punctuation, swapping words, a pegboard for shapes and a lucky dip for chance
+src/core/making       tools to make things with: a keyboard, a camera, stop-motion, sound, shapes, a website, punctuation, swapping words, a pegboard for shapes, a lucky dip for chance, and slides, turns and flips
 src/core/doc          pages of the text editor: editing them, and the goals they are marked by
 src/core/journeys     lessons joined into journeys: order, a child's place on one, checks (see "Journeys")
 src/core/items        registry.ts + generators/*.ts (code generators and the data-driven "template" generator),
