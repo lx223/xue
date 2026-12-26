@@ -1,0 +1,82 @@
+:root {
+  color-scheme: light;
+  --paper: #fff7e8; --ink: #1f2937; --soft: #5b6270; --line: #e5d9c3; --go: #16803d; --go-dark: #0f5f2c; --night: #120d33; --moon: #fff3cf;
+  font-family: ui-rounded, "SF Pro Rounded", Nunito, "Varela Round", system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
+html, body, #root { height: 100%; margin: 0; }
+body { background: var(--night); color: var(--ink); overscroll-behavior: none; }
+.lab { height: 100%; min-height: 460px; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+
+.moon-view { position: relative; overflow: hidden; background: var(--night); }
+.moon-picture { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.moon-picture:active { cursor: grabbing; }
+.moon-names { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.moon-names span { position: absolute; left: 0; top: 0; color: #fff; font-weight: 800; font-size: 17px; text-shadow: 0 0 6px var(--night), 0 0 2px var(--night); }
+.moon-failed { position: absolute; inset: 40% 16px auto; color: #fff; text-align: center; font-size: 20px; }
+.moon-lens { position: absolute; top: 12px; right: 12px; display: grid; justify-items: center; gap: 6px; padding: 0; border: 0; background: none; color: #fff; font: inherit; cursor: pointer; }
+.moon-lens b { font-size: 16px; padding: 3px 12px; border-radius: 99px; background: var(--night); }
+.moon-glass { position: relative; display: block; width: clamp(112px, 24vmin, 210px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 6px solid #f4f6fb; box-shadow: 0 0 0 4px #ff7a2f, 0 8px 24px #0008; background: var(--night); }
+.moon-glass canvas { width: 100%; height: 100%; display: block; }
+.moon-steam { position: absolute; inset: 0; display: grid; place-items: center; font-size: 60px; font-weight: 900; color: #55608a; background: radial-gradient(circle at 35% 30%, #f3f7ff, #c3cfe8 75%); }
+
+.panel { background: var(--paper); padding: 14px 16px calc(12px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 10px; justify-items: center; border-radius: 26px 26px 0 0; margin-top: -22px; position: relative; }
+.panel > * { width: min(100%, 680px); }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #f1e5cd; padding: 5px; border-radius: 99px; }
+button { font: inherit; }
+.tabs button { border: 0; background: none; border-radius: 99px; min-height: 44px; font-size: 18px; font-weight: 800; color: var(--soft); cursor: pointer; }
+.tabs [aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 2px 0 var(--line); }
+.target { display: flex; align-items: center; gap: 12px; }
+.moon-icon { width: 46px; height: 46px; flex: none; }
+h1 { margin: 0; font-size: 27px; line-height: 1.1; font-weight: 900; }
+h1::first-letter { text-transform: uppercase; }
+.count { margin-left: auto; font-weight: 800; color: var(--soft); white-space: nowrap; }
+.line { margin: 0; font-size: 19px; line-height: 1.35; font-weight: 700; min-height: 2.7em; }
+.line[data-tone] { background: #fff; border: 3px solid #fcd34d; border-radius: 16px; padding: 8px 14px; }
+.line[data-tone="yes"] { border-color: #6ee79a; }
+.slider { display: block; }
+input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; display: block; }
+input[type="range"]::-webkit-slider-runnable-track { height: 14px; border-radius: 99px; background: linear-gradient(90deg, #37315f, var(--moon) 50%, #37315f); border: 2px solid var(--line); }
+input[type="range"]::-moz-range-track { height: 12px; border-radius: 99px; background: linear-gradient(90deg, #37315f, var(--moon) 50%, #37315f); border: 2px solid var(--line); }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 38px; height: 38px; margin-top: -14px; border-radius: 50%; background: #ff7a2f; border: 5px solid #fff; box-shadow: 0 2px 6px #0005; }
+input[type="range"]::-moz-range-thumb { width: 30px; height: 30px; border-radius: 50%; background: #ff7a2f; border: 5px solid #fff; box-shadow: 0 2px 6px #0005; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.actions button { flex: 1 1 auto; min-height: 50px; padding: 8px 16px; border-radius: 99px; border: 3px solid var(--line); background: #fff; font-size: 18px; font-weight: 800; color: var(--ink); cursor: pointer; }
+.actions .go { background: var(--go); border-color: var(--go); color: #fff; box-shadow: 0 4px 0 var(--go-dark); }
+.actions [aria-pressed="true"] { background: #ebe5ff; border-color: #7c5cff; }
+.actions button:disabled { opacity: 0.45; cursor: default; }
+.note { margin: 0; font-size: 14px; line-height: 1.4; color: var(--soft); }
+:focus-visible { outline: 4px solid #f59e0b; outline-offset: 2px; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* A small phone: keep the picture big. */
+@media (max-width: 420px), (max-height: 500px) {
+  .actions { gap: 7px; }
+  .actions button { font-size: 15px; padding: 4px 8px; min-height: 46px; }
+  .moon-lens b { font-size: 14px; }
+  .panel > .not-to-scale { font-size: 13px; }
+}
+@media (max-height: 720px) and (max-width: 600px) {
+  .panel { gap: 7px; padding-top: 10px; }
+  .line { font-size: 17px; }
+  h1 { font-size: 23px; }
+  .moon-icon { width: 36px; height: 36px; }
+  .moon-glass { width: 92px; }
+}
+
+/* A phone on its side, or a wide screen: the panel goes beside the picture. */
+@media (min-width: 900px), (max-height: 500px) {
+  .lab { grid-template-rows: none; grid-template-columns: minmax(0, 1fr) clamp(290px, 34vw, 400px); min-height: 0; }
+  .panel { border-radius: 26px 0 0 26px; margin: 0 0 0 -22px; align-content: center; overflow-y: auto; padding-inline: 20px; }
+  .moon-lens { right: 38px; }
+  .line { min-height: 5.4em; }
+}
+@media (max-height: 500px) {
+  .panel { align-content: start; gap: 8px; }
+  .line { font-size: 17px; min-height: auto; }
+  .moon-lens { top: 8px; gap: 2px; }
+  .moon-glass { width: 92px; }
+  .actions button { min-height: 44px; font-size: 16px; padding: 4px 12px; }
+  .moon-icon { width: 34px; height: 34px; }
+  h1 { font-size: 22px; }
+}
