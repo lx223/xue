@@ -237,7 +237,11 @@ In the app (and in `npm test`) a pack with problems is dropped and reported in G
 - **Doing it together:** a beat with `"together": true` on its `yourTurn` has no scene. The child does the step with Pip, a miss gets a hint and another go, and `carry` passes their work to the next step (`src/ui/Together.tsx`, `AUTHORING.md` §3a). `CO.Y2.CRE.1.k1` teaches bold, italic and underline this way, by making a poster in a text editor (`src/core/doc`).
 - **Letters:** English lessons up to Year 2 are set in [Andika](https://software.sil.org/andika/) (SIL Open Font License, `public/licenses/andika-OFL.txt`), whose letters look the way children are taught to write them.
 - **Icons:** `{ "kind": "icon", "icon": "hedgehog" }` draws a flat picture from `public/icons`, copied from Microsoft's [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT, `public/icons/LICENSE`).
+<<<<<<< HEAD
 - **Widgets** are keyed by the SPEC interaction vocabulary, and every SPEC interaction is built (46). Try them all at `?gallery` or in Grown-ups → Widgets. Params, answer shapes and limits: `research/platform/CHANGES.md` → "Widgets". Unknown `other:` types show a placeholder, and items that need it are skipped. Year 7+ items get the calmer "secondary" styling. To add a widget:
+=======
+- **Widgets** are keyed by the SPEC interaction vocabulary, and every SPEC interaction is built (45). Try them all at `?gallery` or in Grown-ups → Widgets. Params, answer shapes and limits: `research/platform/CHANGES.md` → "Widgets". Unknown `other:` types show a placeholder, and items that need it are skipped. Year 7+ items get the calmer "secondary" styling. To add a widget:
+>>>>>>> origin/main
   1. Add its schema and default answer check to `MORE_WIDGET_SPECS` in `src/core/content/widget-specs.ts`.
   2. Add its type to the `WidgetSpec` union.
   3. Add `src/widgets/kinds/<type>.tsx` and a demo in `src/widgets/gallery-demos.ts`.

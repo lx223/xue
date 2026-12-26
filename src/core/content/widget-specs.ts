@@ -655,6 +655,7 @@ export const MORE_WIDGET_SPECS: Record<T, SpecDef> = {
     },
   }),
 
+<<<<<<< HEAD
   "moon-orbit": def("moon-orbit", {
     schema: s.obj({ type: s.lit("moon-orbit"), show, start: s.opt(s.str(PHASES)), names: s.opt(s.bool()), covered: s.opt(s.bool()), shadow: s.opt(s.bool()) }),
     check: "choice",
@@ -665,6 +666,8 @@ export const MORE_WIDGET_SPECS: Record<T, SpecDef> = {
     },
   }),
 
+=======
+>>>>>>> origin/main
   "text-editor": def("text-editor", {
     schema: s.obj({
       type: s.lit("text-editor"),

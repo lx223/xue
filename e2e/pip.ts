@@ -207,6 +207,7 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
       }
       return check.click();
     }
+<<<<<<< HEAD
     case "match-pairs":
       for (const [l, r] of answer as [string, string][]) {
         await root.locator(".match-col").first().getByRole("button").nth(widget.left.findIndex((c) => c.value === l)).click();
@@ -227,6 +228,8 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
       await root.getByRole("slider").fill(String(PHASES.indexOf(answer as Phase) * 45));
       return check.click();
     }
+=======
+>>>>>>> origin/main
     case "text-editor":
       if (answer !== widget.start) await meetGoals(page, widget); // handed in as it was: wrongAnswer
       return root.getByRole("button", { name: /Check|I'm done/ }).click();
@@ -270,9 +273,12 @@ export function wrongAnswer(a: Answer, widget: WidgetSpec): Answer {
   if (widget.type === "single-choice" || widget.type === "audio-choice") return widget.options!.find((o) => o.value !== a)!.value;
   if (widget.type === "word-build" || widget.type === "sentence-build") return [...(a as string[])].reverse();
   if (widget.type === "text-editor") return widget.start;
+<<<<<<< HEAD
   if (widget.type === "moon-orbit") return PHASES.find((p) => p !== a)!;
   if (widget.type === "drag-order") return [...(a as string[])].reverse();
   if (widget.type === "match-pairs") return (a as [string, string][]).map(([l], i, all) => [l, all[(i + 1) % all.length][1]]);
+=======
+>>>>>>> origin/main
   if (typeof a === "number") return a + 1;
   if (typeof a === "object" && "tens" in a) return { ...a, ones: a.ones + 1 };
   if (Array.isArray(a) && a.every((x) => typeof x === "number")) return a.map((x) => x + 1);
