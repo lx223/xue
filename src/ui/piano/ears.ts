@@ -1,7 +1,7 @@
 // Hears a real piano or keyboard: through a cable (Web MIDI) or the microphone. Nothing is recorded, and nothing leaves the device.
 import { PianoEar } from "../../core/piano/listen";
 import type { Midi } from "../../core/piano/notes";
-import { whenQuiet } from "../speech";
+import { isMuted, whenQuiet } from "../speech";
 import { setAudioUse } from "./sound";
 
 export interface Ear {
@@ -50,35 +50,65 @@ export async function micPermission(): Promise<PermissionStatus | undefined> {
   }
 }
 
+/** What the microphone is picking up at this moment. */
+export interface Hearing {
+  /** From 0, as quiet as the room, to 1. */
+  level: number;
+  /** Pip is speaking, and can't listen at the same time. */
+  talking: boolean;
+  /** When the last note was heard, or when listening began, by performance.now(). */
+  noteAt: number;
+  /** The microphone's name: it may not be the one the child thinks it is. */
+  microphone: string;
+}
+export const SILENCE: Hearing = { level: 0, talking: false, noteAt: 0, microphone: "" };
+
+/** No microphone in a real room gives perfect silence. This long means the computer is holding the sound back. */
+const DEAD_MS = 5000;
+
 /**
  * Turns the microphone on, and calls `onNote` for each note it hears. Deaf while Pip is talking, whose voice has a pitch too.
- * `onLost`: it was unplugged, or someone took the permission back.
+ * `onLost`: it was unplugged, someone took the permission back, or no sound comes from it at all.
  */
-export async function listen(onNote: (m: Midi) => void, onLost: () => void): Promise<Ear> {
+export async function listen(onNote: (m: Midi) => void, onLost: (why: "busy" | "system") => void, hearing: { current: Hearing }): Promise<Ear> {
   setAudioUse("play-and-record");
   // The browser's clean-up is made for voices, and takes a held piano note for background noise.
   const mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }).catch((e: unknown) => {
     setAudioUse("playback");
     throw e;
   });
-  for (const t of mic.getTracks()) t.onended = onLost; // not called by our own stop()
+  for (const t of mic.getTracks()) t.onended = () => onLost("busy"); // not called by our own stop()
   const ctx = new AudioContext();
-  void ctx.resume().catch(() => undefined);
   const analyser = ctx.createAnalyser();
   analyser.fftSize = STRETCH;
   ctx.createMediaStreamSource(mic).connect(analyser); // not connected to the speakers
   const sound = new Float32Array(STRETCH);
   const ear = new PianoEar();
+  const microphone = mic.getAudioTracks()[0]?.label ?? "";
+  let noteAt = performance.now();
+  let alive = noteAt;
   let checking = false;
   const timer = setInterval(() => {
-    const talking = checking; // still not quiet since the last time round
+    const talking = checking && !isMuted(); // still not quiet since the last time round
     if (!checking) {
       checking = true;
       void whenQuiet().then(() => (checking = false));
     }
+    const now = performance.now();
+    if (ctx.state !== "running") {
+      alive = now; // paused by the browser or a phone call, which says nothing about the microphone
+      void ctx.resume().catch(() => undefined);
+    }
     analyser.getFloatTimeDomainData(sound);
+    if (sound.some((x) => x !== 0)) alive = now;
+    else if (now - alive > DEAD_MS) return onLost("system");
     const midi = ear.hear(sound, ctx.sampleRate);
-    if (midi !== undefined && !talking) onNote(midi);
+    if (talking) noteAt = now;
+    else if (midi !== undefined) {
+      noteAt = now;
+      onNote(midi);
+    }
+    hearing.current = { level: ear.level, talking, noteAt, microphone };
   }, EVERY_MS);
   return {
     stop() {
