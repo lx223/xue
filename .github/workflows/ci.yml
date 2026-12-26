@@ -48,7 +48,9 @@ jobs:
       - run: npm run voice:fetch
       - run: npm run build
         env:
-          VITE_POSTHOG_KEY: phc_FtV2hwQzJhR4Ul4ts9ViUxKZIP9MlDPMjMyvvPfZFjg # public; without it, the app has no analytics at all
+          VITE_POSTHOG_KEY: ${{ secrets.VITE_POSTHOG_KEY }} # without it, the app has no analytics at all
+      - name: Say so if the app was built without analytics
+        run: ls dist/assets/posthog-*.js || echo "::warning::Built without analytics. Is the secret VITE_POSTHOG_KEY set?"
       - if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v5
         with:
