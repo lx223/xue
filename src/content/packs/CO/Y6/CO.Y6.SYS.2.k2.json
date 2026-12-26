@@ -15,133 +15,275 @@
     "title": "AI can be wrong",
     "beats": [
       {
-        "scene": "Caption",
-        "props": {
-          "text": "fish and ..."
-        },
-        "seconds": 6,
-        "say": "Finish my sentence: fish and... You said chips! You predicted a likely word."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "header": [
-              "fish and ...",
-              "How likely?"
-            ],
-            "rows": [
-              [
-                "chips",
-                "very"
-              ],
-              [
-                "peas",
-                "a bit"
-              ],
-              [
-                "trousers",
-                "hardly ever"
-              ]
-            ]
-          }
-        },
-        "seconds": 9,
-        "say": "An AI chatbot does that, over and over. It learnt from huge amounts of writing which words often go together."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "screen",
-            "app": "chat",
-            "rows": [
-              {
-                "t": "Who invented the spoon?",
-                "as": "me"
-              },
-              {
-                "t": "The spoon was invented by Sir John Spoon in 1702.",
-                "as": "them",
-                "from": "AI helper"
-              }
-            ]
-          }
-        },
-        "seconds": 8,
-        "say": "Likely isn't the same as true. So it can make things up, and sound very sure."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "spoon"
-          }
-        },
-        "seconds": 8,
-        "say": "I put Sir John Spoon in my history project. Oh dear! What should I have done?",
+        "say": "I asked a chatbot for my history project, and copied it all. Sir John Spoon! Doesn't he sound great? Check him first.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "pretend-screen",
+            "app": "chat",
+            "title": "Chatbot",
+            "rows": [
               {
-                "label": "checked it somewhere I trust",
-                "value": "checked it somewhere I trust"
+                "as": "me",
+                "t": "Who invented the spoon?"
               },
               {
-                "label": "asked the AI if it was sure",
-                "value": "asked the AI if it was sure"
+                "icon": "spoon",
+                "as": "them",
+                "from": "Chatbot",
+                "t": "Sir John Spoon, in 1742."
+              }
+            ],
+            "acts": [
+              {
+                "id": "copy",
+                "text": "Put it in my project",
+                "icon": "notebook",
+                "unless": [
+                  "book"
+                ],
+                "says": "My teacher asks: who on earth is John Spoon?",
+                "pictures": [
+                  "teacher",
+                  "astonished-face"
+                ]
+              },
+              {
+                "id": "sure",
+                "text": "Ask the bot: are you sure?",
+                "icon": "robot",
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "Are you sure?"
+                  },
+                  {
+                    "as": "them",
+                    "from": "Chatbot",
+                    "t": "Yes, I am sure!"
+                  }
+                ],
+                "says": "It sounds just as sure as before. That proves nothing!"
+              },
+              {
+                "id": "book",
+                "text": "Look at a museum's page",
+                "icon": "classical-building",
+                "unless": [
+                  "copy"
+                ],
+                "adds": [
+                  {
+                    "as": "small",
+                    "t": "Museum: spoons are thousands of years old"
+                  }
+                ],
+                "says": "Spoons are thousands of years old. There's no Sir John!"
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "did": [
+                  "book"
+                ]
               }
             ]
           },
-          "answer": "checked it somewhere I trust",
-          "diagnose": [
-            {
-              "response": "asked the AI if it was sure",
-              "key": "ai_knows"
-            }
-          ],
+          "answer": {
+            "did": [
+              "book"
+            ]
+          },
           "react": {
-            "correct": "Yes! Use a book, a museum or a trusted site.",
-            "other": "It might just say yes. Check it somewhere you trust.",
-            "ai_knows": "I tried that. It said yes, and it was still wrong!"
+            "correct": "It picked likely words, not true ones. And it sounded so sure!",
+            "other": "Asking the bot again won't help. Where else could we look?"
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn!"
-        },
-        "seconds": 9,
-        "say": "Your turn. You feel sad, and a chatbot says: I understand how you feel. Who can really help?",
+        "say": "Now you be the chatbot! Don't think about what's true. Just pick the likeliest next word, every time.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "pretend-screen",
+            "app": "chat",
+            "title": "You are the bot",
+            "rows": [
               {
-                "label": "a person I trust",
-                "value": "a person I trust"
+                "as": "them",
+                "from": "Kofi",
+                "t": "What did the pirate have on his shoulder?"
+              }
+            ],
+            "acts": [
+              {
+                "id": "a",
+                "text": "a parrot",
+                "icon": "parrot",
+                "unless": [
+                  "b"
+                ],
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "A parrot"
+                  }
+                ],
+                "says": "That's what most stories say."
               },
               {
-                "label": "the chatbot, it has feelings",
-                "value": "the chatbot, it has feelings"
+                "id": "b",
+                "text": "a toaster",
+                "icon": "bread",
+                "unless": [
+                  "a"
+                ],
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "A toaster"
+                  }
+                ],
+                "says": "Hardly any story says that."
+              },
+              {
+                "id": "c",
+                "text": "called Polly",
+                "icon": "speech-balloon",
+                "if": [
+                  "a"
+                ],
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "called Polly."
+                  }
+                ],
+                "says": "Very likely! But did you know that? No, you guessed."
+              },
+              {
+                "id": "d",
+                "text": "called Tax Office",
+                "icon": "office-building",
+                "if": [
+                  "a"
+                ],
+                "unless": [
+                  "c"
+                ],
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "called Tax Office."
+                  }
+                ],
+                "says": "Not many parrots are called that."
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "did": [
+                  "a",
+                  "c"
+                ]
               }
             ]
           },
-          "answer": "a person I trust",
-          "diagnose": [
-            {
-              "response": "the chatbot, it has feelings",
-              "key": "ai_feels"
-            }
-          ],
+          "answer": {
+            "did": [
+              "a",
+              "c"
+            ]
+          },
           "react": {
-            "correct": "Yes! A person really can understand and help.",
-            "other": "A chatbot has no feelings. Talk to a person you trust.",
-            "ai_feels": "It only makes sentences that sound kind. A real person can help."
+            "correct": "It sounds right, and you made it all up! That's how a chatbot works.",
+            "other": "Which word turns up most often in pirate stories?"
+          }
+        }
+      },
+      {
+        "say": "I feel sad, and the bot says: I understand how you feel. Who can really help me?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "pretend-screen",
+            "app": "chat",
+            "title": "Chatbot",
+            "rows": [
+              {
+                "as": "me",
+                "t": "I feel sad today."
+              },
+              {
+                "as": "them",
+                "from": "Chatbot",
+                "t": "I understand how you feel."
+              }
+            ],
+            "acts": [
+              {
+                "id": "more",
+                "text": "Ask the bot how it feels",
+                "icon": "robot",
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "How do you feel?"
+                  },
+                  {
+                    "as": "them",
+                    "from": "Chatbot",
+                    "t": "I feel sad for you too."
+                  }
+                ],
+                "says": "It writes about feelings. But it doesn't have any."
+              },
+              {
+                "id": "mei",
+                "text": "Talk to Mei",
+                "icon": "girl",
+                "says": "Mei sits down next to me, and listens.",
+                "pictures": [
+                  "girl",
+                  "hugging-face"
+                ]
+              },
+              {
+                "id": "tell",
+                "text": "Tell a grown-up",
+                "icon": "hugging-face",
+                "says": "They give me a real hug.",
+                "pictures": [
+                  "hugging-face"
+                ]
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "one": [
+                  "mei",
+                  "tell"
+                ]
+              }
+            ]
+          },
+          "answer": {
+            "did": [
+              "tell"
+            ]
+          },
+          "react": {
+            "correct": "A bot only has words. People really care.",
+            "other": "Those are only likely words. Who really knows me?"
           }
         }
       }
@@ -414,6 +556,339 @@
                 "id": "ai_feels"
               }
             ]
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "screen",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "The bot says that whales are fish. Check it.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Chatbot",
+              "rows": [
+                {
+                  "icon": "whale",
+                  "as": "them",
+                  "from": "Chatbot",
+                  "t": "Whales are the biggest fish."
+                }
+              ],
+              "acts": [
+                {
+                  "id": "c",
+                  "text": "Copy it down",
+                  "icon": "notebook",
+                  "says": "That's a mistake in your homework."
+                },
+                {
+                  "id": "b",
+                  "text": "Look in a book about whales",
+                  "icon": "open-book",
+                  "unless": [
+                    "c"
+                  ],
+                  "says": "Whales are mammals."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "b"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "b"
+              ]
+            },
+            "answerText": "look in a book about whales",
+            "explain": "Bots can be wrong, and sound sure."
+          },
+          {
+            "band": 1,
+            "prompt": "Ring what a chatbot does.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "A chatbot...",
+              "rows": [
+                {
+                  "id": "a",
+                  "t": "picks words that are likely to come next"
+                },
+                {
+                  "id": "b",
+                  "t": "knows everything"
+                },
+                {
+                  "id": "c",
+                  "t": "has feelings"
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "a"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "a"
+              ]
+            },
+            "answerText": "picks words that are likely to come next",
+            "explain": "It predicts words. It doesn't know or feel."
+          },
+          {
+            "band": 2,
+            "prompt": "Be the bot. Pick the likeliest words.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "You are the bot",
+              "rows": [
+                {
+                  "as": "them",
+                  "from": "Ana",
+                  "t": "Once upon a..."
+                }
+              ],
+              "acts": [
+                {
+                  "id": "t",
+                  "text": "time",
+                  "icon": "hourglass-done",
+                  "unless": [
+                    "m"
+                  ],
+                  "adds": [
+                    {
+                      "as": "me",
+                      "t": "time"
+                    }
+                  ],
+                  "says": "Nearly every story says that."
+                },
+                {
+                  "id": "m",
+                  "text": "motorway",
+                  "icon": "automobile",
+                  "unless": [
+                    "t"
+                  ],
+                  "adds": [
+                    {
+                      "as": "me",
+                      "t": "motorway"
+                    }
+                  ],
+                  "says": "Nobody starts a story like that."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "t"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "t"
+              ]
+            },
+            "answerText": "time",
+            "explain": "The words often go together."
+          },
+          {
+            "band": 2,
+            "prompt": "Ring the 2 good ways to use a chatbot.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "Good or not?",
+              "rows": [
+                {
+                  "id": "a",
+                  "t": "Get ideas for a story, then write your own"
+                },
+                {
+                  "id": "b",
+                  "t": "Copy its answer without checking"
+                },
+                {
+                  "id": "c",
+                  "t": "Ask it to explain, then check in a book"
+                },
+                {
+                  "id": "d",
+                  "t": "Tell it your address"
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "a",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "a",
+                "c"
+              ]
+            },
+            "answerText": "Get ideas for a story, then write your own; Ask it to explain, then check in a book",
+            "explain": "Use it for ideas, and check what it says."
+          },
+          {
+            "band": 3,
+            "prompt": "Ring everything that you should check yourself.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Chatbot",
+              "rows": [
+                {
+                  "id": "a",
+                  "as": "them",
+                  "from": "Chatbot",
+                  "t": "The bridge opened in 1894."
+                },
+                {
+                  "id": "b",
+                  "as": "them",
+                  "from": "Chatbot",
+                  "t": "Hello! How can I help?"
+                },
+                {
+                  "id": "c",
+                  "as": "them",
+                  "from": "Chatbot",
+                  "t": "Dr Lee said: bees can count."
+                },
+                {
+                  "id": "d",
+                  "as": "them",
+                  "from": "Chatbot",
+                  "t": "Nine out of ten cats agree."
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "a",
+                    "c",
+                    "d"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "a",
+                "c",
+                "d"
+              ]
+            },
+            "answerText": "The bridge opened in 1894.; Dr Lee said: bees can count.; Nine out of ten cats agree.",
+            "explain": "Dates, quotes and numbers can all be made up."
+          },
+          {
+            "band": 3,
+            "prompt": "The bot draws ten doctors, and they're all men. Show what's fair to say.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Chatbot",
+              "rows": [
+                {
+                  "icon": "stethoscope",
+                  "as": "small",
+                  "t": "Ten pictures of doctors, all men"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "b",
+                  "text": "So all doctors are men",
+                  "icon": "man",
+                  "says": "Not true at all!"
+                },
+                {
+                  "id": "l",
+                  "text": "It copied a pattern from what it learnt",
+                  "icon": "thinking-face",
+                  "unless": [
+                    "b"
+                  ],
+                  "says": "It learnt from old pictures, with too few women."
+                },
+                {
+                  "id": "a",
+                  "text": "Ask for a fairer picture",
+                  "icon": "health-worker",
+                  "if": [
+                    "l"
+                  ],
+                  "says": "Now there are women and men."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "l",
+                    "a"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "l",
+                "a"
+              ]
+            },
+            "answerText": "it copied a pattern from what it learnt, then ask for a fairer picture",
+            "explain": "AI copies patterns, and they can be unfair."
           }
         ]
       }

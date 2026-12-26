@@ -15,139 +15,235 @@
     "title": "Think before you share",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "camera"
-          }
-        },
-        "seconds": 6,
-        "say": "I want to share this photo. First I ask three questions."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "header": [
-              "Before I share"
-            ],
-            "rows": [
-              [
-                "Is it private?"
-              ],
-              [
-                "Is it kind?"
-              ],
-              [
-                "Did everyone say yes?"
-              ]
-            ]
-          }
-        },
-        "seconds": 6,
-        "say": "Is it private? Is it kind? Did everyone in it say yes?"
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "icon",
-                "icon": "mobile-phone"
-              },
-              {
-                "kind": "icon",
-                "icon": "right-arrow"
-              },
-              {
-                "kind": "icon",
-                "icon": "mobile-phone"
-              },
-              {
-                "kind": "icon",
-                "icon": "right-arrow"
-              },
-              {
-                "kind": "icon",
-                "icon": "mobile-phone"
-              }
-            ]
-          }
-        },
-        "seconds": 6,
-        "say": "Once it's sent, other people can copy it and pass it on."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "wastebasket"
-          }
-        },
-        "seconds": 9,
-        "say": "I shared a silly photo of Tomasz, then deleted it. I thought it was gone! Could anyone still have it?",
+        "say": "We won! I want to share this with everyone. Cover up anything that's private first.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "pretend-screen",
+            "app": "web",
+            "address": "www.team-news.example",
+            "rows": [
               {
-                "label": "No, I deleted it",
-                "value": "No, I deleted it"
+                "icon": "soccer-ball",
+                "as": "heading",
+                "t": "We won 3-1!"
               },
               {
-                "label": "Yes, someone may have copied it",
-                "value": "Yes, someone may have copied it"
+                "id": "a",
+                "icon": "clapping-hands",
+                "t": "Everyone played well."
+              },
+              {
+                "id": "b",
+                "icon": "school",
+                "t": "We train at Oak School, Tuesdays at 4."
+              },
+              {
+                "id": "c",
+                "icon": "telephone",
+                "t": "Ring Coach Sue on 555 0163."
+              }
+            ],
+            "mark": "cover",
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "marks": [
+                  "b",
+                  "c"
+                ]
               }
             ]
           },
-          "answer": "Yes, someone may have copied it",
-          "diagnose": [
-            {
-              "response": "No, I deleted it",
-              "key": "delete_means_gone"
-            }
-          ],
+          "answer": {
+            "did": [],
+            "marks": [
+              "b",
+              "c"
+            ]
+          },
           "react": {
-            "correct": "Yes! That's why we ask before we share.",
-            "other": "Someone may have saved it first. Ask before you share.",
-            "delete_means_gone": "I thought so too! But copies can still be out there."
+            "correct": "The good news is still there. The private bits aren't.",
+            "other": "Which lines say where to find us, or how to ring someone?"
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn!"
-        },
-        "seconds": 6,
-        "say": "Your turn. Which photo is safest to share with a grown-up's OK?",
+        "say": "I shared a silly photo of Tomasz. No problem, I'll just delete it! Try it, and see what's left.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "pretend-screen",
+            "app": "chat",
+            "title": "Class chat",
+            "rows": [
               {
-                "label": "a drawing I made",
-                "value": "a drawing I made"
+                "icon": "spaghetti",
+                "as": "small",
+                "t": "Photo: Tomasz with spaghetti on his head"
+              }
+            ],
+            "acts": [
+              {
+                "id": "send",
+                "text": "Share it",
+                "icon": "envelope",
+                "adds": [
+                  {
+                    "id": "mine",
+                    "icon": "spaghetti",
+                    "as": "me",
+                    "t": "Look at Tomasz!"
+                  },
+                  {
+                    "as": "them",
+                    "from": "Ana",
+                    "t": "Ha! I sent it to my cousin."
+                  },
+                  {
+                    "as": "them",
+                    "from": "Jun",
+                    "t": "I saved it!"
+                  }
+                ],
+                "says": "Ha! But look what the others are doing."
               },
               {
-                "label": "me outside my house, with the number showing",
-                "value": "me outside my house, with the number showing"
-              },
+                "id": "del",
+                "text": "Delete it",
+                "icon": "wastebasket",
+                "if": [
+                  "send"
+                ],
+                "hides": [
+                  "mine"
+                ],
+                "says": "My post is gone. But Ana and Jun still have it!",
+                "pictures": [
+                  "astonished-face"
+                ]
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
               {
-                "label": "my friend, who said no",
-                "value": "my friend, who said no"
+                "did": [
+                  "send",
+                  "del"
+                ]
               }
             ]
           },
-          "answer": "a drawing I made",
+          "answer": {
+            "did": [
+              "send",
+              "del"
+            ]
+          },
           "react": {
-            "correct": "Yes! It gives nothing private away.",
-            "other": "The drawing is safest. A house number is private, and no means no."
+            "correct": "Deleting doesn't bring it back. So think before you share.",
+            "other": "Share it. Then delete it, and see what's left."
+          }
+        }
+      },
+      {
+        "say": "One more photo: Priya and Rhys on the swings. Do what you should do before sharing.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "pretend-screen",
+            "app": "chat",
+            "title": "Family chat",
+            "rows": [
+              {
+                "icon": "smiling-face-with-smiling-eyes",
+                "as": "image",
+                "t": "Priya and Rhys on the swings"
+              }
+            ],
+            "acts": [
+              {
+                "id": "p",
+                "text": "Ask Priya",
+                "icon": "girl",
+                "unless": [
+                  "go"
+                ],
+                "adds": [
+                  {
+                    "as": "them",
+                    "from": "Priya",
+                    "t": "Yes, share it!"
+                  }
+                ],
+                "says": "Priya says: yes!"
+              },
+              {
+                "id": "r",
+                "text": "Ask Rhys",
+                "icon": "boy",
+                "unless": [
+                  "go"
+                ],
+                "adds": [
+                  {
+                    "as": "them",
+                    "from": "Rhys",
+                    "t": "Only with my family, please."
+                  }
+                ],
+                "says": "Rhys says: only with my family, please."
+              },
+              {
+                "id": "go",
+                "text": "Share it with everyone",
+                "icon": "globe-showing-europe-africa",
+                "says": "Rhys didn't want that!",
+                "pictures": [
+                  "crying-face"
+                ]
+              },
+              {
+                "id": "fam",
+                "text": "Share it with the family only",
+                "icon": "house",
+                "if": [
+                  "p",
+                  "r"
+                ],
+                "unless": [
+                  "go"
+                ],
+                "says": "Everyone is happy with that."
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "did": [
+                  "p",
+                  "r",
+                  "fam"
+                ]
+              }
+            ]
+          },
+          "answer": {
+            "did": [
+              "p",
+              "r",
+              "fam"
+            ]
+          },
+          "react": {
+            "correct": "Everyone in it had a say. That's fair!",
+            "other": "Ask both of them. Then do what they said."
           }
         }
       }
@@ -406,6 +502,300 @@
                 "id": "screen_hides_feelings"
               }
             ]
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "screen",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Cover up what is private.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "web",
+              "address": "www.my-page.example",
+              "rows": [
+                {
+                  "id": "a",
+                  "t": "I love chess."
+                },
+                {
+                  "id": "b",
+                  "t": "I live at 12 Fern Close."
+                }
+              ],
+              "mark": "cover",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "b"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "b"
+              ]
+            },
+            "answerText": "I live at 12 Fern Close.",
+            "explain": "Your address is private."
+          },
+          {
+            "band": 1,
+            "prompt": "Ring the photo that is safest to share.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "Photos",
+              "rows": [
+                {
+                  "id": "a",
+                  "icon": "fox",
+                  "t": "My drawing of a fox"
+                },
+                {
+                  "id": "b",
+                  "icon": "door",
+                  "t": "My front door, number 7"
+                },
+                {
+                  "id": "c",
+                  "icon": "school",
+                  "t": "My school badge"
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "a"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "a"
+              ]
+            },
+            "answerText": "My drawing of a fox",
+            "explain": "A drawing doesn't show where you are."
+          },
+          {
+            "band": 2,
+            "prompt": "Cover up the 2 private things.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Game chat",
+              "rows": [
+                {
+                  "id": "a",
+                  "as": "me",
+                  "t": "I got to level 9!"
+                },
+                {
+                  "id": "b",
+                  "as": "me",
+                  "t": "I'm on holiday, so our house is empty."
+                },
+                {
+                  "id": "c",
+                  "as": "me",
+                  "t": "My number is 555 0118."
+                }
+              ],
+              "mark": "cover",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "b",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "b",
+                "c"
+              ]
+            },
+            "answerText": "I'm on holiday, so our house is empty.; My number is 555 0118.",
+            "explain": "Don't say that your house is empty, or give your number."
+          },
+          {
+            "band": 2,
+            "prompt": "You want to share a photo of Mei. Show what to do.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Class chat",
+              "rows": [
+                {
+                  "icon": "sleeping-face",
+                  "as": "image",
+                  "t": "Mei asleep on the bus"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "go",
+                  "text": "Share it, then delete it",
+                  "icon": "envelope",
+                  "says": "Jun has saved it already!"
+                },
+                {
+                  "id": "ask",
+                  "text": "Ask Mei",
+                  "icon": "speech-balloon",
+                  "unless": [
+                    "go"
+                  ],
+                  "says": "Mei says: no, please don't."
+                },
+                {
+                  "id": "keep",
+                  "text": "Keep it to yourself",
+                  "icon": "locked",
+                  "if": [
+                    "ask"
+                  ],
+                  "unless": [
+                    "go"
+                  ],
+                  "says": "Mei says: thank you!"
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "ask",
+                    "keep"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "ask",
+                "keep"
+              ]
+            },
+            "answerText": "ask Mei, then keep it to yourself",
+            "explain": "Mei said no, so don't share it."
+          },
+          {
+            "band": 3,
+            "prompt": "The post was deleted. Ring who can still have the photo.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "Deleted!",
+              "rows": [
+                {
+                  "id": "a",
+                  "t": "Ana, who saved it"
+                },
+                {
+                  "id": "b",
+                  "t": "Jun, who was sent a copy"
+                },
+                {
+                  "id": "c",
+                  "t": "Kofi, who never saw it"
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "a",
+                    "b"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "a",
+                "b"
+              ]
+            },
+            "answerText": "Ana, who saved it; Jun, who was sent a copy",
+            "explain": "Copies stay when the post is deleted."
+          },
+          {
+            "band": 3,
+            "prompt": "Cover up only what helps a stranger to find Sam.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "web",
+              "address": "www.sams-page.example",
+              "rows": [
+                {
+                  "id": "a",
+                  "t": "I like spicy crisps."
+                },
+                {
+                  "id": "b",
+                  "t": "I walk home past the mill at 3:30."
+                },
+                {
+                  "id": "c",
+                  "t": "My team wears blue."
+                },
+                {
+                  "id": "d",
+                  "t": "My school is Mill Lane Primary."
+                }
+              ],
+              "mark": "cover",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "b",
+                    "d"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "b",
+                "d"
+              ]
+            },
+            "answerText": "I walk home past the mill at 3:30.; My school is Mill Lane Primary.",
+            "explain": "The way home and the school say where Sam is."
           }
         ]
       }

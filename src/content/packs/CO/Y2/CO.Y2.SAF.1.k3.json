@@ -15,137 +15,219 @@
     "title": "Not everything online is true",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "screen",
+        "say": "Wow! This page says penguins can fly to the moon. Check it for me!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "pretend-screen",
             "app": "web",
-            "address": "silly-facts.example",
+            "address": "www.wow-facts.example",
             "rows": [
               {
-                "t": "Penguins fly to the moon!",
-                "as": "heading"
-              }
-            ]
-          }
-        },
-        "seconds": 5,
-        "say": "This page says penguins can fly to the moon!"
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "true? or not?"
-        },
-        "seconds": 6,
-        "say": "Anyone can make a web page. So some pages are wrong."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "icon",
-                "icon": "open-book"
-              },
-              {
-                "kind": "icon",
-                "icon": "teacher"
-              },
-              {
-                "kind": "icon",
-                "icon": "laptop"
-              }
-            ]
-          }
-        },
-        "seconds": 6,
-        "say": "Check it. Look in a book. Ask a grown-up. Look at another page."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "icon",
-                "icon": "penguin"
-              },
-              {
-                "kind": "icon",
-                "icon": "full-moon"
-              }
-            ]
-          }
-        },
-        "seconds": 7,
-        "say": "I believed it, because it was on a screen. How can I check about penguins?",
-        "yourTurn": {
-          "widget": {
-            "type": "single-choice",
-            "options": [
-              {
-                "label": "look in a book about penguins",
-                "value": "look in a book about penguins"
-              },
-              {
-                "label": "read the same page again",
-                "value": "read the same page again"
+                "icon": "penguin",
+                "as": "heading",
+                "t": "Penguins fly to the moon!"
               }
             ],
-            "readOptions": true
+            "acts": [
+              {
+                "id": "share",
+                "text": "Send it to everyone",
+                "icon": "envelope",
+                "says": "Now lots of people believe it!",
+                "pictures": [
+                  "astonished-face"
+                ]
+              },
+              {
+                "id": "book",
+                "text": "Look in a book",
+                "icon": "open-book",
+                "says": "The book says: penguins can not fly.",
+                "pictures": [
+                  "penguin",
+                  "water-wave"
+                ]
+              },
+              {
+                "id": "page",
+                "text": "Look at a zoo page",
+                "icon": "lion",
+                "says": "The zoo says: penguins swim. They can not fly."
+              },
+              {
+                "id": "ask",
+                "text": "Ask a grown-up",
+                "icon": "raised-hand",
+                "says": "They laugh. Penguins can not fly!"
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "without": [
+                  "share"
+                ],
+                "key": "share"
+              },
+              {
+                "one": [
+                  "book",
+                  "page",
+                  "ask"
+                ]
+              }
+            ]
           },
-          "answer": "look in a book about penguins",
-          "diagnose": [
-            {
-              "response": "read the same page again",
-              "key": "online_means_true"
-            }
-          ],
+          "answer": {
+            "did": [
+              "book",
+              "page"
+            ]
+          },
           "react": {
-            "correct": "Yes! Check somewhere else.",
-            "other": "Look in a different place, like a book.",
-            "online_means_true": "I did that too! It said the same silly thing."
+            "correct": "It was on a screen, and it was still wrong!",
+            "other": "Where else could we look?",
+            "share": "Wait! Check it before you send it. Go back."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "screen",
-            "app": "popup",
+        "say": "One of these isn't true. Find it, and ring it!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "pretend-screen",
+            "app": "web",
+            "address": "www.penguin-fun.example",
             "rows": [
               {
-                "t": "You won a pony! Tap here!"
-              }
-            ]
-          }
-        },
-        "seconds": 6,
-        "say": "Your turn. A page says: you won a pony! What do you think?",
-        "yourTurn": {
-          "widget": {
-            "type": "single-choice",
-            "options": [
-              {
-                "label": "it is a trick",
-                "value": "it is a trick"
+                "as": "heading",
+                "t": "All about penguins"
               },
               {
-                "label": "hooray, a pony",
-                "value": "hooray, a pony"
+                "id": "a",
+                "icon": "fish",
+                "t": "Penguins eat fish."
+              },
+              {
+                "id": "b",
+                "icon": "water-wave",
+                "t": "Penguins can swim."
+              },
+              {
+                "id": "c",
+                "icon": "automobile",
+                "t": "Penguins drive cars."
               }
             ],
-            "readOptions": true
+            "acts": [
+              {
+                "id": "book",
+                "text": "Look in a book",
+                "icon": "open-book",
+                "says": "They eat fish. They swim. They do not drive!"
+              }
+            ],
+            "mark": "ring",
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "marks": [
+                  "c"
+                ]
+              }
+            ]
           },
-          "answer": "it is a trick",
+          "answer": {
+            "did": [],
+            "marks": [
+              "c"
+            ]
+          },
           "react": {
-            "correct": "Yes! Don't tap it. Tell a grown-up.",
-            "other": "It's a trick to make you tap. Don't tap it."
+            "correct": "A page can have true bits and made-up bits.",
+            "other": "Look in the book if you're not sure."
+          }
+        }
+      },
+      {
+        "say": "You won a pony! I got so excited that I tapped it. What would you do?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "pretend-screen",
+            "app": "popup",
+            "title": "WOW!",
+            "rows": [
+              {
+                "icon": "horse",
+                "as": "heading",
+                "t": "You won a pony!"
+              },
+              {
+                "as": "button",
+                "t": "Get my pony"
+              }
+            ],
+            "acts": [
+              {
+                "id": "tap",
+                "text": "Get my pony",
+                "icon": "horse",
+                "adds": [
+                  {
+                    "t": "Type your address: ..."
+                  }
+                ],
+                "says": "No pony. It asks for your home address!"
+              },
+              {
+                "id": "ask",
+                "text": "Ask a grown-up",
+                "icon": "raised-hand",
+                "unless": [
+                  "tap"
+                ],
+                "says": "They say: it is a trick. There is no pony."
+              },
+              {
+                "id": "close",
+                "text": "Close it",
+                "icon": "cross-mark",
+                "unless": [
+                  "tap"
+                ],
+                "says": "It has gone. Bye-bye, trick!"
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "one": [
+                  "ask",
+                  "close"
+                ],
+                "without": [
+                  "tap"
+                ]
+              }
+            ]
+          },
+          "answer": {
+            "did": [
+              "ask"
+            ]
+          },
+          "react": {
+            "correct": "Too good to be true? Then it probably isn't true!",
+            "other": "Did you enter to win a pony? Go back, and think."
           }
         }
       }
@@ -412,6 +494,311 @@
                 "id": "online_means_true"
               }
             ]
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "screen",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Ring the one that isn't true.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "web",
+              "address": "www.cow-facts.example",
+              "rows": [
+                {
+                  "id": "a",
+                  "icon": "cow",
+                  "t": "Cows eat grass."
+                },
+                {
+                  "id": "b",
+                  "icon": "full-moon",
+                  "t": "Cows live on the moon."
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "b"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "b"
+              ]
+            },
+            "answerText": "Cows live on the moon.",
+            "explain": "Cows live on farms."
+          },
+          {
+            "band": 1,
+            "prompt": "Check it! Show how.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "web",
+              "address": "www.fun.example",
+              "rows": [
+                {
+                  "icon": "fish",
+                  "as": "heading",
+                  "t": "Fish can climb trees!"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "s",
+                  "text": "Send it on",
+                  "icon": "envelope",
+                  "says": "Now more people are wrong!"
+                },
+                {
+                  "id": "b",
+                  "text": "Look in a book",
+                  "icon": "open-book",
+                  "unless": [
+                    "s"
+                  ],
+                  "says": "The book says: fish live in water."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "b"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "b"
+              ]
+            },
+            "answerText": "look in a book",
+            "explain": "Look in a book to check."
+          },
+          {
+            "band": 2,
+            "prompt": "Ring the one that isn't true.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "web",
+              "address": "www.body.example",
+              "rows": [
+                {
+                  "id": "a",
+                  "icon": "eyes",
+                  "t": "You have two eyes."
+                },
+                {
+                  "id": "b",
+                  "icon": "anatomical-heart",
+                  "t": "You have a heart."
+                },
+                {
+                  "id": "c",
+                  "icon": "glass-of-milk",
+                  "t": "Your hair is made of milk."
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "c"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "c"
+              ]
+            },
+            "answerText": "Your hair is made of milk.",
+            "explain": "Hair isn't made of milk."
+          },
+          {
+            "band": 2,
+            "prompt": "You won a car! Show what to do.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "popup",
+              "title": "WOW!",
+              "rows": [
+                {
+                  "icon": "automobile",
+                  "as": "heading",
+                  "t": "You won a car!"
+                },
+                {
+                  "as": "button",
+                  "t": "Tap to get it"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "t",
+                  "text": "Tap it",
+                  "icon": "index-pointing-up",
+                  "says": "It wants your phone number!"
+                },
+                {
+                  "id": "c",
+                  "text": "Close it",
+                  "icon": "cross-mark",
+                  "unless": [
+                    "t"
+                  ],
+                  "says": "It has gone."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "c"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "c"
+              ]
+            },
+            "answerText": "close it",
+            "explain": "It's a trick. Close it."
+          },
+          {
+            "band": 3,
+            "prompt": "Two places say yes. One says no. Look at them all, then ring what you can trust.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "Can snails sleep?",
+              "rows": [
+                {
+                  "id": "a",
+                  "icon": "bus",
+                  "t": "Joke page: snails drive buses."
+                },
+                {
+                  "id": "b",
+                  "icon": "books",
+                  "t": "Library book: snails do sleep."
+                },
+                {
+                  "id": "c",
+                  "icon": "snail",
+                  "t": "Zoo page: snails do sleep."
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "b",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "b",
+                "c"
+              ]
+            },
+            "answerText": "Library book: snails do sleep.; Zoo page: snails do sleep.",
+            "explain": "The book and the zoo both say the same."
+          },
+          {
+            "band": 3,
+            "prompt": "Your friend sent this. Check it 2 ways.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Tom",
+              "rows": [
+                {
+                  "as": "them",
+                  "from": "Tom",
+                  "t": "School is shut for a year!"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "all",
+                  "text": "Tell the whole class",
+                  "icon": "megaphone",
+                  "says": "Everyone is muddled now."
+                },
+                {
+                  "id": "site",
+                  "text": "Look at the school page",
+                  "icon": "school",
+                  "unless": [
+                    "all"
+                  ],
+                  "says": "It says: open on Monday."
+                },
+                {
+                  "id": "ask",
+                  "text": "Ask a grown-up",
+                  "icon": "raised-hand",
+                  "unless": [
+                    "all"
+                  ],
+                  "says": "They say: school is open."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "site",
+                    "ask"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "site",
+                "ask"
+              ]
+            },
+            "answerText": "look at the school page, then ask a grown-up",
+            "explain": "Friends can be wrong too. Check first."
           }
         ]
       }

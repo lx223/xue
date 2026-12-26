@@ -838,6 +838,32 @@ export const GALLERY: GalleryDemo[] = [
     },
   },
   {
+    type: "pretend-screen",
+    title: "Pretend screen",
+    unit: "CO.Y3.SAF.1.k3",
+    params: {
+      vars: { i: { int: [0, 1] } },
+      rep: "screen",
+      prompt: "A player is being mean. Stop it, and get help.",
+      widget: {
+        type: "pretend-screen",
+        app: "chat",
+        title: "Star Racers",
+        rows: [{ t: "You're {at(['rubbish', 'useless'], i)}!", as: "them", from: "ZapZap" }],
+        acts: [
+          { id: "back", text: "Be mean back", icon: "angry-face", adds: [{ t: "So are you!", as: "me" }, { t: "Ha! You're worse!", as: "them", from: "ZapZap" }], says: "Now it's a fight.", pictures: ["angry-face"] },
+          { id: "block", text: "Block", icon: "raised-hand", adds: [{ t: "ZapZap is blocked.", as: "small" }], says: "ZapZap can't write to you any more." },
+          { id: "tell", text: "Tell a grown-up", icon: "hugging-face", says: "They are glad you told them.", pictures: ["hugging-face"] },
+        ],
+        start: { did: [] },
+        goals: [{ without: ["back"] }, { did: ["block", "tell"] }],
+      },
+      answer: "{did: ['block', 'tell']}",
+      answerText: "Block the player, and tell a grown-up.",
+      explain: "Blocking stops it, and a grown-up can help.",
+    },
+  },
+  {
     type: "word-swap",
     title: "Be the editor",
     unit: "EN.Y3.CMP.3.k1",

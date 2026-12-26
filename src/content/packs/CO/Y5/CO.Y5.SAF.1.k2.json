@@ -15,137 +15,227 @@
     "title": "Check before you believe it",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "screen",
-            "app": "plain",
-            "rows": [
-              {
-                "t": "School is CANCELLED for ever!!"
-              },
-              {
-                "t": "shared 9,000 times",
-                "as": "small"
-              }
-            ]
-          }
-        },
-        "seconds": 6,
-        "say": "School is cancelled for ever! 9,000 people shared it. Is it true?"
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "megaphone"
-          }
-        },
-        "seconds": 9,
-        "say": "False news spreads fast because it's surprising. Some people share it by mistake. Some do it on purpose."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "header": [
-              "Before you share"
-            ],
-            "rows": [
-              [
-                "Who said it first?"
-              ],
-              [
-                "What do trusted sites say?"
-              ],
-              [
-                "Is it old news?"
-              ]
-            ]
-          }
-        },
-        "seconds": 6,
-        "say": "Stop, look for who said it first, and see what trusted places say."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "cheese-wedge"
-          }
-        },
-        "seconds": 9,
-        "say": "I saw a video of a famous singer saying cheese is banned. I believed my eyes! What might it be?",
+        "say": "School is cancelled for ever! 9,000 people shared it, so it must be true. Check it before I throw my bag away!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "pretend-screen",
+            "app": "web",
+            "address": "www.shares.example",
+            "rows": [
               {
-                "label": "a fake made with AI",
-                "value": "a fake made with AI"
+                "icon": "school",
+                "as": "heading",
+                "t": "School is cancelled for ever!"
               },
               {
-                "label": "proof that cheese is banned",
-                "value": "proof that cheese is banned"
+                "as": "small",
+                "t": "Shared 9,000 times"
+              }
+            ],
+            "acts": [
+              {
+                "id": "share",
+                "text": "Share it too",
+                "icon": "megaphone",
+                "says": "9,001. And it still isn't true!"
+              },
+              {
+                "id": "src",
+                "text": "Who said it first?",
+                "icon": "detective",
+                "adds": [
+                  {
+                    "as": "small",
+                    "t": "First posted by: Daily Giggle"
+                  }
+                ],
+                "says": "It came from a joke page."
+              },
+              {
+                "id": "date",
+                "text": "When was it posted?",
+                "icon": "calendar",
+                "adds": [
+                  {
+                    "as": "small",
+                    "t": "Posted: 1 April"
+                  }
+                ],
+                "says": "The 1st of April!"
+              },
+              {
+                "id": "sch",
+                "text": "Look at the school's own page",
+                "icon": "school",
+                "adds": [
+                  {
+                    "as": "small",
+                    "t": "School page: open on Monday"
+                  }
+                ],
+                "says": "It says: see you on Monday."
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "without": [
+                  "share"
+                ],
+                "key": "share"
+              },
+              {
+                "one": [
+                  "src",
+                  "date",
+                  "sch"
+                ],
+                "least": 2
               }
             ]
           },
-          "answer": "a fake made with AI",
-          "diagnose": [
-            {
-              "response": "proof that cheese is banned",
-              "key": "photo_is_proof"
-            }
-          ],
+          "answer": {
+            "did": [
+              "src",
+              "sch"
+            ]
+          },
           "react": {
-            "correct": "Yes! AI can copy faces and voices.",
-            "other": "Computers can make fake videos now. Check the news you trust.",
-            "photo_is_proof": "I nearly cried! But videos can be faked."
+            "correct": "9,000 people were tricked, or joking. Shares don't make it true.",
+            "other": "Good. Now check one more thing.",
+            "share": "I nearly fooled everyone! Go back, and check first."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "red-heart"
-          }
-        },
-        "seconds": 6,
-        "say": "Your turn. A post has 50,000 likes. What does that tell you?",
+        "say": "I saw a video of a singer who says that cheese is banned. I saw it with my own eyes! Find out what it really is.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "pretend-screen",
+            "app": "web",
+            "address": "www.clips.example",
+            "rows": [
               {
-                "label": "lots of people liked it",
-                "value": "lots of people liked it"
+                "icon": "singer",
+                "as": "heading",
+                "t": "Singer: cheese is BANNED!"
+              }
+            ],
+            "acts": [
+              {
+                "id": "eyes",
+                "text": "Watch it again",
+                "icon": "eyes",
+                "says": "It still looks real. That doesn't help."
               },
               {
-                "label": "it's true",
-                "value": "it's true"
+                "id": "own",
+                "text": "Look at the singer's own page",
+                "icon": "microphone",
+                "adds": [
+                  {
+                    "as": "small",
+                    "t": "Singer's page: my new song is out"
+                  }
+                ],
+                "says": "Nothing about cheese at all."
               },
               {
-                "label": "an expert wrote it",
-                "value": "an expert wrote it"
+                "id": "news",
+                "text": "See what the news says",
+                "icon": "newspaper",
+                "adds": [
+                  {
+                    "as": "small",
+                    "t": "News: AI video fools thousands"
+                  }
+                ],
+                "says": "A news site says: the video was made by AI.",
+                "pictures": [
+                  "robot",
+                  "cheese-wedge"
+                ]
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "did": [
+                  "news"
+                ]
               }
             ]
           },
-          "answer": "lots of people liked it",
-          "diagnose": [
-            {
-              "response": "it's true",
-              "key": "popular_is_true"
-            }
-          ],
+          "answer": {
+            "did": [
+              "news"
+            ]
+          },
           "react": {
-            "correct": "Yes! That's all it tells you.",
-            "other": "Likes only show that people liked it. You still need to check.",
-            "popular_is_true": "Lots of people can be wrong at the same time!"
+            "correct": "AI can make a video of something that never happened. Phew! Cheese is safe.",
+            "other": "Looking harder won't help. What do other places say?"
+          }
+        }
+      },
+      {
+        "say": "Four posts. Ring the two that I should check before I pass them on.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "pretend-screen",
+            "app": "web",
+            "address": "www.shares.example",
+            "rows": [
+              {
+                "id": "a",
+                "icon": "steaming-bowl",
+                "t": "Our class made soup today."
+              },
+              {
+                "id": "b",
+                "icon": "lemon",
+                "t": "Eat a lemon a day, and never be ill!"
+              },
+              {
+                "id": "c",
+                "icon": "books",
+                "t": "The library shuts at five."
+              },
+              {
+                "id": "d",
+                "icon": "shark",
+                "t": "SHOCK! Sharks seen in the swimming pool!"
+              }
+            ],
+            "mark": "ring",
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "marks": [
+                  "b",
+                  "d"
+                ]
+              }
+            ]
+          },
+          "answer": {
+            "did": [],
+            "marks": [
+              "b",
+              "d"
+            ]
+          },
+          "react": {
+            "correct": "Shocking, or too good to be true? Check those first.",
+            "other": "Which ones are surprising, or promise something amazing?"
           }
         }
       }
@@ -429,6 +519,344 @@
           4,
           4,
           5
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "screen",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Ring the post that you should check first.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "web",
+              "address": "www.shares.example",
+              "rows": [
+                {
+                  "id": "a",
+                  "icon": "cloud-with-rain",
+                  "t": "It rained this morning."
+                },
+                {
+                  "id": "b",
+                  "icon": "full-moon",
+                  "t": "The Moon will crash on Friday!"
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "b"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "b"
+              ]
+            },
+            "answerText": "The Moon will crash on Friday!",
+            "explain": "It's shocking, so check it before you share it."
+          },
+          {
+            "band": 1,
+            "prompt": "Find out if the zoo has really lost a lion.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "web",
+              "address": "www.shares.example",
+              "rows": [
+                {
+                  "icon": "lion",
+                  "as": "heading",
+                  "t": "Lion loose in town!"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "s",
+                  "text": "Share it fast",
+                  "icon": "megaphone",
+                  "says": "Everyone panics, for nothing."
+                },
+                {
+                  "id": "z",
+                  "text": "Look at the zoo's own page",
+                  "icon": "lion",
+                  "unless": [
+                    "s"
+                  ],
+                  "says": "It says: all our lions are at home."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "z"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "z"
+              ]
+            },
+            "answerText": "look at the zoo's own page",
+            "explain": "Go to the place that would know."
+          },
+          {
+            "band": 2,
+            "prompt": "Ring the 2 that don't tell you whether it's true.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "Is it true?",
+              "rows": [
+                {
+                  "id": "a",
+                  "icon": "red-heart",
+                  "t": "It has 50,000 likes."
+                },
+                {
+                  "id": "b",
+                  "icon": "check-mark-button",
+                  "t": "Three trusted sites say the same."
+                },
+                {
+                  "id": "c",
+                  "icon": "girl",
+                  "t": "My friend sent it to me."
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "a",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "a",
+                "c"
+              ]
+            },
+            "answerText": "It has 50,000 likes.; My friend sent it to me.",
+            "explain": "Likes and friends can both be wrong."
+          },
+          {
+            "band": 2,
+            "prompt": "Look at the date, and one more thing.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "web",
+              "address": "www.shares.example",
+              "rows": [
+                {
+                  "icon": "snowflake",
+                  "as": "heading",
+                  "t": "Snow tomorrow!"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "d",
+                  "text": "When was it posted?",
+                  "icon": "calendar",
+                  "adds": [
+                    {
+                      "as": "small",
+                      "t": "Posted: 3 years ago"
+                    }
+                  ],
+                  "says": "Three years ago!"
+                },
+                {
+                  "id": "w",
+                  "text": "Look at a weather site",
+                  "icon": "sun",
+                  "adds": [
+                    {
+                      "as": "small",
+                      "t": "Weather site: sunny"
+                    }
+                  ],
+                  "says": "It says: sunny and warm."
+                },
+                {
+                  "id": "g",
+                  "text": "Get the sledge out",
+                  "icon": "sled",
+                  "says": "There's no snow, only grass."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "d",
+                    "w"
+                  ],
+                  "without": [
+                    "g"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "d",
+                "w"
+              ]
+            },
+            "answerText": "when was it posted?, then look at a weather site",
+            "explain": "Old news can come back and look new."
+          },
+          {
+            "band": 3,
+            "prompt": "A photo shows a six-legged cat. Show the 2 best checks.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "web",
+              "address": "www.clips.example",
+              "rows": [
+                {
+                  "icon": "cat",
+                  "as": "heading",
+                  "t": "Cat with six legs!"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "z",
+                  "text": "Zoom in and stare",
+                  "icon": "eyes",
+                  "says": "It still looks real."
+                },
+                {
+                  "id": "f",
+                  "text": "Find out who posted it",
+                  "icon": "detective",
+                  "adds": [
+                    {
+                      "as": "small",
+                      "t": "From: AI Art Fun"
+                    }
+                  ],
+                  "says": "It's from a page of AI pictures."
+                },
+                {
+                  "id": "v",
+                  "text": "See if trusted sites have it",
+                  "icon": "newspaper",
+                  "says": "No, nobody does."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "f",
+                    "v"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "f",
+                "v"
+              ]
+            },
+            "answerText": "find out who posted it, then see if trusted sites have it",
+            "explain": "Find where it came from, and see who else reports it."
+          },
+          {
+            "band": 3,
+            "prompt": "You shared something that turns out to be false. Show how to put it right.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Class chat",
+              "rows": [
+                {
+                  "icon": "pizza",
+                  "as": "me",
+                  "t": "Free pizza for all schools!"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "q",
+                  "text": "Say nothing",
+                  "icon": "shushing-face",
+                  "says": "More people pass it on."
+                },
+                {
+                  "id": "d",
+                  "text": "Delete it",
+                  "icon": "wastebasket",
+                  "says": "It's gone from here, but some people believed it."
+                },
+                {
+                  "id": "t",
+                  "text": "Say that it wasn't true",
+                  "icon": "megaphone",
+                  "unless": [
+                    "q"
+                  ],
+                  "adds": [
+                    {
+                      "as": "me",
+                      "t": "Sorry, that wasn't true. I should have checked!"
+                    }
+                  ],
+                  "says": "Everyone stops sharing it."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "t"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "t"
+              ]
+            },
+            "answerText": "say that it wasn't true",
+            "explain": "Tell people that it was false. That stops it from spreading."
+          }
         ]
       }
     }

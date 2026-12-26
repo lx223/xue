@@ -15,170 +15,234 @@
     "title": "Can you trust this website?",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "screen",
-            "app": "web",
-            "address": "page.example",
-            "rows": [
-              {
-                "t": "Owls: the truth!",
-                "as": "heading"
-              },
-              {
-                "t": "Owls turn their heads right round, 360 degrees."
-              },
-              {
-                "t": "by OwlFan22",
-                "as": "small"
-              },
-              {
-                "t": "no date",
-                "as": "small"
-              }
-            ]
-          }
-        },
-        "seconds": 8,
-        "say": "This page says: Owls can turn their heads all the way round. Hmm. Can I trust it?"
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "header": [
-              "Check"
-            ],
-            "rows": [
-              [
-                "Who made it?"
-              ],
-              [
-                "Why did they make it?"
-              ],
-              [
-                "How old is it?"
-              ],
-              [
-                "Does another place agree?"
-              ]
-            ]
-          }
-        },
-        "seconds": 4,
-        "say": "I ask four questions."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "screen",
-            "app": "web",
-            "address": "page.example",
-            "rows": [
-              {
-                "t": "Barn owls",
-                "as": "heading"
-              },
-              {
-                "t": "An owl can turn its head about 270 degrees."
-              },
-              {
-                "t": "by the Natural Science Museum",
-                "as": "small"
-              },
-              {
-                "t": "updated this year",
-                "as": "small"
-              }
-            ]
-          }
-        },
-        "seconds": 8,
-        "say": "A museum and a bird charity both say 270 degrees. They know about owls, and they agree."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "screen",
-            "app": "web",
-            "address": "search.example",
-            "rows": [
-              {
-                "t": "owl facts",
-                "as": "input"
-              },
-              {
-                "t": "Owls: the truth!",
-                "as": "result",
-                "sub": "by OwlFan22"
-              },
-              {
-                "t": "Barn owls",
-                "as": "result",
-                "sub": "Natural Science Museum"
-              }
-            ]
-          }
-        },
-        "seconds": 8,
-        "say": "I picked the first result because it was at the top. What should I have checked?",
+        "say": "This was the first result, so I believed it. Ask the page some questions, and see what you think!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "pretend-screen",
+            "app": "web",
+            "address": "www.top-owl-facts.example",
+            "rows": [
               {
-                "label": "who made each page",
-                "value": "who made each page"
+                "icon": "owl",
+                "as": "heading",
+                "t": "Owls can turn their heads all the way round!"
+              }
+            ],
+            "acts": [
+              {
+                "id": "who",
+                "text": "Who made it?",
+                "icon": "detective",
+                "adds": [
+                  {
+                    "as": "small",
+                    "t": "Made by: OwlFan99"
+                  }
+                ],
+                "says": "No name anywhere. Hmm."
               },
               {
-                "label": "which page has more colours",
-                "value": "which page has more colours"
+                "id": "when",
+                "text": "When was it written?",
+                "icon": "calendar",
+                "adds": [
+                  {
+                    "as": "small",
+                    "t": "Written: 2009"
+                  }
+                ],
+                "says": "That's a long time ago."
+              },
+              {
+                "id": "why",
+                "text": "Why was it made?",
+                "icon": "money-bag",
+                "adds": [
+                  {
+                    "as": "ad",
+                    "sub": "Only today",
+                    "t": "Buy an owl hat!"
+                  }
+                ],
+                "says": "They want me to buy a hat!"
+              },
+              {
+                "id": "other",
+                "text": "What do others say?",
+                "icon": "books",
+                "adds": [
+                  {
+                    "as": "small",
+                    "t": "Museum: 270 degrees. Bird charity: 270 degrees."
+                  }
+                ],
+                "says": "A museum and a bird charity both say 270 degrees."
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "did": [
+                  "other"
+                ],
+                "key": "others"
+              },
+              {
+                "one": [
+                  "who",
+                  "when",
+                  "why"
+                ],
+                "least": 1
               }
             ]
           },
-          "answer": "who made each page",
+          "answer": {
+            "did": [
+              "who",
+              "other"
+            ]
+          },
           "react": {
-            "correct": "Yes! Experts first, then check they agree.",
-            "other": "Check who made it, and how they know."
+            "correct": "Three quarters of a turn, not all the way. Being first didn't make it true!",
+            "other": "Now find out more about the page itself.",
+            "others": "Good question! Now see what other places say."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "full-moon"
-          }
-        },
-        "seconds": 6,
-        "say": "Your turn. Which page is best for facts about the Moon?",
+        "say": "Two pages about the Moon. Ring the clues that tell you to trust this one.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "pretend-screen",
+            "app": "web",
+            "address": "www.space-museum.example",
+            "rows": [
               {
-                "label": "a space agency's website",
-                "value": "a space agency's website"
+                "id": "a",
+                "icon": "scientist",
+                "t": "Written by Dr Rao, who studies the Moon"
               },
               {
-                "label": "a page selling Moon cheese",
-                "value": "a page selling Moon cheese"
+                "id": "b",
+                "icon": "calendar",
+                "t": "Checked last month"
               },
               {
-                "label": "a comment under a video",
-                "value": "a comment under a video"
+                "id": "c",
+                "icon": "artist-palette",
+                "t": "It has a nice blue background"
+              },
+              {
+                "id": "d",
+                "icon": "books",
+                "t": "A list of the books it used"
+              }
+            ],
+            "mark": "ring",
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "marks": [
+                  "a",
+                  "b",
+                  "d"
+                ]
               }
             ]
           },
-          "answer": "a space agency's website",
+          "answer": {
+            "did": [],
+            "marks": [
+              "a",
+              "b",
+              "d"
+            ]
+          },
           "react": {
-            "correct": "Yes! They study space, and they aren't selling anything.",
-            "other": "The space agency has experts who study the Moon."
+            "correct": "Who, when, and where it came from. Looks don't count!",
+            "other": "Would a liar's page be able to have it too? Then it's no clue."
+          }
+        }
+      },
+      {
+        "say": "Which page would you trust for facts about sharks? Open them all, and choose.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "pretend-screen",
+            "app": "web",
+            "address": "www.search.example/sharks",
+            "rows": [
+              {
+                "id": "a",
+                "icon": "shark",
+                "as": "result",
+                "sub": "Ocean Museum, updated this year",
+                "t": "Sharks: a guide"
+              },
+              {
+                "id": "b",
+                "icon": "warning",
+                "as": "result",
+                "sub": "by clickme4fun",
+                "t": "10 SHOCKING sharks!!!"
+              },
+              {
+                "id": "c",
+                "icon": "shopping-cart",
+                "as": "result",
+                "sub": "The Shark Shop",
+                "t": "Buy shark toys"
+              }
+            ],
+            "acts": [
+              {
+                "id": "oa",
+                "text": "Open the museum",
+                "icon": "classical-building",
+                "says": "Names, dates, and a list of books."
+              },
+              {
+                "id": "ob",
+                "text": "Open the shocking one",
+                "icon": "warning",
+                "says": "No names, and lots of adverts."
+              },
+              {
+                "id": "oc",
+                "text": "Open the shop",
+                "icon": "shopping-cart",
+                "says": "They want to sell me a toy."
+              }
+            ],
+            "mark": "ring",
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "marks": [
+                  "a"
+                ]
+              }
+            ]
+          },
+          "answer": {
+            "did": [],
+            "marks": [
+              "a"
+            ]
+          },
+          "react": {
+            "correct": "They know about sharks, and they show where the facts come from.",
+            "other": "Open each one. Who made it, and why?"
           }
         }
       }
@@ -471,6 +535,316 @@
           4,
           4,
           5
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "screen",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Ring the page you'd trust most for facts about hearts.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "web",
+              "address": "www.search.example/heart",
+              "rows": [
+                {
+                  "id": "a",
+                  "icon": "hospital",
+                  "as": "result",
+                  "sub": "City Hospital",
+                  "t": "How the heart works"
+                },
+                {
+                  "id": "b",
+                  "icon": "red-heart",
+                  "as": "result",
+                  "sub": "by Lily, age 7",
+                  "t": "My heart poem"
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "a"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "a"
+              ]
+            },
+            "answerText": "How the heart works",
+            "explain": "A hospital knows about hearts."
+          },
+          {
+            "band": 1,
+            "prompt": "Find out who made this page.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "web",
+              "address": "www.bee-facts.example",
+              "rows": [
+                {
+                  "icon": "honeybee",
+                  "as": "heading",
+                  "t": "Bees can count!"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "w",
+                  "text": "Look for who made it",
+                  "icon": "detective",
+                  "adds": [
+                    {
+                      "as": "small",
+                      "t": "By Dr Lee, bee scientist"
+                    }
+                  ],
+                  "says": "It was made by a bee scientist."
+                },
+                {
+                  "id": "c",
+                  "text": "Look at the colours",
+                  "icon": "artist-palette",
+                  "says": "Yellow. That tells you nothing."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "w"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "w"
+              ]
+            },
+            "answerText": "look for who made it",
+            "explain": "Who made it is a real clue."
+          },
+          {
+            "band": 2,
+            "prompt": "Is it true? Check it in 2 other places.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "web",
+              "address": "www.fact-a-day.example",
+              "rows": [
+                {
+                  "icon": "tropical-fish",
+                  "as": "heading",
+                  "t": "Goldfish forget everything in 3 seconds."
+                }
+              ],
+              "acts": [
+                {
+                  "id": "l",
+                  "text": "Read the likes",
+                  "icon": "red-heart",
+                  "says": "Lots of likes. That doesn't make it true."
+                },
+                {
+                  "id": "b",
+                  "text": "Look in a library book",
+                  "icon": "books",
+                  "says": "It says: goldfish remember for months."
+                },
+                {
+                  "id": "z",
+                  "text": "Look at an aquarium's page",
+                  "icon": "tropical-fish",
+                  "says": "It says: goldfish can learn tricks!"
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "b",
+                    "z"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "b",
+                "z"
+              ]
+            },
+            "answerText": "look in a library book, then look at an aquarium's page",
+            "explain": "Two good sources agree that it's wrong."
+          },
+          {
+            "band": 2,
+            "prompt": "Ring the 2 good clues.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "web",
+              "address": "www.volcano.example",
+              "rows": [
+                {
+                  "id": "a",
+                  "icon": "scientist",
+                  "t": "It says who wrote it."
+                },
+                {
+                  "id": "b",
+                  "icon": "fire",
+                  "t": "It uses big red letters."
+                },
+                {
+                  "id": "c",
+                  "icon": "calendar",
+                  "t": "It says when it was checked."
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "a",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "a",
+                "c"
+              ]
+            },
+            "answerText": "It says who wrote it.; It says when it was checked.",
+            "explain": "Who and when are good clues."
+          },
+          {
+            "band": 3,
+            "prompt": "Ring the reason not to trust this page about which crisps are best.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "web",
+              "address": "www.best-crisps.example",
+              "rows": [
+                {
+                  "id": "a",
+                  "t": "It has a photo of crisps."
+                },
+                {
+                  "id": "b",
+                  "t": "It is made by the people who sell them."
+                },
+                {
+                  "id": "c",
+                  "t": "It was updated yesterday."
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "b"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "b"
+              ]
+            },
+            "answerText": "It is made by the people who sell them.",
+            "explain": "They want you to buy their crisps."
+          },
+          {
+            "band": 3,
+            "prompt": "Two pages disagree. Show the best thing to do next.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "How long is a blue whale?",
+              "rows": [
+                {
+                  "as": "small",
+                  "t": "Page 1: 30 metres"
+                },
+                {
+                  "icon": "whale",
+                  "as": "small",
+                  "t": "Page 2: 300 metres"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "f",
+                  "text": "Pick the first one",
+                  "icon": "index-pointing-up",
+                  "says": "You got lucky, or did you?"
+                },
+                {
+                  "id": "m",
+                  "text": "Pick the bigger one",
+                  "icon": "whale",
+                  "says": "Wow! But is it true?"
+                },
+                {
+                  "id": "t",
+                  "text": "Look for a third source you trust",
+                  "icon": "classical-building",
+                  "unless": [
+                    "f",
+                    "m"
+                  ],
+                  "says": "The museum says: up to about 30 metres."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "t"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "t"
+              ]
+            },
+            "answerText": "look for a third source you trust",
+            "explain": "Find another good source, and see which one it agrees with."
+          }
         ]
       }
     }

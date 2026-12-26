@@ -3,29 +3,30 @@
 import type { ScreenRow, Visual } from "../core/content/types";
 import "./code.css";
 
-function Row({ r }: { r: ScreenRow }) {
+/** One row. `as`: a row that is part of a button can't be a paragraph. */
+export function Row({ r, as: P = "p" }: { r: ScreenRow; as?: "p" | "span" }) {
   switch (r.as ?? "text") {
     case "me":
     case "them":
       return (
-        <p className={`sr-bubble sr-${r.as}`}>
+        <P className={`sr-bubble sr-${r.as}`}>
           <span className="sr-from">{r.as === "me" ? "Me" : (r.from ?? "Them")}</span>
           {r.t}
-        </p>
+        </P>
       );
     case "result":
     case "ad":
       return (
-        <p className="sr-result">
+        <P className="sr-result">
           <b>
             {r.as === "ad" && <span className="sr-tag">Ad</span>}
             {r.t}
           </b>
           {r.sub && <span>{r.sub}</span>}
-        </p>
+        </P>
       );
     default:
-      return <p className={`sr-${r.as ?? "text"}`}>{r.t}</p>;
+      return <P className={`sr-${r.as ?? "text"}`}>{r.t}</P>;
   }
 }
 

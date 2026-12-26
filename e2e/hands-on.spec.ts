@@ -487,10 +487,10 @@ test("a website gets a way in and a way out of every page", async ({ page }) => 
 });
 
 /** From home to an English lesson's first step. */
-async function openEnglishLesson(page: Page, year: string, title: string, topic = /^Sentences and punctuation/) {
+async function openChosenLesson(page: Page, year: string, title: string, topic = /^Sentences and punctuation/, subject = /^English/) {
   await openAs(page, { ...SAM, year }, []);
   await page.getByRole("button", { name: "Choose what to learn" }).click();
-  await page.getByRole("button", { name: /^English/ }).click();
+  await page.getByRole("button", { name: subject }).click();
   await page.getByRole("button", { name: topic }).click({ timeout: 30_000 });
   await page.getByRole("button", { name: title }).click();
   await expect(page.locator(".session")).toBeVisible();
@@ -498,7 +498,7 @@ async function openEnglishLesson(page: Page, year: string, title: string, topic 
 }
 
 test("one comma saves Grandma", async ({ page }) => {
-  await openEnglishLesson(page, "Y4", "Commas for openers and names");
+  await openChosenLesson(page, "Y4", "Commas for openers and names");
   await expect(page.getByText("Grandma is the dinner!")).toBeVisible();
   await expect(button(page, "comma")).toBeDisabled(); // no word is picked yet
   await button(page, "Let's").click();
@@ -515,7 +515,7 @@ test("one comma saves Grandma", async ({ page }) => {
 });
 
 test("two words stuck together are pulled apart, between the right letters", async ({ page }) => {
-  await openEnglishLesson(page, "Y1", "Where one word stops");
+  await openChosenLesson(page, "Y1", "Where one word stops");
   await button(page, "Mycat").click();
   await button(page, "put in a gap").click();
   await button(page, "between c and a, place 3").click();
@@ -530,7 +530,7 @@ test("two words stuck together are pulled apart, between the right letters", asy
 });
 
 test("a tired verb is swapped, and the cat stays asleep", async ({ page }) => {
-  await openEnglishLesson(page, "Y3", "Swap in a stronger verb", /^Writing/);
+  await openChosenLesson(page, "Y3", "Swap in a stronger verb", /^Writing/);
   const writing = page.getByRole("group", { name: "the writing" });
   const words = page.getByRole("group", { name: "words to swap in" });
   await writing.getByRole("button", { name: "went" }).click();
@@ -544,7 +544,7 @@ test("a tired verb is swapped, and the cat stays asleep", async ({ page }) => {
 });
 
 test("words are cut, and the count goes down", async ({ page }) => {
-  await openEnglishLesson(page, "Y6", "Cut it!", /^Writing/);
+  await openChosenLesson(page, "Y6", "Cut it!", /^Writing/);
   const writing = page.getByRole("group", { name: "the writing" });
   const cut = async (words: string) => {
     await writing.getByRole("button", { name: words }).click();
@@ -686,7 +686,7 @@ test("an equation is solved by keeping the scale level", async ({ page }) => {
 });
 
 test("the mouse chases the cat when the trucks change places", async ({ page }) => {
-  await openEnglishLesson(page, "Y3", "Who's it about? What about them?");
+  await openChosenLesson(page, "Y3", "Who's it about? What about them?");
   const train = page.locator(".tr-track");
   await expect(train).toHaveText("The cat chased the mouse.");
   const [mouse, cat] = [(await button(page, "the mouse.").boundingBox())!, (await button(page, "The cat").boundingBox())!];
@@ -704,7 +704,7 @@ test("the mouse chases the cat when the trucks change places", async ({ page }) 
 });
 
 test("a joining word is swapped, and trucks are taken off", async ({ page }) => {
-  await openEnglishLesson(page, "Y4", "And, but, or, so, yet, nor");
+  await openChosenLesson(page, "Y4", "And, but, or, so, yet, nor");
   const train = page.locator(".tr-track");
   await expect(train).toContainText("raining,");
   await button(page, "or").click(); // it takes the place of but
@@ -716,4 +716,36 @@ test("a joining word is swapped, and trucks are taken off", async ({ page }) => 
   await expect(train.locator("[data-truck]")).toHaveCount(2);
   await button(page, "so").click();
   await expect(bubble(page)).toContainText("So shows what it led to.");
+});
+
+test("being mean back makes it worse, and the child can go back and get help", async ({ page }) => {
+  await openChosenLesson(page, "Y3", "Behave well online and get help", /^Staying safe online/, /^Computing/);
+  const screen = page.getByRole("group", { name: "a pretend chat: Star Racers" });
+  await expect(button(page, "↩ Go back")).toBeDisabled();
+  await button(page, "Be mean back").click();
+  await expect(screen).toContainText("You're rubbish too!");
+  await expect(page.getByText("Now it's a fight, and I look mean too.")).toBeVisible();
+  await button(page, "Check ✓").click();
+  await expect(bubble(page)).toContainText("That made it bigger.");
+  await button(page, "↩ Go back").click();
+  await expect(screen).not.toContainText("You're rubbish too!");
+  await button(page, "Save it").click();
+  await button(page, "Block ZapZap").click();
+  await expect(screen).not.toContainText("You're rubbish!"); // blocked, but there is a picture of it
+  await button(page, "Report it").click();
+  await button(page, "Tell a grown-up").click();
+  await expect(bubble(page)).toContainText("Save, block, report, tell.");
+});
+
+test("private things are covered up before they are shared", async ({ page }) => {
+  await openChosenLesson(page, "Y1", "Keep private information private", /^Staying safe online/, /^Computing/);
+  const row = (name: string) => page.locator(".ps").getByRole("button", { name });
+  await row("I like: pizza").click();
+  await row("Home: 4 Hill Road").click();
+  await row("Phone: 555 0142").click();
+  await button(page, "Check ✓").click(); // pizza isn't private
+  await expect(bubble(page)).toContainText("Which ones tell people where I am");
+  await row("I like: pizza").click();
+  await expect(bubble(page)).toContainText("Now nobody can find our home");
+  await expectFits(page, "the player card");
 });

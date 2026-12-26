@@ -15,133 +15,216 @@
     "title": "Your reputation online",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "magnifying-glass-tilted-left"
-          }
-        },
-        "seconds": 6,
-        "say": "Someone who's never met me looks me up. What will they think?"
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "header": [
-              "They find",
-              "They think"
-            ],
-            "rows": [
-              [
-                "kind comments",
-                "friendly"
-              ],
-              [
-                "my robot video",
-                "good at making things"
-              ],
-              [
-                "a mean joke",
-                "hmm ..."
-              ]
-            ]
-          }
-        },
-        "seconds": 8,
-        "say": "Your reputation is what people think of you. Online, they build it from what they can find."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "years later",
-          "sub": "no smile to explain it"
-        },
-        "seconds": 9,
-        "say": "Posts can last for years, and be read without the joke or the smile that went with them."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "screen",
-            "app": "plain",
-            "rows": [
-              {
-                "t": "I'm going to destroy Harry tomorrow!"
-              }
-            ]
-          }
-        },
-        "seconds": 7,
-        "say": "I wrote: I'll destroy Harry! I meant at chess. What might a stranger think?",
+        "say": "I wrote this before our chess match. My friends will laugh! Then someone who doesn't know me finds it. Look through their eyes.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "pretend-screen",
+            "app": "web",
+            "address": "www.posts-by-pip.example",
+            "rows": [
               {
-                "label": "that I want to hurt Harry",
-                "value": "that I want to hurt Harry"
+                "id": "p",
+                "icon": "angry-face",
+                "t": "I'll destroy Harry!"
+              }
+            ],
+            "acts": [
+              {
+                "id": "fr",
+                "text": "Read it as Harry",
+                "icon": "boy",
+                "says": "Ha! Harry knows that it's about chess.",
+                "pictures": [
+                  "grinning-face"
+                ]
               },
               {
-                "label": "that I'm good at chess",
-                "value": "that I'm good at chess"
+                "id": "st",
+                "text": "Read it as a stranger",
+                "icon": "older-person",
+                "says": "Help! Is Harry in danger? Who is this Pip?",
+                "pictures": [
+                  "fearful-face"
+                ]
+              },
+              {
+                "id": "ed",
+                "text": "Write it again",
+                "icon": "pencil",
+                "if": [
+                  "st"
+                ],
+                "adds": [
+                  {
+                    "icon": "trophy",
+                    "t": "Big chess match with Harry today. Wish me luck!"
+                  }
+                ],
+                "hides": [
+                  "p"
+                ],
+                "says": "Now everyone understands it."
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "did": [
+                  "st",
+                  "ed"
+                ]
               }
             ]
           },
-          "answer": "that I want to hurt Harry",
+          "answer": {
+            "did": [
+              "st",
+              "ed"
+            ]
+          },
           "react": {
-            "correct": "Yes! They can't tell it's a joke.",
-            "other": "They don't know about the chess. It sounds nasty."
+            "correct": "Same feeling, and now nobody can get it wrong.",
+            "other": "Read it as somebody who can't see me smile. Then write it again."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "icon",
-                "icon": "red-heart"
-              },
-              {
-                "kind": "icon",
-                "icon": "red-heart"
-              }
-            ]
-          }
-        },
-        "seconds": 8,
-        "say": "Your turn. My post got 2 likes. Alfie's got 200. What does that say about us?",
+        "say": "Someone's choosing a new team captain, and looks me up. Which posts help me, and which don't? Ring the two that don't.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "pretend-screen",
+            "app": "web",
+            "address": "www.posts-by-pip.example",
+            "rows": [
               {
-                "label": "nothing about who is worth more",
-                "value": "nothing about who is worth more"
+                "id": "a",
+                "icon": "hugging-face",
+                "t": "Thanks to everyone who helped at the fair!"
               },
               {
-                "label": "Alfie is a better person",
-                "value": "Alfie is a better person"
+                "id": "b",
+                "icon": "closed-book",
+                "t": "Homework is for losers."
+              },
+              {
+                "id": "c",
+                "icon": "bicycle",
+                "t": "Here's how I fixed my bike."
+              },
+              {
+                "id": "d",
+                "icon": "goal-net",
+                "t": "That goalkeeper is useless, ha ha!"
+              }
+            ],
+            "mark": "ring",
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "marks": [
+                  "b",
+                  "d"
+                ]
               }
             ]
           },
-          "answer": "nothing about who is worth more",
-          "diagnose": [
-            {
-              "response": "Alfie is a better person",
-              "key": "likes_are_worth"
-            }
-          ],
+          "answer": {
+            "did": [],
+            "marks": [
+              "b",
+              "d"
+            ]
+          },
           "react": {
-            "correct": "Yes! Likes are only a number.",
-            "other": "Likes don't measure people. Friends know the real you.",
-            "likes_are_worth": "It can feel like that. But an app's number can't measure you."
+            "correct": "Posts can last for years. That's how people who've never met you will see you.",
+            "other": "What would someone think, if this was all they knew of me?"
+          }
+        }
+      },
+      {
+        "say": "Alfie got 200 likes, and I got 2. I felt like a nobody. What would you do next?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "pretend-screen",
+            "app": "web",
+            "address": "www.posts-by-pip.example",
+            "rows": [
+              {
+                "icon": "bridge-at-night",
+                "t": "My model bridge"
+              },
+              {
+                "as": "small",
+                "t": "2 likes"
+              }
+            ],
+            "acts": [
+              {
+                "id": "fake",
+                "text": "Post something mean to get likes",
+                "icon": "angry-face",
+                "adds": [
+                  {
+                    "as": "small",
+                    "t": "99 likes"
+                  }
+                ],
+                "says": "99 likes, and one sad friend. That isn't me."
+              },
+              {
+                "id": "two",
+                "text": "Ask who the 2 were",
+                "icon": "red-heart",
+                "says": "Gran, and Mei, who wants to build one with me!",
+                "pictures": [
+                  "old-woman",
+                  "girl"
+                ]
+              },
+              {
+                "id": "bld",
+                "text": "Build another one",
+                "icon": "hammer",
+                "says": "It has two towers! I love doing this.",
+                "pictures": [
+                  "bridge-at-night"
+                ]
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "without": [
+                  "fake"
+                ],
+                "key": "fake"
+              },
+              {
+                "one": [
+                  "two",
+                  "bld"
+                ]
+              }
+            ]
+          },
+          "answer": {
+            "did": [
+              "two"
+            ]
+          },
+          "react": {
+            "correct": "Likes count taps. They don't count what you're worth.",
+            "other": "What's really good about my bridge?",
+            "fake": "Is that how I want to be seen? Go back."
           }
         }
       }
@@ -318,6 +401,322 @@
             ],
             "answer": "tell a grown-up and report it to the app",
             "explain": "Apps have rules against pretending to be someone else."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "screen",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Ring the post that gives a good picture of Zoe.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "web",
+              "address": "www.zoe.example",
+              "rows": [
+                {
+                  "id": "a",
+                  "t": "Everyone in my class is boring."
+                },
+                {
+                  "id": "b",
+                  "icon": "cat",
+                  "t": "I raised £30 for the cat shelter!"
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "b"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "b"
+              ]
+            },
+            "answerText": "I raised £30 for the cat shelter!",
+            "explain": "It shows that she cares and works hard."
+          },
+          {
+            "band": 1,
+            "prompt": "This joke could be misunderstood. Make it clear.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "web",
+              "address": "www.ben.example",
+              "rows": [
+                {
+                  "id": "p",
+                  "t": "I'll get Dad for this!!!"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "l",
+                  "text": "Leave it",
+                  "icon": "sleeping-face",
+                  "says": "A stranger is worried, and rings the school."
+                },
+                {
+                  "id": "c",
+                  "text": "Write what you mean",
+                  "icon": "pencil",
+                  "unless": [
+                    "l"
+                  ],
+                  "adds": [
+                    {
+                      "icon": "cookie",
+                      "t": "Dad ate my last biscuit. I'm so cross!"
+                    }
+                  ],
+                  "hides": [
+                    "p"
+                  ],
+                  "says": "Everybody gets it."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "c"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "c"
+              ]
+            },
+            "answerText": "write what you mean",
+            "explain": "A reader can't see your face or hear your voice."
+          },
+          {
+            "band": 2,
+            "prompt": "Ring the 2 posts that could cause trouble years later.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "web",
+              "address": "www.trail.example",
+              "rows": [
+                {
+                  "id": "a",
+                  "t": "I cheated in the test, ha!"
+                },
+                {
+                  "id": "b",
+                  "icon": "tomato",
+                  "t": "Look at my tomato plants."
+                },
+                {
+                  "id": "c",
+                  "t": "New girl = weirdo."
+                },
+                {
+                  "id": "d",
+                  "t": "We came last, and it was still fun."
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "a",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "a",
+                "c"
+              ]
+            },
+            "answerText": "I cheated in the test, ha!; New girl = weirdo.",
+            "explain": "Cheating and being unkind both look bad, even years later."
+          },
+          {
+            "band": 2,
+            "prompt": "You find an old post that you're not proud of. Show what to do.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "web",
+              "address": "www.my-posts.example",
+              "rows": [
+                {
+                  "id": "p",
+                  "t": "I hate Year 3s!!!"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "l",
+                  "text": "Leave it",
+                  "icon": "sleeping-face",
+                  "says": "Someone new reads it today."
+                },
+                {
+                  "id": "d",
+                  "text": "Take it down",
+                  "icon": "wastebasket",
+                  "adds": [
+                    {
+                      "as": "small",
+                      "t": "Deleted"
+                    }
+                  ],
+                  "hides": [
+                    "p"
+                  ],
+                  "says": "It's gone from your page."
+                },
+                {
+                  "id": "t",
+                  "text": "Think before the next one",
+                  "icon": "thinking-face",
+                  "if": [
+                    "d"
+                  ],
+                  "says": "That's the best fix of all."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "d",
+                    "t"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "d",
+                "t"
+              ]
+            },
+            "answerText": "take it down, then think before the next one",
+            "explain": "Take it down, and think before you post."
+          },
+          {
+            "band": 3,
+            "prompt": "Ring everything that shapes your reputation online.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "What shapes it?",
+              "rows": [
+                {
+                  "id": "a",
+                  "t": "What you post"
+                },
+                {
+                  "id": "b",
+                  "t": "What others post about you"
+                },
+                {
+                  "id": "c",
+                  "t": "How you answer people"
+                },
+                {
+                  "id": "d",
+                  "t": "What you think, but never write"
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "a",
+                    "b",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "a",
+                "b",
+                "c"
+              ]
+            },
+            "answerText": "What you post; What others post about you; How you answer people",
+            "explain": "People can only see what's written or shown."
+          },
+          {
+            "band": 3,
+            "prompt": "Ring what 200 likes tell you for sure.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "200 likes",
+              "rows": [
+                {
+                  "id": "a",
+                  "t": "200 people are your friends."
+                },
+                {
+                  "id": "b",
+                  "t": "The post is true."
+                },
+                {
+                  "id": "c",
+                  "t": "A button was tapped 200 times."
+                },
+                {
+                  "id": "d",
+                  "t": "You're a better person."
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "c"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "c"
+              ]
+            },
+            "answerText": "A button was tapped 200 times.",
+            "explain": "A like is a tap, and nothing more."
           }
         ]
       }

@@ -15,115 +15,318 @@
     "title": "Ways to get help and report",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "thinking-face"
-          }
-        },
-        "seconds": 7,
-        "say": "Something online upset me. I didn't know what to say, or who to tell."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "header": [
-              "Where to get help"
-            ],
-            "rows": [
-              [
-                "a grown-up at home"
-              ],
-              [
-                "a teacher"
-              ],
-              [
-                "report in the app"
-              ],
-              [
-                "Childline 0800 1111"
-              ]
-            ]
-          }
-        },
-        "seconds": 7,
-        "say": "You always have choices. Pick one, and if it doesn't help, try the next."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "0800 1111",
-          "sub": "Childline: free, any time"
-        },
-        "seconds": 7,
-        "say": "Childline is free, at any time, for any worry. You can call, or talk online."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "person"
-          }
-        },
-        "seconds": 8,
-        "say": "I told someone, but they were busy. I thought: that's it, I tried. What should I do?",
+        "say": "Something online upset me. I told someone, but they were busy. I thought: that's it, I tried. Show me what to do.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "pretend-screen",
+            "app": "plain",
+            "title": "Who can I tell?",
+            "rows": [
               {
-                "label": "give up",
-                "value": "give up"
+                "icon": "worried-face",
+                "as": "heading",
+                "t": "Something upset me"
+              }
+            ],
+            "acts": [
+              {
+                "id": "dad",
+                "text": "Tell Dad",
+                "icon": "man",
+                "adds": [
+                  {
+                    "as": "small",
+                    "t": "Dad is busy."
+                  }
+                ],
+                "says": "Dad says: not now, I'm on the phone."
               },
               {
-                "label": "tell someone else, and keep telling",
-                "value": "tell someone else, and keep telling"
+                "id": "give",
+                "text": "Give up",
+                "icon": "cross-mark",
+                "if": [
+                  "dad"
+                ],
+                "unless": [
+                  "later",
+                  "teach"
+                ],
+                "says": "The worry gets bigger.",
+                "pictures": [
+                  "worried-face"
+                ]
+              },
+              {
+                "id": "later",
+                "text": "Tell Dad later: this is important",
+                "icon": "speaking-head",
+                "if": [
+                  "dad"
+                ],
+                "unless": [
+                  "give"
+                ],
+                "says": "Dad puts everything down, and listens.",
+                "pictures": [
+                  "hugging-face"
+                ]
+              },
+              {
+                "id": "teach",
+                "text": "Tell my teacher",
+                "icon": "teacher",
+                "unless": [
+                  "give"
+                ],
+                "says": "My teacher finds a quiet place to talk.",
+                "pictures": [
+                  "hugging-face"
+                ]
+              },
+              {
+                "id": "line",
+                "text": "Contact Childline",
+                "icon": "telephone",
+                "unless": [
+                  "give"
+                ],
+                "says": "They listen. It's free, day or night.",
+                "pictures": [
+                  "hugging-face"
+                ]
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "without": [
+                  "give"
+                ],
+                "key": "give"
+              },
+              {
+                "one": [
+                  "later",
+                  "teach",
+                  "line"
+                ]
               }
             ]
           },
-          "answer": "tell someone else, and keep telling",
+          "answer": {
+            "did": [
+              "dad",
+              "later"
+            ]
+          },
           "react": {
-            "correct": "Yes! Keep going until someone helps.",
-            "other": "Tell another grown-up you trust. Keep going until someone helps."
+            "correct": "Keep telling until someone listens. You deserve help.",
+            "other": "They were busy. That doesn't mean no. Who else is there?",
+            "give": "Don't stop there! Go back."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "speech-balloon"
-          }
-        },
-        "seconds": 4,
-        "say": "Your turn. What's a good way to start?",
+        "say": "I don't know how to start. My mouth goes dry! Build the first few words for me.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "pretend-screen",
+            "app": "chat",
+            "title": "To my aunt",
+            "rows": [
               {
-                "label": "Something online is worrying me. Can we talk?",
-                "value": "Something online is worrying me. Can we talk?"
+                "as": "small",
+                "t": "Say it, or write it down."
+              }
+            ],
+            "acts": [
+              {
+                "id": "a",
+                "text": "I need to tell you something.",
+                "icon": "speaking-head",
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "I need to tell you something."
+                  }
+                ],
+                "says": "That gets their attention."
               },
               {
-                "label": "Nothing. I'm fine.",
-                "value": "Nothing. I'm fine."
+                "id": "b",
+                "text": "It happened online.",
+                "icon": "laptop",
+                "if": [
+                  "a"
+                ],
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "It happened online."
+                  }
+                ],
+                "says": "Now they know where to look."
               },
               {
-                "label": "It's my own fault.",
-                "value": "It's my own fault."
+                "id": "c",
+                "text": "It makes me feel worried.",
+                "icon": "worried-face",
+                "if": [
+                  "a"
+                ],
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "It makes me feel worried."
+                  }
+                ],
+                "says": "Now they know that it matters."
+              },
+              {
+                "id": "d",
+                "text": "Never mind.",
+                "icon": "shushing-face",
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "Never mind."
+                  }
+                ],
+                "says": "Then they won't know that you need help."
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "without": [
+                  "d"
+                ],
+                "key": "d"
+              },
+              {
+                "did": [
+                  "a",
+                  "b",
+                  "c"
+                ]
               }
             ]
           },
-          "answer": "Something online is worrying me. Can we talk?",
+          "answer": {
+            "did": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
           "react": {
-            "correct": "Yes! That's all you need to say.",
-            "other": "Try: something online is worrying me. It's never your fault."
+            "correct": "Three short lines. That's all that it takes to start!",
+            "other": "Tell them where it happened, and how you feel.",
+            "d": "It does matter. Go back!"
+          }
+        }
+      },
+      {
+        "say": "Different worries need different helpers. A stranger in my game keeps sending me nasty links. Use all the help there is!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "pretend-screen",
+            "app": "chat",
+            "title": "Star Racers",
+            "rows": [
+              {
+                "id": "m",
+                "icon": "link",
+                "as": "them",
+                "from": "Zoid",
+                "t": "Click this! Click it!"
+              }
+            ],
+            "acts": [
+              {
+                "id": "click",
+                "text": "Click it",
+                "icon": "index-pointing-up",
+                "says": "Yuck! Now I feel worse.",
+                "pictures": [
+                  "fearful-face"
+                ]
+              },
+              {
+                "id": "rep",
+                "text": "Report Zoid",
+                "icon": "megaphone",
+                "adds": [
+                  {
+                    "as": "small",
+                    "t": "Reported"
+                  }
+                ],
+                "says": "The people who run the game check up on Zoid."
+              },
+              {
+                "id": "block",
+                "text": "Block Zoid",
+                "icon": "raised-hand",
+                "adds": [
+                  {
+                    "as": "small",
+                    "t": "Blocked"
+                  }
+                ],
+                "hides": [
+                  "m"
+                ],
+                "says": "No more links."
+              },
+              {
+                "id": "tell",
+                "text": "Tell a grown-up",
+                "icon": "hugging-face",
+                "says": "Now I'm not alone with it.",
+                "pictures": [
+                  "hugging-face"
+                ]
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "without": [
+                  "click"
+                ],
+                "key": "click"
+              },
+              {
+                "did": [
+                  "rep",
+                  "block",
+                  "tell"
+                ]
+              }
+            ]
+          },
+          "answer": {
+            "did": [
+              "rep",
+              "block",
+              "tell"
+            ]
+          },
+          "react": {
+            "correct": "The app, the button and a person. Use all three!",
+            "other": "There's more help. Report, block, and tell someone.",
+            "click": "Never click those. Go back!"
           }
         }
       }
@@ -280,6 +483,314 @@
           3,
           3,
           3
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "screen",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Ring everyone who could help.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "Helpers",
+              "rows": [
+                {
+                  "id": "a",
+                  "icon": "teacher",
+                  "t": "A teacher"
+                },
+                {
+                  "id": "b",
+                  "icon": "telephone",
+                  "t": "Childline"
+                },
+                {
+                  "id": "c",
+                  "icon": "video-game",
+                  "t": "A stranger in a game"
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "a",
+                    "b"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "a",
+                "b"
+              ]
+            },
+            "answerText": "A teacher; Childline",
+            "explain": "A trusted adult or Childline can help."
+          },
+          {
+            "band": 1,
+            "prompt": "A player sends nasty words. Show how to tell the people who run the game.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Game",
+              "rows": [
+                {
+                  "as": "them",
+                  "from": "Zoid",
+                  "t": "I hate you all!"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "a",
+                  "text": "Answer",
+                  "icon": "angry-face",
+                  "adds": [
+                    {
+                      "as": "me",
+                      "t": "Go away!"
+                    }
+                  ],
+                  "says": "Zoid sends more."
+                },
+                {
+                  "id": "r",
+                  "text": "Report",
+                  "icon": "megaphone",
+                  "unless": [
+                    "a"
+                  ],
+                  "says": "They look into it."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "r"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "r"
+              ]
+            },
+            "answerText": "report",
+            "explain": "The Report button tells them."
+          },
+          {
+            "band": 2,
+            "prompt": "Ring the best way to start.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "To Gran",
+              "rows": [
+                {
+                  "id": "a",
+                  "as": "me",
+                  "t": "Something online upset me. Can we talk?"
+                },
+                {
+                  "id": "b",
+                  "as": "me",
+                  "t": "It's nothing."
+                },
+                {
+                  "id": "c",
+                  "as": "me",
+                  "t": "You wouldn't understand."
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "a"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "a"
+              ]
+            },
+            "answerText": "Something online upset me. Can we talk?",
+            "explain": "It says what's wrong, and asks for help."
+          },
+          {
+            "band": 2,
+            "prompt": "The teacher was busy. Show what to do next.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "At school",
+              "rows": [
+                {
+                  "icon": "teacher",
+                  "as": "small",
+                  "t": "Teacher: in a minute!"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "g",
+                  "text": "Give up",
+                  "icon": "cross-mark",
+                  "says": "The worry stays."
+                },
+                {
+                  "id": "a",
+                  "text": "Try again after class",
+                  "icon": "speaking-head",
+                  "unless": [
+                    "g"
+                  ],
+                  "says": "Now there's time to talk."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "a"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "a"
+              ]
+            },
+            "answerText": "try again after class",
+            "explain": "Busy isn't no. Try again, or tell someone else."
+          },
+          {
+            "band": 3,
+            "prompt": "You broke a rule at home, and now something is wrong. Show what to do.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "A worry",
+              "rows": [
+                {
+                  "icon": "warning",
+                  "as": "heading",
+                  "t": "I went on an app I'm not allowed to use."
+                }
+              ],
+              "acts": [
+                {
+                  "id": "h",
+                  "text": "Hide it",
+                  "icon": "shushing-face",
+                  "says": "The problem gets bigger."
+                },
+                {
+                  "id": "tell",
+                  "text": "Tell a grown-up",
+                  "icon": "hugging-face",
+                  "unless": [
+                    "h"
+                  ],
+                  "says": "They care about you more than about the rule."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "tell"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "tell"
+              ]
+            },
+            "answerText": "tell a grown-up",
+            "explain": "Tell someone anyway. Your safety comes first."
+          },
+          {
+            "band": 3,
+            "prompt": "It's late at night, and you feel very worried. Ring the 2 good choices.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "Late at night",
+              "rows": [
+                {
+                  "id": "a",
+                  "icon": "woman",
+                  "t": "Wake a grown-up at home"
+                },
+                {
+                  "id": "b",
+                  "icon": "telephone",
+                  "t": "Contact Childline"
+                },
+                {
+                  "id": "c",
+                  "icon": "laptop",
+                  "t": "Ask a stranger online"
+                },
+                {
+                  "id": "d",
+                  "icon": "shushing-face",
+                  "t": "Keep it to yourself"
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "a",
+                    "b"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "a",
+                "b"
+              ]
+            },
+            "answerText": "Wake a grown-up at home; Contact Childline",
+            "explain": "Childline is there day and night, and a grown-up will want to know."
+          }
         ]
       }
     }

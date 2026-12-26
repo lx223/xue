@@ -15,141 +15,239 @@
     "title": "People online aren't always who they say",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "screen",
-            "app": "chat",
-            "rows": [
-              {
-                "t": "Hi, I'm Dragon King.",
-                "as": "me"
-              }
-            ]
-          }
-        },
-        "seconds": 6,
-        "say": "In this game I'm called Dragon King. But I'm really Pip!"
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "header": [
-              "They say",
-              "Really?"
-            ],
-            "rows": [
-              [
-                "I am 8",
-                "we can't tell"
-              ],
-              [
-                "I am a cat",
-                "we can't tell"
-              ]
-            ]
-          }
-        },
-        "seconds": 5,
-        "say": "Anyone can pick any name, any picture, any age."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "online stranger",
-          "sub": "tell a grown-up"
-        },
-        "seconds": 5,
-        "say": "Someone you only know online is still a stranger."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "screen",
-            "app": "chat",
-            "rows": [
-              {
-                "t": "I'm 7. Let's be friends!",
-                "as": "them",
-                "from": "StarKid"
-              }
-            ]
-          }
-        },
-        "seconds": 10,
-        "say": "Player StarKid says they are 7. They have a puppy picture. I thought: they must be 7! What do we really know?",
+        "say": "Online, anyone can be anything. Make yourself a silly player, and see!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "pretend-screen",
+            "app": "popup",
+            "title": "New player",
+            "rows": [
               {
-                "label": "StarKid is 7",
-                "value": "StarKid is 7"
+                "as": "heading",
+                "t": "Who are you?"
+              }
+            ],
+            "acts": [
+              {
+                "id": "n1",
+                "text": "Name: Dragon King",
+                "icon": "dragon",
+                "unless": [
+                  "n2"
+                ],
+                "adds": [
+                  {
+                    "icon": "dragon",
+                    "t": "Name: Dragon King"
+                  }
+                ],
+                "says": "You are not a dragon. The game does not check!"
               },
               {
-                "label": "we can't be sure who it is",
-                "value": "we can't be sure who it is"
+                "id": "n2",
+                "text": "Name: Queen Banana",
+                "icon": "banana",
+                "unless": [
+                  "n1"
+                ],
+                "adds": [
+                  {
+                    "icon": "banana",
+                    "t": "Name: Queen Banana"
+                  }
+                ],
+                "says": "You are not a banana. The game does not check!"
+              },
+              {
+                "id": "a",
+                "text": "Age: 100",
+                "icon": "birthday-cake",
+                "adds": [
+                  {
+                    "icon": "birthday-cake",
+                    "t": "Age: 100"
+                  }
+                ],
+                "says": "You are not 100. The game does not check!"
+              },
+              {
+                "id": "p",
+                "text": "Picture: an owl",
+                "icon": "owl",
+                "adds": [
+                  {
+                    "icon": "owl",
+                    "t": "Picture: an owl"
+                  }
+                ],
+                "says": "You are not an owl. The game does not check!"
               }
             ],
-            "readOptions": true
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "one": [
+                  "n1",
+                  "n2"
+                ]
+              },
+              {
+                "did": [
+                  "a",
+                  "p"
+                ]
+              }
+            ]
           },
-          "answer": "we can't be sure who it is",
-          "diagnose": [
-            {
-              "response": "StarKid is 7",
-              "key": "trusts_profile"
-            }
-          ],
+          "answer": {
+            "did": [
+              "n1",
+              "a",
+              "p"
+            ]
+          },
           "react": {
-            "correct": "Yes! Anyone can type that.",
-            "other": "Anyone can type an age. We can't be sure.",
-            "trusts_profile": "I thought so too! But it's only typed words."
+            "correct": "See how easy that was? Other people can do it too.",
+            "other": "Pick a name, an age and a picture. Be silly!"
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "screen",
-            "app": "chat",
+        "say": "StarKid's card says 7, with a puppy. I was sure they were 7! Ring all that could be made up.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "pretend-screen",
+            "app": "popup",
+            "title": "StarKid",
             "rows": [
               {
-                "t": "Meet me at the park!",
-                "as": "them",
-                "from": "StarKid"
-              }
-            ]
-          }
-        },
-        "seconds": 6,
-        "say": "Your turn. StarKid wants to meet you. What do you do?",
-        "yourTurn": {
-          "widget": {
-            "type": "single-choice",
-            "options": [
-              {
-                "label": "tell a grown-up you trust",
-                "value": "tell a grown-up you trust"
+                "id": "n",
+                "icon": "glowing-star",
+                "t": "Name: StarKid"
               },
               {
-                "label": "go to the park",
-                "value": "go to the park"
+                "id": "a",
+                "icon": "birthday-cake",
+                "t": "Age: 7"
               },
               {
-                "label": "ask for a photo",
-                "value": "ask for a photo"
+                "id": "p",
+                "icon": "dog",
+                "t": "Picture: a puppy"
+              },
+              {
+                "id": "l",
+                "icon": "house",
+                "t": "I live near you!"
               }
             ],
-            "readOptions": true
+            "mark": "ring",
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "marks": [
+                  "n",
+                  "a",
+                  "p",
+                  "l"
+                ]
+              }
+            ]
           },
-          "answer": "tell a grown-up you trust",
+          "answer": {
+            "did": [],
+            "marks": [
+              "n",
+              "a",
+              "p",
+              "l"
+            ]
+          },
           "react": {
-            "correct": "Yes! Never go. Tell straight away.",
-            "other": "Never meet someone from online. Tell a grown-up you trust."
+            "correct": "All of it! We just don't know who StarKid is.",
+            "other": "You made up a name, an age and a picture. What could StarKid make up?"
+          }
+        }
+      },
+      {
+        "say": "Now StarKid wants to meet. What would you do?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "pretend-screen",
+            "app": "chat",
+            "title": "Star Game",
+            "rows": [
+              {
+                "as": "them",
+                "from": "StarKid",
+                "t": "Let us meet at the park! Do not tell."
+              }
+            ],
+            "acts": [
+              {
+                "id": "yes",
+                "text": "Say yes",
+                "icon": "playground-slide",
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "OK!"
+                  }
+                ],
+                "says": "Stop! We do not know who that is.",
+                "pictures": [
+                  "warning"
+                ]
+              },
+              {
+                "id": "stop",
+                "text": "Do not answer",
+                "icon": "raised-hand",
+                "unless": [
+                  "yes"
+                ],
+                "says": "Good. You do not have to answer."
+              },
+              {
+                "id": "tell",
+                "text": "Tell a grown-up",
+                "icon": "hugging-face",
+                "unless": [
+                  "yes"
+                ],
+                "says": "They are so glad you told them.",
+                "pictures": [
+                  "hugging-face",
+                  "shield"
+                ]
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "did": [
+                  "tell"
+                ]
+              }
+            ]
+          },
+          "answer": {
+            "did": [
+              "tell"
+            ]
+          },
+          "react": {
+            "correct": "Someone you only know online is a stranger. Always tell.",
+            "other": "Never meet them. Who should know about this?"
           }
         }
       }
@@ -431,6 +529,303 @@
                 "id": "trusts_profile"
               }
             ]
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "screen",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Is this really a cat? Ring what is made up.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Game chat",
+              "rows": [
+                {
+                  "id": "a",
+                  "icon": "cat",
+                  "as": "them",
+                  "from": "Mr Paws",
+                  "t": "I am a real cat."
+                }
+              ],
+              "acts": [
+                {
+                  "id": "hi",
+                  "text": "Say hello",
+                  "icon": "waving-hand",
+                  "says": "It wrote back. Cats can not type!"
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "a"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "a"
+              ]
+            },
+            "answerText": "I am a real cat.",
+            "explain": "Anyone can pick a cat picture."
+          },
+          {
+            "band": 1,
+            "prompt": "Someone you don't know wants to meet. Show what to do.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Chat",
+              "rows": [
+                {
+                  "as": "them",
+                  "from": "MoonBoy",
+                  "t": "Come and meet me!"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "y",
+                  "text": "Say yes",
+                  "icon": "waving-hand",
+                  "says": "Stop! That is not safe."
+                },
+                {
+                  "id": "tell",
+                  "text": "Tell a grown-up",
+                  "icon": "hugging-face",
+                  "unless": [
+                    "y"
+                  ],
+                  "says": "They help you."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "tell"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "tell"
+              ]
+            },
+            "answerText": "tell a grown-up",
+            "explain": "Never go. Tell a grown-up."
+          },
+          {
+            "band": 2,
+            "prompt": "Ring everything that could be made up.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "popup",
+              "title": "Player",
+              "rows": [
+                {
+                  "id": "a",
+                  "icon": "racing-car",
+                  "t": "Name: Racer Rose"
+                },
+                {
+                  "id": "b",
+                  "icon": "birthday-cake",
+                  "t": "Age: 8"
+                },
+                {
+                  "id": "c",
+                  "icon": "school",
+                  "t": "I go to your school"
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "a",
+                    "b",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "a",
+                "b",
+                "c"
+              ]
+            },
+            "answerText": "Name: Racer Rose; Age: 8; I go to your school",
+            "explain": "Name, age and school can all be made up."
+          },
+          {
+            "band": 2,
+            "prompt": "MoonBoy says he's 7. He asks for a photo of you. Show what to do.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Chat",
+              "rows": [
+                {
+                  "as": "them",
+                  "from": "MoonBoy",
+                  "t": "I am 7. Send a photo of you!"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "s",
+                  "text": "Send one",
+                  "icon": "camera",
+                  "says": "Now a stranger has your photo."
+                },
+                {
+                  "id": "tell",
+                  "text": "Tell a grown-up",
+                  "icon": "hugging-face",
+                  "unless": [
+                    "s"
+                  ],
+                  "says": "They say: well done for telling."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "tell"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "tell"
+              ]
+            },
+            "answerText": "tell a grown-up",
+            "explain": "You can't be sure who MoonBoy is. Tell."
+          },
+          {
+            "band": 3,
+            "prompt": "Ring the person you know in real life.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "My game friends",
+              "rows": [
+                {
+                  "id": "a",
+                  "icon": "video-game",
+                  "t": "StarKid. We met in a game."
+                },
+                {
+                  "id": "b",
+                  "icon": "girl",
+                  "t": "Priya. She sits next to me at school."
+                },
+                {
+                  "id": "c",
+                  "icon": "soccer-ball",
+                  "t": "Coach Ben. He says he is a coach."
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "b"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "b"
+              ]
+            },
+            "answerText": "Priya. She sits next to me at school.",
+            "explain": "You see Priya at school. You know who she is."
+          },
+          {
+            "band": 3,
+            "prompt": "A new player says they are your cousin. Show how to find out.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Chat",
+              "rows": [
+                {
+                  "as": "them",
+                  "from": "Cousin Leo",
+                  "t": "Hi! It is me, your cousin!"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "b",
+                  "text": "Believe it",
+                  "icon": "smiling-face-with-smiling-eyes",
+                  "says": "It could be anyone."
+                },
+                {
+                  "id": "f",
+                  "text": "Ask someone at home",
+                  "icon": "telephone",
+                  "unless": [
+                    "b"
+                  ],
+                  "says": "They ring Leo. It was not Leo!"
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "f"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "f"
+              ]
+            },
+            "answerText": "ask someone at home",
+            "explain": "Anyone can type a name. Ask someone at home."
           }
         ]
       }

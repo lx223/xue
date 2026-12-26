@@ -15,135 +15,216 @@
     "title": "Ask a grown-up first",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "pictures",
-            "pic": "tablet",
-            "count": 1
-          }
-        },
-        "seconds": 6,
-        "say": "I want to play on the tablet. What do I do first?"
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "icon",
-                "icon": "teacher"
-              },
-              {
-                "kind": "pictures",
-                "pic": "tablet",
-                "count": 1,
-                "size": "small"
-              }
-            ]
-          }
-        },
-        "seconds": 5,
-        "say": "I ask a grown-up I trust. They can help."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Ask first",
-          "sub": "then tap"
-        },
-        "seconds": 4,
-        "say": "Ask first. Then tap."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "screen",
-            "app": "popup",
+        "say": "A new game! What do we do first?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "pretend-screen",
+            "app": "plain",
+            "title": "Tablet",
             "rows": [
               {
-                "t": "Tap here for a surprise!"
-              }
-            ]
-          }
-        },
-        "seconds": 6,
-        "say": "A new button popped up! I nearly tapped it. What should I do?",
-        "yourTurn": {
-          "widget": {
-            "type": "single-choice",
-            "options": [
-              {
-                "alt": "tap it",
-                "say": "tap it",
-                "value": "tap it",
-                "visual": {
-                  "kind": "icon",
-                  "icon": "index-pointing-up",
-                  "alt": "tap it"
-                }
-              },
-              {
-                "alt": "ask a grown-up",
-                "say": "ask a grown-up",
-                "value": "ask a grown-up",
-                "visual": {
-                  "kind": "icon",
-                  "icon": "teacher",
-                  "alt": "ask a grown-up"
-                }
+                "id": "game",
+                "icon": "video-game",
+                "as": "image",
+                "t": "Bubble Pop"
               }
             ],
-            "readOptions": true
+            "acts": [
+              {
+                "id": "play",
+                "text": "Tap the game",
+                "icon": "index-pointing-up",
+                "says": "Pop! Pop! This is fun.",
+                "pictures": [
+                  "bubbles",
+                  "bubbles"
+                ]
+              },
+              {
+                "id": "ask",
+                "text": "Ask a grown-up",
+                "icon": "raised-hand",
+                "says": "Good idea. We can play it together.",
+                "pictures": [
+                  "woman",
+                  "smiling-face-with-smiling-eyes"
+                ]
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "order": [
+                  "ask",
+                  "play"
+                ]
+              }
+            ]
           },
-          "answer": "ask a grown-up",
-          "diagnose": [
-            {
-              "response": "tap it",
-              "key": "skips_asking"
-            }
-          ],
+          "answer": {
+            "did": [
+              "ask",
+              "play"
+            ]
+          },
           "react": {
-            "correct": "Yes! Ask first. A grown-up can check it.",
-            "other": "Ask a grown-up first. They can check it.",
-            "skips_asking": "I nearly did that too! Let's ask first."
+            "correct": "Ask first. Then tap!",
+            "other": "Go back. Ask a grown-up first, then tap."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "camera"
-          }
-        },
-        "seconds": 6,
-        "say": "Your turn. Mei wants a photo of you. What do you say?",
+        "say": "Look what popped up! Last time I tapped it. Show me what to do.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "pretend-screen",
+            "app": "popup",
+            "title": "Oh!",
+            "rows": [
               {
-                "label": "Ask me first, please",
-                "say": "Ask me first, please",
-                "value": "Ask me first, please"
+                "id": "win",
+                "as": "heading",
+                "t": "You win!"
               },
               {
-                "label": "You must",
-                "say": "You must",
-                "value": "You must"
+                "id": "btn",
+                "icon": "wrapped-gift",
+                "as": "button",
+                "t": "Tap here"
               }
             ],
-            "readOptions": true
+            "acts": [
+              {
+                "id": "tap",
+                "text": "Tap it",
+                "icon": "index-pointing-up",
+                "adds": [
+                  {
+                    "icon": "money-bag",
+                    "as": "heading",
+                    "t": "Pay now!"
+                  }
+                ],
+                "hides": [
+                  "win",
+                  "btn"
+                ],
+                "says": "Oh no! It wants money."
+              },
+              {
+                "id": "ask",
+                "text": "Ask a grown-up",
+                "icon": "raised-hand",
+                "unless": [
+                  "tap"
+                ],
+                "adds": [
+                  {
+                    "as": "small",
+                    "t": "All gone."
+                  }
+                ],
+                "hides": [
+                  "win",
+                  "btn"
+                ],
+                "says": "It is a trick. They close it for you.",
+                "pictures": [
+                  "woman",
+                  "cross-mark"
+                ]
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "did": [
+                  "ask"
+                ]
+              }
+            ]
           },
-          "answer": "Ask me first, please",
+          "answer": {
+            "did": [
+              "ask"
+            ]
+          },
           "react": {
-            "correct": "Yes! You can choose. Your answer matters.",
-            "other": "You can say: ask me first, please."
+            "correct": "It was a trick. I'm glad we asked!",
+            "other": "Go back. Who can we ask?"
+          }
+        }
+      },
+      {
+        "say": "Mei wants a photo of you. You choose!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "pretend-screen",
+            "app": "plain",
+            "title": "Camera",
+            "rows": [
+              {
+                "icon": "camera",
+                "as": "image",
+                "t": "Say cheese!"
+              }
+            ],
+            "acts": [
+              {
+                "id": "no",
+                "text": "No, thank you",
+                "icon": "raised-hand",
+                "says": "Mei says: that is OK!",
+                "pictures": [
+                  "smiling-face-with-smiling-eyes"
+                ]
+              },
+              {
+                "id": "ask",
+                "text": "Ask a grown-up",
+                "icon": "raised-hand",
+                "says": "They help you choose.",
+                "pictures": [
+                  "man"
+                ]
+              },
+              {
+                "id": "hide",
+                "text": "Pull a silly face",
+                "icon": "clown-face",
+                "says": "Click! Now she has a photo.",
+                "pictures": [
+                  "camera-with-flash"
+                ]
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "one": [
+                  "no",
+                  "ask"
+                ]
+              }
+            ]
+          },
+          "answer": {
+            "did": [
+              "ask"
+            ]
+          },
+          "react": {
+            "correct": "You can always say no. You can always ask.",
+            "other": "It's your photo. You can say no, or ask."
           }
         }
       }
@@ -529,6 +610,323 @@
                 "id": "skips_asking"
               }
             ]
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "screen",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "You want this game. Show what comes first.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "Tablet",
+              "rows": [
+                {
+                  "icon": "racing-car",
+                  "as": "image",
+                  "t": "Car Dash"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "tap",
+                  "text": "Tap it",
+                  "icon": "index-pointing-up",
+                  "says": "Vroom! But nobody knows."
+                },
+                {
+                  "id": "ask",
+                  "text": "Ask a grown-up",
+                  "icon": "raised-hand",
+                  "unless": [
+                    "tap"
+                  ],
+                  "says": "They say yes. Have fun!"
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "ask"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "ask"
+              ]
+            },
+            "answerText": "ask a grown-up",
+            "explain": "Ask a grown-up first."
+          },
+          {
+            "band": 1,
+            "prompt": "This popped up. Show what to do.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "popup",
+              "title": "Oh!",
+              "rows": [
+                {
+                  "icon": "teddy-bear",
+                  "as": "heading",
+                  "t": "Free toys!"
+                },
+                {
+                  "as": "button",
+                  "t": "Tap"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "tap",
+                  "text": "Tap it",
+                  "icon": "index-pointing-up",
+                  "says": "More and more boxes pop up!"
+                },
+                {
+                  "id": "ask",
+                  "text": "Ask a grown-up",
+                  "icon": "raised-hand",
+                  "unless": [
+                    "tap"
+                  ],
+                  "says": "They close it."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "ask"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "ask"
+              ]
+            },
+            "answerText": "ask a grown-up",
+            "explain": "Don't tap. Ask a grown-up."
+          },
+          {
+            "band": 2,
+            "prompt": "The game wants your name. Show what to do.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "popup",
+              "title": "Game",
+              "rows": [
+                {
+                  "as": "heading",
+                  "t": "What is your name?"
+                },
+                {
+                  "as": "input",
+                  "t": "..."
+                }
+              ],
+              "acts": [
+                {
+                  "id": "type",
+                  "text": "Type your name",
+                  "icon": "keyboard",
+                  "says": "Now the game knows it."
+                },
+                {
+                  "id": "ask",
+                  "text": "Ask a grown-up",
+                  "icon": "raised-hand",
+                  "unless": [
+                    "type"
+                  ],
+                  "says": "They help you."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "ask"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "ask"
+              ]
+            },
+            "answerText": "ask a grown-up",
+            "explain": "Ask before you tell."
+          },
+          {
+            "band": 2,
+            "prompt": "Show what comes first. Then what comes next.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "Tablet",
+              "rows": [
+                {
+                  "icon": "television",
+                  "as": "image",
+                  "t": "Cartoon"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "watch",
+                  "text": "Watch it",
+                  "icon": "eyes",
+                  "says": "La la la!"
+                },
+                {
+                  "id": "ask",
+                  "text": "Ask a grown-up",
+                  "icon": "raised-hand",
+                  "says": "They say: yes, one show."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "order": [
+                    "ask",
+                    "watch"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "ask",
+                "watch"
+              ]
+            },
+            "answerText": "ask a grown-up, then watch it",
+            "explain": "First ask. Then watch."
+          },
+          {
+            "band": 3,
+            "prompt": "The game wants money. Show what to do.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "popup",
+              "title": "Game",
+              "rows": [
+                {
+                  "icon": "coin",
+                  "as": "heading",
+                  "t": "More coins?"
+                },
+                {
+                  "as": "button",
+                  "t": "Buy"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "buy",
+                  "text": "Tap Buy",
+                  "icon": "money-bag",
+                  "says": "That was real money!"
+                },
+                {
+                  "id": "ask",
+                  "text": "Ask a grown-up",
+                  "icon": "raised-hand",
+                  "unless": [
+                    "buy"
+                  ],
+                  "says": "They say: no need. Play on!"
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "ask"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "ask"
+              ]
+            },
+            "answerText": "ask a grown-up",
+            "explain": "Money is for grown-ups. Ask."
+          },
+          {
+            "band": 3,
+            "prompt": "You want a photo of Jun. Show what comes first.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "Camera",
+              "rows": [
+                {
+                  "icon": "boy",
+                  "as": "image",
+                  "t": "Jun"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "snap",
+                  "text": "Take the photo",
+                  "icon": "camera-with-flash",
+                  "says": "Click!"
+                },
+                {
+                  "id": "jun",
+                  "text": "Ask Jun",
+                  "icon": "speech-balloon",
+                  "says": "Jun says: yes, please!"
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "order": [
+                    "jun",
+                    "snap"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "jun",
+                "snap"
+              ]
+            },
+            "answerText": "ask Jun, then take the photo",
+            "explain": "Ask Jun first. Then take it."
           }
         ]
       }
