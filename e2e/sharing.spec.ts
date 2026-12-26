@@ -15,7 +15,7 @@ test("a new family is told about sharing, and a session sends only the listed no
   await page.getByRole("button", { name: "Stop", exact: true }).click();
 
   await expect.poll(() => sent(page).map((e) => e.event), { timeout: 15_000 }).toEqual(["setup_finished", "session_started", "session_ended"]);
-  expect(sent(page)[1].properties).toMatchObject({ year: "Y2", picked_by: "pip", visit: "1", $cookieless_mode: true, distinct_id: "$posthog_cookieless" });
+  expect(sent(page)[1].properties).toMatchObject({ year: "Y2", picked_by: "pip", visit: "1", app: "pip", $cookieless_mode: true, distinct_id: "$posthog_cookieless" });
   const all = JSON.stringify(sent(page));
   for (const secret of ["Zebedee", "dinosaurs", "$current_url", "$referrer", "$device_id", "$session_id", "$timezone"]) expect(all).not.toContain(secret);
   const stored = await page.evaluate(() => [...Object.keys(localStorage), ...Object.keys(sessionStorage), document.cookie].join());
