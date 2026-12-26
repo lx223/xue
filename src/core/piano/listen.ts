@@ -9,8 +9,12 @@ const HIGHEST = 1060;
 const CLEAR = 0.9;
 /** The first match this close to the best one is the true pitch. Later ones are whole octaves too low. */
 const FIRST_PEAK = 0.93;
-/** Quieter than this is silence. */
-const QUIET = 0.006;
+/** Quieter than this is silence, on any microphone. A piano across the room can be only a few times louder. */
+const QUIET = 0.0004;
+/** A note is at least this many times louder than the room. */
+const ABOVE_ROOM = 2.5;
+/** How fast Pip gets used to a noisier room, each time it listens: about three times louder in 10 seconds. */
+const GET_USED = 1.002;
 /** Getting this much louder means the key was struck again. */
 const STRUCK = 1.5;
 /** Stretches in a row that must agree, so that the clatter of the key isn't mistaken for a note. */
@@ -61,10 +65,16 @@ export class PianoEar {
   private guess?: Midi;
   private agreed = 0;
   private age = 0;
+  private room = Infinity;
+  /** How far the last stretch of sound stood out from the room: 0 for silence, 1 for a loud note. */
+  level = 0;
 
   hear(sound: Float32Array, sampleRate: number): Midi | undefined {
     const level = loudness(sound);
-    if (level < QUIET) {
+    if (level > 0) this.room = Math.min(level, this.room * GET_USED); // a microphone gives pure zeros while it starts
+    const above = level / Math.max(this.room, QUIET / ABOVE_ROOM);
+    this.level = Math.min(1, Math.max(0, Math.log(above / ABOVE_ROOM) / Math.log(20)));
+    if (!(above >= ABOVE_ROOM)) {
       this.sounding = this.guess = undefined;
       this.quietest = Infinity;
       return undefined;

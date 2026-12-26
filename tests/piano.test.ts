@@ -216,6 +216,17 @@ describe("hearing a piano", () => {
     expect(hear(piano([], 1, 0.3))).toEqual([]);
   });
 
+  it("hears a piano that reaches the microphone faintly, over the sound of the room", () => {
+    // A laptop's microphone with the piano across the room. A fixed "too quiet" limit once left Pip deaf to all of this.
+    const faint = (g: number, noise: number) => piano([{ midi: 60, at: 0.5 }, { midi: 64, at: 1.1 }, { midi: 67, at: 1.7 }], 2.4).map((x, i) => x * g + noise * Math.sin(i * i));
+    for (const g of [1, 0.1, 0.01]) expect(hear(faint(g, 0.01 * g)), `${g}`).toEqual([60, 64, 67]);
+  });
+
+  it("gets used to a steady hum instead of hearing it as a note over and over", () => {
+    const hum = Float32Array.from({ length: 5 * RATE }, (_, i) => 0.004 * Math.sin((2 * Math.PI * 200 * i) / RATE));
+    expect(hear(hum)).toEqual([]);
+  });
+
   it("only offers white keys to look for", () => {
     for (const s of SONGS) expect(s.score.notes.every((n) => isWhite(n.midi))).toBe(true);
   });

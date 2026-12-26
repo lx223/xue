@@ -99,9 +99,12 @@ test("with their own keyboard plugged in, there are no keys on the screen", asyn
   await expect(page.locator(".bubble")).toContainText("You read 10 of 11 notes first time!");
 });
 
-type MicWindow = Window & { asked: number; answer: "yes" | "no" };
+type MicWindow = Window & { asked: number; answer: "yes" | "no"; play?: (m: Midi) => void };
 
-/** Stands in for the browser's question about the microphone, answered with `answer`. */
+/**
+ * Stands in for the browser's question about the microphone, answered with `answer`. The microphone hears a quiet room, and
+ * a piano across it: `play` strikes a key, about 50 dB below full volume, as a laptop might pick it up.
+ */
 async function fakeMicrophone(page: Page, answer: "yes" | "no") {
   await page.addInitScript((first) => {
     const w = window as unknown as MicWindow;
@@ -111,7 +114,27 @@ async function fakeMicrophone(page: Page, answer: "yes" | "no") {
     MediaDevices.prototype.getUserMedia = () => {
       w.asked++;
       if (w.answer === "no") return Promise.reject(new DOMException("Permission denied", "NotAllowedError"));
-      return Promise.resolve(new AudioContext().createMediaStreamDestination().stream);
+      const ctx = new AudioContext();
+      const mic = ctx.createMediaStreamDestination();
+      const room = ctx.createBufferSource();
+      room.buffer = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+      room.buffer.getChannelData(0).forEach((_, i, x) => (x[i] = (Math.random() - 0.5) * 0.0003));
+      room.loop = true;
+      room.connect(mic);
+      room.start();
+      w.play = (m) => {
+        for (const harmonic of [1, 2, 3, 4]) {
+          const [string, volume, now] = [ctx.createOscillator(), ctx.createGain(), ctx.currentTime];
+          string.frequency.value = 440 * 2 ** ((m - 69) / 12) * harmonic;
+          volume.gain.setValueAtTime(0, now);
+          volume.gain.linearRampToValueAtTime(0.004 / harmonic, now + 0.01);
+          volume.gain.exponentialRampToValueAtTime(0.00001, now + 0.8);
+          string.connect(volume).connect(mic);
+          string.start();
+          string.stop(now + 0.9);
+        }
+      };
+      return Promise.resolve(mic.stream);
     };
     Permissions.prototype.query = () => Promise.resolve({ state: w.answer === "no" ? "denied" : "granted", onchange: null } as PermissionStatus);
   }, answer);
@@ -142,22 +165,44 @@ test("Pip asks for the microphone only when the child is about to play, and agai
   expect(await timesAsked(page)).toBe(2);
 });
 
-test("a lesson asks for the microphone at its first key to play", async ({ page }) => {
+test("Pip hears a quiet piano through the microphone, and shows which key it was and if it was right", async ({ page }) => {
   await fakeMicrophone(page, "yes");
+  const play = (m: Midi) => page.evaluate((n) => (window as unknown as MicWindow).play!(n), m);
+  const lit = (kind: "right" | "wrong" | "heard") => page.locator(`.pn-hearing [data-mark="${kind}"]`);
   await openAs(page, SAM);
   await openPiano(page);
   await page.getByRole("button", { name: /My own piano or keyboard/ }).click();
   await page.getByRole("button", { name: /Let Pip listen/ }).click();
+  expect(await timesAsked(page)).toBe(0);
+
+  // From the first page of the first lesson, where a child is shown some keys and will want to try them.
   await page.getByRole("button", { name: "Lesson 1" }).click();
-  for (const step of stepsFor(LESSONS[0], makeRng(1))) {
-    await expect(page.locator(".bubble")).toContainText(step.line);
-    if (step.kind === "press" || step.kind === "find") break;
-    expect(await timesAsked(page)).toBe(0);
-    if (step.kind === "beats") await page.getByRole("group", { name: "beats" }).getByRole("button", { name: String(step.answer) }).click();
-    await next(page);
-  }
-  await expect(page.getByText("Play it on your piano.")).toBeVisible();
+  await expect(page.getByText("I'm listening. Play your piano!")).toBeVisible();
   expect(await timesAsked(page)).toBe(1);
+  await play(64);
+  await expect(page.getByText("I heard E")).toBeVisible();
+  await expect(lit("heard")).toHaveText("E");
+  await next(page);
+  await next(page);
+  await expect(page.getByText("I'm listening. Play your piano!")).toBeVisible();
+  await play(62);
+  await expect(page.locator(".bubble")).toContainText("That was D. We want middle C.");
+  await expect(lit("wrong")).toHaveText("D");
+  await expectFits(page, "what Pip hears");
+  await play(60);
+  await expect(page.locator(".bubble")).toContainText("Yes! That's middle C.");
+  await expect(lit("right")).toHaveText("C");
+  await page.getByRole("button", { name: "stop" }).click();
+
+  await page.getByRole("button", { name: /^Hello, Middle C/ }).click();
+  await page.getByRole("button", { name: /Play with help/ }).click();
+  await expect(page.getByText("I'm listening. Play your piano!")).toBeVisible();
+  const good = page.locator('.pn-note[data-state="good"]');
+  for (let i = 1; i <= 3; i++) {
+    await play(60);
+    await expect(good).toHaveCount(i);
+    await page.waitForTimeout(500); // the string rings for a while, and only a new strike counts
+  }
 });
 
 test("without a cable or a microphone, the child says when they have played", async ({ page }) => {

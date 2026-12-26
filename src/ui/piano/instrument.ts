@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Midi } from "../../core/piano/notes";
 import { stillLearning } from "../time/learning-time";
-import { type Ear, listen, micPermission, plugIn } from "./ears";
+import { type Ear, type Hearing, listen, micPermission, plugIn, SILENCE } from "./ears";
 import { micProblem, type MicProblem } from "./mic-help";
 import { pressKey } from "./sound";
 
@@ -43,8 +43,10 @@ export interface Instrument extends Choice {
   state: EarState;
   /** Why the microphone was refused. */
   problem?: MicProblem;
-  /** The last note from the child's own piano, so they can see that Pip hears it. */
-  last?: Midi;
+  /** The last note from the child's own piano, so they can see that Pip hears it. A new object each time. */
+  last?: { midi: Midi };
+  /** What the microphone is picking up at this moment. It changes too often to be state. */
+  hearing: React.RefObject<Hearing>;
   choose: (c: Choice) => void;
   /** Turn the microphone on, which makes the browser ask for it. Only WhenListening does this, when the child is about to play. */
   ask: () => void;
@@ -61,7 +63,8 @@ export function useInstrument(): Instrument | (Pick<Instrument, "choose" | "rest
   const [problem, setProblem] = useState<MicProblem>();
   /** How many times the microphone has been asked for since it was last off, or a cable tried again. */
   const [asked, setAsked] = useState(0);
-  const [last, setLast] = useState<Midi>();
+  const [last, setLast] = useState<{ midi: Midi }>();
+  const hearing = useRef<Hearing>(SILENCE);
   const audience = useRef<((m: Midi) => void) | undefined>(undefined);
   const soundHere = useRef(false);
   soundHere.current = !!choice?.soundHere;
@@ -81,10 +84,10 @@ export function useInstrument(): Instrument | (Pick<Instrument, "choose" | "rest
         const sounding = pressKey(m);
         setTimeout(() => sounding?.release(), 600);
       }
-      setLast(m);
+      setLast({ midi: m });
       audience.current?.(m);
     };
-    const opening = heard === "midi" ? plugIn(onNote, (n) => live && setState(n ? "ready" : "waiting")) : listen(onNote, () => live && refuse("busy"));
+    const opening = heard === "midi" ? plugIn(onNote, (n) => live && setState(n ? "ready" : "waiting")) : listen(onNote, (why) => live && refuse(why), hearing);
     const refuse = (why: MicProblem) => {
       setProblem(why);
       setState("refused");
@@ -122,7 +125,7 @@ export function useInstrument(): Instrument | (Pick<Instrument, "choose" | "rest
   if (!choice) return { choose, rest, heard: null };
   // A refused cable leaves the child telling Pip, so the course still works. For the microphone, WhenListening offers that.
   const now = choice.heard === "midi" && state === "refused" ? "child" : choice.heard;
-  return { ...choice, heard: now, own: choice.heard !== "screen", state, problem, last, choose, ask, rest, audience };
+  return { ...choice, heard: now, own: choice.heard !== "screen", state, problem, last, hearing, choose, ask, rest, audience };
 }
 
 /** Get the notes from the child's own piano while this component is showing. */

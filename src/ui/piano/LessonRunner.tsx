@@ -13,7 +13,8 @@ import { type Profile, services } from "../services";
 import { stopSpeaking } from "../speech";
 import { useLearningTime } from "../time/learning-time";
 import { type Instrument, usePlayed } from "./instrument";
-import { Keyboard } from "./Keyboard";
+import { Hearing } from "./Hearing";
+import { Keyboard, type Mark } from "./Keyboard";
 import { keyRange, useRoom } from "./size";
 import { perform, type Performance, pressKey } from "./sound";
 import { Stave } from "./Stave";
@@ -59,10 +60,12 @@ export function LessonRunner({ lesson, profile, instrument, onExit, onSong }: Le
   );
 }
 
-/** Only finding a key needs Pip to hear the piano. */
+/** Whenever a key is shown or asked for, the child will want to play it. */
 function Listening({ step, instrument, children }: { step: LessonStep; instrument: Instrument; children: ReactNode }) {
-  return step.kind === "press" || step.kind === "find" ? <WhenListening instrument={instrument}>{children}</WhenListening> : children;
+  return playable(step) ? <WhenListening instrument={instrument}>{children}</WhenListening> : children;
 }
+
+const playable = (step: LessonStep) => step.kind === "press" || step.kind === "find" || (step.kind === "look" && !!step.keys);
 
 interface StepProps {
   step: LessonStep;
@@ -81,6 +84,7 @@ function Step({ step, lesson, instrument, onNext }: StepProps) {
   const wanted = step.kind === "press" || step.kind === "find" ? score!.notes[0] : undefined;
   const [solved, setSolved] = useState(step.kind === "look");
   const [slip, setSlip] = useState<Midi>();
+  const [mark, setMark] = useState<Mark>();
   const [guess, setGuess] = useState<number>();
   const playing = useRef<Performance | undefined>(undefined);
   useEffect(() => () => playing.current?.stop(), []);
@@ -89,11 +93,18 @@ function Step({ step, lesson, instrument, onNext }: StepProps) {
     playing.current?.stop();
     void perform(score!, { bpm: 80, tune: true, ticks: true }).then((p) => (playing.current = p));
   };
+  const light = (midi: Midi, kind: Mark["kind"]) => setMark((was) => ({ midi, kind, n: (was?.n ?? 0) + 1 }));
   const play = (m: Midi) => {
+    if (step.kind === "look" && step.keys) return light(m, step.keys.includes(m) ? "right" : "heard"); // nothing asked: just trying it
     if (!wanted || solved) return;
     // A microphone can take a note for the one an octave away, and the letter is what matters here.
-    if (m === wanted.midi || (heard === "mic" && letterOf(m) === letterOf(wanted.midi))) setSolved(true);
-    else setSlip(m);
+    if (m === wanted.midi || (heard === "mic" && letterOf(m) === letterOf(wanted.midi))) {
+      setSolved(true);
+      light(wanted.midi, "right");
+    } else {
+      setSlip(m);
+      light(m, "wrong");
+    }
   };
   usePlayed(instrument, play);
   const answer = (n: number) => {
@@ -131,7 +142,13 @@ function Step({ step, lesson, instrument, onNext }: StepProps) {
           </div>
         )}
       </div>
-      {needsKeys && own && shown.length > 0 && <Keyboard {...range} letters="middle-c" glow={shown} />}
+      {needsKeys &&
+        own &&
+        (playable(step) && heard !== "child" ? (
+          <Hearing instrument={instrument} notes={wanted ? [wanted.midi] : shown} glow={wanted && solved ? [] : shown} mark={mark} />
+        ) : (
+          shown.length > 0 && <Keyboard {...range} letters="middle-c" glow={shown} />
+        ))}
       <div className="pn-actions">
         {solved && (
           <Button className="btn btn-go" onClick={onNext}>
@@ -143,7 +160,6 @@ function Step({ step, lesson, instrument, onNext }: StepProps) {
             I played it 👍
           </Button>
         )}
-        {wanted && !solved && own && heard !== "child" && <p className="pn-caption">Play it on your piano.</p>}
       </div>
       {needsKeys && !own && (
         <Keyboard
