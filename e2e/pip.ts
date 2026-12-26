@@ -12,6 +12,7 @@ import { BIG, type FilmWork, TINY } from "../src/core/making/film";
 import { type Made, MAKERS, type MakerSpec } from "../src/core/making/making";
 import { type DrawWork, withGroup } from "../src/core/making/drawing";
 import { allOf, type SoundWork } from "../src/core/making/sound";
+import { act, type BalanceProps, type BalanceWork, type Move as Doing, type Side, SIDES as PANS, tips } from "../src/core/making/balance";
 import { type ChanceWork, type Colour, sum } from "../src/core/making/chance";
 import type { Move, MoveWork } from "../src/core/making/moving";
 import { COLS, type Peg, type PegWork } from "../src/core/making/pegboard";
@@ -188,6 +189,7 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
     case "fill-blanks":
       for (const [i, v] of (answer as (string | number)[]).entries()) await root.getByLabel(`blank ${i + 1}`).fill(String(v));
       return check.click();
+    case "equation-entry":
     case "text-entry":
       await root.getByLabel("your answer").fill(answer as string);
       return check.click();
@@ -343,6 +345,7 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
     case "word-swap":
     case "pegboard":
     case "lucky-dip":
+    case "balance-scale":
     case "shape-moves":
       if (answer !== widget.start) await make(page, widget, answer as Made);
       return check.click();
@@ -547,9 +550,42 @@ export async function workFiles(page: Page, widget: Extract<WidgetSpec, { type: 
   if (answer.open) await show(answer.open, answer.files.find((f) => f.id === answer.open)?.folder);
 }
 
+/** Solve an equation as a child would: clear what hangs off, take numbers off both sides, then share. */
+async function solve(root: Locator, widget: BalanceProps & { start: BalanceWork }, over: () => Promise<boolean>) {
+  const names: Record<Doing, string> = { take: "Take off", add: "Add", share: "Share by", times: "Times by" };
+  const [box, one] = [widget.things.find((t) => t.letter)!, widget.things.find((t) => !t.letter)!];
+  const press = (name: string) => root.getByRole("button", { name, exact: true }).click();
+  const go = async (work: BalanceWork, move: Doing, by: number | "letter", sides: readonly Side[] = PANS) => {
+    if (widget.solve!.length > 1) await press(names[move]);
+    const letter = root.getByRole("button", { name: box.letter!, exact: true });
+    if (by === "letter") {
+      if ((await letter.getAttribute("aria-pressed")) !== "true") await letter.click();
+    } else {
+      const shown = async () => Number(await root.locator(".bs-by b").textContent());
+      if ((await letter.count()) && (await letter.getAttribute("aria-pressed")) === "true") await letter.click();
+      while ((await shown()) !== by) await press((await shown()) < by ? "more" : "less");
+    }
+    await press(sides.length > 1 ? "Both sides" : sides[0] === "left" ? "Left" : "Right");
+    return act(widget, work, move, by, sides)!;
+  };
+  let now = widget.start;
+  for (let i = 0; i < 12 && !(await over()); i++) {
+    const n = (side: Side, id: string) => now[side][id] ?? 0;
+    const [less, more] = n("left", box.id) <= n("right", box.id) ? (["left", "right"] as const) : (["right", "left"] as const);
+    if (n(less, box.id)) now = await go(now, n(less, box.id) < 0 ? "add" : "take", "letter");
+    else if (n(more, one.id)) now = await go(now, n(more, one.id) < 0 ? "add" : "take", Math.min(12, Math.abs(n(more, one.id))));
+    else if (n(more, box.id) < (widget.cut ?? 1)) now = await go(now, "times", widget.cut!);
+    else if (n(more, box.id) > (widget.cut ?? 1)) now = await go(now, "share", n(more, box.id) / (widget.cut ?? 1));
+    else if (tips(widget, now)) { // one side was changed on its own: do the same to the other
+      const [side, by] = [tips(widget, now) > 0 ? ("left" as const) : ("right" as const), Math.abs(tips(widget, now))];
+      now = await go(now, "take", by, [side]);
+    } else break;
+  }
+}
+
 /** Make with the tool what the answer made, one tap at a time. Leaves the step unmarked. */
 export async function make(page: Page, widget: Extract<WidgetSpec, { type: MakerSpec["type"] }>, answer: Made) {
-  const root = page.locator(".ty, .ph, .sm, .se, .sd, .ws, .pu, .sw, .pg, .ld, .st");
+  const root = page.locator(".bs, .ty, .ph, .sm, .se, .sd, .ws, .pu, .sw, .pg, .ld, .st");
   const press = (name: string | RegExp) => root.getByRole("button", { name, exact: true }).click();
   if (widget.type === "typing") {
     let now = widget.start.text;
@@ -699,6 +735,20 @@ export async function make(page: Page, widget: Extract<WidgetSpec, { type: Maker
     }
   } else if (widget.type === "shape-moves") {
     for (const m of (answer as MoveWork).moves.slice(widget.start.moves.length)) await root.getByRole("button", { name: MOVE_NAMES[m] }).click();
+  } else if (widget.type === "balance-scale") {
+    const want = answer as BalanceWork;
+    const over = () => page.locator(".together[data-done]").isVisible(); // done as soon as the scale is right
+    if (widget.solve) return solve(root, widget, over);
+    const name = (id: string) => ((t) => (t.picture ? t.picture.replaceAll("-", " ") : t.cube ? "cube" : t.letter ? `box ${t.letter}` : String(t.weighs)))(widget.things.find((t) => t.id === id)!);
+    const by = (side: Side, id: string) => (want[side][id] ?? 0) - (widget.start[side][id] ?? 0);
+    const each = widget.shelf!.flatMap((id) => PANS.map((side) => [side, id] as const));
+    for (const [side, id] of each) for (let i = by(side, id); i < 0 && !(await over()); i++) await press(`take ${name(id)} off the ${side} side`);
+    for (const [side, id] of each)
+      for (let i = by(side, id); i > 0 && !(await over()); i--) {
+        const thing = root.locator(".bs-shelf").getByRole("button", { name: name(id), exact: true });
+        if ((await thing.getAttribute("aria-pressed")) !== "true") await thing.click();
+        if (!widget.fixed) await press(`put it on the ${side} side`);
+      }
   } else if (widget.type === "lucky-dip") {
     const want = answer as ChanceWork;
     const over = () => page.locator(".together[data-done]").isVisible(); // done as soon as the bag is right
@@ -815,9 +865,10 @@ async function placePoints(page: Page, widget: Extract<WidgetSpec, { type: "shap
 
 /** A wrong answer of the right shape. */
 export function wrongAnswer(a: Answer, widget: WidgetSpec): Answer {
+  if (widget.type === "equation-entry") return "1 = 2";
   if (widget.type === "single-choice" || widget.type === "audio-choice") return widget.options!.find((o) => o.value !== a)!.value;
   if (widget.type === "word-build" || widget.type === "sentence-build") return [...(a as string[])].reverse();
-  if (["text-editor", "circuit-build", "spreadsheet", "file-desk", "typing", "photo-editor", "stop-motion", "sound-editor", "shape-drawing", "website", "punctuate", "word-swap", "pegboard", "lucky-dip", "shape-moves"].includes(widget.type)) return (widget as Extract<WidgetSpec, { type: "text-editor" }>).start; // handed in as it was
+  if (["text-editor", "circuit-build", "spreadsheet", "file-desk", "typing", "photo-editor", "stop-motion", "sound-editor", "shape-drawing", "website", "punctuate", "word-swap", "pegboard", "lucky-dip", "shape-moves", "balance-scale"].includes(widget.type)) return (widget as Extract<WidgetSpec, { type: "text-editor" }>).start; // handed in as it was
   if (widget.type === "database") return (widget.start ??= {});
   if (widget.type === "magnet-lab") return widget.start ?? { tried: [] };
   if (widget.type === "light-lab") return (widget.start ??= startOf(widget)); // handed in as it was

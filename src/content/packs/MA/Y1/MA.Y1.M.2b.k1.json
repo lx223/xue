@@ -18,203 +18,158 @@
     "title": "Add cubes until it's level",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "balance",
-            "left": [
-              {
-                "pic": "teddy",
-                "count": 1
-              }
-            ],
-            "right": [],
-            "down": "left",
-            "label": "A teddy on a balance. The other side is empty."
-          },
-          "caption": "teddy side down"
-        },
-        "seconds": 6,
-        "say": "Let's weigh a teddy with cubes, like weighing {items}. The teddy side goes down."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "balance",
-            "left": [
-              {
-                "pic": "teddy",
-                "count": 1
-              }
-            ],
-            "right": [
-              {
-                "pic": "cube",
-                "count": 3
-              }
-            ],
-            "down": "left",
-            "label": "The teddy and 3 cubes. The teddy side is still down."
-          },
-          "caption": "3 cubes: still down"
-        },
-        "seconds": 7,
-        "say": "We add cubes one at a time. 3 cubes: the teddy side is still down. Keep going."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "balance",
-            "left": [
-              {
-                "pic": "teddy",
-                "count": 1
-              }
-            ],
-            "right": [
-              {
-                "pic": "cube",
-                "count": 6
-              }
-            ],
-            "down": "level",
-            "label": "The teddy and 6 cubes. The beam is level."
-          },
-          "caption": "6 cubes: level"
-        },
-        "seconds": 7,
-        "say": "6 cubes: now the beam is level. The teddy weighs the same as 6 cubes."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "balance",
-            "left": [
-              {
-                "pic": "apple",
-                "count": 1
-              }
-            ],
-            "right": [
-              {
-                "pic": "cube",
-                "count": 9
-              }
-            ],
-            "down": "right",
-            "label": "An apple and 9 cubes. The cube side is down."
-          }
-        },
-        "seconds": 6,
-        "say": "I put 9 cubes with the apple. So the apple weighs 9 cubes! Right, {name}?",
+        "say": "How heavy is the teddy? Add cubes, until the scale is level.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "balance",
-              "left": [
-                {
-                  "pic": "apple",
-                  "count": 1
-                }
-              ],
-              "right": [
-                {
-                  "pic": "cube",
-                  "count": 9
-                }
-              ],
-              "down": "right",
-              "label": "An apple and 9 cubes. The cube side is down."
+            "type": "balance-scale",
+            "things": [
+              {
+                "id": "teddy",
+                "weighs": 6,
+                "picture": "teddy-bear"
+              },
+              {
+                "id": "cube",
+                "weighs": 1,
+                "cube": true,
+                "many": true
+              }
+            ],
+            "shelf": [
+              "cube"
+            ],
+            "fixed": "left",
+            "start": {
+              "left": {
+                "teddy": 1
+              },
+              "right": {}
             },
-            "options": [
+            "goals": [
               {
-                "label": "Yes, 9 cubes",
-                "value": "yes",
-                "say": "yes, 9 cubes"
-              },
-              {
-                "label": "No, take some off",
-                "value": "off",
-                "say": "no, take some off"
-              },
-              {
-                "label": "No, add more",
-                "value": "more",
-                "say": "no, add more"
+                "level": true
               }
             ]
           },
-          "answer": "off",
-          "diagnose": [
-            {
-              "response": "yes",
-              "key": "not_balanced"
+          "answer": {
+            "left": {
+              "teddy": 1
             },
-            {
-              "response": "more",
-              "key": "higher_is_heavier"
+            "right": {
+              "cube": 6
             }
-          ],
+          },
           "react": {
-            "correct": "Yes! The cube side went down, so there are too many. Take some off until it's level.",
-            "not_balanced": "That's what I said! But the beam isn't level. The cubes are too heavy: take some off.",
-            "higher_is_heavier": "The apple side is up, so the apple is lighter than 9 cubes. Take some off.",
-            "other": "The cube side is down, so 9 cubes is too heavy. Take some off."
+            "correct": "Level! The teddy weighs the same as 6 cubes.",
+            "other": "The teddy side is down. It needs more cubes."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "balance",
-            "left": [
-              {
-                "pic": "shoe",
-                "count": 1
-              }
-            ],
-            "right": [
-              {
-                "pic": "counter",
-                "count": 5
-              }
-            ],
-            "down": "level",
-            "label": "A shoe and 5 counters. The beam is level."
-          }
-        },
-        "seconds": 6,
-        "say": "Your turn. The beam is level. How many counters balance the shoe?",
+        "say": "I put on 9 cubes, and said the potato weighs 9 cubes. But it's not level! Put it right.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "number-entry",
-            "show": {
-              "kind": "balance",
-              "left": [
-                {
-                  "pic": "shoe",
-                  "count": 1
-                }
-              ],
-              "right": [
-                {
-                  "pic": "counter",
-                  "count": 5
-                }
-              ],
-              "down": "level",
-              "label": "A shoe and 5 counters. The beam is level."
+            "type": "balance-scale",
+            "things": [
+              {
+                "id": "potato",
+                "weighs": 4,
+                "picture": "potato"
+              },
+              {
+                "id": "cube",
+                "weighs": 1,
+                "cube": true,
+                "many": true
+              }
+            ],
+            "shelf": [
+              "cube"
+            ],
+            "fixed": "left",
+            "start": {
+              "left": {
+                "potato": 1
+              },
+              "right": {
+                "cube": 9
+              }
+            },
+            "goals": [
+              {
+                "level": true
+              }
+            ]
+          },
+          "answer": {
+            "left": {
+              "potato": 1
+            },
+            "right": {
+              "cube": 4
             }
           },
-          "answer": 5,
           "react": {
-            "correct": "Yes! Level, with 5 counters. The shoe weighs 5 counters.",
-            "other": "Count the counters on the level balance: 1, 2, 3, 4, 5. The shoe weighs 5 counters."
+            "correct": "The potato weighs 4 cubes. Make it level first, then count!",
+            "other": "Look which side is down. Then change the cubes."
+          }
+        }
+      },
+      {
+        "say": "Now weigh two things together. How many cubes are the apple and the lemon?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "balance-scale",
+            "things": [
+              {
+                "id": "apple",
+                "weighs": 3,
+                "picture": "red-apple"
+              },
+              {
+                "id": "lemon",
+                "weighs": 2,
+                "picture": "lemon"
+              },
+              {
+                "id": "cube",
+                "weighs": 1,
+                "cube": true,
+                "many": true
+              }
+            ],
+            "shelf": [
+              "cube"
+            ],
+            "fixed": "left",
+            "start": {
+              "left": {
+                "apple": 1,
+                "lemon": 1
+              },
+              "right": {}
+            },
+            "goals": [
+              {
+                "level": true
+              }
+            ]
+          },
+          "answer": {
+            "left": {
+              "apple": 1,
+              "lemon": 1
+            },
+            "right": {
+              "cube": 5
+            }
+          },
+          "react": {
+            "correct": "5 cubes! The apple is 3 and the lemon is 2.",
+            "other": "Keep going until no side is down."
           }
         }
       }
@@ -510,6 +465,303 @@
         "answerText": "The {right}",
         "explain": "The {X} weighs {plural(a, 'marble')} and the {Y} weighs {b}. So the {right} is {q}.",
         "band3Trap": "the two weights differ by only 1 marble"
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "scale",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Weigh the lemon with cubes.",
+            "widget": {
+              "type": "balance-scale",
+              "things": [
+                {
+                  "id": "lemon",
+                  "weighs": 2,
+                  "picture": "lemon"
+                },
+                {
+                  "id": "cube",
+                  "weighs": 1,
+                  "cube": true,
+                  "many": true
+                }
+              ],
+              "shelf": [
+                "cube"
+              ],
+              "fixed": "left",
+              "start": {
+                "left": {
+                  "lemon": 1
+                },
+                "right": {}
+              },
+              "goals": [
+                {
+                  "level": true
+                }
+              ]
+            },
+            "answer": {
+              "left": {
+                "lemon": 1
+              },
+              "right": {
+                "cube": 2
+              }
+            },
+            "answerText": "2 cubes",
+            "explain": "Add cubes until it's level."
+          },
+          {
+            "band": 1,
+            "prompt": "Weigh the potato with cubes.",
+            "widget": {
+              "type": "balance-scale",
+              "things": [
+                {
+                  "id": "potato",
+                  "weighs": 4,
+                  "picture": "potato"
+                },
+                {
+                  "id": "cube",
+                  "weighs": 1,
+                  "cube": true,
+                  "many": true
+                }
+              ],
+              "shelf": [
+                "cube"
+              ],
+              "fixed": "left",
+              "start": {
+                "left": {
+                  "potato": 1
+                },
+                "right": {}
+              },
+              "goals": [
+                {
+                  "level": true
+                }
+              ]
+            },
+            "answer": {
+              "left": {
+                "potato": 1
+              },
+              "right": {
+                "cube": 4
+              }
+            },
+            "answerText": "4 cubes",
+            "explain": "Add cubes until it's level."
+          },
+          {
+            "band": 2,
+            "prompt": "Weigh the pineapple with cubes.",
+            "widget": {
+              "type": "balance-scale",
+              "things": [
+                {
+                  "id": "pineapple",
+                  "weighs": 7,
+                  "picture": "pineapple"
+                },
+                {
+                  "id": "cube",
+                  "weighs": 1,
+                  "cube": true,
+                  "many": true
+                }
+              ],
+              "shelf": [
+                "cube"
+              ],
+              "fixed": "left",
+              "start": {
+                "left": {
+                  "pineapple": 1
+                },
+                "right": {
+                  "cube": 3
+                }
+              },
+              "goals": [
+                {
+                  "level": true
+                }
+              ]
+            },
+            "answer": {
+              "left": {
+                "pineapple": 1
+              },
+              "right": {
+                "cube": 7
+              }
+            },
+            "answerText": "7 cubes",
+            "explain": "Add cubes until it's level."
+          },
+          {
+            "band": 2,
+            "prompt": "There are too many cubes. Weigh the apple.",
+            "widget": {
+              "type": "balance-scale",
+              "things": [
+                {
+                  "id": "apple",
+                  "weighs": 3,
+                  "picture": "red-apple"
+                },
+                {
+                  "id": "cube",
+                  "weighs": 1,
+                  "cube": true,
+                  "many": true
+                }
+              ],
+              "shelf": [
+                "cube"
+              ],
+              "fixed": "left",
+              "start": {
+                "left": {
+                  "apple": 1
+                },
+                "right": {
+                  "cube": 8
+                }
+              },
+              "goals": [
+                {
+                  "level": true
+                }
+              ]
+            },
+            "answer": {
+              "left": {
+                "apple": 1
+              },
+              "right": {
+                "cube": 3
+              }
+            },
+            "answerText": "3 cubes",
+            "explain": "Take cubes off until it's level."
+          },
+          {
+            "band": 3,
+            "prompt": "Weigh the teddy and the key together.",
+            "widget": {
+              "type": "balance-scale",
+              "things": [
+                {
+                  "id": "teddy",
+                  "weighs": 6,
+                  "picture": "teddy-bear"
+                },
+                {
+                  "id": "key",
+                  "weighs": 1,
+                  "picture": "key"
+                },
+                {
+                  "id": "cube",
+                  "weighs": 1,
+                  "cube": true,
+                  "many": true
+                }
+              ],
+              "shelf": [
+                "cube"
+              ],
+              "fixed": "left",
+              "start": {
+                "left": {
+                  "teddy": 1,
+                  "key": 1
+                },
+                "right": {}
+              },
+              "goals": [
+                {
+                  "level": true
+                }
+              ]
+            },
+            "answer": {
+              "left": {
+                "teddy": 1,
+                "key": 1
+              },
+              "right": {
+                "cube": 7
+              }
+            },
+            "answerText": "7 cubes",
+            "explain": "The teddy is 6 cubes and the key is 1."
+          },
+          {
+            "band": 3,
+            "prompt": "The brick weighs 8 cubes. Use the carrot, and as many cubes as you need.",
+            "widget": {
+              "type": "balance-scale",
+              "things": [
+                {
+                  "id": "brick",
+                  "weighs": 8,
+                  "picture": "brick"
+                },
+                {
+                  "id": "carrot",
+                  "weighs": 2,
+                  "picture": "carrot"
+                },
+                {
+                  "id": "cube",
+                  "weighs": 1,
+                  "cube": true,
+                  "many": true
+                }
+              ],
+              "shelf": [
+                "cube"
+              ],
+              "fixed": "left",
+              "start": {
+                "left": {
+                  "brick": 1
+                },
+                "right": {
+                  "carrot": 1
+                }
+              },
+              "goals": [
+                {
+                  "level": true
+                }
+              ]
+            },
+            "answer": {
+              "left": {
+                "brick": 1
+              },
+              "right": {
+                "carrot": 1,
+                "cube": 6
+              }
+            },
+            "answerText": "6 cubes",
+            "explain": "The carrot is 2 cubes, so it needs 6 more."
+          }
+        ]
       }
     }
   ],

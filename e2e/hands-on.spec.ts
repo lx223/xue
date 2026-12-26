@@ -651,3 +651,40 @@ test("a sticker is slid by finger, turned and flipped", async ({ page }) => {
   await expect(bubble(page)).toContainText("That's a turn!");
   await expectFits(page, "the grid");
 });
+
+test("a scale is loaded by finger and by tapping, until it is level", async ({ page }) => {
+  await openMathsLesson(page, "Y1", "Heavier or lighter?", /^Measuring/, "The three bears move house");
+  const scale = page.locator(".bs-scale");
+  const drag = async (name: string, side: "left" | "right") => {
+    const [thing, box] = [(await button(page, name).boundingBox())!, (await scale.boundingBox())!];
+    await page.mouse.move(thing.x + thing.width / 2, thing.y + thing.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width * (side === "left" ? 0.2 : 0.8), box.y + box.height / 2, { steps: 5 });
+    await page.mouse.up();
+  };
+  await drag("hammer", "right");
+  await expect(scale).toHaveAttribute("data-down", "right");
+  await button(page, "take hammer off the right side").click();
+  await expect(scale).not.toHaveAttribute("data-down");
+  await drag("hammer", "left");
+  await button(page, "fallen leaf").click();
+  await button(page, "put it on the right side").click();
+  await expect(bubble(page)).toContainText("The hammer went down.");
+  await page.mouse.move(5, 5);
+  await expect(page.locator(".bs-drag")).toHaveCount(0);
+  await expectFits(page, "the scale");
+});
+
+test("an equation is solved by keeping the scale level", async ({ page }) => {
+  await openMathsLesson(page, "Y6", "Keep the balance level", /^Algebra/, "Don't wake the ogre");
+  const says = page.locator(".bs-says");
+  await expect(says).toHaveText("n + 5 = 12");
+  for (let i = 1; i < 5; i++) await button(page, "more").click();
+  await button(page, "Left").click();
+  await expect(says).toHaveText("n < 12");
+  await expect(page.locator(".bs-scale")).toHaveAttribute("data-down", "right");
+  await button(page, "Undo").click();
+  await button(page, "Both sides").click();
+  await expect(says).toHaveText("n = 7");
+  await expect(bubble(page)).toContainText("it stayed level");
+});

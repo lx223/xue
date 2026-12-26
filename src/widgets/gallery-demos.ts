@@ -750,6 +750,28 @@ export const GALLERY: GalleryDemo[] = [
     },
   },
   {
+    type: "balance-scale",
+    title: "Balance scale",
+    unit: "MA.Y3.AS.4.k5",
+    params: {
+      vars: { a: { int: [5, 9] }, b: { int: [5, 9] }, c: { int: [2, 4] } },
+      rep: "symbols",
+      prompt: "Make it level.",
+      widget: {
+        type: "balance-scale",
+        things: [{ id: "a", weighs: "{a}" }, { id: "b", weighs: "{b}" }, { id: "c", weighs: "{c}" }, { id: "one", weighs: 1, many: true }, { id: "ten", weighs: 10, many: true }],
+        shelf: ["one", "ten"],
+        fixed: "left",
+        sentence: true,
+        start: { left: { a: 1, b: 1 }, right: { c: 1 } },
+        goals: [{ level: true }],
+      },
+      answer: "{left: {a: 1, b: 1}, right: a + b - c >= 10 ? {c: 1, one: a + b - c - 10, ten: 1} : {c: 1, one: a + b - c}}",
+      answerText: "{a + b - c}",
+      explain: "{a} + {b} is {a + b}, and {a + b} − {c} is {a + b - c}.",
+    },
+  },
+  {
     type: "lucky-dip",
     title: "Lucky dip",
     unit: "MA.Y3.EXT.5.k2",
