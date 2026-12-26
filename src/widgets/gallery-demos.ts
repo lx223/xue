@@ -728,6 +728,29 @@ export const GALLERY: GalleryDemo[] = [
     },
   },
   {
+    type: "word-swap",
+    title: "Be the editor",
+    unit: "EN.Y3.CMP.3.k1",
+    params: {
+      vars: { i: { int: [0, 1] } },
+      rep: "sentence",
+      prompt: "The {at(['mouse', 'fox'], i)} must not wake the cat. Swap the tired verb.",
+      widget: {
+        type: "word-swap",
+        parts: ["The {at(['mouse', 'fox'], i)} ", ["went", "tiptoed", "stomped"], " past the sleeping cat."],
+        start: { picked: ["went"] },
+        means: [
+          { when: [{ place: 0, words: ["tiptoed"] }], pictures: ["cat"], says: "Zzz. The cat didn't hear." },
+          { when: [{ place: 0, words: ["stomped"] }], pictures: ["angry-face"], says: "Uh-oh! The cat is awake." },
+        ],
+        goals: [{ are: [{ place: 0, words: ["tiptoed"] }] }],
+      },
+      answer: "{picked: ['tiptoed']}",
+      answerText: "tiptoed",
+      explain: "Tiptoed tells us how it moved.",
+    },
+  },
+  {
     type: "punctuate",
     title: "Mend a sentence",
     unit: "EN.Y4.GRM.7.k1",
