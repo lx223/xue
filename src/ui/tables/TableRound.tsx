@@ -11,6 +11,8 @@ import { useKeys } from "../../widgets/keys";
 import { Keypad, pressKey } from "../../widgets/NumberPad";
 import { BuddySays } from "../SpeechBubble";
 import { StepDots } from "../StepDots";
+import { Cheer } from "../cheer/Cheer";
+import { Confetti } from "../cheer/Confetti";
 import { sessionSeed } from "../checks";
 import { canDressUp } from "../pip-look";
 import { type Profile, services } from "../services";
@@ -85,13 +87,7 @@ export function TableRound({ plan, profile, onDress, onExit, onAgain }: RoundPro
         </div>
       )}
 
-      {step.kind === "right" && (
-        <div className="screen-center feedback good" key={n}>
-          <BuddySays line={step.line} mood="wow" size={150} />
-          <Equation question={step.question} value={String(answerOf(step.question))} />
-          <NextButton onNext={next}>Next ▶</NextButton>
-        </div>
-      )}
+      {step.kind === "right" && <Cheer key={n} line={step.line} onDone={next} />}
 
       {step.kind === "answer" && (
         <div className="screen-center feedback oops tt-show" key={n}>
@@ -104,6 +100,7 @@ export function TableRound({ plan, profile, onDress, onExit, onAgain }: RoundPro
 
       {step.kind === "end" && (
         <div className="screen-center celebrate" key={n}>
+          <Confetti />
           <BuddySays line={step.line} mood="wow" size={170} />
           <Won result={step.result} />
           {canDressUp() && choicesNow() > choicesBefore && (

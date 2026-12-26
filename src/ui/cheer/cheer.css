@@ -1,0 +1,32 @@
+/* The well done after a right answer. Sizes follow the screen, so Pip, the words and Next always fit together. */
+.cheer { position: relative; z-index: 0; gap: clamp(10px, 3dvh, 28px); } /* its own layer: "Stop for today?" opens above the confetti */
+.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* sunbeams behind Pip */
+.cheer-sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: #fef3c7; animation: cheer-fade 0.2s ease-out; }
+.cheer-sky::before {
+  content: ""; position: absolute; left: 50%; top: 40%; width: 240vmax; height: 240vmax; margin: -120vmax 0 0 -120vmax;
+  background: repeating-conic-gradient(#fcd34d 0 11.25deg, transparent 0 22.5deg);
+  -webkit-mask-image: radial-gradient(closest-side, #000, transparent 75%); mask-image: radial-gradient(closest-side, #000, transparent 75%);
+  animation: cheer-beams 4s cubic-bezier(0.1, 0.7, 0.3, 1) both;
+}
+
+.cheer-pip { animation: cheer-leap 0.9s ease-out both; }
+.session .cheer .buddy { width: min(280px, 60vw, 38dvh); height: min(280px, 60vw, 38dvh); }
+
+.cheer-line { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; column-gap: 0.28em; font-size: min(15vw, 17dvh, 150px); font-weight: 900; line-height: 1; color: var(--go-dark); -webkit-text-stroke: 0.16em #fff; paint-order: stroke fill; filter: drop-shadow(0 0.05em 0 rgba(120, 53, 15, 0.3)); }
+.cheer-word { white-space: nowrap; }
+.cheer-word > span { display: inline-block; animation: cheer-slam 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both; animation-delay: calc(var(--n) * 28ms); }
+
+@keyframes cheer-fade { from { opacity: 0; } }
+@keyframes cheer-beams { from { transform: rotate(-50deg) scale(0.15); } to { transform: rotate(40deg) scale(1); } }
+@keyframes cheer-leap { 0% { transform: translateY(45%) scale(0.5); } 40% { transform: translateY(-14%) scale(1.12, 1.16); } 68% { transform: translateY(3%) scale(1.1, 0.9); } 100% { transform: none; } }
+@keyframes cheer-slam { from { opacity: 0; transform: translateY(-0.5em) scale(2.6) rotate(-14deg); } }
+
+@media (max-height: 500px) {
+  .session .cheer { gap: 8px; }
+  .cheer-line { font-size: min(9vw, 20dvh); } /* the longest line on one row */
+}
+@media (prefers-reduced-motion: reduce) {
+  .cheer-sky, .cheer-sky::before, .cheer-pip, .cheer-word > span { animation: none; }
+}
