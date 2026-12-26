@@ -20,6 +20,9 @@ import { ICON_NAMES } from "./icon-names";
 import { COLOUR_NAMES, PICTURE_NAMES } from "./picture-names";
 import { CLOCK_FACE_PROPS, COIN_SCHEMA, GRID_SCHEMA, visualRef } from "./visual-schema";
 import { lineNum, lineObject, lineValue } from "./line-values";
+import { boxVolume, reaches, SCOOPS } from "../solids/cubes";
+import { foldsInto, NET_NAMES, oppositeLetter } from "../solids/nets";
+import { countOf, PARTS, SOLID_NAMES } from "../solids/solids";
 import { PHASES } from "../space/phases";
 import { WRITTEN_METHODS, writtenLayout, writtenProblems } from "../items/written";
 
@@ -652,6 +655,53 @@ export const MORE_WIDGET_SPECS: Record<T, SpecDef> = {
       if (spec.world && runProgram(prog, { world: spec.world, ...spec.cases?.[0] }).bumped) out.push(`the answer bumps into something`);
       if (spec.start && !programProblem(prog, spec.start, spec)) out.push(`the start is already right`);
       return out;
+    },
+  }),
+
+  "solid-count": def("solid-count", {
+    schema: s.obj({ type: s.lit("solid-count"), show, solid: s.str(SOLID_NAMES), part: s.str(PARTS) }),
+    check: "number",
+    answerProblems: (spec, a) => {
+      const n = countOf(spec.solid, spec.part);
+      if (!n) return [`a ${spec.solid} has no ${spec.part} to tap`];
+      return a === n ? [] : [`a ${spec.solid} has ${n} ${spec.part}`];
+    },
+  }),
+
+  "net-fold": def("net-fold", {
+    schema: s.obj({ type: s.lit("net-fold"), show, net: s.union(s.str(NET_NAMES), s.arr(s.text(), 1, 6)), start: s.opt(s.str(["flat", "folded"])), opposite: s.opt(s.text()) }),
+    check: "choice",
+    answerProblems: (spec, a) => {
+      const { net, opposite } = spec;
+      if (typeof net !== "string" && foldsInto(net) !== "cube") return [`the net doesn't fold into a cube: ${foldsInto(net)}`];
+      if (opposite !== undefined) {
+        const right = typeof net === "string" ? undefined : oppositeLetter(net, opposite);
+        if (!right) return [`opposite needs a net with a letter on every square`];
+        return a === right ? [] : [`${right} is opposite ${opposite}`];
+      }
+      if (a !== "folded" && a !== "flat") return [`answer must be "folded" or "flat"`];
+      return a === (spec.start ?? "flat") ? [`the net starts at the answer: set another start`] : [];
+    },
+  }),
+
+  "net-build": def("net-build", {
+    schema: s.obj({ type: s.lit("net-build"), show, squares: s.arr(s.text(), 2, 6) }),
+    check: "choice",
+    answerProblems: (spec, a) => {
+      if (a !== "cube") return [`answer must be "cube"`];
+      if (new Set(spec.squares.map((r) => r.length)).size > 1) return [`squares: every row must be as long as the others`];
+      return foldsInto(spec.squares) === "cube" ? [`the squares already make a net of a cube`] : [];
+    },
+  }),
+
+  "cube-fill": def("cube-fill", {
+    schema: s.obj({ type: s.lit("cube-fill"), show, box: s.tuple(s.int(1, 7), s.int(1, 6), s.int(1, 6)), start: s.opt(s.int(0, 252)), scoops: s.opt(s.arr(s.str(SCOOPS), 1, 3)) }),
+    check: "number",
+    answerProblems: (spec, a) => {
+      const start = spec.start ?? 0;
+      if (typeof a !== "number" || !Number.isInteger(a) || a <= start || a > boxVolume(spec.box)) return [`answer must be from ${start + 1} to ${boxVolume(spec.box)}, what the box holds`];
+      const scoops = spec.scoops ?? SCOOPS;
+      return reaches(spec.box, start, a, scoops) ? [] : [`${a} cubes can't be made with ${scoops.join(" and ")}`];
     },
   }),
 

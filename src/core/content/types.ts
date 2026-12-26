@@ -6,6 +6,9 @@ import type { ColourName, PictureName } from "./picture-names";
 import type { CodeBlock, ProgramCheck, World } from "../code/program";
 import type { DocGoal, DocRow } from "../doc/doc";
 import type { DocTool } from "../doc/schema";
+import type { Box, Plan, Scoop } from "../solids/cubes";
+import type { NetName } from "../solids/nets";
+import type { Part, SolidName } from "../solids/solids";
 import type { Phase } from "../space/phases";
 import type { Env } from "../items/expr";
 import type { MasteryRule, Rep, UnitId } from "../curriculum/types";
@@ -202,6 +205,8 @@ export type MoreVisual =
   | { kind: "venn"; sets: string[]; regions: Record<string, (string | number)[]> } // regions: A, B, AB (C, AC, BC, ABC), outside
   | { kind: "carroll"; cols: [string, string]; rows: [string, string]; cells: (string | number)[][][] }
   | ({ kind: "grid" } & GridSpec)
+  /** A solid (`solid`), or a model made of cubes (`plan`: cubes stacked on each square, back row first), that the child can turn. `lift`: a button lifts the layers apart. */
+  | { kind: "solid"; solid?: SolidName; plan?: Plan; lift?: boolean }
   | { kind: "shape"; shape: ShapeName; label?: string; rotate?: number; tone?: "a" | "b" | "c" | "none"; marks?: boolean }
   /** `read` (inside a widget): Pip reads it aloud after the question, showing which sentence he is on, and again on a tap. */
   | { kind: "passage"; text: string; title?: string; read?: boolean }
@@ -421,6 +426,31 @@ export type MoreWidgetSpec =
       /** Blocks already in place (to finish or to debug). */
       start?: CodeBlock[];
     } & ProgramCheck)
+  /** Turn a solid and tap each of its faces, edges or vertices. */
+  | { type: "solid-count"; show?: Visual; solid: SolidName; part: Part }
+  /** Fold a net up or open it out. A net is a solid's name, or rows of squares for a cube (letters are written on them). */
+  | {
+      type: "net-fold";
+      show?: Visual;
+      net: NetName | string[];
+      /** Where the slider begins: "flat" (default) or "folded". */
+      start?: string;
+      /** Ask which square ends up opposite this letter instead. */
+      opposite?: string;
+    }
+  /** Make a net for a cube from squares. `squares`: rows of "#" and ".", which also set how much table there is. */
+  | { type: "net-build"; show?: Visual; squares: string[] }
+  /** Fill a box with cubes. */
+  | {
+      type: "cube-fill";
+      show?: Visual;
+      /** How many cubes wide, deep and high. */
+      box: Box;
+      /** How many cubes are in it already. */
+      start?: number;
+      /** What can be put in at once: all three, if left out. */
+      scoops?: Scoop[];
+    }
   /** Move the Moon round the Earth until Pip sees a phase. */
   | {
       type: "moon-orbit";

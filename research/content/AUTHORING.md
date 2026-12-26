@@ -912,6 +912,21 @@ The answer is one right page, in the same form as `start`. Any page that meets e
 
 In a together step, a goal's `key` names the `react` line to use while it is the first goal missing. In templates, `docWith(page, 'words', {bold: true})` gives a page with a look added, and `docHas(response, {words: 'Cake sale'})` tests one goal in a misconception rule. What a child types stays on the device.
 
+### Solids to turn, fold and fill
+Four activities and one visual let children handle solids. All of them can be dragged round, turned with the arrow keys, or turned with the buttons.
+
+| Widget | The child | Answer |
+|---|---|---|
+| `solid-count`: `solid`, `part` (`faces`, `edges`, `vertices`) | turns the solid and taps each part, hidden ones too | how many they marked |
+| `net-fold`: `net`, `start?` (`flat`, `folded`) | folds the net up, or opens it out, with a slider | `folded` or `flat` (`part way` in between) |
+| `net-fold` with `opposite: "A"` | taps the square that will be opposite A. Check folds the net to see | the letter |
+| `net-build`: `squares` | adds and takes away squares to make a net of a cube. Check folds it, and squares that clash turn red | `cube`. Also `overlap`, `too few`, `too many` and `apart`, for `diagnose` |
+| `cube-fill`: `box` (wide, deep, high), `start?`, `scoops?` (`cube`, `row`, `layer`) | fills a box with centimetre cubes | how many cubes are in it |
+
+- `solid` is one of `cube`, `cuboid`, `square-pyramid`, `triangular-pyramid`, `triangular-prism`, `pentagonal-prism`, `hexagonal-prism`, `cylinder`, `cone`. `net` is `cube`, `cuboid`, `square-pyramid`, `triangular-pyramid`, `triangular-prism` or `cylinder`, or rows of squares for a cube: `[".A..", "BCDE", ".F.."]`.
+- In a together step, `net-fold` and `cube-fill` let Pip react as soon as the step is right. The other two wait for Check, or a child could tap until Pip cheers.
+- The visual `{ "kind": "solid", "solid": "cone" }` is a solid to turn while answering. `{ "kind": "solid", "plan": [[3, 2, 1], [1, 1, 1]], "lift": true }` is a model made of cubes: how many are stacked on each square, back row first. `lift` adds a button that lifts the layers apart. Use them where seeing round the back is the lesson, and `shape` or a diagram where the child should picture it.
+
 ### Moving the Moon
 `moon-orbit` is a 3D Sun, Earth and Moon, with Pip standing in the UK. The child drags the Moon round the Earth, and Pip's window shows the phase from there. The answer is the phase: `new moon`, `waxing crescent`, `first quarter`, `waxing gibbous`, `full moon`, `waning gibbous`, `last quarter` or `waning crescent`.
 

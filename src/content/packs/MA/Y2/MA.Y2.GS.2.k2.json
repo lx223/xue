@@ -19,69 +19,57 @@
     "title": "Parts of a solid",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "shape",
-            "shape": "cube"
-          },
-          "caption": "a cube"
-        },
-        "seconds": 5,
-        "say": "Here's a box for my {items}, shaped like a cube. Let's learn three words for its parts."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "shape",
-            "shape": "cube",
-            "label": "6 faces"
-          },
-          "caption": "6 faces"
-        },
-        "seconds": 7,
-        "say": "Faces are the flat surfaces. A cube has 6: top, bottom, front, back and 2 sides. Some are hidden at the back."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "edges, vertices",
-          "sub": "edge: a line. vertex: a corner"
-        },
-        "seconds": 8,
-        "say": "An edge is where two faces meet. A vertex is a corner, where edges meet."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "shape",
-            "shape": "cube"
-          }
-        },
-        "seconds": 6,
-        "say": "Vertices are the long lines, aren't they? I count 12 vertices on this cube. Am I right, {name}? How many vertices?",
+        "say": "Here's a box for my {items}. It's a cube. A face is a flat side. Turn the cube, and tap every face.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "number-entry",
-            "show": {
-              "kind": "shape",
-              "shape": "cube"
-            },
-            "maxDigits": 2
+            "type": "solid-count",
+            "solid": "cube",
+            "part": "faces"
           },
-          "answer": 8,
+          "answer": 6,
           "diagnose": [
             {
-              "response": 12,
-              "key": "vertices_edges_confused"
+              "response": 3,
+              "key": "counted_visible_only"
             }
           ],
           "react": {
-            "correct": "Yes! Vertices are the corners. A cube has 8. The 12 lines are its edges.",
-            "vertices_edges_confused": "That's what I said! But 12 is the edges, the lines. Vertices are the corners: 8.",
-            "other": "Count the corners: 4 on the top, 4 on the bottom. 8 vertices."
+            "correct": "6 faces! Some were hiding at the back, and one was underneath.",
+            "counted_visible_only": "Those are the 3 you can see from here. Turn the cube. More are hiding!",
+            "other": "Keep turning it. Did you look at the back, and underneath?"
+          }
+        }
+      },
+      {
+        "say": "Now look for edges. An edge is a line where two faces meet. Tap every edge.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "solid-count",
+            "solid": "cube",
+            "part": "edges"
+          },
+          "answer": 12,
+          "react": {
+            "correct": "12 edges! 4 round the top, 4 round the bottom, and 4 going up.",
+            "other": "Turn it slowly, and look for lines that aren't orange yet."
+          }
+        }
+      },
+      {
+        "say": "A vertex is a corner. We say 1 vertex, and 2 vertices. I think this cube has 12 vertices! Tap them all. How many are there really?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "solid-count",
+            "solid": "cube",
+            "part": "vertices"
+          },
+          "answer": 8,
+          "react": {
+            "correct": "8 vertices! I mixed them up. 12 is the edges. Vertices are the corners.",
+            "other": "Find 4 corners on the top. Then look for 4 on the bottom."
           }
         }
       },
@@ -94,13 +82,13 @@
           }
         },
         "seconds": 5,
-        "say": "Your turn. How many faces does this pyramid have? Don't forget the bottom.",
+        "say": "Your turn. How many faces does this pyramid have? Turn it to look underneath.",
         "yourTurn": {
           "widget": {
             "type": "number-entry",
             "show": {
-              "kind": "shape",
-              "shape": "square-pyramid"
+              "kind": "solid",
+              "solid": "square-pyramid"
             },
             "maxDigits": 2
           },
@@ -408,6 +396,65 @@
             "counted_visible_only"
           ]
         }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "S": "['cube', 'cuboid', 'square-pyramid', 'triangular-pyramid', 'triangular-prism', 'hexagonal-prism']",
+          "LB": "['cube', 'cuboid', 'pyramid', 'pyramid', 'prism', 'prism']",
+          "i": {
+            "int": [
+              0,
+              4
+            ]
+          },
+          "kind": {
+            "choose": [
+              "faces",
+              "edges",
+              "vertices"
+            ]
+          },
+          "one": "kind == 'faces' ? 'face' : (kind == 'edges' ? 'edge' : 'vertex')",
+          "n": "shapeFact(at(S, i), kind)"
+        },
+        "bands": {
+          "1": {
+            "i": {
+              "int": [
+                0,
+                2
+              ]
+            },
+            "kind": {
+              "choose": [
+                "faces",
+                "vertices"
+              ]
+            }
+          },
+          "3": {
+            "i": {
+              "int": [
+                3,
+                5
+              ]
+            }
+          }
+        },
+        "rep": "shape-3d",
+        "prompt": "Turn the {at(LB, i)}. Tap every {one}.",
+        "say": "Turn the {at(LB, i)}, and tap every {one} you can find.",
+        "widget": {
+          "type": "solid-count",
+          "solid": "{at(S, i)}",
+          "part": "{kind}"
+        },
+        "answer": "n",
+        "answerText": "{n} {kind}",
+        "explain": "Turn it all the way round, and look underneath. There are {n} {kind}."
       }
     },
     {
