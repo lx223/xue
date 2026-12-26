@@ -18,190 +18,139 @@
     "title": "From 0 to 1",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "rows": [
-              [
-                "0",
-                "impossible"
-              ],
-              [
-                "less than 1/2",
-                "unlikely"
-              ],
-              [
-                "1/2",
-                "even chance"
-              ],
-              [
-                "more than 1/2",
-                "likely"
-              ],
-              [
-                "1",
-                "certain"
-              ]
-            ],
-            "header": [
-              "Chance",
-              "Word"
-            ]
-          }
-        },
-        "say": "Will it rain on {setting} tomorrow? We can say how likely something is. We use words, or a number from 0 to 1.",
-        "seconds": 10
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "pictures",
-            "sets": [
-              {
-                "pic": "ball",
-                "count": 2,
-                "colour": "red"
-              },
-              {
-                "pic": "ball",
-                "count": 6,
-                "colour": "blue"
-              }
-            ],
-            "layout": "row"
-          },
-          "caption": "2/8 = 1/4"
-        },
-        "say": "There are 8 balls and 2 are red. The chance of red is 2 out of 8: 2/8. That's the same as 1/4, so it's unlikely.",
-        "seconds": 12
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "text",
-            "text": "1/4 + 3/4 = 1"
-          }
-        },
-        "say": "Red or not red: one of them must happen. So the two chances make 1. The chance of not red is 3/4.",
-        "seconds": 10
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "pictures",
-            "sets": [
-              {
-                "pic": "ball",
-                "count": 1,
-                "colour": "red"
-              },
-              {
-                "pic": "ball",
-                "count": 2,
-                "colour": "blue"
-              }
-            ],
-            "layout": "row"
-          }
-        },
-        "say": "It's red or it's not, so the chance is 1/2! What is the chance of red really?",
-        "seconds": 8,
+        "say": "Make the chance of red 1/4. To make it harder, use exactly 8 balls!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "pictures",
-              "sets": [
-                {
-                  "pic": "ball",
-                  "count": 1,
-                  "colour": "red"
-                },
-                {
-                  "pic": "ball",
-                  "count": 2,
-                  "colour": "blue"
-                }
-              ],
-              "layout": "row"
+            "type": "lucky-dip",
+            "colours": [
+              "red",
+              "blue"
+            ],
+            "start": {
+              "in": {
+                "red": 4,
+                "blue": 4
+              }
             },
-            "options": [
+            "tries": [
+              1,
+              10
+            ],
+            "fraction": "red",
+            "goals": [
               {
-                "label": "1/2",
-                "value": "1/2"
+                "total": 8,
+                "key": "eight"
               },
               {
-                "label": "1/3",
-                "value": "1/3"
-              },
-              {
-                "label": "2/3",
-                "value": "2/3"
+                "of": "red",
+                "chance": [
+                  1,
+                  4
+                ]
               }
             ]
           },
-          "answer": "1/3",
-          "diagnose": [
-            {
-              "response": "1/2",
-              "key": "two_results_even_chance"
-            },
-            {
-              "response": "2/3",
-              "key": "other_outcome"
+          "answer": {
+            "in": {
+              "red": 2,
+              "blue": 6
             }
-          ],
+          },
           "react": {
-            "correct": "Yes! There are 3 balls, and only 1 is red.",
-            "two_results_even_chance": "Two results aren't always equally likely! There are more blue balls. It's 1/3.",
-            "other_outcome": "That's the chance of blue. Red is 1/3.",
-            "other": "Count the balls, not the choices. 1 out of 3 is red: 1/3."
+            "correct": "2 out of 8 is the same as 1/4.",
+            "other": "A quarter of the 8 balls must be red.",
+            "eight": "Count the balls. There must be 8 in the bag."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "text",
-            "text": "chance of a goal: 3/10"
-          }
-        },
-        "say": "Your turn. What is the chance of no goal?",
-        "seconds": 5,
+        "say": "Make the chance of blue 3/10. Before you check, work out the chance of not blue!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "fill-blanks",
-            "show": {
-              "kind": "text",
-              "text": "chance of a goal: 3/10"
+            "type": "lucky-dip",
+            "colours": [
+              "red",
+              "blue"
+            ],
+            "start": {
+              "in": {
+                "red": 5,
+                "blue": 5
+              }
             },
-            "text": "{0}/10",
-            "blanks": [
+            "tries": [
+              1,
+              10
+            ],
+            "fraction": "blue",
+            "goals": [
               {
-                "input": "number"
+                "of": "blue",
+                "chance": [
+                  3,
+                  10
+                ]
               }
             ]
           },
-          "answer": [
-            7
-          ],
-          "diagnose": [
-            {
-              "response": [
-                3
-              ],
-              "key": "other_outcome"
+          "answer": {
+            "in": {
+              "red": 7,
+              "blue": 3
             }
-          ],
+          },
           "react": {
-            "correct": "Yes! 3/10 and 7/10 make 1.",
-            "other_outcome": "That's the chance of a goal. The rest of the 10 tenths is 7/10.",
-            "other": "The two chances make 10 tenths. 10 − 3 = 7, so 7/10."
+            "correct": "It's 7/10. Blue or not blue: together they make 1.",
+            "other": "3 balls out of 10 must be blue."
+          }
+        }
+      },
+      {
+        "say": "It's red or it's not, so I said the chance of red is 1/2! Make a bag with three colours where that's true.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "lucky-dip",
+            "colours": [
+              "red",
+              "blue",
+              "yellow"
+            ],
+            "start": {
+              "in": {
+                "red": 1,
+                "blue": 2,
+                "yellow": 1
+              }
+            },
+            "tries": [
+              1,
+              10
+            ],
+            "fraction": "red",
+            "goals": [
+              {
+                "of": "red",
+                "chance": [
+                  1,
+                  2
+                ]
+              }
+            ]
+          },
+          "answer": {
+            "in": {
+              "red": 3,
+              "blue": 2,
+              "yellow": 1
+            }
+          },
+          "react": {
+            "correct": "Half of all the balls are red. Two results aren't always equally likely!",
+            "other": "Count the blue and yellow together. Red needs just as many."
           }
         }
       }
@@ -480,6 +429,231 @@
             "id": "other_outcome",
             "when": "response == (S2) && (abs(num(S2) - num(answer)) != 1) && response != answer",
             "example": "((S2) == (S1) && (abs(num(S1) - num(answer)) != 1)) || !(abs(num(S2) - num(answer)) != 1) ? answer : (S2)"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Make the chance of red 1/5.",
+            "widget": {
+              "type": "lucky-dip",
+              "look": "spinner",
+              "colours": [
+                "red",
+                "blue"
+              ],
+              "start": {
+                "in": {
+                  "red": 2,
+                  "blue": 3
+                }
+              },
+              "goals": [
+                {
+                  "of": "red",
+                  "chance": [
+                    1,
+                    5
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "in": {
+                "red": 1,
+                "blue": 4
+              }
+            },
+            "answerText": "1 red for every 4 blue",
+            "explain": "1 in every 5 parts must be red."
+          },
+          {
+            "band": 1,
+            "prompt": "Make the chance of blue 1/2.",
+            "widget": {
+              "type": "lucky-dip",
+              "colours": [
+                "red",
+                "blue"
+              ],
+              "start": {
+                "in": {
+                  "red": 3,
+                  "blue": 1
+                }
+              },
+              "goals": [
+                {
+                  "of": "blue",
+                  "chance": [
+                    1,
+                    2
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "in": {
+                "red": 3,
+                "blue": 3
+              }
+            },
+            "answerText": "half blue",
+            "explain": "Half of the balls must be blue."
+          },
+          {
+            "band": 2,
+            "prompt": "Make the chance of not red 3/4.",
+            "widget": {
+              "type": "lucky-dip",
+              "colours": [
+                "red",
+                "blue"
+              ],
+              "start": {
+                "in": {
+                  "red": 2,
+                  "blue": 2
+                }
+              },
+              "goals": [
+                {
+                  "of": "red",
+                  "chance": [
+                    1,
+                    4
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "in": {
+                "red": 1,
+                "blue": 3
+              }
+            },
+            "answerText": "1 red for every 3 blue",
+            "explain": "The two chances make 1, so the chance of red is 1/4."
+          },
+          {
+            "band": 2,
+            "prompt": "Make the chance of yellow 2/3.",
+            "widget": {
+              "type": "lucky-dip",
+              "look": "spinner",
+              "colours": [
+                "red",
+                "yellow"
+              ],
+              "start": {
+                "in": {
+                  "red": 2,
+                  "yellow": 2
+                }
+              },
+              "goals": [
+                {
+                  "of": "yellow",
+                  "chance": [
+                    2,
+                    3
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "in": {
+                "red": 2,
+                "yellow": 4
+              }
+            },
+            "answerText": "2 yellow for every 1 red",
+            "explain": "2 in every 3 parts must be yellow."
+          },
+          {
+            "band": 3,
+            "prompt": "Make the chance of red 1/2 and the chance of blue 1/3.",
+            "widget": {
+              "type": "lucky-dip",
+              "colours": [
+                "red",
+                "blue",
+                "yellow"
+              ],
+              "start": {
+                "in": {
+                  "red": 1,
+                  "blue": 1,
+                  "yellow": 1
+                }
+              },
+              "goals": [
+                {
+                  "of": "red",
+                  "chance": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "of": "blue",
+                  "chance": [
+                    1,
+                    3
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "in": {
+                "red": 3,
+                "blue": 2,
+                "yellow": 1
+              }
+            },
+            "answerText": "3 red, 2 blue and 1 yellow",
+            "explain": "1/2 is 3/6 and 1/3 is 2/6. That leaves 1/6 for yellow."
+          },
+          {
+            "band": 3,
+            "prompt": "Use 10 balls. Make the chance of red 0.4.",
+            "widget": {
+              "type": "lucky-dip",
+              "colours": [
+                "red",
+                "blue"
+              ],
+              "start": {
+                "in": {
+                  "red": 5,
+                  "blue": 5
+                }
+              },
+              "goals": [
+                {
+                  "of": "red",
+                  "chance": [
+                    2,
+                    5
+                  ],
+                  "total": 10
+                }
+              ]
+            },
+            "answer": {
+              "in": {
+                "red": 4,
+                "blue": 6
+              }
+            },
+            "answerText": "4 red and 6 blue",
+            "explain": "0.4 is 4/10."
           }
         ]
       }

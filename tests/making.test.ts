@@ -6,6 +6,10 @@ import { cutSide, lighten, type PhotoWork, type Scene, spoilerGone, subjectWhole
 import { allOf, cutOut, setMusic, soundIs, type SoundWork, split, trim } from "../src/core/making/sound";
 import { rubOut, type, typed } from "../src/core/making/typing";
 import { mark, type Pen, putInside, sentenceIs, takeApostrophe, wordsOf, wordText } from "../src/core/making/punctuation";
+import { makeRng } from "../src/core/util/rng";
+import { act, balanceIs, balanceProblems, type BalanceProps, putOn, SIDES, sideSays, signOf, takeOff, tips } from "../src/core/making/balance";
+import { change, chanceIs, chanceProblems, likely, sum, tryIt } from "../src/core/making/chance";
+import { type Dot, type Move, moveIs, moveProblems, type MoveProps, type MoveWork, placeOf, tell } from "../src/core/making/moving";
 import { angleOf, area, describe as says, isShape, meeting, type Peg, pegIs, pegProblems, perimeter, shapeFacts } from "../src/core/making/pegboard";
 import { swapIs, swapProblems, swapText } from "../src/core/making/swapping";
 import { addRow, follow, giveCredit, linksFrom, reachable, removeRow, siteIs, type SiteWork } from "../src/core/making/website";
@@ -238,6 +242,144 @@ describe("a pegboard", () => {
     expect(says({ at: square }, { figure: "shape", says: ["name", "symmetry"] })).toEqual(["Square", "4 lines of symmetry"]);
     expect(says({ at: [[3, 5], [3, 2], [6, 2]] }, { figure: "angle", says: ["angle", "degrees"] })).toEqual(["Reflex, 270°"]);
     expect(pegProblems({ figure: "shape", start: { at: square }, goals: [{ pairs: 1 }], fixed: [0] }, { at: [[0, 1], [4, 1], [4, 4], [1, 4]] })).toEqual(["the answer moves corner 0, which is fixed"]);
+  });
+});
+
+describe("a lucky dip", () => {
+  const bag = { in: { red: 3, blue: 1 } };
+  it("says how likely a colour is", () => {
+    expect((["red", "blue", "green"] as const).map((c) => likely(bag, c))).toEqual(["likely", "unlikely", "impossible"]);
+    expect(likely({ in: { red: 2, blue: 1, green: 1 } }, "red")).toBe("an even chance");
+    expect(likely({ in: { red: 2 } }, "red")).toBe("certain");
+    expect(likely({ in: {} }, "red")).toBeUndefined();
+  });
+  it("marks what is in the bag, and never what luck brought", () => {
+    expect(chanceIs(bag, { of: "red", chance: [3, 4] })).toBe(true);
+    expect(chanceIs({ in: { red: 6, blue: 2 } }, { of: "red", chance: [3, 4], total: 8 })).toBe(true);
+    expect(chanceIs(bag, { of: "red", chance: [1, 3] })).toBe(false);
+    expect(chanceIs({ in: {} }, { of: "red", chance: [0, 1] })).toBe(false);
+    expect(chanceIs(bag, { more: ["red", "blue"] })).toBe(true);
+    expect(chanceIs(bag, { more: ["blue", "red"] })).toBe(false);
+    expect(chanceIs({ in: { red: 2, blue: 2 } }, { same: ["red", "blue"] })).toBe(true);
+    expect(chanceIs({ in: {} }, { same: ["red", "blue"] })).toBe(false);
+    expect(chanceIs(bag, { tried: 10 })).toBe(false);
+    expect(chanceIs({ ...bag, got: { red: 10 } }, { tried: 10 })).toBe(true);
+    expect(chanceIs({ ...bag, got: { red: 10 } }, { seen: "blue" })).toBe(false);
+  });
+  it("is fair, and starts counting again when the bag is changed", () => {
+    const { work } = tryIt(bag, 10_000, makeRng(1));
+    expect(sum(work.got)).toBe(10_000);
+    expect(work.got!.red! / 10_000).toBeCloseTo(0.75, 1);
+    expect(change(work, "blue", 1)).toEqual({ in: { red: 3, blue: 2 } });
+    expect(change(work, "green", -1)).toBe(work);
+    expect(change({ in: { red: 10 } }, "blue", 1)).toEqual({ in: { red: 10 } });
+  });
+  it("finds mistakes in a lesson", () => {
+    const spec = { colours: ["red", "blue"] as ["red", "blue"], start: bag, goals: [{ seen: "blue" as const }] };
+    expect(chanceProblems({ ...spec, tries: [1] }, { ...bag, got: { blue: 1 } })).toEqual([]);
+    expect(chanceProblems(spec, { ...bag, got: { blue: 1 } })).toHaveLength(1);
+    expect(chanceProblems({ ...spec, tries: [1], fixed: true }, { in: { red: 1 }, got: { blue: 1 } })).toHaveLength(3);
+  });
+});
+
+describe("slides, turns and flips", () => {
+  const flag: Dot[] = [[0, 0], [0, 4], [2, 4], [2, 2], [1, 2], [1, 0]];
+  const spec: MoveProps = { grid: { x: [-6, 6], y: [-6, 6] }, shape: flag, can: ["slide", "turn", "flip"] };
+  const after = (moves: Move[], more: Partial<MoveProps> = {}) => placeOf({ moves }, { ...spec, ...more });
+  it("moves every corner", () => {
+    expect(after(["right", "right", "down"])[0]).toEqual([2, -1]);
+    expect(after(["clockwise"], { pin: [0, 0] })[1]).toEqual([4, 0]);
+    expect(after(["anticlockwise"], { pin: [0, 0] })[1]).toEqual([-4, 0]);
+    expect(after(["across"], { mirror: { x: -1 } })[2]).toEqual([-4, 4]);
+    expect(after(["over"], { mirror: { y: 0 } })[2]).toEqual([2, -4]);
+  });
+  it("turns and flips on the spot without a point or a mirror", () => {
+    expect(after(["across"])[0]).toEqual([2, 0]);
+    expect(after(["clockwise", "clockwise", "clockwise", "clockwise"])).toEqual(flag);
+    expect(after(["clockwise", "clockwise"])).toEqual(after(["across", "over"]));
+  });
+  it("tells a flip from a turn, and knows where a picture's top is", () => {
+    const flipped = after(["across"]);
+    for (const n of [0, 1, 2, 3]) expect(moveIs({ moves: Array<Move>(n).fill("clockwise") }, { at: flipped }, spec)).toBe(false);
+    const box: MoveProps = { ...spec, shape: [[0, 2], [2, 2], [2, 0], [0, 0]] };
+    const turned = placeOf({ moves: ["clockwise"] }, box);
+    expect(moveIs({ moves: [] }, { at: turned }, box)).toBe(true); // a plain square looks the same
+    expect(moveIs({ moves: [] }, { at: turned }, { ...box, picture: "fish" })).toBe(false);
+  });
+  it("counts steps and turns, and says them", () => {
+    const work: MoveWork = { moves: ["right", "right", "up", "clockwise", "clockwise", "across"] };
+    expect(tell(work)).toEqual(["2 right, 1 up", "2 quarter turns clockwise", "flipped left to right"]);
+    expect(tell({ moves: ["right", "left"] })).toEqual([]);
+    expect(moveIs(work, { atMost: 3, turned: 2 }, spec)).toBe(true);
+    expect(moveIs(work, { atMost: 2 }, spec)).toBe(false);
+    expect(moveIs({ moves: ["anticlockwise"] }, { turned: 3 }, spec)).toBe(false);
+  });
+  it("finds mistakes in a lesson", () => {
+    const lesson = { ...spec, can: ["slide" as const], start: { moves: [] }, goals: [{ atMost: 1 }] };
+    expect(moveProblems(lesson, { moves: ["right"] })).toEqual([]);
+    expect(moveProblems(lesson, { moves: ["across"] })).toHaveLength(1);
+    expect(moveProblems(lesson, { moves: Array<Move>(5).fill("right") })).toEqual(["the answer leaves the grid at move 5"]);
+    expect(moveProblems({ ...lesson, can: ["turn"], shape: [[0, 0], [0, 3], [2, 0]] }, { moves: ["clockwise"] })).toHaveLength(1);
+  });
+});
+
+describe("a balance scale", () => {
+  const sums: BalanceProps = { things: [{ id: "8", weighs: 8 }, { id: "7", weighs: 7 }, { id: "9", weighs: 9 }, { id: "one", weighs: 1, many: true }, { id: "ten", weighs: 10, many: true }], shelf: ["one", "ten"], fixed: "left" };
+  const start = { left: { 8: 1, 7: 1 }, right: { 9: 1 } };
+  const says = (spec: BalanceProps, w: typeof start | { left: object; right: object }) => `${sideSays(spec, "left", w as never)} ${signOf(spec, w as never)} ${sideSays(spec, "right", w as never)}`;
+  it("tips to the heavier side, and says so in signs", () => {
+    expect(says(sums, start)).toBe("8 + 7 > 9 + ?");
+    expect(says(sums, { ...start, right: { 9: 1, one: 5, ten: 1 } })).toBe("8 + 7 < 9 + 15");
+    expect(says(sums, { ...start, right: { 9: 1, one: 6 } })).toBe("8 + 7 = 9 + 6");
+    expect(says({ things: [{ id: "6", weighs: 6 }, { id: "3", weighs: 3, many: true }], shelf: ["3"] }, { left: { 6: 4 }, right: { 3: 8 } })).toBe("6 × 4 = 3 × 8");
+  });
+  it("moves what there is only one of, and leaves the fixed side alone", () => {
+    const spec: BalanceProps = { things: [{ id: "brick", weighs: 8, picture: "brick" }, { id: "cube", weighs: 1, cube: true, many: true }], shelf: ["brick", "cube"] };
+    const work = putOn(spec, { left: {}, right: {} }, "brick", "left");
+    expect(putOn(spec, work, "brick", "right")).toEqual({ left: {}, right: { brick: 1 } });
+    expect(putOn(spec, putOn(spec, work, "cube", "right"), "cube", "right").right).toEqual({ cube: 2 });
+    expect(takeOff({ left: { cube: 2, brick: 1 }, right: {} }, "cube", "left").left).toEqual({ cube: 1, brick: 1 });
+    expect(putOn(sums, start, "one", "left")).toBe(start);
+  });
+  const solving = (n: number, more: Partial<BalanceProps> = {}): BalanceProps => ({ things: [{ id: "n", weighs: n, letter: "n" }, { id: "one", weighs: 1 }], solve: ["take", "add", "share", "times"], ...more });
+  it("stays level when both sides change, and tips when one does", () => {
+    const spec = solving(5);
+    const eq = { left: { n: 3, one: 4 }, right: { one: 19 } };
+    expect(says(spec, eq)).toBe("3n + 4 = 19");
+    expect(act(spec, eq, "share", 3, SIDES)).toBeUndefined(); // 4 won't share into 3
+    expect(tips(spec, act(spec, eq, "take", 4, ["left"])!)).toBeLessThan(0);
+    const next = act(spec, eq, "take", 4, SIDES)!;
+    expect(says(spec, next)).toBe("3n = 15");
+    expect(balanceIs(next, { alone: true }, spec)).toBe(false);
+    expect(balanceIs(act(spec, next, "share", 3, SIDES)!, { alone: true }, spec)).toBe(true);
+  });
+  it("knows take aways and shared letters", () => {
+    const less = { left: { n: 1, one: -6 }, right: { one: 10 } };
+    expect(says(solving(16), less)).toBe("n − 6 = 10");
+    expect(says(solving(16), act(solving(16), less, "add", 6, SIDES)!)).toBe("n = 16");
+    const from = { left: { one: 20, n: -1 }, right: { one: 12 } };
+    expect(says(solving(8), from)).toBe("20 − n = 12");
+    expect(says(solving(8), act(solving(8), from, "add", "letter", SIDES)!)).toBe("20 = n + 12");
+    const cut = solving(72, { cut: 6 });
+    const shared = { left: { n: 1 }, right: { one: 12 } };
+    expect(says(cut, shared)).toBe("n ÷ 6 = 12");
+    expect(balanceIs(shared, { alone: true }, cut)).toBe(false);
+    expect(balanceIs(act(cut, shared, "times", 6, SIDES)!, { alone: true }, cut)).toBe(true);
+  });
+  it("marks a scale by its goals", () => {
+    const empty = { left: {}, right: {} };
+    expect(balanceIs(empty, { level: true }, sums)).toBe(false);
+    expect(balanceIs(start, { sign: ">" }, sums)).toBe(true);
+    expect(balanceIs({ left: { 8: 1 }, right: { 7: 1 } }, { apart: ["7", "8"] }, sums)).toBe(true);
+    expect(balanceIs({ left: { 8: 1 }, right: { 7: 1, one: 1 } }, { apart: ["7", "8"] }, sums)).toBe(false);
+    expect(balanceIs({ left: { one: 5, ten: 1 }, right: { 8: 1, 7: 1 } }, { reads: ["8 + 7 = 15"] }, { ...sums, fixed: undefined })).toBe(true);
+    expect(balanceIs({ ...start, right: { 9: 1, one: 6 } }, { most: 5 }, sums)).toBe(false);
+  });
+  it("finds mistakes in a lesson", () => {
+    const spec = { ...sums, start, goals: [{ level: true }] };
+    expect(balanceProblems(spec, { ...start, right: { 9: 1, one: 6 } })).toEqual([]);
+    expect(balanceProblems(spec, { left: { 8: 1, 7: 1, one: 1 }, right: { ten: 1, one: 6 } })).toHaveLength(2); // the left is fixed, and the 9 stays on
+    expect(balanceProblems({ ...solving(5), start: { left: { n: 1 }, right: { one: 5 } }, goals: [{ alone: true }] }, { left: { n: 1 }, right: { one: 6 } })).toHaveLength(1);
   });
 });
 

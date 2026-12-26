@@ -566,18 +566,19 @@ test("words are cut, and the count goes down", async ({ page }) => {
   await expect(writing.getByRole("button", { name: "put words back here" })).toBeVisible();
 });
 
-async function openShapesLesson(page: Page, year: string, title: string) {
+async function openMathsLesson(page: Page, year: string, title: string, topic = /^Shapes/, story?: string) {
   await openAs(page, { ...SAM, year }, []);
   await page.getByRole("button", { name: "Choose what to learn" }).click();
   await page.getByRole("button", { name: /^Maths/ }).click();
-  await page.getByRole("button", { name: /^Shapes/ }).click({ timeout: 30_000 });
+  await page.getByRole("button", { name: topic }).click({ timeout: 30_000 });
+  if (story) await page.getByRole("button", { name: story }).click();
   await page.getByRole("button", { name: title }).click();
   await expect(page.locator(".session")).toBeVisible();
   await play(page, { knows: () => false }, (s) => s.kind === "episode");
 }
 
 test("a triangle's name changes as its corner is pulled", async ({ page }) => {
-  await openShapesLesson(page, "Y4", "Triangles by their angles");
+  await openMathsLesson(page, "Y4", "Triangles by their angles");
   const says = page.locator(".pg-says");
   await expect(says).toHaveText("Acute-angled");
   await button(page, "Check ✓").click();
@@ -590,7 +591,7 @@ test("a triangle's name changes as its corner is pulled", async ({ page }) => {
 });
 
 test("an angle is opened with the arrow keys, and undone", async ({ page }) => {
-  await openShapesLesson(page, "Y5", "Meet reflex angles");
+  await openMathsLesson(page, "Y5", "Meet reflex angles");
   const says = page.locator(".pg-says");
   await expect(says).toHaveText("Acute, 45°");
   await page.getByRole("button", { name: "corner A, column 6, row 1" }).focus();
@@ -602,4 +603,88 @@ test("an angle is opened with the arrow keys, and undone", async ({ page }) => {
   for (let i = 0; i < 2; i++) await page.keyboard.press("ArrowLeft");
   await expect(says).toHaveText("Obtuse, about 117°");
   await expect(bubble(page)).toContainText("Obtuse: between 90 and 180 degrees."); // no need to check it
+});
+
+test("a bag is dipped into until the unlikely ball comes out", async ({ page }) => {
+  await openMathsLesson(page, "Y3", "Certain, likely, unlikely, impossible", /^Charts and tables/, "The weather watchers");
+  const line = page.locator(".ld-line");
+  await expect(line).toHaveAttribute("aria-label", "blue is an even chance");
+  await button(page, "take out a red").click();
+  await expect(line).toHaveAttribute("aria-label", "blue is likely");
+  await button(page, "Dip 10 times").click();
+  const came = async (c: string) => Number((await page.locator(`.ld-got[aria-label^="${c} "]`).getAttribute("aria-label"))!.replace(/\D/g, ""));
+  expect((await came("red")) + (await came("blue"))).toBe(10);
+  await button(page, "take out a red").click();
+  await expect(bubble(page)).toContainText("That's certain!");
+  await button(page, "Next ▶").click();
+  await button(page, "take out a blue").click();
+  await button(page, "take out a blue").click();
+  await expect(bubble(page)).toContainText("That's impossible!");
+  await button(page, "Next ▶").click();
+  await expect(button(page, "take out a red")).toHaveCount(0); // this bag can't be changed
+  const beat = await page.evaluate(() => (window as PipWindow).__beat!.yourTurn!);
+  await make(page, beat.widget as never, beat.answer as never);
+  await expect(bubble(page)).toContainText("There it is!");
+  await expect(page.locator(".ld-came")).toHaveText("Blue!");
+  await expectFits(page, "the bag");
+});
+
+test("a sticker is slid by finger, turned and flipped", async ({ page }) => {
+  await openMathsLesson(page, "Y2", "Slide, turn or flip?", /^Position/, "The robot mouse");
+  const shape = page.locator(".st-shape");
+  const [from, board] = [(await shape.boundingBox())!, (await page.locator(".st-board").boundingBox())!];
+  const square = (board.width / 86) * 10; // 8 squares and the edges
+  const [x, y] = [from.x + from.width / 2, from.y + from.height / 2];
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 5.2 * square, y - 1.9 * square, { steps: 5 }); // it snaps to the squares
+  await page.mouse.up();
+  await expect(page.locator(".st-said")).toHaveText("5 right, 2 up");
+  await expect(bubble(page)).toContainText("That's a slide!");
+  await button(page, "Next ▶").click();
+  for (let i = 0; i < 4; i++) await button(page, "slide right").click();
+  await button(page, "turn anticlockwise").click();
+  await button(page, "Check ✓").click();
+  await expect(bubble(page)).toContainText("It isn't pointing the right way yet");
+  await button(page, "Undo").click();
+  await button(page, "turn clockwise").click();
+  await expect(bubble(page)).toContainText("That's a turn!");
+  await expectFits(page, "the grid");
+});
+
+test("a scale is loaded by finger and by tapping, until it is level", async ({ page }) => {
+  await openMathsLesson(page, "Y1", "Heavier or lighter?", /^Measuring/, "The three bears move house");
+  const scale = page.locator(".bs-scale");
+  const drag = async (name: string, side: "left" | "right") => {
+    const [thing, box] = [(await button(page, name).boundingBox())!, (await scale.boundingBox())!];
+    await page.mouse.move(thing.x + thing.width / 2, thing.y + thing.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width * (side === "left" ? 0.2 : 0.8), box.y + box.height / 2, { steps: 5 });
+    await page.mouse.up();
+  };
+  await drag("hammer", "right");
+  await expect(scale).toHaveAttribute("data-down", "right");
+  await button(page, "take hammer off the right side").click();
+  await expect(scale).not.toHaveAttribute("data-down");
+  await drag("hammer", "left");
+  await button(page, "fallen leaf").click();
+  await button(page, "put it on the right side").click();
+  await expect(bubble(page)).toContainText("The hammer went down.");
+  await page.mouse.move(5, 5);
+  await expect(page.locator(".bs-drag")).toHaveCount(0);
+  await expectFits(page, "the scale");
+});
+
+test("an equation is solved by keeping the scale level", async ({ page }) => {
+  await openMathsLesson(page, "Y6", "Keep the balance level", /^Algebra/, "Don't wake the ogre");
+  const says = page.locator(".bs-says");
+  await expect(says).toHaveText("n + 5 = 12");
+  for (let i = 1; i < 5; i++) await button(page, "more").click();
+  await button(page, "Left").click();
+  await expect(says).toHaveText("n < 12");
+  await expect(page.locator(".bs-scale")).toHaveAttribute("data-down", "right");
+  await button(page, "Undo").click();
+  await button(page, "Both sides").click();
+  await expect(says).toHaveText("n = 7");
+  await expect(bubble(page)).toContainText("it stayed level");
 });

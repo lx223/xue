@@ -134,6 +134,7 @@ jobs:
   # The same tests on a Mac and on Windows. Safari's engine is closest to the real thing on a Mac, above all for sound.
   # The Mac is an Intel one because GitHub often has no free Apple silicon runner (macos-latest), and gives up after
   # 15 minutes. These run on pull requests only, so a shortage can't hold up the deploy.
+  # The Mac is slow, so two of them take half the tests each.
   e2e-desktop:
     name: E2E (${{ matrix.name }})
     if: github.event_name == 'pull_request'
@@ -143,8 +144,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: safari on Mac, os: macos-26-intel, project: safari, browser: webkit }
-          - { name: chrome on Windows, os: windows-latest, project: chrome, browser: chromium }
+          - { name: "safari on Mac, 1 of 2", os: macos-26-intel, project: safari, browser: webkit, shard: 1/2, part: 1 }
+          - { name: "safari on Mac, 2 of 2", os: macos-26-intel, project: safari, browser: webkit, shard: 2/2, part: 2 }
+          - { name: chrome on Windows, os: windows-latest, project: chrome, browser: chromium, shard: 1/1, part: 1 }
     defaults:
       run:
         shell: bash
@@ -156,11 +158,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install ${{ matrix.browser }}
-      - run: npm run test:e2e -- --project=${{ matrix.project }}
+      - run: npm run test:e2e -- --project=${{ matrix.project }} --shard=${{ matrix.shard }}
       - if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: playwright-report-${{ matrix.project }}-${{ runner.os }}
+          name: playwright-report-${{ matrix.project }}-${{ runner.os }}-${{ matrix.part }}
           path: playwright-report
 
   dependencies:

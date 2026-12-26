@@ -17,170 +17,127 @@
     "title": "Lucky dip",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "pictures",
-            "sets": [
-              {
-                "pic": "star",
-                "count": 9
-              },
-              {
-                "pic": "heart",
-                "count": 1
-              }
-            ],
-            "label": "9 stars and 1 heart"
-          },
-          "caption": "9 stars, 1 heart"
-        },
-        "seconds": 7,
-        "say": "At {setting}, my {items} filled a bag: 9 stars, 1 heart."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "pick without looking",
-          "sub": "no peeking"
-        },
-        "seconds": 7,
-        "say": "Shut your eyes and pick one. You can't see, so you don't know which you'll get."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "pictures",
-            "sets": [
-              {
-                "pic": "star",
-                "count": 9
-              },
-              {
-                "pic": "heart",
-                "count": 1
-              }
-            ],
-            "label": "9 stars and 1 heart"
-          }
-        },
-        "seconds": 6,
-        "say": "I could get a star or a heart. So they are just as likely! What do you think, {name}?",
+        "say": "Look, 4 red balls and 1 blue. Shut your eyes and dip in 10 times. Watch what comes up!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "pictures",
-              "sets": [
-                {
-                  "pic": "star",
-                  "count": 9
-                },
-                {
-                  "pic": "heart",
-                  "count": 1
-                }
-              ],
-              "label": "9 stars and 1 heart"
+            "type": "lucky-dip",
+            "colours": [
+              "red",
+              "blue"
+            ],
+            "start": {
+              "in": {
+                "red": 4,
+                "blue": 1
+              }
             },
-            "options": [
+            "fixed": true,
+            "tries": [
+              1,
+              10
+            ],
+            "goals": [
               {
-                "label": "yes, just as likely",
-                "value": "same",
-                "say": "yes, just as likely"
-              },
-              {
-                "label": "no, a star is more likely",
-                "value": "star",
-                "say": "no, a star is more likely"
+                "tried": 10
               }
             ]
           },
-          "answer": "star",
-          "diagnose": [
-            {
-              "response": "same",
-              "key": "equally_likely"
+          "answer": {
+            "in": {
+              "red": 4,
+              "blue": 1
+            },
+            "got": {
+              "red": 8,
+              "blue": 2
             }
-          ],
+          },
           "react": {
-            "correct": "Yes! There are lots more stars, so a star is more likely.",
-            "equally_likely": "That's what I said! But there are 9 stars and only 1 heart. A star is more likely.",
-            "other": "There are 9 stars and 1 heart. A star is more likely."
+            "correct": "There are more reds. So red is more likely!",
+            "other": "Press Dip again. Have 10 goes!"
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "pictures",
-            "sets": [
-              {
-                "pic": "ball",
-                "count": 2
-              },
-              {
-                "pic": "block",
-                "count": 7
-              }
-            ],
-            "label": "2 balls and 7 blocks"
-          }
-        },
-        "seconds": 7,
-        "say": "Your turn. 2 balls and 7 blocks in a bag. Which are you less likely to pick?",
+        "say": "Now you fill the bag. Make blue more likely!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "pictures",
-              "sets": [
-                {
-                  "pic": "ball",
-                  "count": 2
-                },
-                {
-                  "pic": "block",
-                  "count": 7
-                }
-              ]
+            "type": "lucky-dip",
+            "colours": [
+              "red",
+              "blue"
+            ],
+            "start": {
+              "in": {
+                "red": 4,
+                "blue": 1
+              }
             },
-            "options": [
+            "tries": [
+              1,
+              10
+            ],
+            "goals": [
               {
-                "label": "ball",
-                "value": "ball",
-                "visual": {
-                  "kind": "pictures",
-                  "pic": "ball",
-                  "count": 1
-                },
-                "say": "ball"
-              },
-              {
-                "label": "block",
-                "value": "block",
-                "visual": {
-                  "kind": "pictures",
-                  "pic": "block",
-                  "count": 1
-                },
-                "say": "block"
+                "more": [
+                  "blue",
+                  "red"
+                ]
               }
             ]
           },
-          "answer": "ball",
-          "diagnose": [
-            {
-              "response": "block",
-              "key": "more_less_swapped"
+          "answer": {
+            "in": {
+              "red": 4,
+              "blue": 5
             }
-          ],
+          },
           "react": {
-            "correct": "Yes! There are only 2 balls, so a ball is less likely.",
-            "more_less_swapped": "A block is more likely: there are lots. Less likely is the ball.",
-            "other": "There are fewer balls, so a ball is less likely."
+            "correct": "More blue balls, so blue is more likely.",
+            "other": "There are too many reds. Put in more blue."
+          }
+        }
+      },
+      {
+        "say": "I said red and blue are always just as likely. Oops, not in this bag! Make them just as likely.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "lucky-dip",
+            "colours": [
+              "red",
+              "blue"
+            ],
+            "start": {
+              "in": {
+                "red": 1,
+                "blue": 4
+              }
+            },
+            "tries": [
+              1,
+              10
+            ],
+            "goals": [
+              {
+                "same": [
+                  "red",
+                  "blue"
+                ]
+              }
+            ]
+          },
+          "answer": {
+            "in": {
+              "red": 4,
+              "blue": 4
+            }
+          },
+          "react": {
+            "correct": "The same number of each. Now they are just as likely!",
+            "other": "Count the reds. Count the blues. Make them match."
           }
         }
       }
@@ -534,6 +491,230 @@
             "more_less_swapped"
           ]
         }
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Make red more likely than blue.",
+            "widget": {
+              "type": "lucky-dip",
+              "colours": [
+                "red",
+                "blue"
+              ],
+              "start": {
+                "in": {
+                  "red": 1,
+                  "blue": 3
+                }
+              },
+              "goals": [
+                {
+                  "more": [
+                    "red",
+                    "blue"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "in": {
+                "red": 4,
+                "blue": 3
+              }
+            },
+            "answerText": "more red than blue",
+            "explain": "The one there is more of is more likely."
+          },
+          {
+            "band": 1,
+            "prompt": "Make blue more likely than red.",
+            "widget": {
+              "type": "lucky-dip",
+              "colours": [
+                "red",
+                "blue"
+              ],
+              "start": {
+                "in": {
+                  "red": 2,
+                  "blue": 2
+                }
+              },
+              "goals": [
+                {
+                  "more": [
+                    "blue",
+                    "red"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "in": {
+                "red": 2,
+                "blue": 3
+              }
+            },
+            "answerText": "more blue than red",
+            "explain": "The one there is more of is more likely."
+          },
+          {
+            "band": 2,
+            "prompt": "Make red less likely than blue.",
+            "widget": {
+              "type": "lucky-dip",
+              "colours": [
+                "red",
+                "blue"
+              ],
+              "start": {
+                "in": {
+                  "red": 4,
+                  "blue": 2
+                }
+              },
+              "goals": [
+                {
+                  "more": [
+                    "blue",
+                    "red"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "in": {
+                "red": 1,
+                "blue": 2
+              }
+            },
+            "answerText": "fewer red than blue",
+            "explain": "The one there is less of is less likely."
+          },
+          {
+            "band": 2,
+            "prompt": "Make red and blue just as likely.",
+            "widget": {
+              "type": "lucky-dip",
+              "colours": [
+                "red",
+                "blue"
+              ],
+              "start": {
+                "in": {
+                  "red": 2,
+                  "blue": 5
+                }
+              },
+              "goals": [
+                {
+                  "same": [
+                    "red",
+                    "blue"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "in": {
+                "red": 5,
+                "blue": 5
+              }
+            },
+            "answerText": "the same number of each",
+            "explain": "The same number means just as likely."
+          },
+          {
+            "band": 3,
+            "prompt": "Make green the most likely.",
+            "widget": {
+              "type": "lucky-dip",
+              "colours": [
+                "red",
+                "blue",
+                "green"
+              ],
+              "start": {
+                "in": {
+                  "red": 3,
+                  "blue": 2,
+                  "green": 1
+                }
+              },
+              "goals": [
+                {
+                  "more": [
+                    "green",
+                    "red"
+                  ]
+                },
+                {
+                  "more": [
+                    "green",
+                    "blue"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "in": {
+                "red": 3,
+                "blue": 2,
+                "green": 4
+              }
+            },
+            "answerText": "more green than red or blue",
+            "explain": "There must be more green than any other colour."
+          },
+          {
+            "band": 3,
+            "prompt": "Make yellow the least likely.",
+            "widget": {
+              "type": "lucky-dip",
+              "colours": [
+                "red",
+                "blue",
+                "yellow"
+              ],
+              "start": {
+                "in": {
+                  "red": 2,
+                  "blue": 3,
+                  "yellow": 3
+                }
+              },
+              "goals": [
+                {
+                  "more": [
+                    "red",
+                    "yellow"
+                  ]
+                },
+                {
+                  "more": [
+                    "blue",
+                    "yellow"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "in": {
+                "red": 2,
+                "blue": 3,
+                "yellow": 1
+              }
+            },
+            "answerText": "fewer yellow than red or blue",
+            "explain": "There must be less yellow than any other colour."
+          }
+        ]
       }
     }
   ],

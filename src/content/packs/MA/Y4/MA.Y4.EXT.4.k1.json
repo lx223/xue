@@ -18,106 +18,160 @@
     "title": "Look for the balance",
     "beats": [
       {
-        "scene": "Caption",
-        "props": {
-          "text": "5 + n = 12",
-          "sub": "equation"
-        },
-        "say": "The {items} are hidden in a box, so call the number n. This is an equation, because it has an equals sign.",
-        "seconds": 10
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "5 + n",
-          "sub": "expression"
-        },
-        "say": "This has no equals sign. It is an expression. It's like part of a sentence.",
-        "seconds": 7
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "9 = 4 + 5"
-        },
-        "say": "An equation says that two sides are worth the same. The equals sign can be anywhere.",
-        "seconds": 8
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "7 = n + 2"
-        },
-        "say": "The answer isn't at the end, so this isn't an equation! What is it really?",
-        "seconds": 7,
+        "say": "Nobody knows what's in this box, so we call it n. Put on ones, until it's level.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "text",
-              "text": "7 = n + 2"
-            },
-            "options": [
+            "type": "balance-scale",
+            "things": [
               {
-                "label": "equation",
-                "value": "equation"
+                "id": "n",
+                "weighs": 5,
+                "letter": "n"
               },
               {
-                "label": "expression",
-                "value": "expression"
+                "id": "one",
+                "weighs": 1,
+                "many": true
+              }
+            ],
+            "shelf": [
+              "one"
+            ],
+            "fixed": "left",
+            "sentence": true,
+            "start": {
+              "left": {
+                "n": 1
+              },
+              "right": {}
+            },
+            "goals": [
+              {
+                "level": true
               }
             ]
           },
-          "answer": "equation",
-          "diagnose": [
-            {
-              "response": "expression",
-              "key": "equals_must_be_last"
+          "answer": {
+            "left": {
+              "n": 1
+            },
+            "right": {
+              "one": 5
             }
-          ],
+          },
           "react": {
-            "correct": "Yes! It has an equals sign, so it is an equation.",
-            "equals_must_be_last": "That's what I said! But the equals sign can go anywhere. It's an equation.",
-            "other": "Look for the equals sign. It's there, so it is an equation."
+            "correct": "It says n = 5. It has an equals sign, so it's an equation!",
+            "other": "The box is still a different weight. Watch the sign."
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "3 × a − 1"
-        },
-        "say": "Your turn. Is this an equation or an expression?",
-        "seconds": 5,
+        "say": "I said 7 = n + 2 isn't an equation, because the answer isn't at the end. Build it, and see!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "text",
-              "text": "3 × a − 1"
-            },
-            "options": [
+            "type": "balance-scale",
+            "things": [
               {
-                "label": "equation",
-                "value": "equation"
+                "id": "7",
+                "weighs": 7
               },
               {
-                "label": "expression",
-                "value": "expression"
+                "id": "n",
+                "weighs": 5,
+                "letter": "n"
+              },
+              {
+                "id": "2",
+                "weighs": 2
+              }
+            ],
+            "shelf": [
+              "n",
+              "2",
+              "7"
+            ],
+            "sentence": true,
+            "start": {
+              "left": {},
+              "right": {}
+            },
+            "goals": [
+              {
+                "reads": [
+                  "n + 2 = 7"
+                ]
               }
             ]
           },
-          "answer": "expression",
-          "diagnose": [
-            {
-              "response": "equation",
-              "key": "letter_means_equation"
+          "answer": {
+            "left": {
+              "7": 1
+            },
+            "right": {
+              "n": 1,
+              "2": 1
             }
-          ],
+          },
           "react": {
-            "correct": "Yes! There is no equals sign.",
-            "letter_means_equation": "It has a letter, but no equals sign. So it's an expression.",
-            "other": "There's no equals sign, so it is an expression."
+            "correct": "It's level, so it's an equation. The equals sign can go anywhere!",
+            "other": "Put 7 on one side. Put n and 2 on the other."
+          }
+        }
+      },
+      {
+        "say": "n + 3 is only one side, so it's an expression. Make the other side, to turn it into an equation.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "balance-scale",
+            "things": [
+              {
+                "id": "n",
+                "weighs": 6,
+                "letter": "n"
+              },
+              {
+                "id": "3",
+                "weighs": 3
+              },
+              {
+                "id": "one",
+                "weighs": 1,
+                "many": true
+              }
+            ],
+            "shelf": [
+              "one"
+            ],
+            "fixed": "left",
+            "sentence": true,
+            "start": {
+              "left": {
+                "n": 1,
+                "3": 1
+              },
+              "right": {}
+            },
+            "goals": [
+              {
+                "level": true
+              }
+            ]
+          },
+          "answer": {
+            "left": {
+              "n": 1,
+              "3": 1
+            },
+            "right": {
+              "one": 9
+            }
+          },
+          "react": {
+            "correct": "n + 3 = 9 is an equation: two sides that are worth the same.",
+            "other": "Keep changing your side, until the sign says equals."
           }
         }
       }
@@ -366,6 +420,329 @@
             "id": "equals_must_be_last",
             "when": "response == (a + ' × ' + L + ' = ' + (a + b)) && (abs(num(a + ' × ' + L + ' = ' + (a + b)) - num(answer)) != 1) && response != answer",
             "example": "!(abs(num(a + ' × ' + L + ' = ' + (a + b)) - num(answer)) != 1) ? answer : (a + ' × ' + L + ' = ' + (a + b))"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "symbols",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Make an equation.",
+            "widget": {
+              "type": "balance-scale",
+              "things": [
+                {
+                  "id": "n",
+                  "weighs": 7,
+                  "letter": "n"
+                },
+                {
+                  "id": "one",
+                  "weighs": 1,
+                  "many": true
+                }
+              ],
+              "shelf": [
+                "one"
+              ],
+              "fixed": "left",
+              "sentence": true,
+              "start": {
+                "left": {
+                  "n": 1
+                },
+                "right": {}
+              },
+              "goals": [
+                {
+                  "level": true
+                }
+              ]
+            },
+            "answer": {
+              "left": {
+                "n": 1
+              },
+              "right": {
+                "one": 7
+              }
+            },
+            "answerText": "n = 7",
+            "explain": "An equation has an equals sign, so the sides must match."
+          },
+          {
+            "band": 1,
+            "prompt": "Build the equation n + 4 = 9.",
+            "widget": {
+              "type": "balance-scale",
+              "things": [
+                {
+                  "id": "n",
+                  "weighs": 5,
+                  "letter": "n"
+                },
+                {
+                  "id": "4",
+                  "weighs": 4
+                },
+                {
+                  "id": "9",
+                  "weighs": 9
+                }
+              ],
+              "shelf": [
+                "n",
+                "4",
+                "9"
+              ],
+              "sentence": true,
+              "start": {
+                "left": {},
+                "right": {}
+              },
+              "goals": [
+                {
+                  "reads": [
+                    "n + 4 = 9"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "left": {
+                "n": 1,
+                "4": 1
+              },
+              "right": {
+                "9": 1
+              }
+            },
+            "answerText": "n + 4 = 9",
+            "explain": "Put n and 4 together, and 9 on the other side."
+          },
+          {
+            "band": 2,
+            "prompt": "Build the equation 10 = n + 6.",
+            "widget": {
+              "type": "balance-scale",
+              "things": [
+                {
+                  "id": "10",
+                  "weighs": 10
+                },
+                {
+                  "id": "n",
+                  "weighs": 4,
+                  "letter": "n"
+                },
+                {
+                  "id": "6",
+                  "weighs": 6
+                }
+              ],
+              "shelf": [
+                "n",
+                "6",
+                "10"
+              ],
+              "sentence": true,
+              "start": {
+                "left": {},
+                "right": {}
+              },
+              "goals": [
+                {
+                  "reads": [
+                    "n + 6 = 10"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "left": {
+                "10": 1
+              },
+              "right": {
+                "n": 1,
+                "6": 1
+              }
+            },
+            "answerText": "10 = n + 6",
+            "explain": "Put 10 on one side, and n and 6 on the other."
+          },
+          {
+            "band": 2,
+            "prompt": "Turn the expression n + 2 into an equation.",
+            "widget": {
+              "type": "balance-scale",
+              "things": [
+                {
+                  "id": "n",
+                  "weighs": 9,
+                  "letter": "n"
+                },
+                {
+                  "id": "2",
+                  "weighs": 2
+                },
+                {
+                  "id": "one",
+                  "weighs": 1,
+                  "many": true
+                },
+                {
+                  "id": "ten",
+                  "weighs": 10,
+                  "many": true
+                }
+              ],
+              "shelf": [
+                "one",
+                "ten"
+              ],
+              "fixed": "left",
+              "sentence": true,
+              "start": {
+                "left": {
+                  "n": 1,
+                  "2": 1
+                },
+                "right": {}
+              },
+              "goals": [
+                {
+                  "level": true
+                }
+              ]
+            },
+            "answer": {
+              "left": {
+                "n": 1,
+                "2": 1
+              },
+              "right": {
+                "ten": 1,
+                "one": 1
+              }
+            },
+            "answerText": "n + 2 = 11",
+            "explain": "Make the other side worth the same."
+          },
+          {
+            "band": 3,
+            "prompt": "Build the equation 12 = n + 5. One number is not needed.",
+            "widget": {
+              "type": "balance-scale",
+              "things": [
+                {
+                  "id": "12",
+                  "weighs": 12
+                },
+                {
+                  "id": "n",
+                  "weighs": 7,
+                  "letter": "n"
+                },
+                {
+                  "id": "5",
+                  "weighs": 5
+                },
+                {
+                  "id": "7",
+                  "weighs": 7
+                }
+              ],
+              "shelf": [
+                "n",
+                "5",
+                "7",
+                "12"
+              ],
+              "sentence": true,
+              "start": {
+                "left": {},
+                "right": {}
+              },
+              "goals": [
+                {
+                  "reads": [
+                    "n + 5 = 12"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "left": {
+                "12": 1
+              },
+              "right": {
+                "n": 1,
+                "5": 1
+              }
+            },
+            "answerText": "12 = n + 5",
+            "explain": "Put 12 on one side, and n and 5 on the other."
+          },
+          {
+            "band": 3,
+            "prompt": "Turn the expression n + 8 into an equation.",
+            "widget": {
+              "type": "balance-scale",
+              "things": [
+                {
+                  "id": "n",
+                  "weighs": 12,
+                  "letter": "n"
+                },
+                {
+                  "id": "8",
+                  "weighs": 8
+                },
+                {
+                  "id": "one",
+                  "weighs": 1,
+                  "many": true
+                },
+                {
+                  "id": "ten",
+                  "weighs": 10,
+                  "many": true
+                }
+              ],
+              "shelf": [
+                "one",
+                "ten"
+              ],
+              "fixed": "left",
+              "sentence": true,
+              "start": {
+                "left": {
+                  "n": 1,
+                  "8": 1
+                },
+                "right": {}
+              },
+              "goals": [
+                {
+                  "level": true
+                }
+              ]
+            },
+            "answer": {
+              "left": {
+                "n": 1,
+                "8": 1
+              },
+              "right": {
+                "ten": 2
+              }
+            },
+            "answerText": "n + 8 = 20",
+            "explain": "Make the other side worth the same."
           }
         ]
       }
