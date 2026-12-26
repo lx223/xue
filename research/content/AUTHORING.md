@@ -981,6 +981,37 @@ The answer is one right page, in the same form as `start`. Any page that meets e
 
 In a together step, a goal's `key` names the `react` line to use while it is the first goal missing. In templates, `docWith(page, 'words', {bold: true})` gives a page with a look added, and `docHas(response, {words: 'Cake sale'})` tests one goal in a misconception rule. What a child types stays on the device.
 
+### The spreadsheet, the database, and files and folders
+All three answer with the child's work as it ends up. Any work that meets every goal is right, and in a together step a goal's `key` names the `react` line to use while it is the first goal missing.
+
+`spreadsheet` really works things out. A child taps a cell, types with the keys on screen, and taps other cells to put them in a formula. `start` and the answer are `{"cells": [["Party", "Price"], ["pizza", "6"], ["total", "=B2+B3"]]}`: what is typed in each cell, row by row. Formulas have `+ - * / ( )`, cell names and `SUM(B2:B5)`. `edit` lists the cells the child can change.
+
+| Goal | Met when |
+|---|---|
+| `{"cell": "B4", "shows": 8}` or `{"cell": "B4", "atLeast": 8}` | the cell has that value, or more |
+| `{"cell": "B4", "formula": true}` | it is worked out by a formula (`false`: typed in) |
+| `{"cell": "B4", "shows": 12, "when": {"B2": "6"}}` | it would show that if B2 were changed. Use it to refuse a formula that is right by luck |
+| `{"kept": ["B2"]}` | these cells are as they were |
+
+`database` is one table: `fields` (the first one names the record) and `records`. `can` lists what the child may do: `sort`, `filter`, `add`, `point`. The answer is what was done: `{"sort": {"field": "Age", "down": true}, "filters": [{"field": "Pet", "op": "=", "value": "dog"}], "added": [["Rex", "dog", 3, "meat"]], "record": "Pickle", "field": "Age"}`, with only the parts that matter.
+
+| Goal | Met when |
+|---|---|
+| `{"shows": ["Rex", "Pickle"]}` | these records and no others are on show, in any order |
+| `{"top": ["Rex"]}`, `{"sorted": "Age"}` | these come first, in this order; it is sorted by that field |
+| `{"filters": 0}` | this many filters are on |
+| `{"added": {"Name": "Rex", "Age": 3}}` | a record was added with these values. Capitals don't matter |
+| `{"record": "Pickle"}`, `{"field": "Age"}` | the child tapped that row, or the name of that column |
+
+`file-desk` is a window of files. Tap one to see the picture in it, then give it a new name (from `names`) or put it in one of the `folders`. With `stamps` there is also a page to make a picture on, which is lost if it is closed without saving; `"saving": false` takes the Save button away, so that a child can find that out. `start` is `{"files": [{"id": "rocket", "name": "work 3", "picture": ["rocket"], "folder"?: "Photos"}], "open"?: "rocket", "page"?: []}`. A child never sees an `id`, and the picture they save has the id `mine`.
+
+| Goal | Met when |
+|---|---|
+| `{"open": "rocket"}`, `{"opened": ["rocket", "bee"]}` | that file is open now; each of these has been opened |
+| `{"named": {"rocket": "rocket picture"}}` | it has that name |
+| `{"filed": {"rocket": "Photos"}}` | it is in that folder |
+| `{"saved": true}`, `{"closed": true}`, `{"lost": true}` | their picture is saved; nothing is open; a picture was closed without saving |
+
 ### Solids to turn, fold and fill
 Four activities and one visual let children handle solids. All of them can be dragged round, turned with the arrow keys, or turned with the buttons.
 

@@ -6,6 +6,9 @@ import { expect, type Page, type Request, test as base } from "@playwright/test"
 import type { Circuit } from "../src/core/circuit/circuit";
 import type { CodeBlock } from "../src/core/code/program";
 import type { Answer, WidgetSpec } from "../src/core/content/types";
+import type { DataWork } from "../src/core/database/database";
+import { type DeskWork, MINE } from "../src/core/files/files";
+import { nameOf, type SheetWork } from "../src/core/sheet/sheet";
 import { SCOOPS } from "../src/core/solids/cubes";
 import { foldsInto } from "../src/core/solids/nets";
 import { type Phase, PHASES } from "../src/core/space/phases";
@@ -293,6 +296,15 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
     case "light-lab":
       if (answer !== widget.start) await playWithLight(page, widget, answer as LightWork);
       return check.click();
+    case "spreadsheet":
+      if (answer !== widget.start) await fillSheet(page, widget, answer as SheetWork);
+      return check.click();
+    case "database":
+      if (answer !== widget.start) await askDatabase(page, widget, answer as DataWork);
+      return check.click();
+    case "file-desk":
+      if (answer !== widget.start) await workFiles(page, widget, answer as DeskWork);
+      return check.click();
     default:
       throw new Error(`e2e/pip.ts can't answer a "${widget.type}" widget yet: add it to enterAnswer`);
   }
@@ -409,11 +421,97 @@ export async function playWithLight(page: Page, widget: Extract<WidgetSpec, { ty
   }
 }
 
+const SHEET_KEYS: Record<string, string> = { "=": "equals", "+": "plus", "-": "minus", "*": "times", "/": "divided by", "SUM(": "SUM" };
+
+/** Type what the answer has in each cell that must change. Cells in a formula are tapped, as a child would. Leaves the step unmarked. */
+export async function fillSheet(page: Page, widget: Extract<WidgetSpec, { type: "spreadsheet" }>, { cells }: SheetWork) {
+  const cell = (name: string) => page.locator(".sh-grid").getByRole("button", { name: new RegExp(`^${name}:`) }).click();
+  const key = (name: string) => page.locator(".sh-keys").getByRole("button", { name, exact: true }).click();
+  for (const [i, row] of cells.entries())
+    for (const [j, raw] of row.entries()) {
+      if (raw === widget.start.cells[i][j]) continue;
+      await cell(nameOf(i, j));
+      for (const t of raw.match(/SUM\(|[A-Z]\d+|[^:)]/g)!) await (/^[A-Z]\d/.test(t) ? cell(t) : key(SHEET_KEYS[t] ?? t));
+      await key("put it in the cell");
+    }
+}
+
+/** Point, add records, filter and sort as the answer did. Leaves the step unmarked. */
+export async function askDatabase(page: Page, widget: Extract<WidgetSpec, { type: "database" }>, { record, field, added = [], filters = [], sort }: DataWork) {
+  const db = page.locator(".db");
+  const press = (name: string, group = db) => group.getByRole("button", { name, exact: true }).click();
+  if (record) await press(`the record for ${record}`);
+  if (field) await press(`the field ${field}`);
+  for (const r of added) {
+    await press("Add a record");
+    for (const [i, v] of r.entries()) await db.locator("form input").nth(i).fill(String(v));
+    await press("Save the record");
+  }
+  const same = (f: (typeof filters)[number]) => (g: typeof f) => f.field === g.field && f.op === g.op && f.value === g.value;
+  const on = widget.start?.filters ?? [];
+  for (const f of on) if (!filters.some(same(f))) await db.getByRole("button", { name: new RegExp(`^take off the filter ${f.field} .*${f.value}$`) }).click();
+  for (const f of filters) {
+    if (on.some(same(f))) continue;
+    await press("Add a filter");
+    await press(f.field, db.getByRole("group", { name: "field" }));
+    if (typeof f.value === "number") await db.getByRole("group", { name: "compare" }).getByRole("button", { name: { "=": "is", "<": /less/, ">": /more/ }[f.op] }).click();
+    await press(String(f.value), db.getByRole("group", { name: "value" }));
+  }
+  if (sort) for (let n = sort.down ? 2 : 1; n > 0; n--) await press(`sort by ${sort.field}`);
+}
+
+/** Do at the desk what the answer says was done: make and save a picture, rename files, file them away, open one. Leaves the step unmarked. */
+export async function workFiles(page: Page, widget: Extract<WidgetSpec, { type: "file-desk" }>, answer: DeskWork) {
+  const desk = page.locator(".fd");
+  const press = (name: string) => desk.getByRole("button", { name, exact: true }).click();
+  const { start } = widget;
+  let open = start.open;
+  const close = async () => {
+    if (open) await press("Close ✕");
+    open = undefined;
+  };
+  const show = async (id: string, folder?: string) => {
+    if (open === id) return;
+    await close();
+    const back = desk.getByRole("button", { name: "◀ My files" });
+    if (await back.isVisible()) await back.click();
+    if (folder) await press(`the folder ${folder}`);
+    await desk.locator(`[data-file="${id}"]`).click();
+    open = id;
+  };
+  if (start.page) {
+    const mine = answer.files.find((f) => f.id === MINE);
+    for (const icon of (mine?.picture ?? [widget.stamps![0]]).slice(start.page.length)) await press(icon.replaceAll("-", " "));
+    if (mine) {
+      await press("💾 Save");
+      await press(mine.name);
+    }
+    if (!answer.page || answer.open) await press("Close ✕");
+  }
+  for (const f of answer.files) {
+    const was = start.files.find((x) => x.id === f.id);
+    if (!was) continue;
+    if (f.name !== was.name) {
+      await show(f.id, was.folder);
+      await press("Change its name");
+      await press(f.name);
+    }
+    if (f.folder !== was.folder) {
+      await show(f.id, was.folder);
+      await press("Put it in a folder");
+      await press(f.folder!);
+      open = undefined; // it has gone into the folder
+    }
+  }
+  if (answer.open) await show(answer.open, answer.files.find((f) => f.id === answer.open)?.folder);
+}
+
 /** A wrong answer of the right shape. */
 export function wrongAnswer(a: Answer, widget: WidgetSpec): Answer {
   if (widget.type === "single-choice" || widget.type === "audio-choice") return widget.options!.find((o) => o.value !== a)!.value;
   if (widget.type === "word-build" || widget.type === "sentence-build") return [...(a as string[])].reverse();
-  if (widget.type === "text-editor" || widget.type === "circuit-build") return widget.start;
+  if (["text-editor", "circuit-build", "spreadsheet", "file-desk"].includes(widget.type)) return (widget as Extract<WidgetSpec, { type: "text-editor" }>).start; // handed in as it was
+  if (widget.type === "database") return (widget.start ??= {});
   if (widget.type === "magnet-lab") return widget.start ?? { tried: [] };
   if (widget.type === "light-lab") return (widget.start ??= startOf(widget)); // handed in as it was
   if (widget.type === "true-false") return a === "true" ? "false" : "true";
@@ -463,6 +561,9 @@ async function watchEpisode(page: Page) {
     if (together && widget.type === "circuit-build") await buildCircuit(page, widget, answer as Circuit);
     if (together && widget.type === "magnet-lab") await workMagnet(page, widget, answer as MagnetWork);
     if (together && widget.type === "light-lab") await playWithLight(page, widget, answer as LightWork);
+    if (together && widget.type === "spreadsheet") await fillSheet(page, widget, answer as SheetWork);
+    if (together && widget.type === "database") await askDatabase(page, widget, answer as DataWork);
+    if (together && widget.type === "file-desk") await workFiles(page, widget, answer as DeskWork);
     if (!(await page.locator(".together[data-done]").isVisible())) await enterAnswer(page, widget, answer);
     await expect(page.locator(".episode .bubble")).toBeVisible();
     await page.getByRole("button", { name: "Next" }).click();
