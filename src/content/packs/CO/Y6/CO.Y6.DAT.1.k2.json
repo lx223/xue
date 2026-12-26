@@ -15,89 +15,258 @@
     "title": "Ask what if with a spreadsheet",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "birthday-cake"
-          }
-        },
-        "seconds": 6,
-        "say": "We're selling cakes at the fair. Will we make a profit?"
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "header": [
-              "",
-              "A",
-              "B"
+        "say": "Let's plan a cake stall! In B5, work out the profit: cakes sold, times the price, minus the cost.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "spreadsheet",
+            "start": {
+              "cells": [
+                [
+                  "Cake stall",
+                  "Number"
+                ],
+                [
+                  "cakes sold",
+                  "40"
+                ],
+                [
+                  "price in £",
+                  "2"
+                ],
+                [
+                  "cost in £",
+                  "50"
+                ],
+                [
+                  "profit in £",
+                  ""
+                ]
+              ]
+            },
+            "edit": [
+              "B5"
             ],
-            "rows": [
+            "goals": [
+              {
+                "cell": "B5",
+                "formula": true,
+                "key": "typed"
+              },
+              {
+                "cell": "B5",
+                "when": {
+                  "B2": "10",
+                  "B3": "7",
+                  "B4": "20"
+                },
+                "shows": 50
+              }
+            ]
+          },
+          "answer": {
+            "cells": [
               [
-                "1",
+                "Cake stall",
+                "Number"
+              ],
+              [
                 "cakes sold",
                 "40"
               ],
               [
-                "2",
                 "price in £",
                 "2"
               ],
               [
-                "3",
                 "cost in £",
                 "50"
               ],
               [
-                "4",
                 "profit in £",
-                "=B1*B2-B3"
+                "=B2*B3-B4"
               ]
             ]
+          },
+          "react": {
+            "correct": "£30! Now we have a model of our stall, and we can try things out.",
+            "other": "The formula should say =B2*B3-B4. In a spreadsheet, * means times.",
+            "typed": "You typed a number. Use a formula instead, so that it can change."
           }
-        },
-        "seconds": 5,
-        "say": "The spreadsheet works it out: sold × price − cost."
+        }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "header": [
-              "",
-              "A",
-              "B"
+        "say": "What if it rains, and we sell only 20 cakes? Change the model to find out.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "spreadsheet",
+            "start": {
+              "cells": [
+                [
+                  "Cake stall",
+                  "Number"
+                ],
+                [
+                  "cakes sold",
+                  "40"
+                ],
+                [
+                  "price in £",
+                  "2"
+                ],
+                [
+                  "cost in £",
+                  "50"
+                ],
+                [
+                  "profit in £",
+                  "=B2*B3-B4"
+                ]
+              ]
+            },
+            "edit": [
+              "B2",
+              "B3",
+              "B4",
+              "B5"
             ],
-            "rows": [
+            "goals": [
+              {
+                "cell": "B5",
+                "formula": true,
+                "key": "broke"
+              },
+              {
+                "cell": "B2",
+                "shows": 20
+              },
+              {
+                "kept": [
+                  "B3",
+                  "B4"
+                ],
+                "key": "one"
+              }
+            ]
+          },
+          "answer": {
+            "cells": [
               [
-                "1",
+                "Cake stall",
+                "Number"
+              ],
+              [
                 "cakes sold",
                 "20"
               ],
               [
-                "2",
                 "price in £",
                 "2"
               ],
               [
-                "3",
                 "cost in £",
                 "50"
               ],
               [
-                "4",
                 "profit in £",
-                "-10"
+                "=B2*B3-B4"
               ]
             ]
+          },
+          "react": {
+            "correct": "Minus 10! We'd lose £10. It's good to know that before the fair!",
+            "other": "Tap the number of cakes sold, and make it 20.",
+            "broke": "That wiped out the formula! Now it's only a number. Put the formula back: =B2*B3-B4.",
+            "one": "Change only the cakes sold. The price should be 2, and the cost 50."
           }
-        },
-        "seconds": 9,
-        "say": "40 × 2 = 80. Take away 50. Profit: £30. But what if it rains and we sell only 20?"
+        }
+      },
+      {
+        "say": "I want a profit of £100, so I'll just type 100 at the bottom. Easy! Can you find a real way?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "spreadsheet",
+            "start": {
+              "cells": [
+                [
+                  "Cake stall",
+                  "Number"
+                ],
+                [
+                  "cakes sold",
+                  "20"
+                ],
+                [
+                  "price in £",
+                  "2"
+                ],
+                [
+                  "cost in £",
+                  "50"
+                ],
+                [
+                  "profit in £",
+                  "=B2*B3-B4"
+                ]
+              ]
+            },
+            "edit": [
+              "B2",
+              "B3",
+              "B4",
+              "B5"
+            ],
+            "goals": [
+              {
+                "cell": "B5",
+                "formula": true,
+                "key": "broke"
+              },
+              {
+                "kept": [
+                  "B4"
+                ],
+                "key": "cost"
+              },
+              {
+                "cell": "B5",
+                "atLeast": 100
+              }
+            ]
+          },
+          "answer": {
+            "cells": [
+              [
+                "Cake stall",
+                "Number"
+              ],
+              [
+                "cakes sold",
+                "75"
+              ],
+              [
+                "price in £",
+                "2"
+              ],
+              [
+                "cost in £",
+                "50"
+              ],
+              [
+                "profit in £",
+                "=B2*B3-B4"
+              ]
+            ]
+          },
+          "react": {
+            "correct": "You asked: what if? You changed an input, and the formula showed what would happen.",
+            "other": "Try more cakes, or a higher price. Watch the profit!",
+            "broke": "That wiped out the formula! Now it's only a number. Put the formula back: =B2*B3-B4.",
+            "cost": "The cakes still cost us £50 to make. Change what we sell, or the price."
+          }
+        }
       },
       {
         "scene": "Show",
@@ -444,6 +613,468 @@
                 "id": "formula_is_text"
               }
             ]
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "table",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "What if we wash 20 cars? Change the model.",
+            "widget": {
+              "type": "spreadsheet",
+              "start": {
+                "cells": [
+                  [
+                    "Car wash",
+                    "Number"
+                  ],
+                  [
+                    "cars",
+                    "12"
+                  ],
+                  [
+                    "price in £",
+                    "3"
+                  ],
+                  [
+                    "soap in £",
+                    "10"
+                  ],
+                  [
+                    "profit in £",
+                    "=B2*B3-B4"
+                  ]
+                ]
+              },
+              "edit": [
+                "B2",
+                "B3",
+                "B4",
+                "B5"
+              ],
+              "goals": [
+                {
+                  "cell": "B5",
+                  "formula": true
+                },
+                {
+                  "kept": [
+                    "B3",
+                    "B4"
+                  ]
+                },
+                {
+                  "cell": "B2",
+                  "shows": 20
+                }
+              ]
+            },
+            "answer": {
+              "cells": [
+                [
+                  "Car wash",
+                  "Number"
+                ],
+                [
+                  "cars",
+                  "20"
+                ],
+                [
+                  "price in £",
+                  "3"
+                ],
+                [
+                  "soap in £",
+                  "10"
+                ],
+                [
+                  "profit in £",
+                  "=B2*B3-B4"
+                ]
+              ]
+            },
+            "answerText": "20 in cell B2",
+            "explain": "Change the input. The formula works out the new profit."
+          },
+          {
+            "band": 1,
+            "prompt": "What if we save for 10 weeks? Change the model.",
+            "widget": {
+              "type": "spreadsheet",
+              "start": {
+                "cells": [
+                  [
+                    "Saving up",
+                    "Number"
+                  ],
+                  [
+                    "pounds a week",
+                    "4"
+                  ],
+                  [
+                    "weeks",
+                    "5"
+                  ],
+                  [
+                    "saved in £",
+                    "=B2*B3"
+                  ]
+                ]
+              },
+              "edit": [
+                "B2",
+                "B3",
+                "B4"
+              ],
+              "goals": [
+                {
+                  "cell": "B4",
+                  "formula": true
+                },
+                {
+                  "kept": [
+                    "B2"
+                  ]
+                },
+                {
+                  "cell": "B3",
+                  "shows": 10
+                }
+              ]
+            },
+            "answer": {
+              "cells": [
+                [
+                  "Saving up",
+                  "Number"
+                ],
+                [
+                  "pounds a week",
+                  "4"
+                ],
+                [
+                  "weeks",
+                  "10"
+                ],
+                [
+                  "saved in £",
+                  "=B2*B3"
+                ]
+              ]
+            },
+            "answerText": "10 in cell B3",
+            "explain": "4 pounds a week for 10 weeks is £40."
+          },
+          {
+            "band": 2,
+            "prompt": "Change the price, and nothing else, to make a profit of at least £50.",
+            "widget": {
+              "type": "spreadsheet",
+              "start": {
+                "cells": [
+                  [
+                    "Car wash",
+                    "Number"
+                  ],
+                  [
+                    "cars",
+                    "12"
+                  ],
+                  [
+                    "price in £",
+                    "3"
+                  ],
+                  [
+                    "soap in £",
+                    "10"
+                  ],
+                  [
+                    "profit in £",
+                    "=B2*B3-B4"
+                  ]
+                ]
+              },
+              "edit": [
+                "B2",
+                "B3",
+                "B4",
+                "B5"
+              ],
+              "goals": [
+                {
+                  "cell": "B5",
+                  "formula": true
+                },
+                {
+                  "kept": [
+                    "B2",
+                    "B4"
+                  ]
+                },
+                {
+                  "cell": "B5",
+                  "atLeast": 50
+                }
+              ]
+            },
+            "answer": {
+              "cells": [
+                [
+                  "Car wash",
+                  "Number"
+                ],
+                [
+                  "cars",
+                  "12"
+                ],
+                [
+                  "price in £",
+                  "5"
+                ],
+                [
+                  "soap in £",
+                  "10"
+                ],
+                [
+                  "profit in £",
+                  "=B2*B3-B4"
+                ]
+              ]
+            },
+            "answerText": "a price of £5 or more",
+            "explain": "12 × 5 = 60, and 60 − 10 = 50."
+          },
+          {
+            "band": 2,
+            "prompt": "How many weeks does it take to save £36? Change the model to find out.",
+            "widget": {
+              "type": "spreadsheet",
+              "start": {
+                "cells": [
+                  [
+                    "Saving up",
+                    "Number"
+                  ],
+                  [
+                    "pounds a week",
+                    "4"
+                  ],
+                  [
+                    "weeks",
+                    "5"
+                  ],
+                  [
+                    "saved in £",
+                    "=B2*B3"
+                  ]
+                ]
+              },
+              "edit": [
+                "B2",
+                "B3",
+                "B4"
+              ],
+              "goals": [
+                {
+                  "cell": "B4",
+                  "formula": true
+                },
+                {
+                  "kept": [
+                    "B2"
+                  ]
+                },
+                {
+                  "cell": "B4",
+                  "shows": 36
+                }
+              ]
+            },
+            "answer": {
+              "cells": [
+                [
+                  "Saving up",
+                  "Number"
+                ],
+                [
+                  "pounds a week",
+                  "4"
+                ],
+                [
+                  "weeks",
+                  "9"
+                ],
+                [
+                  "saved in £",
+                  "=B2*B3"
+                ]
+              ]
+            },
+            "answerText": "9 weeks",
+            "explain": "4 × 9 = 36."
+          },
+          {
+            "band": 3,
+            "prompt": "The trip must cost exactly £260. Change the ticket price, and nothing else.",
+            "widget": {
+              "type": "spreadsheet",
+              "start": {
+                "cells": [
+                  [
+                    "Zoo trip",
+                    "Number"
+                  ],
+                  [
+                    "children",
+                    "30"
+                  ],
+                  [
+                    "ticket in £",
+                    "8"
+                  ],
+                  [
+                    "coach in £",
+                    "110"
+                  ],
+                  [
+                    "total in £",
+                    "=B2*B3+B4"
+                  ]
+                ]
+              },
+              "edit": [
+                "B2",
+                "B3",
+                "B4",
+                "B5"
+              ],
+              "goals": [
+                {
+                  "cell": "B5",
+                  "formula": true
+                },
+                {
+                  "kept": [
+                    "B2",
+                    "B4"
+                  ]
+                },
+                {
+                  "cell": "B5",
+                  "shows": 260
+                }
+              ]
+            },
+            "answer": {
+              "cells": [
+                [
+                  "Zoo trip",
+                  "Number"
+                ],
+                [
+                  "children",
+                  "30"
+                ],
+                [
+                  "ticket in £",
+                  "5"
+                ],
+                [
+                  "coach in £",
+                  "110"
+                ],
+                [
+                  "total in £",
+                  "=B2*B3+B4"
+                ]
+              ]
+            },
+            "answerText": "a ticket price of £5",
+            "explain": "30 × 5 = 150, and 150 + 110 = 260."
+          },
+          {
+            "band": 3,
+            "prompt": "The car wash charges £3. How many cars give a profit of exactly £50?",
+            "widget": {
+              "type": "spreadsheet",
+              "start": {
+                "cells": [
+                  [
+                    "Car wash",
+                    "Number"
+                  ],
+                  [
+                    "cars",
+                    "12"
+                  ],
+                  [
+                    "price in £",
+                    "3"
+                  ],
+                  [
+                    "soap in £",
+                    "10"
+                  ],
+                  [
+                    "profit in £",
+                    "=B2*B3-B4"
+                  ]
+                ]
+              },
+              "edit": [
+                "B2",
+                "B3",
+                "B4",
+                "B5"
+              ],
+              "goals": [
+                {
+                  "cell": "B5",
+                  "formula": true
+                },
+                {
+                  "kept": [
+                    "B3",
+                    "B4"
+                  ]
+                },
+                {
+                  "cell": "B5",
+                  "shows": 50
+                }
+              ]
+            },
+            "answer": {
+              "cells": [
+                [
+                  "Car wash",
+                  "Number"
+                ],
+                [
+                  "cars",
+                  "20"
+                ],
+                [
+                  "price in £",
+                  "3"
+                ],
+                [
+                  "soap in £",
+                  "10"
+                ],
+                [
+                  "profit in £",
+                  "=B2*B3-B4"
+                ]
+              ]
+            },
+            "answerText": "20 cars",
+            "explain": "20 × 3 = 60, and 60 − 10 = 50."
           }
         ]
       }

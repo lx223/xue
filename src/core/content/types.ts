@@ -6,8 +6,12 @@ import type { ColourName, PictureName } from "./picture-names";
 import type { CodeBlock, ProgramCheck, World } from "../code/program";
 import type { Circuit, CircuitGoal, TrayPiece } from "../circuit/circuit";
 import type { DocGoal, DocRow } from "../doc/doc";
+import type { DataGoal, DataWork, Table } from "../database/database";
+import type { DataTool } from "../database/schema";
+import type { DeskGoal, DeskWork } from "../files/files";
 import type { LightGoal, LightLab, LightWork } from "../light/light";
 import type { MagnetGoal, MagnetWork, Other } from "../magnets/magnets";
+import type { Cells, SheetGoal, SheetWork } from "../sheet/sheet";
 import type { Thing } from "../things";
 import type { DocTool } from "../doc/schema";
 import type { Box, Plan, Scoop } from "../solids/cubes";
@@ -509,6 +513,33 @@ export type MoreWidgetSpec =
     }
   /** Try out light, in one of three labs: a dark `box`, a `shadow` on a sheet, or a `beam` round mirrors. Right when it meets every goal. */
   | ({ type: "light-lab"; show?: Visual; goals: LightGoal[] } & LightLab)
+  /** A small spreadsheet that really works things out. Right when it meets every goal. */
+  | {
+      type: "spreadsheet";
+      show?: Visual;
+      /** What is in each cell at the start, row by row. A formula starts with "=". */
+      start: SheetWork;
+      goals: SheetGoal[];
+      /** The cells the child can change. The others can only be looked at. */
+      edit: string[];
+    }
+  /** Files and folders: open them, rename them, file them away, and save a picture. Right when it meets every goal. */
+  | {
+      type: "file-desk";
+      show?: Visual;
+      start: DeskWork;
+      goals: DeskGoal[];
+      /** The folders on the desk. */
+      folders?: string[];
+      /** Names to choose from, for renaming a file or saving a picture. */
+      names?: string[];
+      /** Pictures to put on the page that is open. */
+      stamps?: IconName[];
+      /** False: there is no Save button. */
+      saving?: boolean;
+    }
+  /** A small database to sort, filter, add to or point at. Right when it meets every goal. */
+  | ({ type: "database"; show?: Visual; goals: DataGoal[]; can: DataTool[]; start?: DataWork } & Table)
   | ({
       type: "touch-count";
       show?: Visual;
@@ -583,7 +614,7 @@ export interface Dims {
 }
 
 /** What a child submits (and what a perfect child would submit, for `Item.answer`). */
-export type Answer = number | string | TensOnes | Point | Time | Fraction | Dims | (string | number)[] | [string, string][] | Point[] | MixedNumber | StdForm | Surd | CodeBlock[] | DocRow[] | Circuit | MagnetWork | LightWork;
+export type Answer = number | string | TensOnes | Point | Time | Fraction | Dims | (string | number)[] | [string, string][] | Point[] | MixedNumber | StdForm | Surd | CodeBlock[] | DocRow[] | Circuit | MagnetWork | LightWork | SheetWork | DataWork | DeskWork;
 
 /** How to compare a response with the expected answer. Inferred from the answer's shape when absent. */
 export type AnswerCheck =
@@ -632,6 +663,9 @@ export type AnswerCheck =
   | { kind: "circuit"; goals: CircuitGoal[]; start: Circuit }
   | { kind: "magnets"; goals: MagnetGoal[] }
   | { kind: "light"; goals: LightGoal[] }
+  | { kind: "files"; goals: DeskGoal[] }
+  | { kind: "sheet"; goals: SheetGoal[]; start: Cells }
+  | { kind: "data"; goals: DataGoal[]; table: Table }
   /** Any response that makes `when` true is right ("give an example of…", counterexamples). `when` sees `response` and `answer`. */
   | { kind: "rule"; when: string }
   /** Several solutions: "x = 3 or x = −2", "x = ±√5", "none". Expected: a list of numbers or the same text. */

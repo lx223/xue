@@ -10,8 +10,11 @@ import { coinsTotal, fewestCoins } from "./money";
 import { evaluate, type Value } from "../items/expr";
 import { isProgram, programProblem } from "../code/program";
 import { isCircuit, unmetGoal as unmetCircuitGoal } from "../circuit/circuit";
+import { isDataWork, unmetGoal as unmetDataGoal } from "../database/database";
+import { isDeskWork, unmetGoal as unmetDeskGoal } from "../files/files";
 import { isLightWork, unmetGoal as unmetLightGoal } from "../light/light";
 import { isMagnetWork, unmetGoal as unmetMagnetGoal } from "../magnets/magnets";
+import { isSheetWork, unmetGoal as unmetSheetGoal } from "../sheet/sheet";
 import { isDoc, readDoc, unmetGoal } from "../doc/doc";
 import { clean, sf as roundSf } from "../items/maths";
 
@@ -120,6 +123,9 @@ function equalUnder(check: AnswerCheck, expected: unknown, response: unknown): b
     case "circuit":
     case "magnets":
     case "light":
+    case "files":
+    case "sheet":
+    case "data":
       return !missingGoal(check, response);
     case "rule":
       try {
@@ -239,9 +245,12 @@ function equalUnder(check: AnswerCheck, expected: unknown, response: unknown): b
 }
 
 /** For work marked by what it must have (a page, a circuit, a test): the first goal it doesn't meet. */
-export function missingGoal(check: Extract<AnswerCheck, { kind: "document" | "circuit" | "magnets" | "light" }>, response: unknown): { key?: string } | undefined {
+export function missingGoal(check: Extract<AnswerCheck, { kind: "document" | "circuit" | "magnets" | "light" | "files" | "sheet" | "data" }>, response: unknown): { key?: string } | undefined {
   if (check.kind === "circuit") return isCircuit(response) ? unmetCircuitGoal(response, check.goals, check.start) : {};
   if (check.kind === "magnets") return isMagnetWork(response) ? unmetMagnetGoal(response, check.goals) : {};
+  if (check.kind === "files") return isDeskWork(response) ? unmetDeskGoal(response, check.goals) : {};
+  if (check.kind === "sheet") return isSheetWork(response) ? unmetSheetGoal(response, check.goals, check.start) : {};
+  if (check.kind === "data") return isDataWork(response) ? unmetDataGoal(check.table, response, check.goals) : {};
   if (check.kind === "light") return isLightWork(response) ? unmetLightGoal(response, check.goals) : {};
   return isDoc(response) ? unmetGoal(readDoc(response), check.goals, readDoc(check.start ?? [])) : {};
 }

@@ -1,4 +1,5 @@
-// Lessons where the child does the thing: a poster made with Pip in the text editor, and circuits built and tested.
+// Lessons where the child does the thing: a poster made with Pip in the text editor, circuits built and tested, a
+// spreadsheet that works things out, and files that are lost, saved, named and tidied.
 import type { Page } from "@playwright/test";
 import type { Circuit } from "../src/core/circuit/circuit";
 import type { WidgetSpec } from "../src/core/content/types";
@@ -276,4 +277,99 @@ test("mirrors and cards send a beam of light to its target", async ({ page }) =>
   await expect(page.getByText("The light reaches the gem!")).toBeVisible();
   await expect(bubble(page)).toContainText("At each mirror it reflected.");
   await expectFits(page, "the mirrors");
+});
+
+async function openComputingLesson(page: Page, year: string, topic: RegExp, title: string) {
+  await openAs(page, { ...SAM, year }, []);
+  await openLesson(page, topic, title);
+}
+/** From home to the lesson's first step. */
+async function openLesson(page: Page, topic: RegExp, title: string) {
+  await page.getByRole("button", { name: "Choose what to learn" }).click();
+  await page.getByRole("button", { name: /^Computing/ }).click();
+  await page.getByRole("button", { name: topic }).click({ timeout: 30_000 });
+  await page.getByRole("button", { name: title }).click();
+  await expect(page.locator(".session")).toBeVisible();
+  await play(page, { knows: () => false }, (s) => s.kind === "episode");
+}
+
+test("a picture is lost, then one is saved, closed and found again", async ({ page }) => {
+  await openComputingLesson(page, "Y1", /^Making things on a computer/, "Save your work and find it again");
+  await button(page, "cat").click();
+  await expect(page.getByRole("img", { name: "a picture with cat" })).toBeVisible();
+  await expect(button(page, "💾 Save")).toHaveCount(0);
+  await expectFits(page, "the page");
+  await button(page, "Close ✕").click();
+  await expect(bubble(page)).toContainText("It's gone!");
+  await button(page, "Next ▶").click();
+
+  await button(page, "sun").click();
+  await button(page, "Close ✕").click(); // not saved, again
+  await expect(page.getByText("There's nothing here.")).toBeVisible();
+  await button(page, "New page").click();
+  await button(page, "rainbow").click();
+  await button(page, "💾 Save").click();
+  await button(page, "my picture").click();
+  await expect(button(page, "Saved ✓")).toBeVisible();
+  await button(page, "Close ✕").click();
+  await expect(bubble(page)).toContainText("Save keeps your work.");
+  await button(page, "Next ▶").click();
+  await button(page, "open my picture").click();
+  await expect(page.getByRole("img", { name: "a picture with rainbow" })).toBeVisible();
+  await expect(bubble(page)).toContainText("just as you left it");
+});
+
+test("files are opened, named and tidied into folders, in the lesson and in the questions after it", async ({ page }) => {
+  await openComputingLesson(page, "Y2", /^Making things on a computer/, "Name files and use folders");
+  await button(page, "open work").click();
+  await expect(page.getByRole("img", { name: "a picture with honeybee" })).toBeVisible();
+  await expectFits(page, "an open file");
+  await button(page, "Check ✓").click();
+  await expect(bubble(page)).toContainText("No rocket? Close it, and try another.");
+  await button(page, "Close ✕").click();
+  await button(page, "open work 3").click();
+  await expect(bubble(page)).toContainText("There it is!");
+  await page.reload(); // and from the start, all the way
+  await openLesson(page, /^Making things on a computer/, "Name files and use folders");
+  let asked = 0;
+  await play(page, { sees: (s) => void (s.kind === "item" && s.item.widget.type === "file-desk" && asked++) });
+  expect(asked).toBeGreaterThan(0);
+});
+
+test("a formula works itself out again when a price goes up", async ({ page }) => {
+  await openComputingLesson(page, "Y6", /^Information/, "Cells and formulas in a spreadsheet");
+  const cell = (name: string) => page.locator(".sh-grid").getByRole("button", { name: new RegExp(`^${name}:`) });
+  const key = (name: string) => page.locator(".sh-keys").getByRole("button", { name, exact: true }).click();
+  await expectFits(page, "the spreadsheet");
+  await cell("B3").click();
+  await key("6");
+  await key("put it in the cell");
+  await expect(bubble(page)).toContainText("its name is B3!");
+  await button(page, "Next ▶").click();
+  await cell("B4").click();
+  await key("8"); // typed in, not worked out
+  await key("put it in the cell");
+  await button(page, "Check ✓").click();
+  await expect(bubble(page)).toContainText("just a number you typed!");
+  await cell("B4").click();
+  await key("equals");
+  await cell("B2").click();
+  await key("plus");
+  await cell("B3").click();
+  await key("put it in the cell");
+  await expect(cell("B4")).toHaveAccessibleName("B4: 8");
+  await button(page, "Next ▶").click();
+  await cell("B3").click();
+  await key("9");
+  await key("put it in the cell");
+  await expect(cell("B4")).toHaveAccessibleName("B4: 11");
+  await expect(bubble(page)).toContainText("changed all by itself!");
+});
+
+test("a pet is added to a database, and the questions after it use it too", async ({ page }) => {
+  await openComputingLesson(page, "Y5", /^Information/, "Records and fields in a database");
+  await expectFits(page, "the database");
+  let asked = 0;
+  await play(page, { sees: (s) => void (s.kind === "item" && s.item.widget.type === "database" && asked++) });
+  expect(asked).toBeGreaterThan(0);
 });

@@ -14,10 +14,16 @@ import { flip, isCircuit, slotFor, unmetGoal as unmetCircuitGoal } from "../circ
 import { CIRCUIT_GOALS_SCHEMA, CIRCUIT_SCHEMA, TRAY_SCHEMA } from "../circuit/schema";
 import { isDoc, readDoc, unmetGoal } from "../doc/doc";
 import { DOC_SCHEMA, DOC_TOOLS, GOALS_SCHEMA, type DocTool } from "../doc/schema";
+import { isDataWork, isNumberField, unmetGoal as unmetDataGoal, valuesOf } from "../database/database";
+import { DATA_GOALS_SCHEMA, DATA_TOOLS, DATA_WORK_SCHEMA, TABLE_SCHEMA as DATA_TABLE_SCHEMA } from "../database/schema";
+import { isDeskWork, MINE, unmetGoal as unmetDeskGoal } from "../files/files";
+import { DESK_GOALS_SCHEMA, DESK_WORK_SCHEMA, FILE_NAMES, STAMPS } from "../files/schema";
 import { boardProblems, isLightWork, sameBoard, startOf, unmetGoal as unmetLightGoal } from "../light/light";
 import { LAB_SCHEMA, LIGHT_GOALS_SCHEMA, LIGHT_WORK_SCHEMA } from "../light/schema";
 import { isMagnetWork, pushTogether, turned, unmetGoal as unmetMagnetGoal } from "../magnets/magnets";
 import { MAGNET_GOALS_SCHEMA, MAGNET_WORK_SCHEMA, OTHER_SCHEMA, TABLE_SCHEMA } from "../magnets/schema";
+import { CELL_NAME, SHEET_GOALS_SCHEMA, SHEET_WORK_SCHEMA } from "../sheet/schema";
+import { isSheetWork, nameOf as cellName, OOPS, rawAt, unmetGoal as unmetSheetGoal, valueAt } from "../sheet/sheet";
 import { isMagnetic } from "../things";
 import { check, s, type Schema } from "../schema";
 import { splitText } from "./text";
@@ -790,6 +796,67 @@ export const MORE_WIDGET_SPECS: Record<T, SpecDef> = {
         if (!a.beam || !sameBoard(spec.beam, a.beam, spec.turn)) out.push(`the answer's board must be the spec's, with only mirrors${spec.turn ? " and the torch" : ""} turned`);
         if ((a.holes ?? []).length !== (spec.holes ?? []).length) out.push(`the answer must give a hole for each card`);
       }
+      return out;
+    },
+  }),
+
+  "file-desk": def("file-desk", {
+    schema: s.obj({ type: s.lit("file-desk"), show, start: DESK_WORK_SCHEMA, goals: DESK_GOALS_SCHEMA, folders: s.opt(FILE_NAMES), names: s.opt(FILE_NAMES), stamps: s.opt(STAMPS), saving: s.opt(s.bool()) }),
+    check: (spec) => ({ kind: "files", goals: spec.goals }),
+    answerProblems: ({ start, goals, folders = [], names = [], stamps, saving }, a) => {
+      const bad = check(DESK_WORK_SCHEMA, a, "answer");
+      if (bad.length || !isDeskWork(a)) return bad;
+      const missing = unmetDeskGoal(a, goals);
+      const out = missing ? [`the answer doesn't meet the goal ${JSON.stringify(missing)}`] : [];
+      if (!unmetDeskGoal(start, goals)) out.push(`the start already meets every goal`);
+      const ids = new Set([...start.files.map((f) => f.id), ...(stamps && saving !== false ? [MINE] : [])]);
+      if (new Set(start.files.map((f) => f.id)).size !== start.files.length) out.push(`two files have the same id`);
+      for (const id of goals.flatMap((g) => [...(g.open ? [g.open] : []), ...(g.opened ?? []), ...Object.keys({ ...g.named, ...g.filed })])) if (!ids.has(id)) out.push(`there is no file "${id}"`);
+      for (const f of a.files) {
+        const was = start.files.find((x) => x.id === f.id);
+        if (!ids.has(f.id)) out.push(`there is no file "${f.id}"`);
+        if (f.name !== was?.name && !names.includes(f.name)) out.push(`the child can't choose the name "${f.name}"`);
+        if (f.folder && !folders.includes(f.folder)) out.push(`there is no folder "${f.folder}"`);
+      }
+      if (start.page && !stamps) out.push(`a page needs stamps to put on it`);
+      return out;
+    },
+  }),
+
+  spreadsheet: def("spreadsheet", {
+    schema: s.obj({ type: s.lit("spreadsheet"), show, start: SHEET_WORK_SCHEMA, goals: SHEET_GOALS_SCHEMA, edit: s.arr(CELL_NAME, 1) }),
+    check: (spec) => ({ kind: "sheet", goals: spec.goals, start: spec.start.cells }),
+    answerProblems: ({ start, goals, edit }, a) => {
+      const bad = check(SHEET_WORK_SCHEMA, a, "answer");
+      if (bad.length || !isSheetWork(a)) return bad;
+      const missing = unmetSheetGoal(a, goals, start.cells);
+      const out = missing ? [`the answer doesn't meet the goal ${JSON.stringify(missing)}`] : [];
+      if (!unmetSheetGoal(start, goals, start.cells)) out.push(`the start already meets every goal`);
+      if (start.cells.some((r) => r.length !== start.cells[0].length)) out.push(`every row must have as many cells as the first`);
+      for (const c of [...edit, ...goals.flatMap((g) => [...(g.cell ? [g.cell] : []), ...Object.keys(g.when ?? {})])]) if (rawAt(start.cells, c) === undefined) out.push(`there is no cell ${c}`);
+      start.cells.forEach((r, i) => r.forEach((raw, j) => raw !== a.cells[i]?.[j] && !edit.includes(cellName(i, j)) && out.push(`the answer changes ${cellName(i, j)}, which the child can't`)));
+      a.cells.forEach((r, i) => r.forEach((_, j) => valueAt(a.cells, cellName(i, j)) === OOPS && out.push(`the formula in ${cellName(i, j)} doesn't work`)));
+      return out;
+    },
+  }),
+
+  database: def("database", {
+    schema: s.obj({ type: s.lit("database"), show, goals: DATA_GOALS_SCHEMA, can: s.arr(s.str(DATA_TOOLS), 1), start: s.opt(DATA_WORK_SCHEMA), ...DATA_TABLE_SCHEMA }),
+    check: ({ goals, fields, records }) => ({ kind: "data", goals, table: { fields, records } }),
+    answerProblems: (spec, a) => {
+      const bad = check(DATA_WORK_SCHEMA, a, "answer");
+      if (bad.length || !isDataWork(a)) return bad;
+      const { goals, fields, records, can, start = {} } = spec;
+      const missing = unmetDataGoal(spec, a, goals);
+      const out = missing ? [`the answer doesn't meet the goal ${JSON.stringify(missing)}`] : [];
+      if (!unmetDataGoal(spec, start, goals)) out.push(`the start already meets every goal`);
+      if ([...records, ...(a.added ?? [])].some((r) => r.length !== fields.length)) out.push(`every record needs a value for each of the ${fields.length} fields`);
+      fields.forEach((f, i) => records.some((r) => (typeof r[i] === "number") !== isNumberField(spec, f)) && out.push(`"${f}" mixes numbers and words`));
+      if (new Set(records.map((r) => r[0])).size !== records.length) out.push(`the first field must be different in every record`);
+      for (const f of a.filters ?? []) if (!fields.includes(f.field) || !valuesOf(spec, f.field).includes(f.value)) out.push(`the child can't choose the filter ${f.field} ${f.op} ${f.value}`);
+      const needs = { sort: a.sort, filter: a.filters?.length, add: a.added?.length, point: a.record ?? a.field };
+      for (const t of DATA_TOOLS) if (needs[t] && !can.includes(t) && !(t === "sort" && start.sort)) out.push(`the answer needs "${t}" in can`);
+      if (can.includes("point") && can.includes("sort")) out.push(`a tap on a field either sorts or points: give one of the two`);
       return out;
     },
   }),
