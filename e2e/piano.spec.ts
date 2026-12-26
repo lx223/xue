@@ -99,7 +99,7 @@ test("with their own keyboard plugged in, there are no keys on the screen", asyn
   await expect(page.locator(".bubble")).toContainText("You read 10 of 11 notes first time!");
 });
 
-type MicWindow = Window & { asked: number; answer: "yes" | "no"; play?: (m: Midi) => void };
+type MicWindow = Window & { asked: number; answer: "yes" | "no"; play?: (m: Midi) => void; struck?: boolean };
 
 /**
  * Stands in for the browser's question about the microphone, answered with `answer`. The microphone hears a quiet room, and
@@ -212,11 +212,21 @@ test("Pip hears a quiet piano through the microphone, and shows which key it was
   await page.getByRole("button", { name: "stop" }).click();
 
   await page.getByRole("button", { name: /^Hello, Middle C/ }).click();
+  // The first note comes the very moment Pip says it is listening, sooner than any click from here could.
+  await page.evaluate(() => {
+    const w = window as unknown as MicWindow;
+    new MutationObserver((_, watch) => {
+      if (!document.querySelector(".pn-said")?.textContent?.includes("I'm listening")) return;
+      watch.disconnect();
+      w.play!(60);
+      w.struck = true;
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  });
   await page.getByRole("button", { name: /Play with help/ }).click();
-  await expect(page.getByText("I'm listening. Play your piano!")).toBeVisible();
+  await page.waitForFunction(() => (window as unknown as MicWindow).struck);
   const good = page.locator('.pn-note[data-state="good"]');
   for (let i = 1; i <= 3; i++) {
-    await play(60);
+    if (i > 1) await play(60);
     await expect(good).toHaveCount(i);
     await page.waitForTimeout(900); // the string rings for a while, and only a new strike counts
   }

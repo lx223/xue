@@ -78,11 +78,18 @@ export interface Hearing {
 }
 export const SILENCE: Hearing = { level: 0, talking: false, noteAt: 0, microphone: "" };
 
+/**
+ * Pip has to hear the room before the piano. A note already sounding when it starts to listen is taken for the noise of the
+ * room, and missed. This many stretches of sound are enough, and a microphone that gives none is waited for only so long.
+ */
+const ROOM_STRETCHES = 5;
+const ROOM_MS = 1000;
+
 /** No microphone in a real room gives perfect silence. This long means the computer is holding the sound back. */
 const DEAD_MS = 5000;
 
 /**
- * Turns the microphone on, and calls `onNote` for each note it hears. `onNote` says whether it took the note. Deaf while Pip is talking, whose voice has a pitch too.
+ * Turns the microphone on, and is ready once it has heard the room. Calls `onNote` for each note it hears. `onNote` says whether it took the note. Deaf while Pip is talking, whose voice has a pitch too.
  * `onLost`: it was unplugged, someone took the permission back, or no sound comes from it at all.
  */
 export async function listen(onNote: (p: Played) => boolean, onLost: (why: "busy" | "system") => void, hearing: { current: Hearing }): Promise<Ear> {
@@ -103,6 +110,9 @@ export async function listen(onNote: (p: Played) => boolean, onLost: (why: "busy
   let noteAt = performance.now();
   let alive = noteAt;
   let soundAt = -Infinity;
+  let room = 0;
+  let heardRoom = () => {};
+  const ready = new Promise<void>((done) => (heardRoom = done));
   let checking = false;
   let talking = false;
   let taken = -Infinity; // when the last note that `onNote` took was struck
@@ -128,14 +138,18 @@ export async function listen(onNote: (p: Played) => boolean, onLost: (why: "busy
       void ctx.resume().catch(() => undefined);
     }
     analyser.getFloatTimeDomainData(sound);
-    if (sound.some((x) => x !== 0)) alive = now;
-    else if (now - alive > DEAD_MS) return onLost("system");
+    if (sound.some((x) => x !== 0)) {
+      alive = now;
+      room++;
+    } else if (now - alive > DEAD_MS) return onLost("system");
     const midi = ear.hear(sound, ctx.sampleRate);
     if (ear.level > 0) soundAt = now;
     if (talking) noteAt = now;
     if (midi !== undefined) heard({ midi, ago: PIANO_EAR_DELAY_S, sure: !best.ready, ringing: true });
     hearing.current = { level: ear.level, talking, noteAt, microphone };
+    if (room >= ROOM_STRETCHES) heardRoom();
   }, EVERY_MS);
+  await Promise.race([ready, new Promise((r) => setTimeout(r, ROOM_MS))]);
   return {
     stop() {
       clearInterval(timer);
