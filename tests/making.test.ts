@@ -6,6 +6,8 @@ import { cutSide, lighten, type PhotoWork, type Scene, spoilerGone, subjectWhole
 import { allOf, cutOut, setMusic, soundIs, type SoundWork, split, trim } from "../src/core/making/sound";
 import { rubOut, type, typed } from "../src/core/making/typing";
 import { mark, type Pen, putInside, sentenceIs, takeApostrophe, wordsOf, wordText } from "../src/core/making/punctuation";
+import { makeRng } from "../src/core/util/rng";
+import { change, chanceIs, chanceProblems, likely, sum, tryIt } from "../src/core/making/chance";
 import { angleOf, area, describe as says, isShape, meeting, type Peg, pegIs, pegProblems, perimeter, shapeFacts } from "../src/core/making/pegboard";
 import { swapIs, swapProblems, swapText } from "../src/core/making/swapping";
 import { addRow, follow, giveCredit, linksFrom, reachable, removeRow, siteIs, type SiteWork } from "../src/core/making/website";
@@ -238,6 +240,43 @@ describe("a pegboard", () => {
     expect(says({ at: square }, { figure: "shape", says: ["name", "symmetry"] })).toEqual(["Square", "4 lines of symmetry"]);
     expect(says({ at: [[3, 5], [3, 2], [6, 2]] }, { figure: "angle", says: ["angle", "degrees"] })).toEqual(["Reflex, 270°"]);
     expect(pegProblems({ figure: "shape", start: { at: square }, goals: [{ pairs: 1 }], fixed: [0] }, { at: [[0, 1], [4, 1], [4, 4], [1, 4]] })).toEqual(["the answer moves corner 0, which is fixed"]);
+  });
+});
+
+describe("a lucky dip", () => {
+  const bag = { in: { red: 3, blue: 1 } };
+  it("says how likely a colour is", () => {
+    expect((["red", "blue", "green"] as const).map((c) => likely(bag, c))).toEqual(["likely", "unlikely", "impossible"]);
+    expect(likely({ in: { red: 2, blue: 1, green: 1 } }, "red")).toBe("an even chance");
+    expect(likely({ in: { red: 2 } }, "red")).toBe("certain");
+    expect(likely({ in: {} }, "red")).toBeUndefined();
+  });
+  it("marks what is in the bag, and never what luck brought", () => {
+    expect(chanceIs(bag, { of: "red", chance: [3, 4] })).toBe(true);
+    expect(chanceIs({ in: { red: 6, blue: 2 } }, { of: "red", chance: [3, 4], total: 8 })).toBe(true);
+    expect(chanceIs(bag, { of: "red", chance: [1, 3] })).toBe(false);
+    expect(chanceIs({ in: {} }, { of: "red", chance: [0, 1] })).toBe(false);
+    expect(chanceIs(bag, { more: ["red", "blue"] })).toBe(true);
+    expect(chanceIs(bag, { more: ["blue", "red"] })).toBe(false);
+    expect(chanceIs({ in: { red: 2, blue: 2 } }, { same: ["red", "blue"] })).toBe(true);
+    expect(chanceIs({ in: {} }, { same: ["red", "blue"] })).toBe(false);
+    expect(chanceIs(bag, { tried: 10 })).toBe(false);
+    expect(chanceIs({ ...bag, got: { red: 10 } }, { tried: 10 })).toBe(true);
+    expect(chanceIs({ ...bag, got: { red: 10 } }, { seen: "blue" })).toBe(false);
+  });
+  it("is fair, and starts counting again when the bag is changed", () => {
+    const { work } = tryIt(bag, 10_000, makeRng(1));
+    expect(sum(work.got)).toBe(10_000);
+    expect(work.got!.red! / 10_000).toBeCloseTo(0.75, 1);
+    expect(change(work, "blue", 1)).toEqual({ in: { red: 3, blue: 2 } });
+    expect(change(work, "green", -1)).toBe(work);
+    expect(change({ in: { red: 10 } }, "blue", 1)).toEqual({ in: { red: 10 } });
+  });
+  it("finds mistakes in a lesson", () => {
+    const spec = { colours: ["red", "blue"] as ["red", "blue"], start: bag, goals: [{ seen: "blue" as const }] };
+    expect(chanceProblems({ ...spec, tries: [1] }, { ...bag, got: { blue: 1 } })).toEqual([]);
+    expect(chanceProblems(spec, { ...bag, got: { blue: 1 } })).toHaveLength(1);
+    expect(chanceProblems({ ...spec, tries: [1], fixed: true }, { in: { red: 1 }, got: { blue: 1 } })).toHaveLength(3);
   });
 });
 

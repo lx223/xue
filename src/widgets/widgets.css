@@ -768,3 +768,41 @@ form.db-form .btn { grid-column: 1 / -1; justify-self: center; }
 .pg-corner[data-held] .pg-reach, .pg-corner:focus-visible .pg-reach { fill: rgb(29 78 216 / 25%); }
 .pg-says { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 6px; min-height: 40px; margin: 0; }
 .pg-says span { padding: 5px 12px; border-radius: 999px; background: #1e3a8a; color: #fff; font-size: 18px; font-weight: 800; }
+
+/* A lucky dip: a bag or a spinner, a row for each colour, and how often it came up. */
+.ld { gap: 8px; --red: #dc2626; --blue: #1d4ed8; --yellow: #fcd34d; --green: #15803d; }
+.ld [data-colour="red"] { --paint: var(--red); --ink: #fff; }
+.ld [data-colour="blue"] { --paint: var(--blue); --ink: #fff; }
+.ld [data-colour="yellow"] { --paint: var(--yellow); --ink: #1c1917; }
+.ld [data-colour="green"] { --paint: var(--green); --ink: #fff; }
+.ld-pot { position: relative; display: grid; justify-items: center; width: 100%; }
+.ld .w-check { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.ld .w-check .btn { padding: 10px 14px; font-size: 18px; white-space: nowrap; }
+.ld-bag { height: min(210px, 25dvh); aspect-ratio: 100 / 78; }
+.ld-bag path { fill: #d6b98c; stroke: #7c5a2b; stroke-width: 1.6; stroke-linejoin: round; }
+.ld-bag .ld-tie { fill: none; stroke-width: 3; }
+.ld-spinner { height: min(230px, 28dvh); aspect-ratio: 1; }
+.ld-rim { fill: #f5f5f4; stroke: #57534e; stroke-width: 1.5; }
+.ld-dot > circle, .ld-dot > path { fill: var(--paint); stroke: #fff; stroke-width: 1; }
+.ld-dot text { fill: var(--ink); font-size: 8px; font-weight: 800; text-anchor: middle; }
+.ld-arrow { transform-origin: 50px 50px; transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.3, 1); }
+.ld-arrow path, .ld-arrow circle { fill: #0f172a; stroke: #fff; stroke-width: 0.8; }
+.ld-ball { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--paint); color: var(--ink); font-size: 18px; font-weight: 800; }
+.ld-out { position: absolute; top: -6px; width: 50px; height: 50px; border: 3px solid #fff; font-size: 25px; animation: ld-out 0.45s ease-out; }
+@keyframes ld-out { from { transform: translateY(90px) scale(0.4); } 60% { transform: translateY(-16px) scale(1.1); } }
+.ld-came { position: absolute; top: 50%; left: calc(50% + min(130px, 17dvh)); max-width: 90px; margin: 0; font-size: 21px; font-weight: 800; }
+.ld-rows { display: grid; gap: 6px; width: min(460px, 100%); }
+.ld-row { display: flex; align-items: center; gap: 6px; }
+.ld-row > b { min-width: 24px; font-size: 22px; text-align: center; }
+.ld-row .btn { flex: none; width: 46px; height: 46px; padding: 0; font-size: 26px; line-height: 1; }
+.ld-got { display: flex; flex: 1; align-items: center; gap: 6px; height: 30px; margin-left: 6px; }
+.ld-got i { flex: none; height: 100%; border-radius: 0 8px 8px 0; background: var(--paint); transition: width 0.4s; }
+.ld-got em { flex: none; font-size: 18px; font-style: normal; font-weight: 800; }
+.ld-line { width: min(440px, 100%); padding: 0 14px; }
+.ld-line > div { position: relative; height: 34px; background: linear-gradient(#64748b, #64748b) center / 100% 6px no-repeat; }
+.ld-line .ld-ball { position: absolute; width: 32px; height: 32px; top: 1px; transform: translateX(-50%); transition: left 0.4s; }
+.ld-line p { display: flex; justify-content: space-between; margin: 2px -14px 0; font-size: 14px; font-weight: 700; color: #475569; }
+.ld-line span[data-on] { padding: 0 6px; border-radius: 999px; background: #1e3a8a; color: #fff; }
+.ld-says { margin: 0; }
+.ld-says span { padding: 5px 12px; border-radius: 999px; background: #1e3a8a; color: #fff; font-size: 18px; font-weight: 800; }
+@media (prefers-reduced-motion: reduce) { .ld-arrow, .ld-got i, .ld-line .ld-ball { transition: none; } .ld-out { animation: none; } }

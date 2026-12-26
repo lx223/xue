@@ -566,18 +566,19 @@ test("words are cut, and the count goes down", async ({ page }) => {
   await expect(writing.getByRole("button", { name: "put words back here" })).toBeVisible();
 });
 
-async function openShapesLesson(page: Page, year: string, title: string) {
+async function openMathsLesson(page: Page, year: string, title: string, topic = /^Shapes/, story?: string) {
   await openAs(page, { ...SAM, year }, []);
   await page.getByRole("button", { name: "Choose what to learn" }).click();
   await page.getByRole("button", { name: /^Maths/ }).click();
-  await page.getByRole("button", { name: /^Shapes/ }).click({ timeout: 30_000 });
+  await page.getByRole("button", { name: topic }).click({ timeout: 30_000 });
+  if (story) await page.getByRole("button", { name: story }).click();
   await page.getByRole("button", { name: title }).click();
   await expect(page.locator(".session")).toBeVisible();
   await play(page, { knows: () => false }, (s) => s.kind === "episode");
 }
 
 test("a triangle's name changes as its corner is pulled", async ({ page }) => {
-  await openShapesLesson(page, "Y4", "Triangles by their angles");
+  await openMathsLesson(page, "Y4", "Triangles by their angles");
   const says = page.locator(".pg-says");
   await expect(says).toHaveText("Acute-angled");
   await button(page, "Check ✓").click();
@@ -590,7 +591,7 @@ test("a triangle's name changes as its corner is pulled", async ({ page }) => {
 });
 
 test("an angle is opened with the arrow keys, and undone", async ({ page }) => {
-  await openShapesLesson(page, "Y5", "Meet reflex angles");
+  await openMathsLesson(page, "Y5", "Meet reflex angles");
   const says = page.locator(".pg-says");
   await expect(says).toHaveText("Acute, 45°");
   await page.getByRole("button", { name: "corner A, column 6, row 1" }).focus();
@@ -602,4 +603,28 @@ test("an angle is opened with the arrow keys, and undone", async ({ page }) => {
   for (let i = 0; i < 2; i++) await page.keyboard.press("ArrowLeft");
   await expect(says).toHaveText("Obtuse, about 117°");
   await expect(bubble(page)).toContainText("Obtuse: between 90 and 180 degrees."); // no need to check it
+});
+
+test("a bag is dipped into until the unlikely ball comes out", async ({ page }) => {
+  await openMathsLesson(page, "Y3", "Certain, likely, unlikely, impossible", /^Charts and tables/, "The weather watchers");
+  const line = page.locator(".ld-line");
+  await expect(line).toHaveAttribute("aria-label", "blue is an even chance");
+  await button(page, "take out a red").click();
+  await expect(line).toHaveAttribute("aria-label", "blue is likely");
+  await button(page, "Dip 10 times").click();
+  const came = async (c: string) => Number((await page.locator(`.ld-got[aria-label^="${c} "]`).getAttribute("aria-label"))!.replace(/\D/g, ""));
+  expect((await came("red")) + (await came("blue"))).toBe(10);
+  await button(page, "take out a red").click();
+  await expect(bubble(page)).toContainText("That's certain!");
+  await button(page, "Next ▶").click();
+  await button(page, "take out a blue").click();
+  await button(page, "take out a blue").click();
+  await expect(bubble(page)).toContainText("That's impossible!");
+  await button(page, "Next ▶").click();
+  await expect(button(page, "take out a red")).toHaveCount(0); // this bag can't be changed
+  const beat = await page.evaluate(() => (window as PipWindow).__beat!.yourTurn!);
+  await make(page, beat.widget as never, beat.answer as never);
+  await expect(bubble(page)).toContainText("There it is!");
+  await expect(page.locator(".ld-came")).toHaveText("Blue!");
+  await expectFits(page, "the bag");
 });

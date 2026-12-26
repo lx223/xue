@@ -18,193 +18,134 @@
     "title": "Let the results speak",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "rows": [
-              [
-                "red",
-                "12"
-              ],
-              [
-                "blue",
-                "5"
-              ],
-              [
-                "green",
-                "3"
-              ]
-            ],
-            "header": [
-              "Colour",
-              "Times"
-            ]
-          }
-        },
-        "say": "A spinner at {setting} has parts of different sizes. We can't measure them, so we spin it 20 times and write what happens.",
-        "seconds": 10
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "text",
-            "text": "12 out of 20 = 60%"
-          }
-        },
-        "say": "Red came up 12 times out of 20. So the chance of red looks like 12/20, or 60%.",
-        "seconds": 8
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "rows": [
-              [
-                "20",
-                "about 12"
-              ],
-              [
-                "100",
-                "about 60"
-              ],
-              [
-                "200",
-                "about 120"
-              ]
-            ],
-            "header": [
-              "Spins",
-              "Red"
-            ]
-          }
-        },
-        "say": "Now predict. 100 spins is 5 times as many, so we expect about 5 × 12 = 60 reds. It won't be exact.",
-        "seconds": 10
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "rows": [
-              [
-                "red",
-                "12"
-              ],
-              [
-                "blue",
-                "5"
-              ],
-              [
-                "green",
-                "3"
-              ]
-            ],
-            "header": [
-              "Colour",
-              "Times"
-            ]
-          }
-        },
-        "say": "We spin 100 more times. Blue came up 5 times, so I expect 5 blues again! What should I really expect?",
-        "seconds": 10,
+        "say": "6 parts out of 10 are red. Before you start, guess how many reds you'd get in 100 spins. Then spin!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "number-entry",
-            "show": {
-              "kind": "table",
-              "rows": [
-                [
-                  "red",
-                  "12"
-                ],
-                [
-                  "blue",
-                  "5"
-                ],
-                [
-                  "green",
-                  "3"
-                ]
-              ],
-              "header": [
-                "Colour",
-                "Times"
-              ]
+            "type": "lucky-dip",
+            "look": "spinner",
+            "colours": [
+              "red",
+              "blue"
+            ],
+            "start": {
+              "in": {
+                "red": 6,
+                "blue": 4
+              }
+            },
+            "fixed": true,
+            "tries": [
+              10,
+              100
+            ],
+            "goals": [
+              {
+                "tried": 100
+              }
+            ]
+          },
+          "answer": {
+            "in": {
+              "red": 6,
+              "blue": 4
+            },
+            "got": {
+              "red": 60,
+              "blue": 40
             }
           },
-          "answer": 25,
-          "diagnose": [
-            {
-              "response": 5,
-              "key": "result_not_scaled"
-            }
-          ],
           "react": {
-            "correct": "Yes! 100 is 5 times 20, so 5 × 5 = 25.",
-            "result_not_scaled": "That was for just 20 spins! 100 is 5 times as many, so 25.",
-            "other": "5 out of 20 is the same as 25 out of 100. So about 25."
+            "correct": "We'd expect about 60. It won't often be exact, but it's usually close.",
+            "other": "Keep spinning, until you've had 100 goes."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "rows": [
-              [
-                "on time",
-                "9"
-              ],
-              [
-                "late",
-                "3"
-              ]
-            ],
-            "header": [
-              "Bus",
-              "Days"
-            ]
-          }
-        },
-        "say": "Your turn. How many times would you expect the bus to be late in 40 days?",
-        "seconds": 8,
+        "say": "Another spinner landed on blue 5 times in 20. Make one where that's just what you'd expect.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "number-entry",
-            "show": {
-              "kind": "table",
-              "rows": [
-                [
-                  "on time",
-                  "9"
-                ],
-                [
-                  "late",
-                  "3"
+            "type": "lucky-dip",
+            "look": "spinner",
+            "colours": [
+              "red",
+              "blue"
+            ],
+            "start": {
+              "in": {
+                "red": 5,
+                "blue": 5
+              }
+            },
+            "tries": [
+              10,
+              100
+            ],
+            "fraction": "blue",
+            "goals": [
+              {
+                "of": "blue",
+                "chance": [
+                  1,
+                  4
                 ]
-              ],
-              "header": [
-                "Bus",
-                "Days"
-              ]
+              }
+            ]
+          },
+          "answer": {
+            "in": {
+              "red": 6,
+              "blue": 2
             }
           },
-          "answer": 10,
-          "diagnose": [
-            {
-              "response": 3,
-              "key": "result_not_scaled"
-            }
-          ],
           "react": {
-            "correct": "Yes! Late is 3 out of 12, a quarter. A quarter of 40 is 10.",
-            "result_not_scaled": "3 was for just 12 days. In 40 days, expect a quarter: 10.",
-            "other": "9 + 3 = 12 days. Late is 3/12 = 1/4. A quarter of 40 is 10."
+            "correct": "5 out of 20 is 1/4. So a quarter of the parts are blue!",
+            "other": "5 out of 20 is the same as 1 out of 4."
+          }
+        }
+      },
+      {
+        "say": "I had 8 reds in 10 spins, so I said I'd get 80 in 100! Spin 100 times, and see.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "lucky-dip",
+            "look": "spinner",
+            "colours": [
+              "red",
+              "blue"
+            ],
+            "start": {
+              "in": {
+                "red": 5,
+                "blue": 5
+              }
+            },
+            "fixed": true,
+            "tries": [
+              10,
+              100
+            ],
+            "goals": [
+              {
+                "tried": 100
+              }
+            ]
+          },
+          "answer": {
+            "in": {
+              "red": 5,
+              "blue": 5
+            },
+            "got": {
+              "red": 51,
+              "blue": 49
+            }
+          },
+          "react": {
+            "correct": "Half the parts are red, so expect about 50. A few spins can fool you!",
+            "other": "Keep spinning, until you've had 100 goes."
           }
         }
       }
@@ -461,6 +402,230 @@
             "id": "other_outcome",
             "when": "response == (n - r * n / t) && (2 * r != t) && (abs(num(n - r * n / t) - num(answer)) != 1) && response != answer",
             "example": "((n - r * n / t) == (r) && (abs(num(r) - num(answer)) != 1)) || !(2 * r != t) || !(abs(num(n - r * n / t) - num(answer)) != 1) ? answer : (n - r * n / t)"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "table",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Make a spinner that you'd expect to land on red 50 times in 100.",
+            "widget": {
+              "type": "lucky-dip",
+              "look": "spinner",
+              "colours": [
+                "red",
+                "blue"
+              ],
+              "start": {
+                "in": {
+                  "red": 2,
+                  "blue": 5
+                }
+              },
+              "goals": [
+                {
+                  "of": "red",
+                  "chance": [
+                    1,
+                    2
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "in": {
+                "red": 5,
+                "blue": 5
+              }
+            },
+            "answerText": "half red",
+            "explain": "50 out of 100 is 1/2."
+          },
+          {
+            "band": 1,
+            "prompt": "Fill a bag so that you'd expect 10 reds in 40 dips.",
+            "widget": {
+              "type": "lucky-dip",
+              "colours": [
+                "red",
+                "blue"
+              ],
+              "start": {
+                "in": {
+                  "red": 2,
+                  "blue": 2
+                }
+              },
+              "goals": [
+                {
+                  "of": "red",
+                  "chance": [
+                    1,
+                    4
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "in": {
+                "red": 1,
+                "blue": 3
+              }
+            },
+            "answerText": "1 red for every 3 blue",
+            "explain": "10 out of 40 is 1/4."
+          },
+          {
+            "band": 2,
+            "prompt": "Fill a bag so that you'd expect 30 blues in 50 dips.",
+            "widget": {
+              "type": "lucky-dip",
+              "colours": [
+                "red",
+                "blue"
+              ],
+              "start": {
+                "in": {
+                  "red": 2,
+                  "blue": 2
+                }
+              },
+              "goals": [
+                {
+                  "of": "blue",
+                  "chance": [
+                    3,
+                    5
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "in": {
+                "red": 2,
+                "blue": 3
+              }
+            },
+            "answerText": "3 blue for every 2 red",
+            "explain": "30 out of 50 is 3/5."
+          },
+          {
+            "band": 2,
+            "prompt": "Red came up 12 times in 60 dips. Fill the bag to match.",
+            "widget": {
+              "type": "lucky-dip",
+              "colours": [
+                "red",
+                "blue"
+              ],
+              "start": {
+                "in": {
+                  "red": 3,
+                  "blue": 4
+                }
+              },
+              "goals": [
+                {
+                  "of": "red",
+                  "chance": [
+                    1,
+                    5
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "in": {
+                "red": 1,
+                "blue": 4
+              }
+            },
+            "answerText": "1 red for every 4 blue",
+            "explain": "12 out of 60 is 1/5."
+          },
+          {
+            "band": 3,
+            "prompt": "Fill a bag so that you'd expect 60 greens in 90 dips.",
+            "widget": {
+              "type": "lucky-dip",
+              "colours": [
+                "red",
+                "green"
+              ],
+              "start": {
+                "in": {
+                  "red": 3,
+                  "green": 3
+                }
+              },
+              "goals": [
+                {
+                  "of": "green",
+                  "chance": [
+                    2,
+                    3
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "in": {
+                "red": 3,
+                "green": 6
+              }
+            },
+            "answerText": "2 green for every 1 red",
+            "explain": "60 out of 90 is 2/3."
+          },
+          {
+            "band": 3,
+            "prompt": "Make a spinner that you'd expect to give 100 reds and 50 blues in 200 spins.",
+            "widget": {
+              "type": "lucky-dip",
+              "look": "spinner",
+              "colours": [
+                "red",
+                "blue",
+                "yellow"
+              ],
+              "start": {
+                "in": {
+                  "red": 1,
+                  "blue": 1,
+                  "yellow": 2
+                }
+              },
+              "goals": [
+                {
+                  "of": "red",
+                  "chance": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "of": "blue",
+                  "chance": [
+                    1,
+                    4
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "in": {
+                "red": 2,
+                "blue": 1,
+                "yellow": 1
+              }
+            },
+            "answerText": "half red, a quarter blue, a quarter yellow",
+            "explain": "100 out of 200 is 1/2, and 50 out of 200 is 1/4."
           }
         ]
       }

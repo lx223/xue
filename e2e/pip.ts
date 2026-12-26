@@ -12,6 +12,7 @@ import { BIG, type FilmWork, TINY } from "../src/core/making/film";
 import { type Made, MAKERS, type MakerSpec } from "../src/core/making/making";
 import { type DrawWork, withGroup } from "../src/core/making/drawing";
 import { allOf, type SoundWork } from "../src/core/making/sound";
+import { type ChanceWork, type Colour, sum } from "../src/core/making/chance";
 import { COLS, type Peg, type PegWork } from "../src/core/making/pegboard";
 import { mark, type Pen, PEN_NAMES, putInside, type SentenceWork, takeApostrophe, wordsOf } from "../src/core/making/punctuation";
 import type { SwapWork } from "../src/core/making/swapping";
@@ -340,6 +341,7 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
     case "punctuate":
     case "word-swap":
     case "pegboard":
+    case "lucky-dip":
       if (answer !== widget.start) await make(page, widget, answer as Made);
       return check.click();
     default:
@@ -545,7 +547,7 @@ export async function workFiles(page: Page, widget: Extract<WidgetSpec, { type: 
 
 /** Make with the tool what the answer made, one tap at a time. Leaves the step unmarked. */
 export async function make(page: Page, widget: Extract<WidgetSpec, { type: MakerSpec["type"] }>, answer: Made) {
-  const root = page.locator(".ty, .ph, .sm, .se, .sd, .ws, .pu, .sw, .pg");
+  const root = page.locator(".ty, .ph, .sm, .se, .sd, .ws, .pu, .sw, .pg, .ld");
   const press = (name: string | RegExp) => root.getByRole("button", { name, exact: true }).click();
   if (widget.type === "typing") {
     let now = widget.start.text;
@@ -693,6 +695,19 @@ export async function make(page: Page, widget: Extract<WidgetSpec, { type: Maker
       if (free >= 0) await pull(free, want[free]);
       else await pull(at.findIndex((p, i) => !same(p, want[i])), Array.from({ length: COLS }, (_, c): Peg => [c, 0]).find((p) => ![...at, ...want].some((q) => same(p, q)))!);
     }
+  } else if (widget.type === "lucky-dip") {
+    const want = answer as ChanceWork;
+    const over = () => page.locator(".together[data-done]").isVisible(); // done as soon as the bag is right
+    const by = (c: Colour) => (want.in[c] ?? 0) - (widget.start.in[c] ?? 0);
+    for (const c of widget.colours) for (let i = by(c); i < 0 && !(await over()); i++) await press(`take out a ${c}`); // first, or a full bag has no room
+    for (const c of widget.colours) for (let i = by(c); i > 0 && !(await over()); i--) await press(`put in a ${c}`);
+    // What comes up is left to chance: try it until it was tried as often, and every colour in the answer has come up.
+    const came = async (c: string) => Number((await root.locator(`.ld-got[aria-label^="${c} "]`).getAttribute("aria-label"))!.replace(/\D/g, ""));
+    for (let n = 0; sum(want.got) && n < 200 && !(await over()); n++) {
+      const got = await Promise.all(widget.colours.map(came));
+      if (got.reduce((a, b) => a + b, 0) >= sum(want.got) && widget.colours.every((c, i) => got[i] || !want.got![c])) break;
+      await root.locator(".ld-try").last().click();
+    }
   } else if (widget.type === "word-swap") {
     for (const [i, word] of (answer as SwapWork).picked.entries()) {
       if (word === widget.start.picked[i]) continue;
@@ -788,7 +803,7 @@ async function placePoints(page: Page, widget: Extract<WidgetSpec, { type: "shap
 export function wrongAnswer(a: Answer, widget: WidgetSpec): Answer {
   if (widget.type === "single-choice" || widget.type === "audio-choice") return widget.options!.find((o) => o.value !== a)!.value;
   if (widget.type === "word-build" || widget.type === "sentence-build") return [...(a as string[])].reverse();
-  if (["text-editor", "circuit-build", "spreadsheet", "file-desk", "typing", "photo-editor", "stop-motion", "sound-editor", "shape-drawing", "website", "punctuate", "word-swap", "pegboard"].includes(widget.type)) return (widget as Extract<WidgetSpec, { type: "text-editor" }>).start; // handed in as it was
+  if (["text-editor", "circuit-build", "spreadsheet", "file-desk", "typing", "photo-editor", "stop-motion", "sound-editor", "shape-drawing", "website", "punctuate", "word-swap", "pegboard", "lucky-dip"].includes(widget.type)) return (widget as Extract<WidgetSpec, { type: "text-editor" }>).start; // handed in as it was
   if (widget.type === "database") return (widget.start ??= {});
   if (widget.type === "magnet-lab") return widget.start ?? { tried: [] };
   if (widget.type === "light-lab") return (widget.start ??= startOf(widget)); // handed in as it was

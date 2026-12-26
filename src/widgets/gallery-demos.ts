@@ -728,6 +728,27 @@ export const GALLERY: GalleryDemo[] = [
     },
   },
   {
+    type: "lucky-dip",
+    title: "Lucky dip",
+    unit: "MA.Y3.EXT.5.k2",
+    params: {
+      vars: { i: { int: [0, 1] } },
+      rep: "picture",
+      prompt: "Make blue {at(['unlikely', 'certain'], i)}.",
+      widget: {
+        type: "lucky-dip",
+        colours: ["red", "blue"],
+        start: { in: { red: 2, blue: 2 } },
+        tries: [1, 10],
+        line: "blue",
+        goals: [{ of: "blue", is: "{at(['unlikely', 'certain'], i)}" }],
+      },
+      answer: "{in: {red: at([4, 0], i), blue: 2}}",
+      answerText: "{at(['more red than blue', 'only blue'], i)}",
+      explain: "Count the blue balls, and count them all.",
+    },
+  },
+  {
     type: "pegboard",
     title: "Pull the corners",
     unit: "MA.Y4.GS.1.k1",
