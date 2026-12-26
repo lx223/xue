@@ -176,3 +176,40 @@ test("circuit diagrams are built from symbols, in the lesson and in the question
   await skipDressUp(page);
   await expect(page.getByRole("button", { name: /Draw it like an engineer.*learnt/ })).toBeVisible();
 });
+
+test("a magnet pulls steel across the table, and two magnets push apart", async ({ page }) => {
+  await openAs(page, { ...SAM, year: "Y3" }, []);
+  await page.getByRole("button", { name: "Choose what to learn" }).click();
+  await page.getByRole("button", { name: /^Science/ }).click();
+  await page.getByRole("button", { name: /^Forces and magnets/ }).click({ timeout: 30_000 });
+  await page.getByRole("button", { name: /^Mission magnet/ }).click();
+  await page.getByRole("button", { name: "Meet the magnets" }).click();
+  await expect(page.locator(".session")).toBeVisible();
+  await play(page, { knows: () => false }, (s) => s.kind === "episode");
+  const thing = (name: string) => page.locator(".mg").getByRole("button", { name });
+  await expectFits(page, "the table");
+
+  // drag the magnet towards the clip: it jumps on before they touch
+  const magnet = page.getByRole("button", { name: /^your magnet/ });
+  const [from, to] = [(await magnet.boundingBox())!, (await thing("steel paper clip").boundingBox())!];
+  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(to.x + to.width / 2 + from.width * 0.6, to.y + to.height * 0.8, { steps: 8 });
+  await page.mouse.up();
+  await expect(thing("steel paper clip, on the magnet")).toBeVisible();
+  for (const t of ["wooden log", "rubber glove"]) await thing(t).click();
+  if (await thing("steel key, on the magnet").isHidden()) await thing("steel key").click(); // it may have jumped on as the magnet went by
+  await expect(bubble(page)).toContainText("It pulls some things towards it.");
+  await button(page, "Next ▶").click();
+
+  await button(page, "Push together").click();
+  await expect(bubble(page)).toContainText("Snap!");
+  await button(page, "Next ▶").click();
+  await magnet.focus();
+  await button(page, "Turn mine").click();
+  await magnet.focus();
+  for (let i = 0; i < 20; i++) await page.keyboard.press("ArrowRight");
+  await expect(page.getByText("They push apart. They repel!")).toBeVisible();
+  await expect(bubble(page)).toContainText("Magnets can do both.");
+  await expectFits(page, "the track");
+});

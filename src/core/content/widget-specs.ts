@@ -14,6 +14,9 @@ import { flip, isCircuit, slotFor, unmetGoal as unmetCircuitGoal } from "../circ
 import { CIRCUIT_GOALS_SCHEMA, CIRCUIT_SCHEMA, TRAY_SCHEMA } from "../circuit/schema";
 import { isDoc, readDoc, unmetGoal } from "../doc/doc";
 import { DOC_SCHEMA, DOC_TOOLS, GOALS_SCHEMA, type DocTool } from "../doc/schema";
+import { isMagnetWork, pushTogether, turned, unmetGoal as unmetMagnetGoal } from "../magnets/magnets";
+import { MAGNET_GOALS_SCHEMA, MAGNET_WORK_SCHEMA, OTHER_SCHEMA, TABLE_SCHEMA } from "../magnets/schema";
+import { isMagnetic } from "../things";
 import { check, s, type Schema } from "../schema";
 import { splitText } from "./text";
 import type { CodeBlock } from "../code/program";
@@ -692,6 +695,26 @@ export const MORE_WIDGET_SPECS: Record<T, SpecDef> = {
       }
       for (const t of needs) if (!spec.tools.includes(t)) out.push(`a goal needs the tool "${t}"`);
       if (spec.tools.includes("picture") !== !!spec.pictures) out.push(`the picture tool and the pictures it offers go together`);
+      return out;
+    },
+  }),
+
+  "magnet-lab": def("magnet-lab", {
+    schema: s.obj({ type: s.lit("magnet-lab"), show, goals: MAGNET_GOALS_SCHEMA, things: s.opt(TABLE_SCHEMA), card: s.opt(s.bool()), other: s.opt(OTHER_SCHEMA), hide: s.opt(s.bool()), start: s.opt(MAGNET_WORK_SCHEMA) }),
+    check: (spec) => ({ kind: "magnets", goals: spec.goals }),
+    answerProblems: (spec, a) => {
+      const bad = check(MAGNET_WORK_SCHEMA, a, "answer");
+      if (bad.length || !isMagnetWork(a)) return bad;
+      const { things, other, goals, start } = spec;
+      if (!things === !other) return [`give things for a table, or other for a track`];
+      const missing = unmetMagnetGoal(a, goals);
+      const out = missing ? [`the answer doesn't meet the goal ${JSON.stringify(missing)}`] : [];
+      if (!unmetMagnetGoal(start ?? {}, goals)) out.push(`the start already meets every goal`);
+      for (const t of [...(a.tried ?? []), ...(a.stuck ?? [])]) if (!things?.includes(t)) out.push(`"${t}" isn't on the table`);
+      for (const t of a.stuck ?? []) if (!isMagnetic(t)) out.push(`a magnet doesn't pull "${t}"`);
+      // either bar can be turned, so any pole can face any other; but plain steel never repels
+      const canSee = other ? (["NS", "SN"] as const).flatMap((mine) => (other === "steel" ? [other] : [other, turned(other)]).flatMap((o) => pushTogether({ mine, other: o }).seen!)) : [];
+      for (const x of a.seen ?? []) if (!canSee.includes(x)) out.push(`"${x}" can't happen with this bar`);
       return out;
     },
   }),

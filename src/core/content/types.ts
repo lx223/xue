@@ -6,6 +6,8 @@ import type { ColourName, PictureName } from "./picture-names";
 import type { CodeBlock, ProgramCheck, World } from "../code/program";
 import type { Circuit, CircuitGoal, TrayPiece } from "../circuit/circuit";
 import type { DocGoal, DocRow } from "../doc/doc";
+import type { MagnetGoal, MagnetWork, Other } from "../magnets/magnets";
+import type { Thing } from "../things";
 import type { DocTool } from "../doc/schema";
 import type { Phase } from "../space/phases";
 import type { Env } from "../items/expr";
@@ -458,6 +460,22 @@ export type MoreWidgetSpec =
       /** Tapping a cell turns it round. */
       turn?: boolean;
     }
+  /** Try out a magnet: on a table of `things`, or on a track with another bar (`other`). Right when it meets every goal. */
+  | {
+      type: "magnet-lab";
+      show?: Visual;
+      goals: MagnetGoal[];
+      /** What lies on the table. */
+      things?: Thing[];
+      /** Lay a sheet of card between the things and the magnet. */
+      card?: boolean;
+      /** On a track instead: the bar at the far end. */
+      other?: Other;
+      /** Don't say what the bar is, or which end is which. */
+      hide?: boolean;
+      /** What the child has done already. */
+      start?: MagnetWork;
+    }
   | ({
       type: "touch-count";
       show?: Visual;
@@ -532,7 +550,7 @@ export interface Dims {
 }
 
 /** What a child submits (and what a perfect child would submit, for `Item.answer`). */
-export type Answer = number | string | TensOnes | Point | Time | Fraction | Dims | (string | number)[] | [string, string][] | Point[] | MixedNumber | StdForm | Surd | CodeBlock[] | DocRow[] | Circuit;
+export type Answer = number | string | TensOnes | Point | Time | Fraction | Dims | (string | number)[] | [string, string][] | Point[] | MixedNumber | StdForm | Surd | CodeBlock[] | DocRow[] | Circuit | MagnetWork;
 
 /** How to compare a response with the expected answer. Inferred from the answer's shape when absent. */
 export type AnswerCheck =
@@ -579,6 +597,7 @@ export type AnswerCheck =
   | { kind: "document"; goals: DocGoal[]; start?: DocRow[] }
   /** A circuit: right when it meets every goal (core/circuit/circuit.ts). `start` is the circuit before the child's work. */
   | { kind: "circuit"; goals: CircuitGoal[]; start: Circuit }
+  | { kind: "magnets"; goals: MagnetGoal[] }
   /** Any response that makes `when` true is right ("give an example of…", counterexamples). `when` sees `response` and `answer`. */
   | { kind: "rule"; when: string }
   /** Several solutions: "x = 3 or x = −2", "x = ±√5", "none". Expected: a list of numbers or the same text. */

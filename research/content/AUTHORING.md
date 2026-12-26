@@ -858,7 +858,7 @@ One loop of places, and a tray of parts to put in them. The circuit does what a 
 | `symbols` | draws it as a circuit diagram, and leaves the names off the tray |
 | `turn` | tapping a cell turns it round |
 
-Things to test: steel spoon, steel key, copper coin, gold ring, steel paper clip, steel bolt, pencil lead (dimmer than metal), plastic spoon, shiny plastic spoon (looks just like the steel one), plastic ruler, wooden log, glass cup, rubber glove, rubber balloon, wax crayon, wool scarf, clay brick. Add more in `src/core/circuit/circuit.ts`.
+Things to test: steel spoon, steel key, copper coin, gold ring, steel paper clip, steel bolt, pencil lead (dimmer than metal), plastic spoon, shiny plastic spoon (looks just like the steel one), plastic ruler, wooden log, glass cup, rubber glove, rubber balloon, wax crayon, wool scarf, clay brick. Also steel scissors, steel can, gold crown and plastic bottle. Add more in `src/core/things.ts`.
 
 The answer is one right circuit, `{"loop": […], "tested"?: […]}`.
 
@@ -871,6 +871,23 @@ The answer is one right circuit, `{"loop": […], "tested"?: […]}`.
 | `{"tested": ["steel key", "clay brick"]}` | each has been tried while the rest of the circuit worked, so it was a fair test |
 
 A goal's `key` works as in the text editor (§16). Let the child find out first: "I say a tiny gap doesn't matter. Take out one piece of wire, and see if I'm right!"
+
+### The magnet lab (`magnet-lab`)
+A magnet to play with, in one of two places. Dragging, tapping and the arrow keys all work.
+
+- **On a table:** `"things": [1 to 8 things]`, the same names as in the circuit kit. Magnetic things jump onto the magnet when an end comes near, and what was tried is listed as "It sticks" or "It doesn't". `"card": true` lays a sheet of card over them; the magnet works through it.
+- **On a track:** `"other": "NS" | "SN" | "steel"` is the bar at the far end, by its poles from left to right. The child pushes their own magnet up to it, and can turn either one round. `"hide": true` hides what the bar is. `"start": {"mine": "SN"}` sets which way round the child's magnet begins (`NS` if left out).
+
+The answer says what was done: `{"tried": […], "stuck": […]}` on a table, `{"mine", "other", "touching", "seen": ["S attract", "N repel"]}` on a track. `seen` names the end of the child's magnet that faced the bar.
+
+| Goal | Met when |
+|---|---|
+| `{"tried": […]}`, `{"stuck": […]}` | the magnet has been near each of these; each of these is on it |
+| `{"saw": "repel", "end"?: "S"}` | the bars did this, with this end of the child's magnet facing |
+| `{"bothEnds": true}` | both ends of the child's magnet have been tried |
+| `{"touching": true}` | the bars are together now |
+
+Only steel things are magnetic here. Steel never repels: that is how a child tells a magnet from plain steel.
 
 ### Science rules
 - **True now and true later.** Don't teach a simplification that must be unlearned: not "heavy things sink", "plants eat soil", "the Sun moves round us", "all metals are magnetic", "electricity gets used up". Say "most", "many" or "usually" when there are exceptions, and never key an exception as wrong.

@@ -1,5 +1,6 @@
 import { s } from "../schema";
-import { COUNTED, PIECES, THING_NAMES, TRAY } from "./circuit";
+import { THING_NAMES } from "../things";
+import { COUNTED, PIECES, TRAY } from "./circuit";
 
 const thing = s.str(THING_NAMES);
 /** Places round the loop: enough for a cell, a bulb and wires, and few enough to tap on a phone. */

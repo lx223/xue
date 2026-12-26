@@ -3,8 +3,9 @@
 // child has their own results to look back at.
 import { Button } from "@ui-sdk/react/button";
 import { type PointerEvent, useRef, useState } from "react";
-import { type Circuit, flip, flowIn, isThing, place, type Slot, slotFor, type Thing, THINGS, type TrayPiece, whatHappens, withLoop } from "../../core/circuit/circuit";
-import { BOARD, CircuitBoard, PartPicture, placesFor, thingClass } from "../../visuals/circuit";
+import { type Circuit, flip, flowIn, place, type Slot, slotFor, type TrayPiece, whatHappens, withLoop } from "../../core/circuit/circuit";
+import { isThing, type Thing, thingClass, THINGS } from "../../core/things";
+import { BOARD, CircuitBoard, PartPicture, placesFor } from "../../visuals/circuit";
 import { iconUrl } from "../../visuals/more";
 import { VisualView } from "../../visuals/views";
 import { defineWidget } from "../types";

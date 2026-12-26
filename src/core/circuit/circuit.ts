@@ -1,36 +1,12 @@
 // A series circuit a child builds: one loop of places, each holding a part, a plain wire, a thing being tested, or nothing.
 // Pure data and pure functions. The kit (src/widgets/kinds/circuit-build.tsx) draws it, and the grader marks it by what it
 // has and does (`unmetGoal`), so any order round the loop is right.
-import type { IconName } from "../content/icon-names";
+import { isThing, type Thing, THINGS, THING_NAMES } from "../things";
 
 export const PIECES = ["wire", "gap", "cell", "cell-back", "bulb", "buzzer", "motor", "switch-open", "switch-closed"] as const;
 export type Piece = (typeof PIECES)[number];
 
-/** Things to try in the loop. `flow`: how well electricity gets through. */
-export const THINGS = {
-  "steel spoon": { icon: "spoon", flow: "good" },
-  "steel key": { icon: "key", flow: "good" },
-  "copper coin": { icon: "coin", flow: "good" },
-  "gold ring": { icon: "ring", flow: "good" },
-  "steel paper clip": { icon: "paperclip", flow: "good" },
-  "steel bolt": { icon: "nut-and-bolt", flow: "good" },
-  "pencil lead": { icon: "pencil", flow: "poor" },
-  "plastic spoon": { icon: "spoon", flow: "none" },
-  "shiny plastic spoon": { icon: "spoon", flow: "none" }, // looks just like the steel one
-  "plastic ruler": { icon: "straight-ruler", flow: "none" },
-  "wooden log": { icon: "wood", flow: "none" },
-  "glass cup": { icon: "tumbler-glass", flow: "none" },
-  "rubber glove": { icon: "gloves", flow: "none" },
-  "rubber balloon": { icon: "balloon", flow: "none" },
-  "wax crayon": { icon: "crayon", flow: "none" },
-  "wool scarf": { icon: "scarf", flow: "none" },
-  "clay brick": { icon: "brick", flow: "none" },
-} as const satisfies Record<string, { icon: IconName; flow: "good" | "poor" | "none" }>;
-export type Thing = keyof typeof THINGS;
-export const THING_NAMES = Object.keys(THINGS) as Thing[];
-
 export type Slot = Piece | Thing;
-export const isThing = (x: string): x is Thing => x in THINGS;
 
 export interface Circuit {
   loop: Slot[];

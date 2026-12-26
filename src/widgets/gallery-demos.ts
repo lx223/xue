@@ -633,6 +633,20 @@ export const GALLERY: GalleryDemo[] = [
     },
   },
   {
+    type: "magnet-lab",
+    title: "Try a magnet",
+    unit: "SC.Y3.FRC.4.k1",
+    params: {
+      vars: { i: { int: [0, 1] }, all: "['steel paper clip', 'gold ring', 'wooden log', 'steel can', 'copper coin', 'steel bolt']" },
+      rep: "picture",
+      prompt: "{at(['Test everything on the table.', 'Pick up all the steel.'], i)}",
+      widget: { type: "magnet-lab", things: "{all}", goals: "{at([[{tried: all}], [{stuck: ['steel paper clip', 'steel can', 'steel bolt']}]], i)}" },
+      answer: "{tried: all, stuck: ['steel paper clip', 'steel can', 'steel bolt']}",
+      answerText: "a clip, a can and a bolt on the magnet",
+      explain: "Bring the magnet up close.",
+    },
+  },
+  {
     type: "circuit-build",
     title: "Build a circuit",
     unit: "SC.Y4.ELC.2.k2",

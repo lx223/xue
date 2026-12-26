@@ -1,6 +1,7 @@
 // Draws a series circuit on a board: pictures of the parts, or the symbols of a circuit diagram. Bulbs glow, buzzers buzz
 // and motors turn as much as the electricity in the loop makes them.
-import { flowIn, isLoad, isThing, type Slot, THINGS } from "../core/circuit/circuit";
+import { flowIn, isLoad, type Slot } from "../core/circuit/circuit";
+import { isThing, thingClass, THINGS } from "../core/things";
 import { iconUrl } from "./more";
 
 export const BOARD = { w: 420, h: 330 };
@@ -147,9 +148,6 @@ function Part({ piece, heading, glow, share, symbols, paper }: PartProps) {
       );
   }
 }
-
-/** A plastic spoon has the same picture as a steel one, in another colour. */
-export const thingClass = (t: Slot) => (t === "plastic spoon" ? "circuit-plastic" : undefined);
 
 const CellPicture = ({ back }: { back?: boolean }) => (
   <g transform={back ? "scale(-1 1)" : undefined}>

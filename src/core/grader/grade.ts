@@ -10,6 +10,7 @@ import { coinsTotal, fewestCoins } from "./money";
 import { evaluate, type Value } from "../items/expr";
 import { isProgram, programProblem } from "../code/program";
 import { isCircuit, unmetGoal as unmetCircuitGoal } from "../circuit/circuit";
+import { isMagnetWork, unmetGoal as unmetMagnetGoal } from "../magnets/magnets";
 import { isDoc, readDoc, unmetGoal } from "../doc/doc";
 import { clean, sf as roundSf } from "../items/maths";
 
@@ -116,6 +117,7 @@ function equalUnder(check: AnswerCheck, expected: unknown, response: unknown): b
       return isProgram(expected) && !programProblem(expected, response, check);
     case "document":
     case "circuit":
+    case "magnets":
       return !missingGoal(check, response);
     case "rule":
       try {
@@ -234,9 +236,10 @@ function equalUnder(check: AnswerCheck, expected: unknown, response: unknown): b
   }
 }
 
-/** For work marked by what it must have (a page, a circuit): the first goal it doesn't meet. */
-export function missingGoal(check: Extract<AnswerCheck, { kind: "document" | "circuit" }>, response: unknown): { key?: string } | undefined {
+/** For work marked by what it must have (a page, a circuit, a test): the first goal it doesn't meet. */
+export function missingGoal(check: Extract<AnswerCheck, { kind: "document" | "circuit" | "magnets" }>, response: unknown): { key?: string } | undefined {
   if (check.kind === "circuit") return isCircuit(response) ? unmetCircuitGoal(response, check.goals, check.start) : {};
+  if (check.kind === "magnets") return isMagnetWork(response) ? unmetMagnetGoal(response, check.goals) : {};
   return isDoc(response) ? unmetGoal(readDoc(response), check.goals, readDoc(check.start ?? [])) : {};
 }
 

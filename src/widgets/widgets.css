@@ -451,9 +451,26 @@
 .ck-results ul { margin: 4px 0 0; padding: 0; list-style: none; font-size: 16px; }
 .ck-results li { display: flex; align-items: center; gap: 6px; }
 .ck-results img { width: 26px; height: 26px; }
-.circuit-plastic { filter: sepia(1) saturate(7) hue-rotate(270deg) brightness(1.15); }
+.thing-gold { filter: sepia(1) saturate(5) hue-rotate(5deg); }
+.thing-plastic { filter: sepia(1) saturate(7) hue-rotate(270deg) brightness(1.15); }
 .circuit-spin { animation: circuit-spin 1.2s linear infinite; }
 .circuit-buzz { animation: circuit-buzz 0.16s linear infinite alternate; }
 @keyframes circuit-spin { to { transform: rotate(360deg); } }
 @keyframes circuit-buzz { from { transform: translateX(-1.5px); } to { transform: translateX(1.5px); } }
 @media (prefers-reduced-motion: reduce) { .circuit-spin, .circuit-buzz { animation: none; } .circuit-dots { display: none; } }
+
+/* magnet-lab: a magnet to drag over a table of things, or along a track */
+.mg { gap: 10px; }
+.mg-board { display: block; width: min(600px, 100%, 74vh); height: auto; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.mg-magnet { cursor: grab; }
+.mg-magnet:active { cursor: grabbing; }
+.mg-thing { cursor: pointer; transition: transform 0.16s cubic-bezier(0.5, 0, 0.9, 0.6); }
+.mg-thing[data-stuck] { pointer-events: none; }
+.mg-other { transition: transform 0.14s ease-out; }
+.mg-board g:focus { outline: none; }
+.mg-board g:focus-visible > rect:first-child { stroke: var(--gold); stroke-width: 4; }
+.mg-name { font-size: 14px; font-weight: 700; fill: #1f2937; }
+.mg-card { fill: #bfdbfe; opacity: 0.6; stroke: #64748b; stroke-width: 2; stroke-dasharray: 8 6; pointer-events: none; }
+.mg-buttons, .mg-go { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; }
+.mg-buttons .btn, .mg-go .btn-soft { font-size: 18px; padding: 10px 16px; }
+@media (prefers-reduced-motion: reduce) { .mg-thing, .mg-other { transition: none; } }

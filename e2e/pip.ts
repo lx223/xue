@@ -3,11 +3,13 @@
 // always entered through the real widget and marked by the app.
 import { gunzipSync } from "node:zlib";
 import { expect, type Page, type Request, test as base } from "@playwright/test";
-import { type Circuit, isThing } from "../src/core/circuit/circuit";
+import type { Circuit } from "../src/core/circuit/circuit";
 import type { CodeBlock } from "../src/core/code/program";
 import type { Answer, WidgetSpec } from "../src/core/content/types";
 import { type Phase, PHASES } from "../src/core/space/phases";
 import type { TutorEvent, TutorEventBody } from "../src/core/events/types";
+import { isThing } from "../src/core/things";
+import { facing, type MagnetWork, reaction, turned, turnedOther } from "../src/core/magnets/magnets";
 import type { Step } from "../src/core/stages/types";
 import type { Profile } from "../src/ui/services";
 
@@ -247,6 +249,9 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
     case "circuit-build":
       if (answer !== widget.start) await buildCircuit(page, widget, answer as Circuit);
       return check.click();
+    case "magnet-lab":
+      if (answer !== widget.start) await workMagnet(page, widget, answer as MagnetWork);
+      return check.click();
     default:
       throw new Error(`e2e/pip.ts can't answer a "${widget.type}" widget yet: add it to enterAnswer`);
   }
@@ -299,11 +304,33 @@ export async function buildCircuit(page: Page, { tray }: Extract<WidgetSpec, { t
   }
 }
 
+/** Do with the magnet what its goals ask. Leaves the step unmarked. */
+export async function workMagnet(page: Page, widget: Extract<WidgetSpec, { type: "magnet-lab" }>, { tried = [], stuck = [], seen = [] }: MagnetWork) {
+  const press = (name: string) => page.locator(".mg").getByRole("button", { name, exact: true }).click();
+  for (const t of new Set([...tried, ...stuck])) {
+    const thing = page.locator(".mg").getByRole("button", { name: t, exact: true });
+    if (await thing.isVisible()) await thing.click(); // one that is on the magnet already is called "…, on the magnet"
+  }
+  let { mine = "NS", other = widget.other } = widget.start ?? {};
+  for (const s of seen) {
+    if (facing(mine) !== s[0]) {
+      await press("Turn mine");
+      mine = turned(mine);
+    }
+    if (!s.endsWith(reaction(mine, other!))) {
+      await press("Turn the other");
+      other = turnedOther(other!);
+    }
+    await press("Push together");
+  }
+}
+
 /** A wrong answer of the right shape. */
 export function wrongAnswer(a: Answer, widget: WidgetSpec): Answer {
   if (widget.type === "single-choice" || widget.type === "audio-choice") return widget.options!.find((o) => o.value !== a)!.value;
   if (widget.type === "word-build" || widget.type === "sentence-build") return [...(a as string[])].reverse();
   if (widget.type === "text-editor" || widget.type === "circuit-build") return widget.start;
+  if (widget.type === "magnet-lab") return widget.start ?? { tried: [] };
   if (widget.type === "true-false") return a === "true" ? "false" : "true";
   if (widget.type === "drag-sort") return (a as [string, string][]).map(([item, bucket]) => [item, widget.buckets.find((b) => b.value !== bucket)!.value]);
   if (widget.type === "moon-orbit") return PHASES.find((p) => p !== a)!;
@@ -345,6 +372,7 @@ async function watchEpisode(page: Page) {
     const together = await page.locator(".together").isVisible();
     if (together && widget.type === "text-editor") await meetGoals(page, widget); // Pip sees when it's right, without Check
     if (together && widget.type === "circuit-build") await buildCircuit(page, widget, answer as Circuit);
+    if (together && widget.type === "magnet-lab") await workMagnet(page, widget, answer as MagnetWork);
     if (!(await page.locator(".together[data-done]").isVisible())) await enterAnswer(page, widget, answer);
     await expect(page.locator(".episode .bubble")).toBeVisible();
     await page.getByRole("button", { name: "Next" }).click();
