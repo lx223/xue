@@ -769,6 +769,39 @@ form.db-form .btn { grid-column: 1 / -1; justify-self: center; }
 .pg-says { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 6px; min-height: 40px; margin: 0; }
 .pg-says span { padding: 5px 12px; border-radius: 999px; background: #1e3a8a; color: #fff; font-size: 18px; font-weight: 800; }
 
+/* A sentence train: an engine, trucks with words on, and a yard of spare trucks. */
+.tr { gap: 8px; }
+.tr-means { min-height: 88px; }
+.tr-track { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 8px; width: min(660px, 100%); min-height: 96px; padding: 8px 4px 14px; }
+.tr-engine { width: 62px; height: 62px; margin-bottom: -10px; }
+.tr-truck { position: relative; display: grid; justify-items: center; align-content: center; min-width: 48px; min-height: 48px; margin-bottom: 9px; padding: 3px 12px 7px; border: 3px solid var(--edge); border-radius: 8px 8px 12px 12px; background: var(--paint); color: #1c1917; font: inherit; line-height: 1.2; touch-action: none; cursor: grab; --paint: #e2e8f0; --edge: #475569; }
+.tr-truck::before, .tr-truck::after { content: ""; position: absolute; bottom: -14px; width: 13px; height: 13px; border: 3px solid #1c1917; border-radius: 50%; background: #a8a29e; }
+.tr-truck::before { left: 7px; }
+.tr-truck::after { right: 7px; }
+.tr-truck b { font-size: 21px; font-weight: 700; }
+.tr-truck small { font-size: 13px; font-weight: 700; color: #44403c; }
+.tr-truck[data-paint="0"] { --paint: #bfdbfe; --edge: #1d4ed8; }
+.tr-truck[data-paint="1"] { --paint: #fecaca; --edge: #b91c1c; }
+.tr-truck[data-paint="2"] { --paint: #bbf7d0; --edge: #15803d; }
+.tr-truck[data-paint="3"] { --paint: #fde68a; --edge: #a16207; }
+.tr-truck[data-paint="4"] { --paint: #e9d5ff; --edge: #7e22ce; }
+.tr-truck[data-paint="5"] { --paint: #fed7aa; --edge: #c2410c; }
+.tr-truck[data-stuck] { cursor: default; }
+.tr-truck[aria-pressed="true"] { box-shadow: 0 0 0 4px #1e3a8a; }
+.tr-truck[data-held] { opacity: 0.35; }
+.tr-truck:focus-visible { outline: 4px solid var(--gold); outline-offset: 2px; }
+.tr-drag { position: fixed; z-index: 20; transform: translate(-50%, -80%) rotate(-3deg); pointer-events: none; }
+.tr-tools { display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 48px; }
+.tr-tools p { margin: 0; font-size: 16px; font-weight: 700; }
+.tr-tools .btn { min-width: 48px; min-height: 46px; padding: 6px 16px; font-size: 18px; }
+.tr-yard { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 8px; width: min(660px, 100%); padding: 10px 10px 12px; border-radius: 14px; background: #e7e5e4; }
+.tr-yard[data-empty] { display: none; }
+.tr .w-check { display: flex; justify-content: center; gap: 8px; }
+.together[data-done] .tr-track { animation: tr-off 1.4s ease-in-out; }
+.together[data-done] :is(.tr-tools, .tr-yard) { display: none; }
+@keyframes tr-off { 30% { transform: translateX(8px); } 60% { transform: translateX(-16px); } 80% { transform: translateX(-10px); } }
+@media (prefers-reduced-motion: reduce) { .together[data-done] .tr-track { animation: none; } }
+
 /* A lucky dip: a bag or a spinner, a row for each colour, and how often it came up. */
 .ld { gap: 8px; --red: #dc2626; --blue: #1d4ed8; --yellow: #fcd34d; --green: #15803d; }
 .ld [data-colour="red"] { --paint: var(--red); --ink: #fff; }

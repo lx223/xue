@@ -18,94 +18,178 @@
     "title": "Statement or question?",
     "beats": [
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Owls hunt at night.",
-          "sub": "statement"
-        },
-        "say": "This tells us something. It's called a statement."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Do owls hunt at night?",
-          "sub": "question"
-        },
-        "say": "This asks. It's a question."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "\"I'd like to know your name.\" I said it was a question, because I want an answer! What is it really?",
+        "say": "This tells us something. Move one truck to the front, and make it ask!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "sentence-train",
+            "trucks": [
               {
-                "label": "a statement",
-                "value": "a statement"
+                "id": "t0",
+                "text": "the dog"
               },
               {
-                "label": "a question",
-                "value": "a question"
+                "id": "t1",
+                "text": "is"
+              },
+              {
+                "id": "t2",
+                "text": "hungry"
+              }
+            ],
+            "asks": [
+              "t1"
+            ],
+            "means": [
+              {
+                "when": {
+                  "says": [
+                    "The dog is hungry."
+                  ]
+                },
+                "pictures": [
+                  "dog"
+                ],
+                "says": "It tells us. That's a statement."
+              },
+              {
+                "when": {
+                  "says": [
+                    "Is the dog hungry?"
+                  ]
+                },
+                "pictures": [
+                  "dog",
+                  "red-question-mark"
+                ],
+                "says": "It asks us. That's a question."
+              }
+            ],
+            "start": {
+              "trucks": [
+                "t0",
+                "t1",
+                "t2"
+              ]
+            },
+            "goals": [
+              {
+                "says": [
+                  "Is the dog hungry?"
+                ]
               }
             ]
           },
-          "answer": "a statement",
-          "diagnose": [
-            {
-              "response": "a question",
-              "key": "question_as_statement"
-            }
-          ],
+          "answer": {
+            "trucks": [
+              "t1",
+              "t0",
+              "t2"
+            ]
+          },
           "react": {
-            "correct": "Yes! It tells you what I'd like.",
-            "other": "It tells you what I'd like. The question would be, \"What is your name?\"",
-            "question_as_statement": "It hints at one. But look: it has a full stop, and it tells you what I'd like."
+            "correct": "Is moved to the front, and the full stop turned into a question mark!",
+            "other": "Move is to the front."
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "Which one is a question?",
+        "say": "Can we play outside? Turn my question into a statement.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "sentence-train",
+            "trucks": [
               {
-                "label": "Will it be sunny?",
-                "value": "Will it be sunny?"
+                "id": "t0",
+                "text": "can"
               },
               {
-                "label": "It will be sunny.",
-                "value": "It will be sunny."
+                "id": "t1",
+                "text": "we"
               },
               {
-                "label": "I hope it's sunny.",
-                "value": "I hope it's sunny."
+                "id": "t2",
+                "text": "play outside"
+              }
+            ],
+            "asks": [
+              "t0"
+            ],
+            "start": {
+              "trucks": [
+                "t0",
+                "t1",
+                "t2"
+              ]
+            },
+            "goals": [
+              {
+                "says": [
+                  "We can play outside."
+                ]
               }
             ]
           },
-          "answer": "Will it be sunny?",
-          "diagnose": [
-            {
-              "response": "It will be sunny.",
-              "key": "question_as_statement"
-            },
-            {
-              "response": "I hope it's sunny.",
-              "key": "question_as_statement"
-            }
-          ],
+          "answer": {
+            "trucks": [
+              "t1",
+              "t0",
+              "t2"
+            ]
+          },
           "react": {
-            "correct": "Yes! It wants an answer.",
-            "other": "\"Will it be sunny?\" wants an answer.",
-            "question_as_statement": "Asking sentences want an answer. This one is {answer}."
+            "correct": "Now it tells you something. It's a statement, so it ends with a full stop.",
+            "other": "Who can play? Put them at the front."
+          }
+        }
+      },
+      {
+        "say": "I want to know your name. I said that was a question, but it only tells you what I want! Make a real one.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "sentence-train",
+            "trucks": [
+              {
+                "id": "t0",
+                "text": "I want to know"
+              },
+              {
+                "id": "t1",
+                "text": "your name"
+              },
+              {
+                "id": "t2",
+                "text": "what is"
+              }
+            ],
+            "asks": [
+              "t2"
+            ],
+            "start": {
+              "trucks": [
+                "t0",
+                "t1"
+              ]
+            },
+            "goals": [
+              {
+                "says": [
+                  "What is your name?"
+                ]
+              }
+            ]
+          },
+          "answer": {
+            "trucks": [
+              "t2",
+              "t1"
+            ]
+          },
+          "react": {
+            "correct": "That asks! So it ends with a question mark.",
+            "other": "Start with what. Take off the part about me."
           }
         }
       }
@@ -384,6 +468,302 @@
             "bucket": "question",
             "band": 3,
             "label": "don't you?"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Turn it into a question.",
+            "widget": {
+              "type": "sentence-train",
+              "trucks": [
+                {
+                  "id": "t0",
+                  "text": "the soup"
+                },
+                {
+                  "id": "t1",
+                  "text": "is"
+                },
+                {
+                  "id": "t2",
+                  "text": "hot"
+                }
+              ],
+              "asks": [
+                "t1"
+              ],
+              "start": {
+                "trucks": [
+                  "t0",
+                  "t1",
+                  "t2"
+                ]
+              },
+              "goals": [
+                {
+                  "says": [
+                    "Is the soup hot?"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "trucks": [
+                "t1",
+                "t0",
+                "t2"
+              ]
+            },
+            "answerText": "Is the soup hot?",
+            "explain": "Is goes to the front."
+          },
+          {
+            "band": 1,
+            "prompt": "Turn it into a statement.",
+            "widget": {
+              "type": "sentence-train",
+              "trucks": [
+                {
+                  "id": "t0",
+                  "text": "are"
+                },
+                {
+                  "id": "t1",
+                  "text": "the birds"
+                },
+                {
+                  "id": "t2",
+                  "text": "asleep"
+                }
+              ],
+              "asks": [
+                "t0"
+              ],
+              "start": {
+                "trucks": [
+                  "t0",
+                  "t1",
+                  "t2"
+                ]
+              },
+              "goals": [
+                {
+                  "says": [
+                    "The birds are asleep."
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "trucks": [
+                "t1",
+                "t0",
+                "t2"
+              ]
+            },
+            "answerText": "The birds are asleep.",
+            "explain": "The birds go first, and it ends with a full stop."
+          },
+          {
+            "band": 2,
+            "prompt": "Turn it into a question.",
+            "widget": {
+              "type": "sentence-train",
+              "trucks": [
+                {
+                  "id": "t0",
+                  "text": "Sam"
+                },
+                {
+                  "id": "t1",
+                  "text": "can"
+                },
+                {
+                  "id": "t2",
+                  "text": "swim"
+                }
+              ],
+              "asks": [
+                "t1"
+              ],
+              "start": {
+                "trucks": [
+                  "t0",
+                  "t1",
+                  "t2"
+                ]
+              },
+              "goals": [
+                {
+                  "says": [
+                    "Can Sam swim?"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "trucks": [
+                "t1",
+                "t0",
+                "t2"
+              ]
+            },
+            "answerText": "Can Sam swim?",
+            "explain": "Can goes to the front."
+          },
+          {
+            "band": 2,
+            "prompt": "Turn it into a statement.",
+            "widget": {
+              "type": "sentence-train",
+              "trucks": [
+                {
+                  "id": "t0",
+                  "text": "will"
+                },
+                {
+                  "id": "t1",
+                  "text": "it"
+                },
+                {
+                  "id": "t2",
+                  "text": "rain today"
+                }
+              ],
+              "asks": [
+                "t0"
+              ],
+              "start": {
+                "trucks": [
+                  "t0",
+                  "t1",
+                  "t2"
+                ]
+              },
+              "goals": [
+                {
+                  "says": [
+                    "It will rain today."
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "trucks": [
+                "t1",
+                "t0",
+                "t2"
+              ]
+            },
+            "answerText": "It will rain today.",
+            "explain": "It will rain: that tells us something."
+          },
+          {
+            "band": 3,
+            "prompt": "Make a question.",
+            "widget": {
+              "type": "sentence-train",
+              "trucks": [
+                {
+                  "id": "t0",
+                  "text": "my hat"
+                },
+                {
+                  "id": "t1",
+                  "text": "is"
+                },
+                {
+                  "id": "t2",
+                  "text": "where"
+                },
+                {
+                  "id": "t3",
+                  "text": "because"
+                }
+              ],
+              "asks": [
+                "t2"
+              ],
+              "start": {
+                "trucks": []
+              },
+              "goals": [
+                {
+                  "says": [
+                    "Where is my hat?"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "trucks": [
+                "t2",
+                "t1",
+                "t0"
+              ]
+            },
+            "answerText": "Where is my hat?",
+            "explain": "Where is a question word."
+          },
+          {
+            "band": 3,
+            "prompt": "Turn it into a question.",
+            "widget": {
+              "type": "sentence-train",
+              "trucks": [
+                {
+                  "id": "t0",
+                  "text": "the twins"
+                },
+                {
+                  "id": "t1",
+                  "text": "were"
+                },
+                {
+                  "id": "t2",
+                  "text": "at school"
+                },
+                {
+                  "id": "t3",
+                  "text": "yesterday"
+                }
+              ],
+              "asks": [
+                "t1"
+              ],
+              "start": {
+                "trucks": [
+                  "t0",
+                  "t1",
+                  "t2",
+                  "t3"
+                ]
+              },
+              "goals": [
+                {
+                  "says": [
+                    "Were the twins at school yesterday?"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "trucks": [
+                "t1",
+                "t0",
+                "t2",
+                "t3"
+              ]
+            },
+            "answerText": "Were the twins at school yesterday?",
+            "explain": "Were goes to the front."
           }
         ]
       }

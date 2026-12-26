@@ -8,6 +8,7 @@ import { rubOut, type, typed } from "../src/core/making/typing";
 import { mark, type Pen, putInside, sentenceIs, takeApostrophe, wordsOf, wordText } from "../src/core/making/punctuation";
 import { makeRng } from "../src/core/util/rng";
 import { act, balanceIs, balanceProblems, type BalanceProps, putOn, SIDES, sideSays, signOf, takeOff, tips } from "../src/core/making/balance";
+import { couple, shunt, trainIs, trainProblems, type TrainProps, trainText, uncouple } from "../src/core/making/train";
 import { change, chanceIs, chanceProblems, likely, sum, tryIt } from "../src/core/making/chance";
 import { type Dot, type Move, moveIs, moveProblems, type MoveProps, type MoveWork, placeOf, tell } from "../src/core/making/moving";
 import { angleOf, area, describe as says, isShape, meeting, type Peg, pegIs, pegProblems, perimeter, shapeFacts } from "../src/core/making/pegboard";
@@ -380,6 +381,61 @@ describe("a balance scale", () => {
     expect(balanceProblems(spec, { ...start, right: { 9: 1, one: 6 } })).toEqual([]);
     expect(balanceProblems(spec, { left: { 8: 1, 7: 1, one: 1 }, right: { ten: 1, one: 6 } })).toHaveLength(2); // the left is fixed, and the 9 stays on
     expect(balanceProblems({ ...solving(5), start: { left: { n: 1 }, right: { one: 5 } }, goals: [{ alone: true }] }, { left: { n: 1 }, right: { one: 6 } })).toHaveLength(1);
+  });
+});
+
+describe("a sentence train", () => {
+  const spec: TrainProps = {
+    trucks: [
+      { id: "fox", text: "a fox", job: "who" },
+      { id: "is", text: "is", job: "does" },
+      { id: "here", text: "here", job: "what" },
+      { id: "night", text: "at night", job: "when" },
+      { id: "wood", text: "in the wood", job: "where" },
+      { id: "when", text: "when", job: "join" },
+      { id: "but", text: "but", job: "join", comma: true },
+      { id: "sleep", text: "we sleep", job: "idea" },
+      { id: "wake", text: "it wakes", job: "idea" },
+    ],
+    asks: ["is"],
+  };
+  const says = (...trucks: string[]) => trainText(spec, { trucks });
+  it("moves the capital, the commas and the end mark with the trucks", () => {
+    expect(says("fox", "is", "here")).toBe("A fox is here.");
+    expect(says("is", "fox", "here")).toBe("Is a fox here?");
+    expect(says("night", "fox", "is", "here")).toBe("At night, a fox is here.");
+    expect(says("night", "wood", "fox", "is", "here")).toBe("At night, in the wood, a fox is here.");
+    expect(says("fox", "is", "here", "night")).toBe("A fox is here at night.");
+    expect(says("night")).toBe("At night.");
+    expect(says("when", "wake", "sleep")).toBe("When it wakes, we sleep.");
+    expect(says("sleep", "when", "wake")).toBe("We sleep when it wakes.");
+    expect(says("sleep", "but", "wake")).toBe("We sleep, but it wakes.");
+  });
+  it("puts a joining word between two parts, in place of the old one", () => {
+    const two = { trucks: ["sleep", "wake"] };
+    expect(couple(spec, two, "but").trucks).toEqual(["sleep", "but", "wake"]);
+    expect(couple(spec, couple(spec, two, "but"), "when").trucks).toEqual(["sleep", "when", "wake"]);
+    expect(couple(spec, two, "fox").trucks).toEqual(["sleep", "wake", "fox"]);
+    expect(couple(spec, two, "fox", 1).trucks).toEqual(["sleep", "fox", "wake"]);
+    expect(couple(spec, two, "wake")).toBe(two);
+    expect(shunt({ trucks: ["fox", "is", "here"] }, "here", 0).trucks).toEqual(["here", "fox", "is"]);
+    expect(uncouple(two, "wake").trucks).toEqual(["sleep"]);
+  });
+  it("marks a sentence word for word, or by the jobs in it", () => {
+    const work = { trucks: ["night", "fox", "is"] };
+    expect(trainIs(work, { says: ["At night, a fox is."] }, spec)).toBe(true);
+    expect(trainIs(work, { says: ["A fox is at night."] }, spec)).toBe(false);
+    expect(trainIs(work, { jobs: [["who", "does"], ["when", "who", "does"]] }, spec)).toBe(true);
+    expect(trainIs(work, { jobs: [["who", "does", "when"]] }, spec)).toBe(false);
+    expect(trainIs(work, { first: ["when", "where"], has: ["fox"], without: ["here"], most: 3, least: 3 }, spec)).toBe(true);
+    expect(trainIs(work, { without: ["when"] }, spec)).toBe(false);
+    expect(trainIs({ trucks: [] }, { says: ["A fox is here."] }, spec)).toBe(false);
+  });
+  it("finds mistakes in a lesson", () => {
+    const lesson = { ...spec, start: { trucks: ["fox"] }, goals: [{ has: ["is"] }] };
+    expect(trainProblems(lesson, { trucks: ["fox", "is"] })).toEqual([]);
+    expect(trainProblems({ ...lesson, goals: [{ has: ["was"] }] }, { trucks: ["fox", "fox", "cat"] })).toHaveLength(3);
+    expect(trainProblems({ ...lesson, trucks: spec.trucks.map((x) => ({ ...x, stuck: x.id === "fox" })) }, { trucks: ["is"] })).toHaveLength(1);
   });
 });
 
