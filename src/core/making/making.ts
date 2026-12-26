@@ -1,10 +1,11 @@
-// The tools children make things with: a keyboard, a camera, a film, a recording, a drawing, a website, a piece of writing, a pegboard, a lucky dip, a shape to move, a balance scale, a sentence train, a pretend screen, a network, a search engine, a video, a photo that tricks people. Each has its own small engine beside this
+// The tools children make things with: a keyboard, a camera, a film, a recording, a drawing, a website, a piece of writing, a pegboard, a lucky dip, a shape to move, a balance scale, a sentence train, a pretend screen, a network, a search engine, a video, a photo that tricks people, a lab bench for materials. Each has its own small engine beside this
 // file. All of them are marked the same way: by the first goal that the finished work doesn't meet.
 import { check, s, type Schema } from "../schema";
 import { BALANCE_GOAL, BALANCE_PROPS, BALANCE_WORK, type BalanceGoal, balanceIs, balanceProblems, type BalanceProps, type BalanceWork } from "./balance";
 import { CHANCE_GOAL, CHANCE_PROPS, CHANCE_WORK, type ChanceGoal, chanceIs, chanceProblems, type ChanceProps, type ChanceWork } from "./chance";
 import { DRAW_GOAL, DRAW_TOOLS, DRAW_WORK, type DrawGoal, drawingIs, type DrawTool, type DrawWork } from "./drawing";
 import { FILM_GOAL, FILM_WORK, type FilmGoal, filmIs, type FilmWork } from "./film";
+import { LAB_GOAL, LAB_PROPS, LAB_WORK, type LabGoal, labIs, labProblems, type LabProps, type LabWork } from "./materials";
 import { MOVE_GOAL, MOVE_PROPS, MOVE_WORK, type MoveGoal, moveIs, moveProblems, type MoveProps, type MoveWork } from "./moving";
 import { PEG_GOAL, PEG_PROPS, PEG_WORK, type PegGoal, pegIs, pegProblems, type PegProps, type PegWork } from "./pegboard";
 import { PHOTO_GOAL, PHOTO_TOOLS, PHOTO_WORK, type PhotoGoal, photoIs, type PhotoTool, type PhotoWork, SCENE, type Scene } from "./photo";
@@ -54,6 +55,8 @@ export type MakerSpec =
   | ({ type: "video-editor"; start: VideoWork; goals: VideoGoal[] } & VideoProps)
   /** Change a photo, and see what people think who see only that. */
   | ({ type: "photo-tricks"; start: TrickWork; goals: TrickGoal[] } & TrickProps)
+  /** Heat, cool, stir, separate and mix materials in a dish, and see what they do. */
+  | ({ type: "material-lab"; start: LabWork; goals: LabGoal[] } & LabProps)
   /** Pull the corners of a shape, an angle or two lines from peg to peg. `says`: what the board says about it as it changes. */
   | ({ type: "pegboard"; start: PegWork; goals: PegGoal[] } & PegProps)
   /** Fill a bag with coloured balls, or paint a spinner, and try it out. What comes up is left to chance. */
@@ -64,7 +67,7 @@ export type MakerSpec =
   | ({ type: "balance-scale"; start: BalanceWork; goals: BalanceGoal[] } & BalanceProps)
   /** Visit a website, and add links (their words come from `words`) and pictures. */
   | { type: "website"; start: SiteWork; goals: SiteGoal[]; address: string; words?: string[]; pictures?: WebPicture[] };
-export type Made = TypeWork | PhotoWork | FilmWork | SoundWork | DrawWork | SiteWork | SentenceWork | SwapWork | PegWork | ChanceWork | MoveWork | BalanceWork | TrainWork | PretendWork | NetWork | FindWork | VideoWork | TrickWork;
+export type Made = TypeWork | PhotoWork | FilmWork | SoundWork | DrawWork | SiteWork | SentenceWork | SwapWork | PegWork | ChanceWork | MoveWork | BalanceWork | TrainWork | PretendWork | NetWork | FindWork | VideoWork | TrickWork | LabWork;
 export type MakerType = MakerSpec["type"];
 
 interface Maker {
@@ -88,6 +91,7 @@ export const MAKERS: Record<MakerType, Maker> = {
   "search-engine": { work: FIND_WORK, goal: FIND_GOAL, props: FIND_PROPS, meets: findIs },
   "video-editor": { work: VIDEO_WORK, goal: VIDEO_GOAL, props: VIDEO_PROPS, meets: videoIs },
   "photo-tricks": { work: TRICK_WORK, goal: TRICK_GOAL, props: TRICK_PROPS, meets: trickIs },
+  "material-lab": { work: LAB_WORK, goal: LAB_GOAL, props: LAB_PROPS, meets: labIs },
   pegboard: { work: PEG_WORK, goal: PEG_GOAL, props: PEG_PROPS, meets: pegIs },
   "lucky-dip": { work: CHANCE_WORK, goal: CHANCE_GOAL, props: CHANCE_PROPS, meets: chanceIs },
   "shape-moves": { work: MOVE_WORK, goal: MOVE_GOAL, props: MOVE_PROPS, meets: moveIs },
@@ -127,6 +131,7 @@ export function madeProblems(spec: MakerSpec, answer: unknown): string[] {
   if (spec.type === "search-engine") out.push(...findProblems(spec, answer as FindWork));
   if (spec.type === "video-editor") out.push(...videoProblems(spec, answer as VideoWork));
   if (spec.type === "photo-tricks") out.push(...trickProblems(spec, answer as TrickWork));
+  if (spec.type === "material-lab") out.push(...labProblems(spec, answer as LabWork));
   if (spec.type === "word-swap") out.push(...swapProblems(spec, answer as SwapWork));
   if (spec.type === "punctuate") {
     const [from, to] = [spec.start.text, (answer as SentenceWork).text];

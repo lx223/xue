@@ -822,3 +822,26 @@ test("cropping a photo changes what people think", async ({ page }) => {
   await expect(page.getByText("What a perfect picnic!")).toBeVisible();
   await expect(bubble(page)).toContainText("The ants are still there.");
 });
+
+test("salt goes through the filter, and stays behind when the water has gone", async ({ page }) => {
+  await openAs(page, { ...SAM, year: "Y5" }, []);
+  await page.getByRole("button", { name: "Choose what to learn" }).click();
+  await page.getByRole("button", { name: /^Science/ }).click();
+  await page.getByRole("button", { name: /^Materials/ }).click({ timeout: 30_000 });
+  const lesson = button(page, "Get the salt back");
+  await page.locator("button[aria-expanded]").first().waitFor();
+  for (const story of await page.locator("button[aria-expanded]").all()) if (!(await lesson.isVisible()) && (await story.getAttribute("aria-expanded")) === "false") await story.click();
+  await lesson.click();
+  await expect(page.locator(".session")).toBeVisible();
+  await play(page, { knows: () => false }, (s) => s.kind === "episode");
+  await button(page, "Filter it").click();
+  await expect(page.getByText("The filter catches nothing! The water and salt go through.")).toBeVisible();
+  await button(page, "⏳ Wait a day").click();
+  await button(page, "⏳ Wait a day").click();
+  await expect(page.getByRole("img", { name: "in the dish: salt" })).toBeVisible();
+  await expect(bubble(page)).toContainText("it stayed behind!");
+  await button(page, "Next ▶").click();
+  for (let i = 0; i < 2; i++) await button(page, "🔥 Hotter").click();
+  await expect(page.getByRole("img", { name: "100 degrees Celsius" })).toBeVisible();
+  await expect(bubble(page)).toContainText("white crystals");
+});

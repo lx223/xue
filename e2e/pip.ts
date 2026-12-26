@@ -14,6 +14,7 @@ import { type DrawWork, withGroup } from "../src/core/making/drawing";
 import { allOf, type SoundWork } from "../src/core/making/sound";
 import type { NetWork } from "../src/core/making/network";
 import type { FindWork } from "../src/core/making/searching";
+import type { LabWork } from "../src/core/making/materials";
 import type { TrickWork } from "../src/core/making/tricks";
 import type { VideoWork } from "../src/core/making/video";
 import type { PretendWork } from "../src/core/making/pretend";
@@ -264,6 +265,12 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
         await root.locator(".match-col").last().getByRole("button").nth(widget.right.findIndex((c) => c.value === r)).click();
       }
       return check.click();
+    case "label-diagram":
+      for (const [spot, label] of answer as [string, string][]) {
+        await root.getByRole("group", { name: "labels" }).getByRole("button", { name: widget.labels.find((l) => l.value === label)!.label, exact: true }).click();
+        await root.locator(".w-spot").nth(widget.targets.findIndex((x) => x.value === spot)).click();
+      }
+      return check.click();
     case "drag-order":
       for (const [i, v] of (answer as string[]).entries()) {
         const { label = v } = widget.items.find((c) => c.value === v)!;
@@ -358,6 +365,7 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
     case "search-engine":
     case "video-editor":
     case "photo-tricks":
+    case "material-lab":
     case "shape-moves":
       if (answer !== widget.start) await make(page, widget, answer as Made);
       return check.click();
@@ -597,7 +605,7 @@ async function solve(root: Locator, widget: BalanceProps & { start: BalanceWork 
 
 /** Make with the tool what the answer made, one tap at a time. Leaves the step unmarked. */
 export async function make(page: Page, widget: Extract<WidgetSpec, { type: MakerSpec["type"] }>, answer: Made) {
-  const root = page.locator(".ve, .pt, .nb, .fe, .ps, .tr, .bs, .ty, .ph, .sm, .se, .sd, .ws, .pu, .sw, .pg, .ld, .st");
+  const root = page.locator(".mt, .ve, .pt, .nb, .fe, .ps, .tr, .bs, .ty, .ph, .sm, .se, .sd, .ws, .pu, .sw, .pg, .ld, .st");
   const press = (name: string | RegExp) => root.getByRole("button", { name, exact: true }).click();
   if (widget.type === "typing") {
     let now = widget.start.text;
@@ -864,6 +872,8 @@ export async function make(page: Page, widget: Extract<WidgetSpec, { type: Maker
       await press("▶ Play");
       await expect(root.locator(".ve-screen[data-playing]")).toHaveCount(0, { timeout: 30_000 });
     }
+  } else if (widget.type === "material-lab") {
+    for (const op of (answer as LabWork).did.slice(widget.start.did.length)) if (!(await page.locator(".together[data-done]").isVisible())) await root.locator(`[data-do="${op}"]`).click();
   } else if (widget.type === "photo-tricks") {
     const want = answer as TrickWork;
     const { start } = widget;
@@ -986,7 +996,7 @@ export function wrongAnswer(a: Answer, widget: WidgetSpec): Answer {
   if (widget.type === "equation-entry") return "1 = 2";
   if (widget.type === "single-choice" || widget.type === "audio-choice") return widget.options!.find((o) => o.value !== a)!.value;
   if (widget.type === "word-build" || widget.type === "sentence-build") return [...(a as string[])].reverse();
-  if (["text-editor", "circuit-build", "spreadsheet", "file-desk", "typing", "photo-editor", "stop-motion", "sound-editor", "shape-drawing", "website", "punctuate", "word-swap", "pegboard", "lucky-dip", "shape-moves", "balance-scale", "sentence-train", "pretend-screen", "network-build", "search-engine", "video-editor", "photo-tricks"].includes(widget.type)) return (widget as Extract<WidgetSpec, { type: "text-editor" }>).start; // handed in as it was
+  if (["text-editor", "circuit-build", "spreadsheet", "file-desk", "typing", "photo-editor", "stop-motion", "sound-editor", "shape-drawing", "website", "punctuate", "word-swap", "pegboard", "lucky-dip", "shape-moves", "balance-scale", "sentence-train", "pretend-screen", "network-build", "search-engine", "video-editor", "photo-tricks", "material-lab"].includes(widget.type)) return (widget as Extract<WidgetSpec, { type: "text-editor" }>).start; // handed in as it was
   if (widget.type === "database") return (widget.start ??= {});
   if (widget.type === "magnet-lab") return widget.start ?? { tried: [] };
   if (widget.type === "light-lab") return (widget.start ??= startOf(widget)); // handed in as it was
@@ -996,7 +1006,8 @@ export function wrongAnswer(a: Answer, widget: WidgetSpec): Answer {
   if (widget.type === "drag-sort") return (a as [string, string][]).map(([item, bucket]) => [item, widget.buckets.find((b) => b.value !== bucket)!.value]);
   if (widget.type === "moon-orbit") return PHASES.find((p) => p !== a)!;
   if (widget.type === "drag-order") return [...(a as string[])].reverse();
-  if (widget.type === "match-pairs") return (a as [string, string][]).map(([l], i, all) => [l, all[(i + 1) % all.length][1]]);
+  if (widget.type === "label-diagram" && (a as [string, string][]).length === 1) return (a as [string, string][]).map(([spot, l]) => [spot, widget.labels.find((x) => x.value !== l)!.value]);
+  if (widget.type === "match-pairs" || widget.type === "label-diagram") return (a as [string, string][]).map(([l], i, all) => [l, all[(i + 1) % all.length][1]]);
   if (widget.type === "solid-count" || widget.type === "cube-fill") return (a as number) - 1;
   if (widget.type === "shape-pick") return widget.shapes.find((x) => x.value !== a)!.value;
   if (widget.type === "net-build") return "overlap"; // checked as it is
