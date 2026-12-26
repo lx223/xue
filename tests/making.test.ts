@@ -8,6 +8,8 @@ import { rubOut, type, typed } from "../src/core/making/typing";
 import { mark, type Pen, putInside, sentenceIs, takeApostrophe, wordsOf, wordText } from "../src/core/making/punctuation";
 import { makeRng } from "../src/core/util/rng";
 import { act, balanceIs, balanceProblems, type BalanceProps, putOn, SIDES, sideSays, signOf, takeOff, tips } from "../src/core/making/balance";
+import { type NetProps, netIs, netProblems, packetsOf, toggleLink, wayFrom } from "../src/core/making/network";
+import { canCrawl, type FindProps, findIs, findProblems, indexOf, results } from "../src/core/making/searching";
 import { actsNow, doAct, goBack, markRow, pretendIs, pretendProblems, type PretendProps, rowsNow } from "../src/core/making/pretend";
 import { couple, shunt, trainIs, trainProblems, type TrainProps, trainText, uncouple } from "../src/core/making/train";
 import { change, chanceIs, chanceProblems, likely, sum, tryIt } from "../src/core/making/chance";
@@ -382,6 +384,92 @@ describe("a balance scale", () => {
     expect(balanceProblems(spec, { ...start, right: { 9: 1, one: 6 } })).toEqual([]);
     expect(balanceProblems(spec, { left: { 8: 1, 7: 1, one: 1 }, right: { ten: 1, one: 6 } })).toHaveLength(2); // the left is fixed, and the 9 stays on
     expect(balanceProblems({ ...solving(5), start: { left: { n: 1 }, right: { one: 5 } }, goals: [{ alone: true }] }, { left: { n: 1 }, right: { one: 6 } })).toHaveLength(1);
+  });
+});
+
+describe("a network", () => {
+  const at: [number, number] = [0, 0];
+  const send = { id: "pic", from: "a", to: "b", icon: "cat" as const, text: "Send it", says: "Here.", packets: 4 };
+  const net: NetProps = {
+    parts: [
+      { id: "a", name: "Ana", icon: "laptop", at },
+      { id: "b", name: "Ben", icon: "laptop", at },
+      { id: "c", name: "Cy", icon: "laptop", at },
+      ...["r", "t", "u"].map((id) => ({ id, name: id, icon: "satellite-antenna" as const, at, passes: true })),
+    ],
+    broken: ["a-b"],
+    sends: [send],
+  };
+  it("joins two parts and takes the cable away again", () => {
+    const one = toggleLink(net, { links: [], sent: ["pic"] }, "r", "a");
+    expect(one).toEqual({ links: ["a-r"] }); // what was sent is forgotten
+    expect(toggleLink(net, one, "a", "r").links).toEqual([]);
+    expect(toggleLink(net, one, "a", "b")).toBe(one); // broken
+  });
+  it("goes the shortest way, and only through what passes things on", () => {
+    expect(wayFrom(net, ["a-c", "b-c"], "a", "b")).toBeUndefined();
+    expect(wayFrom(net, ["a-c", "b-c", "a-t", "t-u", "b-u"], "a", "b")).toEqual(["a", "t", "u", "b"]);
+    expect(wayFrom(net, ["a-t", "t-u", "b-u", "a-r", "b-r"], "a", "b")).toEqual(["a", "r", "b"]);
+  });
+  it("shares packets out between separate ways, and sends lost ones again", () => {
+    const two = { links: ["a-t", "t-u", "b-u", "a-r", "b-r"] };
+    const got = packetsOf(net, two, send);
+    expect(got.map((p) => p.n)).toEqual([2, 1, 4, 3]);
+    expect(packetsOf({ ...net, loses: "b-r" }, two, send).map((p) => p.n)).toEqual([1, 3, 2, 4]);
+    expect(packetsOf(net, { links: ["a-r"] }, send)).toEqual([]);
+  });
+  it("marks what is joined, safe, sent and put together", () => {
+    const one = { links: ["a-r", "b-r"] };
+    const two = { links: [...one.links, "a-t", "b-t"], sent: ["pic"], order: [1, 2, 3, 4] };
+    expect(netIs(one, { joined: [["a", "b"]], apart: [["a", "c"]], through: [["a", "b", "r"]], most: 2 }, net)).toBe(true);
+    expect(netIs(one, { safe: [["a", "b"]] }, net)).toBe(false);
+    expect(netIs(two, { safe: [["a", "b"]], sent: ["pic"], whole: true }, net)).toBe(true);
+    expect(netIs({ ...two, order: [2, 1, 3, 4] }, { whole: true }, net)).toBe(false);
+    expect(netIs(two, { all: true }, net)).toBe(false);
+  });
+  it("finds mistakes in a lesson", () => {
+    const lesson = { ...net, start: { links: [] }, goals: [{ sent: ["pic"] }] };
+    expect(netProblems(lesson, { links: ["a-r", "b-r"], sent: ["pic"] })).toEqual([]);
+    expect(netProblems(lesson, { links: ["r-a", "a-b"], sent: ["pic"] })).toHaveLength(2); // the wrong way round, and broken
+    expect(netProblems(lesson, { links: ["a-r"], sent: ["pic"] })).toEqual(['the answer sends "pic", which can\'t get there']);
+  });
+});
+
+describe("a search engine", () => {
+  const web: FindProps = {
+    words: ["fox", "food", "old"],
+    pages: [
+      { id: "a", title: "Foxes", text: "Food for a fox", links: ["b"], year: 2020 },
+      { id: "b", title: "Shop", text: "Fox fox fox fox", links: ["a"], year: 2026 },
+      { id: "c", title: "Secret", text: "An old fox", links: ["a"] },
+      { id: "d", title: "Buy!", text: "Shoes", ad: true },
+    ],
+  };
+  const ids = (spec: FindProps, words: string[], more = {}) => results(spec, { words, ...more }).map((p) => p.id);
+  it("finds pages with every word, and puts adverts first", () => {
+    expect(ids(web, [])).toEqual([]);
+    expect(ids(web, ["fox", "food"])).toEqual(["d", "a"]);
+    expect(ids(web, ["fox", "food", "old"])).toEqual(["d"]);
+  });
+  it("puts them in order by what counts", () => {
+    const spec: FindProps = { ...web, counting: ["title", "links", "new", "often"] };
+    expect(ids(spec, ["fox"], { counts: ["often"] })[1]).toBe("b");
+    expect(ids(spec, ["fox"], { counts: ["links"] })[1]).toBe("a");
+    expect(ids(spec, ["fox"], { counts: ["new"] })[1]).toBe("b");
+  });
+  it("finds only what the crawler has been to, along the links", () => {
+    const spec: FindProps = { ...web, crawl: "a" };
+    expect(canCrawl(spec, [])).toEqual(["a"]);
+    expect(canCrawl(spec, ["a"])).toEqual(["b"]);
+    expect(canCrawl(spec, ["a", "b"])).toEqual([]); // nothing links to c
+    expect(ids(spec, ["fox"], { been: ["a"] })).toEqual(["d", "a"]);
+    expect(indexOf(spec, ["a", "b"])).toEqual([{ word: "fox", pages: ["a", "b"] }, { word: "food", pages: ["a"] }]);
+  });
+  it("marks a search, and finds mistakes in a lesson", () => {
+    expect(findIs({ words: ["fox", "food"] }, { top: "a", without: ["b"], most: 1, mostWords: 2 }, web)).toBe(true);
+    expect(findIs({ words: ["fox"] }, { finds: ["a", "b"], most: 2 }, web)).toBe(false);
+    expect(findProblems({ ...web, start: { words: [] }, goals: [{ top: "a" }] }, { words: ["fox"] })).toEqual([]);
+    expect(findProblems({ ...web, crawl: "a", start: { words: [] }, goals: [{ top: "x" }] }, { words: ["cat"], been: ["a", "c"] })).toHaveLength(3);
   });
 });
 

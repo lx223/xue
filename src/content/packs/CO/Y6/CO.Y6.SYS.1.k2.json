@@ -15,142 +15,280 @@
     "title": "What the internet lets us do",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "header": [
-              "Service",
-              "What it does"
-            ],
-            "rows": [
-              [
-                "web",
-                "pages and links"
-              ],
-              [
-                "email",
-                "letters"
-              ],
-              [
-                "video call",
-                "see and talk"
-              ],
-              [
-                "streaming",
-                "watch and listen"
-              ],
-              [
-                "cloud storage",
-                "keep files"
-              ]
-            ]
-          }
-        },
-        "seconds": 6,
-        "say": "The internet is one network. But look how many services run on it!"
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "icon",
-                "icon": "cloud"
-              },
-              {
-                "kind": "icon",
-                "icon": "right-arrow"
-              },
-              {
-                "kind": "pictures",
-                "pic": "server",
-                "count": 1,
-                "size": "small"
-              }
-            ]
-          }
-        },
-        "seconds": 6,
-        "say": "Cloud storage isn't in the sky. Your files are on someone else's servers."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "television"
-          }
-        },
-        "seconds": 6,
-        "say": "Streaming sends a film in packets, just in time for you to watch."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "pictures",
-            "pic": "tablet",
-            "count": 1
-          }
-        },
-        "seconds": 9,
-        "say": "My tablet broke! I thought my photos were gone. They were in cloud storage. Where are they really?",
+        "say": "Splash! My tablet fell in the bath. I'd saved my photos in the cloud. Are they up in the sky now? Get them onto my new tablet!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "network-build",
+            "parts": [
               {
-                "label": "on servers, so I can get them on another device",
-                "value": "on servers, so I can get them on another device"
+                "id": "t",
+                "name": "My tablet",
+                "icon": "mobile-phone",
+                "at": [
+                  12,
+                  26
+                ]
               },
               {
-                "label": "inside the broken tablet only",
-                "value": "inside the broken tablet only"
+                "id": "r",
+                "name": "Router",
+                "icon": "satellite-antenna",
+                "at": [
+                  42,
+                  50
+                ],
+                "passes": true
+              },
+              {
+                "id": "s",
+                "name": "Cloud server",
+                "icon": "cloud",
+                "at": [
+                  84,
+                  26
+                ]
+              },
+              {
+                "id": "n",
+                "name": "New tablet",
+                "icon": "mobile-phone",
+                "at": [
+                  12,
+                  78
+                ]
+              }
+            ],
+            "sends": [
+              {
+                "id": "get",
+                "from": "s",
+                "to": "n",
+                "icon": "camera",
+                "text": "Get my photos",
+                "says": "There they are! They were on a server all along."
+              }
+            ],
+            "fixed": [
+              "r-s"
+            ],
+            "broken": [
+              "r-t"
+            ],
+            "start": {
+              "links": []
+            },
+            "goals": [
+              {
+                "sent": [
+                  "get"
+                ]
               }
             ]
           },
-          "answer": "on servers, so I can get them on another device",
+          "answer": {
+            "links": [
+              "n-r"
+            ],
+            "sent": [
+              "get"
+            ]
+          },
           "react": {
-            "correct": "Yes! Sign in on another device and they're there.",
-            "other": "They're kept on servers. Sign in on another device to see them."
+            "correct": "The cloud isn't in the sky. It's a server in a building, and any of my devices can ask it.",
+            "other": "Join my new tablet to the router. Then ask the server."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "globe-showing-europe-africa"
-          }
-        },
-        "seconds": 8,
-        "say": "Your turn. Kofi's team is spread over three countries. They must edit one plan together. Which service?",
+        "say": "Film night! The film comes in packets, just in time. But they're out of order! Mend the picture.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "network-build",
+            "parts": [
               {
-                "label": "a shared online document",
-                "value": "a shared online document"
+                "id": "s",
+                "name": "Film server",
+                "icon": "card-index",
+                "at": [
+                  10,
+                  50
+                ]
               },
               {
-                "label": "a DVD in the post",
-                "value": "a DVD in the post"
+                "id": "r",
+                "name": "Router 1",
+                "icon": "satellite-antenna",
+                "at": [
+                  48,
+                  18
+                ],
+                "passes": true
               },
               {
-                "label": "a paper noticeboard",
-                "value": "a paper noticeboard"
+                "id": "t",
+                "name": "Router 2",
+                "icon": "satellite-antenna",
+                "at": [
+                  34,
+                  82
+                ],
+                "passes": true
+              },
+              {
+                "id": "u",
+                "name": "Router 3",
+                "icon": "satellite-antenna",
+                "at": [
+                  64,
+                  82
+                ],
+                "passes": true
+              },
+              {
+                "id": "m",
+                "name": "My TV",
+                "icon": "television",
+                "at": [
+                  90,
+                  50
+                ]
+              }
+            ],
+            "sends": [
+              {
+                "id": "film",
+                "from": "s",
+                "to": "m",
+                "icon": "unicorn",
+                "text": "Play the film",
+                "says": "Here come the packets!",
+                "packets": 4
+              }
+            ],
+            "locked": true,
+            "start": {
+              "links": [
+                "r-s",
+                "m-r",
+                "s-t",
+                "t-u",
+                "m-u"
+              ]
+            },
+            "goals": [
+              {
+                "sent": [
+                  "film"
+                ],
+                "whole": true
               }
             ]
           },
-          "answer": "a shared online document",
+          "answer": {
+            "links": [
+              "r-s",
+              "m-r",
+              "s-t",
+              "t-u",
+              "m-u"
+            ],
+            "sent": [
+              "film"
+            ],
+            "order": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
           "react": {
-            "correct": "Yes! Everyone edits the same copy.",
-            "other": "A shared document lets all of them edit one copy at once."
+            "correct": "Your TV does that many times a second. That's streaming!",
+            "other": "Play the film. Then tap the packets in order."
+          }
+        }
+      },
+      {
+        "say": "Kofi's team is in three countries, and they all want to write the same plan at once. Set them up!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "pretend-screen",
+            "app": "plain",
+            "title": "Pick a service",
+            "rows": [
+              {
+                "icon": "clipboard",
+                "as": "heading",
+                "t": "Three people, one plan"
+              }
+            ],
+            "acts": [
+              {
+                "id": "mail",
+                "text": "Send copies by e-mail",
+                "icon": "e-mail",
+                "says": "Now there are three different plans. What a muddle!"
+              },
+              {
+                "id": "doc",
+                "text": "Use a shared document",
+                "icon": "notebook",
+                "adds": [
+                  {
+                    "icon": "check-mark-button",
+                    "as": "small",
+                    "t": "The plan: a shared document"
+                  }
+                ],
+                "says": "Everyone sees every change straight away."
+              },
+              {
+                "id": "call",
+                "text": "Have a video call too",
+                "icon": "video-camera",
+                "if": [
+                  "doc"
+                ],
+                "adds": [
+                  {
+                    "icon": "check-mark-button",
+                    "as": "small",
+                    "t": "To talk: a video call"
+                  }
+                ],
+                "says": "Now they can talk while they write."
+              },
+              {
+                "id": "film",
+                "text": "Stream a film",
+                "icon": "television",
+                "says": "Lovely, but there's still no plan."
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "did": [
+                  "doc",
+                  "call"
+                ]
+              }
+            ]
+          },
+          "answer": {
+            "did": [
+              "doc",
+              "call"
+            ]
+          },
+          "react": {
+            "correct": "One internet, lots of services. Pick the one that fits the job!",
+            "other": "Go back. They need one plan that all three can change."
           }
         }
       }
@@ -313,6 +451,395 @@
             ],
             "answer": "packets are arriving too slowly",
             "explain": "It has to wait until the next part arrives."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "screen",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Save the story to the cloud.",
+            "widget": {
+              "type": "network-build",
+              "parts": [
+                {
+                  "id": "t",
+                  "name": "Tablet",
+                  "icon": "mobile-phone",
+                  "at": [
+                    14,
+                    50
+                  ]
+                },
+                {
+                  "id": "r",
+                  "name": "Router",
+                  "icon": "satellite-antenna",
+                  "at": [
+                    50,
+                    50
+                  ],
+                  "passes": true
+                },
+                {
+                  "id": "s",
+                  "name": "Cloud server",
+                  "icon": "cloud",
+                  "at": [
+                    86,
+                    50
+                  ]
+                }
+              ],
+              "sends": [
+                {
+                  "id": "save",
+                  "from": "t",
+                  "to": "s",
+                  "icon": "notebook",
+                  "text": "Save it",
+                  "says": "Safe on the server."
+                }
+              ],
+              "start": {
+                "links": [
+                  "r-s"
+                ]
+              },
+              "goals": [
+                {
+                  "sent": [
+                    "save"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "links": [
+                "r-s",
+                "r-t"
+              ],
+              "sent": [
+                "save"
+              ]
+            },
+            "answerText": "join the tablet, then save it",
+            "explain": "The cloud is a server that you reach over the internet."
+          },
+          {
+            "band": 1,
+            "prompt": "Ring the 3 services that use the internet.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "Services",
+              "rows": [
+                {
+                  "id": "a",
+                  "icon": "video-camera",
+                  "t": "A video call"
+                },
+                {
+                  "id": "b",
+                  "icon": "envelope",
+                  "t": "A paper letter"
+                },
+                {
+                  "id": "c",
+                  "icon": "television",
+                  "t": "Streaming a film"
+                },
+                {
+                  "id": "d",
+                  "icon": "e-mail",
+                  "t": "E-mail"
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "a",
+                    "c",
+                    "d"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "a",
+                "c",
+                "d"
+              ]
+            },
+            "answerText": "A video call; Streaming a film; E-mail",
+            "explain": "A paper letter goes by post."
+          },
+          {
+            "band": 2,
+            "prompt": "Ring where photos in the cloud really are.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "Where are they?",
+              "rows": [
+                {
+                  "id": "a",
+                  "icon": "cloud",
+                  "t": "In the sky"
+                },
+                {
+                  "id": "b",
+                  "icon": "office-building",
+                  "t": "On a company's servers"
+                },
+                {
+                  "id": "c",
+                  "icon": "mobile-phone",
+                  "t": "Only in your tablet"
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "b"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "b"
+              ]
+            },
+            "answerText": "On a company's servers",
+            "explain": "They're on servers in big buildings."
+          },
+          {
+            "band": 2,
+            "prompt": "The film keeps stopping. Give it a second way through, so that one bad cable doesn't matter.",
+            "widget": {
+              "type": "network-build",
+              "parts": [
+                {
+                  "id": "s",
+                  "name": "Film server",
+                  "icon": "card-index",
+                  "at": [
+                    12,
+                    50
+                  ]
+                },
+                {
+                  "id": "r",
+                  "name": "Router 1",
+                  "icon": "satellite-antenna",
+                  "at": [
+                    50,
+                    20
+                  ],
+                  "passes": true
+                },
+                {
+                  "id": "t",
+                  "name": "Router 2",
+                  "icon": "satellite-antenna",
+                  "at": [
+                    50,
+                    80
+                  ],
+                  "passes": true
+                },
+                {
+                  "id": "m",
+                  "name": "TV",
+                  "icon": "television",
+                  "at": [
+                    88,
+                    50
+                  ]
+                }
+              ],
+              "start": {
+                "links": [
+                  "r-s",
+                  "m-r"
+                ]
+              },
+              "goals": [
+                {
+                  "safe": [
+                    [
+                      "s",
+                      "m"
+                    ]
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "links": [
+                "r-s",
+                "m-r",
+                "s-t",
+                "m-t"
+              ]
+            },
+            "answerText": "another way, through router 2",
+            "explain": "With two ways, the packets keep coming."
+          },
+          {
+            "band": 3,
+            "prompt": "Two people work on one plan. Send both changes to the server, and then to the other person.",
+            "widget": {
+              "type": "network-build",
+              "parts": [
+                {
+                  "id": "a",
+                  "name": "Kofi",
+                  "icon": "laptop",
+                  "at": [
+                    12,
+                    24
+                  ]
+                },
+                {
+                  "id": "b",
+                  "name": "Lena",
+                  "icon": "laptop",
+                  "at": [
+                    12,
+                    78
+                  ]
+                },
+                {
+                  "id": "r",
+                  "name": "Router",
+                  "icon": "satellite-antenna",
+                  "at": [
+                    44,
+                    50
+                  ],
+                  "passes": true
+                },
+                {
+                  "id": "s",
+                  "name": "Plan server",
+                  "icon": "card-index",
+                  "at": [
+                    84,
+                    50
+                  ]
+                }
+              ],
+              "sends": [
+                {
+                  "id": "k",
+                  "from": "a",
+                  "to": "s",
+                  "icon": "pencil",
+                  "text": "Kofi writes",
+                  "says": "The server has Kofi's change."
+                },
+                {
+                  "id": "l",
+                  "from": "s",
+                  "to": "b",
+                  "icon": "notebook",
+                  "text": "Lena sees it",
+                  "says": "Lena sees it at once."
+                }
+              ],
+              "start": {
+                "links": [
+                  "a-r",
+                  "r-s"
+                ]
+              },
+              "goals": [
+                {
+                  "sent": [
+                    "k",
+                    "l"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "links": [
+                "a-r",
+                "r-s",
+                "b-r"
+              ],
+              "sent": [
+                "k",
+                "l"
+              ]
+            },
+            "answerText": "join Lena, then send both",
+            "explain": "The server keeps one plan for everyone."
+          },
+          {
+            "band": 3,
+            "prompt": "Ring the 2 good things about keeping work in the cloud.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "Why the cloud?",
+              "rows": [
+                {
+                  "id": "a",
+                  "t": "You still have it if your laptop breaks."
+                },
+                {
+                  "id": "b",
+                  "t": "It works with no internet at all."
+                },
+                {
+                  "id": "c",
+                  "t": "You can open it on another device."
+                },
+                {
+                  "id": "d",
+                  "t": "Nobody else could ever see it."
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "a",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "a",
+                "c"
+              ]
+            },
+            "answerText": "You still have it if your laptop breaks.; You can open it on another device.",
+            "explain": "But you need the internet, and should check who can see it."
           }
         ]
       }

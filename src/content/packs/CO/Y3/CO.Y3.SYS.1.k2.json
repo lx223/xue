@@ -15,164 +15,274 @@
     "title": "What a computer network is for",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "laptop"
-          }
-        },
-        "seconds": 6,
-        "say": "One laptop on its own can only use what's on it."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "icon",
-                "icon": "laptop"
-              },
-              {
-                "kind": "icon",
-                "icon": "link"
-              },
-              {
-                "kind": "icon",
-                "icon": "desktop-computer"
-              },
-              {
-                "kind": "icon",
-                "icon": "link"
-              },
-              {
-                "kind": "icon",
-                "icon": "printer"
-              }
-            ]
-          }
-        },
-        "seconds": 5,
-        "say": "Join them up, and they can share. That's a network."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "header": [
-              "A network lets you"
-            ],
-            "rows": [
-              [
-                "share a printer"
-              ],
-              [
-                "share files"
-              ],
-              [
-                "send messages"
-              ]
-            ]
-          }
-        },
-        "seconds": 5,
-        "say": "On a school network, 30 children can use one printer."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "icon",
-                "icon": "desktop-computer"
-              },
-              {
-                "kind": "icon",
-                "icon": "link"
-              },
-              {
-                "kind": "icon",
-                "icon": "desktop-computer"
-              }
-            ]
-          }
-        },
-        "seconds": 9,
-        "say": "Our classroom computers use cables, not wifi. I said that's not a network! What makes it a network?",
+        "say": "My laptop is all alone. I press print, and nothing happens! Join things up, then send my drawing.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "network-build",
+            "parts": [
               {
-                "label": "the wifi",
-                "value": "the wifi"
+                "id": "a",
+                "name": "Laptop",
+                "icon": "laptop",
+                "at": [
+                  16,
+                  50
+                ]
               },
               {
-                "label": "the computers are joined and can share",
-                "value": "the computers are joined and can share"
+                "id": "r",
+                "name": "Router",
+                "icon": "satellite-antenna",
+                "at": [
+                  50,
+                  50
+                ],
+                "passes": true
+              },
+              {
+                "id": "p",
+                "name": "Printer",
+                "icon": "printer",
+                "at": [
+                  84,
+                  50
+                ]
+              }
+            ],
+            "sends": [
+              {
+                "id": "print",
+                "from": "a",
+                "to": "p",
+                "icon": "artist-palette",
+                "text": "Print it",
+                "says": "Whirr! Out comes my drawing."
+              }
+            ],
+            "start": {
+              "links": []
+            },
+            "goals": [
+              {
+                "sent": [
+                  "print"
+                ]
               }
             ]
           },
-          "answer": "the computers are joined and can share",
-          "diagnose": [
-            {
-              "response": "the wifi",
-              "key": "network_is_wifi"
-            }
-          ],
+          "answer": {
+            "links": [
+              "a-r",
+              "p-r"
+            ],
+            "sent": [
+              "print"
+            ]
+          },
           "react": {
-            "correct": "Yes! Cables or wifi, it's still a network.",
-            "other": "Being joined up so they can share makes a network. Cables work too.",
-            "network_is_wifi": "I thought so too! But cables join them just as well."
+            "correct": "Joined up, they can share. That's a network!",
+            "other": "The drawing needs a way through. Join the laptop, the router and the printer."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "icon",
-                "icon": "desktop-computer"
-              },
-              {
-                "kind": "icon",
-                "icon": "desktop-computer"
-              }
-            ]
-          }
-        },
-        "seconds": 8,
-        "say": "Your turn. Priya starts a story on one school computer and finishes it on another. How?",
+        "say": "Priya starts a story on one computer, and wants to finish it on the other. Help her!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "network-build",
+            "parts": [
               {
-                "label": "It is saved on the network",
-                "value": "It is saved on the network"
+                "id": "a",
+                "name": "Computer 1",
+                "icon": "desktop-computer",
+                "at": [
+                  15,
+                  24
+                ]
               },
               {
-                "label": "It walked across the room",
-                "value": "It walked across the room"
+                "id": "b",
+                "name": "Computer 2",
+                "icon": "desktop-computer",
+                "at": [
+                  15,
+                  76
+                ]
               },
               {
-                "label": "Both computers guessed it",
-                "value": "Both computers guessed it"
+                "id": "r",
+                "name": "Router",
+                "icon": "satellite-antenna",
+                "at": [
+                  50,
+                  50
+                ],
+                "passes": true
+              },
+              {
+                "id": "s",
+                "name": "Shared files",
+                "icon": "file-folder",
+                "at": [
+                  84,
+                  50
+                ]
+              }
+            ],
+            "sends": [
+              {
+                "id": "save",
+                "from": "a",
+                "to": "s",
+                "icon": "notebook",
+                "text": "Save it from computer 1",
+                "says": "Saved in the shared files."
+              },
+              {
+                "id": "open",
+                "from": "s",
+                "to": "b",
+                "icon": "notebook",
+                "text": "Open it on computer 2",
+                "says": "There it is! Priya writes on."
+              }
+            ],
+            "start": {
+              "links": [
+                "a-r"
+              ]
+            },
+            "goals": [
+              {
+                "sent": [
+                  "save",
+                  "open"
+                ]
               }
             ]
           },
-          "answer": "It is saved on the network",
+          "answer": {
+            "links": [
+              "a-r",
+              "b-r",
+              "r-s"
+            ],
+            "sent": [
+              "save",
+              "open"
+            ]
+          },
           "react": {
-            "correct": "Yes! Both computers can reach the same file.",
-            "other": "The story is saved where every computer on the network can reach it."
+            "correct": "The story lives in the shared files. Any computer on the network can open it!",
+            "other": "Both computers need a way to the shared files. Then save it, and open it."
+          }
+        }
+      },
+      {
+        "say": "There's no wifi in this classroom, only cables. So I said that it's no network! Join all four laptops to the printer, and see.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "network-build",
+            "parts": [
+              {
+                "id": "a",
+                "name": "Ana",
+                "icon": "laptop",
+                "at": [
+                  12,
+                  14
+                ]
+              },
+              {
+                "id": "b",
+                "name": "Kofi",
+                "icon": "laptop",
+                "at": [
+                  12,
+                  80
+                ]
+              },
+              {
+                "id": "c",
+                "name": "Mei",
+                "icon": "laptop",
+                "at": [
+                  88,
+                  14
+                ]
+              },
+              {
+                "id": "d",
+                "name": "Jun",
+                "icon": "laptop",
+                "at": [
+                  88,
+                  80
+                ]
+              },
+              {
+                "id": "r",
+                "name": "Router",
+                "icon": "satellite-antenna",
+                "at": [
+                  50,
+                  32
+                ],
+                "passes": true
+              },
+              {
+                "id": "p",
+                "name": "Printer",
+                "icon": "printer",
+                "at": [
+                  50,
+                  92
+                ]
+              }
+            ],
+            "start": {
+              "links": [
+                "p-r"
+              ]
+            },
+            "goals": [
+              {
+                "joined": [
+                  [
+                    "a",
+                    "p"
+                  ],
+                  [
+                    "b",
+                    "p"
+                  ],
+                  [
+                    "c",
+                    "p"
+                  ],
+                  [
+                    "d",
+                    "p"
+                  ]
+                ]
+              }
+            ]
+          },
+          "answer": {
+            "links": [
+              "p-r",
+              "a-r",
+              "b-r",
+              "c-r",
+              "d-r"
+            ]
+          },
+          "react": {
+            "correct": "Four children, one printer, no wifi. Sharing is what makes it a network!",
+            "other": "Every laptop needs a way to the printer. The router passes things on."
           }
         }
       }
@@ -386,6 +496,467 @@
           4,
           4,
           5
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "screen",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Join the tablet and the printer, so that they can share.",
+            "widget": {
+              "type": "network-build",
+              "parts": [
+                {
+                  "id": "a",
+                  "name": "Tablet",
+                  "icon": "mobile-phone",
+                  "at": [
+                    16,
+                    50
+                  ]
+                },
+                {
+                  "id": "r",
+                  "name": "Router",
+                  "icon": "satellite-antenna",
+                  "at": [
+                    50,
+                    50
+                  ],
+                  "passes": true
+                },
+                {
+                  "id": "p",
+                  "name": "Printer",
+                  "icon": "printer",
+                  "at": [
+                    84,
+                    50
+                  ]
+                }
+              ],
+              "start": {
+                "links": []
+              },
+              "goals": [
+                {
+                  "joined": [
+                    [
+                      "a",
+                      "p"
+                    ]
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "links": [
+                "a-r",
+                "p-r"
+              ]
+            },
+            "answerText": "tablet to router to printer",
+            "explain": "The router joins them."
+          },
+          {
+            "band": 1,
+            "prompt": "Print the poster.",
+            "widget": {
+              "type": "network-build",
+              "parts": [
+                {
+                  "id": "a",
+                  "name": "Laptop",
+                  "icon": "laptop",
+                  "at": [
+                    16,
+                    50
+                  ]
+                },
+                {
+                  "id": "r",
+                  "name": "Router",
+                  "icon": "satellite-antenna",
+                  "at": [
+                    50,
+                    50
+                  ],
+                  "passes": true
+                },
+                {
+                  "id": "p",
+                  "name": "Printer",
+                  "icon": "printer",
+                  "at": [
+                    84,
+                    50
+                  ]
+                }
+              ],
+              "sends": [
+                {
+                  "id": "print",
+                  "from": "a",
+                  "to": "p",
+                  "icon": "scroll",
+                  "text": "Print it",
+                  "says": "Whirr! Here it comes."
+                }
+              ],
+              "start": {
+                "links": [
+                  "a-r"
+                ]
+              },
+              "goals": [
+                {
+                  "sent": [
+                    "print"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "links": [
+                "a-r",
+                "p-r"
+              ],
+              "sent": [
+                "print"
+              ]
+            },
+            "answerText": "join the printer, then print",
+            "explain": "The printer wasn't on the network."
+          },
+          {
+            "band": 2,
+            "prompt": "One laptop isn't on the network. Find it, and join it.",
+            "widget": {
+              "type": "network-build",
+              "parts": [
+                {
+                  "id": "a",
+                  "name": "Ana",
+                  "icon": "laptop",
+                  "at": [
+                    15,
+                    25
+                  ]
+                },
+                {
+                  "id": "b",
+                  "name": "Kofi",
+                  "icon": "laptop",
+                  "at": [
+                    15,
+                    75
+                  ]
+                },
+                {
+                  "id": "c",
+                  "name": "Mei",
+                  "icon": "laptop",
+                  "at": [
+                    85,
+                    25
+                  ]
+                },
+                {
+                  "id": "r",
+                  "name": "Router",
+                  "icon": "satellite-antenna",
+                  "at": [
+                    50,
+                    50
+                  ],
+                  "passes": true
+                },
+                {
+                  "id": "p",
+                  "name": "Printer",
+                  "icon": "printer",
+                  "at": [
+                    85,
+                    75
+                  ]
+                }
+              ],
+              "start": {
+                "links": [
+                  "a-r",
+                  "c-r",
+                  "p-r"
+                ]
+              },
+              "goals": [
+                {
+                  "all": true
+                }
+              ]
+            },
+            "answer": {
+              "links": [
+                "a-r",
+                "c-r",
+                "p-r",
+                "b-r"
+              ]
+            },
+            "answerText": "Kofi's laptop to the router",
+            "explain": "Kofi's laptop had no cable."
+          },
+          {
+            "band": 2,
+            "prompt": "Take Zed's computer off the network. Leave the others on it.",
+            "widget": {
+              "type": "network-build",
+              "parts": [
+                {
+                  "id": "a",
+                  "name": "Ana",
+                  "icon": "laptop",
+                  "at": [
+                    15,
+                    25
+                  ]
+                },
+                {
+                  "id": "z",
+                  "name": "Zed",
+                  "icon": "skull",
+                  "at": [
+                    15,
+                    75
+                  ]
+                },
+                {
+                  "id": "c",
+                  "name": "Mei",
+                  "icon": "laptop",
+                  "at": [
+                    85,
+                    25
+                  ]
+                },
+                {
+                  "id": "r",
+                  "name": "Router",
+                  "icon": "satellite-antenna",
+                  "at": [
+                    50,
+                    50
+                  ],
+                  "passes": true
+                },
+                {
+                  "id": "p",
+                  "name": "Printer",
+                  "icon": "printer",
+                  "at": [
+                    85,
+                    75
+                  ]
+                }
+              ],
+              "start": {
+                "links": [
+                  "a-r",
+                  "c-r",
+                  "p-r",
+                  "r-z"
+                ]
+              },
+              "goals": [
+                {
+                  "apart": [
+                    [
+                      "z",
+                      "p"
+                    ]
+                  ],
+                  "joined": [
+                    [
+                      "a",
+                      "p"
+                    ],
+                    [
+                      "c",
+                      "p"
+                    ]
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "links": [
+                "a-r",
+                "c-r",
+                "p-r"
+              ]
+            },
+            "answerText": "take away Zed's cable",
+            "explain": "Without a cable, Zed can't share."
+          },
+          {
+            "band": 3,
+            "prompt": "Join all four laptops to each other. Use only 4 cables.",
+            "widget": {
+              "type": "network-build",
+              "parts": [
+                {
+                  "id": "a",
+                  "name": "Ana",
+                  "icon": "laptop",
+                  "at": [
+                    15,
+                    25
+                  ]
+                },
+                {
+                  "id": "b",
+                  "name": "Kofi",
+                  "icon": "laptop",
+                  "at": [
+                    15,
+                    75
+                  ]
+                },
+                {
+                  "id": "c",
+                  "name": "Mei",
+                  "icon": "laptop",
+                  "at": [
+                    85,
+                    25
+                  ]
+                },
+                {
+                  "id": "d",
+                  "name": "Jun",
+                  "icon": "laptop",
+                  "at": [
+                    85,
+                    75
+                  ]
+                },
+                {
+                  "id": "r",
+                  "name": "Router",
+                  "icon": "satellite-antenna",
+                  "at": [
+                    50,
+                    50
+                  ],
+                  "passes": true
+                }
+              ],
+              "start": {
+                "links": []
+              },
+              "goals": [
+                {
+                  "all": true,
+                  "most": 4
+                }
+              ]
+            },
+            "answer": {
+              "links": [
+                "a-r",
+                "b-r",
+                "c-r",
+                "d-r"
+              ]
+            },
+            "answerText": "each laptop to the router",
+            "explain": "One cable each, all to the router."
+          },
+          {
+            "band": 3,
+            "prompt": "Mei wants to see Ana's photo. Send it.",
+            "widget": {
+              "type": "network-build",
+              "parts": [
+                {
+                  "id": "a",
+                  "name": "Ana",
+                  "icon": "laptop",
+                  "at": [
+                    15,
+                    30
+                  ]
+                },
+                {
+                  "id": "r",
+                  "name": "Router",
+                  "icon": "satellite-antenna",
+                  "at": [
+                    38,
+                    70
+                  ],
+                  "passes": true
+                },
+                {
+                  "id": "t",
+                  "name": "Router 2",
+                  "icon": "satellite-antenna",
+                  "at": [
+                    62,
+                    30
+                  ],
+                  "passes": true
+                },
+                {
+                  "id": "c",
+                  "name": "Mei",
+                  "icon": "laptop",
+                  "at": [
+                    85,
+                    70
+                  ]
+                }
+              ],
+              "sends": [
+                {
+                  "id": "pic",
+                  "from": "a",
+                  "to": "c",
+                  "icon": "camera",
+                  "text": "Send the photo",
+                  "says": "Mei says: lovely!"
+                }
+              ],
+              "start": {
+                "links": [
+                  "a-r",
+                  "c-t"
+                ]
+              },
+              "goals": [
+                {
+                  "sent": [
+                    "pic"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "links": [
+                "a-r",
+                "c-t",
+                "r-t"
+              ],
+              "sent": [
+                "pic"
+              ]
+            },
+            "answerText": "join the two routers, then send it",
+            "explain": "The two routers had to be joined."
+          }
         ]
       }
     }

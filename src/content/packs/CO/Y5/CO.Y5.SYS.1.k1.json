@@ -15,129 +15,305 @@
     "title": "Computer systems all around us",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "icon",
-                "icon": "canned-food"
-              },
-              {
-                "kind": "icon",
-                "icon": "right-arrow"
-              },
-              {
-                "kind": "icon",
-                "icon": "convenience-store"
-              }
-            ]
-          }
-        },
-        "seconds": 6,
-        "say": "Beep! The till reads a tin of beans. But that's only the start."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "header": [
-              "Part",
-              "Its job"
-            ],
-            "rows": [
-              [
-                "till",
-                "reads the barcode"
-              ],
-              [
-                "server",
-                "finds price, counts stock"
-              ],
-              [
-                "warehouse",
-                "sends more tins"
-              ]
-            ]
-          }
-        },
-        "seconds": 8,
-        "say": "The till asks a server for the price. The server also counts how many tins are left."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "a system",
-          "sub": "parts that work together"
-        },
-        "seconds": 4,
-        "say": "Lots of parts, one job. That's a system."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "convenience-store"
-          }
-        },
-        "seconds": 7,
-        "say": "I thought the till knew every price by itself. What happens when the price changes?",
+        "say": "Beep! I thought that the till knew every price by itself. Scan the beans, and see who really knows!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "network-build",
+            "parts": [
               {
-                "label": "someone changes it on the server",
-                "value": "someone changes it on the server"
+                "id": "t",
+                "name": "Till 1",
+                "icon": "shopping-cart",
+                "at": [
+                  14,
+                  22
+                ]
               },
               {
-                "label": "someone fixes every till by hand",
-                "value": "someone fixes every till by hand"
+                "id": "u",
+                "name": "Till 2",
+                "icon": "shopping-cart",
+                "at": [
+                  14,
+                  78
+                ]
+              },
+              {
+                "id": "r",
+                "name": "Router",
+                "icon": "satellite-antenna",
+                "at": [
+                  46,
+                  50
+                ],
+                "passes": true
+              },
+              {
+                "id": "s",
+                "name": "Shop server",
+                "icon": "card-index",
+                "at": [
+                  82,
+                  50
+                ]
+              }
+            ],
+            "sends": [
+              {
+                "id": "ask",
+                "from": "t",
+                "to": "s",
+                "icon": "canned-food",
+                "text": "Scan the beans",
+                "says": "The server looks up the beans."
+              },
+              {
+                "id": "ans",
+                "from": "s",
+                "to": "t",
+                "icon": "coin",
+                "text": "Send the price back",
+                "says": "Beep! 45p. And one tin fewer in the list."
+              }
+            ],
+            "start": {
+              "links": [
+                "r-u",
+                "r-s"
+              ]
+            },
+            "goals": [
+              {
+                "sent": [
+                  "ask",
+                  "ans"
+                ]
               }
             ]
           },
-          "answer": "someone changes it on the server",
+          "answer": {
+            "links": [
+              "r-u",
+              "r-s",
+              "r-t"
+            ],
+            "sent": [
+              "ask",
+              "ans"
+            ]
+          },
           "react": {
-            "correct": "Yes! Every till asks the same server.",
-            "other": "The price is kept in one place. All the tills ask for it."
+            "correct": "The till reads, the server knows. Together they're a system!",
+            "other": "Till 1 can't reach anyone yet. Join it up. Then ask, and send the answer back."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "bus"
-          }
-        },
-        "seconds": 8,
-        "say": "Your turn. A bus stop sign says: 4 minutes. What tells it where the bus is?",
+        "say": "The price goes up to 50p. How many tills must I change? Hmm! Change it in the right place, then ask from both tills.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "network-build",
+            "parts": [
               {
-                "label": "the bus sends its position over a network",
-                "value": "the bus sends its position over a network"
+                "id": "m",
+                "name": "Manager",
+                "icon": "woman",
+                "at": [
+                  82,
+                  14
+                ]
               },
               {
-                "label": "the sign can see the bus",
-                "value": "the sign can see the bus"
+                "id": "t",
+                "name": "Till 1",
+                "icon": "shopping-cart",
+                "at": [
+                  14,
+                  22
+                ]
               },
               {
-                "label": "the driver shouts",
-                "value": "the driver shouts"
+                "id": "u",
+                "name": "Till 2",
+                "icon": "shopping-cart",
+                "at": [
+                  14,
+                  78
+                ]
+              },
+              {
+                "id": "r",
+                "name": "Router",
+                "icon": "satellite-antenna",
+                "at": [
+                  46,
+                  50
+                ],
+                "passes": true
+              },
+              {
+                "id": "s",
+                "name": "Shop server",
+                "icon": "card-index",
+                "at": [
+                  82,
+                  60
+                ]
+              }
+            ],
+            "sends": [
+              {
+                "id": "new",
+                "from": "m",
+                "to": "s",
+                "icon": "pencil",
+                "text": "Change the price to 50p",
+                "says": "The server knows: 50p."
+              },
+              {
+                "id": "t1",
+                "from": "s",
+                "to": "t",
+                "icon": "coin",
+                "text": "Ask from till 1",
+                "says": "Beep! 50p."
+              },
+              {
+                "id": "t2",
+                "from": "s",
+                "to": "u",
+                "icon": "coin",
+                "text": "Ask from till 2",
+                "says": "Beep! 50p here too."
+              }
+            ],
+            "start": {
+              "links": [
+                "r-s",
+                "r-t",
+                "r-u"
+              ]
+            },
+            "goals": [
+              {
+                "sent": [
+                  "new",
+                  "t1",
+                  "t2"
+                ]
               }
             ]
           },
-          "answer": "the bus sends its position over a network",
+          "answer": {
+            "links": [
+              "r-s",
+              "r-t",
+              "r-u",
+              "m-s"
+            ],
+            "sent": [
+              "new",
+              "t1",
+              "t2"
+            ]
+          },
           "react": {
-            "correct": "Yes! Then a computer works out the time.",
-            "other": "The bus sends its position. A computer works out how long it will be."
+            "correct": "One change on the server, and every till knows. That's why the prices live there!",
+            "other": "Join the manager to the server. Change the price, then ask from both tills."
+          }
+        }
+      },
+      {
+        "say": "Now build a system yourself. The bus must tell the sign at the stop where it is, so that the sign can say: 4 minutes!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "network-build",
+            "parts": [
+              {
+                "id": "b",
+                "name": "Bus",
+                "icon": "bus",
+                "at": [
+                  12,
+                  24
+                ]
+              },
+              {
+                "id": "g",
+                "name": "Mast",
+                "icon": "satellite-antenna",
+                "at": [
+                  38,
+                  50
+                ],
+                "passes": true
+              },
+              {
+                "id": "s",
+                "name": "Bus server",
+                "icon": "card-index",
+                "at": [
+                  64,
+                  18
+                ]
+              },
+              {
+                "id": "q",
+                "name": "Sign",
+                "icon": "placard",
+                "at": [
+                  88,
+                  76
+                ]
+              }
+            ],
+            "sends": [
+              {
+                "id": "where",
+                "from": "b",
+                "to": "s",
+                "icon": "triangular-flag",
+                "text": "The bus says where it is",
+                "says": "The server works out how long it will take."
+              },
+              {
+                "id": "time",
+                "from": "s",
+                "to": "q",
+                "icon": "alarm-clock",
+                "text": "Tell the sign",
+                "says": "4 minutes! Everyone at the stop can see it."
+              }
+            ],
+            "start": {
+              "links": []
+            },
+            "goals": [
+              {
+                "sent": [
+                  "where",
+                  "time"
+                ]
+              }
+            ]
+          },
+          "answer": {
+            "links": [
+              "b-g",
+              "g-s",
+              "g-q"
+            ],
+            "sent": [
+              "where",
+              "time"
+            ]
+          },
+          "react": {
+            "correct": "A bus, a server and a sign. Lots of parts, one job!",
+            "other": "The mast passes messages on. Join everything to it, then send both."
           }
         }
       }
@@ -278,6 +454,473 @@
             ],
             "answer": "to decide when something unexpected happens",
             "explain": "Computers follow rules. People can judge new situations."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "screen",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "The door sensor must tell the alarm. Join them.",
+            "widget": {
+              "type": "network-build",
+              "parts": [
+                {
+                  "id": "d",
+                  "name": "Door sensor",
+                  "icon": "door",
+                  "at": [
+                    14,
+                    50
+                  ]
+                },
+                {
+                  "id": "c",
+                  "name": "Control box",
+                  "icon": "toolbox",
+                  "at": [
+                    50,
+                    50
+                  ],
+                  "passes": true
+                },
+                {
+                  "id": "a",
+                  "name": "Alarm",
+                  "icon": "bell",
+                  "at": [
+                    86,
+                    50
+                  ]
+                }
+              ],
+              "start": {
+                "links": []
+              },
+              "goals": [
+                {
+                  "joined": [
+                    [
+                      "d",
+                      "a"
+                    ]
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "links": [
+                "c-d",
+                "a-c"
+              ]
+            },
+            "answerText": "sensor to box to alarm",
+            "explain": "The box passes the message on."
+          },
+          {
+            "band": 1,
+            "prompt": "Find the price of the milk.",
+            "widget": {
+              "type": "network-build",
+              "parts": [
+                {
+                  "id": "t",
+                  "name": "Till 1",
+                  "icon": "shopping-cart",
+                  "at": [
+                    14,
+                    22
+                  ]
+                },
+                {
+                  "id": "r",
+                  "name": "Router",
+                  "icon": "satellite-antenna",
+                  "at": [
+                    46,
+                    50
+                  ],
+                  "passes": true
+                },
+                {
+                  "id": "s",
+                  "name": "Shop server",
+                  "icon": "card-index",
+                  "at": [
+                    82,
+                    50
+                  ]
+                }
+              ],
+              "sends": [
+                {
+                  "id": "ask",
+                  "from": "t",
+                  "to": "s",
+                  "icon": "glass-of-milk",
+                  "text": "Scan the milk",
+                  "says": "The server knows the price."
+                }
+              ],
+              "start": {
+                "links": [
+                  "r-t"
+                ]
+              },
+              "goals": [
+                {
+                  "sent": [
+                    "ask"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "links": [
+                "r-t",
+                "r-s"
+              ],
+              "sent": [
+                "ask"
+              ]
+            },
+            "answerText": "join the server, then scan",
+            "explain": "The server keeps the prices."
+          },
+          {
+            "band": 2,
+            "prompt": "The shop's link to the bank is broken. Show what still works.",
+            "widget": {
+              "type": "network-build",
+              "parts": [
+                {
+                  "id": "t",
+                  "name": "Till",
+                  "icon": "shopping-cart",
+                  "at": [
+                    14,
+                    50
+                  ]
+                },
+                {
+                  "id": "r",
+                  "name": "Router",
+                  "icon": "satellite-antenna",
+                  "at": [
+                    44,
+                    50
+                  ],
+                  "passes": true
+                },
+                {
+                  "id": "s",
+                  "name": "Shop server",
+                  "icon": "card-index",
+                  "at": [
+                    82,
+                    22
+                  ]
+                },
+                {
+                  "id": "b",
+                  "name": "Bank",
+                  "icon": "bank",
+                  "at": [
+                    82,
+                    80
+                  ]
+                }
+              ],
+              "sends": [
+                {
+                  "id": "card",
+                  "from": "t",
+                  "to": "b",
+                  "icon": "coin",
+                  "text": "Pay by card",
+                  "says": "Paid."
+                },
+                {
+                  "id": "scan",
+                  "from": "t",
+                  "to": "s",
+                  "icon": "canned-food",
+                  "text": "Look up a price",
+                  "says": "45p."
+                }
+              ],
+              "broken": [
+                "b-r"
+              ],
+              "start": {
+                "links": [
+                  "r-t",
+                  "r-s"
+                ]
+              },
+              "goals": [
+                {
+                  "sent": [
+                    "scan"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "links": [
+                "r-t",
+                "r-s"
+              ],
+              "sent": [
+                "scan"
+              ]
+            },
+            "answerText": "look up a price",
+            "explain": "Prices come from the shop's own server."
+          },
+          {
+            "band": 2,
+            "prompt": "Any doctor must be able to see the X-ray. Join it all up.",
+            "widget": {
+              "type": "network-build",
+              "parts": [
+                {
+                  "id": "a",
+                  "name": "Doctor 1",
+                  "icon": "health-worker",
+                  "at": [
+                    14,
+                    22
+                  ]
+                },
+                {
+                  "id": "b",
+                  "name": "Doctor 2",
+                  "icon": "health-worker",
+                  "at": [
+                    14,
+                    78
+                  ]
+                },
+                {
+                  "id": "r",
+                  "name": "Router",
+                  "icon": "satellite-antenna",
+                  "at": [
+                    48,
+                    50
+                  ],
+                  "passes": true
+                },
+                {
+                  "id": "s",
+                  "name": "Hospital server",
+                  "icon": "card-index",
+                  "at": [
+                    84,
+                    22
+                  ]
+                },
+                {
+                  "id": "x",
+                  "name": "X-ray machine",
+                  "icon": "x-ray",
+                  "at": [
+                    84,
+                    78
+                  ]
+                }
+              ],
+              "start": {
+                "links": [
+                  "a-r",
+                  "r-x"
+                ]
+              },
+              "goals": [
+                {
+                  "all": true
+                }
+              ]
+            },
+            "answer": {
+              "links": [
+                "a-r",
+                "r-x",
+                "b-r",
+                "r-s"
+              ]
+            },
+            "answerText": "doctor 2 and the server to the router",
+            "explain": "The server keeps it, and the network shares it."
+          },
+          {
+            "band": 3,
+            "prompt": "The train is late. The system must tell the server first, then the sign.",
+            "widget": {
+              "type": "network-build",
+              "parts": [
+                {
+                  "id": "t",
+                  "name": "Train",
+                  "icon": "train",
+                  "at": [
+                    12,
+                    26
+                  ]
+                },
+                {
+                  "id": "m",
+                  "name": "Mast",
+                  "icon": "satellite-antenna",
+                  "at": [
+                    40,
+                    50
+                  ],
+                  "passes": true
+                },
+                {
+                  "id": "s",
+                  "name": "Train server",
+                  "icon": "card-index",
+                  "at": [
+                    66,
+                    20
+                  ]
+                },
+                {
+                  "id": "q",
+                  "name": "Sign",
+                  "icon": "placard",
+                  "at": [
+                    88,
+                    76
+                  ]
+                }
+              ],
+              "sends": [
+                {
+                  "id": "late",
+                  "from": "t",
+                  "to": "s",
+                  "icon": "hourglass-not-done",
+                  "text": "The train says: I'm late",
+                  "says": "The server works out the new time."
+                },
+                {
+                  "id": "sign",
+                  "from": "s",
+                  "to": "q",
+                  "icon": "alarm-clock",
+                  "text": "Tell the sign",
+                  "says": "Everyone knows."
+                }
+              ],
+              "start": {
+                "links": [
+                  "m-t",
+                  "m-s"
+                ]
+              },
+              "goals": [
+                {
+                  "sent": [
+                    "late",
+                    "sign"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "links": [
+                "m-t",
+                "m-s",
+                "m-q"
+              ],
+              "sent": [
+                "late",
+                "sign"
+              ]
+            },
+            "answerText": "join the sign, then send both",
+            "explain": "Sensor, server, sign: each part has a job."
+          },
+          {
+            "band": 3,
+            "prompt": "Make the hospital's network safe: any one cable may break.",
+            "widget": {
+              "type": "network-build",
+              "parts": [
+                {
+                  "id": "d",
+                  "name": "Doctor",
+                  "icon": "health-worker",
+                  "at": [
+                    14,
+                    50
+                  ]
+                },
+                {
+                  "id": "r",
+                  "name": "Router 1",
+                  "icon": "satellite-antenna",
+                  "at": [
+                    48,
+                    20
+                  ],
+                  "passes": true
+                },
+                {
+                  "id": "t",
+                  "name": "Router 2",
+                  "icon": "satellite-antenna",
+                  "at": [
+                    48,
+                    80
+                  ],
+                  "passes": true
+                },
+                {
+                  "id": "s",
+                  "name": "Hospital server",
+                  "icon": "card-index",
+                  "at": [
+                    84,
+                    50
+                  ]
+                }
+              ],
+              "start": {
+                "links": [
+                  "d-r",
+                  "r-s"
+                ]
+              },
+              "goals": [
+                {
+                  "safe": [
+                    [
+                      "d",
+                      "s"
+                    ]
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "links": [
+                "d-r",
+                "r-s",
+                "d-t",
+                "s-t"
+              ]
+            },
+            "answerText": "a second way, through router 2",
+            "explain": "Two separate ways, in case one breaks."
           }
         ]
       }

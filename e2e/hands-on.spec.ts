@@ -13,7 +13,7 @@ async function openPosterLesson(page: Page) {
   await page.getByRole("button", { name: "Change how your writing looks" }).click();
   await expect(page.locator(".session")).toBeVisible();
 }
-const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
+const button = (page: Page, name: string | RegExp) => page.getByRole("button", { name, exact: true });
 const word = (page: Page, text: string) => page.locator(".te-word").getByText(text, { exact: true });
 const bubble = (page: Page) => page.locator(".episode .bubble");
 
@@ -748,4 +748,40 @@ test("private things are covered up before they are shared", async ({ page }) =>
   await row("I like: pizza").click();
   await expect(bubble(page)).toContainText("Now nobody can find our home");
   await expectFits(page, "the player card");
+});
+
+test("a message finds another way when a cable under the sea is broken", async ({ page }) => {
+  await openChosenLesson(page, "Y4", "The internet joins networks", /^Computers and networks/, /^Computing/);
+  await button(page, /^My router/).click();
+  await button(page, /^Mei's router/).click();
+  await button(page, "Say hello to Mei").click();
+  await expect(bubble(page)).toContainText("that's the internet!", { timeout: 15_000 });
+  await button(page, "Next ▶").click();
+  await button(page, "Send my message").click();
+  await expect(page.getByText("There's no way through.")).toBeVisible();
+  await button(page, /^UK/).click();
+  await button(page, /^America/).click();
+  await expect(page.getByText("That cable is broken.")).toBeVisible();
+  for (const [a, b] of [[/^UK/, /^Iceland/], [/^Iceland/, /^America/]]) {
+    await button(page, a).click();
+    await button(page, b).click();
+  }
+  await expectFits(page, "the network");
+  await button(page, "Send my message").click();
+  await expect(bubble(page)).toContainText("it went another way!", { timeout: 15_000 });
+});
+
+test("a page that nobody links to can't be found", async ({ page }) => {
+  await openChosenLesson(page, "Y5", "How search engines find pages", /^Computers and networks/, /^Computing/);
+  await expect(button(page, "My secret page, no link found yet")).toBeDisabled();
+  for (const name of ["River life", "Otters", "Fish", "Otter games"]) await button(page, `${name}, go here`).click();
+  await expect(bubble(page)).toContainText("It follows links");
+  await button(page, "Next ▶").click();
+  await button(page, "River life, go here").click();
+  await button(page, "Otters, go here").click();
+  await button(page, "otter").click();
+  await expect(page.getByRole("group", { name: "results" })).toContainText("1 page");
+  await button(page, "Otter games, go here").click();
+  await expect(page.getByRole("group", { name: "results" })).not.toContainText("My secret page");
+  await expect(bubble(page)).toContainText("It isn't in the index!");
 });

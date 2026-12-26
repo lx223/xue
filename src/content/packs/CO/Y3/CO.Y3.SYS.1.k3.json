@@ -15,141 +15,252 @@
     "title": "Name the parts of a network",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "icon",
-                "icon": "laptop"
-              },
-              {
-                "kind": "pictures",
-                "pic": "router",
-                "count": 1,
-                "size": "small"
-              },
-              {
-                "kind": "pictures",
-                "pic": "server",
-                "count": 1,
-                "size": "small"
-              }
-            ]
-          }
-        },
-        "seconds": 4,
-        "say": "Let's follow a message across the school."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "pictures",
-            "pic": "router",
-            "count": 1
-          }
-        },
-        "seconds": 6,
-        "say": "The router passes messages to the right place. It's like a post office."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "pictures",
-            "pic": "server",
-            "count": 1
-          }
-        },
-        "seconds": 7,
-        "say": "A server is a computer that stores files and shares them with the others."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "icon",
-                "icon": "laptop"
-              },
-              {
-                "kind": "icon",
-                "icon": "printer"
-              }
-            ]
-          }
-        },
-        "seconds": 9,
-        "say": "I sent my picture to print. I thought it flew straight there! What does it pass through on the way?",
+        "say": "I print a picture. I thought it flew straight to the printer! Send it, and watch where it goes.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "network-build",
+            "parts": [
               {
-                "label": "the router",
-                "value": "the router"
+                "id": "a",
+                "name": "Laptop",
+                "icon": "laptop",
+                "at": [
+                  15,
+                  25
+                ]
               },
               {
-                "label": "the keyboard",
-                "value": "the keyboard"
+                "id": "r",
+                "name": "Router",
+                "icon": "satellite-antenna",
+                "at": [
+                  50,
+                  50
+                ],
+                "passes": true
+              },
+              {
+                "id": "s",
+                "name": "Server",
+                "icon": "card-index",
+                "at": [
+                  85,
+                  25
+                ]
+              },
+              {
+                "id": "p",
+                "name": "Printer",
+                "icon": "printer",
+                "at": [
+                  85,
+                  75
+                ]
+              }
+            ],
+            "sends": [
+              {
+                "id": "print",
+                "from": "a",
+                "to": "p",
+                "icon": "artist-palette",
+                "text": "Print it",
+                "says": "Laptop, router, printer!"
+              }
+            ],
+            "locked": true,
+            "start": {
+              "links": [
+                "a-r",
+                "r-s",
+                "p-r"
+              ]
+            },
+            "goals": [
+              {
+                "sent": [
+                  "print"
+                ]
               }
             ]
           },
-          "answer": "the router",
+          "answer": {
+            "links": [
+              "a-r",
+              "r-s",
+              "p-r"
+            ],
+            "sent": [
+              "print"
+            ]
+          },
           "react": {
-            "correct": "Yes! The router sends it to the printer.",
-            "other": "It goes through the router, which passes it on to the printer."
+            "correct": "The router read where it was going, and passed it on. Like a post office!",
+            "other": "Press Print it, and watch."
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn!"
-        },
-        "seconds": 5,
-        "say": "Your turn. Which part stores the school's shared files?",
+        "say": "Now open our class photo. It's kept on the server. But something's missing!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "network-build",
+            "parts": [
               {
-                "label": "server",
-                "visual": {
-                  "kind": "pictures",
-                  "pic": "server",
-                  "count": 1
-                },
-                "value": "server"
+                "id": "a",
+                "name": "Laptop",
+                "icon": "laptop",
+                "at": [
+                  15,
+                  50
+                ]
               },
               {
-                "label": "printer",
-                "visual": {
-                  "kind": "icon",
-                  "icon": "printer",
-                  "alt": "printer"
-                },
-                "value": "printer"
+                "id": "r",
+                "name": "Router",
+                "icon": "satellite-antenna",
+                "at": [
+                  50,
+                  50
+                ],
+                "passes": true
               },
               {
-                "label": "router",
-                "visual": {
-                  "kind": "pictures",
-                  "pic": "router",
-                  "count": 1
-                },
-                "value": "router"
+                "id": "s",
+                "name": "Server",
+                "icon": "card-index",
+                "at": [
+                  85,
+                  25
+                ]
+              },
+              {
+                "id": "p",
+                "name": "Printer",
+                "icon": "printer",
+                "at": [
+                  85,
+                  75
+                ]
+              }
+            ],
+            "sends": [
+              {
+                "id": "get",
+                "from": "s",
+                "to": "a",
+                "icon": "camera",
+                "text": "Get the class photo",
+                "says": "Here we all are!"
+              }
+            ],
+            "start": {
+              "links": [
+                "a-r",
+                "p-r"
+              ]
+            },
+            "goals": [
+              {
+                "sent": [
+                  "get"
+                ]
               }
             ]
           },
-          "answer": "server",
+          "answer": {
+            "links": [
+              "a-r",
+              "p-r",
+              "r-s"
+            ],
+            "sent": [
+              "get"
+            ]
+          },
           "react": {
-            "correct": "Yes! The server stores and shares them.",
-            "other": "The server is the computer that stores and shares files."
+            "correct": "The server keeps the files, and shares them with everybody.",
+            "other": "Where do the shared files live? Join that part to the router."
+          }
+        }
+      },
+      {
+        "say": "Build the whole school network yourself. A server, a printer, a laptop and a tablet, all able to share!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "network-build",
+            "parts": [
+              {
+                "id": "a",
+                "name": "Laptop",
+                "icon": "laptop",
+                "at": [
+                  14,
+                  24
+                ]
+              },
+              {
+                "id": "t",
+                "name": "Tablet",
+                "icon": "mobile-phone",
+                "at": [
+                  14,
+                  76
+                ]
+              },
+              {
+                "id": "r",
+                "name": "Router",
+                "icon": "satellite-antenna",
+                "at": [
+                  50,
+                  50
+                ],
+                "passes": true
+              },
+              {
+                "id": "s",
+                "name": "Server",
+                "icon": "card-index",
+                "at": [
+                  86,
+                  24
+                ]
+              },
+              {
+                "id": "p",
+                "name": "Printer",
+                "icon": "printer",
+                "at": [
+                  86,
+                  76
+                ]
+              }
+            ],
+            "start": {
+              "links": []
+            },
+            "goals": [
+              {
+                "all": true,
+                "most": 4
+              }
+            ]
+          },
+          "answer": {
+            "links": [
+              "a-r",
+              "r-t",
+              "r-s",
+              "p-r"
+            ]
+          },
+          "react": {
+            "correct": "Everything meets at the router. That's its job!",
+            "other": "Join each part to the router, with one cable each."
           }
         }
       }
@@ -359,6 +470,477 @@
                 }
               ]
             }
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "screen",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "The laptop can't print. Mend the network.",
+            "widget": {
+              "type": "network-build",
+              "parts": [
+                {
+                  "id": "a",
+                  "name": "Laptop",
+                  "icon": "laptop",
+                  "at": [
+                    15,
+                    50
+                  ]
+                },
+                {
+                  "id": "r",
+                  "name": "Router",
+                  "icon": "satellite-antenna",
+                  "at": [
+                    50,
+                    50
+                  ],
+                  "passes": true
+                },
+                {
+                  "id": "p",
+                  "name": "Printer",
+                  "icon": "printer",
+                  "at": [
+                    85,
+                    50
+                  ]
+                }
+              ],
+              "start": {
+                "links": [
+                  "p-r"
+                ]
+              },
+              "goals": [
+                {
+                  "joined": [
+                    [
+                      "a",
+                      "p"
+                    ]
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "links": [
+                "p-r",
+                "a-r"
+              ]
+            },
+            "answerText": "laptop to router",
+            "explain": "The laptop needs a cable to the router."
+          },
+          {
+            "band": 1,
+            "prompt": "Get the story from the server.",
+            "widget": {
+              "type": "network-build",
+              "parts": [
+                {
+                  "id": "a",
+                  "name": "Tablet",
+                  "icon": "mobile-phone",
+                  "at": [
+                    15,
+                    50
+                  ]
+                },
+                {
+                  "id": "r",
+                  "name": "Router",
+                  "icon": "satellite-antenna",
+                  "at": [
+                    50,
+                    50
+                  ],
+                  "passes": true
+                },
+                {
+                  "id": "s",
+                  "name": "Server",
+                  "icon": "card-index",
+                  "at": [
+                    85,
+                    50
+                  ]
+                }
+              ],
+              "sends": [
+                {
+                  "id": "get",
+                  "from": "s",
+                  "to": "a",
+                  "icon": "open-book",
+                  "text": "Get the story",
+                  "says": "Once upon a time..."
+                }
+              ],
+              "start": {
+                "links": [
+                  "a-r"
+                ]
+              },
+              "goals": [
+                {
+                  "sent": [
+                    "get"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "links": [
+                "a-r",
+                "r-s"
+              ],
+              "sent": [
+                "get"
+              ]
+            },
+            "answerText": "join the server, then get it",
+            "explain": "Shared files are kept on the server."
+          },
+          {
+            "band": 2,
+            "prompt": "Everybody can print, but nobody can open the shared files. Mend it.",
+            "widget": {
+              "type": "network-build",
+              "parts": [
+                {
+                  "id": "a",
+                  "name": "Ana",
+                  "icon": "laptop",
+                  "at": [
+                    15,
+                    25
+                  ]
+                },
+                {
+                  "id": "b",
+                  "name": "Kofi",
+                  "icon": "laptop",
+                  "at": [
+                    15,
+                    75
+                  ]
+                },
+                {
+                  "id": "r",
+                  "name": "Router",
+                  "icon": "satellite-antenna",
+                  "at": [
+                    50,
+                    50
+                  ],
+                  "passes": true
+                },
+                {
+                  "id": "s",
+                  "name": "Server",
+                  "icon": "card-index",
+                  "at": [
+                    85,
+                    25
+                  ]
+                },
+                {
+                  "id": "p",
+                  "name": "Printer",
+                  "icon": "printer",
+                  "at": [
+                    85,
+                    75
+                  ]
+                }
+              ],
+              "start": {
+                "links": [
+                  "a-r",
+                  "b-r",
+                  "p-r"
+                ]
+              },
+              "goals": [
+                {
+                  "all": true
+                }
+              ]
+            },
+            "answer": {
+              "links": [
+                "a-r",
+                "b-r",
+                "p-r",
+                "r-s"
+              ]
+            },
+            "answerText": "server to router",
+            "explain": "The server had come off the network."
+          },
+          {
+            "band": 2,
+            "prompt": "The laptop's old router is broken. Use the other one to print.",
+            "widget": {
+              "type": "network-build",
+              "parts": [
+                {
+                  "id": "a",
+                  "name": "Laptop",
+                  "icon": "laptop",
+                  "at": [
+                    15,
+                    50
+                  ]
+                },
+                {
+                  "id": "r",
+                  "name": "Old router",
+                  "icon": "satellite-antenna",
+                  "at": [
+                    50,
+                    22
+                  ],
+                  "passes": true
+                },
+                {
+                  "id": "t",
+                  "name": "New router",
+                  "icon": "satellite-antenna",
+                  "at": [
+                    50,
+                    78
+                  ],
+                  "passes": true
+                },
+                {
+                  "id": "p",
+                  "name": "Printer",
+                  "icon": "printer",
+                  "at": [
+                    85,
+                    50
+                  ]
+                }
+              ],
+              "sends": [
+                {
+                  "id": "print",
+                  "from": "a",
+                  "to": "p",
+                  "icon": "scroll",
+                  "text": "Print it",
+                  "says": "Whirr!"
+                }
+              ],
+              "broken": [
+                "a-r"
+              ],
+              "start": {
+                "links": [
+                  "p-t"
+                ]
+              },
+              "goals": [
+                {
+                  "sent": [
+                    "print"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "links": [
+                "p-t",
+                "a-t"
+              ],
+              "sent": [
+                "print"
+              ]
+            },
+            "answerText": "laptop to the new router, then print",
+            "explain": "Any router can pass messages on."
+          },
+          {
+            "band": 3,
+            "prompt": "Ana saves to the server. Then Kofi prints it. Mend the network, and send both.",
+            "widget": {
+              "type": "network-build",
+              "parts": [
+                {
+                  "id": "a",
+                  "name": "Ana",
+                  "icon": "laptop",
+                  "at": [
+                    15,
+                    25
+                  ]
+                },
+                {
+                  "id": "b",
+                  "name": "Kofi",
+                  "icon": "laptop",
+                  "at": [
+                    15,
+                    75
+                  ]
+                },
+                {
+                  "id": "r",
+                  "name": "Router",
+                  "icon": "satellite-antenna",
+                  "at": [
+                    50,
+                    50
+                  ],
+                  "passes": true
+                },
+                {
+                  "id": "s",
+                  "name": "Server",
+                  "icon": "card-index",
+                  "at": [
+                    85,
+                    25
+                  ]
+                },
+                {
+                  "id": "p",
+                  "name": "Printer",
+                  "icon": "printer",
+                  "at": [
+                    85,
+                    75
+                  ]
+                }
+              ],
+              "sends": [
+                {
+                  "id": "save",
+                  "from": "a",
+                  "to": "s",
+                  "icon": "notebook",
+                  "text": "Ana saves",
+                  "says": "Saved on the server."
+                },
+                {
+                  "id": "print",
+                  "from": "b",
+                  "to": "p",
+                  "icon": "notebook",
+                  "text": "Kofi prints",
+                  "says": "Whirr!"
+                }
+              ],
+              "start": {
+                "links": [
+                  "a-r",
+                  "p-r"
+                ]
+              },
+              "goals": [
+                {
+                  "sent": [
+                    "save",
+                    "print"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "links": [
+                "a-r",
+                "p-r",
+                "r-s",
+                "b-r"
+              ],
+              "sent": [
+                "save",
+                "print"
+              ]
+            },
+            "answerText": "join the server and Kofi, then send both",
+            "explain": "The server and Kofi both need the router."
+          },
+          {
+            "band": 3,
+            "prompt": "Join two classrooms, so that Mei can use the printer next door.",
+            "widget": {
+              "type": "network-build",
+              "parts": [
+                {
+                  "id": "m",
+                  "name": "Mei",
+                  "icon": "laptop",
+                  "at": [
+                    14,
+                    30
+                  ]
+                },
+                {
+                  "id": "r",
+                  "name": "Class 1 router",
+                  "icon": "satellite-antenna",
+                  "at": [
+                    38,
+                    30
+                  ],
+                  "passes": true
+                },
+                {
+                  "id": "t",
+                  "name": "Class 2 router",
+                  "icon": "satellite-antenna",
+                  "at": [
+                    62,
+                    70
+                  ],
+                  "passes": true
+                },
+                {
+                  "id": "p",
+                  "name": "Printer",
+                  "icon": "printer",
+                  "at": [
+                    86,
+                    70
+                  ]
+                }
+              ],
+              "start": {
+                "links": [
+                  "m-r",
+                  "p-t"
+                ]
+              },
+              "goals": [
+                {
+                  "joined": [
+                    [
+                      "m",
+                      "p"
+                    ]
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "links": [
+                "m-r",
+                "p-t",
+                "r-t"
+              ]
+            },
+            "answerText": "router to router",
+            "explain": "Routers can pass messages to each other."
           }
         ]
       }
