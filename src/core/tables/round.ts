@@ -1,10 +1,10 @@
 // One round of times tables: meet a few new facts, then recall them mixed in with ones already known.
 // A generator of steps, like the lesson stages: the UI shows a step and sends back what the child did.
-import { fill } from "../buddy/lines";
+import { line, type LineKey, LINES } from "../buddy/lines";
 import type { EventLog } from "../events/store";
 import type { Clock } from "../util/clock";
 import type { Rng } from "../util/rng";
-import { ALL_FACTS, answerOf, askText, type Fact, factKey, factText, flip, hintText, LEARN_ORDER, missText, type Question, showText, tableFacts, TRICKS } from "./facts";
+import { ALL_FACTS, answerOf, askText, type Fact, factKey, flip, hintText, LEARN_ORDER, missText, type Question, showText, tableFacts, TRICKS } from "./facts";
 import { computeFacts, type FactMemories, isDue, isLearnt, type RoundPlan } from "./memory";
 
 /** Questions a round aims for. Second goes at missed facts come on top. */
@@ -22,7 +22,7 @@ export type TableStep =
   | { kind: "say"; line: string }
   | { kind: "show"; fact: Fact; line: string }
   | { kind: "ask"; question: Question; attempt: 1 | 2; line: string; progress: { done: number; total: number } }
-  | { kind: "right"; question: Question; line: string }
+  | { kind: "right"; line: string }
   | { kind: "answer"; question: Question; line: string }
   | { kind: "end"; result: RoundResult; line: string };
 
@@ -41,9 +41,6 @@ export interface RoundDeps {
   rng: Rng;
   childName: string;
 }
-
-const RIGHT = ["Yes! {fact}.", "That's it! {fact}.", "Spot on! {fact}."];
-const RIGHT_WITH_HINT = ["You worked it out! {fact}.", "Got it! {fact}."];
 
 /** The facts a round teaches and the questions it asks after teaching them. */
 export function planRound(plan: RoundPlan, facts: FactMemories, now: number, rng: Rng): { teach: Fact[]; ask: Question[] } {
@@ -106,17 +103,17 @@ export function* runTableRound(plan: RoundPlan, d: RoundDeps): Generator<TableSt
 
   /** Ask, then ask again with a hint, then show the answer. A miss brings the fact back later in the round. */
   function* askOne(question: Question): Generator<TableStep, void, TableReply> {
-    const say = (lines: string[]) => fill(d.rng.pick(lines), { fact: factText(question) });
+    const right = (key: LineKey) => ({ kind: "right", line: line(LINES, key, d.rng) }) as const;
 
     const first = yield* tryOnce(question, 1, askText(question));
     if (first.correct) {
       progress.done++;
-      yield { kind: "right", question, line: say(RIGHT) };
+      yield right("correct");
       return;
     }
     const second = yield* tryOnce(question, 2, `${missText(question, first.value)} ${hintText(question)}`);
     progress.done++;
-    if (second.correct) yield { kind: "right", question, line: say(RIGHT_WITH_HINT) };
+    if (second.correct) yield right("correct_after_hint");
     else yield { kind: "answer", question, line: `Let's look together. ${showText(question)}` };
     bringBack(question);
   }

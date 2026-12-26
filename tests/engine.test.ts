@@ -132,7 +132,7 @@ describe("a full learning journey", () => {
     for (const f of feedback) if (f.kind === "feedback") expect(f.line.trim().length).toBeGreaterThan(5);
   });
 
-  it("correct feedback names the answer (contingent, not generic)", () => {
+  it("a right answer gets a few words that don't repeat it", () => {
     const { session } = setup();
     const { steps } = session(alwaysRight);
     const items = steps.filter((s) => s.kind === "item");
@@ -140,7 +140,9 @@ describe("a full learning journey", () => {
     expect(fb.length).toBe(items.length);
     for (const [i, f] of fb.entries()) {
       const item = items[i];
-      if (f.kind === "feedback" && item.kind === "item") expect(f.line).toContain(item.item.answerText);
+      if (f.kind !== "feedback" || item.kind !== "item") continue;
+      expect(f.line).not.toContain(item.item.answerText);
+      expect(f.line.length).toBeLessThan(20); // it fills the screen
     }
   });
 });

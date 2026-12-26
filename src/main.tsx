@@ -8,6 +8,7 @@ import "./ui/styles.css";
 import "./ui/grownups.css";
 import "./ui/time/time.css";
 import "./ui/pin/pin.css";
+import "./ui/cheer/cheer.css";
 import "./ui/touch.css"; // phone and tablet rules override the rest
 import "./ui/choose/choose.css";
 import "./ui/piano/piano.css";
