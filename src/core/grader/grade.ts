@@ -9,7 +9,8 @@ import { sameInequality, sameSolutions } from "./solutions";
 import { coinsTotal, fewestCoins } from "./money";
 import { evaluate, type Value } from "../items/expr";
 import { isProgram, programProblem } from "../code/program";
-import { type DocGoal, isDoc, readDoc, unmetGoal } from "../doc/doc";
+import { isCircuit, unmetGoal as unmetCircuitGoal } from "../circuit/circuit";
+import { isDoc, readDoc, unmetGoal } from "../doc/doc";
 import { clean, sf as roundSf } from "../items/maths";
 
 export interface Grade {
@@ -114,6 +115,7 @@ function equalUnder(check: AnswerCheck, expected: unknown, response: unknown): b
     case "program":
       return isProgram(expected) && !programProblem(expected, response, check);
     case "document":
+    case "circuit":
       return !missingGoal(check, response);
     case "rule":
       try {
@@ -232,8 +234,9 @@ function equalUnder(check: AnswerCheck, expected: unknown, response: unknown): b
   }
 }
 
-/** For a page from the text editor: the first goal it doesn't meet. */
-export function missingGoal(check: Extract<AnswerCheck, { kind: "document" }>, response: unknown): DocGoal | undefined {
+/** For work marked by what it must have (a page, a circuit): the first goal it doesn't meet. */
+export function missingGoal(check: Extract<AnswerCheck, { kind: "document" | "circuit" }>, response: unknown): { key?: string } | undefined {
+  if (check.kind === "circuit") return isCircuit(response) ? unmetCircuitGoal(response, check.goals, check.start) : {};
   return isDoc(response) ? unmetGoal(readDoc(response), check.goals, readDoc(check.start ?? [])) : {};
 }
 

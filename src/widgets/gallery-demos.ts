@@ -633,6 +633,26 @@ export const GALLERY: GalleryDemo[] = [
     },
   },
   {
+    type: "circuit-build",
+    title: "Build a circuit",
+    unit: "SC.Y4.ELC.2.k2",
+    params: {
+      vars: { i: { int: [0, 1] } },
+      rep: "picture",
+      prompt: "{at(['Make the bulb light.', 'Make the buzzer buzz.'], i)}",
+      widget: {
+        type: "circuit-build",
+        start: { loop: ["wire", "gap", "wire", "gap", "wire", "wire"] },
+        goals: "{[{works: true, parts: at([{bulb: 1}, {buzzer: 1}], i)}]}",
+        tray: ["wire", "gap", "cell", "bulb", "buzzer", "motor", "switch", "steel spoon", "plastic spoon", "pencil lead"],
+        turn: true,
+      },
+      answer: "{loop: ['wire', at(['bulb', 'buzzer'], i), 'wire', 'cell', 'wire', 'wire']}",
+      answerText: "a full loop with a cell",
+      explain: "It needs a cell, and a loop with no gaps.",
+    },
+  },
+  {
     type: "text-editor",
     title: "Write and style a page",
     unit: "CO.Y2.CRE.1.k1",

@@ -10,6 +10,8 @@ import { canMake, fewestCoins, purseHas } from "../grader/money";
 import { gcd2, surd } from "../items/maths";
 import { programProblem, runProgram, codeRows } from "../code/program";
 import { ANSWERS_SCHEMA, BLOCK_NAMES, INPUTS_SCHEMA, PROGRAM_SCHEMA, WORLD_SCHEMA } from "../code/schema";
+import { flip, isCircuit, slotFor, unmetGoal as unmetCircuitGoal } from "../circuit/circuit";
+import { CIRCUIT_GOALS_SCHEMA, CIRCUIT_SCHEMA, TRAY_SCHEMA } from "../circuit/schema";
 import { isDoc, readDoc, unmetGoal } from "../doc/doc";
 import { DOC_SCHEMA, DOC_TOOLS, GOALS_SCHEMA, type DocTool } from "../doc/schema";
 import { check, s, type Schema } from "../schema";
@@ -679,6 +681,27 @@ export const MORE_WIDGET_SPECS: Record<T, SpecDef> = {
       }
       for (const t of needs) if (!spec.tools.includes(t)) out.push(`a goal needs the tool "${t}"`);
       if (spec.tools.includes("picture") !== !!spec.pictures) out.push(`the picture tool and the pictures it offers go together`);
+      return out;
+    },
+  }),
+
+  "circuit-build": def("circuit-build", {
+    schema: s.obj({ type: s.lit("circuit-build"), show, start: CIRCUIT_SCHEMA, goals: CIRCUIT_GOALS_SCHEMA, tray: TRAY_SCHEMA, symbols: s.opt(s.bool()), turn: s.opt(s.bool()) }),
+    check: (spec) => ({ kind: "circuit", goals: spec.goals, start: spec.start }),
+    answerProblems: (spec, a) => {
+      const bad = check(CIRCUIT_SCHEMA, a, "answer");
+      if (bad.length || !isCircuit(a)) return bad;
+      const { start, goals, tray } = spec;
+      if (a.loop.length !== start.loop.length) return [`the answer has ${a.loop.length} places round the loop, and the start has ${start.loop.length}`];
+      const missing = unmetCircuitGoal(a, goals, start);
+      const out = missing ? [`the answer doesn't meet the goal ${JSON.stringify(missing)}`] : [];
+      if (!unmetCircuitGoal(start, goals, start)) out.push(`the start already meets every goal`);
+      a.loop.forEach((x, i) => {
+        const turned = spec.turn || !x.startsWith("cell") ? flip(start, i).loop[i] : undefined;
+        const canPlace = tray.some((p) => slotFor(p) === x || flip({ loop: [slotFor(p)] }, 0).loop[0] === x);
+        if (x !== start.loop[i] && x !== turned && !canPlace) out.push(`the answer needs "${x}" at place ${i + 1}, and the tray doesn't have it`);
+      });
+      for (const t of goals.flatMap((g) => g.tested ?? [])) if (!tray.includes(t) && !start.loop.includes(t)) out.push(`a goal needs "${t}" tested, and the tray doesn't have it`);
       return out;
     },
   }),

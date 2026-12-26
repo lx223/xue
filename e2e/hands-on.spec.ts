@@ -1,6 +1,8 @@
-// Lessons where the child does the thing: Pip and the child make a poster in the text editor, one step at a time.
+// Lessons where the child does the thing: a poster made with Pip in the text editor, and circuits built and tested.
 import type { Page } from "@playwright/test";
-import { expect, expectFits, history, openAs, play, SAM, skipDressUp, test } from "./pip";
+import type { Circuit } from "../src/core/circuit/circuit";
+import type { WidgetSpec } from "../src/core/content/types";
+import { buildCircuit, expect, expectFits, history, openAs, type PipWindow, play, SAM, skipDressUp, test } from "./pip";
 
 async function openPosterLesson(page: Page) {
   await openAs(page, SAM, []);
@@ -94,4 +96,83 @@ test("the questions after it are done in the editor too", async ({ page }) => {
   expect(widgets).toContain("text-editor");
   await skipDressUp(page);
   await expect(page.getByRole("button", { name: /Change how your writing looks.*learnt/ })).toBeVisible();
+});
+
+async function openCircuitLesson(page: Page, title: string, year = "Y4") {
+  await openAs(page, { ...SAM, year }, []);
+  await page.getByRole("button", { name: "Choose what to learn" }).click();
+  await page.getByRole("button", { name: /^Science/ }).click();
+  await page.getByRole("button", { name: /^(Electricity|Circuits)/ }).click({ timeout: 30_000 });
+  await page.getByRole("button", { name: title }).click();
+  await expect(page.locator(".session")).toBeVisible();
+}
+
+/** Do the circuit step on screen the way its answer does. */
+async function doStep(page: Page) {
+  const { widget, answer } = (await page.evaluate(() => (window as PipWindow).__beat!.yourTurn))!;
+  await buildCircuit(page, widget as Extract<WidgetSpec, { type: "circuit-build" }>, answer as Circuit);
+}
+
+test("a child builds a circuit, breaks it and mends it", async ({ page }) => {
+  await openCircuitLesson(page, "Build a loop");
+  await play(page, { knows: () => false }, (s) => s.kind === "episode");
+  const place = (n: number) => page.getByRole("button", { name: new RegExp(`^place ${n}:`) });
+  const part = (name: string) => page.getByRole("group", { name: "parts to use" }).getByRole("button", { name, exact: true });
+  const says = page.locator(".ck-says");
+  await expectFits(page, "the first step");
+
+  // drag the bulb into a gap
+  await part("bulb").scrollIntoViewIfNeeded();
+  const [from, to] = [(await part("bulb").boundingBox())!, (await place(1).boundingBox())!];
+  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 5 });
+  await page.mouse.up();
+  await expect(place(1)).toHaveAccessibleName("place 1: bulb");
+  await expect(says).toHaveText("The bulb is off.");
+  await button(page, "Next ▶").click();
+
+  // nothing done yet: a hint, and another go
+  await button(page, "Check ✓").click();
+  await expect(bubble(page)).toContainText("Tap the wire. Then tap a gap.");
+  await place(2).click(); // the place first, then the part
+  await part("wire").click();
+  await expect(bubble(page)).toContainText("Still off!");
+  await button(page, "Next ▶").click();
+  await part("wire").click();
+  await place(4).click();
+  await expect(says).toHaveText("The bulb is lit.");
+  await expect(bubble(page)).toContainText("A circuit needs one complete loop.");
+  await button(page, "Next ▶").click();
+  await part("take out").click();
+  await place(2).click();
+  await expect(says).toHaveText("The bulb is off.");
+  await button(page, "Next ▶").click();
+
+  await doStep(page);
+  await expect(says).toHaveText("The bulb glows a little. The buzzer buzzes quietly.");
+  await button(page, "Next ▶").click();
+  const turns = (await history(page)).filter((e) => e.type === "your_turn");
+  expect(turns.map((t) => t.reaction)).toEqual(["correct", "other", "correct", "correct", "correct"]);
+});
+
+test("things tested in a circuit are written down", async ({ page }) => {
+  await openCircuitLesson(page, "Let it flow or stop it");
+  await play(page, { knows: () => false }, (s) => s.kind === "episode");
+  await doStep(page);
+  await button(page, "Next ▶").click();
+  await doStep(page);
+  const results = page.getByRole("group", { name: "your results" });
+  await expect(results.locator("[data-lit=true] li")).toHaveText(["steel key", "copper coin", "steel paper clip"]);
+  await expect(results.locator("[data-lit=false] li")).toHaveText(["plastic spoon", "wooden log", "rubber glove"]);
+  await expect(bubble(page)).toContainText("Everything that works is made of metal.");
+  await expectFits(page, "the results");
+});
+
+test("circuit diagrams are built from symbols, in the lesson and in the questions after it", async ({ page }) => {
+  await openCircuitLesson(page, "Draw it like an engineer", "Y6");
+  let warmUps = 0;
+  await play(page, { knows: () => warmUps++ > 1, sees: (s) => (s.kind === "item" ? expectFits(page, s.item.widget.type) : undefined) }); // two misses first, so that it is taught
+  await skipDressUp(page);
+  await expect(page.getByRole("button", { name: /Draw it like an engineer.*learnt/ })).toBeVisible();
 });

@@ -160,8 +160,8 @@ A beat can be a step that Pip and the child do together: the widget is on screen
 ```
 
 - A miss gets its `react` line and another go, on the same work. After two misses Pip offers **Show me**. So `other` says how to do it, and never only that it's wrong.
-- `"carry": true` starts the widget from what the child made in the beat before, so a lesson builds one thing. Both beats must be `together`, with the same widget, and it must be one that takes a `start` (`text-editor`, `code-build`, `base-10-build`, `clock-set`). Write `start` anyway: it is what the check and the storyboard use.
-- Any widget works. With `text-editor`, Pip reacts as soon as the step is right. With the others, the child presses Check. A widget can do the same by calling `onWork` with the child's work each time it changes.
+- `"carry": true` starts the widget from what the child made in the beat before, so a lesson builds one thing. Both beats must be `together`, with the same widget, and it must be one that takes a `start` (`text-editor`, `circuit-build`, `code-build`, `base-10-build`, `clock-set`). Write `start` anyway: it is what the check and the storyboard use.
+- Any widget works. With `text-editor` and `circuit-build`, Pip reacts as soon as the step is right. With the others, the child presses Check. A widget can do the same by calling `onWork` with the child's work each time it changes.
 
 Shape of a lesson: a real thing to make or fix, one new idea in each step, Pip's planted mistake as a step to put right, and a last step that is the child's own. Name the idea after they have done it ("It leans over! Leaning letters are called italic."), not before.
 
@@ -846,6 +846,31 @@ Give exactly one of `options`, `statement`, `order` or `widget`. An option or ca
 
 ### Moving diagrams
 The `Animate` scene takes a diagram (`w`, `h`, `elements`) whose elements may also have `at` / `until` (when they appear and go, 0–1 of the beat), `move: {x, y, from?, to?}`, `orbit: {x, y, turns?, tilt?}` and `shake`. Use it when the movement is the idea (water climbing a stem, the Moon going round the Earth). The storyboard shows the last frame.
+
+### The circuit kit (`circuit-build`)
+One loop of places, and a tray of parts to put in them. The circuit does what a real one would: bulbs glow, buzzers buzz and motors turn, more with more cells and less when more parts share the push. Tapping a switch presses it. Things tried in the loop are listed as "It works" or "It's off".
+
+| Param | |
+|---|---|
+| `start` | `{"loop": [4 to 8 pieces]}`, clockwise from the top left: one on each side, the rest along the top and bottom. Pieces: `wire gap cell cell-back bulb buzzer motor switch-open switch-closed`, or a thing to test |
+| `tray` | `wire gap cell bulb buzzer motor switch` and things to test, up to 10. `gap` is "take out". `[]`: the child can only press the switches |
+| `goals` | 1 to 6, each one checked: any circuit that meets them all is right |
+| `symbols` | draws it as a circuit diagram, and leaves the names off the tray |
+| `turn` | tapping a cell turns it round |
+
+Things to test: steel spoon, steel key, copper coin, gold ring, steel paper clip, steel bolt, pencil lead (dimmer than metal), plastic spoon, shiny plastic spoon (looks just like the steel one), plastic ruler, wooden log, glass cup, rubber glove, rubber balloon, wax crayon, wool scarf, clay brick. Add more in `src/core/circuit/circuit.ts`.
+
+The answer is one right circuit, `{"loop": […], "tested"?: […]}`.
+
+| Goal | Met when |
+|---|---|
+| `{"works": true}` or `false` | its bulbs, buzzers and motors are on, or it has some and they are off |
+| `{"parts": {"bulb": 2, "gap": 0}}` | it has exactly this many of each one named: `cell bulb buzzer motor switch wire gap` |
+| `{"push": "more"}` or `"less"` | each bulb, buzzer or motor gets more or less than at the start of the step |
+| `{"holds": ["steel key"]}` | one of these is in the loop |
+| `{"tested": ["steel key", "clay brick"]}` | each has been tried while the rest of the circuit worked, so it was a fair test |
+
+A goal's `key` works as in the text editor (§16). Let the child find out first: "I say a tiny gap doesn't matter. Take out one piece of wire, and see if I'm right!"
 
 ### Science rules
 - **True now and true later.** Don't teach a simplification that must be unlearned: not "heavy things sink", "plants eat soil", "the Sun moves round us", "all metals are magnetic", "electricity gets used up". Say "most", "many" or "usually" when there are exceptions, and never key an exception as wrong.

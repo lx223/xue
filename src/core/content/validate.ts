@@ -297,7 +297,7 @@ export function validatePack(pack: ContentPack, ctx: ValidateContext, file?: str
         else if (normaliseWidget(before.widget).type !== w.type) P(`${where}: carry needs the same widget as the beat before`);
         if (!takesStart(w.type)) P(`${where}: ${w.type} can't carry on from earlier work: it has no start`);
       }
-      if (ck?.kind === "document") for (const g of ck.goals) if (g.key && !yt.react?.[g.key]) P(`${where}: no reaction for goal key "${g.key}"`);
+      if (ck && "goals" in ck) for (const g of ck.goals) if (g.key && !yt.react?.[g.key]) P(`${where}: no reaction for goal key "${g.key}"`);
       if (!yt.react?.correct) P(`${where}: yourTurn.react.correct missing`);
       if (!yt.react?.other) P(`${where}: yourTurn.react.other missing`);
       for (const d of yt.diagnose ?? []) {

@@ -3,6 +3,7 @@
 // always entered through the real widget and marked by the app.
 import { gunzipSync } from "node:zlib";
 import { expect, type Page, type Request, test as base } from "@playwright/test";
+import { type Circuit, isThing } from "../src/core/circuit/circuit";
 import type { CodeBlock } from "../src/core/code/program";
 import type { Answer, WidgetSpec } from "../src/core/content/types";
 import type { TutorEvent, TutorEventBody } from "../src/core/events/types";
@@ -11,7 +12,7 @@ import type { Profile } from "../src/ui/services";
 
 export { expect };
 
-type PipWindow = Window & {
+export type PipWindow = Window & {
   __step?: Step | null;
   __seen?: Step | null;
   __beat?: { yourTurn?: { widget: WidgetSpec; answer: Answer } };
@@ -181,6 +182,19 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
       if (await check.isVisible()) await check.click(); // options that are read aloud: a tap picks, Check answers
       return;
     }
+    case "true-false":
+      return root.locator(answer === "true" ? ".tf-true" : ".tf-false").click();
+    case "drag-sort": {
+      const name = (list: { label?: string; alt?: string; value: string }[], value: string) => {
+        const c = list.find((x) => x.value === value)!;
+        return c.label ?? c.alt ?? c.value;
+      };
+      for (const [item, bucket] of answer as [string, string][]) {
+        await root.locator(".sort-loose").getByRole("button", { name: name(widget.items, item), exact: true }).click();
+        await root.getByRole("button", { name: `put in ${name(widget.buckets, bucket)}`, exact: true }).click({ position: { x: 8, y: 8 } });
+      }
+      return check.click();
+    }
     case "bundle-tens": {
       const cubes = root.locator(".bundle-svg g[style]");
       const { tens, ones } = answer as { tens: number; ones: number };
@@ -209,6 +223,9 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
     case "text-editor":
       if (answer !== widget.start) await meetGoals(page, widget); // handed in as it was: wrongAnswer
       return root.getByRole("button", { name: /Check|I'm done/ }).click();
+    case "circuit-build":
+      if (answer !== widget.start) await buildCircuit(page, widget, answer as Circuit);
+      return check.click();
     default:
       throw new Error(`e2e/pip.ts can't answer a "${widget.type}" widget yet: add it to enterAnswer`);
   }
@@ -244,11 +261,30 @@ export async function meetGoals(page: Page, { goals }: Extract<WidgetSpec, { typ
   }
 }
 
+/** Change the circuit on screen into this one, trying out everything it says was tested. Leaves it unmarked. */
+export async function buildCircuit(page: Page, { tray }: Extract<WidgetSpec, { type: "circuit-build" }>, { loop, tested = [] }: Circuit) {
+  const at = (i: number) => page.locator(`.ck-place[data-slot="${i}"]`);
+  const put = async (piece: string, i: number) => {
+    await page.getByRole("group", { name: "parts to use" }).getByRole("button", { name: piece === "gap" ? "take out" : piece, exact: true }).click();
+    await at(i).click();
+  };
+  const gap = loop.findIndex(isThing);
+  for (const t of tested) if (tray.includes(t) && t !== loop[gap]) await put(t, gap);
+  for (const [i, piece] of loop.entries()) {
+    const now = () => at(i).getAttribute("data-piece");
+    const kind = piece.replace(/-(open|closed|back)$/, "");
+    if ((await now())?.replace(/-(open|closed|back)$/, "") !== kind) await put(kind, i);
+    if ((await now()) !== piece) await at(i).click(); // press the switch, or turn the cell round
+  }
+}
+
 /** A wrong answer of the right shape. */
 export function wrongAnswer(a: Answer, widget: WidgetSpec): Answer {
   if (widget.type === "single-choice" || widget.type === "audio-choice") return widget.options!.find((o) => o.value !== a)!.value;
   if (widget.type === "word-build" || widget.type === "sentence-build") return [...(a as string[])].reverse();
-  if (widget.type === "text-editor") return widget.start;
+  if (widget.type === "text-editor" || widget.type === "circuit-build") return widget.start;
+  if (widget.type === "true-false") return a === "true" ? "false" : "true";
+  if (widget.type === "drag-sort") return (a as [string, string][]).map(([item, bucket]) => [item, widget.buckets.find((b) => b.value !== bucket)!.value]);
   if (typeof a === "number") return a + 1;
   if (typeof a === "object" && "tens" in a) return { ...a, ones: a.ones + 1 };
   if (Array.isArray(a) && a.every((x) => typeof x === "number")) return a.map((x) => x + 1);
@@ -284,6 +320,7 @@ async function watchEpisode(page: Page) {
     const { widget, answer } = (await page.evaluate(() => (window as PipWindow).__beat!.yourTurn))!;
     const together = await page.locator(".together").isVisible();
     if (together && widget.type === "text-editor") await meetGoals(page, widget); // Pip sees when it's right, without Check
+    if (together && widget.type === "circuit-build") await buildCircuit(page, widget, answer as Circuit);
     if (!(await page.locator(".together[data-done]").isVisible())) await enterAnswer(page, widget, answer);
     await expect(page.locator(".episode .bubble")).toBeVisible();
     await page.getByRole("button", { name: "Next" }).click();

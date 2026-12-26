@@ -8,7 +8,7 @@ export const INTERACTIONS = [
   "measure-read", "plot-point", "graph-read", "graph-draw", "table-fill", "chart-read", "chart-build", "tally",
   "label-diagram", "highlight-text", "sentence-build", "word-build", "audio-choice", "equation-entry", "algebra-entry",
   "place-objects", "bundle-tens", "tens-ones", "exact-entry", "touch-count", "written-method",
-  "code-read", "code-build", "text-editor",
+  "code-read", "code-build", "text-editor", "circuit-build",
 ] as const;
 
 export const REPRESENTATIONS = [
