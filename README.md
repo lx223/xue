@@ -169,7 +169,7 @@ When a build has a PostHog key, Pip sends a few summaries of how lessons go, so 
 - PostHog runs in cookieless mode: it stores nothing on the device and can't link one day to the next. Everything it can collect by itself is off, and it downloads only when there is something to send.
 - Nothing is sent in development, in a build without a key, or while the test clock is moved. The Playwright build sends to a stand-in on the test server (`.env.e2e`).
 
-The live site's key is in `.github/workflows/ci.yml`. It is public, so it isn't a secret. It belongs to a PostHog project (EU region) that other products use too, so every Pip event carries `app: pip`: filter by that in PostHog. The project must have **Cookieless tracking** on (Settings → Web analytics), or PostHog discards every event.
+The live site's key is the GitHub Actions secret `VITE_POSTHOG_KEY` (repository Settings → Secrets and variables → Actions), so a fork's builds don't send to our project. Without it, the site has no analytics, and the Build job says so. The key belongs to a PostHog project (EU region) that other products use too, so every Pip event carries `app: pip`: filter by that in PostHog. The project must have **Cookieless tracking** on (Settings → Web analytics), or PostHog discards every event.
 
 ## Installing, offline and updates
 
