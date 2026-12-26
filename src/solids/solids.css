@@ -1,0 +1,51 @@
+/* Solids to turn, fold and fill (Turn3D.tsx, and the solid-count, net-fold, net-build and cube-fill widgets) */
+.turn-3d { position: relative; width: 100%; height: clamp(210px, 48dvh, 520px); border-radius: var(--radius); overflow: hidden; background: radial-gradient(circle at 50% 38%, #ffffff, #d7ecff 78%); border: 4px solid var(--line); }
+.turn-3d > svg { display: block; width: 100%; height: 100%; padding: 6px; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; outline: none; }
+.turn-3d[data-held] > svg { cursor: grabbing; }
+.turn-3d:has(> svg:focus-visible) { outline: 4px solid var(--gold); outline-offset: 2px; }
+.turn-3d .tap { cursor: pointer; outline: none; }
+.turn-3d .tap:focus-visible polygon, .turn-3d .tap:focus-visible circle, .turn-3d .tap:focus-visible polyline { stroke: var(--gold); stroke-width: 5; }
+.turn-buttons { position: absolute; right: 10px; bottom: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.turn-buttons button { width: 44px; height: 44px; border: 3px solid var(--line); border-radius: 50%; background: rgb(255 255 255 / 0.92); font-size: 22px; font-weight: 900; line-height: 1; cursor: pointer; }
+.turn-buttons button:focus-visible { outline: 4px solid var(--gold); }
+.turn-badge { position: absolute; left: 12px; top: 10px; padding: 4px 16px; border-radius: 99px; background: #fff; border: 3px solid var(--line); font-size: 22px; font-weight: 900; z-index: 1; }
+
+.solid-widget { gap: 10px; position: relative; }
+.solid-stage { position: relative; width: 100%; }
+.solid-controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 14px; width: 100%; max-width: 900px; }
+.solid-help { margin: 0; font-size: 16px; font-weight: 700; color: var(--soft); text-align: center; }
+.fold-slider { -webkit-appearance: none; appearance: none; flex: 1 1 200px; min-width: 0; max-width: 420px; height: 48px; margin: 0; background: none; cursor: pointer; }
+.fold-slider::-webkit-slider-runnable-track { height: 14px; border-radius: 99px; background: linear-gradient(90deg, #d7ecff, #3b82f6); border: 2px solid var(--line); }
+.fold-slider::-moz-range-track { height: 12px; border-radius: 99px; background: linear-gradient(90deg, #d7ecff, #3b82f6); border: 2px solid var(--line); }
+.fold-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 44px; height: 44px; margin-top: -17px; border-radius: 50%; background: #ff7a2f; border: 5px solid #fff; box-shadow: 0 2px 6px rgb(0 0 0 / 0.35); }
+.fold-slider::-moz-range-thumb { width: 34px; height: 34px; border-radius: 50%; background: #ff7a2f; border: 5px solid #fff; box-shadow: 0 2px 6px rgb(0 0 0 / 0.35); }
+.fold-slider:focus-visible { outline: 4px solid var(--gold); outline-offset: 2px; }
+.scoop { display: inline-flex; align-items: center; gap: 8px; }
+[data-done] .scoop { display: none; }
+.scoop svg { width: 38px; height: 30px; }
+.solid-visual { display: grid; justify-items: center; gap: 8px; width: min(520px, 100%); }
+.solid-visual .turn-3d { height: clamp(190px, 38dvh, 380px); }
+
+@media (max-width: 600px), (max-height: 500px) {
+  .turn-badge { font-size: 18px; padding: 2px 12px; left: 8px; top: 8px; }
+  .turn-buttons { right: 6px; bottom: 6px; gap: 4px; }
+  .solid-controls { gap: 8px; }
+  .solid-controls .btn-soft { padding: 6px 12px; font-size: 16px; }
+  .solid-help { font-size: 14px; }
+  [data-done] .solid-help { display: none; }
+}
+/* no room beside the solid: the buttons go under it */
+@media (max-width: 600px) {
+  .turn-3d { height: clamp(210px, 42dvh, 520px); }
+  .turn-3d > svg { padding-bottom: 54px; }
+  .turn-buttons { left: 6px; display: flex; justify-content: center; gap: 12px; }
+}
+/* a phone on its side: the controls beside the picture */
+@media (max-height: 500px) {
+  .solid-widget { display: grid; grid-template-columns: minmax(0, 1fr) 200px; align-items: center; }
+  .solid-widget .solid-stage { grid-row: 1 / 3; }
+  .solid-widget .turn-3d { height: calc(100dvh - 104px); min-height: 190px; }
+  [data-done] .solid-widget .turn-3d { height: calc(100dvh - 150px); min-height: 170px; }
+  .solid-controls { flex-direction: column; gap: 6px; }
+  .fold-slider { flex: none; width: 100%; }
+}

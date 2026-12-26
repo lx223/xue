@@ -4,6 +4,7 @@ import { LENGTH_OBJECTS, MEASURE_UNITS } from "./measure-units";
 import { MathError, parseExpression } from "../grader/algebra";
 import { INPUTS_SCHEMA, PROGRAM_SCHEMA, WORLD_SCHEMA } from "../code/schema";
 import { check, s, type Schema } from "../schema";
+import { SOLID_NAMES } from "../solids/solids";
 import { ICON_NAMES } from "./icon-names";
 import { COLOUR_NAMES, PICTURE_NAMES } from "./picture-names";
 import { lineObject, lineValue } from "./line-values";
@@ -307,6 +308,9 @@ const PICTURES_SCHEMA = s.custom("pictures {pic + count | sets | sequence}", (v,
   return out;
 });
 
+/** Cubes stacked on each square of the floor, back row first. */
+const PLAN_SCHEMA = s.arr(s.arr(s.int(0, 6), 1, 7), 1, 6);
+
 export const VISUAL_SCHEMA: Schema = s.tagged("kind", {
   none: s.obj({ kind: s.lit("none") }),
   blocks: s.obj({ kind: s.lit("blocks"), tens: count(30), ones: count(30), hundreds: s.opt(count(9)) }),
@@ -426,6 +430,13 @@ export const VISUAL_SCHEMA: Schema = s.tagged("kind", {
     cells: s.tuple(s.tuple(s.arr(s.union(s.str(), s.num())), s.arr(s.union(s.str(), s.num()))), s.tuple(s.arr(s.union(s.str(), s.num())), s.arr(s.union(s.str(), s.num())))),
   }),
   grid: s.obj({ kind: s.lit("grid"), ...GRID_PROPS }),
+  solid: s.custom("solid", (v, p) => {
+    const out = check(s.obj({ kind: s.lit("solid"), solid: s.opt(s.str(SOLID_NAMES)), plan: s.opt(PLAN_SCHEMA), lift: s.opt(s.bool()) }), v, p);
+    const { solid, plan, lift } = v as { solid?: unknown; plan?: unknown; lift?: unknown };
+    if (!out.length && (solid === undefined) === (plan === undefined)) out.push(`${p}: give a solid or a plan of cubes`);
+    if (!out.length && lift && !plan) out.push(`${p}: only a plan of cubes has layers to lift`);
+    return out;
+  }),
   shape: s.obj({
     kind: s.lit("shape"),
     shape: s.str(SHAPE_NAMES),
