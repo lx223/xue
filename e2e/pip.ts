@@ -2,7 +2,7 @@
 // what a child would tap. The expected answer comes from the app (window.__step, see src/ui/checks.ts); it is
 // always entered through the real widget and marked by the app.
 import { gunzipSync } from "node:zlib";
-import { expect, type Page, type Request, test as base } from "@playwright/test";
+import { expect, type Locator, type Page, type Request, test as base } from "@playwright/test";
 import type { Circuit } from "../src/core/circuit/circuit";
 import type { CodeBlock } from "../src/core/code/program";
 import type { Answer, WidgetSpec } from "../src/core/content/types";
@@ -12,6 +12,7 @@ import { BIG, type FilmWork, TINY } from "../src/core/making/film";
 import { type Made, MAKERS, type MakerSpec } from "../src/core/making/making";
 import { type DrawWork, withGroup } from "../src/core/making/drawing";
 import { allOf, type SoundWork } from "../src/core/making/sound";
+import { COLS, type Peg, type PegWork } from "../src/core/making/pegboard";
 import { mark, type Pen, PEN_NAMES, putInside, type SentenceWork, takeApostrophe, wordsOf } from "../src/core/making/punctuation";
 import type { SwapWork } from "../src/core/making/swapping";
 import type { SiteWork } from "../src/core/making/website";
@@ -270,7 +271,7 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
     case "shape-pick":
       return root.locator(".w-shape-btn").nth(widget.shapes.findIndex((x) => x.value === answer)).click();
     case "solid-count": {
-      // Tap everything in sight, then turn it a little, until enough are marked.
+      // Tap everything in sight, then look from lower down and go all the way round, until enough are marked.
       const unmarked = root.locator(".turn-3d .tap[aria-pressed='false']");
       const count = root.locator(".turn-badge");
       const n = Number(answer);
@@ -278,7 +279,7 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
         while ((await unmarked.count()) && !(await count.innerText()).endsWith(` ${n}`)) await unmarked.first().dispatchEvent("click");
         if ((await count.innerText()).endsWith(` ${n}`)) break;
         const up = await root.locator(".turn-3d svg").getAttribute("data-view");
-        await root.getByRole("button", { name: ["turn it right", "look from lower down", "turn it left", "turn it left"][turns % 4] }).click();
+        await root.getByRole("button", { name: turns % 8 ? "turn it right" : "look from lower down" }).click();
         await expect(root.locator(".turn-3d svg")).not.toHaveAttribute("data-view", up!);
         await expect(root.locator(".turn-3d")).not.toHaveAttribute("data-moving");
       }
@@ -327,6 +328,10 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
       if (answer !== widget.start) await make(page, widget, answer as Made);
       else if (!widget.start.taken) await root.getByRole("button", { name: "📷 Take the photo" }).click(); // there must be a photo to check
       return check.click();
+    case "shape-draw":
+    case "plot-point":
+      await placePoints(page, widget, (Array.isArray(answer) ? answer : [answer]) as Pt[]);
+      return check.click();
     case "typing":
     case "stop-motion":
     case "sound-editor":
@@ -334,6 +339,7 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
     case "website":
     case "punctuate":
     case "word-swap":
+    case "pegboard":
       if (answer !== widget.start) await make(page, widget, answer as Made);
       return check.click();
     default:
@@ -539,7 +545,7 @@ export async function workFiles(page: Page, widget: Extract<WidgetSpec, { type: 
 
 /** Make with the tool what the answer made, one tap at a time. Leaves the step unmarked. */
 export async function make(page: Page, widget: Extract<WidgetSpec, { type: MakerSpec["type"] }>, answer: Made) {
-  const root = page.locator(".ty, .ph, .sm, .se, .sd, .ws, .pu, .sw");
+  const root = page.locator(".ty, .ph, .sm, .se, .sd, .ws, .pu, .sw, .pg");
   const press = (name: string | RegExp) => root.getByRole("button", { name, exact: true }).click();
   if (widget.type === "typing") {
     let now = widget.start.text;
@@ -667,6 +673,26 @@ export async function make(page: Page, widget: Extract<WidgetSpec, { type: Maker
         }
       }
     }
+  } else if (widget.type === "pegboard") {
+    // Pull the corners one by one, to a peg that is free. When two change places, one waits on another peg.
+    const at = widget.start.at.map((p) => [...p] as Peg);
+    const want = (answer as PegWork).at;
+    const same = (a: Peg, b: Peg) => a[0] === b[0] && a[1] === b[1];
+    const pegs = root.locator(".pg-peg");
+    const pull = async (i: number, to: Peg) => {
+      const reach = root.getByRole("button", { name: new RegExp(`^corner ${"ABCDEF"[i]}\\b`) }).locator(".pg-reach");
+      const middle = async (x: Locator) => { const b = (await x.boundingBox())!; return [b.x + b.width / 2, b.y + b.height / 2] as const; };
+      await page.mouse.move(...(await middle(reach)));
+      await page.mouse.down();
+      await page.mouse.move(...(await middle(pegs.nth(to[1] * COLS + to[0]))), { steps: 4 });
+      await page.mouse.up();
+      at[i] = to;
+    };
+    while (at.some((p, i) => !same(p, want[i]))) {
+      const free = at.findIndex((p, i) => !same(p, want[i]) && !at.some((q) => same(q, want[i])));
+      if (free >= 0) await pull(free, want[free]);
+      else await pull(at.findIndex((p, i) => !same(p, want[i])), Array.from({ length: COLS }, (_, c): Peg => [c, 0]).find((p) => ![...at, ...want].some((q) => same(p, q)))!);
+    }
   } else if (widget.type === "word-swap") {
     for (const [i, word] of (answer as SwapWork).picked.entries()) {
       if (word === widget.start.picked[i]) continue;
@@ -740,11 +766,29 @@ export async function make(page: Page, widget: Extract<WidgetSpec, { type: Maker
   }
 }
 
+type Pt = { x: number; y: number };
+
+/** Put points on a grid with the arrow keys and Enter. */
+async function placePoints(page: Page, widget: Extract<WidgetSpec, { type: "shape-draw" | "plot-point" }>, points: Pt[]): Promise<void> {
+  const { grid, snap = 1 } = widget;
+  const near0 = ([lo, hi]: [number, number]) => Math.min(Math.max(0, lo), hi);
+  const at = { x: near0(grid.x), y: near0(grid.y) };
+  await page.locator(".w-grid-input").focus();
+  await page.keyboard.press("Enter"); // the first press only shows the cursor
+  for (const p of points) {
+    for (; at.x < p.x; at.x += snap) await page.keyboard.press("ArrowRight");
+    for (; at.x > p.x; at.x -= snap) await page.keyboard.press("ArrowLeft");
+    for (; at.y < p.y; at.y += snap) await page.keyboard.press("ArrowUp");
+    for (; at.y > p.y; at.y -= snap) await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Enter");
+  }
+}
+
 /** A wrong answer of the right shape. */
 export function wrongAnswer(a: Answer, widget: WidgetSpec): Answer {
   if (widget.type === "single-choice" || widget.type === "audio-choice") return widget.options!.find((o) => o.value !== a)!.value;
   if (widget.type === "word-build" || widget.type === "sentence-build") return [...(a as string[])].reverse();
-  if (["text-editor", "circuit-build", "spreadsheet", "file-desk", "typing", "photo-editor", "stop-motion", "sound-editor", "shape-drawing", "website", "punctuate", "word-swap"].includes(widget.type)) return (widget as Extract<WidgetSpec, { type: "text-editor" }>).start; // handed in as it was
+  if (["text-editor", "circuit-build", "spreadsheet", "file-desk", "typing", "photo-editor", "stop-motion", "sound-editor", "shape-drawing", "website", "punctuate", "word-swap", "pegboard"].includes(widget.type)) return (widget as Extract<WidgetSpec, { type: "text-editor" }>).start; // handed in as it was
   if (widget.type === "database") return (widget.start ??= {});
   if (widget.type === "magnet-lab") return widget.start ?? { tried: [] };
   if (widget.type === "light-lab") return (widget.start ??= startOf(widget)); // handed in as it was
@@ -758,10 +802,12 @@ export function wrongAnswer(a: Answer, widget: WidgetSpec): Answer {
   if (widget.type === "solid-count" || widget.type === "cube-fill") return (a as number) - 1;
   if (widget.type === "shape-pick") return widget.shapes.find((x) => x.value !== a)!.value;
   if (widget.type === "net-build") return "overlap"; // checked as it is
+  if (widget.type === "shape-draw") return (a as Pt[]).slice(0, (a as Pt[]).length > 3 ? -1 : 2); // a corner short
   if (widget.type === "net-fold") return widget.opposite ? ["A", "B", "C"].find((x) => x !== a && x !== widget.opposite)! : (widget.start ?? "flat");
   if (typeof a === "number") return a + 1;
   if (typeof a === "object" && "tens" in a) return { ...a, ones: a.ones + 1 };
   if (Array.isArray(a) && a.every((x) => typeof x === "number")) return a.map((x) => x + 1);
+  if (typeof a === "object" && "x" in a) return { ...a, x: a.x === 0 ? 1 : a.x - 1 };
   if (typeof a === "string") return a === "9" ? "8" : a === "x" ? "y" : /^\d+$/.test(a) ? "9" : "x"; // typed in
   if (Array.isArray(a)) return (a as string[]).map((x) => wrongAnswer(x, widget) as string);
   throw new Error(`e2e/pip.ts can't make a wrong answer from ${JSON.stringify(a)} yet`);

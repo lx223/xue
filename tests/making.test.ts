@@ -6,6 +6,7 @@ import { cutSide, lighten, type PhotoWork, type Scene, spoilerGone, subjectWhole
 import { allOf, cutOut, setMusic, soundIs, type SoundWork, split, trim } from "../src/core/making/sound";
 import { rubOut, type, typed } from "../src/core/making/typing";
 import { mark, type Pen, putInside, sentenceIs, takeApostrophe, wordsOf, wordText } from "../src/core/making/punctuation";
+import { angleOf, area, describe as says, isShape, meeting, type Peg, pegIs, pegProblems, perimeter, shapeFacts } from "../src/core/making/pegboard";
 import { swapIs, swapProblems, swapText } from "../src/core/making/swapping";
 import { addRow, follow, giveCredit, linksFrom, reachable, removeRow, siteIs, type SiteWork } from "../src/core/making/website";
 
@@ -180,6 +181,63 @@ describe("swapping words", () => {
   });
   it("finds words that the child can't choose", () => {
     expect(swapProblems({ ...spec, goals: [{ are: [{ place: 1, words: ["flew"] }] }] }, { picked: ["big", "sat", ""] })).toEqual([`the answer has "sat" in place 1, which isn't a choice there`, `"flew" isn't a choice in place 1`]);
+  });
+});
+
+describe("a pegboard", () => {
+  const square: Peg[] = [[1, 1], [4, 1], [4, 4], [1, 4]];
+  const facts = (at: Peg[], pegs?: "triangles") => shapeFacts(at, pegs);
+  it("names four-sided shapes, turned or not", () => {
+    const name = (...at: Peg[]) => facts(at).names[0];
+    expect(facts(square).names).toEqual(["square", "rectangle", "rhombus", "parallelogram", "quadrilateral"]);
+    expect(name([3, 0], [5, 2], [3, 4], [1, 2])).toBe("square");
+    expect(name([1, 1], [5, 1], [5, 3], [1, 3])).toBe("rectangle");
+    expect(name([3, 0], [4, 2], [3, 4], [2, 2])).toBe("rhombus");
+    expect(name([2, 1], [5, 1], [4, 4], [1, 4])).toBe("parallelogram");
+    expect(name([1, 1], [4, 1], [6, 4], [1, 4])).toBe("trapezium");
+    expect(name([3, 0], [5, 2], [3, 5], [1, 2])).toBe("kite");
+    expect(name([0, 0], [4, 1], [5, 5], [1, 3])).toBe("quadrilateral");
+  });
+  it("names triangles by sides and by angles, whichever way round they go", () => {
+    const f = facts([[1, 4], [5, 4], [1, 0]]);
+    expect([f.sides, f.corners]).toEqual(["isosceles", ["right", "acute", "acute"]]);
+    expect(facts([[1, 0], [5, 4], [1, 4]]).corners).toEqual(["acute", "acute", "right"]);
+    expect(facts([[0, 4], [6, 4], [3, 3]]).corners[2]).toBe("obtuse");
+    expect(facts([[1, 4], [5, 4], [3, 0]], "triangles")).toMatchObject({ sides: "equilateral", regular: true, corners: ["acute", "acute", "acute"] });
+  });
+  it("counts lines of symmetry", () => {
+    const lines = (at: Peg[], pegs?: "triangles") => facts(at, pegs).symmetry.length;
+    expect(lines(square)).toBe(4);
+    expect(lines([[1, 1], [5, 1], [5, 3], [1, 3]])).toBe(2);
+    expect(lines([[2, 1], [5, 1], [4, 4], [1, 4]])).toBe(0);
+    expect(lines([[1, 2], [3, 0], [5, 2], [5, 5], [1, 5]])).toBe(1);
+    expect(lines([[2, 0], [4, 0], [5, 2], [4, 4], [2, 4], [1, 2]], "triangles")).toBe(6);
+  });
+  it("won't call a tangle a shape", () => {
+    expect(isShape(square)).toBe(true);
+    expect(isShape([[1, 1], [4, 4], [4, 1], [1, 4]])).toBe(false);
+    expect(isShape([[1, 1], [2, 1], [4, 1], [1, 4]])).toBe(false);
+    expect(pegIs({ at: [[1, 1], [4, 4], [4, 1], [1, 4]] }, { right: 0 }, { figure: "shape" })).toBe(false);
+  });
+  it("measures angles all the way round", () => {
+    const from = (a: Peg) => angleOf([a, [3, 2], [6, 2]]);
+    expect(from([5, 0])).toEqual({ kind: "acute", degrees: 45 });
+    expect(from([3, 0])).toEqual({ kind: "right", degrees: 90 });
+    expect(from([1, 0])).toEqual({ kind: "obtuse", degrees: 135 });
+    expect(from([0, 2])).toEqual({ kind: "straight", degrees: 180 });
+    expect(from([3, 5])).toEqual({ kind: "reflex", degrees: 270 });
+  });
+  it("knows how two lines meet, and how big a shape is", () => {
+    expect(meeting([[0, 1], [4, 3], [4, 4], [6, 5]])).toBe("parallel");
+    expect(meeting([[0, 3], [6, 1], [2, 1], [3, 4]])).toBe("perpendicular");
+    expect(meeting([[0, 1], [3, 2], [0, 4], [3, 3]])).toBe("neither");
+    const cut: Peg[] = [[1, 1], [5, 1], [5, 4], [4, 4], [4, 5], [1, 5]];
+    expect([area(cut), perimeter(cut), perimeter([[1, 4], [5, 4], [3, 1]])]).toEqual([15, 16, undefined]);
+  });
+  it("says what it sees, and finds mistakes in a lesson", () => {
+    expect(says({ at: square }, { figure: "shape", says: ["name", "symmetry"] })).toEqual(["Square", "4 lines of symmetry"]);
+    expect(says({ at: [[3, 5], [3, 2], [6, 2]] }, { figure: "angle", says: ["angle", "degrees"] })).toEqual(["Reflex, 270°"]);
+    expect(pegProblems({ figure: "shape", start: { at: square }, goals: [{ pairs: 1 }], fixed: [0] }, { at: [[0, 1], [4, 1], [4, 4], [1, 4]] })).toEqual(["the answer moves corner 0, which is fixed"]);
   });
 });
 
