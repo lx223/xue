@@ -124,7 +124,7 @@ function Step({ step, lesson, instrument, onNext }: StepProps) {
 
   return (
     <div className="pn-step pn-lesson-step">
-      <BuddySays line={line} mood={solved && step.kind !== "look" ? "wow" : "happy"} size={96} />
+      <BuddySays line={line} mood={solved && step.kind !== "look" ? "wow" : "happy"} size={96} quietly={heard === "mic" && !solved && slip !== undefined} />
       <div className="pn-music">
         {score && <Stave bars={score.bars} time={score.time} width={score.notes.length > 3 ? 330 : 190} showTime={!!time || score.bars.length > 1} letters={step.kind === "look"} label={writtenLabel(step, score.notes.map((n) => keyName(n.midi)))} />}
         {(step.kind === "beats" || (step.kind === "look" && step.hear)) && (

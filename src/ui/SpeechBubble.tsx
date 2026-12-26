@@ -4,8 +4,8 @@ import type { Mood } from "../core/stages/types";
 import { Buddy } from "./Buddy";
 import { speak } from "./speech";
 
-/** Speaks the line when it changes. `talking` while it is being said; `say` says it again. */
-export function useSpoken(line: string, onSpoken?: () => void) {
+/** Speaks the line when it changes, unless `quietly`. `talking` while it is being said; `say` says it again. */
+export function useSpoken(line: string, onSpoken?: () => void, quietly = false) {
   const [talking, setTalking] = useState(false);
   const cb = useRef(onSpoken);
   cb.current = onSpoken;
@@ -22,7 +22,8 @@ export function useSpoken(line: string, onSpoken?: () => void) {
   };
 
   useEffect(() => {
-    if (line) say();
+    if (line && !quietly) say();
+    else setTalking(false);
     return () => {
       // eslint-disable-next-line react-hooks/exhaustive-deps -- a counter, not a DOM node: the latest value is the one to bump
       token.current++;
@@ -38,11 +39,13 @@ interface BuddySaysProps {
   mood?: Mood;
   onSpoken?: () => void;
   size?: number;
+  /** Only show the line. For when Pip is listening through the microphone, which it can't do while it talks. */
+  quietly?: boolean;
 }
 
 /** Buddy + bubble. Speaks the line when it changes; tap 🔊 to hear it again. Calls onSpoken when done. */
-export function BuddySays({ line, mood = "happy", onSpoken, size = 120 }: BuddySaysProps) {
-  const { talking, say } = useSpoken(line, onSpoken);
+export function BuddySays({ line, mood = "happy", onSpoken, size = 120, quietly }: BuddySaysProps) {
+  const { talking, say } = useSpoken(line, onSpoken, quietly);
   return (
     <div className="buddy-says">
       <Buddy mood={mood} talking={talking} size={size} />

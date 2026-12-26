@@ -111,9 +111,9 @@ async function fakeMicrophone(page: Page, answer: "yes" | "no") {
     w.asked = 0;
     w.answer = first;
     // On the prototypes, because Safari can throw navigator.mediaDevices away and make another, without the changes.
-    MediaDevices.prototype.getUserMedia = () => {
+    MediaDevices.prototype.getUserMedia = async () => {
       w.asked++;
-      if (w.answer === "no") return Promise.reject(new DOMException("Permission denied", "NotAllowedError"));
+      if (w.answer === "no") throw new DOMException("Permission denied", "NotAllowedError");
       const ctx = new AudioContext();
       const mic = ctx.createMediaStreamDestination();
       const room = ctx.createBufferSource();
@@ -134,7 +134,21 @@ async function fakeMicrophone(page: Page, answer: "yes" | "no") {
           string.stop(now + 0.9);
         }
       };
-      return Promise.resolve(mic.stream);
+      // Firefox runs no sound at all on a machine with nothing to play it on, such as GitHub's. There, make the samples here.
+      for (let i = 0; i < 20 && !ctx.currentTime; i++) await new Promise((r) => setTimeout(r, 50));
+      if (!ctx.currentTime) {
+        let struck = { hz: 0, at: 0 };
+        w.play = (m) => (struck = { hz: 440 * 2 ** ((m - 69) / 12), at: performance.now() });
+        AnalyserNode.prototype.getFloatTimeDomainData = function (sound) {
+          const since = (performance.now() - struck.at) / 1000;
+          sound.forEach((_, i) => {
+            const t = since - (sound.length - i) / this.context.sampleRate;
+            const string = struck.hz && t > 0 ? 0.004 * Math.min(1, t / 0.01) * Math.exp(-7 * t) * Math.sin(2 * Math.PI * struck.hz * t) : 0;
+            sound[i] = string + (Math.random() - 0.5) * 0.0003;
+          });
+        };
+      }
+      return mic.stream;
     };
     Permissions.prototype.query = () => Promise.resolve({ state: w.answer === "no" ? "denied" : "granted", onchange: null } as PermissionStatus);
   }, answer);
@@ -189,6 +203,7 @@ test("Pip hears a quiet piano through the microphone, and shows which key it was
   await expect(page.locator(".bubble")).toContainText("That was D. We want middle C.");
   await expect(lit("wrong")).toHaveText("D");
   await expectFits(page, "what Pip hears");
+  await page.waitForTimeout(700); // the last note fades
   await play(60);
   await expect(page.locator(".bubble")).toContainText("Yes! That's middle C.");
   await expect(lit("right")).toHaveText("C");
@@ -201,7 +216,7 @@ test("Pip hears a quiet piano through the microphone, and shows which key it was
   for (let i = 1; i <= 3; i++) {
     await play(60);
     await expect(good).toHaveCount(i);
-    await page.waitForTimeout(500); // the string rings for a while, and only a new strike counts
+    await page.waitForTimeout(900); // the string rings for a while, and only a new strike counts
   }
 });
 
