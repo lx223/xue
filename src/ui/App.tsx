@@ -8,13 +8,14 @@ import { Buddy } from "./Buddy";
 import { Home } from "./Home";
 import { MuteButton } from "./MuteButton";
 import { Setup } from "./Setup";
+import { useNavigation } from "./navigation";
+import { HOME, type Route } from "./route";
 import { chooseVoice, sayNameLike } from "./speech";
 import { DEFAULT_VOICE } from "./voice/voices";
 import { Welcome } from "./Welcome";
 import { canDressUp, loadStage } from "./pip-look";
-import type { Activity } from "./session-deps";
 import { isTimeUp } from "./time/learning-time";
-import { lessonsKey, loadProfile, loadServices, type Profile, saveProfile, scopeFor, services } from "./services";
+import { lessonsKey, loadProfile, loadServices, type Profile, saveProfile, scopeFor, services, subjectsFor } from "./services";
 
 // Downloaded after the home screen is showing, so a phone gets something to look at first.
 const importSession = () => import("./SessionScreen");
@@ -32,7 +33,27 @@ const PianoScreen = lazy(() => importPiano().then((m) => ({ default: m.PianoScre
 
 const shareAs = (p: Profile | null) => configureSharing(p && { sharing: p.sharing, year: scopeFor(p).year });
 
-type Screen = "home" | "choose" | "session" | "tables" | "piano" | "dress" | "parent";
+type Screen = Route["at"];
+const importScreen: Record<Screen, () => Promise<unknown>> = {
+  home: () => Promise.resolve(),
+  choose: importChoose,
+  session: importSession,
+  tables: importTables,
+  piano: importPiano,
+  dress: importDress,
+  parent: importParent,
+};
+
+/** Screens a child can learn from. They aren't opened once today's time is up: Pip says so at home instead. */
+const LEARNING: Screen[] = ["choose", "session", "tables", "piano"];
+
+/** Where a child who asks for a screen may go. */
+function allowed(profile: Profile | null, to: Route): Route {
+  if (!profile) return to; // not set up yet: it opens after that
+  if (LEARNING.includes(to.at) && isTimeUp(profile)) return HOME;
+  if (to.at === "choose" && to.place && !to.place.includes(".") && subjectsFor(profile).length === 1) return { at: "choose" }; // their only subject is already open there
+  return to;
+}
 
 const choicesNow = () => wardrobe(services.log.all()).choices;
 
@@ -63,17 +84,16 @@ function Screens() {
     return p;
   });
   useEffect(watchForCrashes, []);
-  const [screen, setScreen] = useState<Screen>("home");
+  const nav = useNavigation((to) => allowed(profile, to));
+  const { route, visit } = nav;
+  const screen = route.at;
   const [welcomed, setWelcomed] = useState(false); // a new child has chosen their Pip
 
-  const [place, setPlace] = useState<string | null>(null); // open in the chooser: a subject ("EN") or a topic ("EN.WR")
-  const [activity, setActivity] = useState<Activity | undefined>(); // chosen there; none = Pip picks
-
-  const [dressing, setDressing] = useState<{ earned: boolean; back: Screen }>({ earned: false, back: "home" });
   const choicesBefore = useRef(0); // decorations the child could already choose when the session started
 
   const [loaded, setLoaded] = useState<string | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
+  const [downloaded, setDownloaded] = useState<ReadonlySet<Screen>>(new Set<Screen>(["home"]));
   const lessons = lessonsKey(profile);
 
   useEffect(() => void loadStage(), []); // Pip is flat until this is ready
@@ -112,29 +132,33 @@ function Screens() {
     if (name) sayNameLike(name, nameSound); // before any screen says the name
   }, [name, nameSound]);
 
-  /** Open a screen the child can learn from, unless today's time is up: then go home, where Pip says so. */
-  const open = (to: Screen) => setScreen(profile && isTimeUp(profile) ? "home" : to);
-  const startSession = (chosen?: Activity) => {
+  const download = (at: Screen, then?: () => void) =>
+    void importScreen[at]().then(() => {
+      setDownloaded((have) => new Set(have).add(at));
+      then?.();
+    }, failed);
+  // A refresh, a link or the back button can lead to a screen that isn't downloaded yet.
+  useEffect(() => {
+    if (!downloaded.has(screen)) download(screen);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once for each screen
+  }, [screen]);
+  /** Go to a screen once it has downloaded, so that the child isn't shown a wait in between. */
+  const open = (to: Route) => download(to.at, () => nav.go(to));
+
+  useEffect(() => {
+    if (screen !== "session") return;
     choicesBefore.current = choicesNow();
     importDress().catch(() => {}); // ready for the end of the session; if it fails, endSession copes
-    setActivity(chosen);
-    open("session");
-  };
+  }, [screen]);
   const endSession = (end?: SessionEnd) => {
-    if (!end) services.log.append({ type: "session_ended", stopped: true }, services.clock.now());
-    if (end?.practiseNext) {
-      setActivity({ kind: "practice", unit: end.practiseNext });
-      return open("session");
-    }
-    const back = activity ? "choose" : "home";
-    if (!end || !canDressUp() || choicesNow() <= choicesBefore.current) return open(back);
+    if (end?.practiseNext) return nav.swap({ at: "session", activity: { kind: "practice", unit: end.practiseNext } });
+    if (!end || !canDressUp() || choicesNow() <= choicesBefore.current) return nav.leave();
     // Straight to the new decoration, without a glimpse of the screen in between.
-    setDressing({ earned: true, back });
-    importDress().then(() => setScreen("dress"), () => open(back));
+    importDress().then(dressEarned, nav.leave);
   };
-  const dressUp = (earned: boolean, back: Screen) => {
-    setDressing({ earned, back });
-    void importDress().then(() => setScreen("dress"), failed);
+  const dressEarned = () => {
+    setDownloaded((have) => new Set(have).add("dress"));
+    nav.swap({ at: "dress" }, true);
   };
 
   const updateProfile = (p: Profile) => {
@@ -158,44 +182,65 @@ function Screens() {
     return (
       <Home
         profile={profile}
-        onStart={() => startSession()}
-        onDress={() => dressUp(false, "home")}
-        onChoose={() => {
-          setPlace(null);
-          void importChoose().then(() => open("choose"), failed);
-        }}
-        onGrownUps={() => void importParent().then(() => setScreen("parent"), failed)}
+        onStart={() => nav.go({ at: "session" })}
+        onDress={() => open({ at: "dress" })}
+        onChoose={() => open({ at: "choose" })}
+        onGrownUps={() => open({ at: "parent", tab: "progress" })}
       />
     );
+  if (screen !== "session" && !downloaded.has(screen)) return <Loading />; // a session waits for the lessons, below
   if (screen === "choose")
     return (
       <ChooseScreen
         profile={profile}
         ready={loaded === lessons}
-        place={place}
-        onPlace={setPlace}
-        onStart={startSession}
-        onTables={() => void importTables().then(() => open("tables"), failed)}
-        onPiano={() => void importPiano().then(() => open("piano"), failed)}
-        onExit={() => setScreen("home")}
+        place={route.place}
+        onPlace={(place) => nav.go({ at: "choose", place })}
+        onStart={(activity) => nav.go({ at: "session", activity })}
+        onTables={() => open({ at: "tables" })}
+        onPiano={() => open({ at: "piano", place: { kind: "home" } })}
+        onExit={nav.leave}
       />
     );
-  if (screen === "piano") return <PianoScreen profile={profile} onTimeUp={() => setScreen("home")} onExit={() => setScreen("choose")} />;
-  if (screen === "tables") return <TablesScreen profile={profile} onDress={() => dressUp(true, "tables")} onTimeUp={() => setScreen("home")} onExit={() => setScreen("choose")} />; // needs no lessons
-  if (screen === "dress") return <DressScreen earned={dressing.earned} onExit={() => open(dressing.back)} />;
+  // The piano, times tables and dressing up need no lessons.
+  if (screen === "piano")
+    return (
+      <PianoScreen
+        profile={profile}
+        place={route.place}
+        onPlace={(place) => nav.go({ at: "piano", place })}
+        onNext={(place) => nav.swap({ at: "piano", place })}
+        onTimeUp={nav.goHome}
+        onExit={nav.leave}
+      />
+    );
+  if (screen === "tables")
+    return (
+      <TablesScreen
+        key={visit} // another round of the same table is a new one
+        profile={profile}
+        round={route.round}
+        onRound={(round) => nav.go({ at: "tables", round })}
+        onAgain={(round) => nav.swap({ at: "tables", round })}
+        onDress={() => void importDress().then(dressEarned, failed)}
+        onExit={nav.leave}
+      />
+    );
+  if (screen === "dress") return <DressScreen earned={!!nav.earned} onExit={nav.leave} />;
   if (loaded !== lessons) return <Loading />;
 
   if (screen === "session")
     return (
       <SessionScreen
-        key={activity?.kind} // practising straight after a topic check is a new session
+        key={visit} // practising straight after a topic check is a new session
         profile={profile}
-        activity={activity}
+        activity={route.activity}
+        onPicked={(unit) => nav.rename({ at: "session", activity: { kind: "lesson", unit } })}
         onExit={endSession}
       />
     );
 
-  return <GrownUps profile={profile} onProfile={updateProfile} onClose={() => setScreen("home")} />;
+  return <GrownUps profile={profile} onProfile={updateProfile} tab={route.tab} onTab={(tab) => nav.rename({ at: "parent", tab })} onClose={nav.leave} />;
 }
 
 /** Shown when a child taps Start before the lessons have finished downloading. */

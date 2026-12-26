@@ -7,12 +7,15 @@ import { forgot, isReset, pauseLeft, PIN_LENGTH, type PinLock, resetAt, tryPin }
 import { useKeys } from "../../widgets/keys";
 import { Keypad } from "../../widgets/NumberPad";
 import { ParentPage } from "../ParentPage";
+import type { ParentTab } from "../route";
 import { type Profile, services } from "../services";
 import { loadLock, saveLock } from "./lock";
 
 interface GrownUpsProps {
   profile: Profile;
   onProfile: (p: Profile) => void;
+  tab: ParentTab;
+  onTab: (tab: ParentTab) => void;
   onClose: () => void;
 }
 

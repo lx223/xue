@@ -14,19 +14,20 @@ import { computePiano, pianoReport } from "../../core/piano/progress";
 import { computeFacts, factReport } from "../../core/tables/memory";
 import { Icon, JourneyPath } from "../journey/JourneyPath";
 import { BuddySays } from "../SpeechBubble";
-import type { Activity } from "../session-deps";
+import type { Activity } from "../route";
 import { type Profile, scopeFor, services, subjectsFor } from "../services";
 
 interface ChooseProps {
   profile: Profile;
   /** Whether the lessons have downloaded. Times tables and the piano need none, so they are offered straight away. */
   ready: boolean;
-  /** The subject ("EN") or topic ("EN.WR") that is open, kept by the app so that a child comes back to it after a lesson. */
-  place: string | null;
-  onPlace: (id: string | null) => void;
+  /** The subject ("EN") or topic ("EN.WR") that is open. It is part of the screen's link, so a child comes back to it after a lesson. */
+  place?: string;
+  onPlace: (id: string) => void;
   onStart: (activity: Activity) => void;
   onTables: () => void;
   onPiano: () => void;
+  /** Back to where this place was opened from. */
   onExit: () => void;
 }
 
@@ -44,7 +45,7 @@ function Loaded({ profile, onStart, ...rest }: Omit<ChooseProps, "ready">) {
   const open = topics.find((t) => t.id === rest.place);
   if (open) {
     const lastCheck = latestChecks(services.log.all()).find((c) => c.topic === open.id && c.year === scopeFor(profile).year);
-    return <Lessons key={open.id} topic={open} mastery={mastery} lastCheck={lastCheck} onStart={onStart} onBack={() => rest.onPlace(open.subject)} />;
+    return <Lessons key={open.id} topic={open} mastery={mastery} lastCheck={lastCheck} onStart={onStart} onBack={rest.onExit} />;
   }
   // A subject with nothing for this year yet isn't offered. Maths always has times tables.
   const enabled = subjectsFor(profile);
@@ -56,7 +57,7 @@ function Loaded({ profile, onStart, ...rest }: Omit<ChooseProps, "ready">) {
 /** The next thing to do on a journey: its first lesson that isn't learnt, or the finale. */
 const nextOn = (view: JourneyView): Activity => {
   const lesson = view.lessons.find((l) => l.state !== "learnt");
-  return lesson ? { kind: "lesson", unit: lesson.unit } : { kind: "finale", journey: view.journey };
+  return lesson ? { kind: "lesson", unit: lesson.unit } : { kind: "finale", journey: view.journey.id };
 };
 
 interface PlacesProps extends Pick<ChooseProps, "place" | "onPlace" | "onTables" | "onPiano" | "onExit"> {
@@ -78,7 +79,7 @@ function Places({ subjects, only, topics, current, place, onPlace, onStart, onTa
   const [piano] = useState(() => pianoReport(computePiano(services.log.all())));
   return (
     <div className="ch-page">
-      <Button className="btn-exit" aria-label="back" onClick={() => (subject && !only ? onPlace(null) : onExit())}>
+      <Button className="btn-exit" aria-label="back" onClick={onExit}>
         ✕
       </Button>
       <h1>{subject && !only ? SUBJECTS[subject] : "What shall we learn?"}</h1>
@@ -190,7 +191,7 @@ function Lessons({ topic, mastery, lastCheck, onStart, onBack }: LessonsProps) {
           </Button>
         )}
         {lessonsToCheck === 0 && (
-          <Button className={next ? "btn btn-soft" : "btn btn-go btn-big"} onClick={() => onStart({ kind: "topic_check", topic })}>
+          <Button className={next ? "btn btn-soft" : "btn btn-go btn-big"} onClick={() => onStart({ kind: "topic_check", topic: topic.id })}>
             Topic check
           </Button>
         )}
@@ -209,7 +210,7 @@ function Lessons({ topic, mastery, lastCheck, onStart, onBack }: LessonsProps) {
       {topic.journeys.length > 0 && (
         <div className="jn-list">
           {topic.journeys.map((view) => (
-            <JourneyCard key={view.journey.id} view={view} open={view === openFirst} onFinale={() => onStart({ kind: "finale", journey: view.journey })}>
+            <JourneyCard key={view.journey.id} view={view} open={view === openFirst} onFinale={() => onStart({ kind: "finale", journey: view.journey.id })}>
               {list(view.lessons.map((l) => l.unit))}
             </JourneyCard>
           ))}

@@ -1,6 +1,6 @@
 // Runs a times-table round and shows whatever step it asks for. The order and the scoring live in src/core/tables.
 import { Button } from "@ui-sdk/react/button";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { THEMES } from "../../content/themes";
 import { answerOf, factKey, factText, type Question } from "../../core/tables/facts";
 import { wardrobe } from "../../core/pip/wardrobe";
@@ -41,7 +41,15 @@ export function TableRound({ plan, profile, onDress, onExit, onAgain }: RoundPro
   const [choicesBefore] = useState(choicesNow);
   const [{ gen, first }] = useState(() => newRound(plan, profile));
   const [{ step, n }, setShown] = useState({ step: first, n: 0 });
-  useEffect(() => stopSpeaking, []);
+  const over = useRef(false);
+  over.current = step.kind === "end";
+  useEffect(
+    () => () => {
+      stopSpeaking();
+      if (!over.current) services.log.append({ type: "tables_ended", stopped: true }, services.clock.now()); // with ✕ or the back button
+    },
+    [],
+  );
   useLearningTime("MA");
 
   const send = (reply: TableReply) => {
@@ -50,14 +58,10 @@ export function TableRound({ plan, profile, onDress, onExit, onAgain }: RoundPro
   };
   const next = () => send({ type: "next" });
   const shape = THEMES[profile.theme].shape;
-  const stop = () => {
-    if (step.kind !== "end") services.log.append({ type: "tables_ended", stopped: true }, services.clock.now());
-    onExit();
-  };
 
   return (
     <div className="session tt-round">
-      <Button className="btn-exit" aria-label="stop" onClick={stop}>
+      <Button className="btn-exit" aria-label="stop" onClick={onExit}>
         ✕
       </Button>
 

@@ -89,6 +89,9 @@ test("Pip opens and teaches without the internet", async ({ page, site }) => {
   // Screens and pictures nobody has opened yet are there too.
   await settled(page);
   await page.reload();
+  await expect(page.locator(".session")).toBeVisible({ timeout: 30_000 });
+  await page.getByRole("button", { name: "stop" }).click();
+  await page.getByRole("button", { name: "Stop", exact: true }).click();
   expect(await page.evaluate(async () => (await (await fetch("icons/hedgehog.svg")).text()).slice(0, 4))).toBe("<svg");
   await openGrownUps(page);
   await settled(page);
