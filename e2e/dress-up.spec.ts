@@ -41,6 +41,7 @@ test("Pip can turn into something else later, and keeps what Pip has on", async 
   await openAs(page, SAM, [PLACED, { type: "decoration_chosen", decoration: "crown" }]);
   if (!(await in3D(page))) return;
   await dressUp(page).click();
+  await page.getByRole("tab", { name: "Head" }).click();
   await page.getByRole("button", { name: "Crown" }).click();
   await page.getByRole("tab", { name: "Body" }).click();
   await page.getByRole("button", { name: "Dragon" }).click();
@@ -56,6 +57,7 @@ test("a child chooses a decoration, and Pip still has it on after a reload", asy
   await expectFits(page, "dress up");
 
   // Trying on is free; only what is kept is saved.
+  await page.getByRole("tab", { name: "Head" }).click();
   await page.getByRole("button", { name: /^Wizard hat/ }).click();
   await expect(page.locator(".bubble")).toContainText("Wizard hat! Shall I keep it?");
   expect(await saved(page)).toBeNull();
@@ -63,7 +65,7 @@ test("a child chooses a decoration, and Pip still has it on after a reload", asy
   await expect(page.locator(".bubble")).toContainText("I love my wizard hat!");
 
   // That was the only choice, so the next one can be tried on but not kept.
-  await page.getByRole("tab", { name: "Neck" }).click();
+  await page.getByRole("tab", { name: "Clothes" }).click();
   await page.getByRole("button", { name: /^Stripy scarf/ }).click();
   await expect(page.locator(".bubble")).toContainText("Learn something new");
   await expect(page.getByRole("button", { name: "Keep it" })).toHaveCount(0);
@@ -77,12 +79,37 @@ test("a child chooses a decoration, and Pip still has it on after a reload", asy
   expect(await saved(page)).toEqual({ body: "pip", colour: "purple", worn: { hat: "wizard-hat" } });
 });
 
+test("a child tries on an outfit, collects its last piece and wears it all", async ({ page }) => {
+  const kept = ["pirate-hat", "eye-patch", "pirate-coat", "pirate-boots", "parrot"];
+  const lesson = (i: number): TutorEventBody => ({ type: "stage_result", unit: `MA.Y2.NPV.3.k${i}`, stage: "check", outcome: "known" });
+  await openAs(page, SAM, [PLACED, ...kept.map((_, i) => lesson(i)), ...kept.map((decoration): TutorEventBody => ({ type: "decoration_chosen", decoration }))]);
+  if (!(await in3D(page))) return;
+  await dressUp(page).click();
+
+  // An outfit that isn't finished can be tried on, but isn't kept.
+  await page.getByRole("button", { name: "Astronaut, 0 of 5 collected" }).click();
+  await expect(page.locator(".bubble")).toContainText("I'm an astronaut!");
+  await expect(page.getByRole("button", { name: /^Space suit/ })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Pirate, 5 of 6 collected" }).click();
+  await expect(page.locator(".bubble")).toContainText("I'm a pirate!");
+  expect(await saved(page)).toBeNull();
+  await expectFits(page, "outfits");
+
+  await page.getByRole("button", { name: /^Telescope/ }).click();
+  await page.getByRole("button", { name: "Keep it" }).click();
+  await expect(page.locator(".bubble")).toContainText("That's everything! I'm a pirate!");
+  await expect(page.getByRole("button", { name: "Pirate, 6 of 6 collected" })).toBeVisible();
+  const worn = { hat: "pirate-hat", face: "eye-patch", suit: "pirate-coat", feet: "pirate-boots", back: "parrot", hand: "telescope" };
+  expect(await saved(page)).toEqual({ body: "pip", colour: "teal", worn });
+});
+
 test("learning a lesson earns a choice straight away", async ({ page }) => {
   await openAs(page, SAM, [PLACED, { type: "decoration_chosen", decoration: "crown" }]);
   if (!(await in3D(page))) return;
   await startSession(page);
   await play(page);
   await expect(page.locator(".bubble")).toContainText("You learnt something new!");
+  await page.getByRole("tab", { name: "Head" }).click();
   await page.getByRole("button", { name: /^Party hat/ }).click();
   await page.getByRole("button", { name: "Keep it" }).click();
   await page.getByRole("button", { name: "All done" }).click();
@@ -117,7 +144,7 @@ test("Pip goes flat if the browser takes 3D away", async ({ page }) => {
   await openAs(page, SAM);
   if (!(await in3D(page))) return;
   await dressUp(page).click();
-  await expect(page.getByRole("tab", { name: "Hats" })).toBeVisible();
+  await expect(page.getByRole("tab", { name: "Outfits" })).toBeVisible();
   await page.evaluate(() => (window as unknown as { __all3D: WebGL2RenderingContext[] }).__all3D.forEach((gl) => gl.getExtension("WEBGL_lose_context")?.loseContext()));
   await expect(page.getByText("Pip can't dress up on this device.")).toBeVisible();
   await page.getByRole("button", { name: "Go back" }).click();
@@ -130,6 +157,7 @@ test("deleting progress also undresses Pip", async ({ page }) => {
   await openAs(page, SAM, [PLACED, { type: "decoration_chosen", decoration: "crown" }]);
   if (!(await in3D(page))) return;
   await dressUp(page).click();
+  await page.getByRole("tab", { name: "Head" }).click();
   await page.getByRole("button", { name: "Crown" }).click();
   await page.getByRole("button", { name: "back", exact: true }).click();
   expect(await saved(page)).toEqual({ body: "pip", colour: "teal", worn: { hat: "crown" } });

@@ -1,0 +1,38 @@
+/* The Moon going round the Earth (MoonView.tsx, src/widgets/kinds/moon-orbit.tsx) */
+.moon-view { --night: #120d33; position: relative; overflow: hidden; width: 100%; height: clamp(230px, 54dvh, 600px); border-radius: var(--radius); background: var(--night); }
+.moon-picture { position: absolute; inset: 0; width: 100%; height: 100%; }
+canvas.moon-picture { touch-action: none; cursor: grab; }
+canvas.moon-picture:active { cursor: grabbing; }
+.moon-names { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.moon-names span { position: absolute; left: 0; top: 0; color: #fff; font-weight: 800; font-size: 17px; text-shadow: 0 0 6px var(--night), 0 0 2px var(--night); }
+.moon-lens { position: absolute; top: 12px; right: 14px; display: grid; justify-items: center; gap: 6px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; }
+.moon-lens:disabled { cursor: default; }
+.moon-lens b { font-size: 16px; padding: 3px 12px; border-radius: 99px; background: var(--night); }
+.moon-glass { position: relative; display: block; width: clamp(84px, 24vmin, 180px); aspect-ratio: 1; overflow: hidden; border-radius: 50%; border: 5px solid #f4f6fb; box-shadow: 0 0 0 4px #ff7a2f; background: var(--night); }
+.moon-glass > canvas, .moon-glass > svg { display: block; width: 100%; height: 100%; }
+.moon-steam { position: absolute; inset: 0; display: grid; place-items: center; font-size: 56px; font-weight: 900; color: #55608a; background: radial-gradient(circle at 35% 30%, #f3f7ff, #c3cfe8 75%); }
+.moon-lens:focus-visible, .moon-slider:focus-visible { outline: 4px solid var(--gold); outline-offset: 2px; }
+
+.moon-orbit { gap: 10px; }
+.moon-controls { display: flex; align-items: center; gap: 14px; width: 100%; max-width: 720px; }
+.moon-slider { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 48px; margin: 0; background: none; cursor: pointer; }
+.moon-slider::-webkit-slider-runnable-track { height: 14px; border-radius: 99px; background: linear-gradient(90deg, #37315f, #fff3cf 50%, #37315f); border: 2px solid var(--line); }
+.moon-slider::-moz-range-track { height: 12px; border-radius: 99px; background: linear-gradient(90deg, #37315f, #fff3cf 50%, #37315f); border: 2px solid var(--line); }
+.moon-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 44px; height: 44px; margin-top: -17px; border-radius: 50%; background: #ff7a2f; border: 5px solid #fff; box-shadow: 0 2px 6px rgb(0 0 0 / 0.35); }
+.moon-slider::-moz-range-thumb { width: 34px; height: 34px; border-radius: 50%; background: #ff7a2f; border: 5px solid #fff; box-shadow: 0 2px 6px rgb(0 0 0 / 0.35); }
+.moon-note { margin: 0; font-size: 14px; color: var(--soft); }
+@media (max-width: 600px), (max-height: 500px) {
+  .moon-lens { top: 8px; right: 10px; gap: 4px; }
+  .moon-lens b { font-size: 14px; padding: 2px 10px; }
+  .moon-names span { font-size: 15px; }
+  .moon-controls { gap: 10px; }
+  [data-done] .moon-note { display: none; } /* room for Next */
+}
+/* a phone on its side: the slider and Check beside the picture */
+@media (max-height: 500px) {
+  .moon-orbit { display: grid; grid-template-columns: minmax(0, 1fr) 190px; align-items: center; }
+  .moon-view { grid-row: 1 / 3; height: calc(100dvh - 104px); min-height: 190px; }
+  [data-done] .moon-view { height: calc(100dvh - 150px); min-height: 170px; }
+  .moon-controls { flex-direction: column; align-items: stretch; }
+  .moon-slider { flex: none; width: 100%; }
+}

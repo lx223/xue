@@ -22,6 +22,7 @@ import { ICON_NAMES } from "./icon-names";
 import { COLOUR_NAMES, PICTURE_NAMES } from "./picture-names";
 import { CLOCK_FACE_PROPS, COIN_SCHEMA, GRID_SCHEMA, visualRef } from "./visual-schema";
 import { lineNum, lineObject, lineValue } from "./line-values";
+import { PHASES } from "../space/phases";
 import { WRITTEN_METHODS, writtenLayout, writtenProblems } from "../items/written";
 
 const writtenAnswer = (w: { method: string; a: number; b: number }) =>
@@ -653,6 +654,16 @@ export const MORE_WIDGET_SPECS: Record<T, SpecDef> = {
       if (spec.world && runProgram(prog, { world: spec.world, ...spec.cases?.[0] }).bumped) out.push(`the answer bumps into something`);
       if (spec.start && !programProblem(prog, spec.start, spec)) out.push(`the start is already right`);
       return out;
+    },
+  }),
+
+  "moon-orbit": def("moon-orbit", {
+    schema: s.obj({ type: s.lit("moon-orbit"), show, start: s.opt(s.str(PHASES)), names: s.opt(s.bool()), covered: s.opt(s.bool()), shadow: s.opt(s.bool()) }),
+    check: "choice",
+    answerProblems: (spec, a) => {
+      if (!PHASES.some((p) => p === a)) return [`answer must be a phase: ${PHASES.join(", ")}`];
+      if ((spec.start ?? "waxing crescent") === a) return [`the Moon starts at the answer: set another start`];
+      return spec.names && spec.covered ? [`names would give away a covered window`] : [];
     },
   }),
 

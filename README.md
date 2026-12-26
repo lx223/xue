@@ -73,6 +73,7 @@ src/visuals           shared SVG views used by scenes AND widgets: blocks (H/T/O
 src/scenes            registry.ts + library/*.tsx: each scene = component + param schema; timeline.ts (the clock scenes draw from),
                       ScenePlayer.tsx (plays a scene, or shows it stopped at one frame)
 src/widgets           registry.ts + kinds/<interaction>.tsx: one widget per SPEC interaction type, Placeholder fallback
+src/space3d           the Sun, Earth and Moon in 3D, painted by code, for the moon-orbit widget; phases are in src/core/space
 src/pip3d             Pip in 3D: body.ts (the character and moods), decorations.ts (one shape per decoration),
                       stage.ts (draws Pip into any canvas on the page)
 src/analytics         what may be shared with us, and the switch for it (see "Analytics")
@@ -96,7 +97,7 @@ src/ui                screens: home, choose (topics and lessons), dress (dressin
 
 **Pip:** use `<Buddy>` (`src/ui/Buddy.tsx`) wherever Pip appears. It draws Pip in 3D with [three.js](https://threejs.org) (MIT), wearing whatever the child chose. Everything is built from code, so there are no model files and no artwork licences to track. three.js is about 140 KB compressed and downloads after the home screen shows.
 - Until it arrives, in a browser without WebGL 2, or if the browser takes 3D away, `FlatPip.tsx` draws the same Pip as an SVG, with the child's colour but no decorations, and dressing up isn't offered.
-- One WebGL context serves every Pip on the page, because phones allow only a few.
+- One WebGL context serves every Pip on the page, and every other 3D picture (`Stage.paint`), because phones allow only a few. Give a 3D activity a flat version too, for browsers without WebGL 2: see `src/space3d/FlatMoon.tsx`.
 - With no graphics chip, on a device too slow to keep up, or when the device asks for reduced motion, Pip is a still picture that changes only when something does.
 
 ## Choosing and dressing up Pip
@@ -106,11 +107,12 @@ The first page a new family sees is **Choose your Pip** (`src/ui/Welcome.tsx`): 
 Children collect decorations by learning, and dress Pip in them. Pip wears them on every screen, lessons included.
 
 - **Earning** (`src/core/pip/wardrobe.ts`): a new child has one choice. Each lesson learnt gives one more, and so does every fifth times tables fact learnt.
+- **Outfits** (`OUTFITS` in `src/core/pip/decorations.ts`): some decorations make a set, such as an astronaut's helmet, suit, boots, rocket pack and flag. The pieces are earned one at a time like the rest, and can be mixed. A child can try a whole outfit on at any time, and Pip puts it all on when the last piece is kept. Every child is offered every outfit.
 - **The child chooses** which decoration to keep, and can try on any of them first. Nothing is random, nothing runs out, and forgetting a lesson or staying away takes nothing back. Keep it that way.
 - It is separate from the grown-up's reward, which counts lessons the child knows now.
 - What was chosen is in the event log (`decoration_chosen`). What Pip has on now is in `tutor.pip.v1`.
 
-To add a decoration, add it to `DECORATIONS` in `src/core/pip/decorations.ts` and its shape to `src/pip3d/decorations.ts`. To add a body, add it to `BODIES` there and its shape to `src/pip3d/bodies.ts`. `tests/wardrobe.test.ts` checks that both fit in the picture. Never rename an id: it is in children's saved history.
+To add a decoration, add it to `DECORATIONS` in `src/core/pip/decorations.ts` and its shape to `src/pip3d/decorations.ts`, or to `src/pip3d/outfits.ts` for a piece of an outfit. If it changes the body under it (sleeves, a hood), say so in `FIT` there. To add a body, add it to `BODIES` there and its shape to `src/pip3d/bodies.ts`. `tests/wardrobe.test.ts` checks that both fit in the picture. Never rename an id: it is in children's saved history.
 
 ## Journeys
 
@@ -237,7 +239,7 @@ In the app (and in `npm test`) a pack with problems is dropped and reported in G
 - **Doing it together:** a beat with `"together": true` on its `yourTurn` has no scene. The child does the step with Pip, a miss gets a hint and another go, and `carry` passes their work to the next step (`src/ui/Together.tsx`, `AUTHORING.md` §3a). `CO.Y2.CRE.1.k1` teaches bold, italic and underline this way, by making a poster in a text editor (`src/core/doc`), and the circuit lessons (`SC.Y4.ELC`, `SC.Y6.ELC`) by building and testing in a circuit kit (`src/core/circuit`).
 - **Letters:** English lessons up to Year 2 are set in [Andika](https://software.sil.org/andika/) (SIL Open Font License, `public/licenses/andika-OFL.txt`), whose letters look the way children are taught to write them.
 - **Icons:** `{ "kind": "icon", "icon": "hedgehog" }` draws a flat picture from `public/icons`, copied from Microsoft's [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT, `public/icons/LICENSE`).
-- **Widgets** are keyed by the SPEC interaction vocabulary, and every SPEC interaction is built (45). Try them all at `?gallery` or in Grown-ups → Widgets. Params, answer shapes and limits: `research/platform/CHANGES.md` → "Widgets". Unknown `other:` types show a placeholder, and items that need it are skipped. Year 7+ items get the calmer "secondary" styling. To add a widget:
+- **Widgets** are keyed by the SPEC interaction vocabulary, and every SPEC interaction is built (46). Try them all at `?gallery` or in Grown-ups → Widgets. Params, answer shapes and limits: `research/platform/CHANGES.md` → "Widgets". Unknown `other:` types show a placeholder, and items that need it are skipped. Year 7+ items get the calmer "secondary" styling. To add a widget:
   1. Add its schema and default answer check to `MORE_WIDGET_SPECS` in `src/core/content/widget-specs.ts`.
   2. Add its type to the `WidgetSpec` union.
   3. Add `src/widgets/kinds/<type>.tsx` and a demo in `src/widgets/gallery-demos.ts`.

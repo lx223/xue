@@ -653,6 +653,20 @@ export const GALLERY: GalleryDemo[] = [
     },
   },
   {
+    type: "moon-orbit",
+    title: "Move the Moon",
+    unit: "SC.Y5.ESP.2.k2",
+    params: {
+      vars: { phase: { choose: ["full moon", "new moon", "first quarter", "last quarter", "waning crescent"] } },
+      rep: "diagram",
+      prompt: "Show Pip a {phase}.",
+      widget: { type: "moon-orbit" },
+      answer: "phase",
+      explain: "Watch the bright half of the Moon. How much of it can Pip see?",
+    },
+    note: "Drag the Moon, or use the slider. Drag anywhere else to look round. Tap Pip's window to stand with Pip.",
+  },
+  {
     type: "text-editor",
     title: "Write and style a page",
     unit: "CO.Y2.CRE.1.k1",

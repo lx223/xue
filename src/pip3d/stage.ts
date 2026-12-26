@@ -1,10 +1,12 @@
 // Draws Pip into any number of canvases with one WebGL context: phones allow only a few, and each Pip on screen
 // would otherwise need its own. Each picture is drawn off screen, then copied to the canvas that wants it.
+// Other 3D pictures, such as the Moon in src/space3d, are drawn with the same one: see paint().
 import { Box3, DirectionalLight, HemisphereLight, PCFShadowMap, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from "three";
-import { type BodyId, type ColourId, type DecorationId, findDecoration, type Look, PLAIN } from "../core/pip/decorations";
+import { type BodyId, type ColourId, type DecorationId, findDecoration, type Look, type Outfit, PLAIN, wearing } from "../core/pip/decorations";
 import type { Mood } from "../core/stages/types";
 import { buildPip, type Pip, type Pose } from "./body";
 import { buildDecoration } from "./decorations";
+import { FIT } from "./outfits";
 
 /** The part of the scene a view shows, in Pip's units (see parts.ts). Matched by .buddy-3d in src/ui/styles.css. */
 const VIEW = { size: 3.42, centreY: 0.36 };
@@ -141,10 +143,16 @@ export class Stage {
     return this.once(`${body} ${colour}`, (canvas) => this.drawOnce({ ...PLAIN, body, colour }, -0.25, 0.32, canvas));
   }
 
-  /** A picture of one decoration for its button. Things for Pip's back are shown on Pip: alone, they are hard to make out. */
+  /** A picture of this Pip in a whole outfit. */
+  outfitPicture(outfit: Outfit, body: BodyId, colour: ColourId): HTMLCanvasElement {
+    return this.once(`${outfit.id} ${body} ${colour}`, (canvas) => this.drawOnce({ body, colour, worn: wearing(outfit) }, -0.25, 0.32, canvas));
+  }
+
+  /** A picture of one decoration for its button. Clothes and things for Pip's back are shown on Pip: alone, they are hard to make out. */
   picture(id: DecorationId): HTMLCanvasElement {
     return this.once(id, (canvas) => {
-      if (findDecoration(id)?.slot === "back") return this.drawOnce({ ...PLAIN, worn: { back: id } }, ANGLE[id] ?? 0, 0.18, canvas);
+      const slot = findDecoration(id)!.slot;
+      if (slot === "suit" || (slot === "back" && !FIT[id]?.beside)) return this.drawOnce({ ...PLAIN, worn: { [slot]: id } }, ANGLE[id] ?? -0.25, 0.18, canvas);
       const scene = new Scene();
       lights(scene, false);
       const item = buildDecoration(id);
@@ -231,20 +239,31 @@ export class Stage {
   }
 
   private draw(scene: Scene, cam: PerspectiveCamera, to: HTMLCanvasElement, size: number) {
-    if (!size || this.lost) return; // no size: hidden
-    if (to.width !== size || to.height !== size) to.width = to.height = size;
+    this.paint(to, size, size, (gl) => gl.render(scene, cam));
+  }
+
+  /** No animation, please: draw only when something changes. */
+  get calm() {
+    return this.still;
+  }
+
+  /** Draw any 3D picture into a canvas, `w` × `h` pixels. False if it couldn't be: the canvas is hidden, or 3D is away for a moment. */
+  paint(to: HTMLCanvasElement, w: number, h: number, render: (gl: WebGLRenderer) => void): boolean {
+    if (!w || !h || this.lost) return false;
+    if (to.width !== w || to.height !== h) [to.width, to.height] = [w, h];
     const gl = this.renderer;
     // One drawing area, as big as the biggest canvas so far: resizing it for each picture would be slow.
-    if (Math.min(gl.domElement.width, gl.domElement.height) < size) gl.setSize(size, size, false);
-    const area = gl.domElement.height;
-    gl.setViewport(0, 0, size, size);
-    gl.setScissor(0, 0, size, size);
+    const { width, height } = gl.domElement;
+    if (width < w || height < h) gl.setSize(Math.max(width, w), Math.max(height, h), false);
+    gl.setViewport(0, 0, w, h);
+    gl.setScissor(0, 0, w, h);
     gl.setScissorTest(true);
     gl.clear();
-    gl.render(scene, cam);
+    render(gl);
     const paint = to.getContext("2d")!;
-    paint.clearRect(0, 0, size, size);
-    paint.drawImage(gl.domElement, 0, area - size, size, size, 0, 0, size, size);
+    paint.clearRect(0, 0, w, h);
+    paint.drawImage(gl.domElement, 0, gl.domElement.height - h, w, h, 0, 0, w, h);
+    return true;
   }
 }
 
@@ -257,7 +276,7 @@ function rendererName(gl: WebGL2RenderingContext): string {
 }
 
 /** How far to turn each decoration for its picture. */
-const ANGLE: Partial<Record<DecorationId, number>> = { cape: Math.PI - 0.6, "dino-spikes": Math.PI / 2 + 0.55, "rocket-pack": 0.45, "round-glasses": -0.25, "star-glasses": -0.25, "hero-mask": -0.2, "butterfly-wings": 0.2, "space-helmet": -0.2, "pirate-hat": -0.2, "bow-tie": 0 };
+const ANGLE: Partial<Record<DecorationId, number>> = { cape: Math.PI - 0.6, "dino-spikes": Math.PI / 2 + 0.55, "rocket-pack": 0.45, "royal-cape": Math.PI - 0.6, tiara: -0.15, "dino-hood": -0.3, "round-glasses": -0.25, "star-glasses": -0.25, "hero-mask": -0.2, "butterfly-wings": 0.2, "space-helmet": -0.2, "pirate-hat": -0.2, "bow-tie": 0 };
 
 /** A camera that sees `size` units, from slightly above. */
 function camera(size = VIEW.size, look = new Vector3(0, VIEW.centreY, 0)) {
