@@ -15,150 +15,257 @@
     "title": "Know who to tell when worried",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "screen",
-            "app": "chat",
-            "rows": [
-              {
-                "t": "You are bad at this!",
-                "as": "them",
-                "from": "player 7"
-              }
-            ]
-          }
-        },
-        "seconds": 4,
-        "say": "A message made me feel wobbly inside."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Stop. Tell.",
-          "sub": "don't answer"
-        },
-        "seconds": 4,
-        "say": "Stop. Don't answer. Tell a grown-up you trust."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "icon",
-                "icon": "house",
-                "label": "home",
-                "alt": "home"
-              },
-              {
-                "kind": "icon",
-                "icon": "school",
-                "label": "school",
-                "alt": "school"
-              }
-            ]
-          }
-        },
-        "seconds": 5,
-        "say": "Who could you tell? Someone at home. A teacher."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "screen",
-            "app": "chat",
-            "rows": [
-              {
-                "t": "You are bad at this!",
-                "as": "them",
-                "from": "player 7"
-              }
-            ]
-          }
-        },
-        "seconds": 6,
-        "say": "I wrote something mean back. It got worse! What should I do?",
+        "say": "This makes me feel wobbly. Last time, I wrote back. What can I do?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "pretend-screen",
+            "app": "chat",
+            "title": "Game chat",
+            "rows": [
               {
-                "label": "write back",
-                "value": "write back"
-              },
-              {
-                "label": "tell a grown-up",
-                "value": "tell a grown-up"
+                "icon": "baby",
+                "as": "them",
+                "from": "Zed",
+                "t": "You are a baby!"
               }
             ],
-            "readOptions": true
+            "acts": [
+              {
+                "id": "back",
+                "text": "Write back",
+                "icon": "angry-face",
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "No, you are!"
+                  },
+                  {
+                    "as": "them",
+                    "from": "Zed",
+                    "t": "Baby! Baby! Baby!"
+                  }
+                ],
+                "says": "It got worse!",
+                "pictures": [
+                  "worried-face"
+                ]
+              },
+              {
+                "id": "stop",
+                "text": "Stop. Put it down.",
+                "icon": "raised-hand",
+                "unless": [
+                  "back"
+                ],
+                "says": "Good. Zed gets no answer."
+              },
+              {
+                "id": "tell",
+                "text": "Tell a grown-up",
+                "icon": "hugging-face",
+                "if": [
+                  "stop"
+                ],
+                "says": "They are glad I told them.",
+                "pictures": [
+                  "woman",
+                  "red-heart"
+                ]
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "did": [
+                  "stop",
+                  "tell"
+                ]
+              }
+            ]
           },
-          "answer": "tell a grown-up",
-          "diagnose": [
-            {
-              "response": "write back",
-              "key": "keeps_secret_or_replies"
-            }
-          ],
+          "answer": {
+            "did": [
+              "stop",
+              "tell"
+            ]
+          },
           "react": {
-            "correct": "Yes! A grown-up can help make it stop.",
-            "other": "Don't write back. Tell a grown-up you trust.",
-            "keeps_secret_or_replies": "I did that too. Telling works better."
+            "correct": "Stop. Don't answer. Tell. It works!",
+            "other": "Go back. Stop first, and don't write back."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "school"
-          }
-        },
-        "seconds": 4,
-        "say": "Your turn. Who can help at school?",
+        "say": "I wrote back, and it got worse. Can you still help me?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "pretend-screen",
+            "app": "chat",
+            "title": "Game chat",
+            "rows": [
               {
-                "label": "your teacher",
-                "visual": {
-                  "kind": "icon",
-                  "icon": "teacher",
-                  "alt": "your teacher"
-                },
-                "value": "your teacher"
+                "as": "them",
+                "from": "Zed",
+                "t": "Baby!"
               },
               {
-                "label": "teddy",
-                "visual": {
-                  "kind": "icon",
-                  "icon": "teddy-bear",
-                  "alt": "teddy"
-                },
-                "value": "teddy"
+                "as": "me",
+                "t": "No, you are!"
               },
               {
-                "label": "the computer",
-                "visual": {
-                  "kind": "icon",
-                  "icon": "robot",
-                  "alt": "the computer"
-                },
-                "value": "the computer"
+                "as": "them",
+                "from": "Zed",
+                "t": "Baby! Baby! Baby!"
               }
             ],
-            "readOptions": true
+            "acts": [
+              {
+                "id": "more",
+                "text": "Write more",
+                "icon": "angry-face",
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "STOP IT!"
+                  },
+                  {
+                    "as": "them",
+                    "from": "Zed",
+                    "t": "Ha ha ha!"
+                  }
+                ],
+                "says": "It gets worse and worse."
+              },
+              {
+                "id": "tell",
+                "text": "Tell a grown-up",
+                "icon": "hugging-face",
+                "says": "It is OK. They are not cross with me.",
+                "pictures": [
+                  "hugging-face"
+                ]
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "did": [
+                  "tell"
+                ]
+              }
+            ]
           },
-          "answer": "your teacher",
+          "answer": {
+            "did": [
+              "tell"
+            ]
+          },
           "react": {
-            "correct": "Yes! Your teacher will listen.",
-            "other": "Your teacher can listen and help."
+            "correct": "It's never too late to tell.",
+            "other": "More words make it worse. Who can help?"
+          }
+        }
+      },
+      {
+        "say": "Make your list of people you can tell. Pick 2 or more!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "pretend-screen",
+            "app": "plain",
+            "title": "My helpers",
+            "rows": [
+              {
+                "as": "heading",
+                "t": "People I trust"
+              }
+            ],
+            "acts": [
+              {
+                "id": "home",
+                "text": "Someone at home",
+                "icon": "house",
+                "adds": [
+                  {
+                    "icon": "house",
+                    "t": "Someone at home"
+                  }
+                ],
+                "says": "They want to know."
+              },
+              {
+                "id": "teach",
+                "text": "My teacher",
+                "icon": "teacher",
+                "adds": [
+                  {
+                    "icon": "teacher",
+                    "t": "My teacher"
+                  }
+                ],
+                "says": "They help every day."
+              },
+              {
+                "id": "gran",
+                "text": "A grandparent",
+                "icon": "old-man",
+                "adds": [
+                  {
+                    "icon": "old-man",
+                    "t": "A grandparent"
+                  }
+                ],
+                "says": "They have time to listen."
+              },
+              {
+                "id": "zed",
+                "text": "A player in the game",
+                "icon": "video-game",
+                "adds": [
+                  {
+                    "icon": "video-game",
+                    "t": "A player"
+                  }
+                ],
+                "says": "I do not know who that is!"
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "without": [
+                  "zed"
+                ],
+                "key": "zed"
+              },
+              {
+                "one": [
+                  "home",
+                  "teach",
+                  "gran"
+                ],
+                "least": 2
+              }
+            ]
+          },
+          "answer": {
+            "did": [
+              "home",
+              "teach"
+            ]
+          },
+          "react": {
+            "correct": "Good list! You can tell any of them.",
+            "other": "Pick one more grown-up you trust.",
+            "zed": "We don't really know that player. Go back."
           }
         }
       }
@@ -437,6 +544,338 @@
               "first",
               "last"
             ]
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "screen",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "This is mean. Show what to do.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Chat",
+              "rows": [
+                {
+                  "as": "them",
+                  "from": "Zed",
+                  "t": "You smell!"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "back",
+                  "text": "Write back",
+                  "icon": "angry-face",
+                  "adds": [
+                    {
+                      "as": "me",
+                      "t": "You smell!"
+                    }
+                  ],
+                  "says": "It gets worse."
+                },
+                {
+                  "id": "tell",
+                  "text": "Tell a grown-up",
+                  "icon": "hugging-face",
+                  "unless": [
+                    "back"
+                  ],
+                  "says": "They help you."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "tell"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "tell"
+              ]
+            },
+            "answerText": "tell a grown-up",
+            "explain": "Don't answer. Tell a grown-up."
+          },
+          {
+            "band": 1,
+            "prompt": "Ring the person who can help.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "Who can help?",
+              "rows": [
+                {
+                  "id": "a",
+                  "icon": "teacher",
+                  "t": "My teacher"
+                },
+                {
+                  "id": "b",
+                  "icon": "cat",
+                  "t": "My cat"
+                },
+                {
+                  "id": "c",
+                  "icon": "robot",
+                  "t": "My robot"
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "a"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "a"
+              ]
+            },
+            "answerText": "My teacher",
+            "explain": "A teacher can help."
+          },
+          {
+            "band": 2,
+            "prompt": "Stop first. Then tell.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "Tablet",
+              "rows": [
+                {
+                  "id": "v",
+                  "icon": "ghost",
+                  "as": "image",
+                  "t": "A scary video"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "tell",
+                  "text": "Tell a grown-up",
+                  "icon": "hugging-face",
+                  "says": "They help you."
+                },
+                {
+                  "id": "stop",
+                  "text": "Turn it off",
+                  "icon": "cross-mark",
+                  "adds": [
+                    {
+                      "as": "small",
+                      "t": "The screen is off."
+                    }
+                  ],
+                  "hides": [
+                    "v"
+                  ],
+                  "says": "It has gone."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "order": [
+                    "stop",
+                    "tell"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "stop",
+                "tell"
+              ]
+            },
+            "answerText": "turn it off, then tell a grown-up",
+            "explain": "Stop, then tell."
+          },
+          {
+            "band": 2,
+            "prompt": "Ring 2 people who can help at school.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "At school",
+              "rows": [
+                {
+                  "id": "a",
+                  "icon": "teacher",
+                  "t": "The teacher"
+                },
+                {
+                  "id": "b",
+                  "icon": "video-game",
+                  "t": "A player online"
+                },
+                {
+                  "id": "c",
+                  "icon": "cook",
+                  "t": "The school cook"
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "a",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "a",
+                "c"
+              ]
+            },
+            "answerText": "The teacher; The school cook",
+            "explain": "Grown-ups at school can help."
+          },
+          {
+            "band": 3,
+            "prompt": "It says you will be in trouble. Show what to do.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Chat",
+              "rows": [
+                {
+                  "as": "them",
+                  "from": "Zed",
+                  "t": "Tell, and you are in trouble!"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "hush",
+                  "text": "Keep it secret",
+                  "icon": "shushing-face",
+                  "says": "You feel worse."
+                },
+                {
+                  "id": "tell",
+                  "text": "Tell a grown-up",
+                  "icon": "hugging-face",
+                  "unless": [
+                    "hush"
+                  ],
+                  "says": "You are not in trouble at all."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "tell"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "tell"
+              ]
+            },
+            "answerText": "tell a grown-up",
+            "explain": "You are never in trouble for telling."
+          },
+          {
+            "band": 3,
+            "prompt": "Your teacher is busy. Show what to do.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "At school",
+              "rows": [
+                {
+                  "icon": "worried-face",
+                  "as": "image",
+                  "t": "A worry"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "t",
+                  "text": "Tell the teacher",
+                  "icon": "teacher",
+                  "says": "They say: one minute!"
+                },
+                {
+                  "id": "w",
+                  "text": "Wait and tell again",
+                  "icon": "speech-balloon",
+                  "if": [
+                    "t"
+                  ],
+                  "unless": [
+                    "g"
+                  ],
+                  "says": "Now they listen."
+                },
+                {
+                  "id": "g",
+                  "text": "Give up",
+                  "icon": "cross-mark",
+                  "if": [
+                    "t"
+                  ],
+                  "unless": [
+                    "w"
+                  ],
+                  "says": "You still feel bad."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "t",
+                    "w"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "t",
+                "w"
+              ]
+            },
+            "answerText": "tell the teacher, then wait and tell again",
+            "explain": "Tell again, until someone listens."
           }
         ]
       }

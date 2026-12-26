@@ -15,141 +15,273 @@
     "title": "Spot a scam message",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "screen",
-            "app": "popup",
+        "say": "Wow, I've won a phone! It has a logo and perfect spelling, so it must be real. Ring the clues that I missed.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "pretend-screen",
+            "app": "chat",
+            "title": "Prize Team",
             "rows": [
               {
-                "t": "You've WON a phone!"
+                "icon": "mobile-phone",
+                "as": "small",
+                "t": "MegaPhone logo"
               },
               {
+                "id": "a",
+                "as": "them",
+                "from": "Prize Team",
+                "t": "You have won a new phone!"
+              },
+              {
+                "id": "b",
+                "as": "them",
+                "from": "Prize Team",
                 "t": "Tap in the next 5 minutes!"
               },
               {
-                "t": "Claim it",
-                "as": "button"
-              }
-            ]
-          }
-        },
-        "seconds": 7,
-        "say": "You've won a new phone! Tap here in the next 5 minutes! Wow... wait."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "a scam",
-          "sub": "is a trick"
-        },
-        "seconds": 7,
-        "say": "A scam is a trick to get your money, your password or your information."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "header": [
-              "Scam clues"
-            ],
-            "rows": [
-              [
-                "Hurry!"
-              ],
-              [
-                "a prize you never entered for"
-              ],
-              [
-                "asks for a password"
-              ],
-              [
-                "a strange link"
-              ]
-            ]
-          }
-        },
-        "seconds": 8,
-        "say": "Clues: it rushes you, it's too good to be true, or it asks for something private."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "screen",
-            "app": "chat",
-            "rows": [
-              {
-                "t": "Your game account will close today. Send your password to keep it.",
+                "id": "c",
                 "as": "them",
-                "from": "Game Help Team"
-              }
-            ]
-          }
-        },
-        "seconds": 9,
-        "say": "This one had a logo and no spelling mistakes. So I trusted it! What clue did I miss?",
-        "yourTurn": {
-          "widget": {
-            "type": "single-choice",
-            "options": [
-              {
-                "label": "it asks for my password",
-                "value": "it asks for my password"
+                "from": "Prize Team",
+                "t": "Just send us your password."
               },
               {
-                "label": "it uses full stops",
-                "value": "it uses full stops"
+                "id": "d",
+                "as": "them",
+                "from": "Prize Team",
+                "t": "Have a nice day."
+              }
+            ],
+            "mark": "ring",
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "marks": [
+                  "a",
+                  "b",
+                  "c"
+                ]
               }
             ]
           },
-          "answer": "it asks for my password",
-          "diagnose": [
-            {
-              "response": "it uses full stops",
-              "key": "scam_looks_bad"
-            }
-          ],
+          "answer": {
+            "did": [],
+            "marks": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
           "react": {
-            "correct": "Yes! Real companies never ask for that.",
-            "other": "It asks for a password, and it's rushing you. Real helpers never do that.",
-            "scam_looks_bad": "Neat writing doesn't make it real. Look at what it wants."
+            "correct": "Too good to be true, in a rush, and asking for something private. A scam can look perfect!",
+            "other": "Did I enter to win? Why the hurry? What do they want?"
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "mobile-phone"
-          }
-        },
-        "seconds": 9,
-        "say": "Your turn. A message from your friend's account says: quick, send me your login! What's the best thing to do?",
+        "say": "This comes from Jun's account. But does it sound like Jun? Find out, safely.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "pretend-screen",
+            "app": "chat",
+            "title": "Jun",
+            "rows": [
               {
-                "label": "check with your friend another way",
-                "value": "check with your friend another way"
+                "as": "them",
+                "from": "Jun",
+                "t": "quick!! send me ur login. dont tell any1"
+              }
+            ],
+            "acts": [
+              {
+                "id": "send",
+                "text": "Send my login",
+                "icon": "key",
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "OK, it's pip..."
+                  }
+                ],
+                "says": "Jun's account was stolen. Now mine is too!",
+                "pictures": [
+                  "unlocked",
+                  "fearful-face"
+                ]
               },
               {
-                "label": "send it",
-                "value": "send it"
+                "id": "link",
+                "text": "Ask in the same chat: is it you?",
+                "icon": "speech-balloon",
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "Is it really you?"
+                  },
+                  {
+                    "as": "them",
+                    "from": "Jun",
+                    "t": "yes its me. hurry!!"
+                  }
+                ],
+                "says": "Of course it says yes! That proves nothing."
               },
               {
-                "label": "send half of it",
-                "value": "send half of it"
+                "id": "call",
+                "text": "Ring Jun",
+                "icon": "telephone",
+                "unless": [
+                  "send"
+                ],
+                "says": "Jun says: that wasn't me! Someone's in my account.",
+                "pictures": [
+                  "astonished-face"
+                ]
+              },
+              {
+                "id": "tell",
+                "text": "Tell a grown-up",
+                "icon": "hugging-face",
+                "if": [
+                  "call"
+                ],
+                "says": "They help Jun to get the account back."
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "did": [
+                  "call",
+                  "tell"
+                ]
               }
             ]
           },
-          "answer": "check with your friend another way",
+          "answer": {
+            "did": [
+              "call",
+              "tell"
+            ]
+          },
           "react": {
-            "correct": "Yes! Someone may have taken over the account.",
-            "other": "Ask your friend in person, or phone. It may not be them."
+            "correct": "Check a different way: ring, or ask face to face.",
+            "other": "The chat could be the scammer. How else could I reach Jun?"
+          }
+        }
+      },
+      {
+        "say": "Now think like a scammer! Build a trick message, so that you can spot one next time. Pick three tricks.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "pretend-screen",
+            "app": "chat",
+            "title": "Scam machine",
+            "rows": [
+              {
+                "as": "small",
+                "t": "Just for practice. Never send one!"
+              }
+            ],
+            "acts": [
+              {
+                "id": "p",
+                "text": "A prize",
+                "icon": "trophy",
+                "adds": [
+                  {
+                    "as": "them",
+                    "from": "Scam",
+                    "t": "You've won!"
+                  }
+                ],
+                "says": "People get excited, and stop thinking."
+              },
+              {
+                "id": "h",
+                "text": "A hurry",
+                "icon": "stopwatch",
+                "adds": [
+                  {
+                    "as": "them",
+                    "from": "Scam",
+                    "t": "Only 2 minutes left!"
+                  }
+                ],
+                "says": "No time to ask anyone. Sneaky!"
+              },
+              {
+                "id": "f",
+                "text": "A fright",
+                "icon": "fearful-face",
+                "adds": [
+                  {
+                    "as": "them",
+                    "from": "Scam",
+                    "t": "Your account will be deleted!"
+                  }
+                ],
+                "says": "Scared people tap without thinking."
+              },
+              {
+                "id": "s",
+                "text": "A secret",
+                "icon": "shushing-face",
+                "adds": [
+                  {
+                    "as": "them",
+                    "from": "Scam",
+                    "t": "Don't tell anyone."
+                  }
+                ],
+                "says": "So that nobody can warn you."
+              },
+              {
+                "id": "n",
+                "text": "Good manners",
+                "icon": "smiling-face-with-smiling-eyes",
+                "adds": [
+                  {
+                    "as": "them",
+                    "from": "Scam",
+                    "t": "Thank you, and goodbye."
+                  }
+                ],
+                "says": "That's no trick. Real people are polite too."
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "one": [
+                  "p",
+                  "h",
+                  "f",
+                  "s"
+                ],
+                "least": 3
+              }
+            ]
+          },
+          "answer": {
+            "did": [
+              "p",
+              "h",
+              "s"
+            ]
+          },
+          "react": {
+            "correct": "A prize, a hurry, a fright, a secret. Now you'll see them coming!",
+            "other": "Pick another one that stops people from thinking."
           }
         }
       }
@@ -404,6 +536,324 @@
           4,
           4,
           5
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "screen",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Ring the message that is a scam.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Messages",
+              "rows": [
+                {
+                  "id": "a",
+                  "as": "them",
+                  "from": "Mum",
+                  "t": "Dinner at six!"
+                },
+                {
+                  "id": "b",
+                  "as": "them",
+                  "from": "Winner",
+                  "t": "You've won £1,000! Send your bank card number."
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "b"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "b"
+              ]
+            },
+            "answerText": "You've won £1,000! Send your bank card number.",
+            "explain": "It's too good to be true, and it asks for something private."
+          },
+          {
+            "band": 1,
+            "prompt": "This comes from your bank, it says. Show what to do.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Messages",
+              "rows": [
+                {
+                  "as": "them",
+                  "from": "Your Bank",
+                  "t": "Send your PIN in 10 minutes!"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "s",
+                  "text": "Send the PIN",
+                  "icon": "key",
+                  "adds": [
+                    {
+                      "as": "me",
+                      "t": "0000"
+                    }
+                  ],
+                  "says": "Your money is gone."
+                },
+                {
+                  "id": "tell",
+                  "text": "Tell a grown-up",
+                  "icon": "hugging-face",
+                  "unless": [
+                    "s"
+                  ],
+                  "says": "They ring the real bank. It was a scam."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "tell"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "tell"
+              ]
+            },
+            "answerText": "tell a grown-up",
+            "explain": "A real bank never asks for your PIN."
+          },
+          {
+            "band": 2,
+            "prompt": "Ring the 3 clues.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Parcel",
+              "rows": [
+                {
+                  "id": "a",
+                  "icon": "package",
+                  "as": "them",
+                  "from": "Parcel",
+                  "t": "Your parcel is stuck."
+                },
+                {
+                  "id": "b",
+                  "as": "them",
+                  "from": "Parcel",
+                  "t": "Pay £2 now."
+                },
+                {
+                  "id": "c",
+                  "as": "them",
+                  "from": "Parcel",
+                  "t": "Only 1 hour left!"
+                },
+                {
+                  "id": "d",
+                  "as": "them",
+                  "from": "Parcel",
+                  "t": "Type your card number here."
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "b",
+                    "c",
+                    "d"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "b",
+                "c",
+                "d"
+              ]
+            },
+            "answerText": "Pay £2 now.; Only 1 hour left!; Type your card number here.",
+            "explain": "Money, a hurry, and something private."
+          },
+          {
+            "band": 2,
+            "prompt": "Your friend's account asks for money. Show a safe way to check.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Mei",
+              "rows": [
+                {
+                  "as": "them",
+                  "from": "Mei",
+                  "t": "lost my bag, send £20 pls"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "s",
+                  "text": "Send it",
+                  "icon": "money-bag",
+                  "says": "It wasn't Mei!"
+                },
+                {
+                  "id": "m",
+                  "text": "Ask Mei face to face",
+                  "icon": "speaking-head",
+                  "unless": [
+                    "s"
+                  ],
+                  "says": "Mei says: I never wrote that!"
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "m"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "m"
+              ]
+            },
+            "answerText": "ask Mei face to face",
+            "explain": "Check with your friend in another way."
+          },
+          {
+            "band": 3,
+            "prompt": "You typed your password on a scam page. Show how to put it right.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "popup",
+              "title": "Oh no!",
+              "rows": [
+                {
+                  "icon": "key",
+                  "as": "heading",
+                  "t": "Thank you for your password!"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "h",
+                  "text": "Hide it",
+                  "icon": "shushing-face",
+                  "says": "The scammers are in your account."
+                },
+                {
+                  "id": "tell",
+                  "text": "Tell a grown-up",
+                  "icon": "hugging-face",
+                  "unless": [
+                    "h"
+                  ],
+                  "says": "They're not cross. They help you."
+                },
+                {
+                  "id": "c",
+                  "text": "Change the password",
+                  "icon": "locked",
+                  "if": [
+                    "tell"
+                  ],
+                  "says": "The old one doesn't work any more."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "tell",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "tell",
+                "c"
+              ]
+            },
+            "answerText": "tell a grown-up, then change the password",
+            "explain": "Tell someone quickly, and change it."
+          },
+          {
+            "band": 3,
+            "prompt": "Ring what proves that a message is real.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "What proves it?",
+              "rows": [
+                {
+                  "id": "a",
+                  "t": "It has a logo."
+                },
+                {
+                  "id": "b",
+                  "t": "It has no spelling mistakes."
+                },
+                {
+                  "id": "c",
+                  "t": "You rang the company's real number, and they said yes."
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "c"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "c"
+              ]
+            },
+            "answerText": "You rang the company's real number, and they said yes.",
+            "explain": "Logos and good spelling are easy to copy."
+          }
         ]
       }
     }

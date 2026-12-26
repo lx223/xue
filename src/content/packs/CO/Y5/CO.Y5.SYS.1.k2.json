@@ -15,136 +15,258 @@
     "title": "Work together online",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "icon",
-                "icon": "house"
-              },
-              {
-                "kind": "icon",
-                "icon": "house"
-              },
-              {
-                "kind": "icon",
-                "icon": "school"
-              },
-              {
-                "kind": "icon",
-                "icon": "house"
-              }
-            ]
-          }
-        },
-        "seconds": 6,
-        "say": "Four of us are writing one report. We're all in different places!"
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "screen",
-            "app": "plain",
-            "rows": [
-              {
-                "t": "Our river report",
-                "as": "heading"
-              },
-              {
-                "t": "Rivers start in hills. (Amara)"
-              },
-              {
-                "t": "They carry stones. (Jun)"
-              }
-            ]
-          }
-        },
-        "seconds": 8,
-        "say": "In a shared document, everyone sees the same page and can type at the same time."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "screen",
-            "app": "plain",
-            "rows": [
-              {
-                "t": "Rivers start in hills."
-              },
-              {
-                "t": "Comment from Mei: could we add a map?",
-                "as": "small"
-              }
-            ]
-          }
-        },
-        "seconds": 6,
-        "say": "A comment lets you suggest a change without rubbing out someone's work."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "desktop-computer"
-          }
-        },
-        "seconds": 8,
-        "say": "I didn't like Jun's sentence, so I deleted it. Jun was upset. What should I have done?",
+        "say": "We share one page, and we can all type at once. I don't like Jun's line, so I'll just delete it. Try that first!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "pretend-screen",
+            "app": "web",
+            "address": "www.shared-page.example",
+            "rows": [
               {
-                "label": "left a comment",
-                "value": "left a comment"
+                "icon": "otter",
+                "as": "heading",
+                "t": "Our report on otters"
               },
               {
-                "label": "deleted all of it",
-                "value": "deleted all of it"
+                "id": "j",
+                "t": "Jun: Otters is very sleek."
+              }
+            ],
+            "acts": [
+              {
+                "id": "del",
+                "text": "Delete Jun's line",
+                "icon": "wastebasket",
+                "unless": [
+                  "com"
+                ],
+                "adds": [
+                  {
+                    "as": "them",
+                    "from": "Jun",
+                    "t": "Hey! Where's my line?"
+                  }
+                ],
+                "hides": [
+                  "j"
+                ],
+                "says": "Jun worked hard on that. Jun is upset.",
+                "pictures": [
+                  "angry-face"
+                ]
+              },
+              {
+                "id": "com",
+                "text": "Add a comment",
+                "icon": "speech-balloon",
+                "unless": [
+                  "del"
+                ],
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "Should it be: otters are very sleek?"
+                  }
+                ],
+                "says": "Jun sees my idea, and can choose."
+              },
+              {
+                "id": "wait",
+                "text": "Wait for Jun",
+                "icon": "hourglass-done",
+                "if": [
+                  "com"
+                ],
+                "adds": [
+                  {
+                    "icon": "check-mark-button",
+                    "t": "Jun: Otters are very sleek."
+                  }
+                ],
+                "hides": [
+                  "j"
+                ],
+                "says": "Jun writes: good idea, thanks!"
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "did": [
+                  "com",
+                  "wait"
+                ]
               }
             ]
           },
-          "answer": "left a comment",
+          "answer": {
+            "did": [
+              "com",
+              "wait"
+            ]
+          },
           "react": {
-            "correct": "Yes! Say what you think, kindly, and let Jun decide.",
-            "other": "Leave a kind comment. It's Jun's work."
+            "correct": "A comment suggests. It doesn't rub out anybody's work.",
+            "other": "How could I tell Jun about it, without deleting it? Go back."
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn!"
-        },
-        "seconds": 7,
-        "say": "Your turn. You need to decide a team name quickly. Which tool fits best?",
+        "say": "The team needs a name by ten o'clock, and it's five to ten! Which tool would you use?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "pretend-screen",
+            "app": "plain",
+            "title": "Pick a tool",
+            "rows": [
               {
-                "label": "a video call or chat",
-                "value": "a video call or chat"
+                "icon": "alarm-clock",
+                "as": "heading",
+                "t": "Five minutes left!"
+              }
+            ],
+            "acts": [
+              {
+                "id": "mail",
+                "text": "Send an e-mail",
+                "icon": "e-mail",
+                "says": "It's ten past ten, and nobody has read it."
               },
               {
-                "label": "a long email to everyone",
-                "value": "a long email to everyone"
+                "id": "call",
+                "text": "Start a video call",
+                "icon": "video-camera",
+                "says": "Everyone talks at once. We're the Mighty Otters!",
+                "pictures": [
+                  "otter"
+                ]
               },
               {
-                "label": "a spreadsheet",
-                "value": "a spreadsheet"
+                "id": "doc",
+                "text": "Write it in the report",
+                "icon": "notebook",
+                "says": "Nobody is looking at the report right now."
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "did": [
+                  "call"
+                ]
               }
             ]
           },
-          "answer": "a video call or chat",
+          "answer": {
+            "did": [
+              "call"
+            ]
+          },
           "react": {
-            "correct": "Yes! Quick questions suit quick tools.",
-            "other": "A call or a chat lets you decide together, fast."
+            "correct": "A call is best for deciding something quickly.",
+            "other": "Too slow! Go back. How can we all talk now?"
+          }
+        }
+      },
+      {
+        "say": "Now you're in charge. Three of us, one poster about otters. Set it up so that nobody gets in a muddle.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "pretend-screen",
+            "app": "web",
+            "address": "www.shared-page.example",
+            "rows": [
+              {
+                "icon": "otter",
+                "as": "heading",
+                "t": "Otter poster"
+              }
+            ],
+            "acts": [
+              {
+                "id": "same",
+                "text": "Everyone writes about food",
+                "icon": "fish",
+                "unless": [
+                  "jobs"
+                ],
+                "says": "Three times the same facts!"
+              },
+              {
+                "id": "jobs",
+                "text": "Give everyone a job",
+                "icon": "clipboard",
+                "unless": [
+                  "same"
+                ],
+                "adds": [
+                  {
+                    "as": "small",
+                    "t": "Ana: food. Jun: homes. Pip: pictures."
+                  }
+                ],
+                "says": "Food, homes, and pictures. One each!"
+              },
+              {
+                "id": "write",
+                "text": "Write your own part",
+                "icon": "pencil",
+                "if": [
+                  "jobs"
+                ],
+                "adds": [
+                  {
+                    "t": "Food, homes and pictures, all done!"
+                  }
+                ],
+                "says": "All three parts grow at the same time."
+              },
+              {
+                "id": "check",
+                "text": "Read each other's parts",
+                "icon": "eyes",
+                "if": [
+                  "write"
+                ],
+                "adds": [
+                  {
+                    "as": "small",
+                    "t": "2 comments, both sorted out"
+                  }
+                ],
+                "says": "We leave comments, and mend a few mistakes."
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "did": [
+                  "jobs",
+                  "write",
+                  "check"
+                ]
+              }
+            ]
+          },
+          "answer": {
+            "did": [
+              "jobs",
+              "write",
+              "check"
+            ]
+          },
+          "react": {
+            "correct": "Jobs first, then write, then read each other's. Real teams work like that!",
+            "other": "Go on. What does a good team do next?"
           }
         }
       }
@@ -283,6 +405,350 @@
             ],
             "answer": "agreeing who does what first",
             "explain": "Good teams plan before they start."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "screen",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "You have an idea for Mei's sentence. Show the kind way to say it.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "web",
+              "address": "www.shared-page.example",
+              "rows": [
+                {
+                  "id": "m",
+                  "t": "Mei: Foxes are red."
+                }
+              ],
+              "acts": [
+                {
+                  "id": "d",
+                  "text": "Delete it and write yours",
+                  "icon": "wastebasket",
+                  "hides": [
+                    "m"
+                  ],
+                  "says": "Mei is upset."
+                },
+                {
+                  "id": "c",
+                  "text": "Add a comment",
+                  "icon": "speech-balloon",
+                  "unless": [
+                    "d"
+                  ],
+                  "adds": [
+                    {
+                      "as": "me",
+                      "t": "Maybe add: and brown?"
+                    }
+                  ],
+                  "says": "Mei says: thanks!"
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "c"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "c"
+              ]
+            },
+            "answerText": "add a comment",
+            "explain": "A comment lets Mei decide."
+          },
+          {
+            "band": 1,
+            "prompt": "Ring the best tool for writing a story together.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "Tools",
+              "rows": [
+                {
+                  "id": "a",
+                  "icon": "notebook",
+                  "t": "A shared document"
+                },
+                {
+                  "id": "b",
+                  "icon": "camera",
+                  "t": "A photo"
+                },
+                {
+                  "id": "c",
+                  "icon": "plus",
+                  "t": "A calculator"
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "a"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "a"
+              ]
+            },
+            "answerText": "A shared document",
+            "explain": "Everyone can write on the same page."
+          },
+          {
+            "band": 2,
+            "prompt": "Ring the best tool for each worry: we must decide in 2 minutes!",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "Tools",
+              "rows": [
+                {
+                  "id": "a",
+                  "icon": "e-mail",
+                  "t": "An e-mail"
+                },
+                {
+                  "id": "b",
+                  "icon": "video-camera",
+                  "t": "A video call"
+                },
+                {
+                  "id": "c",
+                  "icon": "envelope",
+                  "t": "A letter"
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "b"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "b"
+              ]
+            },
+            "answerText": "A video call",
+            "explain": "On a call, everyone answers at once."
+          },
+          {
+            "band": 2,
+            "prompt": "Give everyone a job. Then write.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "web",
+              "address": "www.shared-page.example",
+              "rows": [
+                {
+                  "icon": "circus-tent",
+                  "as": "heading",
+                  "t": "Our play"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "w",
+                  "text": "All write the first scene",
+                  "icon": "pencil",
+                  "unless": [
+                    "j"
+                  ],
+                  "says": "You all write on top of each other!"
+                },
+                {
+                  "id": "j",
+                  "text": "Share out the scenes",
+                  "icon": "clipboard",
+                  "unless": [
+                    "w"
+                  ],
+                  "says": "One scene each."
+                },
+                {
+                  "id": "g",
+                  "text": "Write your scene",
+                  "icon": "pencil",
+                  "if": [
+                    "j"
+                  ],
+                  "says": "Three scenes at once!"
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "j",
+                    "g"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "j",
+                "g"
+              ]
+            },
+            "answerText": "share out the scenes, then write your scene",
+            "explain": "Share out the work first."
+          },
+          {
+            "band": 3,
+            "prompt": "Oh no! Somebody deleted your part by mistake. Show the best way to put it right.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "web",
+              "address": "www.shared-page.example",
+              "rows": [
+                {
+                  "as": "heading",
+                  "t": "Our report"
+                },
+                {
+                  "as": "small",
+                  "t": "Your part is gone."
+                }
+              ],
+              "acts": [
+                {
+                  "id": "s",
+                  "text": "Delete their part",
+                  "icon": "angry-face",
+                  "says": "Now two parts are gone."
+                },
+                {
+                  "id": "u",
+                  "text": "Get back the version from before",
+                  "icon": "hourglass-not-done",
+                  "unless": [
+                    "s"
+                  ],
+                  "adds": [
+                    {
+                      "icon": "check-mark-button",
+                      "t": "Your part"
+                    }
+                  ],
+                  "says": "There it is again!"
+                },
+                {
+                  "id": "t",
+                  "text": "Tell the team, kindly",
+                  "icon": "speech-balloon",
+                  "if": [
+                    "u"
+                  ],
+                  "says": "They say sorry, and take more care."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "u"
+                  ],
+                  "without": [
+                    "s"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "u",
+                "t"
+              ]
+            },
+            "answerText": "get back the version from before, then tell the team, kindly",
+            "explain": "Many shared documents keep earlier versions."
+          },
+          {
+            "band": 3,
+            "prompt": "Ring the 2 comments that help.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "web",
+              "address": "www.shared-page.example",
+              "rows": [
+                {
+                  "id": "a",
+                  "as": "me",
+                  "t": "This is bad."
+                },
+                {
+                  "id": "b",
+                  "as": "me",
+                  "t": "Could you add how long an otter is?"
+                },
+                {
+                  "id": "c",
+                  "as": "me",
+                  "t": "Boring!"
+                },
+                {
+                  "id": "d",
+                  "as": "me",
+                  "t": "I love the start. Is this word spelt right?"
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "b",
+                    "d"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "b",
+                "d"
+              ]
+            },
+            "answerText": "Could you add how long an otter is?; I love the start. Is this word spelt right?",
+            "explain": "They're kind, and they say what to do."
           }
         ]
       }

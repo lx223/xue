@@ -15,148 +15,203 @@
     "title": "Tell a grown-up when something feels wrong",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "pictures",
-            "pic": "tablet",
-            "count": 1
-          }
-        },
-        "seconds": 5,
-        "say": "I saw a scary picture. My tummy felt funny."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "icon",
-                "icon": "raised-hand"
-              },
-              {
-                "kind": "icon",
-                "icon": "teacher"
-              }
-            ]
-          }
-        },
-        "seconds": 5,
-        "say": "I stop looking. I tell a grown-up I trust."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Stop. Tell."
-        },
-        "seconds": 4,
-        "say": "Stop. Then tell."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "pictures",
-            "pic": "tablet",
-            "count": 1
-          }
-        },
-        "seconds": 6,
-        "say": "I hid the tablet. I said nothing. What should I do?",
+        "say": "Eek! My tummy feels funny. Help me!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "pretend-screen",
+            "app": "plain",
+            "title": "Tablet",
+            "rows": [
               {
-                "alt": "keep it secret",
-                "say": "keep it secret",
-                "value": "keep it secret",
-                "visual": {
-                  "kind": "icon",
-                  "icon": "bed",
-                  "alt": "keep it secret"
-                }
-              },
-              {
-                "alt": "tell a grown-up",
-                "say": "tell a grown-up",
-                "value": "tell a grown-up",
-                "visual": {
-                  "kind": "icon",
-                  "icon": "teacher",
-                  "alt": "tell a grown-up"
-                }
+                "id": "pic",
+                "icon": "ghost",
+                "as": "image",
+                "t": "Raaah!"
               }
             ],
-            "readOptions": true
+            "acts": [
+              {
+                "id": "look",
+                "text": "Keep looking",
+                "icon": "eyes",
+                "unless": [
+                  "stop"
+                ],
+                "says": "Now I feel worse.",
+                "pictures": [
+                  "fearful-face"
+                ]
+              },
+              {
+                "id": "stop",
+                "text": "Turn it off",
+                "icon": "cross-mark",
+                "adds": [
+                  {
+                    "as": "small",
+                    "t": "The screen is off."
+                  }
+                ],
+                "hides": [
+                  "pic"
+                ],
+                "says": "Phew. It has gone."
+              },
+              {
+                "id": "tell",
+                "text": "Tell a grown-up",
+                "icon": "hugging-face",
+                "says": "A big hug. I feel better!",
+                "pictures": [
+                  "hugging-face",
+                  "red-heart"
+                ]
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "did": [
+                  "stop",
+                  "tell"
+                ]
+              }
+            ]
           },
-          "answer": "tell a grown-up",
-          "diagnose": [
-            {
-              "response": "keep it secret",
-              "key": "keeps_worry_secret"
-            }
-          ],
+          "answer": {
+            "did": [
+              "stop",
+              "tell"
+            ]
+          },
           "react": {
-            "correct": "Yes! Telling helps you feel better.",
-            "other": "Tell a grown-up you trust. They can help.",
-            "keeps_worry_secret": "I did that too. Telling is better!"
+            "correct": "Stop. Then tell. It works!",
+            "other": "Turn it off. Then tell a grown-up."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "television"
-          }
-        },
-        "seconds": 5,
-        "say": "Your turn. A video makes you sad. Who can help?",
+        "say": "I hid the tablet and said nothing. I still felt bad! Show me what helps.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "pretend-screen",
+            "app": "plain",
+            "title": "Tablet",
+            "rows": [
               {
-                "alt": "a grown-up you trust",
-                "say": "a grown-up you trust",
-                "value": "a grown-up you trust",
-                "visual": {
-                  "kind": "icon",
-                  "icon": "teacher",
-                  "alt": "a grown-up you trust"
-                }
-              },
-              {
-                "alt": "the robot",
-                "say": "the robot",
-                "value": "the robot",
-                "visual": {
-                  "kind": "icon",
-                  "icon": "robot",
-                  "alt": "the robot"
-                }
-              },
-              {
-                "alt": "teddy",
-                "say": "teddy",
-                "value": "teddy",
-                "visual": {
-                  "kind": "icon",
-                  "icon": "teddy-bear",
-                  "alt": "teddy"
-                }
+                "icon": "crying-face",
+                "as": "image",
+                "t": "A sad video"
               }
             ],
-            "readOptions": true
+            "acts": [
+              {
+                "id": "hide",
+                "text": "Hide it under the bed",
+                "icon": "bed",
+                "says": "I still feel sad.",
+                "pictures": [
+                  "worried-face"
+                ]
+              },
+              {
+                "id": "tell",
+                "text": "Tell a grown-up",
+                "icon": "hugging-face",
+                "says": "They listen. They are not cross.",
+                "pictures": [
+                  "woman",
+                  "red-heart"
+                ]
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "did": [
+                  "tell"
+                ]
+              }
+            ]
           },
-          "answer": "a grown-up you trust",
+          "answer": {
+            "did": [
+              "tell"
+            ]
+          },
           "react": {
-            "correct": "Yes! They will listen and help.",
-            "other": "A grown-up you trust can really help."
+            "correct": "Telling helps. You are never in trouble for telling.",
+            "other": "I still feel sad. Who can help me?"
+          }
+        }
+      },
+      {
+        "say": "Who would you tell? You choose!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "pretend-screen",
+            "app": "plain",
+            "title": "People who help",
+            "rows": [
+              {
+                "as": "small",
+                "t": "Tap one, or tap more."
+              }
+            ],
+            "acts": [
+              {
+                "id": "mum",
+                "text": "Someone at home",
+                "icon": "house",
+                "says": "They are glad you told them."
+              },
+              {
+                "id": "teach",
+                "text": "A teacher",
+                "icon": "teacher",
+                "says": "They help you."
+              },
+              {
+                "id": "gran",
+                "text": "Gran or Grandad",
+                "icon": "old-woman",
+                "says": "They give you a hug."
+              },
+              {
+                "id": "ted",
+                "text": "Teddy",
+                "icon": "teddy-bear",
+                "says": "Teddy is soft. But he can not help."
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "one": [
+                  "mum",
+                  "teach",
+                  "gran"
+                ]
+              }
+            ]
+          },
+          "answer": {
+            "did": [
+              "mum"
+            ]
+          },
+          "react": {
+            "correct": "Good choice! They want to know.",
+            "other": "Teddy can't fix it. Who is a grown-up?"
           }
         }
       }
@@ -486,6 +541,351 @@
                 "id": "keeps_worry_secret"
               }
             ]
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "screen",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "This is scary. Show what to do.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "Tablet",
+              "rows": [
+                {
+                  "icon": "skull",
+                  "as": "image",
+                  "t": "Boo!"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "look",
+                  "text": "Look more",
+                  "icon": "eyes",
+                  "says": "It is still scary."
+                },
+                {
+                  "id": "tell",
+                  "text": "Tell a grown-up",
+                  "icon": "hugging-face",
+                  "says": "They help you."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "tell"
+                  ],
+                  "without": [
+                    "look"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "tell"
+              ]
+            },
+            "answerText": "tell a grown-up",
+            "explain": "Tell a grown-up."
+          },
+          {
+            "band": 1,
+            "prompt": "This makes you sad. Turn it off. Then tell.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "Tablet",
+              "rows": [
+                {
+                  "id": "v",
+                  "icon": "dog",
+                  "as": "image",
+                  "t": "Poor dog"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "off",
+                  "text": "Turn it off",
+                  "icon": "cross-mark",
+                  "adds": [
+                    {
+                      "as": "small",
+                      "t": "The screen is off."
+                    }
+                  ],
+                  "hides": [
+                    "v"
+                  ],
+                  "says": "It is off."
+                },
+                {
+                  "id": "tell",
+                  "text": "Tell a grown-up",
+                  "icon": "hugging-face",
+                  "says": "They help you."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "off",
+                    "tell"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "off",
+                "tell"
+              ]
+            },
+            "answerText": "turn it off, then tell a grown-up",
+            "explain": "Stop. Then tell."
+          },
+          {
+            "band": 2,
+            "prompt": "Someone sent this. Show what to do.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Chat",
+              "rows": [
+                {
+                  "as": "them",
+                  "from": "Someone",
+                  "t": "I will get you!"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "back",
+                  "text": "Send one back",
+                  "icon": "angry-face",
+                  "adds": [
+                    {
+                      "as": "me",
+                      "t": "I will get YOU!"
+                    }
+                  ],
+                  "says": "It goes on and on."
+                },
+                {
+                  "id": "tell",
+                  "text": "Tell a grown-up",
+                  "icon": "hugging-face",
+                  "unless": [
+                    "back"
+                  ],
+                  "says": "They stop it."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "tell"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "tell"
+              ]
+            },
+            "answerText": "tell a grown-up",
+            "explain": "Don't answer. Tell."
+          },
+          {
+            "band": 2,
+            "prompt": "You are at school. Show who can help.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "At school",
+              "rows": [
+                {
+                  "icon": "worried-face",
+                  "as": "image",
+                  "t": "Oh no!"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "hide",
+                  "text": "Hide it",
+                  "icon": "bed",
+                  "says": "You still feel bad."
+                },
+                {
+                  "id": "teach",
+                  "text": "Tell the teacher",
+                  "icon": "teacher",
+                  "says": "They help you."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "teach"
+                  ],
+                  "without": [
+                    "hide"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "teach"
+              ]
+            },
+            "answerText": "tell the teacher",
+            "explain": "A teacher can help."
+          },
+          {
+            "band": 3,
+            "prompt": "It says: do not tell! Show what to do.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Chat",
+              "rows": [
+                {
+                  "as": "them",
+                  "from": "Someone",
+                  "t": "Do not tell!"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "hush",
+                  "text": "Keep it secret",
+                  "icon": "shushing-face",
+                  "says": "You feel worried."
+                },
+                {
+                  "id": "tell",
+                  "text": "Tell a grown-up",
+                  "icon": "hugging-face",
+                  "unless": [
+                    "hush"
+                  ],
+                  "says": "They are glad you told them."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "tell"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "tell"
+              ]
+            },
+            "answerText": "tell a grown-up",
+            "explain": "You can always tell."
+          },
+          {
+            "band": 3,
+            "prompt": "Gran is busy. Show what to do.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "Tablet",
+              "rows": [
+                {
+                  "icon": "spider",
+                  "as": "image",
+                  "t": "Eek!"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "gran",
+                  "text": "Tell Gran",
+                  "icon": "old-woman",
+                  "adds": [
+                    {
+                      "as": "small",
+                      "t": "You still feel bad."
+                    }
+                  ],
+                  "says": "Gran says: in a minute."
+                },
+                {
+                  "id": "dad",
+                  "text": "Tell someone else",
+                  "icon": "man",
+                  "if": [
+                    "gran"
+                  ],
+                  "says": "Dad stops and listens."
+                },
+                {
+                  "id": "give",
+                  "text": "Give up",
+                  "icon": "cross-mark",
+                  "if": [
+                    "gran"
+                  ],
+                  "unless": [
+                    "dad"
+                  ],
+                  "says": "You still feel bad."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "dad"
+                  ],
+                  "without": [
+                    "give"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "gran",
+                "dad"
+              ]
+            },
+            "answerText": "tell Gran, then tell someone else",
+            "explain": "Keep telling until someone helps."
           }
         ]
       }

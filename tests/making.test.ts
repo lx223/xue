@@ -8,6 +8,7 @@ import { rubOut, type, typed } from "../src/core/making/typing";
 import { mark, type Pen, putInside, sentenceIs, takeApostrophe, wordsOf, wordText } from "../src/core/making/punctuation";
 import { makeRng } from "../src/core/util/rng";
 import { act, balanceIs, balanceProblems, type BalanceProps, putOn, SIDES, sideSays, signOf, takeOff, tips } from "../src/core/making/balance";
+import { actsNow, doAct, goBack, markRow, pretendIs, pretendProblems, type PretendProps, rowsNow } from "../src/core/making/pretend";
 import { couple, shunt, trainIs, trainProblems, type TrainProps, trainText, uncouple } from "../src/core/making/train";
 import { change, chanceIs, chanceProblems, likely, sum, tryIt } from "../src/core/making/chance";
 import { type Dot, type Move, moveIs, moveProblems, type MoveProps, type MoveWork, placeOf, tell } from "../src/core/making/moving";
@@ -381,6 +382,45 @@ describe("a balance scale", () => {
     expect(balanceProblems(spec, { ...start, right: { 9: 1, one: 6 } })).toEqual([]);
     expect(balanceProblems(spec, { left: { 8: 1, 7: 1, one: 1 }, right: { ten: 1, one: 6 } })).toHaveLength(2); // the left is fixed, and the 9 stays on
     expect(balanceProblems({ ...solving(5), start: { left: { n: 1 }, right: { one: 5 } }, goals: [{ alone: true }] }, { left: { n: 1 }, right: { one: 6 } })).toHaveLength(1);
+  });
+});
+
+describe("a pretend screen", () => {
+  const spec: PretendProps = {
+    app: "chat",
+    mark: "ring",
+    rows: [{ id: "mean", t: "You're rubbish!", as: "them" }, { t: "Hello" }],
+    acts: [
+      { id: "save", text: "Save it", says: "Saved.", unless: ["block"] },
+      { id: "block", text: "Block", says: "Gone.", hides: ["mean"], adds: [{ t: "Blocked", as: "small" }] },
+      { id: "show", text: "Show it", says: "They can help.", if: ["save", "mean"] },
+    ],
+  };
+  const can = (did: string[], marks?: string[]) => actsNow(spec, { did, marks }).map((a) => a.id);
+  it("offers what can be done now", () => {
+    expect(can([])).toEqual(["save", "block"]);
+    expect(can(["block"])).toEqual([]); // it is too late to save it
+    expect(can(["save"])).toEqual(["block"]);
+    expect(can(["save"], ["mean"])).toEqual(["block", "show"]);
+  });
+  it("changes what is on the screen, and changes it back", () => {
+    const after = doAct({ did: [] }, "block");
+    expect(rowsNow(spec, after).map((r) => r.t)).toEqual(["Hello", "Blocked"]);
+    expect(rowsNow(spec, goBack(after))).toEqual(spec.rows);
+    expect(markRow(markRow({ did: [] }, "mean"), "mean").marks).toEqual([]);
+  });
+  it("marks what was done", () => {
+    const work = { did: ["save", "block"], marks: ["mean"] };
+    expect(pretendIs(work, { did: ["save", "mean"], without: ["show"], order: ["save", "block"], marks: ["mean"] })).toBe(true);
+    expect(pretendIs(work, { order: ["block", "save"] })).toBe(false);
+    expect(pretendIs(work, { one: ["show", "save"] })).toBe(true);
+    expect(pretendIs(work, { one: ["show", "save"], least: 2 })).toBe(false);
+    expect(pretendIs({ did: [] }, { marks: ["mean"] })).toBe(false);
+  });
+  it("finds mistakes in a lesson", () => {
+    expect(pretendProblems({ ...spec, goals: [{ did: ["block"] }] }, { did: ["save", "block"] })).toEqual([]);
+    expect(pretendProblems({ ...spec, goals: [{ did: ["run"] }] }, { did: ["block", "save"], marks: ["x"] })).toHaveLength(3);
+    expect(pretendProblems({ app: "plain", rows: spec.rows, goals: [] }, { did: [], marks: ["mean"] })).toHaveLength(2);
   });
 });
 

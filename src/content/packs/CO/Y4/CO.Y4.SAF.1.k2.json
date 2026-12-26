@@ -15,119 +15,222 @@
     "title": "Use other people's work fairly",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "pencil"
-          }
-        },
-        "seconds": 9,
-        "say": "I drew a dragon. Someone put it on their poster and said it was theirs. I felt sad."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "©",
-          "sub": "means copyright"
-        },
-        "seconds": 6,
-        "say": "If you make it, it belongs to you. That's called copyright."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "header": [
-              "Be fair"
-            ],
-            "rows": [
-              [
-                "ask the maker"
-              ],
-              [
-                "or find one that's free to use"
-              ],
-              [
-                "say who made it"
-              ]
-            ]
-          }
-        },
-        "seconds": 9,
-        "say": "Want to use someone's picture? Ask, or find one that's free to use, and say who made it."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "camera"
-          }
-        },
-        "seconds": 9,
-        "say": "I found a photo online. It's online, so I thought it was free! What should I do first?",
+        "say": "This dragon is perfect for my poster. It's online, so it's free! Hmm. Find out if I may use it.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "pretend-screen",
+            "app": "web",
+            "address": "www.draw-dragons.example",
+            "rows": [
               {
-                "label": "just use it",
-                "value": "just use it"
+                "icon": "dragon",
+                "as": "heading",
+                "t": "My green dragon"
               },
               {
-                "label": "check if I'm allowed to use it",
-                "value": "check if I'm allowed to use it"
+                "as": "small",
+                "t": "By Mina Patel"
+              }
+            ],
+            "acts": [
+              {
+                "id": "take",
+                "text": "Just take it",
+                "icon": "scissors",
+                "unless": [
+                  "look"
+                ],
+                "says": "Mina finds it on my poster. She's upset.",
+                "pictures": [
+                  "crying-face"
+                ]
+              },
+              {
+                "id": "look",
+                "text": "Look for the small print",
+                "icon": "magnifying-glass-tilted-left",
+                "adds": [
+                  {
+                    "as": "small",
+                    "t": "You may use this. Please say that I drew it."
+                  }
+                ],
+                "says": "It tells me what Mina allows."
+              },
+              {
+                "id": "use",
+                "text": "Use it, and say who drew it",
+                "icon": "artist-palette",
+                "if": [
+                  "look"
+                ],
+                "adds": [
+                  {
+                    "as": "small",
+                    "t": "On my poster: Dragon by Mina Patel"
+                  }
+                ],
+                "says": "Mina sees her name, and she smiles.",
+                "pictures": [
+                  "dragon",
+                  "smiling-face-with-smiling-eyes"
+                ]
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "did": [
+                  "look",
+                  "use"
+                ]
               }
             ]
           },
-          "answer": "check if I'm allowed to use it",
-          "diagnose": [
-            {
-              "response": "just use it",
-              "key": "free_to_take"
-            }
-          ],
+          "answer": {
+            "did": [
+              "look",
+              "use"
+            ]
+          },
           "react": {
-            "correct": "Yes! Then say who made it.",
-            "other": "Being online doesn't make it free. Check first.",
-            "free_to_take": "I thought that too. But someone worked hard on it."
+            "correct": "I looked first, then said who made it. That's fair!",
+            "other": "Go back. Did she say anything about using it?"
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "camera"
-          }
-        },
-        "seconds": 6,
-        "say": "Your turn. Which is the fairest thing to write under a photo?",
+        "say": "Three pictures of a fox. Ring the two that I could use on my page.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "pretend-screen",
+            "app": "web",
+            "address": "www.fox-pictures.example",
+            "rows": [
               {
-                "label": "Photo by Ana Silva, used with permission",
-                "value": "Photo by Ana Silva, used with permission"
+                "id": "a",
+                "icon": "fox",
+                "t": "Fox 1: free to use, just say it's by Leo"
               },
               {
-                "label": "Photo by me (it isn't)",
-                "value": "Photo by me (it isn't)"
+                "id": "b",
+                "icon": "fox",
+                "t": "Fox 2: all rights reserved"
               },
               {
-                "label": "Found on the internet",
-                "value": "Found on the internet"
+                "id": "c",
+                "icon": "fox",
+                "t": "Fox 3: I drew this one myself!"
+              }
+            ],
+            "mark": "ring",
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "marks": [
+                  "a",
+                  "c"
+                ]
               }
             ]
           },
-          "answer": "Photo by Ana Silva, used with permission",
+          "answer": {
+            "did": [],
+            "marks": [
+              "a",
+              "c"
+            ]
+          },
           "react": {
-            "correct": "Yes! That's credit where it's due.",
-            "other": "Say who made it, and that you're allowed to use it."
+            "correct": "One is free to use, and one is mine.",
+            "other": "All rights reserved means: you must ask first."
+          }
+        }
+      },
+      {
+        "say": "I really want the one that says all rights reserved. What can I do?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "pretend-screen",
+            "app": "chat",
+            "title": "Sam the artist",
+            "rows": [
+              {
+                "icon": "fox",
+                "as": "small",
+                "t": "Fox 2: all rights reserved"
+              }
+            ],
+            "acts": [
+              {
+                "id": "crop",
+                "text": "Cut off the name and use it",
+                "icon": "scissors",
+                "says": "That's still Sam's fox. Now it's sneaky too!"
+              },
+              {
+                "id": "ask",
+                "text": "Ask Sam",
+                "icon": "speech-balloon",
+                "unless": [
+                  "crop"
+                ],
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "Please may I use your fox for school?"
+                  },
+                  {
+                    "as": "them",
+                    "from": "Sam",
+                    "t": "Yes! Please add my name."
+                  }
+                ],
+                "says": "Sam says: yes, for school! Please add my name."
+              },
+              {
+                "id": "own",
+                "text": "Draw my own fox",
+                "icon": "pencil",
+                "unless": [
+                  "crop"
+                ],
+                "says": "It has wobbly legs, and it's all mine!",
+                "pictures": [
+                  "fox"
+                ]
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "one": [
+                  "ask",
+                  "own"
+                ],
+                "without": [
+                  "crop"
+                ]
+              }
+            ]
+          },
+          "answer": {
+            "did": [
+              "ask"
+            ]
+          },
+          "react": {
+            "correct": "Ask the maker, or make your own. Both are fair.",
+            "other": "Whose fox is it? Go back."
           }
         }
       }
@@ -343,6 +446,312 @@
                 "id": "free_to_take"
               }
             ]
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "screen",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Ring the picture you may use.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "web",
+              "address": "www.pics.example",
+              "rows": [
+                {
+                  "id": "a",
+                  "icon": "cat",
+                  "t": "Cat: do not copy"
+                },
+                {
+                  "id": "b",
+                  "icon": "dog",
+                  "t": "Dog: free to use"
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "b"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "b"
+              ]
+            },
+            "answerText": "Dog: free to use",
+            "explain": "It says that it's free to use."
+          },
+          {
+            "band": 1,
+            "prompt": "Show the fair way to use Ella's photo.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "web",
+              "address": "www.ella.example",
+              "rows": [
+                {
+                  "icon": "bird",
+                  "as": "heading",
+                  "t": "My photo of a robin"
+                },
+                {
+                  "as": "small",
+                  "t": "By Ella. Ask me first!"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "t",
+                  "text": "Take it",
+                  "icon": "scissors",
+                  "says": "Ella didn't say yes."
+                },
+                {
+                  "id": "a",
+                  "text": "Ask Ella",
+                  "icon": "speech-balloon",
+                  "unless": [
+                    "t"
+                  ],
+                  "says": "Ella says: yes, you can!"
+                },
+                {
+                  "id": "u",
+                  "text": "Use it, with her name",
+                  "icon": "check-mark-button",
+                  "if": [
+                    "a"
+                  ],
+                  "says": "Fair!"
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "a",
+                    "u"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "a",
+                "u"
+              ]
+            },
+            "answerText": "ask Ella, then use it, with her name",
+            "explain": "Ask, then say who made it."
+          },
+          {
+            "band": 2,
+            "prompt": "Ring the fairest thing to write under a photo that you didn't take.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "Under the photo",
+              "rows": [
+                {
+                  "id": "a",
+                  "t": "I found this."
+                },
+                {
+                  "id": "b",
+                  "t": "Photo by Ben Okoro, used with his OK."
+                },
+                {
+                  "id": "c",
+                  "t": "Photo from the internet."
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "b"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "b"
+              ]
+            },
+            "answerText": "Photo by Ben Okoro, used with his OK.",
+            "explain": "It says who made it, and that they agreed."
+          },
+          {
+            "band": 2,
+            "prompt": "Ring everything that belongs to the person who made it.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "Who owns it?",
+              "rows": [
+                {
+                  "id": "a",
+                  "icon": "musical-notes",
+                  "t": "A song"
+                },
+                {
+                  "id": "b",
+                  "icon": "open-book",
+                  "t": "A story"
+                },
+                {
+                  "id": "c",
+                  "icon": "camera",
+                  "t": "A photo"
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "a",
+                    "b",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "a",
+                "b",
+                "c"
+              ]
+            },
+            "answerText": "A song; A story; A photo",
+            "explain": "Songs, stories and photos all belong to their makers."
+          },
+          {
+            "band": 3,
+            "prompt": "You wrote to the maker, and nobody answered. Show what's fair.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "The maker",
+              "rows": [
+                {
+                  "icon": "owl",
+                  "as": "me",
+                  "t": "Please may I use your owl?"
+                },
+                {
+                  "as": "small",
+                  "t": "No answer for a week."
+                }
+              ],
+              "acts": [
+                {
+                  "id": "u",
+                  "text": "Use it anyway",
+                  "icon": "scissors",
+                  "says": "No answer isn't a yes."
+                },
+                {
+                  "id": "f",
+                  "text": "Find one that's free to use",
+                  "icon": "magnifying-glass-tilted-left",
+                  "unless": [
+                    "u"
+                  ],
+                  "says": "You find a lovely one, and say who made it."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "f"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "f"
+              ]
+            },
+            "answerText": "find one that's free to use",
+            "explain": "No answer doesn't mean yes."
+          },
+          {
+            "band": 3,
+            "prompt": "Ring the 2 that aren't fair.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "Fair or not?",
+              "rows": [
+                {
+                  "id": "a",
+                  "t": "I copied her poem and wrote my name on it."
+                },
+                {
+                  "id": "b",
+                  "t": "I used a free photo and said who took it."
+                },
+                {
+                  "id": "c",
+                  "t": "I cut the name off his picture."
+                },
+                {
+                  "id": "d",
+                  "t": "I asked, and she said yes."
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "a",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "a",
+                "c"
+              ]
+            },
+            "answerText": "I copied her poem and wrote my name on it.; I cut the name off his picture.",
+            "explain": "Both hide who really made it."
           }
         ]
       }

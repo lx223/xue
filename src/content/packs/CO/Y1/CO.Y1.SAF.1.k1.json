@@ -15,131 +15,245 @@
     "title": "Keep private information private",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "screen",
-            "app": "popup",
-            "rows": [
-              {
-                "t": "Where do you live?"
-              }
-            ]
-          }
-        },
-        "seconds": 4,
-        "say": "A game asked me where I live. Hmm!"
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "private",
-          "sub": "for people you trust"
-        },
-        "seconds": 4,
-        "say": "Private means only people I trust can know."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "header": [
-              "Private"
-            ],
-            "rows": [
-              [
-                "full name"
-              ],
-              [
-                "address"
-              ],
-              [
-                "school"
-              ],
-              [
-                "phone number"
-              ]
-            ]
-          }
-        },
-        "seconds": 4,
-        "say": "Full name, address, school, phone number. All private."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "screen",
-            "app": "popup",
-            "rows": [
-              {
-                "t": "Tell us about you!"
-              }
-            ]
-          }
-        },
-        "seconds": 6,
-        "say": "I nearly typed my address! What is OK to tell the game?",
+        "say": "This game shows my card to everyone! Cover up what is private.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "pretend-screen",
+            "app": "popup",
+            "title": "My player card",
+            "rows": [
               {
-                "label": "my address",
-                "value": "my address"
+                "as": "heading",
+                "t": "Player: Star Pip"
               },
               {
-                "label": "my favourite colour",
-                "value": "my favourite colour"
+                "id": "add",
+                "icon": "house",
+                "t": "Home: 4 Hill Road"
+              },
+              {
+                "id": "food",
+                "icon": "pizza",
+                "t": "I like: pizza"
+              },
+              {
+                "id": "tel",
+                "icon": "telephone",
+                "t": "Phone: 555 0142"
               }
             ],
-            "readOptions": true
+            "mark": "cover",
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "marks": [
+                  "add",
+                  "tel"
+                ]
+              }
+            ]
           },
-          "answer": "my favourite colour",
-          "diagnose": [
-            {
-              "response": "my address",
-              "key": "shares_private_info"
-            }
-          ],
+          "answer": {
+            "did": [],
+            "marks": [
+              "add",
+              "tel"
+            ]
+          },
           "react": {
-            "correct": "Yes! A colour can't tell anyone where you live.",
-            "other": "My favourite colour is OK. An address is private.",
-            "shares_private_info": "I nearly did that too! It says where I live."
+            "correct": "Now nobody can find our home, or ring us.",
+            "other": "Which ones tell people where I am, or how to ring me?"
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn!"
-        },
-        "seconds": 4,
-        "say": "Your turn. Which one is private?",
+        "say": "Someone in the game wants to know things. What can we say?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "pretend-screen",
+            "app": "chat",
+            "title": "Star Game",
+            "rows": [
               {
-                "label": "my phone number",
-                "value": "my phone number"
-              },
-              {
-                "label": "I like dogs",
-                "value": "I like dogs"
-              },
-              {
-                "label": "my favourite food",
-                "value": "my favourite food"
+                "as": "them",
+                "from": "Zed",
+                "t": "Where do you live?"
               }
             ],
-            "readOptions": true
+            "acts": [
+              {
+                "id": "home",
+                "text": "4 Hill Road",
+                "icon": "house",
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "4 Hill Road"
+                  }
+                ],
+                "says": "Oh no! Now Zed knows where I live."
+              },
+              {
+                "id": "no",
+                "text": "That is private",
+                "icon": "locked",
+                "unless": [
+                  "home"
+                ],
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "That is private."
+                  },
+                  {
+                    "as": "them",
+                    "from": "Zed",
+                    "t": "OK. What is your best animal?"
+                  }
+                ],
+                "says": "Good. Zed asks something else."
+              },
+              {
+                "id": "cat",
+                "text": "I like cats",
+                "icon": "cat",
+                "if": [
+                  "no"
+                ],
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "I like cats!"
+                  }
+                ],
+                "says": "That is fine to tell. Lots of people like cats!"
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "did": [
+                  "no",
+                  "cat"
+                ]
+              }
+            ]
           },
-          "answer": "my phone number",
+          "answer": {
+            "did": [
+              "no",
+              "cat"
+            ]
+          },
           "react": {
-            "correct": "Yes! Keep your phone number private.",
-            "other": "A phone number is private. It lets people call you."
+            "correct": "My home is private. Cats are fine!",
+            "other": "Keep my home private. Then tell Zed something that's fine."
+          }
+        }
+      },
+      {
+        "say": "Now make your own player card. Keep it safe!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "pretend-screen",
+            "app": "popup",
+            "title": "New player",
+            "rows": [
+              {
+                "as": "heading",
+                "t": "Make your card"
+              }
+            ],
+            "acts": [
+              {
+                "id": "nick",
+                "text": "Name: Super Snail",
+                "icon": "snail",
+                "unless": [
+                  "full"
+                ],
+                "adds": [
+                  {
+                    "t": "Name: Super Snail"
+                  }
+                ],
+                "says": "A made-up name. Clever!"
+              },
+              {
+                "id": "full",
+                "text": "Name: my full name",
+                "icon": "index-pointing-up",
+                "unless": [
+                  "nick"
+                ],
+                "adds": [
+                  {
+                    "t": "Name: my full name"
+                  }
+                ],
+                "says": "Now everyone knows my full name."
+              },
+              {
+                "id": "pic",
+                "text": "Picture: a robot",
+                "icon": "robot",
+                "unless": [
+                  "photo"
+                ],
+                "adds": [
+                  {
+                    "icon": "robot",
+                    "as": "image",
+                    "t": "me"
+                  }
+                ],
+                "says": "A drawing is safe."
+              },
+              {
+                "id": "photo",
+                "text": "Picture: me at my school",
+                "icon": "school",
+                "unless": [
+                  "pic"
+                ],
+                "adds": [
+                  {
+                    "icon": "school",
+                    "as": "image",
+                    "t": "My school"
+                  }
+                ],
+                "says": "Now everyone can see which school."
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "did": [
+                  "nick",
+                  "pic"
+                ]
+              }
+            ]
+          },
+          "answer": {
+            "did": [
+              "nick",
+              "pic"
+            ]
+          },
+          "react": {
+            "correct": "Super Snail the robot! Nobody can tell it's you.",
+            "other": "Go back. Pick a made-up name and a drawing."
           }
         }
       }
@@ -448,6 +562,314 @@
                 "id": "shares_private_info"
               }
             ]
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "screen",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Cover up what is private.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "popup",
+              "title": "My card",
+              "rows": [
+                {
+                  "id": "col",
+                  "icon": "red-apple",
+                  "t": "I like: red"
+                },
+                {
+                  "id": "add",
+                  "icon": "house",
+                  "t": "Home: 9 Mill Lane"
+                }
+              ],
+              "mark": "cover",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "add"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "add"
+              ]
+            },
+            "answerText": "Home: 9 Mill Lane",
+            "explain": "Where you live is private."
+          },
+          {
+            "band": 1,
+            "prompt": "Cover up what is private.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "popup",
+              "title": "My card",
+              "rows": [
+                {
+                  "id": "pw",
+                  "icon": "key",
+                  "t": "Password: zoom12"
+                },
+                {
+                  "id": "pet",
+                  "icon": "frog",
+                  "t": "Best animal: frog"
+                }
+              ],
+              "mark": "cover",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "pw"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "pw"
+              ]
+            },
+            "answerText": "Password: zoom12",
+            "explain": "A password is private."
+          },
+          {
+            "band": 2,
+            "prompt": "Cover up 2 private things.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "popup",
+              "title": "My card",
+              "rows": [
+                {
+                  "id": "sch",
+                  "icon": "school",
+                  "t": "School: Oak School"
+                },
+                {
+                  "id": "game",
+                  "icon": "person-running",
+                  "t": "Best game: tag"
+                },
+                {
+                  "id": "tel",
+                  "icon": "telephone",
+                  "t": "Phone: 555 0177"
+                }
+              ],
+              "mark": "cover",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "sch",
+                    "tel"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "sch",
+                "tel"
+              ]
+            },
+            "answerText": "School: Oak School; Phone: 555 0177",
+            "explain": "Your school and phone number are private."
+          },
+          {
+            "band": 2,
+            "prompt": "The game asks for your home. Show what to do.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "popup",
+              "title": "Game",
+              "rows": [
+                {
+                  "as": "heading",
+                  "t": "Where do you live?"
+                },
+                {
+                  "as": "input",
+                  "t": "..."
+                }
+              ],
+              "acts": [
+                {
+                  "id": "type",
+                  "text": "Type it in",
+                  "icon": "keyboard",
+                  "says": "Now the game knows it."
+                },
+                {
+                  "id": "ask",
+                  "text": "Ask a grown-up",
+                  "icon": "raised-hand",
+                  "unless": [
+                    "type"
+                  ],
+                  "says": "They say: we do not tell games that."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "ask"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "ask"
+              ]
+            },
+            "answerText": "ask a grown-up",
+            "explain": "Ask a grown-up first."
+          },
+          {
+            "band": 3,
+            "prompt": "Cover up all the private things.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Chat",
+              "rows": [
+                {
+                  "id": "a",
+                  "icon": "girl",
+                  "as": "me",
+                  "t": "I am Mei Chen."
+                },
+                {
+                  "id": "b",
+                  "icon": "pencil",
+                  "as": "me",
+                  "t": "I like maths."
+                },
+                {
+                  "id": "c",
+                  "icon": "school",
+                  "as": "me",
+                  "t": "I go to Oak School."
+                },
+                {
+                  "id": "d",
+                  "icon": "house",
+                  "as": "me",
+                  "t": "I live by the park."
+                }
+              ],
+              "mark": "cover",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "a",
+                    "c",
+                    "d"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "a",
+                "c",
+                "d"
+              ]
+            },
+            "answerText": "I am Mei Chen.; I go to Oak School.; I live by the park.",
+            "explain": "Full name, school and home are all private."
+          },
+          {
+            "band": 3,
+            "prompt": "This is a friend from the game, not from school. Show what to say.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Game chat",
+              "rows": [
+                {
+                  "as": "them",
+                  "from": "Zed",
+                  "t": "What school do you go to?"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "say",
+                  "text": "Oak School",
+                  "icon": "school",
+                  "adds": [
+                    {
+                      "as": "me",
+                      "t": "Oak School"
+                    }
+                  ],
+                  "says": "Now Zed knows where to find you."
+                },
+                {
+                  "id": "no",
+                  "text": "That is private",
+                  "icon": "locked",
+                  "unless": [
+                    "say"
+                  ],
+                  "adds": [
+                    {
+                      "as": "me",
+                      "t": "That is private."
+                    }
+                  ],
+                  "says": "Zed says: OK!"
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "no"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "no"
+              ]
+            },
+            "answerText": "that is private",
+            "explain": "Your school is private."
           }
         ]
       }

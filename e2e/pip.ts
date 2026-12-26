@@ -12,6 +12,7 @@ import { BIG, type FilmWork, TINY } from "../src/core/making/film";
 import { type Made, MAKERS, type MakerSpec } from "../src/core/making/making";
 import { type DrawWork, withGroup } from "../src/core/making/drawing";
 import { allOf, type SoundWork } from "../src/core/making/sound";
+import type { PretendWork } from "../src/core/making/pretend";
 import type { TrainWork } from "../src/core/making/train";
 import { act, type BalanceProps, type BalanceWork, type Move as Doing, type Side, SIDES as PANS, tips } from "../src/core/making/balance";
 import { type ChanceWork, type Colour, sum } from "../src/core/making/chance";
@@ -179,7 +180,7 @@ export async function openGrownUps(page: Page) {
 /** Give an answer through the widget on screen. Throws for a widget no test has needed yet: add it here. */
 export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer) {
   const root = page.locator(".wroot");
-  const check = root.getByRole("button", { name: "Check" });
+  const check = root.getByRole("button", { name: /^Check( ✓)?$/ }); // a lesson's own words can say check too
   const type = async (n: number) => {
     for (const d of String(n)) await root.locator(".key", { hasText: d }).click();
   };
@@ -348,6 +349,7 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
     case "lucky-dip":
     case "balance-scale":
     case "sentence-train":
+    case "pretend-screen":
     case "shape-moves":
       if (answer !== widget.start) await make(page, widget, answer as Made);
       return check.click();
@@ -587,7 +589,7 @@ async function solve(root: Locator, widget: BalanceProps & { start: BalanceWork 
 
 /** Make with the tool what the answer made, one tap at a time. Leaves the step unmarked. */
 export async function make(page: Page, widget: Extract<WidgetSpec, { type: MakerSpec["type"] }>, answer: Made) {
-  const root = page.locator(".tr, .bs, .ty, .ph, .sm, .se, .sd, .ws, .pu, .sw, .pg, .ld, .st");
+  const root = page.locator(".ps, .tr, .bs, .ty, .ph, .sm, .se, .sd, .ws, .pu, .sw, .pg, .ld, .st");
   const press = (name: string | RegExp) => root.getByRole("button", { name, exact: true }).click();
   if (widget.type === "typing") {
     let now = widget.start.text;
@@ -783,6 +785,20 @@ export async function make(page: Page, widget: Extract<WidgetSpec, { type: Maker
         await press("move it left");
       } else await yard.locator(`[data-truck="${want[i]}"]`).click();
     }
+  } else if (widget.type === "pretend-screen") {
+    const { did, marks = [] } = answer as PretendWork;
+    const mark = async () => {
+      for (const id of marks) {
+        const row = root.locator(`[data-row="${id}"]`);
+        if ((await row.count()) && (await row.getAttribute("aria-pressed")) === "false") await row.click();
+      }
+    };
+    await mark();
+    for (const id of did) {
+      if (await page.locator(".together[data-done]").isVisible()) break; // done as soon as the goals are met
+      await root.locator(`[data-act="${id}"]`).click();
+      await mark(); // a row can come up later
+    }
   } else if (widget.type === "word-swap") {
     for (const [i, word] of (answer as SwapWork).picked.entries()) {
       if (word === widget.start.picked[i]) continue;
@@ -889,7 +905,7 @@ export function wrongAnswer(a: Answer, widget: WidgetSpec): Answer {
   if (widget.type === "equation-entry") return "1 = 2";
   if (widget.type === "single-choice" || widget.type === "audio-choice") return widget.options!.find((o) => o.value !== a)!.value;
   if (widget.type === "word-build" || widget.type === "sentence-build") return [...(a as string[])].reverse();
-  if (["text-editor", "circuit-build", "spreadsheet", "file-desk", "typing", "photo-editor", "stop-motion", "sound-editor", "shape-drawing", "website", "punctuate", "word-swap", "pegboard", "lucky-dip", "shape-moves", "balance-scale", "sentence-train"].includes(widget.type)) return (widget as Extract<WidgetSpec, { type: "text-editor" }>).start; // handed in as it was
+  if (["text-editor", "circuit-build", "spreadsheet", "file-desk", "typing", "photo-editor", "stop-motion", "sound-editor", "shape-drawing", "website", "punctuate", "word-swap", "pegboard", "lucky-dip", "shape-moves", "balance-scale", "sentence-train", "pretend-screen"].includes(widget.type)) return (widget as Extract<WidgetSpec, { type: "text-editor" }>).start; // handed in as it was
   if (widget.type === "database") return (widget.start ??= {});
   if (widget.type === "magnet-lab") return widget.start ?? { tried: [] };
   if (widget.type === "light-lab") return (widget.start ??= startOf(widget)); // handed in as it was
@@ -957,7 +973,7 @@ async function watchEpisode(page: Page) {
     if (together && widget.type in MAKERS) await make(page, widget as MakerSpec, answer as Made);
     if (!(await page.locator(".together[data-done]").isVisible())) await enterAnswer(page, widget, answer);
     await expect(page.locator(".episode .bubble")).toBeVisible();
-    await page.getByRole("button", { name: "Next" }).click();
+    await page.getByRole("button", { name: "Next ▶", exact: true }).click();
   }
 }
 

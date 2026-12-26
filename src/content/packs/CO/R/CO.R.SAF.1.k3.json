@@ -15,142 +15,299 @@
     "title": "Use kind words",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "screen",
-            "app": "chat",
-            "rows": [
-              {
-                "t": "I like your hat!",
-                "as": "them",
-                "from": "Ana"
-              }
-            ]
-          }
-        },
-        "seconds": 5,
-        "say": "Ana sent me a message. It made me smile!"
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "icon",
-                "icon": "red-heart"
-              },
-              {
-                "kind": "icon",
-                "icon": "grinning-face"
-              }
-            ]
-          }
-        },
-        "seconds": 4,
-        "say": "Kind words feel warm. Unkind words hurt."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "icon",
-                "icon": "mobile-phone"
-              },
-              {
-                "kind": "icon",
-                "icon": "right-arrow"
-              },
-              {
-                "kind": "icon",
-                "icon": "girl"
-              }
-            ]
-          }
-        },
-        "seconds": 5,
-        "say": "Words on a screen go to a real person."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "screen",
-            "app": "chat",
-            "rows": [
-              {
-                "t": "Your picture is silly.",
-                "as": "me"
-              }
-            ]
-          }
-        },
-        "seconds": 6,
-        "say": "I wrote: your picture is silly. What is a kinder thing to say?",
+        "say": "Ana made this for us. Send her some kind words!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "pretend-screen",
+            "app": "chat",
+            "title": "Ana",
+            "rows": [
               {
-                "label": "I like your colours",
-                "say": "I like your colours",
-                "value": "I like your colours"
-              },
-              {
-                "label": "It was only a joke",
-                "say": "It was only a joke",
-                "value": "It was only a joke"
+                "icon": "rainbow",
+                "as": "them",
+                "from": "Ana",
+                "t": "Look! I made it!"
               }
             ],
-            "readOptions": true
+            "acts": [
+              {
+                "id": "love",
+                "text": "I love it!",
+                "icon": "red-heart",
+                "unless": [
+                  "yuk",
+                  "ok"
+                ],
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "I love it!"
+                  }
+                ],
+                "says": "Ana is smiling!",
+                "pictures": [
+                  "grinning-face"
+                ]
+              },
+              {
+                "id": "ok",
+                "text": "You are so good at this!",
+                "icon": "clapping-hands",
+                "unless": [
+                  "love",
+                  "yuk"
+                ],
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "You are so good at this!"
+                  }
+                ],
+                "says": "Ana jumps up and down!",
+                "pictures": [
+                  "girl",
+                  "glowing-star"
+                ]
+              },
+              {
+                "id": "yuk",
+                "text": "Yuk!",
+                "icon": "nauseated-face",
+                "unless": [
+                  "love",
+                  "ok"
+                ],
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "Yuk!"
+                  }
+                ],
+                "says": "Oh no. Ana is crying.",
+                "pictures": [
+                  "crying-face"
+                ]
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "one": [
+                  "love",
+                  "ok"
+                ],
+                "without": [
+                  "yuk"
+                ]
+              }
+            ]
           },
-          "answer": "I like your colours",
-          "diagnose": [
-            {
-              "response": "It was only a joke",
-              "key": "unkind_is_joke"
-            }
-          ],
+          "answer": {
+            "did": [
+              "love"
+            ]
+          },
           "react": {
-            "correct": "Yes! That is kind.",
-            "other": "I like your colours is kind.",
-            "unkind_is_joke": "I said that too! But it still hurts."
+            "correct": "Kind words feel warm. Look at her!",
+            "other": "Go back. Pick words that make her smile."
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn!"
-        },
-        "seconds": 4,
-        "say": "Your turn. Tap the kind message.",
+        "say": "I sent this to Kofi. Oops! Make it better.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "pretend-screen",
+            "app": "chat",
+            "title": "Kofi",
+            "rows": [
               {
-                "label": "Go away",
-                "say": "Go away",
-                "value": "Go away"
+                "icon": "castle",
+                "as": "them",
+                "from": "Kofi",
+                "t": "My tower!"
               },
               {
-                "label": "Shall we play?",
-                "say": "Shall we play?",
-                "value": "Shall we play?"
+                "as": "me",
+                "t": "It is silly."
+              },
+              {
+                "icon": "crying-face",
+                "as": "them",
+                "from": "Kofi",
+                "t": "Oh."
               }
             ],
-            "readOptions": true
+            "acts": [
+              {
+                "id": "joke",
+                "text": "It was a joke!",
+                "icon": "face-with-hand-over-mouth",
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "It was a joke!"
+                  }
+                ],
+                "says": "Kofi is still sad.",
+                "pictures": [
+                  "crying-face"
+                ]
+              },
+              {
+                "id": "sorry",
+                "text": "Sorry, Kofi",
+                "icon": "hugging-face",
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "Sorry, Kofi."
+                  }
+                ],
+                "says": "Kofi feels a bit better.",
+                "pictures": [
+                  "relieved-face"
+                ]
+              },
+              {
+                "id": "nice",
+                "text": "Your tower is so tall!",
+                "icon": "castle",
+                "if": [
+                  "sorry"
+                ],
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "Your tower is so tall!"
+                  }
+                ],
+                "says": "Now Kofi is smiling!",
+                "pictures": [
+                  "grinning-face"
+                ]
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "did": [
+                  "sorry",
+                  "nice"
+                ]
+              }
+            ]
           },
-          "answer": "Shall we play?",
+          "answer": {
+            "did": [
+              "sorry",
+              "nice"
+            ]
+          },
           "react": {
-            "correct": "Yes! Asking someone to play is kind.",
-            "other": "Shall we play is the kind one."
+            "correct": "Sorry helps. Kind words help even more!",
+            "other": "Say sorry first. Then say something kind."
+          }
+        }
+      },
+      {
+        "say": "Jun fell over. Write to Jun. You choose the words!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "pretend-screen",
+            "app": "chat",
+            "title": "Jun",
+            "rows": [
+              {
+                "icon": "adhesive-bandage",
+                "as": "them",
+                "from": "Jun",
+                "t": "I hurt my knee."
+              }
+            ],
+            "acts": [
+              {
+                "id": "well",
+                "text": "Get well soon!",
+                "icon": "bouquet",
+                "unless": [
+                  "ha"
+                ],
+                "adds": [
+                  {
+                    "icon": "bouquet",
+                    "as": "me",
+                    "t": "Get well soon!"
+                  }
+                ],
+                "says": "Jun feels a bit better."
+              },
+              {
+                "id": "hug",
+                "text": "Here is a hug!",
+                "icon": "hugging-face",
+                "unless": [
+                  "ha"
+                ],
+                "adds": [
+                  {
+                    "icon": "hugging-face",
+                    "as": "me",
+                    "t": "Here is a hug!"
+                  }
+                ],
+                "says": "Jun smiles."
+              },
+              {
+                "id": "ha",
+                "text": "Ha ha!",
+                "icon": "face-with-hand-over-mouth",
+                "unless": [
+                  "well",
+                  "hug"
+                ],
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "Ha ha!"
+                  }
+                ],
+                "says": "Jun feels worse.",
+                "pictures": [
+                  "crying-face"
+                ]
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "one": [
+                  "well",
+                  "hug"
+                ],
+                "without": [
+                  "ha"
+                ]
+              }
+            ]
+          },
+          "answer": {
+            "did": [
+              "hug"
+            ]
+          },
+          "react": {
+            "correct": "That was kind. Jun reads it and smiles.",
+            "other": "How does Jun feel? Go back. Pick kind words."
           }
         }
       }
@@ -465,6 +622,408 @@
                 "id": "unkind_is_joke"
               }
             ]
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "screen",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Send Mei kind words.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Mei",
+              "rows": [
+                {
+                  "icon": "cat",
+                  "as": "them",
+                  "from": "Mei",
+                  "t": "I drew a cat!"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "kind",
+                  "text": "Good cat!",
+                  "icon": "grinning-face",
+                  "unless": [
+                    "mean"
+                  ],
+                  "adds": [
+                    {
+                      "as": "me",
+                      "t": "Good cat!"
+                    }
+                  ],
+                  "says": "Mei smiles."
+                },
+                {
+                  "id": "mean",
+                  "text": "Bad cat!",
+                  "icon": "angry-face",
+                  "unless": [
+                    "kind"
+                  ],
+                  "adds": [
+                    {
+                      "as": "me",
+                      "t": "Bad cat!"
+                    }
+                  ],
+                  "says": "Mei is sad."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "kind"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "kind"
+              ]
+            },
+            "answerText": "good cat!",
+            "explain": "Good cat! is kind."
+          },
+          {
+            "band": 1,
+            "prompt": "Send Tom kind words.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Tom",
+              "rows": [
+                {
+                  "icon": "crying-face",
+                  "as": "them",
+                  "from": "Tom",
+                  "t": "I am sad."
+                }
+              ],
+              "acts": [
+                {
+                  "id": "kind",
+                  "text": "Come and play!",
+                  "icon": "soccer-ball",
+                  "unless": [
+                    "mean"
+                  ],
+                  "adds": [
+                    {
+                      "as": "me",
+                      "t": "Come and play!"
+                    }
+                  ],
+                  "says": "Tom feels better."
+                },
+                {
+                  "id": "mean",
+                  "text": "Go away!",
+                  "icon": "cross-mark",
+                  "unless": [
+                    "kind"
+                  ],
+                  "adds": [
+                    {
+                      "as": "me",
+                      "t": "Go away!"
+                    }
+                  ],
+                  "says": "Tom feels worse."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "kind"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "kind"
+              ]
+            },
+            "answerText": "come and play!",
+            "explain": "Come and play! is kind."
+          },
+          {
+            "band": 2,
+            "prompt": "Ana lost. Send her kind words.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Ana",
+              "rows": [
+                {
+                  "as": "them",
+                  "from": "Ana",
+                  "t": "I lost the race."
+                }
+              ],
+              "acts": [
+                {
+                  "id": "kind",
+                  "text": "You ran so fast!",
+                  "icon": "person-running",
+                  "unless": [
+                    "mean"
+                  ],
+                  "adds": [
+                    {
+                      "as": "me",
+                      "t": "You ran so fast!"
+                    }
+                  ],
+                  "says": "Ana smiles."
+                },
+                {
+                  "id": "mean",
+                  "text": "You are slow!",
+                  "icon": "snail",
+                  "unless": [
+                    "kind"
+                  ],
+                  "adds": [
+                    {
+                      "as": "me",
+                      "t": "You are slow!"
+                    }
+                  ],
+                  "says": "Ana is crying."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "kind"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "kind"
+              ]
+            },
+            "answerText": "you ran so fast!",
+            "explain": "It helps Ana feel good."
+          },
+          {
+            "band": 2,
+            "prompt": "Kofi is new. Send kind words.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Kofi",
+              "rows": [
+                {
+                  "icon": "waving-hand",
+                  "as": "them",
+                  "from": "Kofi",
+                  "t": "Hello!"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "kind",
+                  "text": "Hi! Sit with me!",
+                  "icon": "waving-hand",
+                  "unless": [
+                    "mean"
+                  ],
+                  "adds": [
+                    {
+                      "as": "me",
+                      "t": "Hi! Sit with me!"
+                    }
+                  ],
+                  "says": "Kofi is so happy."
+                },
+                {
+                  "id": "mean",
+                  "text": "Who are you?",
+                  "icon": "face-with-hand-over-mouth",
+                  "unless": [
+                    "kind"
+                  ],
+                  "adds": [
+                    {
+                      "as": "me",
+                      "t": "Who are you?"
+                    }
+                  ],
+                  "says": "Kofi feels shy."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "kind"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "kind"
+              ]
+            },
+            "answerText": "hi! Sit with me!",
+            "explain": "Sit with me! is kind."
+          },
+          {
+            "band": 3,
+            "prompt": "You do not like it. Pick true and kind words.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Jun",
+              "rows": [
+                {
+                  "icon": "top-hat",
+                  "as": "them",
+                  "from": "Jun",
+                  "t": "Do you like my hat?"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "kind",
+                  "text": "It is so tall!",
+                  "icon": "top-hat",
+                  "unless": [
+                    "mean"
+                  ],
+                  "adds": [
+                    {
+                      "as": "me",
+                      "t": "It is so tall!"
+                    }
+                  ],
+                  "says": "Jun smiles."
+                },
+                {
+                  "id": "mean",
+                  "text": "It is ugly!",
+                  "icon": "nauseated-face",
+                  "unless": [
+                    "kind"
+                  ],
+                  "adds": [
+                    {
+                      "as": "me",
+                      "t": "It is ugly!"
+                    }
+                  ],
+                  "says": "Jun takes it off."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "kind"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "kind"
+              ]
+            },
+            "answerText": "it is so tall!",
+            "explain": "You can be kind and tell the truth."
+          },
+          {
+            "band": 3,
+            "prompt": "Mei got it wrong. Pick kind words.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Mei",
+              "rows": [
+                {
+                  "as": "them",
+                  "from": "Mei",
+                  "t": "2 and 2 is 5!"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "kind",
+                  "text": "Nearly! Try again!",
+                  "icon": "pencil",
+                  "unless": [
+                    "mean"
+                  ],
+                  "adds": [
+                    {
+                      "as": "me",
+                      "t": "Nearly! Try again!"
+                    }
+                  ],
+                  "says": "Mei tries again."
+                },
+                {
+                  "id": "mean",
+                  "text": "That is silly!",
+                  "icon": "clown-face",
+                  "unless": [
+                    "kind"
+                  ],
+                  "adds": [
+                    {
+                      "as": "me",
+                      "t": "That is silly!"
+                    }
+                  ],
+                  "says": "Mei stops trying."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "kind"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "kind"
+              ]
+            },
+            "answerText": "nearly! Try again!",
+            "explain": "Nearly! helps Mei try again."
           }
         ]
       }

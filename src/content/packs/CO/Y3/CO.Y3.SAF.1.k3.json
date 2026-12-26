@@ -15,149 +15,264 @@
     "title": "Behave well online and get help",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "icon",
-                "icon": "school"
-              },
-              {
-                "kind": "icon",
-                "icon": "laptop"
-              }
-            ]
-          }
-        },
-        "seconds": 5,
-        "say": "Online, we follow the same rules as in the playground."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "header": [
-              "OK",
-              "Not OK"
-            ],
-            "rows": [
-              [
-                "sharing tips",
-                "calling names"
-              ],
-              [
-                "saying well played",
-                "leaving people out"
-              ]
-            ]
-          }
-        },
-        "seconds": 9,
-        "say": "Playing fair is OK. Being mean, leaving people out or pretending to be someone to trick them isn't."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "header": [
-              "What to do"
-            ],
-            "rows": [
-              [
-                "save it"
-              ],
-              [
-                "block it"
-              ],
-              [
-                "report it"
-              ],
-              [
-                "tell a grown-up"
-              ]
-            ]
-          }
-        },
-        "seconds": 7,
-        "say": "If it's not OK: save it, block it, report it, tell a grown-up you trust."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "screen",
-            "app": "chat",
-            "rows": [
-              {
-                "t": "You're rubbish!",
-                "as": "them",
-                "from": "ZapZap"
-              }
-            ]
-          }
-        },
-        "seconds": 8,
-        "say": "A player called me names. I called them names back. It got worse! What should I do?",
+        "say": "ZapZap is being mean. Last time, I blocked them, and then I couldn't show anyone! Get it all done.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "pretend-screen",
+            "app": "chat",
+            "title": "Star Racers",
+            "rows": [
               {
-                "label": "call them names back",
-                "value": "call them names back"
+                "id": "z",
+                "as": "them",
+                "from": "ZapZap",
+                "t": "You're rubbish! Nobody likes you!"
+              }
+            ],
+            "acts": [
+              {
+                "id": "back",
+                "text": "Be mean back",
+                "icon": "angry-face",
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "You're rubbish too!"
+                  }
+                ],
+                "says": "Now it's a fight, and I look mean too."
               },
               {
-                "label": "block them and tell a grown-up",
-                "value": "block them and tell a grown-up"
+                "id": "save",
+                "text": "Save it",
+                "icon": "floppy-disk",
+                "unless": [
+                  "block"
+                ],
+                "adds": [
+                  {
+                    "as": "small",
+                    "t": "Saved: a picture of the message"
+                  }
+                ],
+                "says": "Now a grown-up can see what happened."
+              },
+              {
+                "id": "block",
+                "text": "Block ZapZap",
+                "icon": "raised-hand",
+                "adds": [
+                  {
+                    "as": "small",
+                    "t": "ZapZap is blocked."
+                  }
+                ],
+                "hides": [
+                  "z"
+                ],
+                "says": "ZapZap can't write to me now. The message has gone too."
+              },
+              {
+                "id": "rep",
+                "text": "Report it",
+                "icon": "megaphone",
+                "says": "The people who run the game will look at it."
+              },
+              {
+                "id": "tell",
+                "text": "Tell a grown-up",
+                "icon": "hugging-face",
+                "says": "They're glad I told them.",
+                "pictures": [
+                  "hugging-face"
+                ]
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "without": [
+                  "back"
+                ],
+                "key": "back"
+              },
+              {
+                "did": [
+                  "save"
+                ],
+                "key": "save"
+              },
+              {
+                "did": [
+                  "block",
+                  "rep",
+                  "tell"
+                ]
               }
             ]
           },
-          "answer": "block them and tell a grown-up",
-          "diagnose": [
-            {
-              "response": "call them names back",
-              "key": "ignore_bad_behaviour"
-            }
-          ],
+          "answer": {
+            "did": [
+              "save",
+              "block",
+              "rep",
+              "tell"
+            ]
+          },
           "react": {
-            "correct": "Yes! That stops it, and someone can help.",
-            "other": "Block them, and tell a grown-up you trust.",
-            "ignore_bad_behaviour": "I did that. It only made it bigger!"
+            "correct": "Save, block, report, tell. That's the whole kit!",
+            "other": "What else can you do? Block, report and tell.",
+            "back": "That made it bigger. Go back!",
+            "save": "Save it before you block, or it's gone. Go back!"
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "floppy-disk"
-          }
-        },
-        "seconds": 6,
-        "say": "Your turn. Why should you save the message before you block?",
+        "say": "Online has the same rules as the playground. Ring every message that isn't OK.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "pretend-screen",
+            "app": "chat",
+            "title": "Star Racers",
+            "rows": [
               {
-                "label": "so a grown-up can see what happened",
-                "value": "so a grown-up can see what happened"
+                "id": "a",
+                "as": "them",
+                "from": "Ana",
+                "t": "Well played!"
               },
               {
-                "label": "so you can send it round",
-                "value": "so you can send it round"
+                "id": "b",
+                "as": "them",
+                "from": "Kit",
+                "t": "Don't let Jun join. Pass it on."
+              },
+              {
+                "id": "c",
+                "as": "them",
+                "from": "Rhys",
+                "t": "I don't agree, but good idea."
+              },
+              {
+                "id": "d",
+                "as": "them",
+                "from": "Zed",
+                "t": "Say that you're Priya, and trick her!"
+              }
+            ],
+            "mark": "ring",
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "marks": [
+                  "b",
+                  "d"
+                ]
               }
             ]
           },
-          "answer": "so a grown-up can see what happened",
+          "answer": {
+            "did": [],
+            "marks": [
+              "b",
+              "d"
+            ]
+          },
           "react": {
-            "correct": "Yes! It helps them sort it out.",
-            "other": "It shows the grown-up exactly what was said."
+            "correct": "Leaving someone out and tricking people aren't OK. Disagreeing kindly is.",
+            "other": "Would it be OK in the playground? Look again at each one."
+          }
+        }
+      },
+      {
+        "say": "Kit wants to leave Jun out. You see it all. What would you do?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "pretend-screen",
+            "app": "chat",
+            "title": "Team chat",
+            "rows": [
+              {
+                "as": "them",
+                "from": "Kit",
+                "t": "Don't let Jun join. Ha ha!"
+              }
+            ],
+            "acts": [
+              {
+                "id": "ha",
+                "text": "Ha ha!",
+                "icon": "face-with-hand-over-mouth",
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "Ha ha!"
+                  }
+                ],
+                "says": "Jun can see that. Jun feels awful.",
+                "pictures": [
+                  "crying-face"
+                ]
+              },
+              {
+                "id": "jun",
+                "text": "Write to Jun: play with us!",
+                "icon": "video-game",
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "Jun, come and play with us!"
+                  },
+                  {
+                    "icon": "smiling-face-with-smiling-eyes",
+                    "as": "them",
+                    "from": "Jun",
+                    "t": "Thank you!"
+                  }
+                ],
+                "says": "Jun feels so much better."
+              },
+              {
+                "id": "tell",
+                "text": "Tell a grown-up",
+                "icon": "hugging-face",
+                "says": "They help Kit and Jun to sort it out."
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "without": [
+                  "ha"
+                ],
+                "key": "ha"
+              },
+              {
+                "one": [
+                  "jun",
+                  "tell"
+                ]
+              }
+            ]
+          },
+          "answer": {
+            "did": [
+              "jun"
+            ]
+          },
+          "react": {
+            "correct": "You didn't just watch. You helped!",
+            "other": "You can be kind to Jun, or get help.",
+            "ha": "Laughing along hurts Jun too. Go back!"
           }
         }
       }
@@ -451,6 +566,362 @@
                 "id": "ignore_bad_behaviour"
               }
             ]
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "screen",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Ring the message that isn't OK.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Chat",
+              "rows": [
+                {
+                  "id": "a",
+                  "as": "them",
+                  "from": "Mei",
+                  "t": "Good game!"
+                },
+                {
+                  "id": "b",
+                  "as": "them",
+                  "from": "Zed",
+                  "t": "You're so stupid!"
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "b"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "b"
+              ]
+            },
+            "answerText": "You're so stupid!",
+            "explain": "Calling people names isn't OK."
+          },
+          {
+            "band": 1,
+            "prompt": "Someone calls you names. Show 2 things that help.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Chat",
+              "rows": [
+                {
+                  "as": "them",
+                  "from": "Zed",
+                  "t": "Loser!"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "back",
+                  "text": "Call Zed names",
+                  "icon": "angry-face",
+                  "adds": [
+                    {
+                      "as": "me",
+                      "t": "You are!"
+                    }
+                  ],
+                  "says": "It gets worse."
+                },
+                {
+                  "id": "b",
+                  "text": "Block Zed",
+                  "icon": "raised-hand",
+                  "unless": [
+                    "back"
+                  ],
+                  "says": "Zed can't write to you now."
+                },
+                {
+                  "id": "tell",
+                  "text": "Tell a grown-up",
+                  "icon": "hugging-face",
+                  "unless": [
+                    "back"
+                  ],
+                  "says": "They help you."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "b",
+                    "tell"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "b",
+                "tell"
+              ]
+            },
+            "answerText": "block Zed, then tell a grown-up",
+            "explain": "Block, and tell a grown-up."
+          },
+          {
+            "band": 2,
+            "prompt": "Save it first. Then block and tell.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Chat",
+              "rows": [
+                {
+                  "id": "m",
+                  "as": "them",
+                  "from": "Zed",
+                  "t": "Watch out tomorrow!"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "b",
+                  "text": "Block",
+                  "icon": "raised-hand",
+                  "adds": [
+                    {
+                      "as": "small",
+                      "t": "Zed is blocked."
+                    }
+                  ],
+                  "hides": [
+                    "m"
+                  ],
+                  "says": "Zed is blocked, and the message is gone."
+                },
+                {
+                  "id": "s",
+                  "text": "Save it",
+                  "icon": "floppy-disk",
+                  "unless": [
+                    "b"
+                  ],
+                  "says": "You have a picture of it."
+                },
+                {
+                  "id": "tell",
+                  "text": "Tell a grown-up",
+                  "icon": "hugging-face",
+                  "says": "You show them what you saved."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "s",
+                    "b",
+                    "tell"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "s",
+                "b",
+                "tell"
+              ]
+            },
+            "answerText": "save it, then block, then tell a grown-up",
+            "explain": "Save it first, so that a grown-up can see it."
+          },
+          {
+            "band": 2,
+            "prompt": "Ring the 2 that aren't OK.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Chat",
+              "rows": [
+                {
+                  "id": "a",
+                  "as": "them",
+                  "from": "Kit",
+                  "t": "I'll tell everyone your secret."
+                },
+                {
+                  "id": "b",
+                  "as": "them",
+                  "from": "Jun",
+                  "t": "Can I have a turn, please?"
+                },
+                {
+                  "id": "c",
+                  "as": "them",
+                  "from": "Zed",
+                  "t": "I'll pretend to be your brother!"
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "a",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "a",
+                "c"
+              ]
+            },
+            "answerText": "I'll tell everyone your secret.; I'll pretend to be your brother!",
+            "explain": "Sharing secrets and tricking people aren't OK."
+          },
+          {
+            "band": 3,
+            "prompt": "You were mean back. Show how to put it right.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Chat",
+              "rows": [
+                {
+                  "as": "them",
+                  "from": "Zed",
+                  "t": "Loser!"
+                },
+                {
+                  "as": "me",
+                  "t": "Loser yourself!"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "more",
+                  "text": "Write more",
+                  "icon": "angry-face",
+                  "adds": [
+                    {
+                      "as": "me",
+                      "t": "And you smell!"
+                    }
+                  ],
+                  "says": "It gets bigger and bigger."
+                },
+                {
+                  "id": "stop",
+                  "text": "Stop writing",
+                  "icon": "raised-hand",
+                  "unless": [
+                    "more"
+                  ],
+                  "says": "The fight stops growing."
+                },
+                {
+                  "id": "tell",
+                  "text": "Tell a grown-up",
+                  "icon": "hugging-face",
+                  "unless": [
+                    "more"
+                  ],
+                  "says": "You tell them all of it. They help."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "stop",
+                    "tell"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "stop",
+                "tell"
+              ]
+            },
+            "answerText": "stop writing, then tell a grown-up",
+            "explain": "Stop, and tell a grown-up all of it."
+          },
+          {
+            "band": 3,
+            "prompt": "Ring the reasons to report a message.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "Why report?",
+              "rows": [
+                {
+                  "id": "a",
+                  "t": "It is mean on purpose."
+                },
+                {
+                  "id": "b",
+                  "t": "It beat me at chess."
+                },
+                {
+                  "id": "c",
+                  "t": "It scares someone."
+                },
+                {
+                  "id": "d",
+                  "t": "It has a spelling mistake."
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "a",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "a",
+                "c"
+              ]
+            },
+            "answerText": "It is mean on purpose.; It scares someone.",
+            "explain": "Report things that hurt or scare people."
           }
         ]
       }

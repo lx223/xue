@@ -15,129 +15,233 @@
     "title": "Weigh up what you read online",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "screen",
-            "app": "web",
-            "address": "nohomework.example",
-            "rows": [
-              {
-                "t": "BAN HOMEWORK NOW",
-                "as": "heading"
-              },
-              {
-                "t": "9 out of 10 children agree!"
-              }
-            ]
-          }
-        },
-        "seconds": 6,
-        "say": "Homework is terrible! 9 out of 10 children agree! Should we ban it?"
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "header": [
-              "Ask"
-            ],
-            "rows": [
-              [
-                "Who wrote it?"
-              ],
-              [
-                "What do they want?"
-              ],
-              [
-                "What did they leave out?"
-              ]
-            ]
-          }
-        },
-        "seconds": 8,
-        "say": "Who wrote it? A site called No Homework. What do they want? For you to agree."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "10 children?",
-          "sub": "who were they?"
-        },
-        "seconds": 7,
-        "say": "They asked 10 children, in a queue for a games shop. That was left out!"
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "screen",
-            "app": "web",
-            "address": "nohomework.example",
-            "rows": [
-              {
-                "t": "BAN HOMEWORK NOW",
-                "as": "heading"
-              },
-              {
-                "t": "9 out of 10 children agree!"
-              }
-            ]
-          }
-        },
-        "seconds": 8,
-        "say": "The writing was so good that I agreed straight away! What should I look for next?",
+        "say": "9 out of 10 children say that homework is terrible! It's written so well that I agreed straight away. Dig deeper!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "pretend-screen",
+            "app": "web",
+            "address": "www.no-homework.example",
+            "rows": [
               {
-                "label": "a source with another view",
-                "value": "a source with another view"
+                "icon": "books",
+                "as": "heading",
+                "t": "9 out of 10 children hate homework!"
+              }
+            ],
+            "acts": [
+              {
+                "id": "who",
+                "text": "Who wrote it?",
+                "icon": "detective",
+                "adds": [
+                  {
+                    "as": "small",
+                    "t": "By: The No Homework Club"
+                  }
+                ],
+                "says": "A group that wants to ban homework."
               },
               {
-                "label": "more pages from the same site",
-                "value": "more pages from the same site"
+                "id": "how",
+                "text": "Who did they ask?",
+                "icon": "magnifying-glass-tilted-left",
+                "adds": [
+                  {
+                    "as": "small",
+                    "t": "We asked 10 children at Game World"
+                  }
+                ],
+                "says": "Ten children, in the queue at a games shop!"
+              },
+              {
+                "id": "out",
+                "text": "What did they leave out?",
+                "icon": "red-question-mark",
+                "adds": [
+                  {
+                    "as": "small",
+                    "t": "Not mentioned: teachers"
+                  }
+                ],
+                "says": "What teachers think, and why homework can help."
+              },
+              {
+                "id": "agree",
+                "text": "Just agree",
+                "icon": "check-mark-button",
+                "says": "Then they've done their job, and I haven't done mine."
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "without": [
+                  "agree"
+                ],
+                "key": "agree"
+              },
+              {
+                "did": [
+                  "who",
+                  "how",
+                  "out"
+                ]
               }
             ]
           },
-          "answer": "a source with another view",
+          "answer": {
+            "did": [
+              "who",
+              "how",
+              "out"
+            ]
+          },
           "react": {
-            "correct": "Yes! Then decide for yourself.",
-            "other": "Look for someone who disagrees, and see what facts they give."
+            "correct": "The number is true, and the page still misleads. Ask who, how, and what's missing!",
+            "other": "There's more to dig up. Keep asking.",
+            "agree": "Not so fast! Go back, and ask some questions."
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn!"
-        },
-        "seconds": 5,
-        "say": "Your turn. Which sentence is a fact you could check?",
+        "say": "A fact can be checked. An opinion is what somebody thinks. Ring the facts.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "pretend-screen",
+            "app": "web",
+            "address": "www.city-zoo.example",
+            "rows": [
               {
-                "label": "The Great Wall of China is over 20,000 km long",
-                "value": "The Great Wall of China is over 20,000 km long"
+                "id": "a",
+                "icon": "lion",
+                "t": "The zoo opened in 1931."
               },
               {
-                "label": "Walls are boring",
-                "value": "Walls are boring"
+                "id": "b",
+                "icon": "glowing-star",
+                "t": "It's the best day out ever!"
               },
               {
-                "label": "Everyone should visit China",
-                "value": "Everyone should visit China"
+                "id": "c",
+                "icon": "penguin",
+                "t": "It has 42 penguins."
+              },
+              {
+                "id": "d",
+                "icon": "megaphone",
+                "t": "Everyone should go."
+              }
+            ],
+            "mark": "ring",
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "marks": [
+                  "a",
+                  "c"
+                ]
               }
             ]
           },
-          "answer": "The Great Wall of China is over 20,000 km long",
+          "answer": {
+            "did": [],
+            "marks": [
+              "a",
+              "c"
+            ]
+          },
           "react": {
-            "correct": "Yes! You can look that up.",
-            "other": "You could check a length. The others are opinions."
+            "correct": "You could look those two up. The others want to win you over.",
+            "other": "Could you check it, by counting or looking it up?"
+          }
+        }
+      },
+      {
+        "say": "Two pages, one new road. They can't both be right! See what each one leaves out.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "pretend-screen",
+            "app": "plain",
+            "title": "The new road",
+            "rows": [
+              {
+                "icon": "motorcycle",
+                "as": "heading",
+                "t": "Should we build it?"
+              }
+            ],
+            "acts": [
+              {
+                "id": "a",
+                "text": "Read the builder's page",
+                "icon": "hammer",
+                "adds": [
+                  {
+                    "as": "small",
+                    "t": "Builder: 10 minutes faster!"
+                  }
+                ],
+                "says": "Shorter trips! It doesn't say a word about the wood."
+              },
+              {
+                "id": "b",
+                "text": "Read the wood club's page",
+                "icon": "deciduous-tree",
+                "adds": [
+                  {
+                    "as": "small",
+                    "t": "Wood club: 300 trees lost!"
+                  }
+                ],
+                "says": "Save the trees! It doesn't say a word about the traffic."
+              },
+              {
+                "id": "c",
+                "text": "Read the council's report",
+                "icon": "clipboard",
+                "if": [
+                  "a",
+                  "b"
+                ],
+                "adds": [
+                  {
+                    "as": "small",
+                    "t": "Council: faster, but 300 trees lost"
+                  }
+                ],
+                "says": "It has both: 10 minutes faster, and 300 trees lost."
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "did": [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              }
+            ]
+          },
+          "answer": {
+            "did": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          "react": {
+            "correct": "Both told the truth, but only half of it. Compare, and you see it all.",
+            "other": "Read both sides. Then find somebody with no side."
           }
         }
       }
@@ -385,6 +489,313 @@
                 }
               ]
             }
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "screen",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Ring the fact.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "web",
+              "address": "www.pizza.example",
+              "rows": [
+                {
+                  "id": "a",
+                  "icon": "pizza",
+                  "t": "Pizza is the best food."
+                },
+                {
+                  "id": "b",
+                  "icon": "fork-and-knife",
+                  "t": "This pizza has six slices."
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "b"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "b"
+              ]
+            },
+            "answerText": "This pizza has six slices.",
+            "explain": "You can count the slices."
+          },
+          {
+            "band": 1,
+            "prompt": "Find out who wrote this.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "web",
+              "address": "www.sweets-are-healthy.example",
+              "rows": [
+                {
+                  "icon": "candy",
+                  "as": "heading",
+                  "t": "Sweets are good for you!"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "b",
+                  "text": "Believe it",
+                  "icon": "candy",
+                  "says": "Yum! But is it true?"
+                },
+                {
+                  "id": "w",
+                  "text": "Who wrote it?",
+                  "icon": "detective",
+                  "unless": [
+                    "b"
+                  ],
+                  "adds": [
+                    {
+                      "as": "small",
+                      "t": "By: Sugar Sam's Sweet Shop"
+                    }
+                  ],
+                  "says": "A sweet shop."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "w"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "w"
+              ]
+            },
+            "answerText": "who wrote it?",
+            "explain": "A sweet shop wants to sell sweets."
+          },
+          {
+            "band": 2,
+            "prompt": "Ring the 2 opinions.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "web",
+              "address": "www.city-fun.example",
+              "rows": [
+                {
+                  "id": "a",
+                  "t": "The tower is 90 metres high."
+                },
+                {
+                  "id": "b",
+                  "t": "The tower is ugly."
+                },
+                {
+                  "id": "c",
+                  "t": "You must see the market!"
+                },
+                {
+                  "id": "d",
+                  "t": "The market is on Saturdays."
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "b",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "b",
+                "c"
+              ]
+            },
+            "answerText": "The tower is ugly.; You must see the market!",
+            "explain": "Ugly and must see tell you what someone thinks."
+          },
+          {
+            "band": 2,
+            "prompt": "8 out of 10 dogs love Woofo! Ring the best question to ask.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "web",
+              "address": "www.woofo.example",
+              "rows": [
+                {
+                  "id": "a",
+                  "t": "How many dogs did you try, and who chose them?"
+                },
+                {
+                  "id": "b",
+                  "t": "What colour is the tin?"
+                },
+                {
+                  "id": "c",
+                  "t": "Can I buy two?"
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "a"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "a"
+              ]
+            },
+            "answerText": "How many dogs did you try, and who chose them?",
+            "explain": "Ten dogs, chosen by Woofo, don't prove much."
+          },
+          {
+            "band": 3,
+            "prompt": "Two pages disagree about a football match. Show how to get the full picture.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "The match",
+              "rows": [
+                {
+                  "icon": "soccer-ball",
+                  "as": "heading",
+                  "t": "Who played better?"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "r",
+                  "text": "Read the Reds' page",
+                  "icon": "red-heart",
+                  "adds": [
+                    {
+                      "as": "small",
+                      "t": "Reds: we were robbed!"
+                    }
+                  ],
+                  "says": "We were robbed!"
+                },
+                {
+                  "id": "b",
+                  "text": "Read the Blues' page",
+                  "icon": "droplet",
+                  "adds": [
+                    {
+                      "as": "small",
+                      "t": "Blues: we were brilliant!"
+                    }
+                  ],
+                  "says": "We were brilliant!"
+                },
+                {
+                  "id": "n",
+                  "text": "Read a report by neither team",
+                  "icon": "newspaper",
+                  "adds": [
+                    {
+                      "as": "small",
+                      "t": "Report: Blues won 2-1, close match"
+                    }
+                  ],
+                  "says": "2-1 to the Blues. A close match."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "n"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "n"
+              ]
+            },
+            "answerText": "read a report by neither team",
+            "explain": "Someone with no side has less reason to twist it."
+          },
+          {
+            "band": 3,
+            "prompt": "Ring the sentence that tries to persuade you with a true number.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "web",
+              "address": "www.gym.example",
+              "rows": [
+                {
+                  "id": "a",
+                  "t": "The gym opens at 7."
+                },
+                {
+                  "id": "b",
+                  "t": "Only 3 places left. Don't miss out!"
+                },
+                {
+                  "id": "c",
+                  "t": "I think that running is dull."
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "b"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "b"
+              ]
+            },
+            "answerText": "Only 3 places left. Don't miss out!",
+            "explain": "The number may be true, but it's there to rush you."
           }
         ]
       }

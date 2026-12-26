@@ -15,131 +15,290 @@
     "title": "Be kind when you are online",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "icon",
-                "icon": "boy"
-              },
-              {
-                "kind": "icon",
-                "icon": "crayon"
-              }
-            ]
-          }
-        },
-        "seconds": 4,
-        "say": "Kofi shared his drawing online. He feels proud."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "icon",
-                "icon": "mobile-phone"
-              },
-              {
-                "kind": "icon",
-                "icon": "right-arrow"
-              },
-              {
-                "kind": "icon",
-                "icon": "boy"
-              }
-            ]
-          }
-        },
-        "seconds": 4,
-        "say": "A real person reads what we write."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Read. Then send."
-        },
-        "seconds": 6,
-        "say": "Read it first. Would it make you smile? Then send it."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "screen",
+        "say": "Kofi shared his drawing. I wrote something mean. Change it before I send it!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "pretend-screen",
             "app": "chat",
+            "title": "Kofi",
             "rows": [
               {
-                "t": "That's rubbish.",
-                "as": "me"
-              }
-            ]
-          }
-        },
-        "seconds": 6,
-        "say": "I wrote: that's rubbish. I couldn't see his face. What should I write?",
-        "yourTurn": {
-          "widget": {
-            "type": "single-choice",
-            "options": [
-              {
-                "label": "I like the colours",
-                "value": "I like the colours"
+                "icon": "robot",
+                "as": "them",
+                "from": "Kofi",
+                "t": "My robot!"
               },
               {
-                "label": "It's only a screen",
-                "value": "It's only a screen"
+                "id": "d",
+                "as": "input",
+                "t": "That is rubbish."
               }
             ],
-            "readOptions": true
+            "acts": [
+              {
+                "id": "send",
+                "text": "Send it",
+                "icon": "envelope",
+                "unless": [
+                  "kind"
+                ],
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "That is rubbish."
+                  },
+                  {
+                    "icon": "crying-face",
+                    "as": "them",
+                    "from": "Kofi",
+                    "t": "Oh."
+                  }
+                ],
+                "hides": [
+                  "d"
+                ],
+                "says": "Now Kofi is sad."
+              },
+              {
+                "id": "kind",
+                "text": "Change it",
+                "icon": "pencil",
+                "unless": [
+                  "send"
+                ],
+                "adds": [
+                  {
+                    "id": "e",
+                    "as": "input",
+                    "t": "I like its big feet!"
+                  }
+                ],
+                "hides": [
+                  "d"
+                ],
+                "says": "Much better. Read it first!"
+              },
+              {
+                "id": "send2",
+                "text": "Send it",
+                "icon": "envelope",
+                "if": [
+                  "kind"
+                ],
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "I like its big feet!"
+                  },
+                  {
+                    "icon": "grinning-face",
+                    "as": "them",
+                    "from": "Kofi",
+                    "t": "Thank you!"
+                  }
+                ],
+                "hides": [
+                  "e"
+                ],
+                "says": "Kofi is so proud!"
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "did": [
+                  "kind",
+                  "send2"
+                ]
+              }
+            ]
           },
-          "answer": "I like the colours",
-          "diagnose": [
-            {
-              "response": "It's only a screen",
-              "key": "screen_hides_feelings"
-            }
-          ],
+          "answer": {
+            "did": [
+              "kind",
+              "send2"
+            ]
+          },
           "react": {
-            "correct": "Yes! Kofi will smile.",
-            "other": "I like the colours is kind.",
-            "screen_hides_feelings": "I thought so too. But Kofi is real."
+            "correct": "Read it first. Would it make you smile? Then send it.",
+            "other": "Go back. Change the words before you send them."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "camera"
-          }
-        },
-        "seconds": 6,
-        "say": "Your turn. You have a funny photo of Ana. What comes first?",
+        "say": "Ha! A funny photo of Ana. What comes first?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "pretend-screen",
+            "app": "chat",
+            "title": "Class chat",
+            "rows": [
               {
-                "label": "ask Ana",
-                "value": "ask Ana"
-              },
-              {
-                "label": "send it to everyone",
-                "value": "send it to everyone"
+                "id": "p",
+                "icon": "birthday-cake",
+                "as": "image",
+                "t": "Ana with cake on her nose"
               }
             ],
-            "readOptions": true
+            "acts": [
+              {
+                "id": "send",
+                "text": "Send it to all",
+                "icon": "envelope",
+                "unless": [
+                  "ask"
+                ],
+                "says": "Everyone sees it. Ana is upset.",
+                "pictures": [
+                  "crying-face"
+                ]
+              },
+              {
+                "id": "ask",
+                "text": "Ask Ana",
+                "icon": "speech-balloon",
+                "unless": [
+                  "send"
+                ],
+                "says": "Ana says: please do not send it."
+              },
+              {
+                "id": "bin",
+                "text": "Do not send it",
+                "icon": "wastebasket",
+                "if": [
+                  "ask"
+                ],
+                "adds": [
+                  {
+                    "as": "small",
+                    "t": "The photo is gone."
+                  }
+                ],
+                "hides": [
+                  "p"
+                ],
+                "says": "Ana says: thank you!",
+                "pictures": [
+                  "smiling-face-with-smiling-eyes"
+                ]
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "did": [
+                  "ask",
+                  "bin"
+                ]
+              }
+            ]
           },
-          "answer": "ask Ana",
+          "answer": {
+            "did": [
+              "ask",
+              "bin"
+            ]
+          },
           "react": {
-            "correct": "Yes! Ask first. It's Ana's face.",
-            "other": "Ask Ana first. Ana can say no."
+            "correct": "It's her face, so she decides.",
+            "other": "Ask Ana first. Then do what she says."
+          }
+        }
+      },
+      {
+        "say": "You can send two messages. Make two people smile!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "pretend-screen",
+            "app": "chat",
+            "title": "Class chat",
+            "rows": [
+              {
+                "as": "them",
+                "from": "Jun",
+                "t": "I feel left out."
+              },
+              {
+                "icon": "person-swimming",
+                "as": "them",
+                "from": "Mei",
+                "t": "I can swim now!"
+              }
+            ],
+            "acts": [
+              {
+                "id": "jun",
+                "text": "Jun, come and play!",
+                "icon": "soccer-ball",
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "Jun, come and play!"
+                  }
+                ],
+                "says": "Jun feels happy."
+              },
+              {
+                "id": "mei",
+                "text": "Well done, Mei!",
+                "icon": "clapping-hands",
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "Well done, Mei!"
+                  }
+                ],
+                "says": "Mei feels proud."
+              },
+              {
+                "id": "bah",
+                "text": "So what?",
+                "icon": "cross-mark",
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "So what?"
+                  }
+                ],
+                "says": "That hurts them both."
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "without": [
+                  "bah"
+                ],
+                "key": "bah"
+              },
+              {
+                "did": [
+                  "jun",
+                  "mei"
+                ]
+              }
+            ]
+          },
+          "answer": {
+            "did": [
+              "jun",
+              "mei"
+            ]
+          },
+          "react": {
+            "correct": "Two messages, two smiles. Real people read them!",
+            "other": "One more person needs kind words.",
+            "bah": "Real people read that. Go back."
           }
         }
       }
@@ -415,6 +574,345 @@
             "answer": true,
             "explain": "Yes. Say sorry and put it right.",
             "answerText": "that's true"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "screen",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Ring the kind message.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Chat",
+              "rows": [
+                {
+                  "id": "a",
+                  "icon": "clapping-hands",
+                  "as": "them",
+                  "from": "Tom",
+                  "t": "Great job!"
+                },
+                {
+                  "id": "b",
+                  "icon": "angry-face",
+                  "as": "them",
+                  "from": "Zed",
+                  "t": "Boo!"
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "a"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "a"
+              ]
+            },
+            "answerText": "Great job!",
+            "explain": "Great job! is kind."
+          },
+          {
+            "band": 1,
+            "prompt": "Send Mei kind words.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Mei",
+              "rows": [
+                {
+                  "icon": "tooth",
+                  "as": "them",
+                  "from": "Mei",
+                  "t": "I lost my tooth!"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "k",
+                  "text": "Wow, well done!",
+                  "icon": "grinning-face",
+                  "unless": [
+                    "n"
+                  ],
+                  "adds": [
+                    {
+                      "as": "me",
+                      "t": "Wow, well done!"
+                    }
+                  ],
+                  "says": "Mei smiles."
+                },
+                {
+                  "id": "n",
+                  "text": "You look silly!",
+                  "icon": "clown-face",
+                  "unless": [
+                    "k"
+                  ],
+                  "adds": [
+                    {
+                      "as": "me",
+                      "t": "You look silly!"
+                    }
+                  ],
+                  "says": "Mei is sad."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "k"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "k"
+              ]
+            },
+            "answerText": "wow, well done!",
+            "explain": "Mei reads it, and smiles."
+          },
+          {
+            "band": 2,
+            "prompt": "You want to share Jun's photo. Show what comes first.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "Photos",
+              "rows": [
+                {
+                  "icon": "playground-slide",
+                  "as": "image",
+                  "t": "Jun on a slide"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "send",
+                  "text": "Share it",
+                  "icon": "envelope",
+                  "says": "Jun did not know!"
+                },
+                {
+                  "id": "ask",
+                  "text": "Ask Jun",
+                  "icon": "speech-balloon",
+                  "says": "Jun says: yes!"
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "order": [
+                    "ask",
+                    "send"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "ask",
+                "send"
+              ]
+            },
+            "answerText": "ask Jun, then share it",
+            "explain": "Ask first. Then share."
+          },
+          {
+            "band": 2,
+            "prompt": "Ring the 2 kind messages.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Chat",
+              "rows": [
+                {
+                  "id": "a",
+                  "as": "them",
+                  "from": "Ana",
+                  "t": "Can I help?"
+                },
+                {
+                  "id": "b",
+                  "as": "them",
+                  "from": "Zed",
+                  "t": "Go away!"
+                },
+                {
+                  "id": "c",
+                  "as": "them",
+                  "from": "Kofi",
+                  "t": "Nice hat!"
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "a",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "a",
+                "c"
+              ]
+            },
+            "answerText": "Can I help?; Nice hat!",
+            "explain": "Can I help? and Nice hat! are kind."
+          },
+          {
+            "band": 3,
+            "prompt": "You sent something mean. Make it better.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Tom",
+              "rows": [
+                {
+                  "as": "me",
+                  "t": "Your song is bad."
+                },
+                {
+                  "icon": "crying-face",
+                  "as": "them",
+                  "from": "Tom",
+                  "t": "Oh."
+                }
+              ],
+              "acts": [
+                {
+                  "id": "joke",
+                  "text": "Only joking!",
+                  "icon": "face-with-hand-over-mouth",
+                  "adds": [
+                    {
+                      "as": "me",
+                      "t": "Only joking!"
+                    }
+                  ],
+                  "says": "Tom is still sad."
+                },
+                {
+                  "id": "s",
+                  "text": "Sorry, Tom.",
+                  "icon": "hugging-face",
+                  "unless": [
+                    "joke"
+                  ],
+                  "adds": [
+                    {
+                      "as": "me",
+                      "t": "Sorry, Tom."
+                    }
+                  ],
+                  "says": "Tom feels better."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "s"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "s"
+              ]
+            },
+            "answerText": "sorry, Tom.",
+            "explain": "Say sorry. A real person read it."
+          },
+          {
+            "band": 3,
+            "prompt": "Ana says no. Show what to do.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Ana",
+              "rows": [
+                {
+                  "icon": "clown-face",
+                  "as": "image",
+                  "t": "Funny photo"
+                },
+                {
+                  "as": "them",
+                  "from": "Ana",
+                  "t": "Please do not share it."
+                }
+              ],
+              "acts": [
+                {
+                  "id": "s",
+                  "text": "Share it",
+                  "icon": "envelope",
+                  "says": "Ana is upset."
+                },
+                {
+                  "id": "b",
+                  "text": "Keep it off the chat",
+                  "icon": "locked",
+                  "unless": [
+                    "s"
+                  ],
+                  "says": "Ana says: thank you!"
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "b"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "b"
+              ]
+            },
+            "answerText": "keep it off the chat",
+            "explain": "Ana said no, so don't share it."
           }
         ]
       }

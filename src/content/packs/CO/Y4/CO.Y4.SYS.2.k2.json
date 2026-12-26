@@ -15,155 +15,201 @@
     "title": "Spot the adverts",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "screen",
-            "app": "web",
-            "address": "search.example",
-            "rows": [
-              {
-                "t": "best bikes",
-                "as": "input"
-              },
-              {
-                "t": "Buy SpeedyBike today!",
-                "as": "result",
-                "sub": "Sponsored"
-              },
-              {
-                "t": "How to choose a bike",
-                "as": "result",
-                "sub": "Cycling charity"
-              }
-            ]
-          }
-        },
-        "seconds": 7,
-        "say": "Some results are at the top because somebody paid for them to be there."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "header": [
-              "It's an advert if it says"
-            ],
-            "rows": [
-              [
-                "Ad"
-              ],
-              [
-                "Sponsored"
-              ],
-              [
-                "Paid partnership"
-              ]
-            ]
-          }
-        },
-        "seconds": 5,
-        "say": "Look for small words: Ad, Sponsored, or Paid partnership."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "shopping-cart"
-          }
-        },
-        "seconds": 5,
-        "say": "Adverts aren't bad. But they're trying to sell you something."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "screen",
-            "app": "web",
-            "address": "search.example",
-            "rows": [
-              {
-                "t": "best bikes",
-                "as": "input"
-              },
-              {
-                "t": "Buy SpeedyBike today!",
-                "as": "result",
-                "sub": "Sponsored"
-              },
-              {
-                "t": "How to choose a bike",
-                "as": "result",
-                "sub": "Cycling charity"
-              }
-            ]
-          }
-        },
-        "seconds": 7,
-        "say": "I clicked the first result. It only talked about one bike! What did I miss?",
+        "say": "I want to know how to mend a puncture. I tapped the first result, and it only talked about one bike! Ring the adverts.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "pretend-screen",
+            "app": "web",
+            "address": "www.search.example/puncture",
+            "rows": [
               {
-                "label": "the word Sponsored",
-                "value": "the word Sponsored"
+                "id": "a",
+                "icon": "bicycle",
+                "as": "ad",
+                "sub": "Never get a puncture!",
+                "t": "The Zoomer bike"
               },
               {
-                "label": "the word bike",
-                "value": "the word bike"
+                "id": "b",
+                "icon": "wrench",
+                "as": "result",
+                "sub": "Cycle Club",
+                "t": "Mend a puncture in 6 steps"
+              },
+              {
+                "id": "c",
+                "icon": "money-bag",
+                "as": "ad",
+                "sub": "The Tyre Shop",
+                "t": "Tyres half price"
+              },
+              {
+                "id": "d",
+                "icon": "video-camera",
+                "as": "result",
+                "sub": "Bike School",
+                "t": "Video: fix a flat tyre"
+              }
+            ],
+            "mark": "ring",
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "marks": [
+                  "a",
+                  "c"
+                ]
               }
             ]
           },
-          "answer": "the word Sponsored",
-          "diagnose": [
-            {
-              "response": "the word bike",
-              "key": "advert_is_result"
-            }
-          ],
+          "answer": {
+            "did": [],
+            "marks": [
+              "a",
+              "c"
+            ]
+          },
           "react": {
-            "correct": "Yes! Somebody paid for that place.",
-            "other": "It says Sponsored in small letters. That means somebody paid.",
-            "advert_is_result": "Look again under the first result. There's a small word."
+            "correct": "Somebody paid for those two to be there. Look for the little word: Ad.",
+            "other": "Look for a tiny label in front of the words."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "video-camera"
-          }
-        },
-        "seconds": 10,
-        "say": "Your turn. A gamer says in a video: this snack is the best! The label says Paid partnership. What does it mean?",
+        "say": "Now a video. Kaz plays my favourite game, and Kaz loves Fizzo! Look closer. What's going on?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "pretend-screen",
+            "app": "web",
+            "address": "www.videos.example/kaz",
+            "rows": [
               {
-                "label": "a company paid for it",
-                "value": "a company paid for it"
+                "icon": "beverage-box",
+                "as": "heading",
+                "t": "Fizzo is the best drink ever!"
               },
               {
-                "label": "it won a prize",
-                "value": "it won a prize"
+                "as": "small",
+                "t": "Kaz Plays. 2 million views."
+              }
+            ],
+            "acts": [
+              {
+                "id": "buy",
+                "text": "Ask for Fizzo",
+                "icon": "shopping-cart",
+                "unless": [
+                  "look"
+                ],
+                "says": "That's just what the advert wanted!"
               },
               {
-                "label": "the gamer cooked it",
-                "value": "the gamer cooked it"
+                "id": "look",
+                "text": "Read the small print",
+                "icon": "magnifying-glass-tilted-left",
+                "adds": [
+                  {
+                    "as": "small",
+                    "t": "Paid partnership with Fizzo"
+                  }
+                ],
+                "says": "Paid partnership. Fizzo paid Kaz to say it!",
+                "pictures": [
+                  "money-bag",
+                  "astonished-face"
+                ]
+              },
+              {
+                "id": "think",
+                "text": "Ask: would Kaz say it for free?",
+                "icon": "thinking-face",
+                "if": [
+                  "look"
+                ],
+                "says": "Maybe not. Now I can make up my own mind."
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "did": [
+                  "look",
+                  "think"
+                ]
               }
             ]
           },
-          "answer": "a company paid for it",
+          "answer": {
+            "did": [
+              "look",
+              "think"
+            ]
+          },
           "react": {
-            "correct": "Yes! So think about it twice.",
-            "other": "A company paid the gamer to talk about it."
+            "correct": "Adverts aren't bad. But it helps to know that you're watching one.",
+            "other": "Look for the little words first."
+          }
+        }
+      },
+      {
+        "say": "Adverts can hide anywhere. Ring all the hidden ones!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "pretend-screen",
+            "app": "web",
+            "address": "www.game-news.example",
+            "rows": [
+              {
+                "id": "a",
+                "icon": "video-game",
+                "t": "New level out on Friday"
+              },
+              {
+                "id": "b",
+                "icon": "popcorn",
+                "t": "Sponsored: ten reasons to love Crunchos"
+              },
+              {
+                "id": "c",
+                "icon": "trophy",
+                "t": "Readers' best scores"
+              },
+              {
+                "id": "d",
+                "icon": "running-shoe",
+                "t": "Paid partnership: Mia's magic shoes"
+              }
+            ],
+            "mark": "ring",
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "marks": [
+                  "b",
+                  "d"
+                ]
+              }
+            ]
+          },
+          "answer": {
+            "did": [],
+            "marks": [
+              "b",
+              "d"
+            ]
+          },
+          "react": {
+            "correct": "Ad, Sponsored, Paid partnership: three names for the same thing.",
+            "other": "Look for Ad, Sponsored or Paid partnership."
           }
         }
       }
@@ -454,6 +500,308 @@
           4,
           4,
           5
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "screen",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Ring the advert.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "web",
+              "address": "www.search.example/dogs",
+              "rows": [
+                {
+                  "id": "a",
+                  "icon": "dog",
+                  "as": "result",
+                  "sub": "Pet Charity",
+                  "t": "How to train a puppy"
+                },
+                {
+                  "id": "b",
+                  "icon": "bone",
+                  "as": "ad",
+                  "sub": "Buy now",
+                  "t": "Super dog food"
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "b"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "b"
+              ]
+            },
+            "answerText": "Super dog food",
+            "explain": "It says Ad."
+          },
+          {
+            "band": 1,
+            "prompt": "Ring the word that tells you it's an advert.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "web",
+              "address": "www.news.example",
+              "rows": [
+                {
+                  "id": "a",
+                  "icon": "calendar",
+                  "t": "Today"
+                },
+                {
+                  "id": "b",
+                  "icon": "money-bag",
+                  "t": "Sponsored"
+                },
+                {
+                  "id": "c",
+                  "icon": "soccer-ball",
+                  "t": "Sport"
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "b"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "b"
+              ]
+            },
+            "answerText": "Sponsored",
+            "explain": "Sponsored means that somebody paid."
+          },
+          {
+            "band": 2,
+            "prompt": "You want facts about kites, not a shop. Ring the best result.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "web",
+              "address": "www.search.example/kites",
+              "rows": [
+                {
+                  "id": "a",
+                  "icon": "kite",
+                  "as": "ad",
+                  "sub": "Kite Shop",
+                  "t": "Kites from £5"
+                },
+                {
+                  "id": "b",
+                  "icon": "shopping-cart",
+                  "as": "ad",
+                  "sub": "Big Toy Store",
+                  "t": "Best kites!"
+                },
+                {
+                  "id": "c",
+                  "icon": "classical-building",
+                  "as": "result",
+                  "sub": "Science Museum",
+                  "t": "How kites fly"
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "c"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "c"
+              ]
+            },
+            "answerText": "How kites fly",
+            "explain": "The first two are adverts."
+          },
+          {
+            "band": 2,
+            "prompt": "Find out if this is an advert.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "web",
+              "address": "www.videos.example/lola",
+              "rows": [
+                {
+                  "icon": "crayon",
+                  "as": "heading",
+                  "t": "My favourite pens!"
+                },
+                {
+                  "as": "small",
+                  "t": "Lola Draws"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "l",
+                  "text": "Count the likes",
+                  "icon": "red-heart",
+                  "says": "Likes don't tell you that."
+                },
+                {
+                  "id": "s",
+                  "text": "Read the small print",
+                  "icon": "magnifying-glass-tilted-left",
+                  "adds": [
+                    {
+                      "as": "small",
+                      "t": "Paid partnership with Pen World"
+                    }
+                  ],
+                  "says": "It says: paid partnership."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "s"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "s"
+              ]
+            },
+            "answerText": "read the small print",
+            "explain": "Paid partnership means that it's an advert."
+          },
+          {
+            "band": 3,
+            "prompt": "Ring the 2 that somebody paid for.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "web",
+              "address": "www.food-fun.example",
+              "rows": [
+                {
+                  "id": "a",
+                  "icon": "pancakes",
+                  "t": "Our readers' pancake recipes"
+                },
+                {
+                  "id": "b",
+                  "icon": "chocolate-bar",
+                  "t": "Why Choco Pops make mornings better. Sponsored."
+                },
+                {
+                  "id": "c",
+                  "icon": "cooking",
+                  "t": "Chef Tim tries a pan. Ad."
+                },
+                {
+                  "id": "d",
+                  "icon": "bread",
+                  "t": "How bread rises"
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "b",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "b",
+                "c"
+              ]
+            },
+            "answerText": "Why Choco Pops make mornings better. Sponsored.; Chef Tim tries a pan. Ad.",
+            "explain": "The label can come at the end too."
+          },
+          {
+            "band": 3,
+            "prompt": "Ring what an advert is trying to do.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "What is it for?",
+              "rows": [
+                {
+                  "id": "a",
+                  "icon": "shopping-cart",
+                  "t": "To make you want something"
+                },
+                {
+                  "id": "b",
+                  "icon": "balance-scale",
+                  "t": "To tell you both sides"
+                },
+                {
+                  "id": "c",
+                  "icon": "pencil",
+                  "t": "To help with your homework"
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "a"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "a"
+              ]
+            },
+            "answerText": "To make you want something",
+            "explain": "An advert wants to sell you something."
+          }
         ]
       }
     }

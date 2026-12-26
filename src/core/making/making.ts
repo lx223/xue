@@ -1,4 +1,4 @@
-// The tools children make things with: a keyboard, a camera, a film, a recording, a drawing, a website, a piece of writing, a pegboard, a lucky dip, a shape to move, a balance scale, a sentence train. Each has its own small engine beside this
+// The tools children make things with: a keyboard, a camera, a film, a recording, a drawing, a website, a piece of writing, a pegboard, a lucky dip, a shape to move, a balance scale, a sentence train, a pretend screen. Each has its own small engine beside this
 // file. All of them are marked the same way: by the first goal that the finished work doesn't meet.
 import { check, s, type Schema } from "../schema";
 import { BALANCE_GOAL, BALANCE_PROPS, BALANCE_WORK, type BalanceGoal, balanceIs, balanceProblems, type BalanceProps, type BalanceWork } from "./balance";
@@ -8,6 +8,7 @@ import { FILM_GOAL, FILM_WORK, type FilmGoal, filmIs, type FilmWork } from "./fi
 import { MOVE_GOAL, MOVE_PROPS, MOVE_WORK, type MoveGoal, moveIs, moveProblems, type MoveProps, type MoveWork } from "./moving";
 import { PEG_GOAL, PEG_PROPS, PEG_WORK, type PegGoal, pegIs, pegProblems, type PegProps, type PegWork } from "./pegboard";
 import { PHOTO_GOAL, PHOTO_TOOLS, PHOTO_WORK, type PhotoGoal, photoIs, type PhotoTool, type PhotoWork, SCENE, type Scene } from "./photo";
+import { PRETEND_GOAL, PRETEND_PROPS, PRETEND_WORK, type PretendGoal, pretendIs, pretendProblems, type PretendProps, type PretendWork } from "./pretend";
 import { lettersOf, PEN, type Pen, SENTENCE_GOAL, SENTENCE_WORK, type SentenceGoal, sentenceIs, type SentenceWork, wordsOf } from "./punctuation";
 import { SOUND_GOAL, SOUND_WORK, type SoundGoal, soundIs, type SoundWork } from "./sound";
 import { SWAP_GOAL, SWAP_PROPS, SWAP_WORK, type SwapGoal, swapIs, swapProblems, type SwapProps, type SwapWork } from "./swapping";
@@ -39,6 +40,8 @@ export type MakerSpec =
   | ({ type: "word-swap"; start: SwapWork; goals: SwapGoal[] } & SwapProps)
   /** Couple parts of a sentence together like trucks, and move them about. */
   | ({ type: "sentence-train"; start: TrainWork; goals: TrainGoal[] } & TrainProps)
+  /** Try out what to do in a chat, a game or on a web page, and see what happens. Nothing on it is real. */
+  | ({ type: "pretend-screen"; start: PretendWork; goals: PretendGoal[] } & PretendProps)
   /** Pull the corners of a shape, an angle or two lines from peg to peg. `says`: what the board says about it as it changes. */
   | ({ type: "pegboard"; start: PegWork; goals: PegGoal[] } & PegProps)
   /** Fill a bag with coloured balls, or paint a spinner, and try it out. What comes up is left to chance. */
@@ -49,7 +52,7 @@ export type MakerSpec =
   | ({ type: "balance-scale"; start: BalanceWork; goals: BalanceGoal[] } & BalanceProps)
   /** Visit a website, and add links (their words come from `words`) and pictures. */
   | { type: "website"; start: SiteWork; goals: SiteGoal[]; address: string; words?: string[]; pictures?: WebPicture[] };
-export type Made = TypeWork | PhotoWork | FilmWork | SoundWork | DrawWork | SiteWork | SentenceWork | SwapWork | PegWork | ChanceWork | MoveWork | BalanceWork | TrainWork;
+export type Made = TypeWork | PhotoWork | FilmWork | SoundWork | DrawWork | SiteWork | SentenceWork | SwapWork | PegWork | ChanceWork | MoveWork | BalanceWork | TrainWork | PretendWork;
 export type MakerType = MakerSpec["type"];
 
 interface Maker {
@@ -68,6 +71,7 @@ export const MAKERS: Record<MakerType, Maker> = {
   punctuate: { work: SENTENCE_WORK, goal: SENTENCE_GOAL, props: { pens: s.arr(s.str(PEN), 1, 8), means: s.opt(s.arr(s.obj({ text: s.arr(s.text(), 1), pictures: s.arr(s.str(ICON_NAMES), 1, 5), says: s.text() }), 1, 4)) }, meets: sentenceIs },
   "word-swap": { work: SWAP_WORK, goal: SWAP_GOAL, props: SWAP_PROPS, meets: swapIs },
   "sentence-train": { work: TRAIN_WORK, goal: TRAIN_GOAL, props: TRAIN_PROPS, meets: trainIs },
+  "pretend-screen": { work: PRETEND_WORK, goal: PRETEND_GOAL, props: PRETEND_PROPS, meets: pretendIs },
   pegboard: { work: PEG_WORK, goal: PEG_GOAL, props: PEG_PROPS, meets: pegIs },
   "lucky-dip": { work: CHANCE_WORK, goal: CHANCE_GOAL, props: CHANCE_PROPS, meets: chanceIs },
   "shape-moves": { work: MOVE_WORK, goal: MOVE_GOAL, props: MOVE_PROPS, meets: moveIs },
@@ -102,6 +106,7 @@ export function madeProblems(spec: MakerSpec, answer: unknown): string[] {
   if (spec.type === "shape-moves") out.push(...moveProblems(spec, answer as MoveWork));
   if (spec.type === "balance-scale") out.push(...balanceProblems(spec, answer as BalanceWork));
   if (spec.type === "sentence-train") out.push(...trainProblems(spec, answer as TrainWork));
+  if (spec.type === "pretend-screen") out.push(...pretendProblems(spec, answer as PretendWork));
   if (spec.type === "word-swap") out.push(...swapProblems(spec, answer as SwapWork));
   if (spec.type === "punctuate") {
     const [from, to] = [spec.start.text, (answer as SentenceWork).text];

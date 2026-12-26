@@ -15,125 +15,212 @@
     "title": "Keep your password secret",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "icon",
-                "icon": "locked"
-              },
-              {
-                "kind": "icon",
-                "icon": "key"
-              }
-            ]
-          }
-        },
-        "seconds": 6,
-        "say": "A password is like a key. It keeps your things locked."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "icon",
-                "icon": "unlocked"
-              },
-              {
-                "kind": "icon",
-                "icon": "door"
-              }
-            ]
-          }
-        },
-        "seconds": 5,
-        "say": "If someone has your key, they can open your door."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "keep it secret"
-        },
-        "seconds": 6,
-        "say": "Keep it secret. Only a trusted grown-up at home can know it."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "unlocked"
-          }
-        },
-        "seconds": 9,
-        "say": "Alfie is my best friend. I told him my password. He changed my picture! Who should know my password?",
+        "say": "Alfie is my best friend. I told him my password, and look what happened! Try it, then go back.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "pretend-screen",
+            "app": "chat",
+            "title": "Alfie",
+            "rows": [
               {
-                "label": "my best friend",
-                "value": "my best friend"
-              },
-              {
-                "label": "a grown-up at home I trust",
-                "value": "a grown-up at home I trust"
+                "as": "them",
+                "from": "Alfie",
+                "t": "What is your password?"
               }
             ],
-            "readOptions": true
+            "acts": [
+              {
+                "id": "give",
+                "text": "It is zoom12",
+                "icon": "key",
+                "unless": [
+                  "no"
+                ],
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "It is zoom12"
+                  },
+                  {
+                    "icon": "potato",
+                    "as": "image",
+                    "t": "New picture of me"
+                  }
+                ],
+                "says": "Alfie changed my picture to a potato!",
+                "pictures": [
+                  "potato",
+                  "astonished-face"
+                ]
+              },
+              {
+                "id": "no",
+                "text": "Sorry, it is secret",
+                "icon": "locked",
+                "unless": [
+                  "give"
+                ],
+                "adds": [
+                  {
+                    "as": "me",
+                    "t": "Sorry, it is secret."
+                  },
+                  {
+                    "as": "them",
+                    "from": "Alfie",
+                    "t": "OK! Want to play?"
+                  }
+                ],
+                "says": "Alfie says: OK! Let us play."
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "did": [
+                  "no"
+                ]
+              }
+            ]
           },
-          "answer": "a grown-up at home I trust",
-          "diagnose": [
-            {
-              "response": "my best friend",
-              "key": "password_for_friends"
-            }
-          ],
+          "answer": {
+            "did": [
+              "no"
+            ]
+          },
           "react": {
-            "correct": "Yes! Not friends, even good ones.",
-            "other": "Only a grown-up at home you trust.",
-            "password_for_friends": "I thought so too! But it's not for friends."
+            "correct": "Good friends don't mind. A password is a secret.",
+            "other": "I look like a potato! Go back, and keep it secret."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "keyboard"
-          }
-        },
-        "seconds": 6,
-        "say": "Your turn. Someone looks while you type it. What do you do?",
+        "say": "Too late! I've told Alfie already. Mend it.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "pretend-screen",
+            "app": "popup",
+            "title": "My account",
+            "rows": [
               {
-                "label": "ask them to look away",
-                "value": "ask them to look away"
-              },
-              {
-                "label": "type it louder",
-                "value": "type it louder"
-              },
-              {
-                "label": "show them",
-                "value": "show them"
+                "id": "pw",
+                "icon": "key",
+                "t": "Password: zoom12"
               }
             ],
-            "readOptions": true
+            "acts": [
+              {
+                "id": "wait",
+                "text": "Do nothing",
+                "icon": "sleeping-face",
+                "adds": [
+                  {
+                    "icon": "potato",
+                    "as": "image",
+                    "t": "New picture of me"
+                  }
+                ],
+                "says": "Alfie can still get in."
+              },
+              {
+                "id": "tell",
+                "text": "Tell a grown-up at home",
+                "icon": "hugging-face",
+                "says": "They help me change it."
+              },
+              {
+                "id": "new",
+                "text": "Change the password",
+                "icon": "locked",
+                "if": [
+                  "tell"
+                ],
+                "adds": [
+                  {
+                    "icon": "locked",
+                    "t": "Password: a new secret"
+                  }
+                ],
+                "hides": [
+                  "pw"
+                ],
+                "says": "Now the old key does not work!"
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "did": [
+                  "tell",
+                  "new"
+                ]
+              }
+            ]
           },
-          "answer": "ask them to look away",
+          "answer": {
+            "did": [
+              "tell",
+              "new"
+            ]
+          },
           "react": {
-            "correct": "Yes! It's OK to ask.",
-            "other": "Ask them kindly to look away."
+            "correct": "It's like changing the lock on a door.",
+            "other": "Tell a grown-up at home. Then change it together."
+          }
+        }
+      },
+      {
+        "say": "A password is like a key. Ring everyone who may know mine.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "pretend-screen",
+            "app": "plain",
+            "title": "Who may know it?",
+            "rows": [
+              {
+                "id": "a",
+                "icon": "boy",
+                "t": "My best friend"
+              },
+              {
+                "id": "b",
+                "icon": "woman",
+                "t": "A trusted grown-up at home"
+              },
+              {
+                "id": "c",
+                "icon": "video-game",
+                "t": "A player in my game"
+              }
+            ],
+            "mark": "ring",
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "marks": [
+                  "b"
+                ]
+              }
+            ]
+          },
+          "answer": {
+            "did": [],
+            "marks": [
+              "b"
+            ]
+          },
+          "react": {
+            "correct": "Only a trusted grown-up at home.",
+            "other": "Friends are great. But they don't need my key."
           }
         }
       }
@@ -423,6 +510,352 @@
                 }
               ]
             }
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "screen",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Someone asks for your password. Show what to say.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Game chat",
+              "rows": [
+                {
+                  "as": "them",
+                  "from": "StarKid",
+                  "t": "Tell me your password!"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "y",
+                  "text": "It is frog7",
+                  "icon": "key",
+                  "adds": [
+                    {
+                      "as": "me",
+                      "t": "It is frog7"
+                    }
+                  ],
+                  "says": "StarKid gets into your game!"
+                },
+                {
+                  "id": "n",
+                  "text": "No. It is secret.",
+                  "icon": "locked",
+                  "unless": [
+                    "y"
+                  ],
+                  "adds": [
+                    {
+                      "as": "me",
+                      "t": "No. It is secret."
+                    }
+                  ],
+                  "says": "StarKid goes away."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "n"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "n"
+              ]
+            },
+            "answerText": "no. It is secret.",
+            "explain": "Keep it secret."
+          },
+          {
+            "band": 1,
+            "prompt": "Ring what you must keep secret.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "popup",
+              "title": "My account",
+              "rows": [
+                {
+                  "id": "a",
+                  "t": "Best colour: green"
+                },
+                {
+                  "id": "b",
+                  "t": "Password: frog7"
+                },
+                {
+                  "id": "c",
+                  "t": "Best food: pasta"
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "b"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "b"
+              ]
+            },
+            "answerText": "Password: frog7",
+            "explain": "Your password is secret."
+          },
+          {
+            "band": 2,
+            "prompt": "Priya is looking while you type. Show what to do.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "popup",
+              "title": "Log in",
+              "rows": [
+                {
+                  "as": "heading",
+                  "t": "Password"
+                },
+                {
+                  "as": "input",
+                  "t": "..."
+                }
+              ],
+              "acts": [
+                {
+                  "id": "go",
+                  "text": "Type it anyway",
+                  "icon": "keyboard",
+                  "says": "Now Priya knows it."
+                },
+                {
+                  "id": "ask",
+                  "text": "Ask her to look away",
+                  "icon": "speech-balloon",
+                  "unless": [
+                    "go"
+                  ],
+                  "says": "Priya turns round."
+                },
+                {
+                  "id": "type",
+                  "text": "Type it",
+                  "icon": "key",
+                  "if": [
+                    "ask"
+                  ],
+                  "says": "Nobody saw. You are in!"
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "ask",
+                    "type"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "ask",
+                "type"
+              ]
+            },
+            "answerText": "ask her to look away, then type it",
+            "explain": "Ask her to look away, then type it."
+          },
+          {
+            "band": 2,
+            "prompt": "Your friend knows your password. Show how to mend it.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "popup",
+              "title": "My account",
+              "rows": [
+                {
+                  "id": "p",
+                  "t": "Password: frog7"
+                }
+              ],
+              "acts": [
+                {
+                  "id": "no",
+                  "text": "Hope for the best",
+                  "icon": "sleeping-face",
+                  "says": "They can still get in."
+                },
+                {
+                  "id": "tell",
+                  "text": "Tell a grown-up at home",
+                  "icon": "hugging-face",
+                  "says": "They help you."
+                },
+                {
+                  "id": "new",
+                  "text": "Change it",
+                  "icon": "locked",
+                  "if": [
+                    "tell"
+                  ],
+                  "adds": [
+                    {
+                      "icon": "locked",
+                      "t": "Password: a new secret"
+                    }
+                  ],
+                  "hides": [
+                    "p"
+                  ],
+                  "says": "The old one does not work now."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "tell",
+                    "new"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "tell",
+                "new"
+              ]
+            },
+            "answerText": "tell a grown-up at home, then change it",
+            "explain": "Tell a grown-up, and change it."
+          },
+          {
+            "band": 3,
+            "prompt": "This says it is from the game. Show what to do.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "chat",
+              "title": "Game Boss",
+              "rows": [
+                {
+                  "as": "them",
+                  "from": "Game Boss",
+                  "t": "We need your password to give you a prize."
+                }
+              ],
+              "acts": [
+                {
+                  "id": "y",
+                  "text": "Send it",
+                  "icon": "key",
+                  "adds": [
+                    {
+                      "as": "me",
+                      "t": "frog7"
+                    }
+                  ],
+                  "says": "It was a trick! Now they can get in."
+                },
+                {
+                  "id": "tell",
+                  "text": "Tell a grown-up",
+                  "icon": "hugging-face",
+                  "unless": [
+                    "y"
+                  ],
+                  "says": "They say: real games never ask for that."
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "did": [
+                    "tell"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "tell"
+              ]
+            },
+            "answerText": "tell a grown-up",
+            "explain": "A real game never asks for your password."
+          },
+          {
+            "band": 3,
+            "prompt": "Ring the 2 things that keep a password safe.",
+            "widget": {
+              "type": "pretend-screen",
+              "app": "plain",
+              "title": "Password tips",
+              "rows": [
+                {
+                  "id": "a",
+                  "t": "Stick it on the wall"
+                },
+                {
+                  "id": "b",
+                  "t": "Keep it secret from friends"
+                },
+                {
+                  "id": "c",
+                  "t": "Hide the keys when you type"
+                },
+                {
+                  "id": "d",
+                  "t": "Tell your team"
+                }
+              ],
+              "mark": "ring",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "marks": [
+                    "b",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [],
+              "marks": [
+                "b",
+                "c"
+              ]
+            },
+            "answerText": "Keep it secret from friends; Hide the keys when you type",
+            "explain": "Keep it secret, and hide the keys."
           }
         ]
       }

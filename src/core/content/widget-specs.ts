@@ -822,6 +822,7 @@ export const MORE_WIDGET_SPECS: Record<T, SpecDef> = {
   "shape-moves": maker("shape-moves"),
   "balance-scale": maker("balance-scale"),
   "sentence-train": maker("sentence-train"),
+  "pretend-screen": maker("pretend-screen"),
 
   "file-desk": def("file-desk", {
     schema: s.obj({ type: s.lit("file-desk"), show, start: DESK_WORK_SCHEMA, goals: DESK_GOALS_SCHEMA, folders: s.opt(FILE_NAMES), names: s.opt(FILE_NAMES), stamps: s.opt(STAMPS), saving: s.opt(s.bool()) }),
