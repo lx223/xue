@@ -58,8 +58,9 @@ export const LINES: LineBank = {
   quiz_pass: ["You did it! You really know {unitTitle} now."],
   quiz_fail_retry: ["That was tricky. Let me show you another way."],
   quiz_fail_again: ["We'll come back to this one another day. Learning takes time!"],
-  correct: ["Yes! {answer}!", "That's it — {answer}!", "Spot on! {answer}."],
-  correct_after_hint: ["You got it — {answer}! Well worked out."],
+  // A few words: they fill the screen, and the child has just given the answer, so Pip doesn't repeat it.
+  correct: ["Yes!", "Spot on!", "That's it!", "You got it!", "Brilliant!"],
+  correct_after_hint: ["You worked it out!", "You did it!"],
   near_miss: ["So close! Check it one more time."],
   try_again: ["Not quite. Have another go!"],
   show_answer: ["Let's look together. {explain}"],

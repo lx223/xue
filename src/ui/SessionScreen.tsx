@@ -19,6 +19,8 @@ import { Buddy } from "./Buddy";
 import { EpisodePlayer } from "./EpisodePlayer";
 import { BuddySays } from "./SpeechBubble";
 import { StepDots } from "./StepDots";
+import { Cheer } from "./cheer/Cheer";
+import { Confetti } from "./cheer/Confetti";
 import { UI_CHECKS } from "./checks";
 import { FinaleScreen, JourneyScreen, Pieces } from "./journey/JourneyPath";
 import { type Profile, subjectsFor } from "./services";
@@ -60,6 +62,7 @@ export function SessionScreen({ profile, activity, onExit }: SessionProps) {
   const gen = useRef<Generator<Step, SessionEnd, StepResponse> | null>(null);
   const [step, setStep] = useState<Step | null>(null);
   const [n, setN] = useState(0); // forces remount of step UI
+  const [stopping, setStopping] = useState(false); // "Stop for today?" is open
   const shownAt = useRef(Date.now());
 
   // Pip's words between questions count towards the subject before them.
@@ -96,7 +99,7 @@ export function SessionScreen({ profile, activity, onExit }: SessionProps) {
 
   return (
     <div className={`session ${step.kind === "item" ? letterClass(step.item.unit) : step.kind === "episode" ? letterClass(step.unit.id) : ""}`}>
-      <AlertDialog>
+      <AlertDialog onOpenChange={setStopping}>
         <AlertDialogTrigger className="btn-exit" aria-label="stop">
           ✕
         </AlertDialogTrigger>
@@ -159,8 +162,9 @@ export function SessionScreen({ profile, activity, onExit }: SessionProps) {
         </div>
       )}
 
-      {step.kind === "feedback" && (
-        <div className={`screen-center feedback ${step.correct ? "good" : "oops"}`} key={n}>
+      {step.kind === "feedback" && step.correct && <Cheer key={n} line={step.line} hold={stopping} onDone={cont} />}
+      {step.kind === "feedback" && !step.correct && (
+        <div className="screen-center feedback oops" key={n}>
           <BuddySays line={step.line} mood={step.mood} size={200} />
           <Button className="btn btn-go btn-big" onClick={cont}>
             Next ▶
@@ -184,6 +188,7 @@ export function SessionScreen({ profile, activity, onExit }: SessionProps) {
 
       {step.kind === "celebrate" && (
         <div className="screen-center celebrate" key={n}>
+          <Confetti />
           <div className="stars" aria-hidden>
             {"⭐".repeat(step.stars)}
           </div>

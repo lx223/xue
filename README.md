@@ -78,6 +78,7 @@ src/pip3d             Pip in 3D: body.ts (the character and moods), decorations.
 src/analytics         what may be shared with us, and the switch for it (see "Analytics")
 src/core/time         learning time by day and subject, and the daily limit; counted in the browser by src/ui/time
 src/offline           keeps Pip on the device and offers new versions (see "Installing, offline and updates")
+src/ui/cheer          the well done after a right answer: confetti, a fanfare, and on to the next question
 src/ui                screens: home, choose (topics and lessons), dress (dressing Pip up), session, episode player, grown-ups, setup
 ```
 
@@ -130,6 +131,15 @@ A lesson teaches one small idea. A **journey** joins 3 to 9 of them into a story
 | `finale` | `title`, `intro`, `steps` (`{ say, piece, unit, item? }`) and `win`, which answers the big question |
 
 Lines may use `{name}`. Don't write "last time" or "yesterday" in a `link`: the gap may be a minute or a month. `item` is `{ generator, params }`, as in a pack, asked at band 3. `tests/journeys.test.ts` checks every journey, and that the years listed in it have no lesson left out. A journey with a problem is left out of the app, and its lessons are taught without it.
+
+## A right answer
+
+Pip celebrates over the whole screen (`src/ui/cheer/Cheer.tsx`) in lessons, checks and times tables, then moves on by itself after about 2 seconds. **Next** skips the rest.
+
+- The lines are `correct` and `correct_after_hint` in `src/core/buddy/lines.ts`. Keep them to a few words, and don't repeat the answer: the child has just given it.
+- It waits while "Stop for today?" is open.
+- Muting silences the fanfare. With reduced motion on the device, nothing flies or bounces.
+- A wrong answer still explains, and waits for Next.
 
 ## Remembering what was learnt
 

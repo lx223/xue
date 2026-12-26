@@ -126,6 +126,7 @@ export async function playRound(page: Page, slipOn?: string) {
   let slipped = false;
   for (;;) {
     await expect(sum.or(next)).toBeVisible();
+    await skipCheer(page);
     if (await done.isVisible()) return;
     if (!(await sum.isVisible())) {
       await next.click();
@@ -278,8 +279,8 @@ export function wrongAnswer(a: Answer, widget: WidgetSpec): Answer {
   throw new Error(`e2e/pip.ts can't make a wrong answer from ${JSON.stringify(a)} yet`);
 }
 
-/** What the session is showing now; undefined once it has ended. */
-const currentStep = (page: Page) => page.evaluate(() => (window as PipWindow).__step ?? undefined);
+/** Tap Next on the well done, unless it has already moved on by itself. In one go, so that it can't leave in between. */
+const skipCheer = (page: Page) => page.evaluate(() => document.querySelector<HTMLElement>(".cheer .btn-go")?.click());
 
 /** Do something, then wait for the session to move on to its next step (or end). */
 async function andMoveOn(page: Page, act: () => Promise<void>) {
@@ -325,8 +326,16 @@ export interface Child {
 /** Play the session from the current step until `until` matches (that step is left on screen) or the session ends. */
 export async function play(page: Page, child: Child = {}, until?: (s: Step) => boolean): Promise<Step | undefined> {
   for (;;) {
-    const step = await currentStep(page);
+    const shown = await page.evaluateHandle(() => (window as PipWindow).__step);
+    const step = await shown.jsonValue();
     if (!step) return undefined;
+    if (step.kind === "feedback" && step.correct) {
+      await child.sees?.(step);
+      if (until?.(step)) return step;
+      await skipCheer(page);
+      await page.waitForFunction((s) => (window as PipWindow).__step !== s, shown);
+      continue;
+    }
     if (step.kind !== "episode") await expect(page.locator(".session .bubble")).toContainText(step.kind === "item" ? step.item.say : step.line);
     await child.sees?.(step);
     if (until?.(step)) return step;
