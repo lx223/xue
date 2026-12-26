@@ -889,6 +889,33 @@ The answer says what was done: `{"tried": […], "stuck": […]}` on a table, `{
 
 Only steel things are magnetic here. Steel never repels: that is how a child tells a magnet from plain steel.
 
+### The light lab (`light-lab`)
+Light to play with, in one of three places. Give exactly one of `box`, `shadow` or `beam`.
+
+- **A dark box:** `"box": [1 to 6 things]`, looked at through a peephole. The lid can be open, open a crack, or shut. In the dark only things that make their own light can be seen (`torch`, `phone screen`). `"torch": true` adds a torch that shines in through the side.
+- **A shadow theatre:** `"shadow": [1 to 4 things]`. A thing 8 cm tall is held 10, 20, 30 or 40 cm from a torch, in front of a sheet 60 cm away, so its shadow is 48, 24, 16 or 12 cm tall. Card, brick and teddy make a dark shadow, tissue paper a faint one, and clear plastic and glass hardly any. `"measure": true` adds a ruler and a table to fill in; `"rays": true` draws the edges of the light.
+- **A beam:** `"beam"` is a board at night, in rows of squares.
+
+| Square | What it is |
+|---|---|
+| `>` `<` `^` `v` | the torch, one to a board. `"turn": true` lets the child turn it. |
+| `/` `\` | a mirror: a tap turns it to the other one. In JSON, `\` is written `\\`. |
+| `E` `G` | Pip's eye, a gem: where the light must get to |
+| `B` `R` | a book, a rock: rough, so they scatter light every way, once |
+| `#` | a black block, which stops light |
+| `\|` | a card as tall as the board. Fill the whole column. `"holes": [1, 0]` gives the row of the hole in each card, from the left; a tap moves it down. |
+
+The answer says how things are and what was done: `{"thing", "lid", "torch", "dark": […]}` for the box, `{"thing", "cm", "shadows": […], "sizes": […]}` for shadows, and `{"beam": [rows], "holes": […]}` for a beam. `start` has the same shape; without it the first thing is in the open box, nothing is in front of the torch, and the board is as given.
+
+| Goal | Met when |
+|---|---|
+| `{"thing"}`, `{"lid"}`, `{"torch"}`, `{"cm"}` | that is how things are now |
+| `{"dark": […]}` | each of these has been looked for with the lid shut and the torch off |
+| `{"shadows": […]}`, `{"sizes": [10, 20]}` | each shadow has been seen; the shadow has been measured at each distance |
+| `{"hits": true}` | the light gets to every eye and gem on the board |
+
+No candles in the box: children might copy it.
+
 ### Science rules
 - **True now and true later.** Don't teach a simplification that must be unlearned: not "heavy things sink", "plants eat soil", "the Sun moves round us", "all metals are magnetic", "electricity gets used up". Say "most", "many" or "usually" when there are exceptions, and never key an exception as wrong.
 - **Classify by the feature, not the place**: a whale is a mammal because it breathes air and feeds its young milk.

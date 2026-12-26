@@ -14,6 +14,8 @@ import { flip, isCircuit, slotFor, unmetGoal as unmetCircuitGoal } from "../circ
 import { CIRCUIT_GOALS_SCHEMA, CIRCUIT_SCHEMA, TRAY_SCHEMA } from "../circuit/schema";
 import { isDoc, readDoc, unmetGoal } from "../doc/doc";
 import { DOC_SCHEMA, DOC_TOOLS, GOALS_SCHEMA, type DocTool } from "../doc/schema";
+import { boardProblems, isLightWork, sameBoard, startOf, unmetGoal as unmetLightGoal } from "../light/light";
+import { LAB_SCHEMA, LIGHT_GOALS_SCHEMA, LIGHT_WORK_SCHEMA } from "../light/schema";
 import { isMagnetWork, pushTogether, turned, unmetGoal as unmetMagnetGoal } from "../magnets/magnets";
 import { MAGNET_GOALS_SCHEMA, MAGNET_WORK_SCHEMA, OTHER_SCHEMA, TABLE_SCHEMA } from "../magnets/schema";
 import { isMagnetic } from "../things";
@@ -715,6 +717,29 @@ export const MORE_WIDGET_SPECS: Record<T, SpecDef> = {
       // either bar can be turned, so any pole can face any other; but plain steel never repels
       const canSee = other ? (["NS", "SN"] as const).flatMap((mine) => (other === "steel" ? [other] : [other, turned(other)]).flatMap((o) => pushTogether({ mine, other: o }).seen!)) : [];
       for (const x of a.seen ?? []) if (!canSee.includes(x)) out.push(`"${x}" can't happen with this bar`);
+      return out;
+    },
+  }),
+
+  "light-lab": def("light-lab", {
+    schema: s.obj({ type: s.lit("light-lab"), show, goals: LIGHT_GOALS_SCHEMA, ...LAB_SCHEMA }),
+    check: (spec) => ({ kind: "light", goals: spec.goals }),
+    answerProblems: (spec, a) => {
+      const bad = check(LIGHT_WORK_SCHEMA, a, "answer");
+      if (bad.length || !isLightWork(a)) return bad;
+      if ([spec.box, spec.shadow, spec.beam].filter(Boolean).length !== 1) return [`give one of box, shadow or beam`];
+      const start = startOf(spec);
+      const missing = unmetLightGoal(a, spec.goals);
+      const out = missing ? [`the answer doesn't meet the goal ${JSON.stringify(missing)}`] : [];
+      if (!unmetLightGoal(start, spec.goals)) out.push(`the start already meets every goal`);
+      const things = spec.box ?? spec.shadow ?? [];
+      for (const t of [a.thing, start.thing, ...(a.dark ?? []), ...(a.shadows ?? [])]) if (t && !things.includes(t)) out.push(`"${t}" isn't one of the things to try`);
+      if (spec.box && !spec.torch && (a.torch || start.torch)) out.push(`the box has no torch: set torch`);
+      if (spec.beam) {
+        out.push(...boardProblems(spec.beam, spec.holes));
+        if (!a.beam || !sameBoard(spec.beam, a.beam, spec.turn)) out.push(`the answer's board must be the spec's, with only mirrors${spec.turn ? " and the torch" : ""} turned`);
+        if ((a.holes ?? []).length !== (spec.holes ?? []).length) out.push(`the answer must give a hole for each card`);
+      }
       return out;
     },
   }),

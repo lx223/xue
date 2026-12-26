@@ -633,6 +633,20 @@ export const GALLERY: GalleryDemo[] = [
     },
   },
   {
+    type: "light-lab",
+    title: "Play with light",
+    unit: "SC.Y3.LGT.2.k1",
+    params: {
+      vars: { i: { int: [0, 1] } },
+      rep: "picture",
+      prompt: "Turn the mirrors so that the light reaches the gem.",
+      widget: { type: "light-lab", beam: "{at([['>.\\\\.', '....', '#./G'], ['>./.', '.#..', '..\\\\G']], i)}", goals: [{ hits: true }] },
+      answer: "{beam: at([['>.\\\\.', '....', '#.\\\\G'], ['>.\\\\.', '.#..', '..\\\\G']], i)}",
+      answerText: "both mirrors turned to face the light",
+      explain: "Follow the beam. Which mirror sends it the wrong way?",
+    },
+  },
+  {
     type: "magnet-lab",
     title: "Try a magnet",
     unit: "SC.Y3.FRC.4.k1",

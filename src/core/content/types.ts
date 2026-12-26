@@ -6,6 +6,7 @@ import type { ColourName, PictureName } from "./picture-names";
 import type { CodeBlock, ProgramCheck, World } from "../code/program";
 import type { Circuit, CircuitGoal, TrayPiece } from "../circuit/circuit";
 import type { DocGoal, DocRow } from "../doc/doc";
+import type { LightGoal, LightLab, LightWork } from "../light/light";
 import type { MagnetGoal, MagnetWork, Other } from "../magnets/magnets";
 import type { Thing } from "../things";
 import type { DocTool } from "../doc/schema";
@@ -476,6 +477,8 @@ export type MoreWidgetSpec =
       /** What the child has done already. */
       start?: MagnetWork;
     }
+  /** Try out light, in one of three labs: a dark `box`, a `shadow` on a sheet, or a `beam` round mirrors. Right when it meets every goal. */
+  | ({ type: "light-lab"; show?: Visual; goals: LightGoal[] } & LightLab)
   | ({
       type: "touch-count";
       show?: Visual;
@@ -550,7 +553,7 @@ export interface Dims {
 }
 
 /** What a child submits (and what a perfect child would submit, for `Item.answer`). */
-export type Answer = number | string | TensOnes | Point | Time | Fraction | Dims | (string | number)[] | [string, string][] | Point[] | MixedNumber | StdForm | Surd | CodeBlock[] | DocRow[] | Circuit | MagnetWork;
+export type Answer = number | string | TensOnes | Point | Time | Fraction | Dims | (string | number)[] | [string, string][] | Point[] | MixedNumber | StdForm | Surd | CodeBlock[] | DocRow[] | Circuit | MagnetWork | LightWork;
 
 /** How to compare a response with the expected answer. Inferred from the answer's shape when absent. */
 export type AnswerCheck =
@@ -598,6 +601,7 @@ export type AnswerCheck =
   /** A circuit: right when it meets every goal (core/circuit/circuit.ts). `start` is the circuit before the child's work. */
   | { kind: "circuit"; goals: CircuitGoal[]; start: Circuit }
   | { kind: "magnets"; goals: MagnetGoal[] }
+  | { kind: "light"; goals: LightGoal[] }
   /** Any response that makes `when` true is right ("give an example of…", counterexamples). `when` sees `response` and `answer`. */
   | { kind: "rule"; when: string }
   /** Several solutions: "x = 3 or x = −2", "x = ±√5", "none". Expected: a list of numbers or the same text. */
