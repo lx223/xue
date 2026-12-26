@@ -912,7 +912,6 @@ The answer is one right page, in the same form as `start`. Any page that meets e
 
 In a together step, a goal's `key` names the `react` line to use while it is the first goal missing. In templates, `docWith(page, 'words', {bold: true})` gives a page with a look added, and `docHas(response, {words: 'Cake sale'})` tests one goal in a misconception rule. What a child types stays on the device.
 
-<<<<<<< HEAD
 ### Moving the Moon
 `moon-orbit` is a 3D Sun, Earth and Moon, with Pip standing in the UK. The child drags the Moon round the Earth, and Pip's window shows the phase from there. The answer is the phase: `new moon`, `waxing crescent`, `first quarter`, `waxing gibbous`, `full moon`, `waning gibbous`, `last quarter` or `waning crescent`.
 
@@ -925,8 +924,6 @@ In a together step, a goal's `key` names the `react` line to use while it is the
 
 In a together step Pip reacts when the child lets go of the Moon, or on Check when the window is covered. The picture isn't to scale, and the widget says so.
 
-=======
->>>>>>> origin/main
 ### Pictures and scenes
 - `{"kind": "code", "code"?, "world"?, "ran"?, "inputs"?, "highlight"?}` draws a program, a grid or both; `ran: true` shows the robot where it stops.
 - `{"kind": "screen", "app": "web" | "chat" | "popup" | "plain", "title"?, "address"?, "rows": [{"t", "as"?, "from"?, "sub"?}]}` is a pretend web page, chat or pop-up [`screen-search`]. Always invented: no real sites, brands, usernames or addresses. Web addresses end in `.example`.

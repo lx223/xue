@@ -6,10 +6,7 @@ import type { ColourName, PictureName } from "./picture-names";
 import type { CodeBlock, ProgramCheck, World } from "../code/program";
 import type { DocGoal, DocRow } from "../doc/doc";
 import type { DocTool } from "../doc/schema";
-<<<<<<< HEAD
 import type { Phase } from "../space/phases";
-=======
->>>>>>> origin/main
 import type { Env } from "../items/expr";
 import type { MasteryRule, Rep, UnitId } from "../curriculum/types";
 import type { WrittenMethod } from "../items/written";
@@ -424,7 +421,6 @@ export type MoreWidgetSpec =
       /** Blocks already in place (to finish or to debug). */
       start?: CodeBlock[];
     } & ProgramCheck)
-<<<<<<< HEAD
   /** Move the Moon round the Earth until Pip sees a phase. */
   | {
       type: "moon-orbit";
@@ -438,8 +434,6 @@ export type MoreWidgetSpec =
       /** Show the Earth's shadow. */
       shadow?: boolean;
     }
-=======
->>>>>>> origin/main
   /** Write and style a page. Right when the page has everything in `goals`; with none, any page the child is happy with. */
   | {
       type: "text-editor";
