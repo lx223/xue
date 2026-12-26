@@ -1,5 +1,6 @@
 // Draws Pip into any number of canvases with one WebGL context: phones allow only a few, and each Pip on screen
 // would otherwise need its own. Each picture is drawn off screen, then copied to the canvas that wants it.
+// Other 3D pictures, such as the Moon in src/space3d, are drawn with the same one: see paint().
 import { Box3, DirectionalLight, HemisphereLight, PCFShadowMap, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from "three";
 import { type BodyId, type ColourId, type DecorationId, findDecoration, type Look, type Outfit, PLAIN, wearing } from "../core/pip/decorations";
 import type { Mood } from "../core/stages/types";
@@ -238,20 +239,31 @@ export class Stage {
   }
 
   private draw(scene: Scene, cam: PerspectiveCamera, to: HTMLCanvasElement, size: number) {
-    if (!size || this.lost) return; // no size: hidden
-    if (to.width !== size || to.height !== size) to.width = to.height = size;
+    this.paint(to, size, size, (gl) => gl.render(scene, cam));
+  }
+
+  /** No animation, please: draw only when something changes. */
+  get calm() {
+    return this.still;
+  }
+
+  /** Draw any 3D picture into a canvas, `w` × `h` pixels. False if it couldn't be: the canvas is hidden, or 3D is away for a moment. */
+  paint(to: HTMLCanvasElement, w: number, h: number, render: (gl: WebGLRenderer) => void): boolean {
+    if (!w || !h || this.lost) return false;
+    if (to.width !== w || to.height !== h) [to.width, to.height] = [w, h];
     const gl = this.renderer;
     // One drawing area, as big as the biggest canvas so far: resizing it for each picture would be slow.
-    if (Math.min(gl.domElement.width, gl.domElement.height) < size) gl.setSize(size, size, false);
-    const area = gl.domElement.height;
-    gl.setViewport(0, 0, size, size);
-    gl.setScissor(0, 0, size, size);
+    const { width, height } = gl.domElement;
+    if (width < w || height < h) gl.setSize(Math.max(width, w), Math.max(height, h), false);
+    gl.setViewport(0, 0, w, h);
+    gl.setScissor(0, 0, w, h);
     gl.setScissorTest(true);
     gl.clear();
-    gl.render(scene, cam);
+    render(gl);
     const paint = to.getContext("2d")!;
-    paint.clearRect(0, 0, size, size);
-    paint.drawImage(gl.domElement, 0, area - size, size, size, 0, 0, size, size);
+    paint.clearRect(0, 0, w, h);
+    paint.drawImage(gl.domElement, 0, gl.domElement.height - h, w, h, 0, 0, w, h);
+    return true;
   }
 }
 

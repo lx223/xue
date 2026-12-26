@@ -61,8 +61,10 @@ const stage = shared<Stage | null | undefined>(undefined);
 export const useStage = stage.use;
 export const canDressUp = () => !!stage.get();
 
-/** Download the 3D code and get it ready. Everything works without it, with a flat Pip. */
-export async function loadStage() {
+let loading: Promise<void> | undefined;
+/** Download the 3D code and get it ready, once. Everything works without it, with a flat Pip. */
+export const loadStage = () => (loading ??= startStage());
+async function startStage() {
   try {
     const { Stage } = await import("../pip3d/stage");
     stage.set(Stage.create(matchMedia("(prefers-reduced-motion: reduce)").matches, () => stage.set(null)));
