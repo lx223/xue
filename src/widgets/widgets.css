@@ -808,6 +808,57 @@ button.nb-part { cursor: pointer; }
 .fe-index :is(th, td) { padding: 2px 10px; border: 2px solid #cbd5e1; }
 .together[data-done] :is(.fe-words, .nb-note[data-hint]) { display: none; }
 
+/* a video editor: the screen, the film as a strip, and the clips to put in */
+.ve { gap: 9px; }
+.ve-board { display: flex; justify-content: center; gap: 8px; width: min(560px, 100%); margin: 0; padding: 0; list-style: none; counter-reset: shot; }
+.ve-board li { flex: 1 1 0; max-width: 180px; padding: 5px 8px; border: 2px dashed #92400e; border-radius: 4px; background: #fef9c3; color: #1f2937; font-size: 16px; font-weight: 700; line-height: 1.15; text-align: center; counter-increment: shot; }
+.ve-board li::before { content: counter(shot) ". "; }
+.ve-screen { position: relative; width: min(340px, 100%); aspect-ratio: 2; border: 5px solid #1f2937; border-radius: 12px; background: #1f2937; overflow: hidden; }
+.ve-screen[data-playing] { border-color: #b91c1c; }
+.ve-screen p { display: grid; place-items: center; height: 100%; margin: 0; color: #fff; font-size: 17px; font-weight: 700; }
+.ve-shot { display: block; width: 100%; aspect-ratio: 2; overflow: hidden; }
+.ve-title { position: absolute; inset: 8px 0 auto; margin: 0 auto; width: fit-content; padding: 2px 12px; border-radius: 8px; background: rgb(15 23 42 / 0.75); color: #fff; font-size: 20px; }
+.ve-says { position: absolute; inset: auto 0 6px; margin: 0 auto; width: fit-content; max-width: 94%; padding: 2px 10px; border-radius: 8px; background: #fff; color: #1f2937; font-size: 16px; font-weight: 700; line-height: 1.2; }
+.ve-film { display: flex; align-items: center; gap: 4px; width: min(560px, 100%); min-height: 62px; padding: 5px 8px; border-radius: 10px; background: #1f2937; }
+.ve-film button { flex: 1 1 0; min-width: 44px; display: grid; justify-items: center; height: 52px; padding: 2px; border: 3px solid transparent; border-radius: 8px; background: #bae6fd; color: #1f2937; font: inherit; line-height: 1; cursor: pointer; }
+.ve-film button[aria-pressed="true"] { border-color: #facc15; background: #fff; }
+.ve-film img { width: 28px; height: 28px; }
+.ve-film small { font-size: 13px; font-weight: 800; }
+.ve-long { flex: none; margin-left: auto; padding-left: 4px; color: #fff; }
+.ve-bin, .ve-extras { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; width: min(560px, 100%); }
+.ve-bin button { width: 104px; padding: 3px; border: 3px solid #94a3b8; border-radius: 10px; background: #fff; color: #1f2937; font: inherit; font-size: 15px; font-weight: 700; line-height: 1.1; cursor: pointer; }
+.ve-bin .ve-shot { border-radius: 6px; }
+.ve-extras button { display: flex; align-items: center; gap: 6px; min-height: 46px; padding: 3px 12px; border: 3px solid #1d4ed8; border-radius: 12px; background: #fff; color: #1e3a8a; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; }
+.ve-extras button[aria-pressed="true"] { background: #1d4ed8; color: #fff; }
+.ve-extras img { width: 26px; height: 26px; }
+.ve :is(.ve-bin, .ve-extras, .ve-film) button:disabled { cursor: default; }
+.ve-cut { display: grid; justify-items: center; gap: 7px; width: min(560px, 100%); }
+.ve-seconds { display: flex; gap: 3px; width: 100%; justify-content: center; }
+.ve-seconds .ve-shot { flex: 1 1 0; min-width: 0; max-width: 84px; border-radius: 4px; }
+.ve-seconds [data-oops] { outline: 3px solid #b91c1c; outline-offset: -3px; }
+.ve .w-check { gap: 10px; }
+
+/* a photo that tricks people: what was there, and what people see */
+.pt { gap: 9px; }
+.pt figure { display: grid; justify-items: center; gap: 4px; width: min(420px, 100%); margin: 0; }
+.pt figcaption { font-size: 16px; font-weight: 800; }
+.pt-real > div { position: relative; width: min(300px, 100%); padding: 0 26px; }
+.pt-real svg { display: block; width: 100%; border-radius: 6px; }
+.pt-real .ph-cut[data-side="left"] { left: 0; }
+.pt-real .ph-cut[data-side="right"] { right: 0; }
+.pt-photo { position: relative; height: 150px; max-width: 100%; border: 6px solid #fff; border-radius: 6px; box-shadow: 0 2px 8px rgb(15 23 42 / 0.35); box-sizing: content-box; }
+.pt-photo svg { display: block; width: 100%; height: 100%; }
+.pt-thing { position: absolute; translate: -50% -50%; min-width: 44px; min-height: 44px; padding: 0; border: 2px dashed rgb(29 78 216 / 0.6); border-radius: 10px; background: none; cursor: pointer; }
+.pt-label { position: absolute; right: 4px; bottom: 4px; padding: 1px 8px; border-radius: 6px; background: #facc15; color: #1f2937; font-size: 15px; }
+.pt-thinks { position: relative; margin: 6px 0 0; padding: 6px 14px; border: 3px solid #94a3b8; border-radius: 16px; background: #fff; color: #1f2937; font-size: 18px; font-weight: 700; text-align: center; }
+.pt-thinks::before { content: ""; position: absolute; top: -10px; left: calc(50% - 8px); width: 14px; height: 14px; border: solid #94a3b8; border-width: 3px 0 0 3px; background: #fff; rotate: 45deg; }
+.pt .ph-tools { width: min(560px, 100%); }
+.pt .ph-tools button { display: flex; align-items: center; gap: 6px; }
+.pt .ph-tools img { width: 28px; height: 28px; }
+.pt .ph-tools p { flex: 1 0 100%; margin: 0; font-size: 16px; font-weight: 700; text-align: center; }
+:is(.ve, .pt) button:focus-visible { outline: 4px solid var(--gold); outline-offset: 1px; }
+.together[data-done] :is(.ve-bin, .ve-extras, .ve-cut, .pt .ph-tools) { display: none; }
+
 /* mending a sentence */
 .pu { gap: 10px; }
 .pu-means { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 96px; }
