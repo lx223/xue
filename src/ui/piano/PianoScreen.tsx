@@ -137,7 +137,7 @@ function PlayingOn({ instrument, onChange }: { instrument: Instrument; onChange:
     <div className="pn-playing-on">
       <p role="status">
         {status}
-        {heard === "midi" && state === "ready" && <b> {last === undefined ? "Play a note to try it." : `I heard ${keyName(last)}!`}</b>}
+        {heard === "midi" && state === "ready" && <b> {last === undefined ? "Play a note to try it." : `I heard ${keyName(last.midi)}!`}</b>}
       </p>
       {heard === "midi" && (
         <Button className="btn btn-soft" aria-pressed={!!soundHere} onClick={() => choose({ heard: "midi", soundHere: !soundHere })}>

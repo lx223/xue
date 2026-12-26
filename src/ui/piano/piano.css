@@ -62,6 +62,7 @@
 .pn-ready .pn-stave + .pn-stave { opacity: 1; }
 .pn-music[data-lines="2"] .pn-stave { max-height: 40dvh; }
 .pn-music[data-lines="2"][data-keys] .pn-stave { max-height: 27dvh; }
+.pn-music[data-lines="2"][data-hearing] .pn-stave { max-height: calc((100dvh - 372px) / 2); }
 .pn-lesson-step .pn-stave { width: auto; max-width: 100%; height: min(230px, 28dvh); }
 .pn-lines line { stroke: #6b7280; stroke-width: 1; }
 .pn-lines .pn-barline { stroke: var(--ink); stroke-width: 1.2; }
@@ -82,7 +83,23 @@
 .pn-way { min-height: 64px; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 10px 16px; background: #fff; border: 4px solid var(--line); border-radius: var(--radius); box-shadow: 0 5px 0 var(--line); font-size: 16px; font-weight: 600; color: var(--soft); text-align: left; cursor: pointer; }
 .pn-way b { font-size: 20px; font-weight: 900; color: var(--ink); }
 .pn-way[data-next] { border-color: var(--go); box-shadow: 0 5px 0 var(--go); }
+.pn-starts { margin: 0; font-size: 17px; font-weight: 700; text-align: center; }
 .pn-source { margin: 0; font-size: 15px; color: var(--soft); text-align: center; }
+
+/* what Pip hears from the child's own piano */
+.pn-hearing { flex: none; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.pn-heard { margin: 0; min-height: 48px; display: flex; align-items: center; gap: 12px; padding: 6px 18px; background: #fff; border: 3px solid var(--line); border-radius: 999px; font-size: 18px; font-weight: 800; line-height: 1.25; }
+.pn-hearing[data-mark="right"] .pn-heard { border-color: #22c55e; background: #dcfce7; }
+.pn-hearing[data-mark="wrong"] .pn-heard { border-color: #fb923c; background: #ffedd5; }
+.pn-said { display: flex; flex-direction: column; }
+.pn-said small { font-size: 14px; font-weight: 600; color: var(--soft); }
+.pn-meter { --level: 0; flex: none; display: flex; align-items: center; gap: 3px; }
+.pn-meter i { width: 6px; height: 22px; border-radius: 3px; background: linear-gradient(var(--go), var(--go)) center / 100% 100% no-repeat var(--line); background-size: 100% calc(100% * clamp(0, (var(--level) - var(--from)) * 5, 1)); }
+.pn-meter i:nth-of-type(1) { --from: 0; }
+.pn-meter i:nth-of-type(2) { --from: 0.2; }
+.pn-meter i:nth-of-type(3) { --from: 0.4; }
+.pn-meter i:nth-of-type(4) { --from: 0.6; }
+.pn-meter i:nth-of-type(5) { --from: 0.8; }
 
 /* piano keys */
 .pn-keys { position: relative; flex: none; width: 100%; height: clamp(150px, 27dvh, 250px); border-radius: 10px 10px 14px 14px; background: var(--ink); padding: 6px 0 0; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
@@ -95,6 +112,10 @@
 .pn-white[data-glow] { background: #fde68a; color: #1d4ed8; box-shadow: inset 0 -6px 0 var(--gold); }
 .pn-black[data-glow] { background: var(--gold); box-shadow: inset 0 -5px 0 #b45309; }
 .pn-white[data-glow]:active { background: #86efac; }
+.pn-white[data-mark="right"], .pn-black[data-mark="right"] { background: #22c55e; color: #fff; box-shadow: inset 0 -6px 0 #15803d; animation: pn-struck 0.35s ease-out; }
+.pn-white[data-mark="wrong"], .pn-black[data-mark="wrong"] { background: #fb923c; color: #431407; box-shadow: inset 0 -6px 0 #c2410c; animation: pn-struck 0.35s ease-out; }
+.pn-white[data-mark="heard"], .pn-black[data-mark="heard"] { background: #93c5fd; color: #1e3a8a; box-shadow: inset 0 -6px 0 #3b82f6; animation: pn-struck 0.35s ease-out; }
+@keyframes pn-struck { from { transform: translateY(8px); filter: brightness(1.4); } }
 .pn-picture { width: min(100%, 520px); height: 96px; }
 .pn-picture > * { padding-bottom: 6px; font-size: 14px; cursor: default; }
 
@@ -141,7 +162,12 @@
   .pn-keys { height: 32dvh; }
   .pn-keys > * { padding-bottom: 6px; font-size: 18px; }
   .pn-picture { height: 72px; }
+  .pn-hearing { flex-direction: row; justify-content: center; }
+  .pn-heard { flex: 1; max-width: 300px; min-height: 44px; padding: 4px 14px; font-size: 16px; }
+  .pn-hearing .pn-picture { flex: 1; }
+  .pn-lesson-step > .pn-hearing { grid-area: 2 / 2; flex-direction: column; }
+  .pn-lesson-step .pn-hearing > * { flex: none; max-width: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pn-count { animation: none; }
+  .pn-count, .pn-keys [data-mark] { animation: none; }
 }
