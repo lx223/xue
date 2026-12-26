@@ -489,3 +489,46 @@ test("a website gets a way in and a way out of every page", async ({ page }) => 
   await expect(page.getByRole("button", { name: "open the page Nests, which nobody can get to" })).toBeVisible();
   await expectFits(page, "the website");
 });
+
+/** From home to an English lesson's first step. */
+async function openPunctuationLesson(page: Page, year: string, title: string) {
+  await openAs(page, { ...SAM, year }, []);
+  await page.getByRole("button", { name: "Choose what to learn" }).click();
+  await page.getByRole("button", { name: /^English/ }).click();
+  await page.getByRole("button", { name: /^Sentences and punctuation/ }).click({ timeout: 30_000 });
+  await page.getByRole("button", { name: title }).click();
+  await expect(page.locator(".session")).toBeVisible();
+  await play(page, { knows: () => false }, (s) => s.kind === "episode");
+}
+
+test("one comma saves Grandma", async ({ page }) => {
+  await openPunctuationLesson(page, "Y4", "Commas for openers and names");
+  await expect(page.getByText("Grandma is the dinner!")).toBeVisible();
+  await expect(button(page, "comma")).toBeDisabled(); // no word is picked yet
+  await button(page, "Let's").click();
+  await button(page, "comma").click();
+  await expect(page.getByText("What does it mean now?")).toBeVisible();
+  await button(page, "Check ✓").click();
+  await expect(bubble(page)).toContainText("Put the comma just before her name");
+  await button(page, "Undo").click();
+  await button(page, "eat").click();
+  await button(page, "comma").click();
+  await expect(page.getByText("Grandma is coming to dinner")).toBeVisible();
+  await expect(bubble(page)).toContainText("Saved!");
+  await expectFits(page, "the sentence");
+});
+
+test("two words stuck together are pulled apart, between the right letters", async ({ page }) => {
+  await openPunctuationLesson(page, "Y1", "Where one word stops");
+  await button(page, "Mycat").click();
+  await button(page, "put in a gap").click();
+  await button(page, "between c and a, place 3").click();
+  await button(page, "Check ✓").click();
+  await expect(bubble(page)).toContainText("Where does");
+  await button(page, "Undo").click();
+  await button(page, "Mycat").click();
+  await button(page, "put in a gap").click();
+  await expectFits(page, "the letters");
+  await button(page, "between y and c, place 2").click();
+  await expect(bubble(page)).toContainText("Now I can read it");
+});

@@ -18,107 +18,134 @@
     "title": "Speech, perfectly punctuated",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "[“]Wait for me[,”] called Ana."
-          }
-        },
-        "say": "Comma inside, then close the marks."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "Ana called[,] [“]Wait for me[.”]"
-          }
-        },
-        "say": "Speaker first? Comma, open, capital, full stop inside."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "I wrote, “Where's my hat”? asked Jun. The question mark fell out of its house! Where does it go?",
+        "say": "This time, the speaker comes first. Put the comma and the speech marks in.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "punctuate",
+            "start": {
+              "text": "Mum said It's late."
+            },
+            "goals": [
               {
-                "label": "inside the speech marks",
-                "value": "inside the speech marks"
+                "on": [
+                  {
+                    "word": "said",
+                    "mark": ","
+                  }
+                ],
+                "key": "comma"
               },
               {
-                "label": "outside, as I wrote it",
-                "value": "outside, as I wrote it"
+                "on": [
+                  {
+                    "word": "It's",
+                    "mark": "“"
+                  },
+                  {
+                    "word": "late",
+                    "mark": "”"
+                  }
+                ],
+                "key": "marks"
               },
               {
-                "label": "at the end of the line",
-                "value": "at the end of the line"
+                "text": [
+                  "Mum said, “It's late.”"
+                ]
               }
+            ],
+            "pens": [
+              "“",
+              "”",
+              ",",
+              "?",
+              "!",
+              "."
             ]
           },
-          "answer": "inside the speech marks",
-          "diagnose": [
-            {
-              "response": "outside, as I wrote it",
-              "key": "end_mark_missing"
-            },
-            {
-              "response": "at the end of the line",
-              "key": "end_mark_missing"
-            }
-          ],
+          "answer": {
+            "text": "Mum said, “It's late.”"
+          },
           "react": {
-            "correct": "Yes! “Where's my hat?”",
-            "other": "The question is part of what Jun says. So the mark goes inside.",
-            "end_mark_missing": "It needs a mark at the end: {answer}."
+            "correct": "A comma, then open the speech marks. The full stop goes inside.",
+            "other": "Put a comma after said. Then wrap up what Mum says.",
+            "comma": "Before she speaks, we need a comma. Put it after said.",
+            "marks": "Now wrap up her words. Open before It's, and close after late."
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "Which one is right?",
+        "say": "I ended Ravi's shout with a comma. He's yelling! Mend it, and close the speech marks.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "punctuate",
+            "start": {
+              "text": "“Look out, yelled Ravi."
+            },
+            "goals": [
               {
-                "label": "Dad shouted, “Mind the step!”",
-                "value": "Dad shouted, “Mind the step!”"
+                "on": [
+                  {
+                    "word": "out",
+                    "mark": "!"
+                  }
+                ],
+                "key": "shout"
               },
               {
-                "label": "Dad shouted “Mind the step!”",
-                "value": "Dad shouted “Mind the step!”"
-              },
-              {
-                "label": "Dad shouted, “mind the step!”",
-                "value": "Dad shouted, “mind the step!”"
+                "text": [
+                  "“Look out!” yelled Ravi."
+                ]
               }
+            ],
+            "pens": [
+              "“",
+              "”",
+              ",",
+              "?",
+              "!",
+              "."
             ]
           },
-          "answer": "Dad shouted, “Mind the step!”",
-          "diagnose": [
-            {
-              "response": "Dad shouted “Mind the step!”",
-              "key": "end_mark_missing"
-            },
-            {
-              "response": "Dad shouted, “mind the step!”",
-              "key": "capital_missing"
-            }
-          ],
+          "answer": {
+            "text": "“Look out!” yelled Ravi."
+          },
           "react": {
-            "correct": "Yes! Comma, then a capital.",
-            "other": "Put a comma after shouted, and a capital M to start his words.",
-            "end_mark_missing": "It needs a mark at the end: {answer}.",
-            "capital_missing": "It needs a capital: {answer}."
+            "correct": "The exclamation mark does the job of the comma.",
+            "other": "Tap out. Swap the comma for a better mark, then close the speech marks.",
+            "shout": "He's yelling! Which mark is for shouting?"
+          }
+        }
+      },
+      {
+        "say": "Two people are talking, and I left out every speech mark! Wrap up what each one says.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "punctuate",
+            "start": {
+              "text": "Are you lost? asked the owl. Yes, said the mouse."
+            },
+            "goals": [
+              {
+                "text": [
+                  "“Are you lost?” asked the owl. “Yes,” said the mouse."
+                ]
+              }
+            ],
+            "pens": [
+              "“",
+              "”"
+            ]
+          },
+          "answer": {
+            "text": "“Are you lost?” asked the owl. “Yes,” said the mouse."
+          },
+          "react": {
+            "correct": "Now we can tell who says what.",
+            "other": "The owl says three words. The mouse says one."
           }
         }
       }
@@ -356,6 +383,190 @@
               }
             ],
             "explain": "It tells us what he said, but not his exact words."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Put in the speech marks.",
+            "widget": {
+              "type": "punctuate",
+              "start": {
+                "text": "Ella whispered, Follow me."
+              },
+              "goals": [
+                {
+                  "text": [
+                    "Ella whispered, “Follow me.”"
+                  ]
+                }
+              ],
+              "pens": [
+                "“",
+                "”",
+                ",",
+                "?",
+                "!",
+                "."
+              ]
+            },
+            "answer": {
+              "text": "Ella whispered, “Follow me.”"
+            },
+            "answerText": "Ella whispered, “Follow me.”",
+            "explain": "Ella says: Follow me. The full stop goes inside."
+          },
+          {
+            "band": 2,
+            "prompt": "Put in the comma and the speech marks.",
+            "widget": {
+              "type": "punctuate",
+              "start": {
+                "text": "The guard said Halt."
+              },
+              "goals": [
+                {
+                  "text": [
+                    "The guard said, “Halt.”"
+                  ]
+                }
+              ],
+              "pens": [
+                "“",
+                "”",
+                ",",
+                "?",
+                "!",
+                "."
+              ]
+            },
+            "answer": {
+              "text": "The guard said, “Halt.”"
+            },
+            "answerText": "The guard said, “Halt.”",
+            "explain": "A comma comes before the speech."
+          },
+          {
+            "band": 2,
+            "prompt": "The closing marks are in the wrong place. Mend them.",
+            "widget": {
+              "type": "punctuate",
+              "start": {
+                "text": "“I can't swim, said Leo.”"
+              },
+              "goals": [
+                {
+                  "text": [
+                    "“I can't swim,” said Leo."
+                  ]
+                }
+              ],
+              "pens": [
+                "“",
+                "”",
+                ",",
+                "?",
+                "!",
+                "."
+              ]
+            },
+            "answer": {
+              "text": "“I can't swim,” said Leo."
+            },
+            "answerText": "“I can't swim,” said Leo.",
+            "explain": "Leo doesn't say: said Leo."
+          },
+          {
+            "band": 3,
+            "prompt": "Put in the question mark and the speech marks.",
+            "widget": {
+              "type": "punctuate",
+              "start": {
+                "text": "Dad asked, Who ate my pie"
+              },
+              "goals": [
+                {
+                  "text": [
+                    "Dad asked, “Who ate my pie?”"
+                  ]
+                }
+              ],
+              "pens": [
+                "“",
+                "”",
+                ",",
+                "?",
+                "!",
+                "."
+              ]
+            },
+            "answer": {
+              "text": "Dad asked, “Who ate my pie?”"
+            },
+            "answerText": "Dad asked, “Who ate my pie?”",
+            "explain": "The question mark belongs to Dad's words."
+          },
+          {
+            "band": 1,
+            "prompt": "Put in the speech marks.",
+            "widget": {
+              "type": "punctuate",
+              "start": {
+                "text": "Sam asked, Is it far?"
+              },
+              "goals": [
+                {
+                  "text": [
+                    "Sam asked, “Is it far?”"
+                  ]
+                }
+              ],
+              "pens": [
+                "“",
+                "”",
+                ",",
+                "?",
+                "!",
+                "."
+              ]
+            },
+            "answer": {
+              "text": "Sam asked, “Is it far?”"
+            },
+            "answerText": "Sam asked, “Is it far?”",
+            "explain": "Sam's words are: Is it far?"
+          },
+          {
+            "band": 3,
+            "prompt": "Two people are talking. Put in all the speech marks.",
+            "widget": {
+              "type": "punctuate",
+              "start": {
+                "text": "Who's there? called Gran. It's me, said Finn."
+              },
+              "goals": [
+                {
+                  "text": [
+                    "“Who's there?” called Gran. “It's me,” said Finn."
+                  ]
+                }
+              ],
+              "pens": [
+                "“",
+                "”"
+              ]
+            },
+            "answer": {
+              "text": "“Who's there?” called Gran. “It's me,” said Finn."
+            },
+            "answerText": "“Who's there?” called Gran. “It's me,” said Finn.",
+            "explain": "Gran says two words, and so does Finn."
           }
         ]
       }
