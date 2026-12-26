@@ -10,6 +10,8 @@ import { makeRng } from "../src/core/util/rng";
 import { act, balanceIs, balanceProblems, type BalanceProps, putOn, SIDES, sideSays, signOf, takeOff, tips } from "../src/core/making/balance";
 import { type NetProps, netIs, netProblems, packetsOf, toggleLink, wayFrom } from "../src/core/making/network";
 import { canCrawl, type FindProps, findIs, findProblems, indexOf, results } from "../src/core/making/searching";
+import { cutStrip, paintOut, pasteIn, relight, thinksNow, trickIs, trickProblems, type TrickProps } from "../src/core/making/tricks";
+import { addClip, dropClip, lengthOf, moveClip, secondsOf, trimClip, videoIs, videoProblems, type VideoProps } from "../src/core/making/video";
 import { actsNow, doAct, goBack, markRow, pretendIs, pretendProblems, type PretendProps, rowsNow } from "../src/core/making/pretend";
 import { couple, shunt, trainIs, trainProblems, type TrainProps, trainText, uncouple } from "../src/core/making/train";
 import { change, chanceIs, chanceProblems, likely, sum, tryIt } from "../src/core/making/chance";
@@ -470,6 +472,83 @@ describe("a search engine", () => {
     expect(findIs({ words: ["fox"] }, { finds: ["a", "b"], most: 2 }, web)).toBe(false);
     expect(findProblems({ ...web, start: { words: [] }, goals: [{ top: "a" }] }, { words: ["fox"] })).toEqual([]);
     expect(findProblems({ ...web, crawl: "a", start: { words: [] }, goals: [{ top: "x" }] }, { words: ["cat"], been: ["a", "c"] })).toHaveLength(3);
+  });
+});
+
+describe("a video", () => {
+  const video: VideoProps = {
+    clips: [
+      { id: "p", name: "the park", icon: "duck", place: "park", shot: "long", secs: 3 },
+      { id: "d", name: "a duck", icon: "duck", place: "park", shot: "close", secs: 5, oops: { at: "end", secs: 2 } },
+    ],
+    titles: ["Ducks"],
+    sounds: [{ id: "voice", text: "Voice-over", icon: "microphone", says: "Look!" }],
+  };
+  const film = [{ clip: "p" }, { clip: "d" }];
+  it("puts clips in, moves them and takes them out, and forgets that it was watched", () => {
+    const one = addClip({ film: [], played: true }, "d");
+    expect(one).toEqual({ film: [{ clip: "d" }] });
+    const two = moveClip(addClip(one, "p"), 1, -1);
+    expect(two.film).toEqual(film);
+    expect(dropClip(two, 0).film).toEqual([{ clip: "d" }]);
+  });
+  it("cuts a second off an end, but never the last one", () => {
+    let w = trimClip(video, { film }, 1, 1);
+    expect(w.film[1].cut).toEqual([0, 1]);
+    expect(secondsOf(video, w.film[1]).map((x) => x.oops)).toEqual([false, false, false, true]);
+    expect(lengthOf(video, w)).toBe(7);
+    for (let i = 0; i < 9; i++) w = trimClip(video, w, 1, 0);
+    expect(lengthOf(video, w)).toBe(4);
+  });
+  it("marks the order, the length, what was cut, the title and the sound", () => {
+    const cut = (start: number, end: number) => ({ film: [{ clip: "p" }, { clip: "d", cut: [start, end] }] });
+    expect(videoIs({ film }, { film: ["p", "d"], has: ["d"], first: "p", last: "d", most: 8, least: 8 }, video)).toBe(true);
+    expect(videoIs({ film }, { film: ["d", "p"] }, video)).toBe(false);
+    expect(videoIs({ film }, { without: ["d"] }, video)).toBe(false);
+    expect(videoIs({ film }, { clean: true }, video)).toBe(false);
+    expect(videoIs(cut(0, 2), { clean: true, whole: true, most: 6 }, video)).toBe(true);
+    expect(videoIs(cut(1, 2), { whole: true }, video)).toBe(false);
+    expect(videoIs({ film, title: "Ducks", sound: "voice", played: true }, { title: true, sound: "voice", played: true }, video)).toBe(true);
+    expect(videoIs({ film }, { title: true }, video)).toBe(false);
+  });
+  it("finds mistakes in a lesson", () => {
+    const lesson = { ...video, start: { film: [{ clip: "d", cut: [0, 1] }] }, goals: [{ clean: true }] };
+    expect(videoProblems(lesson, { film: [{ clip: "d", cut: [0, 2] }] })).toEqual([]);
+    expect(videoProblems(lesson, { film: [{ clip: "d" }], title: "Cats", sound: "music" })).toHaveLength(3); // uncut, no such title, no such sound
+  });
+});
+
+describe("a photo that tricks people", () => {
+  const photo: TrickProps = {
+    place: "park",
+    things: [
+      { id: "food", name: "a sandwich", icon: "sandwich", at: [50, 70], size: 30 },
+      { id: "ant", name: "an ant", icon: "ant", at: [160, 70], size: 20 },
+    ],
+    extras: [{ id: "cup", name: "a trophy", icon: "trophy", at: [90, 70], size: 20 }],
+    tools: ["crop", "paint", "light"],
+    thinks: [{ if: { unseen: ["ant"], seen: ["food"] }, says: "Perfect!" }, { says: "Ants!" }],
+  };
+  it("hides things by cropping, and somebody believes it", () => {
+    let w = {};
+    expect(thinksNow(photo, w)).toBe("Ants!");
+    for (let i = 0; i < 2; i++) w = cutStrip(w, 1);
+    expect(trickIs(w, { unseen: ["ant"], seen: ["food"], honest: true }, photo)).toBe(true);
+    expect(thinksNow(photo, w)).toBe("Perfect!");
+    for (let i = 0; i < 9; i++) w = cutStrip(w, 1);
+    expect(w).toEqual({ cut: [0, 6] }); // some of it always stays
+  });
+  it("paints things out, adds others and changes the light", () => {
+    const w = pasteIn(paintOut({}, "ant"), "cup");
+    expect(trickIs(w, { seen: ["cup", "food"], unseen: ["ant"], honest: false }, photo)).toBe(true);
+    expect(paintOut(w, "cup").added).toEqual([]);
+    expect(trickIs(relight(relight({ light: -1 }, 1), 1), { light: 1 }, photo)).toBe(true);
+  });
+  it("finds mistakes in a lesson", () => {
+    const lesson = { ...photo, start: {}, goals: [{ unseen: ["ant"] }] };
+    expect(trickProblems(lesson, { cut: [0, 3] })).toEqual([]);
+    expect(trickProblems(lesson, { cut: [0, 6] })).toEqual(['the answer cuts through "food"']);
+    expect(trickProblems(lesson, { gone: ["cup"], label: true })).toHaveLength(2); // it isn't one of the things, and there is no label tool
   });
 });
 

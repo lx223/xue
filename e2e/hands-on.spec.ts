@@ -785,3 +785,40 @@ test("a page that nobody links to can't be found", async ({ page }) => {
   await expect(page.getByRole("group", { name: "results" })).not.toContainText("My secret page");
   await expect(bubble(page)).toContainText("It isn't in the index!");
 });
+
+test("a film is cut, gets a title and a voice-over, and plays", async ({ page }) => {
+  await openChosenLesson(page, "Y5", "Plan and edit a video", /^Making things on a computer/, /^Computing/);
+  for (const name of ["the whole park", "a duck", "me, waving"]) await button(page, name).click();
+  await expect(page.getByRole("group", { name: "your film, 9 seconds" })).toBeVisible();
+  await button(page, "▶ Play").click();
+  await expect(bubble(page)).toContainText("Now it tells a story!", { timeout: 15_000 });
+  await button(page, "Next ▶").click();
+  await button(page, /ladybird, far away/).click();
+  await button(page, "Take it out").click();
+  await button(page, "ladybird, close up").click();
+  await button(page, "▶ Play").click();
+  await expect(bubble(page)).toContainText("A close-up shows the detail!", { timeout: 15_000 });
+  await button(page, "Next ▶").click();
+  await button(page, /^2, my kite/).click();
+  await expect(page.getByRole("img", { name: /second 5: the camera is on the ground/ })).toBeVisible();
+  await expectFits(page, "the clip that is being cut");
+  for (let i = 0; i < 2; i++) await button(page, "✂ Cut the end").click();
+  await expect(page.getByRole("img", { name: /the camera is on the ground/ })).toBeHidden();
+  await button(page, /^2, my kite/).click();
+  await button(page, "“The day my kite flew”").click();
+  await button(page, "Voice-over").click();
+  await button(page, "▶ Play").click();
+  await expect(page.getByText("Up, up, up went my kite!")).toBeVisible();
+  await expect(bubble(page)).toContainText("Editing is choosing what to keep.", { timeout: 15_000 });
+});
+
+test("cropping a photo changes what people think", async ({ page }) => {
+  await openChosenLesson(page, "Y4", "Edited photos can change the story", /^Making things on a computer/, /^Computing/);
+  await expect(page.getByText("Yuck, ants!")).toBeVisible();
+  for (let i = 0; i < 6; i++) await button(page, "cut a strip off the left").click();
+  await expect(page.getByText("Is this a photo of grass?")).toBeVisible();
+  await button(page, "Start again").click();
+  for (let i = 0; i < 4; i++) await button(page, "cut a strip off the right").click();
+  await expect(page.getByText("What a perfect picnic!")).toBeVisible();
+  await expect(bubble(page)).toContainText("The ants are still there.");
+});
