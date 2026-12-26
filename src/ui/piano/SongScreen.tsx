@@ -9,9 +9,10 @@ import { BuddySays } from "../SpeechBubble";
 import { type Profile, services } from "../services";
 import { stopSpeaking } from "../speech";
 import { isTimeUp, stillLearning, useLearningTime } from "../time/learning-time";
-import { MIC_DELAY_S } from "./ears";
+import type { Played } from "./ears";
 import { type Instrument, usePlayed } from "./instrument";
-import { Keyboard } from "./Keyboard";
+import { Hearing } from "./Hearing";
+import { Keyboard, type Mark } from "./Keyboard";
 import { linesOf } from "./layout";
 import { Stars } from "./Stars";
 import { keyRange, useRoom } from "./size";
@@ -98,6 +99,7 @@ export function SongScreen({ song, instrument, profile, onTimeUp, onExit }: Song
           <Button className="btn btn-soft" onClick={() => setSlow(!slow)}>
             {slow ? "🐢 Slow" : "🐇 Full speed"}
           </Button>
+          {instrument.heard === "mic" && <p className="pn-starts">🎤 Choose how to play, and I'll listen!</p>}
           <p className="pn-source">{song.source}</p>
         </div>
       )}
@@ -128,19 +130,19 @@ interface MusicProps {
   /** The note being played: its line is shown, and the one after it if there is room. */
   at: number;
   letters?: boolean;
-  /** The keys are on the screen too, so there is less room. */
-  keys?: boolean;
+  /** The keys, or what Pip hears, are on the screen too, so there is less room. */
+  keys?: boolean | "hearing";
   stateOf?: (index: number) => NoteState | undefined;
 }
 
 function Music({ song: { score, title }, at, letters, keys = false, stateOf }: MusicProps) {
-  const { barsPerLine, lineWidth, linesShown } = useRoom(keys);
+  const { barsPerLine, lineWidth, linesShown } = useRoom(!!keys);
   const lines = useMemo(() => linesOf(score, barsPerLine), [score, barsPerLine]);
   const { start } = score.notes[Math.max(0, Math.min(at, score.notes.length - 1))];
   const line = lines.findIndex((l) => start < l[l.length - 1].start + l[l.length - 1].beats);
   const words = score.notes[0].word !== undefined;
   return (
-    <div className="pn-music" data-lines={Math.min(linesShown, lines.length - line)} data-keys={keys || undefined}>
+    <div className="pn-music" data-lines={Math.min(linesShown, lines.length - line)} data-keys={keys === true || undefined} data-hearing={keys === "hearing" || undefined}>
       {lines.slice(line, line + linesShown).map((bars, i) => (
         <Stave key={line + i} bars={bars} time={score.time} width={lineWidth} showTime={line + i === 0} letters={letters} words={words} stateOf={stateOf} label={`${title}, line ${line + i + 1} of ${lines.length}`} />
       ))}
@@ -219,24 +221,31 @@ function PlayAndWait({ song, way, instrument, onEnd }: { song: Song; way: Way; i
   const { score } = song;
   const [turn, setTurn] = useState(START);
   const latest = useRef(turn);
+  const [mark, setMark] = useState<Mark>();
   const help = way === "help";
   const wanted = score.notes[Math.min(turn.at, score.notes.length - 1)];
   const { own, heard } = instrument;
 
-  const play = (m: Midi) => {
+  /** Says whether it was the right note. */
+  const play = ({ midi: m, sure, ringing }: Omit<Played, "ago">): boolean => {
     const now = latest.current;
-    if (now.at >= score.notes.length) return;
+    if (now.at >= score.notes.length) return false;
     const { midi } = score.notes[now.at];
+    const before = now.at > 0 ? letterOf(score.notes[now.at - 1].midi) : undefined;
+    // A first guess is no good for the same note twice: it may be the first one, still ringing.
+    if (!sure && (letterOf(m) !== letterOf(midi) || letterOf(m) === before)) return false;
     let played = m;
     if (heard === "mic") {
       // A microphone can hear the right note an octave out, or the last note still ringing.
       if (letterOf(m) === letterOf(midi)) played = midi;
-      else if (now.at > 0 && letterOf(m) === letterOf(score.notes[now.at - 1].midi)) return;
+      else if (ringing && letterOf(m) === before) return false;
     }
     const next = playNote(score, now, played);
     latest.current = next;
     setTurn(next);
+    setMark((was) => ({ midi: played, kind: next.at > now.at ? "right" : "wrong", n: (was?.n ?? 0) + 1 }));
     if (next.at === score.notes.length) setTimeout(() => onEnd(next.right), 700); // let the last note sound
+    return next.at > now.at;
   };
   usePlayed(instrument, play);
 
@@ -244,13 +253,14 @@ function PlayAndWait({ song, way, instrument, onEnd }: { song: Song; way: Way; i
   if (turn.at === score.notes.length) caption = "🎉";
   else if (turn.slip !== undefined) caption = slipText(turn.slip, wanted.midi, own);
   const point = help || turn.slip !== undefined;
+  const glow = point && turn.at < score.notes.length ? [wanted.midi] : [];
   return (
     <div className="pn-step">
-      <Music song={song} at={turn.at} letters={help} keys={!own} stateOf={(i) => (i < turn.at ? "good" : i === turn.at ? "now" : undefined)} />
+      <Music song={song} at={turn.at} letters={help} keys={own ? "hearing" : true} stateOf={(i) => (i < turn.at ? "good" : i === turn.at ? "now" : undefined)} />
       <p className="pn-caption" data-slip={turn.slip !== undefined || undefined} role="status">
         {caption}
       </p>
-      {!own && <SongKeys song={song} letters={help} glow={point && turn.at < score.notes.length ? [wanted.midi] : []} onPress={play} />}
+      {own ? <Hearing instrument={instrument} notes={score.notes.map((n) => n.midi)} glow={glow} mark={mark} /> : <SongKeys song={song} letters={help} glow={glow} onPress={(midi) => play({ midi, sure: true })} />}
     </div>
   );
 }
@@ -285,19 +295,23 @@ function PlayInTime({ song, bpm, instrument, onEnd }: { song: Song; bpm: number;
   const { score } = song;
   const { own, heard } = instrument;
   const [marker] = useState(() => new InTime(score, bpm));
-  const [, setHits] = useState(0);
+  const [mark, setMark] = useState<Mark>();
   const unheard = heard === "child";
   const [over, setOver] = useState(false);
   // The microphone would hear Pip's own chords, so then there are only ticks, too high to be taken for a note.
   const begin = () => perform(score, { bpm, countIn: countIn(score), ticks: true, backing: heard === "mic" ? [] : backingFor(song) });
   const { note, count, running } = usePerformance(song, begin, () => (unheard ? setOver(true) : onEnd(marker.hit.size)));
 
-  const play = (m: Midi) => {
+  /** Says whether it was in time for a note. */
+  const play = ({ midi: m, ago, sure }: Played): boolean => {
     const beat = running.current?.beat();
-    if (beat === undefined) return;
-    const seconds = (beat * 60) / bpm - (heard === "mic" ? MIC_DELAY_S : 0);
+    if (beat === undefined) return false;
+    const seconds = (beat * 60) / bpm - ago;
     const tries = heard === "mic" ? [m, m + 12, m - 12] : [m];
-    if (tries.some((t) => marker.press(t, seconds) !== undefined)) setHits(marker.hit.size);
+    const hit = tries.find((t) => marker.press(t, seconds) !== undefined);
+    if (hit === undefined && !sure) return false;
+    setMark((was) => ({ midi: hit ?? m, kind: hit === undefined ? "heard" : "right", n: (was?.n ?? 0) + 1 }));
+    return hit !== undefined;
   };
   usePlayed(instrument, play);
 
@@ -318,7 +332,7 @@ function PlayInTime({ song, bpm, instrument, onEnd }: { song: Song; bpm: number;
   const stateOf = (i: number): NoteState | undefined => (marker.hit.has(i) ? "good" : i === note ? "now" : i < note && !unheard ? "missed" : undefined);
   return (
     <div className="pn-step">
-      <Music song={song} at={note} letters keys={!own} stateOf={stateOf} />
+      <Music song={song} at={note} letters keys={!own || (!unheard && "hearing")} stateOf={stateOf} />
       <p className="pn-caption" role="status">
         {count > 0 ? (
           <span className="pn-count" key={count}>
@@ -328,7 +342,7 @@ function PlayInTime({ song, bpm, instrument, onEnd }: { song: Song; bpm: number;
           "🎵 Missed one? Keep going!"
         )}
       </p>
-      {!own && <SongKeys song={song} letters glow={[]} onPress={play} />}
+      {!own ? <SongKeys song={song} letters glow={[]} onPress={(midi) => play({ midi, ago: 0, sure: true })} /> : !unheard && <Hearing instrument={instrument} notes={score.notes.map((n) => n.midi)} mark={mark} />}
     </div>
   );
 }

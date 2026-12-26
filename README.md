@@ -66,7 +66,7 @@ src/core/parent       parent report and weekly note
 src/core/tables       times tables, 1 × 1 to 9 × 9: facts.ts (facts, tricks, hints), memory.ts (how well each fact is known),
                       round.ts (one round, as a generator of steps); screens in src/ui/tables
 src/core/piano        the piano: notes.ts, score.ts (reads a tune written as text), songs.ts, course.ts (lessons), play.ts (marks playing),
-                      listen.ts (which note a microphone hears), progress.ts; screens, sound and sheet music in src/ui/piano
+                      listen.ts and onsets.ts (which note a microphone hears), progress.ts; screens, sound and sheet music in src/ui/piano
 src/core/pip          decorations.ts (what Pip can wear), wardrobe.ts (how they are earned)
 src/content/packs     content packs, JSON only: packs/<SUBJECT>/<YEAR>/<knowledge-point id>.json (npv2/ = the original six)
 src/content/journeys  journeys, JSON only: journeys/<SUBJECT>/<YEAR>.json
@@ -76,6 +76,7 @@ src/scenes            registry.ts + library/*.tsx: each scene = component + para
                       ScenePlayer.tsx (plays a scene, or shows it stopped at one frame)
 src/widgets           registry.ts + kinds/<interaction>.tsx: one widget per SPEC interaction type, Placeholder fallback
 src/space3d           the Sun, Earth and Moon in 3D, painted by code, for the moon-orbit widget; phases are in src/core/space
+src/solids            solids, nets and cube models to turn by hand, drawn as SVG (so no WebGL): Turn3D.tsx; the geometry is in src/core/solids
 src/pip3d             Pip in 3D: body.ts (the character and moods), decorations.ts (one shape per decoration),
                       stage.ts (draws Pip into any canvas on the page)
 src/analytics         what may be shared with us, and the switch for it (see "Analytics")
@@ -241,7 +242,7 @@ In the app (and in `npm test`) a pack with problems is dropped and reported in G
 - **Doing it together:** a beat with `"together": true` on its `yourTurn` has no scene. The child does the step with Pip, a miss gets a hint and another go, and `carry` passes their work to the next step (`src/ui/Together.tsx`, `AUTHORING.md` §3a). `CO.Y2.CRE.1.k1` teaches bold, italic and underline this way, by making a poster in a text editor (`src/core/doc`), and the circuit lessons (`SC.Y4.ELC`, `SC.Y6.ELC`) by building and testing in a circuit kit (`src/core/circuit`). In `SC.Y3.FRC` the child finds out what a magnet does by playing with one (`src/core/magnets`), and in the light lessons (`SC.Y3.LGT`, `SC.Y6.LGT`) by looking into a dark box, putting on a shadow show and sending a beam round mirrors (`src/core/light`).
 - **Letters:** English lessons up to Year 2 are set in [Andika](https://software.sil.org/andika/) (SIL Open Font License, `public/licenses/andika-OFL.txt`), whose letters look the way children are taught to write them.
 - **Icons:** `{ "kind": "icon", "icon": "hedgehog" }` draws a flat picture from `public/icons`, copied from Microsoft's [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT, `public/icons/LICENSE`).
-- **Widgets** are keyed by the SPEC interaction vocabulary, and every SPEC interaction is built (46). Try them all at `?gallery` or in Grown-ups → Widgets. Params, answer shapes and limits: `research/platform/CHANGES.md` → "Widgets". Unknown `other:` types show a placeholder, and items that need it are skipped. Year 7+ items get the calmer "secondary" styling. To add a widget:
+- **Widgets** are keyed by the SPEC interaction vocabulary, and every SPEC interaction is built (50). Try them all at `?gallery` or in Grown-ups → Widgets. Params, answer shapes and limits: `research/platform/CHANGES.md` → "Widgets". Unknown `other:` types show a placeholder, and items that need it are skipped. Year 7+ items get the calmer "secondary" styling. To add a widget:
   1. Add its schema and default answer check to `MORE_WIDGET_SPECS` in `src/core/content/widget-specs.ts`.
   2. Add its type to the `WidgetSpec` union.
   3. Add `src/widgets/kinds/<type>.tsx` and a demo in `src/widgets/gallery-demos.ts`.
@@ -296,12 +297,13 @@ To change the flow, edit `src/core/session/flows.ts`.
 
 - **Two ways to play.** The first time, the child chooses:
   - **Keys on the screen**, for a child with no piano. A phone held upright shows only the keys a song needs, so each is wide enough to tap.
-  - **My own piano or keyboard**. No keys on the screen, only the music (a lesson shows a small picture of where a new key is). Pip hears the piano through a cable or Bluetooth (Web MIDI, which Safari doesn't have, so not on an iPhone or iPad) or the microphone. With neither, the child taps when they have played.
-- **The microphone** is asked for only when the child is about to play something Pip must hear, and stays on until they leave that lesson or song. `WhenListening.tsx` does the asking. If the answer is no, it says how to allow the microphone in that browser (`mic-help.ts`) and offers to try again or play without it. `listen.ts` works out the pitch on the device. Nothing is recorded or sent, and `public/privacy.html` promises that. It hears one note at a time, and may take a note for the one an octave away, so only the letter is marked.
+  - **My own piano or keyboard**. No keys to tap. Under the music, `Hearing.tsx` shows that Pip is listening, how loud it is, and a small keyboard: the key Pip heard lights up green if it was right and orange if not. Pip hears the piano through a cable or Bluetooth (Web MIDI, which Safari doesn't have, so not on an iPhone or iPad) or the microphone. With neither, the child taps when they have played.
+- **The microphone** is asked for only when the child is about to play something Pip must hear, and stays on until they leave that lesson or song. `WhenListening.tsx` does the asking. If the answer is no, it says how to allow the microphone in that browser (`mic-help.ts`) and offers to try again or play without it. Everything is worked out on the device. Nothing is recorded or sent, and `public/privacy.html` promises that. A note can be taken for the one an octave away, so only the letter is marked.
+- **Two ways of listening work together** (`ears.ts`). Spotify's [Basic Pitch](https://github.com/spotify/basic-pitch-ts), a small neural network run by TensorFlow.js in a worker (`ear.worker.ts`), decides which keys were struck, even while others still ring. It takes about 0.4 seconds, so `listen.ts`, a simple pitch detector, gives a first guess sooner. A guess counts only if it is the note the child was to play. `listen.ts` also hears the notes alone until Basic Pitch has loaded, and on devices that are too slow for it. How loud a note must be depends on the room (`ABOVE_ROOM`), not on a fixed limit: a laptop's microphone can be very quiet.
 - **Three stars a song:** played with help, read from the notes alone (three quarters right first time), and played in time with Pip (60%). `piano_lesson_done` and `piano_song_played` events hold the progress. They have no `unit`, so they don't affect lesson mastery or the reward.
 - **To add a song,** add it to `src/core/piano/songs.ts` (the text format is explained in `score.ts`) and to a lesson in `course.ts`. The tests check that its bars add up and that it uses only notes and rhythms already taught.
 - **Only use tunes that are out of copyright,** with an arrangement of our own. In the UK that means 70 years after the writer's death. John Thompson (*Easiest Piano Course*, "小汤") died in 1963, so his own pieces and arrangements are protected here until the end of 2033 and can't be copied.
-- **Credits.** Piano sounds: [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) by Alexander Holm, CC BY 3.0 (`public/licenses/salamander-piano.txt`). Music symbols: [Bravura](https://github.com/steinbergmedia/bravura), SIL Open Font License (`public/licenses/bravura-OFL.txt`).
+- **Credits.** Piano sounds: [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) by Alexander Holm, CC BY 3.0 (`public/licenses/salamander-piano.txt`). Hearing notes: [Basic Pitch](https://github.com/spotify/basic-pitch-ts) by Spotify, Apache 2.0 (`public/licenses/basic-pitch-Apache-2.0.txt`). Music symbols: [Bravura](https://github.com/steinbergmedia/bravura), SIL Open Font License (`public/licenses/bravura-OFL.txt`).
 
 ## Learning time
 

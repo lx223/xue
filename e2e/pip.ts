@@ -6,6 +6,8 @@ import { expect, type Page, type Request, test as base } from "@playwright/test"
 import type { Circuit } from "../src/core/circuit/circuit";
 import type { CodeBlock } from "../src/core/code/program";
 import type { Answer, WidgetSpec } from "../src/core/content/types";
+import { SCOOPS } from "../src/core/solids/cubes";
+import { foldsInto } from "../src/core/solids/nets";
 import { type Phase, PHASES } from "../src/core/space/phases";
 import type { TutorEvent, TutorEventBody } from "../src/core/events/types";
 import { isThing } from "../src/core/things";
@@ -244,6 +246,41 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
       await root.getByRole("slider").fill(String(PHASES.indexOf(answer as Phase) * 45));
       return check.click();
     }
+    case "shape-pick":
+      return root.locator(".w-shape-btn").nth(widget.shapes.findIndex((x) => x.value === answer)).click();
+    case "solid-count": {
+      // Tap everything in sight, then turn it a little, until enough are marked.
+      const unmarked = root.locator(".turn-3d .tap[aria-pressed='false']");
+      const count = root.locator(".turn-badge");
+      const n = Number(answer);
+      for (let turns = 0; !(await count.innerText()).endsWith(` ${n}`); turns++) {
+        while ((await unmarked.count()) && !(await count.innerText()).endsWith(` ${n}`)) await unmarked.first().dispatchEvent("click");
+        if ((await count.innerText()).endsWith(` ${n}`)) break;
+        const up = await root.locator(".turn-3d svg").getAttribute("data-view");
+        await root.getByRole("button", { name: ["turn it right", "look from lower down", "turn it left", "turn it left"][turns % 4] }).click();
+        await expect(root.locator(".turn-3d svg")).not.toHaveAttribute("data-view", up!);
+        await expect(root.locator(".turn-3d")).not.toHaveAttribute("data-moving");
+      }
+      return check.click();
+    }
+    case "net-fold":
+      if (widget.opposite) await root.getByRole("button", { name: `square ${answer as string}` }).dispatchEvent("click");
+      else await root.getByRole("slider").fill(answer === "folded" ? "100" : "0");
+      return check.click();
+    case "net-build":
+      if (answer === "cube") for (const { row, col } of netMoves(widget.squares)) await root.getByRole("button", { name: `square in row ${row + 1}, column ${col + 1}` }).dispatchEvent("click");
+      return check.click();
+    case "cube-fill": {
+      const each = { layer: widget.box[0] * widget.box[1], row: widget.box[0], cube: 1 };
+      let n = widget.start ?? 0;
+      while (n < (answer as number)) {
+        const scoop = (["layer", "row", "cube"] as const).find((s) => (widget.scoops ?? SCOOPS).includes(s) && n % each[s] === 0 && n + each[s] <= (answer as number))!;
+        await root.getByRole("button", { name: `+ ${scoop}` }).click();
+        n += each[scoop];
+      }
+      if (await check.isVisible()) await check.click(); // a full box needs no Check in a step done together
+      return;
+    }
     case "text-editor":
       if (answer !== widget.start) await meetGoals(page, widget); // handed in as it was: wrongAnswer
       return root.getByRole("button", { name: /Check|I'm done/ }).click();
@@ -258,6 +295,17 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
       return check.click();
     default:
       throw new Error(`e2e/pip.ts can't answer a "${widget.type}" widget yet: add it to enterAnswer`);
+  }
+}
+
+/** The squares to tap to make these into a net of a cube: the fewest that will do. */
+export function netMoves(squares: string[]): { row: number; col: number }[] {
+  const flip = (rows: string[], row: number, col: number) => rows.map((r, i) => (i === row ? [...r].map((c, k) => (k === col ? (c === "." ? "#" : ".") : c)).join("") : r));
+  let tries = [{ rows: squares, moves: [] as { row: number; col: number }[] }];
+  for (;;) {
+    const done = tries.find((t) => foldsInto(t.rows) === "cube");
+    if (done) return done.moves;
+    tries = tries.flatMap(({ rows, moves }) => rows.flatMap((line, row) => [...line].map((_, col) => ({ rows: flip(rows, row, col), moves: [...moves, { row, col }] }))));
   }
 }
 
@@ -373,6 +421,10 @@ export function wrongAnswer(a: Answer, widget: WidgetSpec): Answer {
   if (widget.type === "moon-orbit") return PHASES.find((p) => p !== a)!;
   if (widget.type === "drag-order") return [...(a as string[])].reverse();
   if (widget.type === "match-pairs") return (a as [string, string][]).map(([l], i, all) => [l, all[(i + 1) % all.length][1]]);
+  if (widget.type === "solid-count" || widget.type === "cube-fill") return (a as number) - 1;
+  if (widget.type === "shape-pick") return widget.shapes.find((x) => x.value !== a)!.value;
+  if (widget.type === "net-build") return "overlap"; // checked as it is
+  if (widget.type === "net-fold") return widget.opposite ? ["A", "B", "C"].find((x) => x !== a && x !== widget.opposite)! : (widget.start ?? "flat");
   if (typeof a === "number") return a + 1;
   if (typeof a === "object" && "tens" in a) return { ...a, ones: a.ones + 1 };
   if (Array.isArray(a) && a.every((x) => typeof x === "number")) return a.map((x) => x + 1);

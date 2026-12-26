@@ -20,6 +20,7 @@ import { FigureSVG } from "./figure";
 import { FractionShapeSVG, FractionWallSVG } from "./fractions";
 import { GridSVG } from "./grid";
 import { GaugeView, ProtractorSVG } from "./measures";
+import { SolidVisual } from "../solids/SolidVisual";
 import { C } from "./palette";
 import { ShapeSVG } from "./shapes2d";
 import { BoxPlotSVG, HistogramSVG, TreeSVG } from "./stats";
@@ -486,6 +487,8 @@ export function MoreVisualView({ visual, render }: { visual: MoreVisual; render:
           <FigureSVG figure={v} />
         </div>
       );
+    case "solid":
+      return <SolidVisual {...v} />;
     case "picture":
       return (
         <div className="visual v-picture">
