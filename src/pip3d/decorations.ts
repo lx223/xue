@@ -1,4 +1,5 @@
 // The 3D shape of each decoration in src/core/pip/decorations.ts, built from simple solids: no files to download.
+// The newer pieces of the themed outfits are in outfits.ts.
 // To add one: give it an id there, and a function here that builds it in place on Pip's body (see parts.ts for the units).
 // Hats must stay under y = 1.85 and everything within 1.6 of the middle, or the edge of the picture cuts them off.
 import {
@@ -8,7 +9,6 @@ import {
   ConeGeometry,
   CylinderGeometry,
   DoubleSide,
-  Group,
   IcosahedronGeometry,
   LatheGeometry,
   type Object3D,
@@ -20,28 +20,10 @@ import {
   Vector3,
 } from "three";
 import type { DecorationId } from "../core/pip/decorations";
-import { ball, BODY, both, clay, front, girth, gold, group, mesh, onFront, sheet, slab, spiralHorn, starShape, tail, tube, type Vec } from "./parts";
+import { OUTFIT_PIECES } from "./outfits";
+import { ball, BODY, both, cape, clay, collar, EYE, flower, front, girth, gold, group, HAND, mesh, necklace, onFront, sheet, slab, spiralHorn, starShape, tail, tube, type Vec } from "./parts";
 
-/** Where Pip's holding hand is. */
-const HAND: Vec = [-1.2, -0.28, 0.34];
-const EYE = { x: 0.34, y: 0.42, z: 0.83 };
 const { PI, sin, cos } = Math;
-
-/** Points of a necklace: `n` places round the body, hanging lower at the front. */
-function necklace(n: number, lift: number): Vec[] {
-  return Array.from({ length: n }, (_, i) => {
-    const a = (i / n) * 2 * PI;
-    const y = -0.16 - 0.24 * ((1 + cos(a)) / 2) ** 2;
-    const r = girth(y) + lift;
-    return [sin(a) * r, y, cos(a) * r * BODY.z];
-  });
-}
-
-const flower = (petal: string, size: number): Group =>
-  group(
-    ...[0, 1, 2, 3, 4].map((i) => ball([size * 0.55, size * 0.55, size * 0.3], clay(petal), [cos((i * 2 * PI) / 5) * size * 0.6, sin((i * 2 * PI) / 5) * size * 0.6, 0])),
-    ball([size * 0.42, size * 0.42, size * 0.36], clay("#ffd23f"), [0, 0, size * 0.1]),
-  );
 
 const BUILD: Record<DecorationId, () => Object3D> = {
   // ---------- hats ----------
@@ -297,24 +279,10 @@ const BUILD: Record<DecorationId, () => Object3D> = {
 
   // ---------- back ----------
   cape: () => {
-    const cloth = sheet((u, v) => {
-      const a = PI + (u * 2 - 1) * (1.5 - 0.1 * v);
-      const y = 0.12 - 0.98 * v;
-      const r = Math.max(girth(y * 0.8) + 0.04, 0.99 + 0.05 * v) + 0.32 * v ** 1.6 + sin(u * 26) * 0.045 * v;
-      return [sin(a) * r, y, cos(a) * r * 0.95];
-    }, clay("#e11d48"), 90, 20);
     const star = slab(starShape(0.3), 0.03, gold(), 0.015);
     star.position.set(0, -0.32, -1.14);
     star.rotation.set(0.32, PI, 0);
-    const collar = tube(
-      Array.from({ length: 13 }, (_, i) => {
-        const a = PI + (i / 6 - 1) * 1.55;
-        return [sin(a) * 1.03, 0.13 + 0.04 * cos(a - PI), cos(a) * 1.0] as Vec;
-      }),
-      0.065,
-      gold(),
-    );
-    return group(cloth, star, collar);
+    return group(cape(clay("#e11d48")), star, tube(collar(1.55), 0.065, gold()));
   },
   "butterfly-wings": () => {
     const lobe = (points: [number, number][], colour: string, z: number) => {
@@ -350,7 +318,8 @@ const BUILD: Record<DecorationId, () => Object3D> = {
       s.scale.x = 0.5;
       return s;
     });
-    return group(...spikes, tail([[0.25, -0.62, -0.55], [0.75, -0.82, -0.62], [1.15, -0.8, -0.45], [1.42, -0.55, -0.3], [1.5, -0.3, -0.25]], 0.27, 0.04, plate));
+    const green = clay("#5cb84a");
+    return group(...spikes, ball(0.27, green, [0.25, -0.62, -0.55]), tail([[0.25, -0.62, -0.55], [0.75, -0.82, -0.62], [1.15, -0.8, -0.45], [1.42, -0.55, -0.3], [1.5, -0.3, -0.25]], 0.27, 0.04, green));
   },
   "rocket-pack": () => {
     const tanks = both((s) => {
@@ -440,6 +409,8 @@ const BUILD: Record<DecorationId, () => Object3D> = {
     held.rotation.z = 0.14;
     return held;
   },
+
+  ...OUTFIT_PIECES,
 };
 
 export const buildDecoration = (id: DecorationId): Object3D => BUILD[id]();

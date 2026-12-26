@@ -156,3 +156,42 @@ export function slab(shape: Shape, depth: number, material: MeshStandardMaterial
   g.translate(0, 0, -depth / 2);
   return mesh(g, material);
 }
+
+/** Where Pip's holding hand is. */
+export const HAND: Vec = [-1.2, -0.28, 0.34];
+export const EYE = { x: 0.34, y: 0.42, z: 0.83 };
+const { PI, sin, cos } = Math;
+
+/** Points of a necklace: `n` places round the body, hanging lower at the front. */
+export function necklace(n: number, lift: number): Vec[] {
+  return Array.from({ length: n }, (_, i) => {
+    const a = (i / n) * 2 * PI;
+    const y = -0.16 - 0.24 * ((1 + cos(a)) / 2) ** 2;
+    const r = girth(y) + lift;
+    return [sin(a) * r, y, cos(a) * r * BODY.z];
+  });
+}
+
+export const flower = (petal: string, size: number): Group =>
+  group(
+    ...[0, 1, 2, 3, 4].map((i) => ball([size * 0.55, size * 0.55, size * 0.3], clay(petal), [cos((i * 2 * PI) / 5) * size * 0.6, sin((i * 2 * PI) / 5) * size * 0.6, 0])),
+    ball([size * 0.42, size * 0.42, size * 0.36], clay("#ffd23f"), [0, 0, size * 0.1]),
+  );
+
+/** A point on a cape, `u` across and `v` down, from 0 to 1. */
+const capeAt = (u: number, v: number, lift = 0): Vec => {
+  const a = PI + (u * 2 - 1) * (1.5 - 0.1 * v);
+  const y = 0.12 - 0.98 * v;
+  const r = Math.max(girth(y * 0.8) + 0.04, 0.99 + 0.05 * v) + 0.32 * v ** 1.6 + sin(u * 26) * 0.045 * v + lift;
+  return [sin(a) * r, y, cos(a) * r * 0.95];
+};
+
+/** A cape down Pip's back, or the strip of it between `from` and `to` of the way down. */
+export const cape = (cloth: MeshStandardMaterial, from = 0, to = 1, lift = 0): Mesh => sheet((u, v) => capeAt(u, from + (to - from) * v, lift), cloth, 90, 20);
+
+/** Points round Pip's back from one side to the other, along the top of a cape, `reach` radians each way. */
+export const collar = (reach: number): Vec[] =>
+  Array.from({ length: 13 }, (_, i) => {
+    const a = PI + (i / 6 - 1) * reach;
+    return [sin(a) * 1.03, 0.13 + 0.04 * cos(a - PI), cos(a)];
+  });
