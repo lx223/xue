@@ -1,154 +1,436 @@
 {
   "unit": "CO.Y2.CRE.1.k1",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "reviewed": false,
-  "draftedBy": "content agent (Claude), 2026-12-22, computing",
+  "draftedBy": "content agent (Claude), 2026-12-26, computing, made hands-on",
   "sources": [
     "NC computing statutory text (OGL): use technology purposefully to create, organise, store, manipulate and retrieve digital content",
     "KP description CO.Y2.CRE.1.k1"
   ],
-  "intro": "Today: we make our writing look great.",
-  "win": "You can style your writing, {name}!",
+  "intro": "Today: we make a poster together.",
+  "win": "You can style your writing, {name}! And you made a poster.",
   "parentTip": "type a poster title. Try bold, then a big size, then a colour. Which is easiest to read?",
   "episode": {
     "id": "cre1-k1-main",
-    "title": "Change how your writing looks",
+    "title": "Make a poster with Pip",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "screen",
-            "app": "plain",
-            "rows": [
-              {
-                "t": "Cake sale today"
-              }
-            ]
-          }
-        },
-        "seconds": 5,
-        "say": "My poster is hard to read from far away."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "screen",
-            "app": "plain",
-            "rows": [
-              {
-                "t": "Cake sale today",
-                "as": "heading"
-              }
-            ]
-          }
-        },
-        "seconds": 6,
-        "say": "The words stay the same. I can change how they look."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "header": [
-              "Button",
-              "What it does"
-            ],
-            "rows": [
-              [
-                "B",
-                "thick letters"
-              ],
-              [
-                "I",
-                "letters that lean"
-              ],
-              [
-                "U",
-                "a line under"
-              ]
-            ]
-          }
-        },
-        "seconds": 7,
-        "say": "B is bold: thick letters. I is italic: letters that lean. U is underline."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "screen",
-            "app": "plain",
-            "rows": [
-              {
-                "t": "Cake sale today"
-              }
-            ]
-          }
-        },
-        "seconds": 7,
-        "say": "I wanted big words. I pressed delete and lost them! What should I change?",
+        "say": "Here's my poster. It's hard to read from far away! Tap Cake, slide to sale, then press the big A.",
         "yourTurn": {
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "text-editor",
+            "start": [
+              "Cake sale",
+              "Today at 3",
+              "Yummy cakes"
+            ],
+            "goals": [
               {
-                "label": "the words",
-                "value": "the words"
-              },
-              {
-                "label": "the size",
-                "value": "the size"
+                "words": "Cake sale",
+                "look": {
+                  "size": "big"
+                }
               }
             ],
-            "readOptions": true
+            "tools": [
+              "size"
+            ]
           },
-          "answer": "the size",
-          "diagnose": [
+          "answer": [
             {
-              "response": "the words",
-              "key": "changes_words_not_look"
-            }
+              "t": "Cake sale",
+              "size": "big"
+            },
+            "Today at 3",
+            "Yummy cakes"
           ],
+          "together": true,
           "react": {
-            "correct": "Yes! Bigger size, same words.",
-            "other": "Change the size. The words stay the same.",
-            "changes_words_not_look": "That's how I lost them! Change the size."
+            "correct": "Wow! The same words, but much bigger.",
+            "other": "Pick Cake and sale first. Then press the big A.",
+            "changes_words_not_look": "The words are gone! Press undo. We only want a new look."
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn!"
-        },
-        "seconds": 4,
-        "say": "Your turn. Which button makes thick, dark letters?",
+        "say": "Look, a new button. B is for bold. Make the word Today bold.",
         "yourTurn": {
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "text-editor",
+            "start": [
               {
-                "label": "B",
-                "value": "B"
+                "t": "Cake sale",
+                "size": "big"
               },
+              "Today at 3",
+              "Yummy cakes"
+            ],
+            "goals": [
               {
-                "label": "I",
-                "value": "I"
-              },
-              {
-                "label": "U",
-                "value": "U"
+                "words": "Today",
+                "look": {
+                  "bold": true
+                }
               }
             ],
-            "readOptions": true
+            "tools": [
+              "size",
+              "bold"
+            ]
           },
-          "answer": "B",
+          "answer": [
+            {
+              "t": "Cake sale",
+              "size": "big"
+            },
+            {
+              "words": [
+                {
+                  "t": "Today",
+                  "bold": true
+                },
+                "at 3"
+              ]
+            },
+            "Yummy cakes"
+          ],
+          "together": true,
+          "carry": true,
           "react": {
-            "correct": "Yes! B is for bold.",
-            "other": "B is for bold. Bold letters are thick."
+            "correct": "See how thick it is? That's bold. Now Today stands out.",
+            "other": "Tap the word Today. Then press B."
+          }
+        }
+      },
+      {
+        "say": "I is for italic. Try it on the word Yummy. What happens?",
+        "yourTurn": {
+          "widget": {
+            "type": "text-editor",
+            "start": [
+              {
+                "t": "Cake sale",
+                "size": "big"
+              },
+              {
+                "words": [
+                  {
+                    "t": "Today",
+                    "bold": true
+                  },
+                  "at 3"
+                ]
+              },
+              "Yummy cakes"
+            ],
+            "goals": [
+              {
+                "words": "Yummy",
+                "look": {
+                  "italic": true
+                }
+              }
+            ],
+            "tools": [
+              "size",
+              "bold",
+              "italic"
+            ]
+          },
+          "answer": [
+            {
+              "t": "Cake sale",
+              "size": "big"
+            },
+            {
+              "words": [
+                {
+                  "t": "Today",
+                  "bold": true
+                },
+                "at 3"
+              ]
+            },
+            {
+              "words": [
+                {
+                  "t": "Yummy",
+                  "italic": true
+                },
+                "cakes"
+              ]
+            }
+          ],
+          "together": true,
+          "carry": true,
+          "react": {
+            "correct": "It leans over! Leaning letters are called italic.",
+            "other": "Tap the word Yummy. Then press I."
+          }
+        }
+      },
+      {
+        "say": "U is for underline. People must not miss the time. Underline the 3.",
+        "yourTurn": {
+          "widget": {
+            "type": "text-editor",
+            "start": [
+              {
+                "t": "Cake sale",
+                "size": "big"
+              },
+              {
+                "words": [
+                  {
+                    "t": "Today",
+                    "bold": true
+                  },
+                  "at 3"
+                ]
+              },
+              {
+                "words": [
+                  {
+                    "t": "Yummy",
+                    "italic": true
+                  },
+                  "cakes"
+                ]
+              }
+            ],
+            "goals": [
+              {
+                "words": "3",
+                "look": {
+                  "underline": true
+                }
+              }
+            ],
+            "tools": [
+              "size",
+              "bold",
+              "italic",
+              "underline"
+            ]
+          },
+          "answer": [
+            {
+              "t": "Cake sale",
+              "size": "big"
+            },
+            {
+              "words": [
+                {
+                  "t": "Today",
+                  "bold": true
+                },
+                "at",
+                {
+                  "t": "3",
+                  "underline": true
+                }
+              ]
+            },
+            {
+              "words": [
+                {
+                  "t": "Yummy",
+                  "italic": true
+                },
+                "cakes"
+              ]
+            }
+          ],
+          "together": true,
+          "carry": true,
+          "react": {
+            "correct": "Yes! Underline puts a line under it.",
+            "other": "Tap the 3. Then press U."
+          }
+        }
+      },
+      {
+        "say": "I wanted Cake sale to be red. I nearly deleted it to type it again! Can you make it red and keep the words?",
+        "yourTurn": {
+          "widget": {
+            "type": "text-editor",
+            "start": [
+              {
+                "t": "Cake sale",
+                "size": "big"
+              },
+              {
+                "words": [
+                  {
+                    "t": "Today",
+                    "bold": true
+                  },
+                  "at",
+                  {
+                    "t": "3",
+                    "underline": true
+                  }
+                ]
+              },
+              {
+                "words": [
+                  {
+                    "t": "Yummy",
+                    "italic": true
+                  },
+                  "cakes"
+                ]
+              }
+            ],
+            "goals": [
+              {
+                "words": "Cake sale",
+                "key": "changes_words_not_look"
+              },
+              {
+                "words": "Cake sale",
+                "look": {
+                  "colour": "red"
+                }
+              }
+            ],
+            "tools": [
+              "size",
+              "bold",
+              "italic",
+              "underline",
+              "colour",
+              "delete"
+            ]
+          },
+          "answer": [
+            {
+              "t": "Cake sale",
+              "size": "big",
+              "colour": "red"
+            },
+            {
+              "words": [
+                {
+                  "t": "Today",
+                  "bold": true
+                },
+                "at",
+                {
+                  "t": "3",
+                  "underline": true
+                }
+              ]
+            },
+            {
+              "words": [
+                {
+                  "t": "Yummy",
+                  "italic": true
+                },
+                "cakes"
+              ]
+            }
+          ],
+          "together": true,
+          "carry": true,
+          "react": {
+            "correct": "It's red, and the words never changed. You changed the look, not the words.",
+            "other": "Pick Cake sale. Then press the red dot.",
+            "changes_words_not_look": "Oh no, that's what I nearly did! Press undo to get the words back."
+          }
+        }
+      },
+      {
+        "say": "Now it's your poster! Change the words, add pictures, try every button. Undo takes back a change. Press I'm done when you like it.",
+        "yourTurn": {
+          "widget": {
+            "type": "text-editor",
+            "start": [
+              {
+                "t": "Cake sale",
+                "size": "big",
+                "colour": "red"
+              },
+              {
+                "words": [
+                  {
+                    "t": "Today",
+                    "bold": true
+                  },
+                  "at",
+                  {
+                    "t": "3",
+                    "underline": true
+                  }
+                ]
+              },
+              {
+                "words": [
+                  {
+                    "t": "Yummy",
+                    "italic": true
+                  },
+                  "cakes"
+                ]
+              }
+            ],
+            "goals": [],
+            "tools": [
+              "bold",
+              "italic",
+              "underline",
+              "size",
+              "colour",
+              "type",
+              "picture",
+              "delete"
+            ],
+            "pictures": [
+              "birthday-cake",
+              "doughnut",
+              "cookie",
+              "balloon",
+              "star",
+              "red-heart",
+              "sun",
+              "dog"
+            ]
+          },
+          "answer": [
+            {
+              "t": "Cake sale",
+              "size": "big",
+              "colour": "red"
+            },
+            {
+              "words": [
+                {
+                  "t": "Today",
+                  "bold": true
+                },
+                "at",
+                {
+                  "t": "3",
+                  "underline": true
+                }
+              ]
+            },
+            {
+              "words": [
+                {
+                  "t": "Yummy",
+                  "italic": true
+                },
+                "cakes"
+              ]
+            }
+          ],
+          "together": true,
+          "carry": true,
+          "react": {
+            "correct": "I love your poster, {name}!",
+            "other": "Press I'm done when you like it."
           }
         }
       }
@@ -156,112 +438,334 @@
   },
   "reteach": {
     "id": "cre1-k1-reteach",
-    "title": "Another way to see it",
+    "title": "Make a birthday card",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "screen",
-            "app": "plain",
-            "rows": [
+        "say": "Let's make a card. First pick a word: tap Gran. Then pick a look: press B for bold.",
+        "yourTurn": {
+          "widget": {
+            "type": "text-editor",
+            "start": [
+              "Happy birthday Gran",
+              "Love from Pip"
+            ],
+            "goals": [
               {
-                "t": "Hello",
-                "as": "small"
-              },
-              {
-                "t": "Hello"
-              },
-              {
-                "t": "Hello",
-                "as": "heading"
+                "words": "Gran",
+                "look": {
+                  "bold": true
+                }
               }
+            ],
+            "tools": [
+              "bold"
             ]
+          },
+          "answer": [
+            {
+              "words": [
+                "Happy",
+                "birthday",
+                {
+                  "t": "Gran",
+                  "bold": true
+                }
+              ]
+            },
+            "Love from Pip"
+          ],
+          "together": true,
+          "react": {
+            "correct": "Bold! Gran's name is thick and dark.",
+            "other": "Tap Gran so it turns blue. Then press B."
           }
-        },
-        "seconds": 4,
-        "say": "Same words, three looks."
+        }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "pick the words",
-          "sub": "then the look"
-        },
-        "seconds": 4,
-        "say": "First pick the words. Then pick the look."
+        "say": "Now make my name lean over. Pick the word Pip, then press I.",
+        "yourTurn": {
+          "widget": {
+            "type": "text-editor",
+            "start": [
+              {
+                "words": [
+                  "Happy",
+                  "birthday",
+                  {
+                    "t": "Gran",
+                    "bold": true
+                  }
+                ]
+              },
+              "Love from Pip"
+            ],
+            "goals": [
+              {
+                "words": "Pip",
+                "look": {
+                  "italic": true
+                }
+              }
+            ],
+            "tools": [
+              "bold",
+              "italic"
+            ]
+          },
+          "answer": [
+            {
+              "words": [
+                "Happy",
+                "birthday",
+                {
+                  "t": "Gran",
+                  "bold": true
+                }
+              ]
+            },
+            {
+              "words": [
+                "Love",
+                "from",
+                {
+                  "t": "Pip",
+                  "italic": true
+                }
+              ]
+            }
+          ],
+          "together": true,
+          "carry": true,
+          "react": {
+            "correct": "Italic! My name leans, like fancy writing.",
+            "other": "Tap Pip so it turns blue. Then press I."
+          }
+        }
+      },
+      {
+        "say": "Last one. Put a line under Happy birthday. Which button draws a line?",
+        "yourTurn": {
+          "widget": {
+            "type": "text-editor",
+            "start": [
+              {
+                "words": [
+                  "Happy",
+                  "birthday",
+                  {
+                    "t": "Gran",
+                    "bold": true
+                  }
+                ]
+              },
+              {
+                "words": [
+                  "Love",
+                  "from",
+                  {
+                    "t": "Pip",
+                    "italic": true
+                  }
+                ]
+              }
+            ],
+            "goals": [
+              {
+                "words": "Happy birthday",
+                "look": {
+                  "underline": true
+                }
+              }
+            ],
+            "tools": [
+              "bold",
+              "italic",
+              "underline"
+            ]
+          },
+          "answer": [
+            {
+              "words": [
+                {
+                  "t": "Happy",
+                  "underline": true
+                },
+                {
+                  "t": "birthday",
+                  "underline": true
+                },
+                {
+                  "t": "Gran",
+                  "bold": true
+                }
+              ]
+            },
+            {
+              "words": [
+                "Love",
+                "from",
+                {
+                  "t": "Pip",
+                  "italic": true
+                }
+              ]
+            }
+          ],
+          "together": true,
+          "carry": true,
+          "react": {
+            "correct": "Yes, U is for underline. Gran will love it!",
+            "other": "Slide across Happy birthday. Then press U."
+          }
+        }
       }
     ]
   },
   "items": [
     {
-      "generator": "match-bank",
+      "generator": "template",
       "params": {
-        "rep": "word-card",
-        "prompt": "Match each button to what it does.",
-        "pairs": [
+        "vars": {
+          "p": {
+            "int": [
+              0,
+              4
+            ]
+          },
+          "i": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "c": {
+            "choose": [
+              "red",
+              "blue",
+              "green"
+            ]
+          },
+          "title": "at(['Cake sale', 'Lost cat', 'Sports day', 'Book club', 'Big race'], p)",
+          "info": "at(['Today at 3', 'Black and white', 'Bring some water', 'Every Monday', 'Run with us'], p)",
+          "w": "at(['Today', 'Black', 'water', 'Monday', 'Run'], p)",
+          "rest": "title",
+          "look": "at([{bold: true}, {italic: true}, {underline: true}], i)",
+          "other": "at([{italic: true}, {underline: true}, {bold: true}], i)",
+          "ask": "at(['bold', 'italic', 'underlined'], i)",
+          "btn": "at(['B', 'I', 'U'], i)"
+        },
+        "bands": {
+          "1": {
+            "w": "title",
+            "rest": "info"
+          },
+          "3": {
+            "look": "at([{bold: true, colour: c}, {italic: true, colour: c}, {underline: true, colour: c}], i)",
+            "ask": "at(['bold', 'italic', 'underlined'], i) + ' and ' + c"
+          }
+        },
+        "rep": "screen",
+        "prompt": "Make “{w}” {ask}.",
+        "say": "Make {w} {ask}.",
+        "widget": {
+          "type": "text-editor",
+          "start": "{[title, info]}",
+          "goals": "{[{words: w, look: look, only: true}]}",
+          "tools": [
+            "bold",
+            "italic",
+            "underline",
+            "size",
+            "colour"
+          ]
+        },
+        "answer": "docWith([title, info], w, look)",
+        "answerText": "“{w}” is {ask}",
+        "explain": "Pick “{w}”, then press {btn}{band == 3 ? ' and the ' + c + ' dot' : ''}.",
+        "misconceptions": [
           {
-            "left": "B",
-            "right": "makes letters thick"
+            "id": "picks_wrong_words",
+            "when": "docHas(response, {words: w, look: look})",
+            "example": "docWith(docWith([title, info], w, look), rest, look)"
           },
           {
-            "left": "I",
-            "right": "makes letters lean over"
-          },
-          {
-            "left": "U",
-            "right": "puts a line under"
-          },
-          {
-            "left": "A with a 20",
-            "right": "sets the size",
-            "band": 2
-          },
-          {
-            "left": "a paint pot",
-            "right": "changes the colour",
-            "band": 2
-          },
-          {
-            "left": "undo arrow",
-            "right": "takes back your last change",
-            "band": 3
+            "id": "mixes_up_looks",
+            "when": "docHas(response, {words: w, look: other})",
+            "example": "docWith([title, info], w, other)"
           }
         ],
-        "counts": [
-          3,
-          4,
-          4
-        ]
+        "band3Trap": {
+          "reason": "two changes to the same word",
+          "when": "band == 3"
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "p": {
+            "int": [
+              0,
+              4
+            ]
+          },
+          "k": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "title": "at(['Cake sale', 'Lost cat', 'Sports day', 'Book club', 'Big race'], p)",
+          "info": "at(['Today at 3', 'Black and white', 'Bring some water', 'Every Monday', 'Run with us'], p)",
+          "start": "at([[title, info], [{t: title, colour: 'yellow'}, info], [{t: title, bold: true}, {t: info, bold: true}]], k)",
+          "goals": "at([[{words: title}, {words: info}, {words: title, look: {size: 'big'}, only: true}], [{words: title}, {words: info}, {readable: true}], [{words: title}, {words: info}, {words: title, look: {bold: true}, only: true}]], k)",
+          "ans": "at([[{t: title, size: 'big'}, info], [{t: title, colour: 'blue'}, info], [{t: title, bold: true}, info]], k)"
+        },
+        "bands": {
+          "1": {
+            "k": 0
+          },
+          "3": {
+            "k": 2
+          }
+        },
+        "rep": "text-passage",
+        "prompt": "{at(['The title is too small. Make it bigger.', 'The title is hard to read. Fix its colour.', 'It is all bold, so nothing stands out. Make only the title bold.'], k)}",
+        "widget": {
+          "type": "text-editor",
+          "start": "{start}",
+          "goals": "{goals}",
+          "tools": [
+            "bold",
+            "italic",
+            "underline",
+            "size",
+            "colour",
+            "delete"
+          ]
+        },
+        "answer": "ans",
+        "answerText": "{at(['a bigger title', 'a darker colour', 'only the title in bold'], k)}",
+        "explain": "{at(['Pick the title, then press the big A.', 'Pick the title, then press a dark colour, such as blue or black.', 'Pick the line under the title, then press B to take the bold off.'], k)}",
+        "misconceptions": [
+          {
+            "id": "changes_words_not_look",
+            "when": "!docHas(response, {words: title}) || !docHas(response, {words: info})",
+            "example": "[info]"
+          }
+        ],
+        "band3Trap": {
+          "reason": "taking a look off, not putting one on",
+          "when": "k == 2"
+        }
       }
     },
     {
       "generator": "question-bank",
       "params": {
-        "rep": "screen",
+        "rep": "word-card",
         "questions": [
-          {
-            "band": 1,
-            "prompt": "You want people to see the title first. What helps?",
-            "options": [
-              "make it bigger",
-              "make it tiny"
-            ],
-            "answer": "make it bigger",
-            "explain": "Big words stand out.",
-            "show": {
-              "kind": "screen",
-              "app": "plain",
-              "rows": [
-                {
-                  "t": "School fair"
-                },
-                {
-                  "t": "Come at 2 o'clock"
-                }
-              ]
-            }
-          },
           {
             "band": 1,
             "prompt": "Which button makes thick letters?",
@@ -280,6 +784,16 @@
                 }
               ]
             }
+          },
+          {
+            "band": 1,
+            "prompt": "Which button makes letters lean over?",
+            "options": [
+              "I",
+              "B"
+            ],
+            "answer": "I",
+            "explain": "I is for italic. Italic letters lean."
           },
           {
             "band": 2,
@@ -304,23 +818,6 @@
                 }
               ]
             },
-            "wrong": [
-              {
-                "answer": "the words",
-                "id": "changes_words_not_look"
-              }
-            ]
-          },
-          {
-            "band": 2,
-            "prompt": "Yellow letters on white are hard to see. What do you change?",
-            "options": [
-              "the colour",
-              "the words",
-              "the name of the file"
-            ],
-            "answer": "the colour",
-            "explain": "A dark colour is easier to read.",
             "wrong": [
               {
                 "answer": "the words",
@@ -363,6 +860,17 @@
             ],
             "answer": "undo",
             "explain": "Undo takes back the last change."
+          },
+          {
+            "band": 2,
+            "prompt": "What does the arrow that curls back do?",
+            "options": [
+              "undoes the last change",
+              "deletes the page",
+              "makes words bigger"
+            ],
+            "answer": "undoes the last change",
+            "explain": "That's undo. It takes back your last change."
           }
         ]
       }
@@ -373,7 +881,19 @@
       "id": "changes_words_not_look",
       "description": "Presses delete to make a word bigger",
       "reaction": "That changes the words, not how they look.",
-      "hint": "Do we want new words, or a new look?"
+      "hint": "Keep the words. Pick them, then press a button for a new look."
+    },
+    {
+      "id": "mixes_up_looks",
+      "description": "Presses italic for bold, or underline for italic",
+      "reaction": "That's a different look.",
+      "hint": "B is thick, I leans over, U has a line under it."
+    },
+    {
+      "id": "picks_wrong_words",
+      "description": "Styles the whole page when only one part should change",
+      "reaction": "That changed other words too.",
+      "hint": "Pick only the words in the question. Then press the button."
     }
   ]
 }

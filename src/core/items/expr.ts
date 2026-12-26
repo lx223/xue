@@ -9,6 +9,7 @@ import { WRITTEN_METHODS, writtenExchanges, writtenLayout, writtenProblems, writ
 
 const writtenAnswerOf = (m: string, a: number, b: number) => (writtenProblems(m, a, b).length ? null : writtenLayout(m as WrittenMethod, a, b).answer);
 import { MATHS_FUNCS } from "./maths";
+import { meets, readDoc, styleWords, type DocGoal, type DocRow, type Look } from "../doc/doc";
 import { countBlocks, runProgram, type CodeBlock, type World } from "../code/program";
 
 export type Value = number | string | boolean | null | Value[] | { [k: string]: Value };
@@ -103,6 +104,10 @@ export const FUNCS: Record<string, (...a: Value[]) => Value> = {
     return { x, y };
   },
   codeCount: (code) => countBlocks(code as unknown as CodeBlock[]),
+  /** docHas(response, {words: 'Cake sale', look: {bold: true}}): does a page from the text editor meet this goal? */
+  docHas: (doc, goal) => meets(readDoc(doc as unknown as DocRow[]), goal as unknown as DocGoal),
+  /** docWith(page, 'Cake sale', {bold: true}): the page with those words in that look. */
+  docWith: (doc, text, look) => styleWords(readDoc(doc as unknown as DocRow[]), String(text), look as unknown as Look) as unknown as Value,
   pad2: (n) => String(asNum(n)).padStart(2, "0"),
   // time as text; each takes (h, m) or a time object {h, m}
   /** "quarter past seven", "twenty-five to eight", "thirteen minutes past seven" (UK school phrasing). */

@@ -388,7 +388,7 @@ function ContentReview({ profile }: { profile: Profile }) {
                   <ol>
                     {p.episode.beats.map((b, i) => (
                       <li key={i}>
-                        <code>{b.scene}</code> {b.say} {b.yourTurn && <em>— your turn ({b.yourTurn.widget.type})</em>}
+                        <code>{b.scene ?? "together"}</code> {b.say} {b.yourTurn && <em>— your turn ({b.yourTurn.widget.type})</em>}
                       </li>
                     ))}
                   </ol>

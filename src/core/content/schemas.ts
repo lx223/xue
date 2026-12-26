@@ -224,6 +224,12 @@ export function defaultCheck(widget: { type: string } | undefined): AnswerCheck 
   return c !== "blanks" ? ({ kind: c } as AnswerCheck) : undefined;
 }
 
+/** Can the widget begin from work already done (its `start`)? Then a lesson can carry a child's work from step to step. */
+export const takesStart = (type: string): boolean => {
+  const schema = WIDGET_SPECS[type as WidgetSpec["type"]]?.schema;
+  return schema?.t === "object" && "start" in schema.props;
+};
+
 export const isBuiltWidget = (type: string): type is WidgetSpec["type"] => type in WIDGET_SPECS;
 
 /** Rename legacy widget types; returns the same object when nothing changes. */

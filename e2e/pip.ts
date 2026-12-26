@@ -15,7 +15,7 @@ type PipWindow = Window & {
   __step?: Step | null;
   __seen?: Step | null;
   __beat?: { yourTurn?: { widget: WidgetSpec; answer: Answer } };
-  __phase?: "play" | "turn" | "react";
+  __phase?: "play" | "turn" | "react" | "together";
 };
 
 export const SAM: Profile = { name: "Sam", theme: "dinosaurs", year: "Y2", dailyMinutes: 0 };
@@ -206,8 +206,41 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
       }
       return check.click();
     }
+    case "text-editor":
+      if (answer !== widget.start) await meetGoals(page, widget); // handed in as it was: wrongAnswer
+      return root.getByRole("button", { name: /Check|I'm done/ }).click();
     default:
       throw new Error(`e2e/pip.ts can't answer a "${widget.type}" widget yet: add it to enterAnswer`);
+  }
+}
+
+/** Do in the text editor what its goals ask: pick the words, then press the buttons. Leaves the page unmarked. */
+export async function meetGoals(page: Page, { goals }: Extract<WidgetSpec, { type: "text-editor" }>) {
+  const editor = page.getByRole("group", { name: "your page" });
+  const press = (name: string) => page.locator(".te-bar").getByRole("button", { name, exact: true }).click();
+  /** Let go of what was picked, tap the first of the words, then the last with shift held. */
+  const pick = async (words: string) => {
+    await editor.click({ position: { x: 3, y: 3 } });
+    const [first, ...rest] = words.split(" ");
+    await editor.locator(".te-word").getByText(first, { exact: true }).first().click();
+    if (rest.length) await editor.locator(".te-word").getByText(rest.at(-1)!, { exact: true }).first().click({ modifiers: ["Shift"] });
+  };
+  const top = () => editor.locator(".te-line").first().innerText();
+  for (const g of goals) {
+    if (g.top) {
+      await pick(g.top);
+      while (!(await top()).replace(/\s+/g, " ").includes(g.top)) await press("move up");
+    }
+    if (typeof g.picture === "string") {
+      await press("add a picture");
+      await page.getByRole("button", { name: `add ${g.picture.replaceAll("-", " ")}` }).click();
+    }
+    if (!g.words || !g.look) continue;
+    await pick(g.words);
+    const { size, colour, ...marks } = g.look;
+    if (size === "big") await press("bigger");
+    if (colour) await press(colour);
+    for (const m of Object.keys(marks)) await press(m);
   }
 }
 
@@ -215,6 +248,7 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
 export function wrongAnswer(a: Answer, widget: WidgetSpec): Answer {
   if (widget.type === "single-choice" || widget.type === "audio-choice") return widget.options!.find((o) => o.value !== a)!.value;
   if (widget.type === "word-build" || widget.type === "sentence-build") return [...(a as string[])].reverse();
+  if (widget.type === "text-editor") return widget.start;
   if (typeof a === "number") return a + 1;
   if (typeof a === "object" && "tens" in a) return { ...a, ones: a.ones + 1 };
   if (Array.isArray(a) && a.every((x) => typeof x === "number")) return a.map((x) => x + 1);
@@ -246,9 +280,11 @@ async function watchEpisode(page: Page) {
   });
   expect(beats).toBeGreaterThan(0);
   for (let t = 0; t < turns; t++) {
-    await expect(page.getByText("Your turn!")).toBeVisible({ timeout: 60_000 });
+    await expect(page.getByText("Your turn!").or(page.locator(".together:not([data-done])"))).toBeVisible({ timeout: 60_000 });
     const { widget, answer } = (await page.evaluate(() => (window as PipWindow).__beat!.yourTurn))!;
-    await enterAnswer(page, widget, answer);
+    const together = await page.locator(".together").isVisible();
+    if (together && widget.type === "text-editor") await meetGoals(page, widget); // Pip sees when it's right, without Check
+    if (!(await page.locator(".together[data-done]").isVisible())) await enterAnswer(page, widget, answer);
     await expect(page.locator(".episode .bubble")).toBeVisible();
     await page.getByRole("button", { name: "Next" }).click();
   }

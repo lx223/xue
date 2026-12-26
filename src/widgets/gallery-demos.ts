@@ -633,6 +633,26 @@ export const GALLERY: GalleryDemo[] = [
     },
   },
   {
+    type: "text-editor",
+    title: "Write and style a page",
+    unit: "CO.Y2.CRE.1.k1",
+    params: {
+      vars: { i: { int: [0, 2] }, look: "at([{bold: true}, {italic: true}, {underline: true}], i)" },
+      rep: "screen",
+      prompt: "Make “sale” {at(['bold', 'italic', 'underlined'], i)}.",
+      widget: {
+        type: "text-editor",
+        start: ["Cake sale", "Today at 3"],
+        goals: "{[{words: 'sale', look: look, only: true}]}",
+        tools: ["bold", "italic", "underline", "size", "colour", "plain", "type", "picture", "move", "delete"],
+        pictures: ["birthday-cake", "balloon", "dog"],
+      },
+      answer: "docWith(['Cake sale', 'Today at 3'], 'sale', look)",
+      answerText: "“sale” in a new look",
+      explain: "Pick the word. Then press the button.",
+    },
+  },
+  {
     type: "code-build",
     title: "Build a program",
     unit: "CO.Y2.PRG.1.k2",
