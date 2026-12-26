@@ -813,6 +813,31 @@ export const GALLERY: GalleryDemo[] = [
     },
   },
   {
+    type: "sentence-train",
+    title: "Sentence train",
+    unit: "EN.Y3.GRM.6.k2",
+    params: {
+      vars: { i: { int: [0, 1] } },
+      rep: "sentence",
+      prompt: "Let the mouse chase the {at(['cat', 'dog'], i)}.",
+      widget: {
+        type: "sentence-train",
+        trucks: [
+          { id: "big", text: "the {at(['cat', 'dog'], i)}", job: "who" },
+          { id: "chased", text: "chased", job: "does" },
+          { id: "mouse", text: "the mouse", job: "who" },
+          { id: "home", text: "all the way home", job: "where" },
+        ],
+        start: { trucks: ["big", "chased", "mouse"] },
+        means: [{ when: { first: ["mouse"] }, pictures: ["mouse"], says: "Go, mouse!" }],
+        goals: [{ first: ["mouse"] }, { has: ["big", "chased"] }],
+      },
+      answer: "{trucks: ['mouse', 'chased', 'big']}",
+      answerText: "The mouse chased the {at(['cat', 'dog'], i)}.",
+      explain: "The one who does the chasing goes first.",
+    },
+  },
+  {
     type: "word-swap",
     title: "Be the editor",
     unit: "EN.Y3.CMP.3.k1",

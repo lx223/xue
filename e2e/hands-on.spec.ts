@@ -688,3 +688,36 @@ test("an equation is solved by keeping the scale level", async ({ page }) => {
   await expect(says).toHaveText("n = 7");
   await expect(bubble(page)).toContainText("it stayed level");
 });
+
+test("the mouse chases the cat when the trucks change places", async ({ page }) => {
+  await openEnglishLesson(page, "Y3", "Who's it about? What about them?");
+  const train = page.locator(".tr-track");
+  await expect(train).toHaveText("The cat chased the mouse.");
+  const [mouse, cat] = [(await button(page, "the mouse.").boundingBox())!, (await button(page, "The cat").boundingBox())!];
+  await page.mouse.move(mouse.x + mouse.width / 2, mouse.y + mouse.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(cat.x + 4, cat.y + cat.height / 2, { steps: 6 });
+  await page.mouse.up();
+  await expect(train).toHaveText("The mouse the cat chased."); // the capital and the full stop have moved too
+  await button(page, "the cat").click();
+  await button(page, "move it right").click();
+  await expect(train).toHaveText("The mouse chased the cat.");
+  await expect(page.getByText("Run, cat!")).toBeVisible();
+  await expect(bubble(page)).toContainText("Now it's about the mouse.");
+  await expectFits(page, "the train");
+});
+
+test("a joining word is swapped, and trucks are taken off", async ({ page }) => {
+  await openEnglishLesson(page, "Y4", "And, but, or, so, yet, nor");
+  const train = page.locator(".tr-track");
+  await expect(train).toContainText("raining,");
+  await button(page, "or").click(); // it takes the place of but
+  await expect(train.locator("[data-truck]")).toHaveCount(3);
+  await button(page, "Check ✓").click();
+  await expect(bubble(page)).toContainText("Which word shows a result?");
+  await button(page, "or").click();
+  await button(page, "Take off").click();
+  await expect(train.locator("[data-truck]")).toHaveCount(2);
+  await button(page, "so").click();
+  await expect(bubble(page)).toContainText("So shows what it led to.");
+});
