@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Midi } from "../../core/piano/notes";
 import { stillLearning } from "../time/learning-time";
-import { type Ear, type Hearing, listen, micPermission, plugIn, SILENCE } from "./ears";
+import { type Ear, type Hearing, listen, micPermission, type Played, plugIn, SILENCE } from "./ears";
 import { micProblem, type MicProblem } from "./mic-help";
 import { pressKey } from "./sound";
 
@@ -34,6 +34,9 @@ function saveChoice(c: Choice) {
   }
 }
 
+/** Gets each note from the child's own piano, and says whether it was the one to play. */
+type Audience = (p: Played) => boolean;
+
 /** "off": the microphone isn't needed yet. "waiting": asking for permission, or no keyboard is plugged in yet. */
 export type EarState = "off" | "waiting" | "ready" | "refused";
 
@@ -53,7 +56,7 @@ export interface Instrument extends Choice {
   /** Turn it off again: the child has left the lesson or song. */
   rest: () => void;
   /** Who gets the notes. Only the screen showing now listens, through usePlayed. */
-  audience: React.RefObject<((m: Midi) => void) | undefined>;
+  audience: React.RefObject<Audience | undefined>;
 }
 
 /** Keeps the cable open while the piano screens are showing, and the microphone from `ask` to `rest`. */
@@ -65,7 +68,7 @@ export function useInstrument(): Instrument | (Pick<Instrument, "choose" | "rest
   const [asked, setAsked] = useState(0);
   const [last, setLast] = useState<{ midi: Midi }>();
   const hearing = useRef<Hearing>(SILENCE);
-  const audience = useRef<((m: Midi) => void) | undefined>(undefined);
+  const audience = useRef<Audience | undefined>(undefined);
   const soundHere = useRef(false);
   soundHere.current = !!choice?.soundHere;
   const heard = choice?.heard;
@@ -77,17 +80,20 @@ export function useInstrument(): Instrument | (Pick<Instrument, "choose" | "rest
     if (off || (heard !== "midi" && heard !== "mic")) return;
     let live = true;
     let ear: Ear | undefined;
-    const onNote = (m: Midi) => {
-      if (!live) return;
+    const onNote = (played: Played) => {
+      if (!live) return false;
+      const took = audience.current?.(played) ?? false;
+      if (!took && !played.sure) return false;
+      const m = played.midi;
       stillLearning(); // nobody touches the screen to play their own piano
       if (heard === "midi" && soundHere.current) {
         const sounding = pressKey(m);
         setTimeout(() => sounding?.release(), 600);
       }
       setLast({ midi: m });
-      audience.current?.(m);
+      return took;
     };
-    const opening = heard === "midi" ? plugIn(onNote, (n) => live && setState(n ? "ready" : "waiting")) : listen(onNote, (why) => live && refuse(why), hearing);
+    const opening = heard === "midi" ? plugIn((midi) => onNote({ midi, ago: 0, sure: true }), (n) => live && setState(n ? "ready" : "waiting")) : listen(onNote, (why) => live && refuse(why), hearing);
     const refuse = (why: MicProblem) => {
       setProblem(why);
       setState("refused");
@@ -129,11 +135,11 @@ export function useInstrument(): Instrument | (Pick<Instrument, "choose" | "rest
 }
 
 /** Get the notes from the child's own piano while this component is showing. */
-export function usePlayed({ audience }: Instrument, onNote: (m: Midi) => void) {
+export function usePlayed({ audience }: Instrument, onNote: Audience) {
   const latest = useRef(onNote);
   latest.current = onNote;
   useEffect(() => {
-    const mine = (m: Midi) => latest.current(m);
+    const mine: Audience = (p) => latest.current(p);
     audience.current = mine;
     return () => {
       if (audience.current === mine) audience.current = undefined;

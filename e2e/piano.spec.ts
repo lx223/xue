@@ -181,6 +181,8 @@ test("Pip asks for the microphone only when the child is about to play, and agai
 
 test("Pip hears a quiet piano through the microphone, and shows which key it was and if it was right", async ({ page }) => {
   await fakeMicrophone(page, "yes");
+  const broken: string[] = []; // a machine that is too slow for Basic Pitch is fine, but it must open in every browser
+  page.on("console", (m) => /simpler way(?! slow device)/.test(m.text()) && broken.push(m.text()));
   const play = (m: Midi) => page.evaluate((n) => (window as unknown as MicWindow).play!(n), m);
   const lit = (kind: "right" | "wrong" | "heard") => page.locator(`.pn-hearing [data-mark="${kind}"]`);
   await openAs(page, SAM);
@@ -218,6 +220,7 @@ test("Pip hears a quiet piano through the microphone, and shows which key it was
     await expect(good).toHaveCount(i);
     await page.waitForTimeout(900); // the string rings for a while, and only a new strike counts
   }
+  expect(broken).toEqual([]);
 });
 
 test("without a cable or a microphone, the child says when they have played", async ({ page }) => {

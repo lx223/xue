@@ -12,6 +12,7 @@ import { StepDots } from "../StepDots";
 import { type Profile, services } from "../services";
 import { stopSpeaking } from "../speech";
 import { useLearningTime } from "../time/learning-time";
+import type { Played } from "./ears";
 import { type Instrument, usePlayed } from "./instrument";
 import { Hearing } from "./Hearing";
 import { Keyboard, type Mark } from "./Keyboard";
@@ -94,17 +95,25 @@ function Step({ step, lesson, instrument, onNext }: StepProps) {
     void perform(score!, { bpm: 80, tune: true, ticks: true }).then((p) => (playing.current = p));
   };
   const light = (midi: Midi, kind: Mark["kind"]) => setMark((was) => ({ midi, kind, n: (was?.n ?? 0) + 1 }));
-  const play = (m: Midi) => {
-    if (step.kind === "look" && step.keys) return light(m, step.keys.includes(m) ? "right" : "heard"); // nothing asked: just trying it
-    if (!wanted || solved) return;
+  /** Says whether it was the right key. */
+  const play = ({ midi: m, sure }: Omit<Played, "ago">): boolean => {
+    if (step.kind === "look" && step.keys) {
+      if (!sure) return false;
+      light(m, step.keys.includes(m) ? "right" : "heard"); // nothing asked: just trying it
+      return true;
+    }
+    if (!wanted || solved) return false;
     // A microphone can take a note for the one an octave away, and the letter is what matters here.
     if (m === wanted.midi || (heard === "mic" && letterOf(m) === letterOf(wanted.midi))) {
       setSolved(true);
       light(wanted.midi, "right");
-    } else {
+      return true;
+    }
+    if (sure) {
       setSlip(m);
       light(m, "wrong");
     }
+    return false;
   };
   usePlayed(instrument, play);
   const answer = (n: number) => {
@@ -167,7 +176,7 @@ function Step({ step, lesson, instrument, onNext }: StepProps) {
           letters="all"
           glow={shown}
           onPress={(m) => {
-            play(m);
+            play({ midi: m, sure: true });
             return pressKey(m)?.release;
           }}
         />
