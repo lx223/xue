@@ -1,0 +1,148 @@
+import { describe, expect, it } from "vitest";
+import { addShape, copyShape, type DrawnShape, drawingIs, type DrawWork, groupUp, moveShapes, toBack, toFront, withGroup } from "../src/core/making/drawing";
+import { filmIs, type FilmWork, jumps, moveToy, shoot, takeOut } from "../src/core/making/film";
+import { madeProblems, type MakerSpec, unmetGoal } from "../src/core/making/making";
+import { cutSide, lighten, type PhotoWork, type Scene, spoilerGone, subjectWhole, turnPhoto } from "../src/core/making/photo";
+import { allOf, cutOut, setMusic, soundIs, type SoundWork, split, trim } from "../src/core/making/sound";
+import { rubOut, type, typed } from "../src/core/making/typing";
+import { addRow, follow, giveCredit, linksFrom, reachable, removeRow, siteIs, type SiteWork } from "../src/core/making/website";
+
+describe("typing", () => {
+  it("adds letters at the end and rubs out the last one", () => {
+    const w = rubOut(type(type({ text: "ca" }, "t"), "s"));
+    expect(w.text).toBe("cat");
+    expect(rubOut({ text: "" }).text).toBe("");
+  });
+  it("minds capitals, unless told not to", () => {
+    expect(typed({ text: "pip" }, { text: "Pip" })).toBe(false);
+    expect(typed({ text: "PIP" }, { text: "pip", anyCase: true })).toBe(true);
+  });
+});
+
+describe("photos", () => {
+  const scene: Scene = { subject: "dog", spoiler: { what: "thumb", at: "top left" } };
+  const good: PhotoWork = { taken: true, still: true, close: true };
+
+  it("comes the right way up after four turns, and is never too bright to go back", () => {
+    let w = good;
+    for (let i = 0; i < 4; i++) w = turnPhoto(w);
+    expect(w.turn).toBe(0);
+    expect(lighten(lighten(lighten(good, 1), 1), 1).light).toBe(2);
+  });
+  it("loses the thumb with two strips off either side of its corner, and only there", () => {
+    const twice = (side: "top" | "left" | "right") => cutSide(cutSide(good, side), side);
+    expect(spoilerGone(twice("top"), scene)).toBe(true);
+    expect(spoilerGone(twice("left"), scene)).toBe(true);
+    expect(spoilerGone(twice("right"), scene)).toBe(false);
+    expect(spoilerGone(cutSide(good, "top"), scene)).toBe(false);
+    expect(subjectWhole(cutSide(twice("top"), "top"))).toBe(false);
+  });
+  it("cuts the side the child sees, when the photo is sideways", () => {
+    expect(cutSide(turnPhoto(good), "top").cut).toEqual([0, 0, 0, 1]); // its left edge is at the top now
+  });
+});
+
+describe("stop-motion", () => {
+  const film = (...at: number[]): FilmWork => ({ frames: at.map((x) => ({ at: x })), at: at.at(-1)! });
+  it("remembers where the toy was in each photo", () => {
+    const w = shoot(moveToy(shoot({ frames: [], at: 0 }), 5));
+    expect(w).toEqual(film(0, 5));
+    expect(jumps(film(0, 5, 35))).toEqual([5, 30]);
+  });
+  it("tells smooth from jumpy, and a toy that stopped", () => {
+    expect(filmIs(film(0, 5, 10), { smooth: 10, moving: true, frames: 3 })).toBe(true);
+    expect(filmIs(film(0, 5, 35), { smooth: 10 })).toBe(false);
+    expect(filmIs(film(0, 5, 35), { jumpy: 20 })).toBe(true);
+    expect(filmIs(film(0, 5, 5), { moving: true })).toBe(false);
+  });
+  it("must be watched again after a change, and the toy goes back when the last photo is taken out", () => {
+    const w = takeOut({ ...film(0, 5, 60), played: true }, 2);
+    expect(w).toEqual(film(0, 5));
+  });
+});
+
+describe("a recording", () => {
+  const w: SoundWork = { pieces: [["…", "Hello!", "cough", "Bye!"]] };
+  it("is split, trimmed and cut", () => {
+    const cut = cutOut(split(split(trim(w, 0, "start"), 0, 1), 1, 1), 1);
+    expect(cut.pieces).toEqual([["Hello!"], ["Bye!"]]);
+    expect(allOf(cut)).toEqual(["Hello!", "Bye!"]);
+    expect(split(w, 0, 0)).toEqual(w);
+  });
+  it("keeps its music track only if it has one", () => {
+    expect("music" in trim(w, 0, "end")).toBe(false);
+    expect(setMusic({ ...w, music: 3 }, 9).music).toBe(3);
+  });
+  it("is marked by what is heard, in order", () => {
+    expect(soundIs(w, { keeps: ["Hello!", "Bye!"] })).toBe(true);
+    expect(soundIs(w, { keeps: ["Bye!", "Hello!"] })).toBe(false);
+    expect(soundIs(w, { without: ["cough"] })).toBe(false);
+    expect(soundIs({ ...w, music: 3 }, { music: [1, 2] })).toBe(false);
+  });
+});
+
+describe("a drawing", () => {
+  const shape = (id: string, x: number, y: number, size = 20): DrawnShape => ({ id, kind: "square", x, y, size, colour: "red" });
+  const start: DrawWork = { shapes: [shape("eye", 40, 40, 8), shape("head", 40, 40, 40)] };
+  it("has layers", () => {
+    expect(drawingIs(start, { over: ["eye", "head"] }, { start })).toBe(false);
+    expect(drawingIs(toBack(start, ["head"]), { over: ["eye", "head"] }, { start })).toBe(true);
+    expect(toFront(start, ["eye"])).toEqual(toBack(start, ["head"]));
+  });
+  it("moves a group as one, and stops it all at the edge", () => {
+    const grouped = groupUp(start, ["eye", "head"]);
+    expect(withGroup(grouped, "eye")).toEqual(["eye", "head"]);
+    const moved = moveShapes(grouped, ["eye", "head"], 90, 0);
+    expect(moved.shapes.map((x) => x.x)).toEqual([100, 100]);
+    expect(drawingIs(moved, { kept: ["eye", "head"], grouped: ["eye", "head"] }, { start })).toBe(true);
+    expect(drawingIs(moveShapes(start, ["eye"], 20, 0), { kept: ["eye", "head"] }, { start })).toBe(false);
+  });
+  it("gives new shapes names of their own", () => {
+    const w = copyShape(addShape(start, "square"), "head");
+    expect(w.shapes.map((x) => x.id)).toEqual(["eye", "head", "square 1", "square 2"]);
+    expect(w.shapes[3].size).toBe(40);
+  });
+});
+
+describe("a website", () => {
+  const site: SiteWork = { at: "Home", pages: [{ title: "Home", rows: [{ link: "Quiz", to: "Quiz" }] }, { title: "Quiz", rows: [] }, { title: "Food", rows: [{ link: "Click here", to: "Home" }] }] };
+  it("knows which pages can be found, and where people get stuck", () => {
+    expect(reachable(site, "Home")).toEqual(["Home", "Quiz"]);
+    expect(siteIs(site, { found: true }, {})).toBe(false);
+    expect(siteIs(site, { home: true }, {})).toBe(false);
+    expect(siteIs(site, { clear: true }, {})).toBe(false);
+    const quiz = follow(site, "Quiz");
+    expect(quiz.been).toEqual(["Quiz"]);
+    const mended = addRow(addRow(quiz, { link: "Home", to: "Home" }), { link: "Food", to: "Food" });
+    expect(linksFrom(mended, "Quiz")).toEqual(["Home", "Food"]);
+    expect(siteIs(mended, { found: true, home: true }, {})).toBe(true);
+  });
+  it("uses only pictures it may, and names who made them", () => {
+    const pictures = [{ icon: "owl", by: "Ana", licence: "CC BY" }, { icon: "cat", by: "Leo", licence: "all rights reserved" }] as const;
+    const spec = { pictures: [...pictures] };
+    const owl = addRow(site, { picture: "owl" });
+    expect(siteIs(owl, { allowed: true, picture: "Home" }, spec)).toBe(true);
+    expect(siteIs(owl, { credit: true }, spec)).toBe(false);
+    expect(siteIs(giveCredit(owl, 1), { credit: true }, spec)).toBe(true);
+    expect(siteIs(addRow(site, { picture: "cat" }), { allowed: true }, spec)).toBe(false);
+    expect(removeRow(owl, 1)).toEqual(site);
+  });
+});
+
+describe("marking and checking what was made", () => {
+  const spec: MakerSpec = { type: "typing", start: { text: "" }, goals: [{ text: "Sam", key: "sam" }] };
+  it("names the goal that isn't met, and refuses another kind of answer", () => {
+    expect(unmetGoal(spec, { text: "sam" })?.key).toBe("sam");
+    expect(unmetGoal(spec, { text: "Sam" })).toBeUndefined();
+    for (const x of [undefined, null, 3, "Sam", { frames: [] }]) expect(unmetGoal(spec, x)).toEqual({});
+  });
+  it("finds mistakes in a lesson", () => {
+    expect(madeProblems(spec, { text: "Sam" })).toEqual([]);
+    expect(madeProblems({ ...spec, start: { text: "Sam" } }, { text: "Sam" })).toEqual(["the start already meets every goal"]);
+    expect(madeProblems({ ...spec, goals: [{ text: "3 cats" }] }, { text: "3 cats" })[0]).toContain("only letters");
+    expect(madeProblems({ type: "photo-editor", subject: "dog", start: { taken: true, turn: 1 }, tools: ["crop"], goals: [{ turn: 0 }] }, { taken: true, turn: 0 })).toEqual([`the answer needs the tool "turn"`]);
+    const home = { at: "Home", pages: [{ title: "Home", rows: [] }, { title: "Shop", rows: [] }] };
+    const withLink = { at: "Home", pages: [{ title: "Home", rows: [{ link: "Shop", to: "Shops" }] }, home.pages[1]] };
+    expect(madeProblems({ type: "website", address: "a.example", start: home, words: ["Our shop"], goals: [{ link: { from: "Home", to: "Shops" } }] }, withLink)).toEqual([`a link goes to "Shops", which isn't a page`, `the child can't choose the link words "Shop"`]);
+  });
+});

@@ -15,141 +15,219 @@
     "title": "Take a clear photo and improve it",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "icon",
-                "icon": "camera"
-              },
-              {
-                "kind": "icon",
-                "icon": "dog"
-              }
-            ]
-          }
-        },
-        "seconds": 6,
-        "say": "My photo of the dog is all wobbly. I was running!"
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "header": [
-              "For a clear photo"
-            ],
-            "rows": [
-              [
-                "hold still"
-              ],
-              [
-                "get close"
-              ],
-              [
-                "find some light"
-              ]
-            ]
-          }
-        },
-        "seconds": 4,
-        "say": "Hold still. Get close. Use light."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "icon",
-                "icon": "scissors"
-              },
-              {
-                "kind": "icon",
-                "icon": "camera"
-              }
-            ]
-          }
-        },
-        "seconds": 5,
-        "say": "Then I can edit. Crop cuts off the edges."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "camera"
-          }
-        },
-        "seconds": 10,
-        "say": "My thumb is in the corner. I made the whole photo smaller. The thumb is still there! What should I do?",
+        "say": "Take a photo of my dog! I'm running, and it's getting dark. Press the button!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "photo-editor",
+            "subject": "dog",
+            "start": {
+              "light": -2
+            },
+            "goals": [
               {
-                "label": "make it smaller",
-                "value": "make it smaller"
-              },
-              {
-                "label": "crop the edge off",
-                "value": "crop the edge off"
+                "taken": true
               }
             ],
-            "readOptions": true
+            "tools": [
+              "shutter"
+            ]
           },
-          "answer": "crop the edge off",
-          "diagnose": [
-            {
-              "response": "make it smaller",
-              "key": "crop_is_shrink"
-            }
-          ],
+          "answer": {
+            "taken": true,
+            "light": -2
+          },
           "react": {
-            "correct": "Yes! Crop cuts the thumb away.",
-            "other": "Crop it. That cuts off the edge with the thumb.",
-            "crop_is_shrink": "I did that too! Now I have a tiny thumb."
+            "correct": "Oh no! It's wobbly, dark and far away.",
+            "other": "Press Take the photo."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "camera"
-          }
-        },
-        "seconds": 5,
-        "say": "Your turn. The photo is sideways. What fixes it?",
+        "say": "Let's take a better one. Hold still, get close, and put the light on. Then take it!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "photo-editor",
+            "subject": "dog",
+            "start": {
+              "light": -2
+            },
+            "goals": [
               {
-                "label": "rotate it",
-                "value": "rotate it"
+                "still": true,
+                "key": "still"
               },
               {
-                "label": "crop it",
-                "value": "crop it"
+                "close": true,
+                "key": "close"
               },
               {
-                "label": "make it brighter",
-                "value": "make it brighter"
+                "light": 0,
+                "key": "light"
+              },
+              {
+                "taken": true,
+                "key": "take"
               }
             ],
-            "readOptions": true
+            "tools": [
+              "still",
+              "close",
+              "lamp",
+              "shutter"
+            ]
           },
-          "answer": "rotate it",
+          "answer": {
+            "taken": true,
+            "still": true,
+            "close": true,
+            "light": 0
+          },
           "react": {
-            "correct": "Yes! Rotate turns it round.",
-            "other": "Rotate turns the photo the right way up."
+            "correct": "What a good dog! It's clear, close and bright.",
+            "other": "Hold still, get close, and put the light on.",
+            "still": "It's still wobbly. Take it again, and hold still.",
+            "close": "The dog looks tiny. Take it again, and get close.",
+            "light": "It's still dark. Take it again, with the light on.",
+            "take": "Looking good! Now take the photo."
+          }
+        }
+      },
+      {
+        "say": "My thumb is in this one! I'll make the photo smaller. Press Smaller, and see if my thumb goes away.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "photo-editor",
+            "subject": "dog",
+            "spoiler": {
+              "what": "thumb",
+              "at": "top left"
+            },
+            "start": {
+              "taken": true,
+              "still": true,
+              "close": true
+            },
+            "goals": [
+              {
+                "small": true
+              }
+            ],
+            "tools": [
+              "smaller"
+            ]
+          },
+          "answer": {
+            "taken": true,
+            "still": true,
+            "close": true,
+            "small": true
+          },
+          "react": {
+            "correct": "Ha! It's a tiny thumb now. But it's still there!",
+            "other": "Press Smaller."
+          }
+        }
+      },
+      {
+        "say": "Let's cut the thumb off! Press Crop, then the scissors next to my thumb.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "photo-editor",
+            "subject": "dog",
+            "spoiler": {
+              "what": "thumb",
+              "at": "top left"
+            },
+            "start": {
+              "taken": true,
+              "still": true,
+              "close": true
+            },
+            "goals": [
+              {
+                "clean": true,
+                "key": "clean"
+              },
+              {
+                "whole": true,
+                "key": "whole"
+              },
+              {
+                "small": false,
+                "key": "small"
+              }
+            ],
+            "tools": [
+              "smaller",
+              "crop"
+            ]
+          },
+          "answer": {
+            "taken": true,
+            "still": true,
+            "close": true,
+            "cut": [
+              2,
+              0,
+              0,
+              0
+            ]
+          },
+          "react": {
+            "correct": "Snip! Crop cuts off the edges.",
+            "other": "Press Crop. Then press the scissors at the top, next to my thumb.",
+            "clean": "I can still see my thumb. Cut a bit more off that side.",
+            "whole": "Oops, you cut the dog too! Press Undo, and cut less.",
+            "small": "The thumb has gone! Now make the photo big again."
+          }
+        }
+      },
+      {
+        "say": "Your turn. This photo is sideways, and too dark. Make it better!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "photo-editor",
+            "subject": "cat",
+            "start": {
+              "taken": true,
+              "still": true,
+              "close": true,
+              "turn": 1,
+              "light": -2
+            },
+            "goals": [
+              {
+                "turn": 0,
+                "key": "turn"
+              },
+              {
+                "light": 0,
+                "key": "light"
+              }
+            ],
+            "tools": [
+              "turn",
+              "light",
+              "crop"
+            ]
+          },
+          "answer": {
+            "taken": true,
+            "still": true,
+            "close": true,
+            "turn": 0,
+            "light": 0
+          },
+          "react": {
+            "correct": "Super! You turned it and made it brighter.",
+            "other": "Turn it round. Then make it brighter.",
+            "turn": "Press Turn till the cat is the right way up.",
+            "light": "Press Brighter or Darker till it looks just right."
           }
         }
       }
@@ -309,6 +387,245 @@
               "kind": "icon",
               "icon": "camera"
             }
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Turn the photo the right way up.",
+            "widget": {
+              "type": "photo-editor",
+              "subject": "rabbit",
+              "start": {
+                "taken": true,
+                "still": true,
+                "close": true,
+                "turn": 3
+              },
+              "goals": [
+                {
+                  "turn": 0
+                }
+              ],
+              "tools": [
+                "turn",
+                "light",
+                "crop"
+              ]
+            },
+            "answer": {
+              "taken": true,
+              "still": true,
+              "close": true,
+              "turn": 0
+            },
+            "answerText": "one turn",
+            "explain": "Turn goes a quarter of the way round."
+          },
+          {
+            "band": 1,
+            "prompt": "This photo is too dark. Make it better.",
+            "widget": {
+              "type": "photo-editor",
+              "subject": "owl",
+              "start": {
+                "taken": true,
+                "still": true,
+                "close": true,
+                "light": -1
+              },
+              "goals": [
+                {
+                  "light": 0
+                }
+              ],
+              "tools": [
+                "turn",
+                "light",
+                "crop"
+              ]
+            },
+            "answer": {
+              "taken": true,
+              "still": true,
+              "close": true,
+              "light": 0
+            },
+            "answerText": "brighter",
+            "explain": "Brighter lets you see it."
+          },
+          {
+            "band": 2,
+            "prompt": "Crop the bin out of the photo.",
+            "widget": {
+              "type": "photo-editor",
+              "subject": "castle",
+              "spoiler": {
+                "what": "wastebasket",
+                "at": "bottom right"
+              },
+              "start": {
+                "taken": true,
+                "still": true,
+                "close": true
+              },
+              "goals": [
+                {
+                  "clean": true
+                },
+                {
+                  "whole": true
+                }
+              ],
+              "tools": [
+                "turn",
+                "light",
+                "crop"
+              ]
+            },
+            "answer": {
+              "taken": true,
+              "still": true,
+              "close": true,
+              "cut": [
+                0,
+                2,
+                0,
+                0
+              ]
+            },
+            "answerText": "a bit off the right, or off the bottom",
+            "explain": "Crop cuts the edge off."
+          },
+          {
+            "band": 2,
+            "prompt": "This photo is upside down, and too bright. Make it better.",
+            "widget": {
+              "type": "photo-editor",
+              "subject": "snowman",
+              "start": {
+                "taken": true,
+                "still": true,
+                "close": true,
+                "turn": 2,
+                "light": 1
+              },
+              "goals": [
+                {
+                  "turn": 0
+                },
+                {
+                  "light": 0
+                }
+              ],
+              "tools": [
+                "turn",
+                "light",
+                "crop"
+              ]
+            },
+            "answer": {
+              "taken": true,
+              "still": true,
+              "close": true,
+              "turn": 0,
+              "light": 0
+            },
+            "answerText": "two turns, then darker",
+            "explain": "Two quarter turns make half a turn."
+          },
+          {
+            "band": 3,
+            "prompt": "This photo is sideways, with a thumb in it. Mend both.",
+            "widget": {
+              "type": "photo-editor",
+              "subject": "duck",
+              "spoiler": {
+                "what": "thumb",
+                "at": "top right"
+              },
+              "start": {
+                "taken": true,
+                "still": true,
+                "close": true,
+                "turn": 1
+              },
+              "goals": [
+                {
+                  "turn": 0
+                },
+                {
+                  "clean": true
+                },
+                {
+                  "whole": true
+                }
+              ],
+              "tools": [
+                "turn",
+                "light",
+                "crop"
+              ]
+            },
+            "answer": {
+              "taken": true,
+              "still": true,
+              "close": true,
+              "turn": 0,
+              "cut": [
+                0,
+                2,
+                0,
+                0
+              ]
+            },
+            "answerText": "turn it, then crop the thumb off",
+            "explain": "Turn it first. Then you can see which side to cut."
+          },
+          {
+            "band": 3,
+            "prompt": "Take a clear photo of the frog.",
+            "widget": {
+              "type": "photo-editor",
+              "subject": "frog",
+              "start": {
+                "light": -2
+              },
+              "goals": [
+                {
+                  "still": true
+                },
+                {
+                  "close": true
+                },
+                {
+                  "light": 0
+                },
+                {
+                  "taken": true
+                }
+              ],
+              "tools": [
+                "still",
+                "close",
+                "lamp",
+                "shutter"
+              ]
+            },
+            "answer": {
+              "taken": true,
+              "still": true,
+              "close": true,
+              "light": 0
+            },
+            "answerText": "hold still, get close, light on",
+            "explain": "Those three things make a photo clear."
           }
         ]
       }

@@ -1,5 +1,5 @@
 // Lessons where the child does the thing: a poster made with Pip in the text editor, circuits built and tested, a
-// spreadsheet that works things out, and files that are lost, saved, named and tidied.
+// spreadsheet that works things out, files that are lost, saved, named and tidied, and tools to make things with.
 import type { Page } from "@playwright/test";
 import type { Circuit } from "../src/core/circuit/circuit";
 import type { WidgetSpec } from "../src/core/content/types";
@@ -372,4 +372,120 @@ test("a pet is added to a database, and the questions after it use it too", asyn
   let asked = 0;
   await play(page, { sees: (s) => void (s.kind === "item" && s.item.widget.type === "database" && asked++) });
   expect(asked).toBeGreaterThan(0);
+});
+
+test("a real keyboard types on Pip's sign, and shift makes one capital", async ({ page }) => {
+  await openComputingLesson(page, "Y1", /^Making things on a computer/, "Use the keys on a keyboard");
+  await expectFits(page, "the keyboard");
+  await page.keyboard.type("pip");
+  await expect(bubble(page)).toContainText("That's my name!");
+  await button(page, "Next ▶").click();
+  for (let i = 0; i < 3; i++) await button(page, "delete").click();
+  await button(page, "shift").click();
+  for (const k of ["p", "i", "p"]) await button(page, k).click();
+  await expect(page.getByRole("img", { name: "the sign says: Pip" })).toBeVisible();
+  await expect(bubble(page)).toContainText("Shift makes a capital!");
+});
+
+test("a thumb is cropped out of a photo, but not the dog", async ({ page }) => {
+  await openComputingLesson(page, "Y2", /^Making things on a computer/, "Take a clear photo and improve it");
+  await button(page, "📷 Take the photo").click();
+  await expect(bubble(page)).toContainText("It's wobbly, dark and far away.");
+  await button(page, "Next ▶").click();
+  await button(page, "Get close").click();
+  await button(page, "Light on").click();
+  await button(page, "📷 Take the photo").click();
+  await button(page, "Check ✓").click();
+  await expect(bubble(page)).toContainText("It's still wobbly.");
+  await button(page, "Take it again").click();
+  await button(page, "Hold still").click();
+  await button(page, "📷 Take the photo").click();
+  await button(page, "Next ▶").click();
+  await button(page, "Smaller").click();
+  await expect(bubble(page)).toContainText("it's still there!");
+  await button(page, "Next ▶").click();
+  await button(page, "Crop").click();
+  await expectFits(page, "the photo");
+  const snip = button(page, "cut a strip off the left");
+  await snip.click();
+  await expect(page.getByRole("img", { name: /with a thumb in the top left corner/ })).toBeVisible();
+  await snip.click();
+  await expect(bubble(page)).toContainText("Crop cuts off the edges.");
+});
+
+test("a film is made with tiny moves, by dragging too", async ({ page }) => {
+  await openComputingLesson(page, "Y3", /^Making things on a computer/, "Make a stop-motion animation");
+  await expectFits(page, "the film studio");
+  const shoot = button(page, "📷 Take a photo");
+  await shoot.click();
+  const car = page.locator(".sm-drag");
+  const box = (await car.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 2, box.y + box.height / 2, { steps: 6 });
+  await page.mouse.up();
+  await shoot.click();
+  for (let i = 0; i < 2; i++) {
+    await button(page, "Tiny move").click();
+    await shoot.click();
+  }
+  await button(page, "Check ✓").click();
+  await expect(bubble(page)).toContainText("Press Play!");
+  await button(page, "▶ Play").click();
+  await expect(bubble(page)).toContainText("It moves!");
+});
+
+test("a cough is cut out of a recording", async ({ page }) => {
+  await openComputingLesson(page, "Y4", /^Making things on a computer/, "Record and edit sound");
+  await button(page, "▶ Listen").click();
+  await expect(bubble(page)).toContainText("I coughed!", { timeout: 20_000 });
+  await button(page, "Next ▶").click();
+  for (let i = 0; i < 2; i++) await button(page, "Trim start").click();
+  await button(page, "Next ▶").click();
+  await expectFits(page, "the recording");
+  await button(page, "cough, piece 1").click();
+  await button(page, "Split here").click();
+  await button(page, "I'm Pip., piece 2").click();
+  await button(page, "Split here").click();
+  await button(page, "I'm Pip., piece 3").click();
+  await button(page, "Delete piece").click(); // the wrong one
+  await button(page, "Undo").click();
+  await button(page, "cough, piece 2").click();
+  await button(page, "Delete piece").click();
+  await expect(bubble(page)).toContainText("No more cough!");
+});
+
+test("a robot is drawn with shapes that stay shapes", async ({ page }) => {
+  await openComputingLesson(page, "Y5", /^Making things on a computer/, "Draw with shapes");
+  await expectFits(page, "the drawing");
+  const drawing = page.getByRole("group", { name: "your drawing" });
+  await drawing.getByRole("button", { name: "head" }).click({ position: { x: 10, y: 10 } });
+  await button(page, "To back").click();
+  await expect(bubble(page)).toContainText("There's my face!");
+  await button(page, "Next ▶").click();
+  await drawing.getByRole("button", { name: "right eye" }).focus();
+  for (let i = 0; i < 22; i++) await page.keyboard.press("ArrowUp");
+  for (let i = 0; i < 16; i++) await page.keyboard.press("ArrowLeft");
+  await expect(bubble(page)).toContainText("every shape can still move");
+});
+
+test("a website gets a way in and a way out of every page", async ({ page }) => {
+  await openComputingLesson(page, "Y6", /^Making things on a computer/, "Make web pages with links");
+  await page.getByRole("link", { name: "Take the owl quiz" }).click();
+  await expect(page.getByText("owls.example/quiz")).toBeVisible();
+  await expect(bubble(page)).toContainText("We're stuck!");
+  await button(page, "Next ▶").click();
+  await button(page, "Add a link").click();
+  await button(page, "Click here").click();
+  await button(page, "Home").click();
+  await button(page, "Check ✓").click();
+  await expect(bubble(page)).toContainText("Click here to go where?");
+  await button(page, "take out the link Click here").click();
+  await button(page, "Add a link").click();
+  await button(page, "Back to Home").click();
+  await button(page, "Home").click();
+  await expect(bubble(page)).toContainText("Now nobody gets stuck");
+  await button(page, "Next ▶").click();
+  await expect(page.getByRole("button", { name: "open the page Nests, which nobody can get to" })).toBeVisible();
+  await expectFits(page, "the website");
 });

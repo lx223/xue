@@ -1012,6 +1012,20 @@ All three answer with the child's work as it ends up. Any work that meets every 
 | `{"filed": {"rocket": "Photos"}}` | it is in that folder |
 | `{"saved": true}`, `{"closed": true}`, `{"lost": true}` | their picture is saved; nothing is open; a picture was closed without saving |
 
+### Tools to make things with
+Six more widgets work the same way: a `start`, `goals`, and an answer that is the finished work, in the same form as `start`. Any work that meets every goal is right, and a goal's `key` picks the `react` line. The engines are in `src/core/making/`, with a comment on every goal.
+
+| Widget | Its work | Goals | Also needs |
+|---|---|---|---|
+| `typing`: a sign and a keyboard | `{"text": "Pip is in\nhello"}`. Letters, spaces and new lines only | `{"text": "Pip", "anyCase"?: true}` | |
+| `photo-editor`: a camera, then the photo it took | `{"taken", "still", "close", "light": -2 to 2, "turn": quarter turns, "small", "cut": [top, right, bottom, left]}`, all optional | the same fields but `cut`, and `clean` (the spoiler is cut out), `whole` (what it's of isn't cut) | `subject`, `tools`: `still close lamp shutter turn light crop smaller`, and `spoiler`?: `{"what": "thumb" or a picture, "at": "top left"}` |
+| `stop-motion`: a toy, a camera and a strip of photos | `{"frames": [{"at": 0 to 100, "hand"?: true}], "at": 5, "played"?: true}` | `frames` (at least), `reach`, `smooth` (no move is bigger), `jumpy` (some move is this big), `moving`, `hands`, `played` | `toy` |
+| `sound-editor`: a recording to split, trim and mix | `{"pieces": [["…", "Hello!", "cough"]], "music"?: 0 to 3, "played"?: true}`. `…` is a second of silence, `cough` and `bang` are noises, and Pip's voice says the rest | `starts`, `ends`, `without`, `keeps`, `music: [from, to]`, `played` | |
+| `shape-drawing`: shapes in layers | `{"shapes": [{"id": "left eye", "kind": "circle", "x", "y", "size", "colour", "group"?}]}`, from the back to the front, on a page 100 across | `over`, `on`, `above`, `level`, `same`, `grouped`, `kept`, `colours`, `has`, `right` | `tools`: `move layer size colour copy add group delete`. A new shape's id is its kind and a number: `circle 1` |
+| `website`: up to five pages, with links that work and a map | `{"at": "Home", "pages": [{"title": "Home", "rows": [{"text"}, {"link": words, "to": title}, {"picture", "credit"?: true}]}], "been"?: ["Quiz"]}` | `been`, `link`, `found` (every page can be got to), `home` (and got back from), `clear` (no "Click here"), `picture`, `allowed`, `credit` | `address` (end it in `.example`), `words` for links, `pictures`: `{"icon", "by", "licence": "CC BY" or "all rights reserved"}` |
+
+A child reads the names of shapes only if they use a screen reader, but name them well: "left eye", not "shape 3".
+
 ### Solids to turn, fold and fill
 Four activities and one visual let children handle solids. All of them can be dragged round, turned with the arrow keys, or turned with the buttons.
 

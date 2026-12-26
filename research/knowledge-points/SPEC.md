@@ -65,7 +65,7 @@ A curriculum graph: objectives (one per National Curriculum statement or equival
 
 ## Interaction vocabulary (use these names; add `other:<name>` only if none fits and list it in your README)
 
-number-entry, text-entry, single-choice, multi-choice, true-false, drag-order, drag-sort, match-pairs, fill-blanks, number-line-place, number-line-read, clock-read, clock-set, coin-select, money-entry, shade-fraction, array-build, base-10-build, bar-model, shape-pick, shape-draw, measure-read, plot-point, graph-read, graph-draw, table-fill, chart-read, chart-build, tally, label-diagram, highlight-text, sentence-build, word-build, audio-choice, equation-entry, algebra-entry, place-objects, bundle-tens, tens-ones, exact-entry, touch-count, written-method, code-read, code-build, text-editor, circuit-build, magnet-lab, light-lab, spreadsheet, database, file-desk, moon-orbit, solid-count, net-fold, net-build, cube-fill
+number-entry, text-entry, single-choice, multi-choice, true-false, drag-order, drag-sort, match-pairs, fill-blanks, number-line-place, number-line-read, clock-read, clock-set, coin-select, money-entry, shade-fraction, array-build, base-10-build, bar-model, shape-pick, shape-draw, measure-read, plot-point, graph-read, graph-draw, table-fill, chart-read, chart-build, tally, label-diagram, highlight-text, sentence-build, word-build, audio-choice, equation-entry, algebra-entry, place-objects, bundle-tens, tens-ones, exact-entry, touch-count, written-method, code-read, code-build, text-editor, circuit-build, magnet-lab, light-lab, spreadsheet, database, file-desk, typing, photo-editor, stop-motion, sound-editor, shape-drawing, website, moon-orbit, solid-count, net-fold, net-build, cube-fill
 
 ## Representations vocabulary (same rule)
 
