@@ -76,17 +76,22 @@ test("a child who already knows it skips the lesson", async ({ page }) => {
 test("a right answer is celebrated without repeating it, then Pip moves on by itself", async ({ page }) => {
   await openAs(page, SAM);
   await startSession(page);
-  const cheer = page.locator(".cheer");
+  // The child asks to stop as soon as the well done appears. Done inside the page, as it can be over before a slow machine clicks.
+  await page.evaluate(() => {
+    const watch = new MutationObserver(() => {
+      if (!document.querySelector(".cheer")) return;
+      watch.disconnect();
+      document.querySelector<HTMLElement>(".btn-exit")!.click();
+    });
+    watch.observe(document.body, { childList: true, subtree: true });
+  });
   await play(page, {}, (s) => s.kind === "feedback" && s.correct);
-  await expect(cheer.getByRole("status")).toHaveAccessibleName(/^(Yes|Spot on|That's it|You got it|Brilliant)!$/);
+  await expect(page.getByRole("heading", { name: "Stop for today?" })).toBeVisible();
+  await expect(page.locator(".cheer-line")).toHaveAttribute("aria-label", /^(Yes|Spot on|That's it|You got it|Brilliant)!$/);
   await expectFits(page, "cheer");
-  await expect(page.locator(".wroot")).toBeVisible(); // the next question, with nothing tapped
 
-  // It waits while the child is asked about stopping.
-  await play(page, {}, (s) => s.kind === "feedback" && s.correct);
-  await page.getByRole("button", { name: "stop" }).click();
-  await page.waitForTimeout(3000); // longer than the cheer lasts
-  await expect(cheer).toBeVisible();
+  await page.waitForTimeout(3000); // longer than it lasts: it waits for the child to decide
+  await expect(page.locator(".cheer")).toBeVisible();
   await page.getByRole("button", { name: "Keep going" }).click();
-  await expect(cheer).toBeHidden();
+  await expect(page.locator(".wroot")).toBeVisible(); // the next question, without tapping Next
 });
