@@ -12,6 +12,8 @@ import { BIG, type FilmWork, TINY } from "../src/core/making/film";
 import { type Made, MAKERS, type MakerSpec } from "../src/core/making/making";
 import { type DrawWork, withGroup } from "../src/core/making/drawing";
 import { allOf, type SoundWork } from "../src/core/making/sound";
+import type { NetWork } from "../src/core/making/network";
+import type { FindWork } from "../src/core/making/searching";
 import type { PretendWork } from "../src/core/making/pretend";
 import type { TrainWork } from "../src/core/making/train";
 import { act, type BalanceProps, type BalanceWork, type Move as Doing, type Side, SIDES as PANS, tips } from "../src/core/making/balance";
@@ -350,6 +352,8 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
     case "balance-scale":
     case "sentence-train":
     case "pretend-screen":
+    case "network-build":
+    case "search-engine":
     case "shape-moves":
       if (answer !== widget.start) await make(page, widget, answer as Made);
       return check.click();
@@ -589,7 +593,7 @@ async function solve(root: Locator, widget: BalanceProps & { start: BalanceWork 
 
 /** Make with the tool what the answer made, one tap at a time. Leaves the step unmarked. */
 export async function make(page: Page, widget: Extract<WidgetSpec, { type: MakerSpec["type"] }>, answer: Made) {
-  const root = page.locator(".ps, .tr, .bs, .ty, .ph, .sm, .se, .sd, .ws, .pu, .sw, .pg, .ld, .st");
+  const root = page.locator(".nb, .fe, .ps, .tr, .bs, .ty, .ph, .sm, .se, .sd, .ws, .pu, .sw, .pg, .ld, .st");
   const press = (name: string | RegExp) => root.getByRole("button", { name, exact: true }).click();
   if (widget.type === "typing") {
     let now = widget.start.text;
@@ -799,6 +803,27 @@ export async function make(page: Page, widget: Extract<WidgetSpec, { type: Maker
       await root.locator(`[data-act="${id}"]`).click();
       await mark(); // a row can come up later
     }
+  } else if (widget.type === "network-build") {
+    const want = answer as NetWork;
+    const now = widget.start.links;
+    for (const link of [...now.filter((x) => !want.links.includes(x)), ...want.links.filter((x) => !now.includes(x))]) {
+      if (await page.locator(".together[data-done]").isVisible()) return; // done as soon as the goals are met
+      for (const id of link.split("-")) await root.locator(`[data-part="${id}"]`).click();
+    }
+    for (const id of want.sent ?? []) {
+      if (await page.locator(".together[data-done]").isVisible()) return;
+      const button = root.locator(`[data-send="${id}"]`);
+      await button.click();
+      await expect(button.or(page.locator(".together[data-done]"))).toBeVisible();
+      await expect(root.locator(".nb-moving")).toHaveCount(0, { timeout: 15_000 }); // it takes its time
+    }
+    for (const n of want.order ?? []) await press(new RegExp(`^packet ${n} `));
+  } else if (widget.type === "search-engine") {
+    const want = answer as FindWork;
+    const done = () => page.locator(".together[data-done]").isVisible();
+    for (const id of (want.been ?? []).slice(widget.start.been?.length ?? 0)) if (!(await done())) await root.locator(`[data-page="${id}"]`).click();
+    for (const w of widget.words) if (want.words.includes(w) !== widget.start.words.includes(w) && !(await done())) await root.locator(".fe-words").getByRole("button", { name: w, exact: true }).click();
+    for (const c of widget.counting ?? []) if (!!want.counts?.includes(c) !== !!widget.start.counts?.includes(c) && !(await done())) await root.locator(`[data-count="${c}"]`).click();
   } else if (widget.type === "word-swap") {
     for (const [i, word] of (answer as SwapWork).picked.entries()) {
       if (word === widget.start.picked[i]) continue;
@@ -905,7 +930,7 @@ export function wrongAnswer(a: Answer, widget: WidgetSpec): Answer {
   if (widget.type === "equation-entry") return "1 = 2";
   if (widget.type === "single-choice" || widget.type === "audio-choice") return widget.options!.find((o) => o.value !== a)!.value;
   if (widget.type === "word-build" || widget.type === "sentence-build") return [...(a as string[])].reverse();
-  if (["text-editor", "circuit-build", "spreadsheet", "file-desk", "typing", "photo-editor", "stop-motion", "sound-editor", "shape-drawing", "website", "punctuate", "word-swap", "pegboard", "lucky-dip", "shape-moves", "balance-scale", "sentence-train", "pretend-screen"].includes(widget.type)) return (widget as Extract<WidgetSpec, { type: "text-editor" }>).start; // handed in as it was
+  if (["text-editor", "circuit-build", "spreadsheet", "file-desk", "typing", "photo-editor", "stop-motion", "sound-editor", "shape-drawing", "website", "punctuate", "word-swap", "pegboard", "lucky-dip", "shape-moves", "balance-scale", "sentence-train", "pretend-screen", "network-build", "search-engine"].includes(widget.type)) return (widget as Extract<WidgetSpec, { type: "text-editor" }>).start; // handed in as it was
   if (widget.type === "database") return (widget.start ??= {});
   if (widget.type === "magnet-lab") return widget.start ?? { tried: [] };
   if (widget.type === "light-lab") return (widget.start ??= startOf(widget)); // handed in as it was
