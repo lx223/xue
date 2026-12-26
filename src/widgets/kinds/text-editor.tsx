@@ -80,6 +80,11 @@ export const widget = defineWidget("text-editor", ({ spec, onAnswer, onWork }) =
     const i = indexOf(placeOf(document.elementFromPoint(e.clientX, e.clientY)));
     if (i >= 0 && i !== range[1]) setRange([range[0], i]);
   };
+  /** Safari on a Mac doesn't focus a button that is pressed, and the keyboard shortcuts need the focus in here. */
+  const letGo = (e: PointerEvent) => {
+    sliding.current = false;
+    (e.target as Element).closest<HTMLElement>("[data-place]")?.focus({ preventScroll: true });
+  };
   const pickLine = (n: number) => {
     setNote("");
     setRange(lineRange(all, n));
@@ -148,7 +153,7 @@ export const widget = defineWidget("text-editor", ({ spec, onAnswer, onWork }) =
   return (
     <div className="widget-choice te">
       {spec.show && <VisualView visual={spec.show} />}
-      <div className="te-app" onKeyDown={onKey}>
+      <div className="te-app" tabIndex={-1} onKeyDown={onKey}>
         <div className="te-bar" role="toolbar" aria-label="change the page">
           {MARK_BUTTONS.map(({ mark, letter }) => tool(mark, mark, <span className={`te-${mark}`}>{letter}</span>, () => restyle((d, p) => toggleMark(d, p, mark)), allMarked(doc, picked, mark)))}
           {tool("size", "smaller", <span className="te-a-small">A<sup>−</sup></span>, () => restyle((d, p) => resize(d, p, -1)))}
@@ -175,7 +180,7 @@ export const widget = defineWidget("text-editor", ({ spec, onAnswer, onWork }) =
             ))}
           </div>
         )}
-        <div className="te-page" ref={page} role="group" aria-label="your page" onPointerDown={pickFrom} onPointerMove={slide} onPointerUp={() => (sliding.current = false)} onPointerCancel={() => (sliding.current = false)}>
+        <div className="te-page" ref={page} role="group" aria-label="your page" onPointerDown={pickFrom} onPointerMove={slide} onPointerUp={letGo} onPointerCancel={() => (sliding.current = false)}>
           {doc.map((l, n) =>
             typing === n && !isNew ? (
               editing
