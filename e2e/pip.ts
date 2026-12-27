@@ -4,7 +4,7 @@
 import { gunzipSync } from "node:zlib";
 import { expect, type Locator, type Page, type Request, test as base } from "@playwright/test";
 import type { Circuit } from "../src/core/circuit/circuit";
-import type { CodeBlock } from "../src/core/code/program";
+import { type CodeBlock, codeRows } from "../src/core/code/program";
 import type { Answer, WidgetSpec } from "../src/core/content/types";
 import type { DataWork } from "../src/core/database/database";
 import { type DeskWork, MINE } from "../src/core/files/files";
@@ -39,6 +39,8 @@ import type { FoldWork } from "../src/core/making/folding";
 import type { PatternWork } from "../src/core/making/patterns";
 import { hopsOf } from "../src/core/making/hops";
 import { type NumberWork } from "../src/core/making/number-machine";
+import { DEVICES, type DeviceWork, STUFF } from "../src/core/making/devices";
+import { type GuessWork } from "../src/core/making/guessing";
 import { type PackWork } from "../src/core/making/packing";
 import { saySize, type SizeWork } from "../src/core/making/true-size";
 import { go, type TimeWork, TRIPS } from "../src/core/making/time-travel";
@@ -303,13 +305,41 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
     case "sentence-build":
       for (const tile of answer as string[]) await root.locator(".w-tile-pool .w-tile:enabled").getByText(tile, { exact: true }).first().click();
       return check.click();
+    case "code-read": {
+      const at = answer as { x: number; y: number };
+      if (widget.tap === "cell") await root.locator(`[data-cell="${at.x},${at.y}"]`).click();
+      else if (widget.tap === "block") await root.locator(".cb-list > li").nth(codeRows(widget.code).findIndex((r) => r.path === answer)).getByRole("button").click();
+      else if (widget.options) return root.locator(".btn-choice").nth(widget.options.findIndex((o) => o.value === answer)).click();
+      else await (widget.input === "text" ? root.getByRole("textbox").fill(String(answer)) : type(answer as number));
+      return check.click();
+    }
     case "code-build": {
-      // the palette's blocks move one step, so "move 3" is three taps
       const blocks = root.getByRole("group", { name: "blocks to use" }).getByRole("button");
-      for (const b of answer as CodeBlock[]) {
-        const at = widget.palette.findIndex((p) => p.do === b.do);
-        for (let n = 0; n < Number("steps" in b ? (b.steps ?? 1) : 1); n++) await blocks.nth(at).click();
+      const script = root.getByRole("group", { name: "your program" });
+      const bare = (b: CodeBlock) => JSON.stringify({ ...b, ...("body" in b ? { body: [] } : {}), ...("then" in b ? { then: [] } : {}), ...("else" in b ? { else: [] } : {}) });
+      for (let n = widget.start?.length ?? 0; n > 0; n--) { // start again from nothing: each block goes with what is inside it
+        await script.locator(".w-block").first().locator(".cb").first().click();
+        await root.getByRole("button", { name: "remove block" }).click();
       }
+      const put = async (list: CodeBlock[], at: string) => {
+        for (const [i, b] of list.entries()) {
+          const slot = script.locator(`[data-slot="${at}#${i}"]`);
+          if ((await slot.getAttribute("aria-pressed")) !== "true") await slot.click();
+          const same = widget.palette.findIndex((p) => bare(p) === bare(b));
+          const pick = same < 0 ? widget.palette.findIndex((p) => p.do === b.do) : same;
+          // a palette whose blocks only move one step: "move 3" is three taps
+          for (let n = 0; n < (same < 0 && "steps" in b ? Number(b.steps ?? 1) : 1); n++) await blocks.nth(pick).click();
+          const from = widget.palette[pick];
+          if (same < 0 && b.do === "repeat" && from.do === "repeat") { // a loop whose number has to be changed
+            await script.locator(".w-block > .cb").filter({ hasText: "repeat" }).last().click();
+            for (let n = 0; n < Math.abs(Number(b.times) - Number(from.times)); n++) await root.getByRole("button", { name: Number(b.times) > Number(from.times) ? "bigger number" : "smaller number" }).click();
+          }
+          if ("body" in b) await put(b.body, `${at}${i}.`);
+          if ("then" in b) await put(b.then, `${at}${i}.`);
+          if ("else" in b && b.else) await put(b.else, `${at}${i}.e`);
+        }
+      };
+      await put(answer as CodeBlock[], "");
       return check.click();
     }
     case "match-pairs":
@@ -465,6 +495,8 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
     case "true-size":
     case "number-machine":
     case "pack-it":
+    case "try-device":
+    case "guess-number":
     case "shape-moves":
       if (answer !== widget.start) await make(page, widget, answer as Made);
       return check.click();
@@ -704,7 +736,7 @@ async function solve(root: Locator, widget: BalanceProps & { start: BalanceWork 
 
 /** Make with the tool what the answer made, one tap at a time. Leaves the step unmarked. */
 export async function make(page: Page, widget: Extract<WidgetSpec, { type: MakerSpec["type"] }>, answer: Made) {
-  const root = page.locator(".sb, .fc, .hs, .pm, .tm, .ts, .nm, .pk, .sp-shop, .sk, .ho, .cv, .os, .hu, .wm, .wc, .wq, .lv, .ev, .fw, .so, .tb, .mt, .ve, .pt, .nb, .fe, .ps, .tr, .bs, .ty, .ph, .sm, .se, .sd, .ws, .pu, .sw, .pg, .ld, .st");
+  const root = page.locator(".sb, .fc, .hs, .pm, .tm, .ts, .nm, .pk, .td, .gn, .sp-shop, .sk, .ho, .cv, .os, .hu, .wm, .wc, .wq, .lv, .ev, .fw, .so, .tb, .mt, .ve, .pt, .nb, .fe, .ps, .tr, .bs, .ty, .ph, .sm, .se, .sd, .ws, .pu, .sw, .pg, .ld, .st");
   const press = (name: string | RegExp) => root.getByRole("button", { name, exact: true }).click();
   if (widget.type === "typing") {
     let now = widget.start.text;
@@ -1065,6 +1097,16 @@ export async function make(page: Page, widget: Extract<WidgetSpec, { type: Maker
       if (!widget.keys) for (const d of String(n)) await press(d);
       await press(widget.keys ? String(n) : "Make it!");
     }
+  } else if (widget.type === "try-device") {
+    for (const g of (answer as DeviceWork).did.slice(widget.start.did.length)) {
+      if (widget.things.length > 1) await root.locator(".td-things").getByRole("button", { name: STUFF[g.give].name, exact: true }).click();
+      await root.locator(".td-devices").getByRole("button", { name: DEVICES[g.use].name, exact: true }).click();
+    }
+  } else if (widget.type === "guess-number") {
+    for (const n of (answer as GuessWork).guesses) {
+      for (const d of String(n)) await press(d);
+      await press("Guess!");
+    }
   } else if (widget.type === "pack-it") {
     const want = answer as PackWork;
     const { numbers, by, rows, words } = widget;
@@ -1338,7 +1380,7 @@ export function wrongAnswer(a: Answer, widget: WidgetSpec): Answer {
   if (widget.type === "equation-entry") return "1 = 2";
   if (widget.type === "single-choice" || widget.type === "audio-choice") return widget.options!.find((o) => o.value !== a)!.value;
   if (widget.type === "word-build" || widget.type === "sentence-build") return [...(a as string[])].reverse();
-  if (["fold-and-cut", "hide-and-seek", "pattern-maker", "time-machine", "true-size", "number-machine", "pack-it", "text-editor", "circuit-build", "spreadsheet", "file-desk", "typing", "photo-editor", "stop-motion", "sound-editor", "shape-drawing", "website", "punctuate", "word-swap", "pegboard", "lucky-dip", "shape-moves", "balance-scale", "sentence-train", "pretend-screen", "network-build", "search-engine", "video-editor", "photo-tricks", "material-lab", "test-bench", "sorting-game", "food-web", "who-survives", "living-lab", "word-machine", "word-cut", "word-squash", "clue-hunt", "on-stage", "conversation", "word-homes", "cut-stick", "spell-shop", "side-by-side", "space-lab"].includes(widget.type)) return (widget as Extract<WidgetSpec, { type: "text-editor" }>).start; // handed in as it was
+  if (["fold-and-cut", "hide-and-seek", "pattern-maker", "time-machine", "true-size", "number-machine", "pack-it", "try-device", "guess-number", "text-editor", "circuit-build", "spreadsheet", "file-desk", "typing", "photo-editor", "stop-motion", "sound-editor", "shape-drawing", "website", "punctuate", "word-swap", "pegboard", "lucky-dip", "shape-moves", "balance-scale", "sentence-train", "pretend-screen", "network-build", "search-engine", "video-editor", "photo-tricks", "material-lab", "test-bench", "sorting-game", "food-web", "who-survives", "living-lab", "word-machine", "word-cut", "word-squash", "clue-hunt", "on-stage", "conversation", "word-homes", "cut-stick", "spell-shop", "side-by-side", "space-lab"].includes(widget.type)) return (widget as Extract<WidgetSpec, { type: "text-editor" }>).start; // handed in as it was
   if (widget.type === "database") return (widget.start ??= {});
   if (widget.type === "magnet-lab") return widget.start ?? { tried: [] };
   if (widget.type === "light-lab") return (widget.start ??= startOf(widget)); // handed in as it was
@@ -1361,6 +1403,9 @@ export function wrongAnswer(a: Answer, widget: WidgetSpec): Answer {
   }
   if (widget.type === "net-fold") return widget.opposite ? ["A", "B", "C"].find((x) => x !== a && x !== widget.opposite)! : (widget.start ?? "flat");
   if (widget.type === "number-line-place") return Math.abs(Number(a) - Number(widget.min)) < 1e-9 ? Number(widget.max) : Number(widget.min);
+  if (widget.type === "code-read" && widget.tap === "block") return codeRows(widget.code).find((r) => r.block && r.path !== a)!.path;
+  if (widget.type === "code-read" && widget.options) return widget.options.find((o) => o.value !== a)!.value;
+  if (widget.type === "code-build") return [widget.palette.find((p) => JSON.stringify(p) !== JSON.stringify((a as CodeBlock[])[0]))!];
   if (widget.type === "algebra-entry") return `${a as string} + 1`;
   if (widget.type === "place-objects") return Array.isArray(a) ? [(a as number[])[0] ? 0 : 1, ...(a as number[]).slice(1)] : a ? (a as number) - 1 : 1;
   if (typeof a === "number") return a + 1;

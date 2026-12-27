@@ -15,76 +15,29 @@
     "title": "Changing the order changes the result",
     "beats": [
       {
-        "scene": "CodeRun",
-        "props": {
-          "code": [
-            {
-              "do": "move",
-              "steps": 2
-            },
-            {
-              "do": "right"
-            },
-            {
-              "do": "move",
-              "steps": 1
-            }
-          ],
-          "world": {
-            "cols": 5,
-            "rows": 3,
-            "start": [
-              0,
-              2
+        "say": "I swapped my two steps. I thought it wouldn't matter! Press Run. Then put them right.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "code-build",
+            "palette": [
+              {
+                "do": "right"
+              },
+              {
+                "do": "move",
+                "steps": 2
+              }
             ],
-            "dir": "up"
-          }
-        },
-        "seconds": 6,
-        "say": "Move 2, then turn right, then move 1. It stops here."
-      },
-      {
-        "scene": "CodeRun",
-        "props": {
-          "code": [
-            {
-              "do": "move",
-              "steps": 1
-            },
-            {
-              "do": "right"
-            },
-            {
-              "do": "move",
-              "steps": 2
-            }
-          ],
-          "world": {
-            "cols": 5,
-            "rows": 3,
             "start": [
-              0,
-              2
+              {
+                "do": "move",
+                "steps": 2
+              },
+              {
+                "do": "right"
+              }
             ],
-            "dir": "up"
-          }
-        },
-        "seconds": 6,
-        "say": "Now the same steps in a new order. It stops somewhere else!"
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "order matters"
-        },
-        "seconds": 4,
-        "say": "Same steps, different order, different result."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "code",
             "world": {
               "cols": 4,
               "rows": 3,
@@ -98,101 +51,115 @@
                 2
               ]
             }
-          }
-        },
-        "seconds": 9,
-        "say": "I swapped turn right and move 2. I thought it wouldn't matter! Which one stops at the flag?",
-        "yourTurn": {
-          "widget": {
-            "type": "single-choice",
-            "options": [
-              {
-                "visual": {
-                  "kind": "code",
-                  "code": [
-                    {
-                      "do": "right"
-                    },
-                    {
-                      "do": "move",
-                      "steps": 2
-                    }
-                  ]
-                },
-                "alt": "turn right, then move 2",
-                "value": "a"
-              },
-              {
-                "visual": {
-                  "kind": "code",
-                  "code": [
-                    {
-                      "do": "move",
-                      "steps": 2
-                    },
-                    {
-                      "do": "right"
-                    }
-                  ]
-                },
-                "alt": "move 2, then turn right",
-                "value": "b"
-              }
-            ],
-            "readOptions": true
           },
-          "answer": "a",
-          "diagnose": [
+          "answer": [
             {
-              "response": "b",
-              "key": "order_never_matters"
+              "do": "right"
+            },
+            {
+              "do": "move",
+              "steps": 2
             }
           ],
           "react": {
-            "correct": "Yes! Turn to face the flag, then move.",
-            "other": "Turn right first. Then it moves to the flag.",
-            "order_never_matters": "I thought so too! But it goes up, not along."
+            "correct": "The same steps, in a new order, and the robot ends up somewhere else!",
+            "other": "Tap turn right. Then use ▲ to move it up."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
+        "say": "Order matters at home, too. I ate my toast, and then I toasted the bread! Put it right.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "drag-order",
             "items": [
               {
-                "kind": "icon",
-                "icon": "bread"
+                "label": "eat it",
+                "value": "eat it"
               },
               {
-                "kind": "icon",
-                "icon": "butter"
+                "label": "butter the toast",
+                "value": "butter the toast"
+              },
+              {
+                "label": "toast the bread",
+                "value": "toast the bread"
+              },
+              {
+                "label": "get the bread",
+                "value": "get the bread"
               }
             ]
+          },
+          "answer": [
+            "get the bread",
+            "toast the bread",
+            "butter the toast",
+            "eat it"
+          ],
+          "react": {
+            "correct": "Crunch! Now it makes sense.",
+            "other": "What do you need before you can toast it?"
           }
-        },
-        "seconds": 5,
-        "say": "Your turn. Which two steps could swap and still work?",
+        }
+      },
+      {
+        "say": "But sometimes order doesn't matter! Which pairs can you swap?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "drag-sort",
+            "items": [
               {
-                "label": "Get the bread. Get the butter.",
-                "value": "Get the bread. Get the butter."
+                "label": "get the bread, get the butter",
+                "value": "get the bread, get the butter"
               },
               {
-                "label": "Toast the bread. Eat the toast.",
-                "value": "Toast the bread. Eat the toast."
+                "label": "put on socks, put on shoes",
+                "value": "put on socks, put on shoes"
+              },
+              {
+                "label": "put on a hat, put on gloves",
+                "value": "put on a hat, put on gloves"
+              },
+              {
+                "label": "open the door, walk through",
+                "value": "open the door, walk through"
               }
             ],
-            "readOptions": true
+            "buckets": [
+              {
+                "label": "can swap",
+                "value": "can swap"
+              },
+              {
+                "label": "can’t swap",
+                "value": "can’t swap"
+              }
+            ]
           },
-          "answer": "Get the bread. Get the butter.",
+          "answer": [
+            [
+              "get the bread, get the butter",
+              "can swap"
+            ],
+            [
+              "put on socks, put on shoes",
+              "can’t swap"
+            ],
+            [
+              "put on a hat, put on gloves",
+              "can swap"
+            ],
+            [
+              "open the door, walk through",
+              "can’t swap"
+            ]
+          ],
           "react": {
-            "correct": "Yes! You can get those in any order.",
-            "other": "You can get bread or butter first. But you can't eat toast before you make it."
+            "correct": "Always ask: does the second step need the first?",
+            "other": "Try it in your head, the other way round. Does it still work?"
           }
         }
       }
@@ -308,103 +275,278 @@
     {
       "generator": "question-bank",
       "params": {
-        "rep": "sentence",
+        "rep": "picture",
         "questions": [
           {
             "band": 1,
-            "prompt": "Put the steps in order.",
-            "order": [
-              "Open the door",
-              "Walk through",
-              "Close the door"
+            "prompt": "Put the steps right, so the robot gets to the flag.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "right"
+                },
+                {
+                  "do": "move",
+                  "steps": 1
+                }
+              ],
+              "start": [
+                {
+                  "do": "move",
+                  "steps": 1
+                },
+                {
+                  "do": "right"
+                }
+              ],
+              "world": {
+                "cols": 2,
+                "rows": 3,
+                "start": [
+                  0,
+                  1
+                ],
+                "dir": "up",
+                "goal": [
+                  1,
+                  1
+                ]
+              }
+            },
+            "answer": [
+              {
+                "do": "right"
+              },
+              {
+                "do": "move",
+                "steps": 1
+              }
             ],
-            "explain": "Open it, walk through, close it.",
-            "ends": [
-              "first",
-              "last"
-            ]
+            "answerText": "turn right; move 1",
+            "explain": "It has to turn before it moves."
           },
           {
             "band": 1,
-            "prompt": "Which order works?",
-            "options": [
-              "Wash up, then dry up",
-              "Dry up, then wash up"
+            "prompt": "Put the steps in order.",
+            "widget": {
+              "type": "drag-order",
+              "items": [
+                {
+                  "label": "close the box",
+                  "value": "close the box"
+                },
+                {
+                  "label": "take out a toy",
+                  "value": "take out a toy"
+                },
+                {
+                  "label": "open the box",
+                  "value": "open the box"
+                }
+              ]
+            },
+            "answer": [
+              "open the box",
+              "take out a toy",
+              "close the box"
             ],
-            "answer": "Wash up, then dry up",
-            "explain": "The plates need washing before you dry them.",
-            "wrong": [
-              {
-                "answer": "Dry up, then wash up",
-                "id": "order_never_matters"
-              }
-            ]
+            "answerText": "open the box, take out a toy, close the box",
+            "explain": "You can't take a toy from a closed box."
           },
           {
             "band": 2,
-            "prompt": "Which two steps could swap places?",
-            "options": [
-              "Put in the pencils. Put in the books.",
-              "Unzip the bag. Put in the books.",
-              "Zip up the bag. Carry it."
+            "prompt": "Put the steps right.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "right"
+                },
+                {
+                  "do": "move",
+                  "steps": 1
+                },
+                {
+                  "do": "move",
+                  "steps": 2
+                }
+              ],
+              "start": [
+                {
+                  "do": "move",
+                  "steps": 1
+                },
+                {
+                  "do": "right"
+                },
+                {
+                  "do": "move",
+                  "steps": 2
+                }
+              ],
+              "world": {
+                "cols": 4,
+                "rows": 3,
+                "start": [
+                  0,
+                  2
+                ],
+                "dir": "up",
+                "goal": [
+                  1,
+                  0
+                ]
+              }
+            },
+            "answer": [
+              {
+                "do": "move",
+                "steps": 2
+              },
+              {
+                "do": "right"
+              },
+              {
+                "do": "move",
+                "steps": 1
+              }
             ],
-            "answer": "Put in the pencils. Put in the books.",
-            "explain": "Pencils or books can go in first. The bag must be open though."
+            "answerText": "move 2; turn right; move 1",
+            "explain": "Move 2 first, then turn, then move 1."
           },
           {
             "band": 2,
-            "prompt": "True or false?",
-            "statement": "Swapping two steps always changes the result.",
-            "answer": false,
-            "explain": "Not always. You can put on a hat or a scarf first.",
-            "answerText": "that's false"
-          },
-          {
-            "band": 3,
-            "prompt": "True or false?",
-            "statement": "Swapping two steps never changes the result.",
-            "answer": false,
-            "explain": "Often it does. Shoes before socks doesn't work.",
-            "answerText": "that's false",
-            "wrong": [
-              {
-                "answer": true,
-                "id": "order_never_matters"
-              }
-            ]
-          },
-          {
-            "band": 3,
-            "prompt": "Put the algorithm for posting a parcel in order.",
-            "order": [
-              "Find a box",
-              "Put the present in",
-              "Tape the box shut",
-              "Write the address",
-              "Take it to the post office"
+            "prompt": "Which pairs can you swap?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "wash the apple, eat it",
+                  "value": "wash the apple, eat it"
+                },
+                {
+                  "label": "draw a sun, draw a tree",
+                  "value": "draw a sun, draw a tree"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "can swap",
+                  "value": "can swap"
+                },
+                {
+                  "label": "can’t swap",
+                  "value": "can’t swap"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "wash the apple, eat it",
+                "can’t swap"
+              ],
+              [
+                "draw a sun, draw a tree",
+                "can swap"
+              ]
             ],
-            "explain": "The present goes in before you tape it shut.",
-            "ends": [
-              "first",
-              "last"
-            ]
+            "answerText": "can swap: draw a sun, draw a tree; can’t swap: wash the apple, eat it",
+            "explain": "The apple has to be washed before you eat it."
           },
           {
             "band": 3,
-            "prompt": "Which swap would spoil the cake?",
-            "options": [
-              "Bake it before you mix it",
-              "Add sugar before flour",
-              "Get a bowl before a spoon"
-            ],
-            "answer": "Bake it before you mix it",
-            "explain": "You must mix it before it is baked.",
-            "wrong": [
-              {
-                "answer": "Add sugar before flour",
-                "id": "picks_similar_program"
+            "prompt": "Same three steps, new order. Get to the flag.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "right"
+                },
+                {
+                  "do": "move",
+                  "steps": 1
+                },
+                {
+                  "do": "move",
+                  "steps": 2
+                }
+              ],
+              "start": [
+                {
+                  "do": "move",
+                  "steps": 2
+                },
+                {
+                  "do": "right"
+                },
+                {
+                  "do": "move",
+                  "steps": 1
+                }
+              ],
+              "world": {
+                "cols": 4,
+                "rows": 3,
+                "start": [
+                  0,
+                  2
+                ],
+                "dir": "up",
+                "goal": [
+                  2,
+                  1
+                ]
               }
-            ]
+            },
+            "answer": [
+              {
+                "do": "move",
+                "steps": 1
+              },
+              {
+                "do": "right"
+              },
+              {
+                "do": "move",
+                "steps": 2
+              }
+            ],
+            "answerText": "move 1; turn right; move 2",
+            "explain": "Up 1, turn, then along 2."
+          },
+          {
+            "band": 3,
+            "prompt": "Put the steps in order.",
+            "widget": {
+              "type": "drag-order",
+              "items": [
+                {
+                  "label": "water it",
+                  "value": "water it"
+                },
+                {
+                  "label": "cover it with soil",
+                  "value": "cover it with soil"
+                },
+                {
+                  "label": "dig a hole",
+                  "value": "dig a hole"
+                },
+                {
+                  "label": "drop in the seed",
+                  "value": "drop in the seed"
+                }
+              ]
+            },
+            "answer": [
+              "dig a hole",
+              "drop in the seed",
+              "cover it with soil",
+              "water it"
+            ],
+            "answerText": "dig a hole, drop in the seed, cover it with soil, water it",
+            "explain": "The seed needs a hole first."
           }
         ]
       }

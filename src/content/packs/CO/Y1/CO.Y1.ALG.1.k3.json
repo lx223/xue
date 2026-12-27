@@ -15,134 +15,170 @@
     "title": "A program tells a device what to do",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "robot"
-          }
-        },
-        "seconds": 5,
-        "say": "My robot can't think. So how does it know?"
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "program",
-          "sub": "steps a device can run"
-        },
-        "seconds": 5,
-        "say": "Someone gives it steps. Those steps are a program."
-      },
-      {
-        "scene": "CodeRun",
-        "props": {
-          "code": [
-            {
-              "do": "move"
-            },
-            {
-              "do": "right"
-            },
-            {
-              "do": "move"
-            }
-          ],
-          "world": {
-            "cols": 3,
-            "rows": 3,
-            "start": [
-              0,
-              0
-            ],
-            "dir": "right"
-          }
-        },
-        "seconds": 6,
-        "say": "Here is a program. The robot does each step."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "robot"
-          }
-        },
-        "seconds": 7,
-        "say": "My robot went the wrong way. I told it off! Who chose its steps?",
+        "say": "My robot can't think. It follows its program! Press Run. Oh, it stops too soon. Mend the program.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "code-build",
+            "palette": [
               {
-                "label": "the person who made the program",
-                "value": "the person who made the program"
+                "do": "move",
+                "steps": 1
               },
               {
-                "label": "the robot",
-                "value": "the robot"
+                "do": "right"
               }
             ],
-            "readOptions": true
+            "start": [
+              {
+                "do": "move",
+                "steps": 1
+              }
+            ],
+            "world": {
+              "cols": 3,
+              "rows": 1,
+              "start": [
+                0,
+                0
+              ],
+              "dir": "right",
+              "goal": [
+                2,
+                0
+              ]
+            }
           },
-          "answer": "the person who made the program",
-          "diagnose": [
+          "answer": [
             {
-              "response": "the robot",
-              "key": "computer_guesses"
+              "do": "move",
+              "steps": 1
+            },
+            {
+              "do": "move",
+              "steps": 1
             }
           ],
           "react": {
-            "correct": "Yes! The robot only did its steps.",
-            "other": "A person chose the steps. The robot just did them.",
-            "computer_guesses": "I thought so too! But a robot can't choose."
+            "correct": "Steps for a computer are called a program. You mended it!",
+            "other": "Add one more move. Then press Run."
           }
         }
       },
       {
-        "scene": "CodeRun",
-        "props": {
-          "code": [
+        "say": "My robot went the wrong way, and I told it off! But who chose its steps? I did! Mend them.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "code-build",
+            "palette": [
+              {
+                "do": "right"
+              },
+              {
+                "do": "left"
+              },
+              {
+                "do": "move",
+                "steps": 2
+              }
+            ],
+            "start": [
+              {
+                "do": "left"
+              },
+              {
+                "do": "move",
+                "steps": 2
+              }
+            ],
+            "world": {
+              "cols": 3,
+              "rows": 5,
+              "start": [
+                1,
+                2
+              ],
+              "dir": "right",
+              "goal": [
+                1,
+                4
+              ]
+            }
+          },
+          "answer": [
+            {
+              "do": "right"
+            },
+            {
+              "do": "move",
+              "steps": 2
+            }
+          ],
+          "react": {
+            "correct": "It wasn't the robot's fault. It does just what the program says!",
+            "other": "Tap turn left, and take it out with ✕. Then put turn right first."
+          }
+        }
+      },
+      {
+        "say": "Now write a whole program by yourself. Pick up the star on the way to the flag!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "code-build",
+            "palette": [
+              {
+                "do": "move",
+                "steps": 2
+              },
+              {
+                "do": "move",
+                "steps": 1
+              },
+              {
+                "do": "right"
+              },
+              {
+                "do": "left"
+              }
+            ],
+            "world": {
+              "cols": 3,
+              "rows": 2,
+              "start": [
+                0,
+                0
+              ],
+              "dir": "right",
+              "goal": [
+                2,
+                1
+              ],
+              "stars": [
+                [
+                  1,
+                  0
+                ]
+              ]
+            }
+          },
+          "answer": [
             {
               "do": "move",
               "steps": 2
             },
             {
               "do": "right"
+            },
+            {
+              "do": "move",
+              "steps": 1
             }
           ],
-          "world": {
-            "cols": 4,
-            "rows": 2,
-            "start": [
-              0,
-              0
-            ],
-            "dir": "right"
-          }
-        },
-        "seconds": 6,
-        "say": "Your turn. What did this program do?",
-        "yourTurn": {
-          "widget": {
-            "type": "single-choice",
-            "options": [
-              {
-                "label": "It moved 2, then turned",
-                "value": "It moved 2, then turned"
-              },
-              {
-                "label": "It turned, then moved 2",
-                "value": "It turned, then moved 2"
-              }
-            ],
-            "readOptions": true
-          },
-          "answer": "It moved 2, then turned",
           "react": {
-            "correct": "Yes! It did the steps in order.",
-            "other": "Move 2 is first. Then turn right."
+            "correct": "You wrote a program, and the robot did every step!",
+            "other": "The star is on the way. Go along first, then turn."
           }
         }
       }
@@ -388,6 +424,306 @@
           "reason": "asks for the last step, not the first",
           "when": "ask == 1"
         }
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Make a program that gets to the flag.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "move",
+                  "steps": 1
+                },
+                {
+                  "do": "move",
+                  "steps": 2
+                }
+              ],
+              "world": {
+                "cols": 3,
+                "rows": 1,
+                "start": [
+                  0,
+                  0
+                ],
+                "dir": "right",
+                "goal": [
+                  2,
+                  0
+                ]
+              }
+            },
+            "answer": [
+              {
+                "do": "move",
+                "steps": 2
+              }
+            ],
+            "answerText": "move 2",
+            "explain": "The robot does what the program says."
+          },
+          {
+            "band": 1,
+            "prompt": "This program stops too soon. Mend it.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "move",
+                  "steps": 1
+                },
+                {
+                  "do": "move",
+                  "steps": 2
+                }
+              ],
+              "start": [
+                {
+                  "do": "move",
+                  "steps": 2
+                }
+              ],
+              "world": {
+                "cols": 4,
+                "rows": 1,
+                "start": [
+                  0,
+                  0
+                ],
+                "dir": "right",
+                "goal": [
+                  3,
+                  0
+                ]
+              }
+            },
+            "answer": [
+              {
+                "do": "move",
+                "steps": 2
+              },
+              {
+                "do": "move",
+                "steps": 1
+              }
+            ],
+            "answerText": "move 2; move 1",
+            "explain": "It needed one more step."
+          },
+          {
+            "band": 2,
+            "prompt": "Mend the program. It turns the wrong way.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "right"
+                },
+                {
+                  "do": "left"
+                },
+                {
+                  "do": "move",
+                  "steps": 1
+                }
+              ],
+              "start": [
+                {
+                  "do": "right"
+                },
+                {
+                  "do": "move",
+                  "steps": 1
+                }
+              ],
+              "world": {
+                "cols": 1,
+                "rows": 3,
+                "start": [
+                  0,
+                  1
+                ],
+                "dir": "right",
+                "goal": [
+                  0,
+                  0
+                ]
+              }
+            },
+            "answer": [
+              {
+                "do": "left"
+              },
+              {
+                "do": "move",
+                "steps": 1
+              }
+            ],
+            "answerText": "turn left; move 1",
+            "explain": "The robot faces right. Left turns it to the top."
+          },
+          {
+            "band": 2,
+            "prompt": "Sort them: true or not true.",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "A person writes the program",
+                  "value": "A person writes the program"
+                },
+                {
+                  "label": "The robot thinks up its own steps",
+                  "value": "The robot thinks up its own steps"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "true",
+                  "value": "true"
+                },
+                {
+                  "label": "not true",
+                  "value": "not true"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "A person writes the program",
+                "true"
+              ],
+              [
+                "The robot thinks up its own steps",
+                "not true"
+              ]
+            ],
+            "answerText": "true: A person writes the program; not true: The robot thinks up its own steps",
+            "explain": "The robot only follows the steps."
+          },
+          {
+            "band": 3,
+            "prompt": "Write a program that gets to the flag.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "move",
+                  "steps": 2
+                },
+                {
+                  "do": "move",
+                  "steps": 1
+                },
+                {
+                  "do": "right"
+                },
+                {
+                  "do": "left"
+                }
+              ],
+              "world": {
+                "cols": 2,
+                "rows": 3,
+                "start": [
+                  0,
+                  0
+                ],
+                "dir": "right",
+                "goal": [
+                  1,
+                  2
+                ]
+              }
+            },
+            "answer": [
+              {
+                "do": "move",
+                "steps": 1
+              },
+              {
+                "do": "right"
+              },
+              {
+                "do": "move",
+                "steps": 2
+              }
+            ],
+            "answerText": "move 1; turn right; move 2",
+            "explain": "Move, turn, then move 2."
+          },
+          {
+            "band": 3,
+            "prompt": "Mend the program.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "move",
+                  "steps": 2
+                },
+                {
+                  "do": "move",
+                  "steps": 1
+                },
+                {
+                  "do": "right"
+                },
+                {
+                  "do": "left"
+                }
+              ],
+              "start": [
+                {
+                  "do": "move",
+                  "steps": 1
+                },
+                {
+                  "do": "right"
+                },
+                {
+                  "do": "move",
+                  "steps": 1
+                }
+              ],
+              "world": {
+                "cols": 3,
+                "rows": 2,
+                "start": [
+                  0,
+                  0
+                ],
+                "dir": "right",
+                "goal": [
+                  2,
+                  1
+                ]
+              }
+            },
+            "answer": [
+              {
+                "do": "move",
+                "steps": 2
+              },
+              {
+                "do": "right"
+              },
+              {
+                "do": "move",
+                "steps": 1
+              }
+            ],
+            "answerText": "move 2; turn right; move 1",
+            "explain": "The first move was too short."
+          }
+        ]
       }
     }
   ],

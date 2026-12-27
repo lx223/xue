@@ -15,61 +15,41 @@
     "title": "Choose between two paths with if and else",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "code",
-            "code": [
+        "say": "A quiz! What is 3 × 4? Two paths: Correct, or Try again. Build it, and run both.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "code-build",
+            "palette": [
               {
                 "do": "if",
                 "cond": "answer == 12",
-                "then": [
-                  {
-                    "do": "say",
-                    "text": "Correct"
-                  }
-                ],
-                "else": [
-                  {
-                    "do": "say",
-                    "text": "Try again"
-                  }
-                ]
+                "then": [],
+                "else": []
+              },
+              {
+                "do": "say",
+                "text": "Correct"
+              },
+              {
+                "do": "say",
+                "text": "Try again"
+              }
+            ],
+            "cases": [
+              {
+                "inputs": {
+                  "answer": 12
+                }
+              },
+              {
+                "inputs": {
+                  "answer": 11
+                }
               }
             ]
-          }
-        },
-        "seconds": 6,
-        "say": "Right answer: say Correct. Wrong answer: say Try again. That's two paths."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "header": [
-              "Condition",
-              "Path"
-            ],
-            "rows": [
-              [
-                "true",
-                "the first one"
-              ],
-              [
-                "false",
-                "else"
-              ]
-            ]
-          }
-        },
-        "seconds": 6,
-        "say": "True takes the first path. False takes the else path. Never both."
-      },
-      {
-        "scene": "CodeRun",
-        "props": {
-          "code": [
+          },
+          "answer": [
             {
               "do": "if",
               "cond": "answer == 12",
@@ -87,123 +67,137 @@
               ]
             }
           ],
-          "inputs": {
-            "answer": 11
+          "react": {
+            "correct": "One path or the other. Your quiz works!",
+            "other": "Put Correct under the if. Tap the place under else for Try again."
           }
-        },
-        "seconds": 6,
-        "say": "The answer is 11. That's not 12, so it takes the else path."
+        }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "code",
-            "code": [
+        "say": "I typed 12, and I thought it would say Correct and then Try again! What does it really say?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "drag-sort",
+            "items": [
               {
-                "do": "if",
-                "cond": "answer == 12",
-                "then": [
-                  {
-                    "do": "say",
-                    "text": "Correct"
-                  }
-                ],
-                "else": [
-                  {
-                    "do": "say",
-                    "text": "Try again"
-                  }
-                ]
+                "label": "answer 12",
+                "value": "answer 12"
+              },
+              {
+                "label": "answer 11",
+                "value": "answer 11"
+              },
+              {
+                "label": "answer 34",
+                "value": "answer 34"
               }
             ],
-            "inputs": {
-              "answer": 12
-            }
-          }
-        },
-        "seconds": 9,
-        "say": "I typed 12 and thought it would say Correct and then Try again. What does it really say?",
-        "yourTurn": {
-          "widget": {
-            "type": "single-choice",
-            "options": [
+            "buckets": [
               {
                 "label": "Correct",
                 "value": "Correct"
               },
               {
-                "label": "Correct, then Try again",
-                "value": "Correct, then Try again"
+                "label": "Try again",
+                "value": "Try again"
               }
             ]
           },
-          "answer": "Correct",
-          "diagnose": [
-            {
-              "response": "Correct, then Try again",
-              "key": "both_branches_run"
-            }
+          "answer": [
+            [
+              "answer 12",
+              "Correct"
+            ],
+            [
+              "answer 11",
+              "Try again"
+            ],
+            [
+              "answer 34",
+              "Try again"
+            ]
           ],
           "react": {
-            "correct": "Yes! Only one path runs.",
-            "other": "12 is right, so it takes the first path. The else path is skipped.",
-            "both_branches_run": "That's what I said! But it can't go down both paths."
+            "correct": "True takes the first path. False takes else. Never both!",
+            "other": "Only 12 makes the condition true."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "code",
-            "code": [
+        "say": "My weather robot mixed up its paths! Run it, and mend it.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "code-build",
+            "palette": [
+              {
+                "do": "if",
+                "cond": "temperature > 25",
+                "then": [],
+                "else": []
+              },
+              {
+                "do": "say",
+                "text": "Too hot"
+              },
+              {
+                "do": "say",
+                "text": "Just right"
+              }
+            ],
+            "start": [
               {
                 "do": "if",
                 "cond": "temperature > 25",
                 "then": [
                   {
                     "do": "say",
-                    "text": "Too hot"
+                    "text": "Just right"
                   }
                 ],
                 "else": [
                   {
                     "do": "say",
-                    "text": "Just right"
+                    "text": "Too hot"
                   }
                 ]
               }
             ],
-            "inputs": {
-              "temperature": 20
-            }
-          }
-        },
-        "seconds": 5,
-        "say": "Your turn. It's 20 degrees. What does it say?",
-        "yourTurn": {
-          "widget": {
-            "type": "single-choice",
-            "options": [
+            "cases": [
               {
-                "label": "Too hot",
-                "value": "Too hot"
+                "inputs": {
+                  "temperature": 30
+                }
               },
               {
-                "label": "Just right",
-                "value": "Just right"
-              },
-              {
-                "label": "nothing",
-                "value": "nothing"
+                "inputs": {
+                  "temperature": 20
+                }
               }
             ]
           },
-          "answer": "Just right",
+          "answer": [
+            {
+              "do": "if",
+              "cond": "temperature > 25",
+              "then": [
+                {
+                  "do": "say",
+                  "text": "Too hot"
+                }
+              ],
+              "else": [
+                {
+                  "do": "say",
+                  "text": "Just right"
+                }
+              ]
+            }
+          ],
           "react": {
-            "correct": "Yes! 20 isn't more than 25, so it's else.",
-            "other": "20 is not more than 25. False means the else path: Just right."
+            "correct": "30 is too hot, 20 is just right. The robot can stop shivering!",
+            "other": "Take out both words. Then put each one on its own path."
           }
         }
       }
@@ -603,6 +597,351 @@
                 "id": "if_stops_program"
               }
             ]
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "If the door is open, say Close it. Else say Good. Build it.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "if",
+                  "cond": "open == 1",
+                  "then": [],
+                  "else": []
+                },
+                {
+                  "do": "say",
+                  "text": "Close it"
+                },
+                {
+                  "do": "say",
+                  "text": "Good"
+                }
+              ],
+              "cases": [
+                {
+                  "inputs": {
+                    "open": 1
+                  }
+                },
+                {
+                  "inputs": {
+                    "open": 0
+                  }
+                }
+              ]
+            },
+            "answer": [
+              {
+                "do": "if",
+                "cond": "open == 1",
+                "then": [
+                  {
+                    "do": "say",
+                    "text": "Close it"
+                  }
+                ],
+                "else": [
+                  {
+                    "do": "say",
+                    "text": "Good"
+                  }
+                ]
+              }
+            ],
+            "answerText": "if open = 1: say Close it; else: say Good",
+            "explain": "1 means open here. 0 takes the else path."
+          },
+          {
+            "band": 1,
+            "prompt": "The rule: if score > 50, say Win, else say Lose. What does it say?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "score 80",
+                  "value": "score 80"
+                },
+                {
+                  "label": "score 20",
+                  "value": "score 20"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "Win",
+                  "value": "Win"
+                },
+                {
+                  "label": "Lose",
+                  "value": "Lose"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "score 80",
+                "Win"
+              ],
+              [
+                "score 20",
+                "Lose"
+              ]
+            ],
+            "answerText": "Win: score 80; Lose: score 20",
+            "explain": "80 is more than 50."
+          },
+          {
+            "band": 2,
+            "prompt": "The rule: if score > 50, say Win, else say Lose. What does it say?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "score 50",
+                  "value": "score 50"
+                },
+                {
+                  "label": "score 51",
+                  "value": "score 51"
+                },
+                {
+                  "label": "score 0",
+                  "value": "score 0"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "Win",
+                  "value": "Win"
+                },
+                {
+                  "label": "Lose",
+                  "value": "Lose"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "score 50",
+                "Lose"
+              ],
+              [
+                "score 51",
+                "Win"
+              ],
+              [
+                "score 0",
+                "Lose"
+              ]
+            ],
+            "answerText": "Win: score 51; Lose: score 50, score 0",
+            "explain": "50 is not more than 50, so it takes the else path."
+          },
+          {
+            "band": 2,
+            "prompt": "What is 6 + 2? Say Yes for the right answer, and No for all the others.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "if",
+                  "cond": "answer == 8",
+                  "then": [],
+                  "else": []
+                },
+                {
+                  "do": "say",
+                  "text": "Yes"
+                },
+                {
+                  "do": "say",
+                  "text": "No"
+                }
+              ],
+              "cases": [
+                {
+                  "inputs": {
+                    "answer": 8
+                  }
+                },
+                {
+                  "inputs": {
+                    "answer": 4
+                  }
+                }
+              ]
+            },
+            "answer": [
+              {
+                "do": "if",
+                "cond": "answer == 8",
+                "then": [
+                  {
+                    "do": "say",
+                    "text": "Yes"
+                  }
+                ],
+                "else": [
+                  {
+                    "do": "say",
+                    "text": "No"
+                  }
+                ]
+              }
+            ],
+            "answerText": "if answer = 8: say Yes; else: say No",
+            "explain": "Only 8 takes the first path."
+          },
+          {
+            "band": 3,
+            "prompt": "Mend it. A child under 5 should get a small bike.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "if",
+                  "cond": "age < 5",
+                  "then": [],
+                  "else": []
+                },
+                {
+                  "do": "say",
+                  "text": "small bike"
+                },
+                {
+                  "do": "say",
+                  "text": "big bike"
+                }
+              ],
+              "start": [
+                {
+                  "do": "if",
+                  "cond": "age < 5",
+                  "then": [
+                    {
+                      "do": "say",
+                      "text": "big bike"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "do": "say",
+                      "text": "small bike"
+                    }
+                  ]
+                }
+              ],
+              "cases": [
+                {
+                  "inputs": {
+                    "age": 4
+                  }
+                },
+                {
+                  "inputs": {
+                    "age": 5
+                  }
+                },
+                {
+                  "inputs": {
+                    "age": 9
+                  }
+                }
+              ]
+            },
+            "answer": [
+              {
+                "do": "if",
+                "cond": "age < 5",
+                "then": [
+                  {
+                    "do": "say",
+                    "text": "small bike"
+                  }
+                ],
+                "else": [
+                  {
+                    "do": "say",
+                    "text": "big bike"
+                  }
+                ]
+              }
+            ],
+            "answerText": "if age < 5: say small bike; else: say big bike",
+            "explain": "5 is not under 5, so it takes the else path."
+          },
+          {
+            "band": 3,
+            "prompt": "Say Hot or Cool, and then always say Bye.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "if",
+                  "cond": "temperature > 25",
+                  "then": [],
+                  "else": []
+                },
+                {
+                  "do": "say",
+                  "text": "Hot"
+                },
+                {
+                  "do": "say",
+                  "text": "Cool"
+                },
+                {
+                  "do": "say",
+                  "text": "Bye"
+                }
+              ],
+              "cases": [
+                {
+                  "inputs": {
+                    "temperature": 30
+                  }
+                },
+                {
+                  "inputs": {
+                    "temperature": 10
+                  }
+                }
+              ]
+            },
+            "answer": [
+              {
+                "do": "if",
+                "cond": "temperature > 25",
+                "then": [
+                  {
+                    "do": "say",
+                    "text": "Hot"
+                  }
+                ],
+                "else": [
+                  {
+                    "do": "say",
+                    "text": "Cool"
+                  }
+                ]
+              },
+              {
+                "do": "say",
+                "text": "Bye"
+              }
+            ],
+            "answerText": "if temperature > 25: say Hot; else: say Cool; say Bye",
+            "explain": "Bye is after both paths, so it always runs."
           }
         ]
       }

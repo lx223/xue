@@ -15,112 +15,153 @@
     "title": "Break a big job into parts",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "thinking-face"
-          }
-        },
-        "seconds": 5,
-        "say": "Make a game! That's too big. Where do I start?"
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "header": [
-              "My game"
-            ],
-            "rows": [
-              [
-                "draw the character"
-              ],
-              [
-                "make it move"
-              ],
-              [
-                "keep the score"
-              ]
-            ]
-          }
-        },
-        "seconds": 7,
-        "say": "I break it into parts: make a character, make it move, keep the score."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "decomposition",
-          "sub": "break it into parts"
-        },
-        "seconds": 5,
-        "say": "This is called decomposition: breaking a problem into smaller parts."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "video-game"
-          }
-        },
-        "seconds": 9,
-        "say": "I tried to write the whole game at once and got in a muddle. What should I do first?",
+        "say": "Make a game! That's too big, and I got in a muddle. Let's break it up. Which part is each job for?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "drag-sort",
+            "items": [
               {
-                "label": "write it all at once",
-                "value": "write it all at once"
+                "label": "draw a frog",
+                "value": "draw a frog"
               },
               {
-                "label": "list the parts of the game",
-                "value": "list the parts of the game"
+                "label": "add 1 for a star",
+                "value": "add 1 for a star"
+              },
+              {
+                "label": "make the frog move",
+                "value": "make the frog move"
+              },
+              {
+                "label": "start at 0",
+                "value": "start at 0"
+              }
+            ],
+            "buckets": [
+              {
+                "label": "the character",
+                "value": "the character"
+              },
+              {
+                "label": "the score",
+                "value": "the score"
               }
             ]
           },
-          "answer": "list the parts of the game",
+          "answer": [
+            [
+              "draw a frog",
+              "the character"
+            ],
+            [
+              "add 1 for a star",
+              "the score"
+            ],
+            [
+              "make the frog move",
+              "the character"
+            ],
+            [
+              "start at 0",
+              "the score"
+            ]
+          ],
           "react": {
-            "correct": "Yes! Then do one part at a time.",
-            "other": "List the parts. Then make and test one at a time."
+            "correct": "Breaking a big problem into parts is called decomposition. Each part is easy!",
+            "other": "Is it about the frog, or about counting?"
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "open-book"
-          }
-        },
-        "seconds": 6,
-        "say": "Your turn. Which one is a part of making an animated story?",
+        "say": "One part at a time! First: make it move. Get to the star.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "code-build",
+            "palette": [
               {
-                "label": "draw the characters",
-                "value": "draw the characters"
+                "do": "move",
+                "steps": 1
               },
               {
-                "label": "eat a sandwich",
-                "value": "eat a sandwich"
+                "do": "move",
+                "steps": 3
               },
               {
-                "label": "tidy my room",
-                "value": "tidy my room"
+                "do": "right"
+              }
+            ],
+            "world": {
+              "cols": 4,
+              "rows": 1,
+              "start": [
+                0,
+                0
+              ],
+              "dir": "right",
+              "stars": [
+                [
+                  3,
+                  0
+                ]
+              ]
+            }
+          },
+          "answer": [
+            {
+              "do": "move",
+              "steps": 3
+            }
+          ],
+          "react": {
+            "correct": "One part works! Now the next one.",
+            "other": "Count the squares to the star."
+          }
+        }
+      },
+      {
+        "say": "The next part: the score. Start at 0, add 1 for the star, and say it.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "code-build",
+            "palette": [
+              {
+                "do": "set",
+                "var": "score",
+                "to": 0
+              },
+              {
+                "do": "change",
+                "var": "score",
+                "by": 1
+              },
+              {
+                "do": "say",
+                "text": "{score}"
               }
             ]
           },
-          "answer": "draw the characters",
+          "answer": [
+            {
+              "do": "set",
+              "var": "score",
+              "to": 0
+            },
+            {
+              "do": "change",
+              "var": "score",
+              "by": 1
+            },
+            {
+              "do": "say",
+              "text": "{score}"
+            }
+          ],
           "react": {
-            "correct": "Yes! That's one small part.",
-            "other": "You need characters for the story, so drawing them is a part."
+            "correct": "It says 1. Two small parts, and you've nearly made a game!",
+            "other": "Set it first. Then change it. Then say it."
           }
         }
       }
@@ -364,6 +405,302 @@
                 ]
               ]
             }
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "A birthday party is a big job. Which parts belong?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "write the invitations",
+                  "value": "write the invitations"
+                },
+                {
+                  "label": "learn to swim",
+                  "value": "learn to swim"
+                },
+                {
+                  "label": "make the cake",
+                  "value": "make the cake"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "a part of the job",
+                  "value": "a part of the job"
+                },
+                {
+                  "label": "not a part",
+                  "value": "not a part"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "write the invitations",
+                "a part of the job"
+              ],
+              [
+                "learn to swim",
+                "not a part"
+              ],
+              [
+                "make the cake",
+                "a part of the job"
+              ]
+            ],
+            "answerText": "a part of the job: write the invitations, make the cake; not a part: learn to swim",
+            "explain": "Small jobs are easier than one big job."
+          },
+          {
+            "band": 1,
+            "prompt": "Get to the star. This is one part of a game.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "move",
+                  "steps": 1
+                },
+                {
+                  "do": "move",
+                  "steps": 2
+                }
+              ],
+              "world": {
+                "cols": 3,
+                "rows": 1,
+                "start": [
+                  0,
+                  0
+                ],
+                "dir": "right",
+                "stars": [
+                  [
+                    2,
+                    0
+                  ]
+                ]
+              }
+            },
+            "answer": [
+              {
+                "do": "move",
+                "steps": 2
+              }
+            ],
+            "answerText": "move 2",
+            "explain": "The star is 2 squares away."
+          },
+          {
+            "band": 2,
+            "prompt": "An animated story. Which part is each job for?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "draw the dragon",
+                  "value": "draw the dragon"
+                },
+                {
+                  "label": "record a roar",
+                  "value": "record a roar"
+                },
+                {
+                  "label": "draw the castle",
+                  "value": "draw the castle"
+                },
+                {
+                  "label": "add music",
+                  "value": "add music"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "pictures",
+                  "value": "pictures"
+                },
+                {
+                  "label": "sounds",
+                  "value": "sounds"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "draw the dragon",
+                "pictures"
+              ],
+              [
+                "record a roar",
+                "sounds"
+              ],
+              [
+                "draw the castle",
+                "pictures"
+              ],
+              [
+                "add music",
+                "sounds"
+              ]
+            ],
+            "answerText": "pictures: draw the dragon, draw the castle; sounds: record a roar, add music",
+            "explain": "Now two people could do a part each."
+          },
+          {
+            "band": 2,
+            "prompt": "Put the plan in order.",
+            "widget": {
+              "type": "drag-order",
+              "items": [
+                {
+                  "label": "make the next part",
+                  "value": "make the next part"
+                },
+                {
+                  "label": "test it",
+                  "value": "test it"
+                },
+                {
+                  "label": "list the parts",
+                  "value": "list the parts"
+                },
+                {
+                  "label": "make one part",
+                  "value": "make one part"
+                }
+              ]
+            },
+            "answer": [
+              "list the parts",
+              "make one part",
+              "test it",
+              "make the next part"
+            ],
+            "answerText": "list the parts, make one part, test it, make the next part",
+            "explain": "First break it up. Then do one part at a time."
+          },
+          {
+            "band": 3,
+            "prompt": "The score part: start at 0, and add 5.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "set",
+                  "var": "score",
+                  "to": 0
+                },
+                {
+                  "do": "change",
+                  "var": "score",
+                  "by": 5
+                },
+                {
+                  "do": "change",
+                  "var": "score",
+                  "by": 1
+                },
+                {
+                  "do": "say",
+                  "text": "{score}"
+                }
+              ]
+            },
+            "answer": [
+              {
+                "do": "set",
+                "var": "score",
+                "to": 0
+              },
+              {
+                "do": "change",
+                "var": "score",
+                "by": 5
+              },
+              {
+                "do": "say",
+                "text": "{score}"
+              }
+            ],
+            "answerText": "set score to 0; change score by 5; say {score}",
+            "explain": "Set, change, then say."
+          },
+          {
+            "band": 3,
+            "prompt": "A quiz. Which part is each job for?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "write 5 questions",
+                  "value": "write 5 questions"
+                },
+                {
+                  "label": "check the answer",
+                  "value": "check the answer"
+                },
+                {
+                  "label": "say Correct",
+                  "value": "say Correct"
+                },
+                {
+                  "label": "choose what to ask first",
+                  "value": "choose what to ask first"
+                },
+                {
+                  "label": "add up the score",
+                  "value": "add up the score"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "questions",
+                  "value": "questions"
+                },
+                {
+                  "label": "checking",
+                  "value": "checking"
+                },
+                {
+                  "label": "score",
+                  "value": "score"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "write 5 questions",
+                "questions"
+              ],
+              [
+                "check the answer",
+                "checking"
+              ],
+              [
+                "say Correct",
+                "checking"
+              ],
+              [
+                "choose what to ask first",
+                "questions"
+              ],
+              [
+                "add up the score",
+                "score"
+              ]
+            ],
+            "answerText": "questions: write 5 questions, choose what to ask first; checking: check the answer, say Correct; score: add up the score",
+            "explain": "Three small parts make one quiz."
           }
         ]
       }

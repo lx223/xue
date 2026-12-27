@@ -15,130 +15,161 @@
     "title": "Make your instructions clear",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "robot"
-          }
-        },
-        "seconds": 6,
-        "say": "I told the robot: go over there. It just sat still!"
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
+        "say": "I told the robot: go over there! It just sat still. Give it a clear step, to the flag.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "code-build",
+            "palette": [
               {
-                "kind": "icon",
-                "icon": "red-question-mark"
+                "do": "move",
+                "steps": 1
               },
               {
-                "kind": "icon",
-                "icon": "robot"
+                "do": "move",
+                "steps": 2
+              },
+              {
+                "do": "left"
               }
-            ]
-          }
-        },
-        "seconds": 5,
-        "say": "Where is there? How far? The robot can't tell."
-      },
-      {
-        "scene": "CodeRun",
-        "props": {
-          "code": [
+            ],
+            "world": {
+              "cols": 3,
+              "rows": 1,
+              "start": [
+                0,
+                0
+              ],
+              "dir": "right",
+              "goal": [
+                2,
+                0
+              ]
+            }
+          },
+          "answer": [
             {
               "do": "move",
               "steps": 2
             }
           ],
-          "world": {
-            "cols": 4,
-            "rows": 2,
-            "start": [
-              0,
-              0
-            ],
-            "dir": "right"
-          }
-        },
-        "seconds": 6,
-        "say": "Now I say: move 2. The robot moves 2."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "clapping-hands"
-          }
-        },
-        "seconds": 7,
-        "say": "I said: clap lots. Mei clapped 4 times. Jun clapped 10! Which one is clear?",
-        "yourTurn": {
-          "widget": {
-            "type": "single-choice",
-            "options": [
-              {
-                "label": "Clap lots",
-                "value": "Clap lots"
-              },
-              {
-                "label": "Clap 3 times",
-                "value": "Clap 3 times"
-              }
-            ],
-            "readOptions": true
-          },
-          "answer": "Clap 3 times",
-          "diagnose": [
-            {
-              "response": "Clap lots",
-              "key": "vague_is_enough"
-            }
-          ],
           "react": {
-            "correct": "Yes! 3 times. Now everyone does the same.",
-            "other": "Clap 3 times is clear. It says how many.",
-            "vague_is_enough": "I said that too! But how many is lots?"
+            "correct": "Move 2. The robot knows just what to do!",
+            "other": "Count the squares to the flag. Then press Run."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "robot"
-          }
-        },
-        "seconds": 5,
-        "say": "Your turn. Which step is clear for a robot?",
+        "say": "I said: clap lots! Mei clapped 4 times, and Jun clapped 10. Which steps are clear?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "drag-sort",
+            "items": [
               {
-                "label": "Go that way",
-                "value": "Go that way"
+                "label": "Clap 3 times",
+                "value": "Clap 3 times"
+              },
+              {
+                "label": "Clap lots",
+                "value": "Clap lots"
               },
               {
                 "label": "Turn left",
                 "value": "Turn left"
               },
               {
-                "label": "Move a bit",
-                "value": "Move a bit"
+                "label": "Go that way",
+                "value": "Go that way"
               }
             ],
-            "readOptions": true
+            "buckets": [
+              {
+                "label": "clear",
+                "value": "clear"
+              },
+              {
+                "label": "not clear",
+                "value": "not clear"
+              }
+            ]
           },
-          "answer": "Turn left",
+          "answer": [
+            [
+              "Clap 3 times",
+              "clear"
+            ],
+            [
+              "Clap lots",
+              "not clear"
+            ],
+            [
+              "Turn left",
+              "clear"
+            ],
+            [
+              "Go that way",
+              "not clear"
+            ]
+          ],
           "react": {
-            "correct": "Yes! It says which way to turn.",
-            "other": "Turn left is clear. It says which way."
+            "correct": "How many? Which way? A clear step tells you!",
+            "other": "Would everybody do the very same thing?"
+          }
+        }
+      },
+      {
+        "say": "Now the flag is round a corner. Give the robot clear steps!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "code-build",
+            "palette": [
+              {
+                "do": "move",
+                "steps": 2
+              },
+              {
+                "do": "move",
+                "steps": 1
+              },
+              {
+                "do": "right"
+              },
+              {
+                "do": "left"
+              }
+            ],
+            "world": {
+              "cols": 3,
+              "rows": 2,
+              "start": [
+                0,
+                0
+              ],
+              "dir": "right",
+              "goal": [
+                2,
+                1
+              ]
+            }
+          },
+          "answer": [
+            {
+              "do": "move",
+              "steps": 2
+            },
+            {
+              "do": "right"
+            },
+            {
+              "do": "move",
+              "steps": 1
+            }
+          ],
+          "react": {
+            "correct": "Move 2, turn right, move 1. Nobody could get that wrong!",
+            "other": "First get above the flag. Then turn, and move again."
           }
         }
       }
@@ -444,6 +475,294 @@
                 "id": "vague_is_enough"
               }
             ]
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Get the robot to the flag.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "move",
+                  "steps": 1
+                },
+                {
+                  "do": "move",
+                  "steps": 3
+                },
+                {
+                  "do": "right"
+                }
+              ],
+              "world": {
+                "cols": 4,
+                "rows": 1,
+                "start": [
+                  0,
+                  0
+                ],
+                "dir": "right",
+                "goal": [
+                  3,
+                  0
+                ]
+              }
+            },
+            "answer": [
+              {
+                "do": "move",
+                "steps": 3
+              }
+            ],
+            "answerText": "move 3",
+            "explain": "The flag is 3 squares away."
+          },
+          {
+            "band": 1,
+            "prompt": "Which steps are clear?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "Jump 2 times",
+                  "value": "Jump 2 times"
+                },
+                {
+                  "label": "Jump a bit",
+                  "value": "Jump a bit"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "clear",
+                  "value": "clear"
+                },
+                {
+                  "label": "not clear",
+                  "value": "not clear"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "Jump 2 times",
+                "clear"
+              ],
+              [
+                "Jump a bit",
+                "not clear"
+              ]
+            ],
+            "answerText": "clear: Jump 2 times; not clear: Jump a bit",
+            "explain": "2 times tells you how many."
+          },
+          {
+            "band": 2,
+            "prompt": "Which steps are clear?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "Turn right",
+                  "value": "Turn right"
+                },
+                {
+                  "label": "Go over there",
+                  "value": "Go over there"
+                },
+                {
+                  "label": "Move 4",
+                  "value": "Move 4"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "clear",
+                  "value": "clear"
+                },
+                {
+                  "label": "not clear",
+                  "value": "not clear"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "Turn right",
+                "clear"
+              ],
+              [
+                "Go over there",
+                "not clear"
+              ],
+              [
+                "Move 4",
+                "clear"
+              ]
+            ],
+            "answerText": "clear: Turn right, Move 4; not clear: Go over there",
+            "explain": "Over there could be anywhere."
+          },
+          {
+            "band": 2,
+            "prompt": "Get the robot to the flag.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "move",
+                  "steps": 2
+                },
+                {
+                  "do": "move",
+                  "steps": 1
+                },
+                {
+                  "do": "right"
+                },
+                {
+                  "do": "left"
+                }
+              ],
+              "world": {
+                "cols": 2,
+                "rows": 2,
+                "start": [
+                  0,
+                  0
+                ],
+                "dir": "right",
+                "goal": [
+                  1,
+                  1
+                ]
+              }
+            },
+            "answer": [
+              {
+                "do": "move",
+                "steps": 1
+              },
+              {
+                "do": "right"
+              },
+              {
+                "do": "move",
+                "steps": 1
+              }
+            ],
+            "answerText": "move 1; turn right; move 1",
+            "explain": "Move, turn, then move again."
+          },
+          {
+            "band": 3,
+            "prompt": "Make each step clear.",
+            "widget": {
+              "type": "match-pairs",
+              "left": [
+                {
+                  "label": "Clap lots",
+                  "value": "Clap lots"
+                },
+                {
+                  "label": "Go that way",
+                  "value": "Go that way"
+                },
+                {
+                  "label": "Move a bit",
+                  "value": "Move a bit"
+                }
+              ],
+              "right": [
+                {
+                  "label": "Turn left",
+                  "value": "Turn left"
+                },
+                {
+                  "label": "Move 2",
+                  "value": "Move 2"
+                },
+                {
+                  "label": "Clap 5 times",
+                  "value": "Clap 5 times"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "Clap lots",
+                "Clap 5 times"
+              ],
+              [
+                "Go that way",
+                "Turn left"
+              ],
+              [
+                "Move a bit",
+                "Move 2"
+              ]
+            ],
+            "answerText": "Clap lots: Clap 5 times, Go that way: Turn left, Move a bit: Move 2",
+            "explain": "Say how many, or which way."
+          },
+          {
+            "band": 3,
+            "prompt": "Get the robot to the flag.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "move",
+                  "steps": 2
+                },
+                {
+                  "do": "move",
+                  "steps": 1
+                },
+                {
+                  "do": "right"
+                },
+                {
+                  "do": "left"
+                }
+              ],
+              "world": {
+                "cols": 3,
+                "rows": 3,
+                "start": [
+                  0,
+                  0
+                ],
+                "dir": "right",
+                "goal": [
+                  2,
+                  2
+                ]
+              }
+            },
+            "answer": [
+              {
+                "do": "move",
+                "steps": 2
+              },
+              {
+                "do": "right"
+              },
+              {
+                "do": "move",
+                "steps": 2
+              }
+            ],
+            "answerText": "move 2; turn right; move 2",
+            "explain": "Two squares along, then two squares down."
           }
         ]
       }

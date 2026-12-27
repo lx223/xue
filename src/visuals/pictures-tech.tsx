@@ -213,4 +213,11 @@ export const TECH_PICTURES: Record<TechPictureName, TechPic> = {
       ))}
     </>
   )),
+  calculator: T("calculator", "#64748b", (f) => (
+    <>
+      <rect x={22} y={8} width={56} height={86} rx={8} fill={f} />
+      <rect x={30} y={17} width={40} height={18} rx={3} fill="#d9f99d" />
+      {[46, 61, 76].map((y) => [31, 45, 59].map((x) => <rect key={`${x} ${y}`} x={x} y={y} width={10} height={9} rx={2} fill={x === 59 ? "#fb923c" : "#f8fafc"} strokeWidth={2} />))}
+    </>
+  )),
 };

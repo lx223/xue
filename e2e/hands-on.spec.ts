@@ -830,7 +830,7 @@ async function openStory(page: Page, topic: RegExp, title: string, year: (typeof
   await page.getByRole("button", { name: subject }).click();
   await page.getByRole("button", { name: topic }).click({ timeout: 30_000 });
   const lesson = button(page, title);
-  await page.locator("button[aria-expanded]").first().waitFor();
+  await lesson.or(page.locator("button[aria-expanded]")).first().waitFor(); // computing has no stories to open
   for (const story of await page.locator("button[aria-expanded]").all()) if (!(await lesson.isVisible()) && (await story.getAttribute("aria-expanded")) === "false") await story.click();
   await lesson.click();
   await expect(page.locator(".session")).toBeVisible();
@@ -1499,4 +1499,34 @@ test("without its zero, 408 is only 48", async ({ page }) => {
   await make("408");
   await expect(page.locator(".nm-cols > div")).toHaveCount(3);
   await expect(bubble(page)).toContainText("The 0 keeps the tens place empty!");
+});
+
+test("a calculator adds, but it can't sing", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await openStory(page, /^Computers and networks/, "Input, process, output", "Y3", /^Computing/);
+  const boxes = page.locator(".td-box > b");
+  await page.getByRole("group", { name: "what goes in" }).getByRole("button", { name: "singing" }).click();
+  await page.getByRole("group", { name: "what to try" }).getByRole("button", { name: "calculator" }).click();
+  await expect(boxes.nth(2)).toBeEmpty(); // nothing comes out
+  await expectFits(page, "trying a device");
+  await page.getByRole("group", { name: "what goes in" }).getByRole("button", { name: "2 + 3" }).click();
+  await page.getByRole("group", { name: "what to try" }).getByRole("button", { name: "calculator" }).click();
+  await expect(boxes.nth(1)).toHaveText("adds");
+  await expect(bubble(page)).toContainText("output comes out!");
+});
+
+test("guessing the middle leaves half the numbers", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await openStory(page, /^Making programs/, "Compare two ways to solve it", "Y6", /^Computing/);
+  const guess = async (n: string) => {
+    for (const d of n) await page.locator(".nm-pad").getByRole("button", { name: d, exact: true }).click();
+    await button(page, "Guess!").click();
+  };
+  await guess("50"); // the number is 37
+  await expect(page.locator(".gn-line")).toContainText("49 left");
+  await expectFits(page, "guessing");
+  await guess("25");
+  await expect(page.locator(".gn-line")).toContainText("24 left");
+  await guess("37");
+  await expect(bubble(page)).toContainText("Found it!");
 });

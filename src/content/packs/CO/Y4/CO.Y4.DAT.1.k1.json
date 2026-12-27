@@ -15,146 +15,199 @@
     "title": "Collect data with sensors",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "night-with-stars"
-          }
-        },
-        "seconds": 8,
-        "say": "How cold does the pond get at night? I don't want to stay up and measure!"
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "icon",
-                "icon": "thermometer",
-                "label": "heat",
-                "alt": "heat"
-              },
-              {
-                "kind": "icon",
-                "icon": "sun",
-                "label": "light",
-                "alt": "light"
-              },
-              {
-                "kind": "icon",
-                "icon": "ear",
-                "label": "sound",
-                "alt": "sound"
-              }
-            ]
-          }
-        },
-        "seconds": 4,
-        "say": "A sensor measures something: heat, light or sound."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "code",
-            "code": [
-              {
-                "do": "repeat",
-                "times": 24,
-                "body": [
-                  {
-                    "do": "act",
-                    "text": "read the temperature"
-                  },
-                  {
-                    "do": "act",
-                    "text": "save it"
-                  },
-                  {
-                    "do": "act",
-                    "text": "wait 1 hour"
-                  }
-                ]
-              }
-            ]
-          }
-        },
-        "seconds": 9,
-        "say": "A data logger is a sensor with a memory. It takes a reading, waits, and does it again."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "sleeping-face"
-          }
-        },
-        "seconds": 9,
-        "say": "I said nobody knows the temperature at 3 o'clock at night. Everyone was asleep! How could we know?",
+        "say": "How noisy is the class? How cold is the pond? Choose a sensor to measure each one.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "try-device",
+            "things": [
+              "noise",
+              "pond",
+              "sunshine"
+            ],
+            "devices": [
+              "soundsensor",
+              "lightsensor",
+              "heatsensor"
+            ],
+            "rounds": [
               {
-                "label": "we can't ever know",
-                "value": "we can't ever know"
+                "say": "Measure how noisy the class is.",
+                "give": "noise",
+                "use": "soundsensor"
               },
               {
-                "label": "the data logger recorded it",
-                "value": "the data logger recorded it"
+                "say": "Measure how cold the pond is.",
+                "give": "pond",
+                "use": "heatsensor"
+              },
+              {
+                "say": "Measure how bright it is.",
+                "give": "sunshine",
+                "use": "lightsensor"
+              }
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "done": true
               }
             ]
           },
-          "answer": "the data logger recorded it",
-          "diagnose": [
-            {
-              "response": "we can't ever know",
-              "key": "sensor_needs_person"
-            }
-          ],
+          "answer": {
+            "did": [
+              {
+                "give": "noise",
+                "use": "soundsensor"
+              },
+              {
+                "give": "pond",
+                "use": "heatsensor"
+              },
+              {
+                "give": "sunshine",
+                "use": "lightsensor"
+              }
+            ]
+          },
           "react": {
-            "correct": "Yes! It works while we sleep.",
-            "other": "The logger took a reading at 3 o'clock, all by itself.",
-            "sensor_needs_person": "I thought so too! But the logger never sleeps."
+            "correct": "Sound, heat and light. Each sensor measures one thing!",
+            "other": "Tap what to measure. Then tap a sensor."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "school"
-          }
-        },
-        "seconds": 6,
-        "say": "Your turn. Which sensor tells you when the class is noisiest?",
+        "say": "Nobody knows how cold it is at 3 at night. Everyone's asleep! Except a data logger. Program it to read 24 times.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "code-build",
+            "palette": [
               {
-                "label": "a sound sensor",
-                "value": "a sound sensor"
+                "do": "repeat",
+                "times": 24,
+                "body": []
               },
               {
-                "label": "a light sensor",
-                "value": "a light sensor"
+                "do": "act",
+                "text": "read the temperature"
               },
               {
-                "label": "a temperature sensor",
-                "value": "a temperature sensor"
+                "do": "act",
+                "text": "wait an hour"
               }
-            ]
+            ],
+            "uses": [
+              "repeat"
+            ],
+            "maxBlocks": 3
           },
-          "answer": "a sound sensor",
+          "answer": [
+            {
+              "do": "repeat",
+              "times": 24,
+              "body": [
+                {
+                  "do": "act",
+                  "text": "read the temperature"
+                },
+                {
+                  "do": "act",
+                  "text": "wait an hour"
+                }
+              ]
+            }
+          ],
           "react": {
-            "correct": "Yes! It measures how loud it is.",
-            "other": "Noise is sound, so use a sound sensor."
+            "correct": "It reads, waits, and does it again, all night long. No yawning!",
+            "other": "Start with repeat 24 times. Then read, then wait, both inside."
+          }
+        }
+      },
+      {
+        "say": "Good morning! Here's what the logger wrote down. Draw its graph, and see the coldest hour.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "graph-draw",
+            "show": {
+              "kind": "table",
+              "header": [
+                "Hour",
+                "°C"
+              ],
+              "rows": [
+                [
+                  0,
+                  8
+                ],
+                [
+                  1,
+                  7
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  4,
+                  4
+                ]
+              ]
+            },
+            "grid": {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                0,
+                10
+              ],
+              "step": 1,
+              "labelEvery": 1,
+              "yStep": 1,
+              "yLabelEvery": 1,
+              "xLabel": "hour of the night",
+              "yLabel": "temperature (°C)",
+              "fit": true
+            },
+            "mode": "points",
+            "count": 5,
+            "snap": 1,
+            "join": true
+          },
+          "answer": [
+            {
+              "x": 0,
+              "y": 8
+            },
+            {
+              "x": 1,
+              "y": 7
+            },
+            {
+              "x": 2,
+              "y": 5
+            },
+            {
+              "x": 3,
+              "y": 3
+            },
+            {
+              "x": 4,
+              "y": 4
+            }
+          ],
+          "react": {
+            "correct": "3 °C at 3 o'clock at night. The logger knew, and nobody had to stay up!",
+            "other": "Read the table. Put a point for each hour."
           }
         }
       }
@@ -396,6 +449,253 @@
                 ]
               ]
             }
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Measure how cold the pond is.",
+            "widget": {
+              "type": "try-device",
+              "things": [
+                "pond"
+              ],
+              "devices": [
+                "soundsensor",
+                "heatsensor"
+              ],
+              "rounds": [
+                {
+                  "say": "Measure how cold the pond is.",
+                  "give": "pond",
+                  "use": "heatsensor"
+                }
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "done": true
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                {
+                  "give": "pond",
+                  "use": "heatsensor"
+                }
+              ]
+            },
+            "answerText": "Measure how cold the pond is.",
+            "explain": "A heat sensor measures temperature."
+          },
+          {
+            "band": 1,
+            "prompt": "Match each question to a sensor.",
+            "widget": {
+              "type": "match-pairs",
+              "left": [
+                {
+                  "label": "When is the hall loudest?",
+                  "value": "When is the hall loudest?"
+                },
+                {
+                  "label": "When does it get dark?",
+                  "value": "When does it get dark?"
+                }
+              ],
+              "right": [
+                {
+                  "label": "light sensor",
+                  "value": "light sensor"
+                },
+                {
+                  "label": "sound sensor",
+                  "value": "sound sensor"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "When is the hall loudest?",
+                "sound sensor"
+              ],
+              [
+                "When does it get dark?",
+                "light sensor"
+              ]
+            ],
+            "answerText": "When is the hall loudest?: sound sensor, When does it get dark?: light sensor",
+            "explain": "What does each question need to measure?"
+          },
+          {
+            "band": 2,
+            "prompt": "Put what a data logger does in order.",
+            "widget": {
+              "type": "drag-order",
+              "items": [
+                {
+                  "label": "wait",
+                  "value": "wait"
+                },
+                {
+                  "label": "take the next reading",
+                  "value": "take the next reading"
+                },
+                {
+                  "label": "save it",
+                  "value": "save it"
+                },
+                {
+                  "label": "take a reading",
+                  "value": "take a reading"
+                }
+              ]
+            },
+            "answer": [
+              "take a reading",
+              "save it",
+              "wait",
+              "take the next reading"
+            ],
+            "answerText": "take a reading, save it, wait, take the next reading",
+            "explain": "It saves each reading, so nobody has to watch."
+          },
+          {
+            "band": 2,
+            "prompt": "Program a logger: 10 readings, and a wait after each one.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "repeat",
+                  "times": 10,
+                  "body": []
+                },
+                {
+                  "do": "act",
+                  "text": "read the sound"
+                },
+                {
+                  "do": "act",
+                  "text": "wait a minute"
+                }
+              ],
+              "uses": [
+                "repeat"
+              ],
+              "maxBlocks": 3
+            },
+            "answer": [
+              {
+                "do": "repeat",
+                "times": 10,
+                "body": [
+                  {
+                    "do": "act",
+                    "text": "read the sound"
+                  },
+                  {
+                    "do": "act",
+                    "text": "wait a minute"
+                  }
+                ]
+              }
+            ],
+            "answerText": "repeat 10 times: read the sound, wait a minute",
+            "explain": "Both steps go inside the loop."
+          },
+          {
+            "band": 3,
+            "prompt": "A person or a data logger? Who is better at each job?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "measure every minute for a week",
+                  "value": "measure every minute for a week"
+                },
+                {
+                  "label": "say if a song is funny",
+                  "value": "say if a song is funny"
+                },
+                {
+                  "label": "measure at 3 at night",
+                  "value": "measure at 3 at night"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "data logger",
+                  "value": "data logger"
+                },
+                {
+                  "label": "person",
+                  "value": "person"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "measure every minute for a week",
+                "data logger"
+              ],
+              [
+                "say if a song is funny",
+                "person"
+              ],
+              [
+                "measure at 3 at night",
+                "data logger"
+              ]
+            ],
+            "answerText": "data logger: measure every minute for a week, measure at 3 at night; person: say if a song is funny",
+            "explain": "A logger never gets tired, but it can't laugh."
+          },
+          {
+            "band": 3,
+            "prompt": "It reads every 10 minutes. How many readings are there?",
+            "widget": {
+              "type": "table-fill",
+              "header": [
+                "Time",
+                "Readings"
+              ],
+              "rows": [
+                [
+                  "10 minutes",
+                  "1"
+                ],
+                [
+                  "30 minutes",
+                  null
+                ],
+                [
+                  "1 hour",
+                  null
+                ],
+                [
+                  "2 hours",
+                  null
+                ]
+              ],
+              "input": "number"
+            },
+            "answer": [
+              3,
+              6,
+              12
+            ],
+            "answerText": "3, 6, 12",
+            "explain": "There are six lots of 10 minutes in an hour."
           }
         ]
       }

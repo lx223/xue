@@ -5,7 +5,7 @@
 export const TECH_PICTURE_NAMES = [
   "tablet", "laptop", "phone", "desktop", "keyboard", "mouse", "camera", "printer", "robot", "headphones",
   "microphone", "speaker", "television", "washer", "microwave", "remote", "trafficlight", "till", "torch", "padlock",
-  "envelope", "folder", "router", "server",
+  "envelope", "folder", "router", "server", "calculator",
 ] as const;
 export type TechPictureName = (typeof TECH_PICTURE_NAMES)[number];
 

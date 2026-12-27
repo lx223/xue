@@ -1,3 +1,5 @@
+import { DEVICES, type DeviceProps, DEVICE_NAMES, deviceProblems, doneBy, jobOf, STUFF_NAMES, tryNote } from "../src/core/making/devices";
+import { guessIs, guessNote, guessProblems, isFound, left, mostGuesses } from "../src/core/making/guessing";
 import { hopsOf, worthOf } from "../src/core/making/hops";
 import { columns, madeNote, numberProblems, type NumberProps, turnOf } from "../src/core/making/number-machine";
 import { allFound, packIs, packNote, packProblems, pairsFound, verdict } from "../src/core/making/packing";
@@ -1699,5 +1701,60 @@ describe("the time machine", () => {
     expect(timeProblems({ ...day, start: { at: 960, did: [] }, goals }, { at: 1005, did: [1035, 1005] })).toEqual([]);
     expect(timeProblems({ ...day, start: { at: 970, did: [] }, goals }, { at: 1005, did: [1035, 1005] })).toContain("5:15 can't be reached from 4:10");
     expect(timeProblems({ ...week, step: 5, start: { at: 6, did: [] }, goals }, { at: 0, did: [0] })).toContain("a day needs `clocks` and `step`, and nothing else has them");
+  });
+});
+
+describe("try the device", () => {
+  const spec: DeviceProps = { things: ["socks", "cake"], devices: ["printer", "washer", "camera"], rounds: [{ say: "Wash the socks.", give: "socks" }, { say: "Take a photo.", use: "camera" }] };
+  it("does its job, or says why not", () => {
+    expect(tryNote({ give: "socks", use: "washer" })).toContain("clean");
+    expect(tryNote({ give: "socks", use: "printer" })).toContain("can't wash");
+    expect(tryNote({ give: "power", use: "spoon" })).toBe("Nothing happens. A spoon doesn't need power.");
+    expect(tryNote({ give: "late", use: "calculator" })).toBe("Nothing happens. That's not a job for the calculator.");
+  });
+  it("counts rounds in turn, and never the same go twice", () => {
+    expect(doneBy(spec, [{ give: "cake", use: "camera" }, { give: "socks", use: "printer" }])).toHaveLength(0);
+    expect(doneBy(spec, [{ give: "socks", use: "washer" }, { give: "cake", use: "camera" }])).toHaveLength(2);
+    const power: DeviceProps = { things: ["power"], devices: ["lamp", "robot", "spoon"], rounds: [{ say: "Wake one.", give: "power" }, { say: "Wake another.", give: "power" }] };
+    const lamp = { give: "power", use: "lamp" } as const;
+    expect(doneBy(power, [lamp, lamp])).toHaveLength(1);
+    expect(doneBy(power, [lamp, { give: "power", use: "robot" }])).toHaveLength(2);
+  });
+  it("everything that can go in has a device for it, and no reply is said for a job that works", () => {
+    for (const give of STUFF_NAMES) expect(DEVICE_NAMES.some((use) => jobOf({ give, use })), give).toBe(true);
+    for (const use of DEVICE_NAMES) for (const give of Object.keys((DEVICES[use] as { oops?: object }).oops ?? {})) expect(jobOf({ give: give as "cake", use }), `${give} ${use}`).toBeUndefined();
+  });
+  it("finds problems", () => {
+    const start = { did: [] };
+    expect(deviceProblems({ ...spec, start }, { did: [{ give: "socks", use: "washer" }] })).toEqual([]);
+    expect(deviceProblems({ ...spec, devices: ["printer", "camera"], start }, start)).toEqual([`"Wash the socks." can't be done with these`]);
+    expect(deviceProblems({ things: ["sum"], devices: ["calculator"], rounds: [{ say: "Go.", give: "sum" }], start }, { did: [{ give: "sum", use: "washer" }] })).toHaveLength(2);
+  });
+});
+
+describe("guess my number", () => {
+  const spec = { to: 100, secrets: [37, 80, 1] };
+  it("says too big or too small, and what is left", () => {
+    expect(guessNote(spec, { game: 0, guesses: [50] })).toBe("50 is too big. Now it's 1 to 49.");
+    expect(left(spec, { game: 0, guesses: [50, 25, 70] })).toEqual([26, 49]);
+    expect(guessNote(spec, { game: 0, guesses: [36, 38] })).toContain("It can only be 37!");
+    expect(isFound(spec, { game: 1, guesses: [80] })).toBe(true); // the next game has the next number
+  });
+  it("halving always finds it in 7", () => {
+    for (let n = 1; n <= 100; n++) {
+      const work = { game: 0, guesses: [] as number[] };
+      const mine = { to: 100, secrets: [n] };
+      while (!isFound(mine, work)) {
+        const [a, b] = left(mine, work);
+        work.guesses.push(Math.floor((a + b) / 2));
+      }
+      expect(work.guesses.length).toBeLessThanOrEqual(mostGuesses(100));
+      expect(guessIs(work, { within: 7 }, mine)).toBe(true);
+    }
+  });
+  it("finds problems", () => {
+    const start = { game: 0, guesses: [] };
+    expect(guessProblems({ ...spec, start, goals: [{ within: 7 }] }, start)).toEqual([]);
+    expect(guessProblems({ to: 100, secrets: [5], start, goals: [{ within: 5 }] }, start)).toHaveLength(2);
   });
 });
