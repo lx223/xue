@@ -824,7 +824,7 @@ test("cropping a photo changes what people think", async ({ page }) => {
 });
 
 /** Open a science lesson that is inside one of its topic's stories, and go to its first step. */
-async function openScienceStory(page: Page, topic: RegExp, title: string, year: "Y3" | "Y4" | "Y5" = "Y5") {
+async function openScienceStory(page: Page, topic: RegExp, title: string, year: (typeof SAM)["year"] = "Y5") {
   await openAs(page, { ...SAM, year }, []);
   await page.getByRole("button", { name: "Choose what to learn" }).click();
   await page.getByRole("button", { name: /^Science/ }).click();
@@ -915,4 +915,41 @@ test("a key is made by asking questions, and a question that all say yes to is n
   await button(page, "Has it got wings?").click();
   await expect(page.locator('[data-group="y"]')).toHaveText(/duck.*bee/);
   await expect(bubble(page)).toContainText("Wings splits them two and two.");
+});
+
+test("the biggest animal can't be the producer: only a plant gets food from the sun", async ({ page }) => {
+  await openScienceStory(page, /^Living things/, "Who makes the food?", "Y4");
+  await button(page, "☀️ Let the sun shine").click();
+  await expect(page.getByText("The hawk got nothing.")).toBeVisible();
+  await expect(page.locator('.fw-place[data-fed="true"]')).toHaveText(/oak tree/);
+  await expect(bubble(page)).toContainText("the oak is the producer");
+});
+
+test("cutting down the trees sends the owls away, and then there are more mice", async ({ page }) => {
+  await openScienceStory(page, /^Living things/, "When a habitat changes", "Y4");
+  await button(page, "Take out the oak trees").click();
+  await button(page, "⏳ Let a year go by").click();
+  await expect(page.getByText("No owls left!")).toBeVisible();
+  await button(page, "⏳ Let a year go by").click();
+  await expect(page.locator('[data-herd="mouse"] [data-up]')).toBeVisible();
+  await expect(bubble(page)).toContainText("the mice grew in number");
+});
+
+test("a bird eats the beetles that it can see, and the group changes colour", async ({ page }) => {
+  await openScienceStory(page, /^Evolution/, "Survival of the best suited", "Y6");
+  const beetles = page.locator(".ev-herd");
+  for (let i = 0; i < 6; i++) await beetles.getByRole("button", { name: "green, catch it" }).first().click();
+  await expect(page.getByText("That's enough! 6 got away: 2 green and 4 brown.")).toBeVisible();
+  await expect(button(page, "🐦 Let the birds hunt")).toBeDisabled();
+  await button(page, "🐣 Have young").click();
+  await expect(page.getByText("Now there are 4 green and 8 brown.")).toBeVisible();
+  await expect(bubble(page)).toContainText("young that look like them");
+});
+
+test("a polar bear is too hot in the desert", async ({ page }) => {
+  await openScienceStory(page, /^Living things/, "Animals and their habitats", "Y2");
+  await button(page, "a hot desert").click();
+  await button(page, "▶ Go").click();
+  await expect(page.getByText("Phew! Its thick fur makes it much too hot.")).toBeVisible();
+  await expect(bubble(page)).toContainText("He suits the icy Arctic!");
 });

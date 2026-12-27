@@ -109,6 +109,67 @@ const DRAWN: Record<string, React.ReactNode> = {
       ))}
     </>
   ),
+  flour: (
+    <>
+      <path d="M26 22 Q50 34 74 22 L72 34 Q90 62 80 92 H20 Q10 62 28 34Z" fill="#f5ead2" stroke="#92764a" strokeWidth="3" strokeLinejoin="round" />
+      <path d="M50 84 V54 M50 62 q-12 -2 -12 -12 q12 0 12 12 q0 -12 12 -12 q0 10 -12 12 M50 76 q-12 -2 -12 -12 q12 0 12 12 q0 -12 12 -12 q0 10 -12 12" fill="#d9a55b" stroke="#92764a" strokeWidth="2" />
+    </>
+  ),
+  grass: (
+    <>
+      {[10, 24, 38, 52, 66, 80].map((x, i) => (
+        <path key={x} d={`M${x} 92 Q${x + 2} ${40 + (i % 3) * 10} ${x + (i % 2 ? 18 : -6)} ${16 + (i % 3) * 12} Q${x + 12} ${50 + (i % 3) * 8} ${x + 13} 92Z`} fill={i % 2 ? "#22c55e" : "#16a34a"} stroke="#166534" strokeWidth="2" />
+      ))}
+    </>
+  ),
+  pondweed: (
+    <>
+      {[30, 52, 74].map((x, i) => (
+        <g key={x} fill="#15803d" stroke="#14532d" strokeWidth="1.5">
+          <path d={`M${x} 94 Q${x - 8} 60 ${x} ${20 + i * 6}`} fill="none" strokeWidth="4" />
+          {[84, 68, 52, 36].map((y) => (
+            <path key={y} d={`M${x - 4} ${y} q-14 -2 -16 -12 q14 0 16 12 q2 -12 16 -12 q-2 12 -16 12`} />
+          ))}
+        </g>
+      ))}
+    </>
+  ),
+  woodlouse: (
+    <>
+      <path d="M22 66 l-4 12 M34 68 l-3 13 M46 69 l-1 13 M58 69 l1 13 M70 67 l3 12 M80 63 l6 10" stroke="#475569" strokeWidth="3" strokeLinecap="round" />
+      <path d="M12 66 Q14 34 50 32 Q86 32 90 62 Q50 74 12 66Z" fill="#94a3b8" stroke={EDGE} strokeWidth="3" strokeLinejoin="round" />
+      <path d="M26 42 Q22 54 26 68 M38 35 Q34 52 38 70 M50 32 Q48 52 50 71 M62 33 Q62 52 62 70 M74 38 Q76 52 74 68" fill="none" stroke={EDGE} strokeWidth="2.5" />
+      <path d="M14 58 Q4 50 6 40 M16 54 Q12 44 16 36" fill="none" stroke={EDGE} strokeWidth="2.5" strokeLinecap="round" />
+      <circle cx="19" cy="57" r="2.5" fill="#0f172a" />
+    </>
+  ),
+  dragonfly: (
+    <>
+      {[[-1, 24], [1, 24], [-1, 48], [1, 48]].map(([side, y]) => (
+        <ellipse key={`${side} ${y}`} cx={50 + side * 25} cy={y} rx="22" ry="8" fill="#bae6fd" stroke="#0369a1" strokeWidth="2.5" transform={`rotate(${side * (y > 30 ? 14 : -12)} 50 36)`} />
+      ))}
+      <path d="M50 30 V94" stroke="#0d9488" strokeWidth="8" strokeLinecap="round" />
+      <path d="M46 56 h8 M46 68 h8 M46 80 h8" stroke="#134e4a" strokeWidth="2" />
+      <ellipse cx="50" cy="34" rx="8" ry="13" fill="#0f766e" />
+      <circle cx="44" cy="16" r="7" fill="#dc2626" />
+      <circle cx="56" cy="16" r="7" fill="#dc2626" />
+    </>
+  ),
+  seaweed: (
+    <>
+      {[22, 48, 74].map((x, i) => (
+        <path key={x} d={`M${x} 94 q-14 -16 0 -30 t0 -${26 + i * 4} q4 -8 8 0 q10 16 0 ${28 + i * 4} t4 28Z`} fill="#7c8a1c" stroke="#4d5a0f" strokeWidth="2.5" strokeLinejoin="round" />
+      ))}
+    </>
+  ),
+  tadpole: (
+    <>
+      <path d="M46 52 Q70 40 76 56 T96 48 Q90 70 76 66 T46 62Z" fill="#475569" stroke="#1e293b" strokeWidth="2.5" />
+      <ellipse cx="34" cy="56" rx="26" ry="20" fill="#475569" stroke="#1e293b" strokeWidth="2.5" />
+      <circle cx="24" cy="50" r="5" fill="#fff" />
+      <circle cx="23" cy="50" r="2.4" fill="#0f172a" />
+    </>
+  ),
   "shopping-bag": <path d="M18 34 H82 L88 92 H12Z M34 34 Q36 8 50 8 Q64 8 66 34" fill="#bae6fd" stroke="#0369a1" strokeWidth="4" />,
 };
 
