@@ -18,106 +18,213 @@
     "title": "Bullet points that match",
     "beats": [
       {
-        "scene": "Caption",
-        "props": {
-          "text": "You will need: • a bowl • a spoon • two eggs"
-        },
-        "say": "A colon first. Then short points, all alike."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "Phrases: small letter, no full stop. / Sentences: capital and full stop."
-          }
-        },
-        "say": "Choose one style, and keep it all the way down."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "My list went: \"• Wash hands. • apron • You should find a big bowl.\" It's a zoo! What should I do?",
+        "say": "\"Wash hands. • apron • You should find a big bowl.\" My list is a zoo! Make every point match.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "word-swap",
+            "parts": [
+              "Before you bake:\n• wash your hands\n• ",
+              [
+                "apron",
+                "put on an apron"
+              ],
+              "\n• ",
+              [
+                "You should find a bowl.",
+                "find a big bowl"
+              ]
+            ],
+            "start": {
+              "picked": [
+                "apron",
+                "You should find a bowl."
+              ]
+            },
+            "goals": [
               {
-                "label": "Make them all match.",
-                "value": "Make them all match."
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "put on an apron"
+                    ]
+                  }
+                ],
+                "key": "p0"
               },
               {
-                "label": "Add more bullets.",
-                "value": "Add more bullets."
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "find a big bowl"
+                    ]
+                  }
+                ],
+                "key": "p1"
+              }
+            ],
+            "means": [
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "put on an apron"
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "find a big bowl"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "cook",
+                  "bowl-with-spoon"
+                ],
+                "says": "Wash, put on, find. Three matching jobs!"
               },
               {
-                "label": "Use bigger dots.",
-                "value": "Use bigger dots."
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "apron"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "thinking-face"
+                ],
+                "says": "Apron? What should I do with it?"
               }
             ]
           },
-          "answer": "Make them all match.",
-          "diagnose": [
-            {
-              "response": "Add more bullets.",
-              "key": "first_idea_only"
-            }
-          ],
+          "answer": {
+            "picked": [
+              "put on an apron",
+              "find a big bowl"
+            ]
+          },
           "react": {
-            "correct": "Yes! Three commands: Wash, Put on, Find.",
-            "other": "One's a sentence, one's a word, one starts with \"You\". Choose one style for all.",
-            "first_idea_only": "• Panic! No..."
+            "correct": "Every point starts with a verb now. That's a matching list!",
+            "other": "How does the first point start? Copy it.",
+            "p0": "The first point starts with a verb.",
+            "p1": "Short, with a small letter, like the first one."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "Rules for the pool___"
-          }
-        },
-        "say": "What usually comes just before a list of bullets?",
+        "say": "What goes just before the bullets? Put the mark in.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "marked",
-              "text": "Rules for the pool___"
+            "type": "punctuate",
+            "start": {
+              "text": "You will need these things"
             },
-            "options": [
+            "goals": [
               {
-                "label": "a colon",
-                "value": "a colon"
-              },
-              {
-                "label": "a question mark",
-                "value": "a question mark"
-              },
-              {
-                "label": "a semi-colon",
-                "value": "a semi-colon"
+                "text": [
+                  "You will need these things:"
+                ]
               }
+            ],
+            "pens": [
+              ":",
+              ".",
+              ",",
+              ";"
             ]
           },
-          "answer": "a colon",
-          "diagnose": [
-            {
-              "response": "a question mark",
-              "key": "end_mark_swap"
-            },
-            {
-              "response": "a semi-colon",
-              "key": "end_mark_swap"
-            }
-          ],
+          "answer": {
+            "text": "You will need these things:"
+          },
           "react": {
-            "correct": "Yes! It opens the door.",
-            "other": "The line before the list ends with a colon.",
-            "end_mark_swap": "The end mark doesn't match what it's doing. It's {answer}."
+            "correct": "A colon! It says: here comes the list.",
+            "other": "Which mark means \"here it comes\"?"
+          }
+        }
+      },
+      {
+        "say": "Three lists of points. Do they match?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
+              {
+                "name": "they match"
+              },
+              {
+                "name": "they don't"
+              }
+            ],
+            "words": [
+              {
+                "text": "Feed the cat. / Lock the door.",
+                "picture": "cat",
+                "at": [
+                  0
+                ],
+                "says": "Both are whole sentences.",
+                "no": "Look at the capitals and full stops."
+              },
+              {
+                "text": "run / jumping / to swim",
+                "picture": "person-running",
+                "at": [
+                  1
+                ],
+                "says": "Three forms of verb!",
+                "no": "Look at the ends of the verbs."
+              },
+              {
+                "text": "red paint / blue paint / a brush",
+                "picture": "artist-palette",
+                "at": [
+                  0
+                ],
+                "says": "All things. They match!",
+                "no": "Is each one a thing?"
+              },
+              {
+                "text": "Bring a coat. / boots",
+                "picture": "coat",
+                "at": [
+                  1
+                ],
+                "says": "One sentence and one word.",
+                "no": "Is each one a sentence?"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "in": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "react": {
+            "correct": "All things, all verbs, or all sentences. Just pick one!",
+            "other": "Are they all the same kind of thing?"
           }
         }
       }
@@ -369,6 +476,290 @@
               }
             ],
             "explain": "The order matters, so number them."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Put in the missing mark.",
+            "widget": {
+              "type": "punctuate",
+              "start": {
+                "text": "Please bring the following"
+              },
+              "goals": [
+                {
+                  "text": [
+                    "Please bring the following:"
+                  ]
+                }
+              ],
+              "pens": [
+                ":",
+                ".",
+                ","
+              ]
+            },
+            "answer": {
+              "text": "Please bring the following:"
+            },
+            "answerText": "Please bring the following:",
+            "explain": "A colon comes before the list."
+          },
+          {
+            "band": 1,
+            "prompt": "Make the points match.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "At camp we will:\n• swim\n• ",
+                [
+                  "climbing",
+                  "climb"
+                ],
+                "\n• sail"
+              ],
+              "start": {
+                "picked": [
+                  "climbing"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "climb"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "climb"
+              ]
+            },
+            "answerText": "At camp we will: • swim • climb • sail",
+            "explain": "Swim, climb, sail."
+          },
+          {
+            "band": 2,
+            "prompt": "Make the points match.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "In the bag:\n• two maps\n• ",
+                [
+                  "find a torch",
+                  "one torch"
+                ],
+                "\n• ",
+                [
+                  "tie the rope",
+                  "some rope"
+                ]
+              ],
+              "start": {
+                "picked": [
+                  "find a torch",
+                  "tie the rope"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "one torch"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "some rope"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "one torch",
+                "some rope"
+              ]
+            },
+            "answerText": "In the bag: • two maps • one torch • some rope",
+            "explain": "Three things, not jobs."
+          },
+          {
+            "band": 2,
+            "prompt": "Do the points match?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "they match"
+                },
+                {
+                  "name": "they don't"
+                }
+              ],
+              "words": [
+                {
+                  "text": "eat / sleep / play",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "eats / sleeping / play",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "cups / plates / forks",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1,
+                0
+              ]
+            },
+            "answerText": "they match: eat / sleep / play, cups / plates / forks; they don't: eats / sleeping / play",
+            "explain": "The verbs need the same ending."
+          },
+          {
+            "band": 3,
+            "prompt": "Make every point a whole sentence.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "Rules:\n• Walk in the corridor.\n• ",
+                [
+                  "hats off",
+                  "Take off your hat."
+                ],
+                "\n• ",
+                [
+                  "quiet",
+                  "Speak quietly."
+                ]
+              ],
+              "start": {
+                "picked": [
+                  "hats off",
+                  "quiet"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "Take off your hat."
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "Speak quietly."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "Take off your hat.",
+                "Speak quietly."
+              ]
+            },
+            "answerText": "Rules: • Walk in the corridor. • Take off your hat. • Speak quietly.",
+            "explain": "Capital letters, verbs and full stops."
+          },
+          {
+            "band": 3,
+            "prompt": "Make the points match.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The robot can:\n• ",
+                [
+                  "it carries boxes",
+                  "carry boxes"
+                ],
+                "\n• ",
+                [
+                  "painting",
+                  "paint walls"
+                ],
+                "\n• open doors"
+              ],
+              "start": {
+                "picked": [
+                  "it carries boxes",
+                  "painting"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "carry boxes"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "paint walls"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "carry boxes",
+                "paint walls"
+              ]
+            },
+            "answerText": "The robot can: • carry boxes • paint walls • open doors",
+            "explain": "Each one follows can."
           }
         ]
       }

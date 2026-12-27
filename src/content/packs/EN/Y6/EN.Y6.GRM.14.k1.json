@@ -18,119 +18,252 @@
     "title": "Talk like an expert",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "subject: does it / object: has it done to it"
-          }
-        },
-        "say": "\"Mia (subject) kicked (verb) the ball (object).\""
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "active, passive, synonym, antonym, ellipsis..., hyphen-, colon:, semi-colon;, bullet •"
-        },
-        "say": "You know them all. Now say their names!"
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "fish",
-            "alt": "fish"
-          }
-        },
-        "say": "\"In 'The cat ate the fish', the fish is the subject, because it's the most important. Ask the fish!\" What is it, really?",
+        "say": "\"The fish is the subject. It's the most important. Ask the fish!\" Who really does the eating? Swap them!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "fish",
-              "alt": "fish"
+            "type": "word-swap",
+            "parts": [
+              "The ",
+              [
+                "fish",
+                "cat"
+              ],
+              " ate the ",
+              [
+                "cat",
+                "fish"
+              ],
+              "."
+            ],
+            "start": {
+              "picked": [
+                "fish",
+                "cat"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "the object",
-                "value": "the object"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "cat"
+                    ]
+                  }
+                ],
+                "key": "p0"
               },
               {
-                "label": "the subject",
-                "value": "the subject"
-              },
-              {
-                "label": "the verb",
-                "value": "the verb"
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "fish"
+                    ]
+                  }
+                ],
+                "key": "p1"
               }
+            ],
+            "scene": {
+              "base": {
+                "who": "fish",
+                "to": "cat"
+              },
+              "does": [
+                {
+                  "fish": {
+                    "who": "fish",
+                    "size": "big",
+                    "act": "hit",
+                    "says": "A scary fish!"
+                  },
+                  "cat": {
+                    "who": "cat",
+                    "act": "hit",
+                    "says": "That's more like it."
+                  }
+                },
+                {
+                  "cat": {
+                    "to": "cat"
+                  },
+                  "fish": {
+                    "to": "fish"
+                  }
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "cat",
+              "fish"
             ]
           },
-          "answer": "the object",
-          "diagnose": [
-            {
-              "response": "the subject",
-              "key": "noun_verb_mixup"
-            },
-            {
-              "response": "the verb",
-              "key": "noun_verb_mixup"
-            }
-          ],
           "react": {
-            "correct": "Yes! The eating was done TO it.",
-            "other": "Who ate? The cat: that's the subject. What was eaten? The fish: the object.",
-            "noun_verb_mixup": "One names a thing. The other says what it does. It's {answer}."
+            "correct": "The cat eats, so it's the subject. The poor fish is the object!",
+            "other": "Usually, who eats who?",
+            "p0": "The subject does it.",
+            "p1": "The object has it done to it."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "“I wonder...” she said."
-          }
-        },
-        "say": "What is this mark called?",
+        "say": "Now make it passive! Who gets the starring role?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "marked",
-              "text": "“I wonder...” she said."
+            "type": "word-swap",
+            "parts": [
+              [
+                "The cat ate the fish",
+                "The fish was eaten by the cat",
+                "The fish was eaten"
+              ],
+              "."
+            ],
+            "start": {
+              "picked": [
+                "The cat ate the fish"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "ellipsis",
-                "value": "ellipsis"
-              },
-              {
-                "label": "hyphen",
-                "value": "hyphen"
-              },
-              {
-                "label": "semi-colon",
-                "value": "semi-colon"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "The fish was eaten by the cat",
+                      "The fish was eaten"
+                    ]
+                  }
+                ]
               }
+            ],
+            "scene": {
+              "base": {
+                "who": "cat",
+                "to": "fish",
+                "act": "hit"
+              },
+              "does": [
+                {
+                  "The cat ate the fish": {
+                    "who": "cat",
+                    "to": "fish",
+                    "act": "hit",
+                    "says": "Active: the cat does it."
+                  },
+                  "The fish was eaten by the cat": {
+                    "who": "fish",
+                    "to": "cat",
+                    "act": "still",
+                    "says": "Passive: now the fish comes first."
+                  },
+                  "The fish was eaten": {
+                    "who": "fish",
+                    "with": [
+                      "red-question-mark"
+                    ],
+                    "says": "By whom? It doesn't say. How sneaky!"
+                  }
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "The fish was eaten by the cat"
             ]
           },
-          "answer": "ellipsis",
-          "diagnose": [
-            {
-              "response": "hyphen",
-              "key": "term_mixup"
-            },
-            {
-              "response": "semi-colon",
-              "key": "term_mixup"
-            }
-          ],
           "react": {
-            "correct": "Yes! Three dots.",
-            "other": "Three dots show a pause, or something left out. They're an ellipsis.",
-            "term_mixup": "Letters make words. Words make sentences. It's {answer}."
+            "correct": "Now the fish is the subject, but it does nothing. That's the passive!",
+            "other": "Which one starts with the fish?"
+          }
+        }
+      },
+      {
+        "say": "You know all these marks. Now say their names!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
+              {
+                "name": "ellipsis"
+              },
+              {
+                "name": "semi-colon"
+              },
+              {
+                "name": "hyphen"
+              },
+              {
+                "name": "colon"
+              }
+            ],
+            "words": [
+              {
+                "text": "a man-eating shark",
+                "picture": "shark",
+                "at": [
+                  2
+                ],
+                "says": "It joins two words. Phew!",
+                "no": "It joins two words."
+              },
+              {
+                "text": "And then...",
+                "at": [
+                  0
+                ],
+                "says": "Three dots: suspense!",
+                "no": "Count the dots."
+              },
+              {
+                "text": "It rained; we danced.",
+                "at": [
+                  1
+                ],
+                "says": "It joins two sentences.",
+                "no": "A dot over a comma."
+              },
+              {
+                "text": "I want one thing: cake.",
+                "picture": "birthday-cake",
+                "at": [
+                  3
+                ],
+                "says": "Two dots: here it comes!",
+                "no": "Two dots, one over the other."
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "in": [
+              2,
+              0,
+              1,
+              3
+            ]
+          },
+          "react": {
+            "correct": "Ellipsis, semi-colon, hyphen, colon. You talk like an expert!",
+            "other": "Look closely at the mark in the middle."
           }
         }
       }
@@ -383,6 +516,345 @@
               }
             ],
             "explain": "Links between parts are called cohesive devices."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Subject, verb or object?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "subject"
+                },
+                {
+                  "name": "verb"
+                },
+                {
+                  "name": "object"
+                }
+              ],
+              "title": "Mia kicked the ball.",
+              "words": [
+                {
+                  "text": "Mia",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "the ball",
+                  "at": [
+                    2
+                  ]
+                },
+                {
+                  "text": "kicked",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                2,
+                1
+              ]
+            },
+            "answerText": "subject: Mia; verb: kicked; object: the ball",
+            "explain": "Mia does it. It's done to the ball."
+          },
+          {
+            "band": 1,
+            "prompt": "Active or passive?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "active"
+                },
+                {
+                  "name": "passive"
+                }
+              ],
+              "words": [
+                {
+                  "text": "The cup was broken.",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "The dog bit me.",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "I was bitten.",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                0,
+                1
+              ]
+            },
+            "answerText": "active: The dog bit me.; passive: I was bitten., The cup was broken.",
+            "explain": "In the passive, it's done to the subject."
+          },
+          {
+            "band": 2,
+            "prompt": "Turn it into the passive.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The window ",
+                [
+                  "broke Tom",
+                  "was broken by Tom"
+                ],
+                "."
+              ],
+              "start": {
+                "picked": [
+                  "broke Tom"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "was broken by Tom"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "was broken by Tom"
+              ]
+            },
+            "answerText": "The window was broken by Tom.",
+            "explain": "Was, the past participle, and by."
+          },
+          {
+            "band": 2,
+            "prompt": "Match them.",
+            "widget": {
+              "type": "word-homes",
+              "look": "links",
+              "homes": [
+                {
+                  "name": "synonym"
+                },
+                {
+                  "name": "antonym"
+                },
+                {
+                  "name": "ellipsis"
+                }
+              ],
+              "tie": "means",
+              "words": [
+                {
+                  "text": "a word that means the opposite",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "three dots",
+                  "at": [
+                    2
+                  ]
+                },
+                {
+                  "text": "a word that means the same",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                2,
+                0
+              ]
+            },
+            "answerText": "synonym, a word that means the same; antonym, a word that means the opposite; ellipsis, three dots",
+            "explain": "Syn means same. Ant means against."
+          },
+          {
+            "band": 3,
+            "prompt": "Subject, verb or object?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "subject"
+                },
+                {
+                  "name": "verb"
+                },
+                {
+                  "name": "object"
+                }
+              ],
+              "title": "A loud noise woke the whole street.",
+              "words": [
+                {
+                  "text": "A loud noise",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "the whole street",
+                  "at": [
+                    2
+                  ]
+                },
+                {
+                  "text": "woke",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                2,
+                1
+              ]
+            },
+            "answerText": "subject: A loud noise; verb: woke; object: the whole street",
+            "explain": "The noise did the waking."
+          },
+          {
+            "band": 3,
+            "prompt": "Active or passive?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "active"
+                },
+                {
+                  "name": "passive"
+                }
+              ],
+              "words": [
+                {
+                  "text": "The cake had been eaten.",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "We have eaten the cake.",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "It is being mended.",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                0,
+                1
+              ]
+            },
+            "answerText": "active: We have eaten the cake.; passive: The cake had been eaten., It is being mended.",
+            "explain": "Who does it? If it doesn't say, it may be passive."
           }
         ]
       }

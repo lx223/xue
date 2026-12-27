@@ -18,110 +18,268 @@
     "title": "How, when, where",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "how: gently / when: yesterday / where: indoors / how often: rarely"
-          }
-        },
-        "say": "Ask the verb a question."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "early, fast, hard, late, well"
-        },
-        "say": "These have no ly, but they can still be adverbs."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "\"She sang in a friendly way.\" I turned it into \"She sang friendlily.\" Hmm. What about \"friendly\"?",
+        "say": "Ask the verb a question! How, when and where did my dragon fly?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "word-swap",
+            "parts": [
+              "The dragon flew ",
+              [
+                "slowly",
+                "swiftly"
+              ],
+              " ",
+              [
+                "nearby",
+                "upstairs"
+              ],
+              " ",
+              [
+                "today",
+                "yesterday"
+              ],
+              "."
+            ],
+            "start": {
+              "picked": [
+                "slowly",
+                "nearby",
+                "today"
+              ]
+            },
+            "goals": [
               {
-                "label": "It's an adjective, though it ends in ly.",
-                "value": "It's an adjective, though it ends in ly."
-              },
-              {
-                "label": "It's an adverb.",
-                "value": "It's an adverb."
-              },
-              {
-                "label": "It's a noun.",
-                "value": "It's a noun."
+                "changed": 2
               }
+            ],
+            "scene": {
+              "base": {
+                "who": "dragon",
+                "act": "fly",
+                "pace": "slow",
+                "when": "now"
+              },
+              "does": [
+                {
+                  "slowly": {
+                    "pace": "slow"
+                  },
+                  "swiftly": {
+                    "pace": "fast"
+                  }
+                },
+                {
+                  "nearby": {
+                    "sky": "day"
+                  },
+                  "upstairs": {
+                    "sky": "room",
+                    "says": "Mind the lamp!"
+                  }
+                },
+                {
+                  "today": {
+                    "when": "now"
+                  },
+                  "yesterday": {
+                    "when": "past"
+                  }
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "swiftly",
+              "upstairs",
+              "yesterday"
             ]
           },
-          "answer": "It's an adjective, though it ends in ly.",
-          "diagnose": [
-            {
-              "response": "It's an adverb.",
-              "key": "term_mixup"
-            },
-            {
-              "response": "It's a noun.",
-              "key": "term_mixup"
-            }
-          ],
           "react": {
-            "correct": "Yes! A friendly dog.",
-            "other": "Friendly describes a noun: a friendly dog. So it's an adjective.",
-            "term_mixup": "Letters make words. Words make sentences. It's {answer}."
+            "correct": "How? Swiftly! Where? Upstairs! When? Yesterday! They're all adverbs.",
+            "other": "Swap any two of them."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "He crept upstairs."
-          }
-        },
-        "say": "What does \"upstairs\" tell us?",
+        "say": "\"She sang in a friendly way.\" I made it friendlily. Hmm! Which of these are really adverbs?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "marked",
-              "text": "He crept upstairs."
-            },
-            "options": [
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
               {
-                "label": "where",
-                "value": "where"
+                "name": "adverb"
               },
               {
-                "label": "when",
-                "value": "when"
-              },
-              {
-                "label": "how",
-                "value": "how"
+                "name": "adjective, in disguise"
               }
+            ],
+            "words": [
+              {
+                "text": "loudly",
+                "picture": "megaphone",
+                "at": [
+                  0
+                ],
+                "says": "She sang loudly.",
+                "no": "Try it: she did it ..."
+              },
+              {
+                "text": "silly",
+                "picture": "clown-face",
+                "at": [
+                  1
+                ],
+                "says": "A silly dog. It's an adjective!",
+                "no": "Try it: a ... dog."
+              },
+              {
+                "text": "friendly",
+                "picture": "waving-hand",
+                "at": [
+                  1
+                ],
+                "says": "A friendly dog. It's an adjective!",
+                "no": "Try it: a ... dog."
+              },
+              {
+                "text": "lonely",
+                "at": [
+                  1
+                ],
+                "says": "A lonely dog. It's an adjective!",
+                "no": "Try it: a ... dog."
+              },
+              {
+                "text": "bravely",
+                "picture": "person-superhero",
+                "at": [
+                  0
+                ],
+                "says": "She fought bravely.",
+                "no": "Try it: she did it ..."
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
             ]
           },
-          "answer": "where",
-          "diagnose": [
-            {
-              "response": "when",
-              "key": "term_mixup"
-            },
-            {
-              "response": "how",
-              "key": "term_mixup"
-            }
-          ],
+          "answer": {
+            "in": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ]
+          },
           "react": {
-            "correct": "Yes! \"Crept\" tells us how he moved.",
-            "other": "Crept where? Upstairs.",
-            "term_mixup": "Letters make words. Words make sentences. It's {answer}."
+            "correct": "Not every ly word is an adverb. Watch out for the ones in disguise!",
+            "other": "Try it: she did it... Then try it: a ... dog."
+          }
+        }
+      },
+      {
+        "say": "And these have no ly at all! What do they tell us?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
+              {
+                "name": "how"
+              },
+              {
+                "name": "when"
+              },
+              {
+                "name": "where"
+              }
+            ],
+            "words": [
+              {
+                "text": "well",
+                "picture": "trophy",
+                "at": [
+                  0
+                ],
+                "says": "He played well. How!",
+                "no": "He played ... How, when or where?"
+              },
+              {
+                "text": "again",
+                "at": [
+                  1
+                ],
+                "says": "Do it again. When!",
+                "no": "Do it ... Is it how, when or where?"
+              },
+              {
+                "text": "fast",
+                "picture": "racing-car",
+                "at": [
+                  0
+                ],
+                "says": "She drove fast. How!",
+                "no": "She drove ... How, when or where?"
+              },
+              {
+                "text": "soon",
+                "picture": "hourglass-not-done",
+                "at": [
+                  1
+                ],
+                "says": "We leave soon. When!",
+                "no": "We leave ... How, when or where?"
+              },
+              {
+                "text": "there",
+                "picture": "index-pointing-up",
+                "at": [
+                  2
+                ],
+                "says": "Put it there. Where!",
+                "no": "Put it ... How, when or where?"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "in": [
+              0,
+              1,
+              0,
+              1,
+              2
+            ]
+          },
+          "react": {
+            "correct": "Fast, soon, there, well. Adverbs without a uniform!",
+            "other": "Put each one after a verb."
           }
         }
       }
@@ -372,6 +530,323 @@
             "bucket": "where",
             "band": 3,
             "label": "abroad"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "What does it tell us?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "how"
+                },
+                {
+                  "name": "when"
+                },
+                {
+                  "name": "where"
+                }
+              ],
+              "words": [
+                {
+                  "text": "tonight",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "upstairs",
+                  "at": [
+                    2
+                  ]
+                },
+                {
+                  "text": "politely",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                2,
+                0
+              ]
+            },
+            "answerText": "how: politely; when: tonight; where: upstairs",
+            "explain": "Upstairs tells where."
+          },
+          {
+            "band": 1,
+            "prompt": "Pick an adverb.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The owl blinked ",
+                [
+                  "sleepy",
+                  "sleepily"
+                ],
+                "."
+              ],
+              "start": {
+                "picked": [
+                  "sleepy"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "sleepily"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "sleepily"
+              ]
+            },
+            "answerText": "The owl blinked sleepily.",
+            "explain": "It tells how the owl blinked."
+          },
+          {
+            "band": 2,
+            "prompt": "Mark both adverbs.",
+            "widget": {
+              "type": "clue-hunt",
+              "text": "We crept {downstairs} and listened {carefully}.",
+              "pens": [
+                {
+                  "name": "adverb"
+                }
+              ],
+              "clues": [
+                {
+                  "mark": "downstairs"
+                },
+                {
+                  "mark": "carefully"
+                }
+              ],
+              "quiet": true,
+              "start": {
+                "marks": {}
+              },
+              "goals": [
+                {
+                  "found": 2,
+                  "clean": true
+                }
+              ]
+            },
+            "answer": {
+              "marks": {
+                "downstairs": "adverb",
+                "carefully": "adverb"
+              }
+            },
+            "answerText": "downstairs; carefully",
+            "explain": "One tells where, and one tells how."
+          },
+          {
+            "band": 2,
+            "prompt": "Adverb or adjective?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "adverb"
+                },
+                {
+                  "name": "adjective"
+                }
+              ],
+              "words": [
+                {
+                  "text": "lively",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "kindly",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "rarely",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "lovely",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                0,
+                0,
+                1
+              ]
+            },
+            "answerText": "adverb: kindly, rarely; adjective: lovely, lively",
+            "explain": "A lovely, lively dog."
+          },
+          {
+            "band": 3,
+            "prompt": "Fast can do both jobs. What is it here?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "adverb"
+                },
+                {
+                  "name": "adjective"
+                }
+              ],
+              "words": [
+                {
+                  "text": "hold it fast",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "a fast car",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "she runs fast",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1,
+                0
+              ]
+            },
+            "answerText": "adverb: she runs fast, hold it fast; adjective: a fast car",
+            "explain": "With a noun, it's an adjective."
+          },
+          {
+            "band": 3,
+            "prompt": "Pick adverbs that tell how, then where.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "He threw it ",
+                [
+                  "careless",
+                  "carelessly"
+                ],
+                " ",
+                [
+                  "then",
+                  "away"
+                ],
+                "."
+              ],
+              "start": {
+                "picked": [
+                  "careless",
+                  "then"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "carelessly"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "away"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "carelessly",
+                "away"
+              ]
+            },
+            "answerText": "He threw it carelessly away.",
+            "explain": "Carelessly tells how. Away tells where."
           }
         ]
       }

@@ -18,98 +18,273 @@
     "title": "Better, best, more, most",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "two: er or more / three or more: est or most"
-          }
-        },
-        "say": "Count what you're comparing."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "fast faster fastest / carefully more carefully most carefully"
-          }
-        },
-        "say": "Adverbs that end in ly use more and most."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "\"This is the most worst soup I've ever had!\" I said. The cook cried, but for two reasons. What was wrong with my words?",
+        "say": "\"This is the most worst soup ever!\" The cook cried, and so did my teacher. One word too many!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "word-swap",
+            "parts": [
+              "This is the ",
+              [
+                "most worst",
+                "worse",
+                "worst"
+              ],
+              " soup I've ever had!"
+            ],
+            "start": {
+              "picked": [
+                "most worst"
+              ]
+            },
+            "goals": [
               {
-                "label": "Worst already means the most bad.",
-                "value": "Worst already means the most bad."
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "worst"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "means": [
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "most worst"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "steaming-bowl",
+                  "confused-face"
+                ],
+                "says": "Worst is already the lowest of all!"
               },
               {
-                "label": "I should say \"more worst\".",
-                "value": "I should say \"more worst\"."
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "worse"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "steaming-bowl",
+                  "thinking-face"
+                ],
+                "says": "Worse is just for two soups."
               },
               {
-                "label": "I should say \"baddest\".",
-                "value": "I should say \"baddest\"."
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "worst"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "steaming-bowl",
+                  "nauseated-face"
+                ],
+                "says": "Good grammar. Terrible soup!"
               }
             ]
           },
-          "answer": "Worst already means the most bad.",
-          "diagnose": [
-            {
-              "response": "I should say \"more worst\".",
-              "key": "compare_mixup"
-            },
-            {
-              "response": "I should say \"baddest\".",
-              "key": "compare_mixup"
-            }
-          ],
+          "answer": {
+            "picked": [
+              "worst"
+            ]
+          },
           "react": {
-            "correct": "Yes! Just \"the worst\".",
-            "other": "Worst has \"most\" built in. Say \"the worst soup\".",
-            "compare_mixup": "-er compares two. -est picks out the top one. It's {answer}."
+            "correct": "Bad, worse, worst. Never add most to it!",
+            "other": "Worst already means the most bad."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "horse",
-            "alt": "horse"
-          }
-        },
-        "say": "\"A cheetah runs ___ than a horse.\" Use the right form of fast.",
+        "say": "Three animals in a race! Put the right word in each place.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "show": {
-              "kind": "icon",
-              "icon": "horse",
-              "alt": "horse"
+            "type": "word-swap",
+            "parts": [
+              "The horse is ",
+              [
+                "fast",
+                "faster"
+              ],
+              " than the cow. The leopard is the ",
+              [
+                "faster",
+                "fastest"
+              ],
+              " of all."
+            ],
+            "start": {
+              "picked": [
+                "fast",
+                "faster"
+              ]
             },
-            "type": "fill-blanks",
-            "text": "{0}",
-            "blanks": [
+            "goals": [
               {
-                "input": "text"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "faster"
+                    ]
+                  }
+                ],
+                "key": "p0"
+              },
+              {
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "fastest"
+                    ]
+                  }
+                ],
+                "key": "p1"
               }
+            ],
+            "scene": {
+              "base": {
+                "who": "horse",
+                "to": "cow"
+              },
+              "does": [
+                {
+                  "fast": {
+                    "act": "walk"
+                  },
+                  "faster": {
+                    "act": "run"
+                  }
+                },
+                {
+                  "faster": {},
+                  "fastest": {
+                    "who": "leopard",
+                    "to": "horse",
+                    "act": "run",
+                    "pace": "fast",
+                    "says": "Zoom! The winner!"
+                  }
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "faster",
+              "fastest"
             ]
           },
-          "answer": [
-            "faster"
-          ],
           "react": {
-            "correct": "Yes! Two animals.",
-            "other": "You're comparing two, so use er: faster."
+            "correct": "Er for two, est for three or more!",
+            "other": "Count how many are in each race.",
+            "p0": "Count them: a horse, a cow.",
+            "p1": "It beats them all!"
+          }
+        }
+      },
+      {
+        "say": "Adverbs can race too! Which ones take er, and which ones need more?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
+              {
+                "name": "add er"
+              },
+              {
+                "name": "use more"
+              }
+            ],
+            "words": [
+              {
+                "text": "slowly",
+                "picture": "snail",
+                "at": [
+                  1
+                ],
+                "says": "It moved more slowly.",
+                "no": "Slowlier? Not in a book!"
+              },
+              {
+                "text": "fast",
+                "picture": "person-running",
+                "at": [
+                  0
+                ],
+                "says": "He ran faster.",
+                "no": "He ran more fast? Hmm."
+              },
+              {
+                "text": "hard",
+                "picture": "flexed-biceps",
+                "at": [
+                  0
+                ],
+                "says": "We worked harder.",
+                "no": "We worked more hard? Hmm."
+              },
+              {
+                "text": "carefully",
+                "picture": "glass-of-milk",
+                "at": [
+                  1
+                ],
+                "says": "Carry it more carefully!",
+                "no": "Carefullier? Oh no!"
+              },
+              {
+                "text": "quietly",
+                "picture": "shushing-face",
+                "at": [
+                  1
+                ],
+                "says": "She spoke more quietly.",
+                "no": "Quietlier? Oh no!"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "in": [
+              1,
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          "react": {
+            "correct": "Adverbs that end in l, y use more and most!",
+            "other": "Does it end in l, y?"
           }
         }
       }
@@ -364,6 +539,298 @@
             ],
             "answerText": "least",
             "explain": "Little, less, least."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "word-card",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Compare two.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "My bag is ",
+                [
+                  "heavy",
+                  "heaviest",
+                  "heavier"
+                ],
+                " than yours."
+              ],
+              "start": {
+                "picked": [
+                  "heavy"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "heavier"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "heavier"
+              ]
+            },
+            "answerText": "My bag is heavier than yours.",
+            "explain": "Two bags, so er."
+          },
+          {
+            "band": 1,
+            "prompt": "Pick the winner.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "It was the ",
+                [
+                  "more funny",
+                  "funnier",
+                  "funniest"
+                ],
+                " film of the year."
+              ],
+              "start": {
+                "picked": [
+                  "more funny"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "funniest"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "funniest"
+              ]
+            },
+            "answerText": "It was the funniest film of the year.",
+            "explain": "It beats them all, so est."
+          },
+          {
+            "band": 2,
+            "prompt": "Match them.",
+            "widget": {
+              "type": "word-homes",
+              "look": "links",
+              "homes": [
+                {
+                  "name": "good"
+                },
+                {
+                  "name": "bad"
+                },
+                {
+                  "name": "far"
+                }
+              ],
+              "tie": "turns into",
+              "words": [
+                {
+                  "text": "better",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "further",
+                  "at": [
+                    2
+                  ]
+                },
+                {
+                  "text": "worse",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                2,
+                1
+              ]
+            },
+            "answerText": "good, better; bad, worse; far, further",
+            "explain": "These three change completely."
+          },
+          {
+            "band": 2,
+            "prompt": "Compare how they did it.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "Asha sang ",
+                [
+                  "beautifuller",
+                  "beautifuler",
+                  "more beautifully"
+                ],
+                " than Tom."
+              ],
+              "start": {
+                "picked": [
+                  "beautifuller"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "more beautifully"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "more beautifully"
+              ]
+            },
+            "answerText": "Asha sang more beautifully than Tom.",
+            "explain": "Beautifully ends in ly, so more."
+          },
+          {
+            "band": 3,
+            "prompt": "Put them in order.",
+            "widget": {
+              "type": "word-homes",
+              "look": "ladder",
+              "ends": [
+                "not so good",
+                "the winner"
+              ],
+              "words": [
+                {
+                  "text": "better",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "best",
+                  "at": [
+                    2
+                  ]
+                },
+                {
+                  "text": "good",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                2,
+                0
+              ]
+            },
+            "answerText": "good, better, best",
+            "explain": "Good, better, best."
+          },
+          {
+            "band": 3,
+            "prompt": "Take out the extra word.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "This one is ",
+                [
+                  "more better",
+                  "better"
+                ],
+                ", but that one is the ",
+                [
+                  "most cheapest",
+                  "cheapest"
+                ],
+                "."
+              ],
+              "start": {
+                "picked": [
+                  "more better",
+                  "most cheapest"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "better"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "cheapest"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "better",
+                "cheapest"
+              ]
+            },
+            "answerText": "This one is better, but that one is the cheapest.",
+            "explain": "Use more or er, but never both."
           }
         ]
       }

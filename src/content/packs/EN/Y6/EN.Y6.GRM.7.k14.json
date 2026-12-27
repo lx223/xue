@@ -18,101 +18,246 @@
     "title": "Joining power",
     "beats": [
       {
-        "scene": "Caption",
-        "props": {
-          "text": "FANBOYS: for, and, nor, but, or, yet, so"
-        },
-        "say": "Coordinating. They join equals."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "unless, until, although, since, while, whereas, once"
-        },
-        "say": "Subordinating. They start a clause that needs a partner."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "coat",
-            "alt": "coat"
-          }
-        },
-        "say": "\"Unless you wear a coat, you'll be warm.\" I shivered all day. What should I have put?",
+        "say": "\"Unless you wear a coat, you'll be warm.\" I shivered all day! What should I have put?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "coat",
-              "alt": "coat"
+            "type": "word-swap",
+            "parts": [
+              [
+                "Unless",
+                "If"
+              ],
+              " you wear a coat, you'll be ",
+              [
+                "warm",
+                "cold"
+              ],
+              "."
+            ],
+            "start": {
+              "picked": [
+                "Unless",
+                "warm"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "If",
-                "value": "If"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "If"
+                    ]
+                  }
+                ],
+                "key": "p0"
               },
               {
-                "label": "Unless",
-                "value": "Unless"
-              },
-              {
-                "label": "Although",
-                "value": "Although"
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "warm"
+                    ]
+                  }
+                ]
               }
+            ],
+            "scene": {
+              "base": {
+                "who": "boy",
+                "sky": "snow"
+              },
+              "does": [
+                {
+                  "Unless": {
+                    "with": [
+                      "cold-face"
+                    ],
+                    "act": "shake",
+                    "says": "So no coat means warm? Brrr!"
+                  },
+                  "If": {
+                    "with": [
+                      "coat"
+                    ],
+                    "says": "Toasty!"
+                  }
+                },
+                {
+                  "warm": {},
+                  "cold": {}
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "If",
+              "warm"
             ]
           },
-          "answer": "If",
-          "diagnose": [
-            {
-              "response": "Unless",
-              "key": "conjunction_mixup"
-            },
-            {
-              "response": "Although",
-              "key": "conjunction_mixup"
-            }
-          ],
           "react": {
-            "correct": "Yes! Unless turns it upside down.",
-            "other": "Unless means \"if you don't\". So I said that you'd be warm WITHOUT a coat!",
-            "conjunction_mixup": "That word joins them in a different way. We need {answer}."
+            "correct": "Unless means if not. One joiner, and I nearly froze!",
+            "other": "Read unless as \"if you don't\".",
+            "p0": "Unless means if not."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "cloud-with-rain",
-            "alt": "rain"
-          }
-        },
-        "say": "\"It was raining, ___ we stayed in.\" It's a result, with two letters.",
+        "say": "Coordinating joiners join equals. Subordinating ones start a clause that leans! Sort them.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "show": {
-              "kind": "icon",
-              "icon": "cloud-with-rain",
-              "alt": "rain"
-            },
-            "type": "fill-blanks",
-            "text": "{0}",
-            "blanks": [
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
               {
-                "input": "text"
+                "name": "coordinating"
+              },
+              {
+                "name": "subordinating"
               }
+            ],
+            "words": [
+              {
+                "text": "yet",
+                "at": [
+                  0
+                ],
+                "says": "It's one of the seven.",
+                "no": "For, and, nor, but, or, yet, so!"
+              },
+              {
+                "text": "for",
+                "at": [
+                  0
+                ],
+                "says": "It's one of the seven.",
+                "no": "For, and, nor, but, or, yet, so!"
+              },
+              {
+                "text": "until",
+                "at": [
+                  1
+                ],
+                "says": "Until it stops... what? It leans.",
+                "no": "Until it stops. Can that stand alone?"
+              },
+              {
+                "text": "nor",
+                "at": [
+                  0
+                ],
+                "says": "It's one of the seven.",
+                "no": "For, and, nor, but, or, yet, so!"
+              },
+              {
+                "text": "whereas",
+                "at": [
+                  1
+                ],
+                "says": "Whereas I like tea... what? It leans.",
+                "no": "Whereas I like tea. Can that stand alone?"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
             ]
           },
-          "answer": [
-            "so"
-          ],
+          "answer": {
+            "in": [
+              0,
+              0,
+              1,
+              0,
+              1
+            ]
+          },
           "react": {
-            "correct": "Yes!",
-            "other": "Raining is the cause. Staying in is the result: so."
+            "correct": "For, and, nor, but, or, yet, so. The first letters spell FANBOYS!",
+            "other": "There are only seven coordinating ones."
+          }
+        }
+      },
+      {
+        "say": "Same two facts, three joiners. Make it a surprise!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-swap",
+            "parts": [
+              [
+                "Because",
+                "When",
+                "Although"
+              ],
+              " the dragon sneezed, the castle stood."
+            ],
+            "start": {
+              "picked": [
+                "Because"
+              ]
+            },
+            "goals": [
+              {
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "Although"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "scene": {
+              "base": {
+                "who": "dragon",
+                "to": "castle"
+              },
+              "does": [
+                {
+                  "Because": {
+                    "with": [
+                      "fire"
+                    ],
+                    "says": "The sneeze held it UP?"
+                  },
+                  "When": {
+                    "with": [
+                      "fire"
+                    ],
+                    "says": "It tells the time, but where's the surprise?"
+                  },
+                  "Although": {
+                    "with": [
+                      "fire"
+                    ],
+                    "says": "It should have burnt down. What a surprise!"
+                  }
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "Although"
+            ]
+          },
+          "react": {
+            "correct": "Although says: you'd expect one thing, but you got another!",
+            "other": "A sneeze from a dragon usually knocks castles down."
           }
         }
       }
@@ -352,6 +497,315 @@
             ],
             "answerText": "when, so",
             "explain": "When: subordinating. So: coordinating."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "It's a result. Pick the joiner.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "It was raining, ",
+                [
+                  "because",
+                  "so"
+                ],
+                " we stayed in."
+              ],
+              "start": {
+                "picked": [
+                  "because"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "so"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "so"
+              ]
+            },
+            "answerText": "It was raining, so we stayed in.",
+            "explain": "So shows a result."
+          },
+          {
+            "band": 1,
+            "prompt": "Which kind is it?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "coordinating"
+                },
+                {
+                  "name": "subordinating"
+                }
+              ],
+              "words": [
+                {
+                  "text": "while",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "but",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "or",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                0,
+                0
+              ]
+            },
+            "answerText": "coordinating: or, but; subordinating: while",
+            "explain": "FANBOYS join equals."
+          },
+          {
+            "band": 2,
+            "prompt": "Pick joiners that make sense.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                [
+                  "Although",
+                  "Since"
+                ],
+                " you asked, I'll tell you, ",
+                [
+                  "or",
+                  "but"
+                ],
+                " keep it secret."
+              ],
+              "start": {
+                "picked": [
+                  "Although",
+                  "or"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "Since"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "but"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "Since",
+                "but"
+              ]
+            },
+            "answerText": "Since you asked, I'll tell you, but keep it secret.",
+            "explain": "Since gives a reason. But adds a warning."
+          },
+          {
+            "band": 2,
+            "prompt": "Which kind is each one?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "coordinating"
+                },
+                {
+                  "name": "subordinating"
+                }
+              ],
+              "words": [
+                {
+                  "text": "yet",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "as soon as",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "and",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "so that",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "answerText": "coordinating: yet, and; subordinating: as soon as, so that",
+            "explain": "As soon as and so that start a clause that leans."
+          },
+          {
+            "band": 3,
+            "prompt": "Make the two mean the same.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "I won't go unless you come. I'll only go ",
+                [
+                  "unless",
+                  "if"
+                ],
+                " you ",
+                [
+                  "don't",
+                  "do"
+                ],
+                "."
+              ],
+              "start": {
+                "picked": [
+                  "unless",
+                  "don't"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "if"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "do"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "if",
+                "do"
+              ]
+            },
+            "answerText": "I won't go unless you come. I'll only go if you do.",
+            "explain": "Unless means if not."
+          },
+          {
+            "band": 3,
+            "prompt": "Pick the best joiner for a contrast.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "Dad loves hot curry, ",
+                [
+                  "so",
+                  "whereas"
+                ],
+                " Mum prefers it mild."
+              ],
+              "start": {
+                "picked": [
+                  "so"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "whereas"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "whereas"
+              ]
+            },
+            "answerText": "Dad loves hot curry, whereas Mum prefers it mild.",
+            "explain": "Whereas shows a contrast."
           }
         ]
       }

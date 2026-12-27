@@ -18,107 +18,310 @@
     "title": "To be, tenses and the future",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "am is are   was were   will be"
-          }
-        },
-        "say": "Now, then, and still to come."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "is, are + ing: still going on / was, were + ing: was going on"
-          }
-        },
-        "say": "\"I was sleeping when you rang!\""
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "dragon",
-            "alt": "dragon"
-          }
-        },
-        "say": "I wrote my story like this: \"The dragon wakes. It stretched. It will roar.\" Which is best for the whole story?",
+        "say": "\"The dragon wakes. It stretched. It will roar.\" My story jumps about in time! Keep it all in the past.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "dragon",
-              "alt": "dragon"
+            "type": "word-swap",
+            "parts": [
+              "The dragon ",
+              [
+                "wakes",
+                "woke"
+              ],
+              ". It ",
+              [
+                "stretched",
+                "stretches"
+              ],
+              ". It ",
+              [
+                "will roar",
+                "roared"
+              ],
+              "."
+            ],
+            "start": {
+              "picked": [
+                "wakes",
+                "stretched",
+                "will roar"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "The dragon woke. It stretched. It roared.",
-                "value": "The dragon woke. It stretched. It roared."
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "woke"
+                    ]
+                  }
+                ],
+                "key": "p0"
               },
               {
-                "label": "The dragon wakes. It stretched. It roars.",
-                "value": "The dragon wakes. It stretched. It roars."
+                "are": [
+                  {
+                    "place": 2,
+                    "words": [
+                      "roared"
+                    ]
+                  }
+                ],
+                "key": "p2"
               },
               {
-                "label": "Leave it.",
-                "value": "Leave it."
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "stretched"
+                    ]
+                  }
+                ]
               }
+            ],
+            "scene": {
+              "base": {
+                "who": "dragon",
+                "when": "now"
+              },
+              "does": [
+                {
+                  "wakes": {
+                    "when": "now"
+                  },
+                  "woke": {
+                    "when": "past"
+                  }
+                },
+                {
+                  "stretched": {},
+                  "stretches": {}
+                },
+                {
+                  "will roar": {
+                    "when": "next",
+                    "says": "Not yet!"
+                  },
+                  "roared": {
+                    "with": [
+                      "fire"
+                    ],
+                    "says": "What a great old tale!"
+                  }
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "woke",
+              "stretched",
+              "roared"
             ]
           },
-          "answer": "The dragon woke. It stretched. It roared.",
-          "diagnose": [
-            {
-              "response": "The dragon wakes. It stretched. It roars.",
-              "key": "tense_mixup"
-            },
-            {
-              "response": "Leave it.",
-              "key": "tense_mixup"
-            }
-          ],
           "react": {
-            "correct": "Yes! Choose a tense and stick to it.",
-            "other": "Keep one tense all the way: woke, stretched, roared.",
-            "tense_mixup": "Check when it happened. It's {answer}."
+            "correct": "Woke, stretched, roared. One story, one tense!",
+            "other": "One verb is in the past. Make the others match.",
+            "p0": "Put this one in the past.",
+            "p2": "Put this one in the past too."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "birthday-cake",
-            "alt": "cake"
-          }
-        },
-        "say": "Change this to the future. \"Ravi is ten.\" Next year, Ravi ___ eleven.",
+        "say": "\"I was sleeping when you rang!\" Which one goes on and on? See it on the line.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "show": {
-              "kind": "icon",
-              "icon": "birthday-cake",
-              "alt": "cake"
+            "type": "word-swap",
+            "parts": [
+              "I ",
+              [
+                "slept",
+                "was sleeping"
+              ],
+              " when you ",
+              [
+                "were ringing",
+                "rang"
+              ],
+              "."
+            ],
+            "start": {
+              "picked": [
+                "slept",
+                "were ringing"
+              ]
             },
-            "type": "fill-blanks",
-            "text": "{0}",
-            "blanks": [
+            "goals": [
               {
-                "input": "text"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "was sleeping"
+                    ]
+                  }
+                ],
+                "key": "p0"
+              },
+              {
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "rang"
+                    ]
+                  }
+                ],
+                "key": "p1"
               }
+            ],
+            "scene": {
+              "base": {
+                "time": [
+                  {
+                    "icon": "sleeping-face",
+                    "at": 2
+                  },
+                  {
+                    "icon": "telephone",
+                    "at": 4
+                  }
+                ]
+              },
+              "does": [
+                {
+                  "slept": {},
+                  "was sleeping": {
+                    "time": [
+                      {
+                        "icon": "sleeping-face",
+                        "at": 1,
+                        "until": 4
+                      },
+                      {
+                        "icon": "telephone",
+                        "at": 4
+                      }
+                    ]
+                  }
+                },
+                {
+                  "were ringing": {
+                    "says": "The phone went on and on?"
+                  },
+                  "rang": {
+                    "says": "Ring! It woke me up."
+                  }
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "was sleeping",
+              "rang"
             ]
           },
-          "answer": [
-            "will be"
-          ],
           "react": {
-            "correct": "Yes!",
-            "other": "For the future of \"is\", use will be."
+            "correct": "Was sleeping is the long one. Rang is the short one, right in the middle!",
+            "other": "Which one lasts a long time?",
+            "p0": "This one goes on for a long time.",
+            "p1": "This one is quick: one ring!"
+          }
+        }
+      },
+      {
+        "say": "Now is or are, was or were, or will be? Match the verb \"be\" to the time.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
+              {
+                "name": "past"
+              },
+              {
+                "name": "present"
+              },
+              {
+                "name": "future"
+              }
+            ],
+            "words": [
+              {
+                "text": "I am eleven.",
+                "at": [
+                  1
+                ],
+                "says": "It's true now.",
+                "no": "It's true now."
+              },
+              {
+                "text": "We were asleep.",
+                "picture": "zzz",
+                "at": [
+                  0
+                ],
+                "says": "It's over.",
+                "no": "Were is for the past."
+              },
+              {
+                "text": "I will be twelve.",
+                "at": [
+                  2
+                ],
+                "says": "It's still to come.",
+                "no": "Will be is still to come."
+              },
+              {
+                "text": "I was ten.",
+                "picture": "birthday-cake",
+                "at": [
+                  0
+                ],
+                "says": "It's over.",
+                "no": "It's over now."
+              },
+              {
+                "text": "They are here.",
+                "picture": "waving-hand",
+                "at": [
+                  1
+                ],
+                "says": "It's true now.",
+                "no": "Are is for now."
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "in": [
+              1,
+              0,
+              2,
+              0,
+              1
+            ]
+          },
+          "react": {
+            "correct": "Am, is, are for now. Was, were for then. Will be for later!",
+            "other": "Is it over, true now, or still to come?"
           }
         }
       }
@@ -384,6 +587,309 @@
               }
             ],
             "explain": "Next week: in the future, and still going on."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Pick the verb for the future.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "Ravi ",
+                [
+                  "is",
+                  "was",
+                  "will be"
+                ],
+                " eleven next year."
+              ],
+              "start": {
+                "picked": [
+                  "is"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "will be"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "will be"
+              ]
+            },
+            "answerText": "Ravi will be eleven next year.",
+            "explain": "Next year is still to come."
+          },
+          {
+            "band": 1,
+            "prompt": "Pick the word for the past.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The clouds ",
+                [
+                  "are",
+                  "was",
+                  "were"
+                ],
+                " black."
+              ],
+              "start": {
+                "picked": [
+                  "are"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "were"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "were"
+              ]
+            },
+            "answerText": "The clouds were black.",
+            "explain": "More than one cloud, in the past."
+          },
+          {
+            "band": 2,
+            "prompt": "Keep it all in the past.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "We ",
+                [
+                  "pack",
+                  "packed"
+                ],
+                " our bags and ",
+                [
+                  "will catch",
+                  "caught"
+                ],
+                " the bus."
+              ],
+              "start": {
+                "picked": [
+                  "pack",
+                  "will catch"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "packed"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "caught"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "packed",
+                "caught"
+              ]
+            },
+            "answerText": "We packed our bags and caught the bus.",
+            "explain": "Both verbs are in the past."
+          },
+          {
+            "band": 2,
+            "prompt": "When is it?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "past"
+                },
+                {
+                  "name": "present"
+                },
+                {
+                  "name": "future"
+                }
+              ],
+              "words": [
+                {
+                  "text": "she was singing",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "she will sing",
+                  "at": [
+                    2
+                  ]
+                },
+                {
+                  "text": "she is singing",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                2,
+                1
+              ]
+            },
+            "answerText": "past: she was singing; present: she is singing; future: she will sing",
+            "explain": "Was singing is over."
+          },
+          {
+            "band": 3,
+            "prompt": "Which one was the long one? Pick the verbs.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "It ",
+                [
+                  "rained",
+                  "was raining"
+                ],
+                " when the roof ",
+                [
+                  "was falling",
+                  "fell"
+                ],
+                " in."
+              ],
+              "start": {
+                "picked": [
+                  "rained",
+                  "was falling"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "was raining"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "fell"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "was raining",
+                "fell"
+              ]
+            },
+            "answerText": "It was raining when the roof fell in.",
+            "explain": "The rain went on. The fall was quick."
+          },
+          {
+            "band": 3,
+            "prompt": "Make the verbs match the times.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "Last year I ",
+                [
+                  "am",
+                  "was"
+                ],
+                " in Year 3. Next year I ",
+                [
+                  "was",
+                  "will be"
+                ],
+                " in Year 5."
+              ],
+              "start": {
+                "picked": [
+                  "am",
+                  "was"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "was"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "will be"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "was",
+                "will be"
+              ]
+            },
+            "answerText": "Last year I was in Year 3. Next year I will be in Year 5.",
+            "explain": "One is over, and one is still to come."
           }
         ]
       }

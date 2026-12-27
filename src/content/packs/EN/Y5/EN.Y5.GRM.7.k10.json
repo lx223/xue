@@ -18,97 +18,285 @@
     "title": "Just add -ed",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "cook → cooked / smile → smiled / stop → stopped / copy → copied"
-          }
-        },
-        "say": "Add, drop, double, or change y to i."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "travel → travelled / visit → visited"
-          }
-        },
-        "say": "Travel doubles its l in British spelling. Visit doesn't."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "\"I carryed it, dropd it and mopd it up.\" It's quick, but it's a mess! What should it say?",
+        "say": "\"I carryed it, dropd it and mopd it up.\" It's quick, but it's a mess! Mend my story.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "spell-shop",
+            "orders": [
               {
-                "label": "carried, dropped, mopped",
-                "value": "carried, dropped, mopped"
+                "word": "carried",
+                "pictures": [
+                  "package"
+                ],
+                "clue": "I __ the jelly.",
+                "done": "A consonant before y, so y to i."
               },
               {
-                "label": "carryed, droped, moped",
-                "value": "carryed, droped, moped"
+                "word": "dropped",
+                "pictures": [
+                  "warning"
+                ],
+                "clue": "I __ it.",
+                "done": "One short vowel, so double p."
               },
               {
-                "label": "carrid, dropped, moped",
-                "value": "carrid, dropped, moped"
+                "word": "mopped",
+                "pictures": [
+                  "broom"
+                ],
+                "clue": "I __ it up.",
+                "done": "And again!"
+              },
+              {
+                "word": "smiled",
+                "clue": "Then I __.",
+                "done": "Just one e."
               }
+            ],
+            "keys": [
+              "carr",
+              "d",
+              "drop",
+              "e",
+              "ed",
+              "i",
+              "mop",
+              "p",
+              "smil",
+              "y"
+            ],
+            "sent": {
+              "carryed": {
+                "says": "Look before the y!"
+              },
+              "droped": {
+                "says": "That says drow-pd! Double it."
+              },
+              "moped": {
+                "says": "That's what you do when you're sad! Double it."
+              },
+              "smileed": {
+                "says": "One e too many!"
+              }
+            },
+            "start": {
+              "wrote": [
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            "goals": [
+              {}
             ]
           },
-          "answer": "carried, dropped, mopped",
-          "diagnose": [
-            {
-              "response": "carryed, droped, moped",
-              "key": "double_letter_missed"
-            },
-            {
-              "response": "carrid, dropped, moped",
-              "key": "suffix_y_to_i"
-            }
-          ],
+          "answer": {
+            "wrote": [
+              [
+                "carr",
+                "i",
+                "ed"
+              ],
+              [
+                "drop",
+                "p",
+                "ed"
+              ],
+              [
+                "mop",
+                "p",
+                "ed"
+              ],
+              [
+                "smil",
+                "ed"
+              ]
+            ]
+          },
           "react": {
-            "correct": "Yes! Y to i, and two double p's.",
-            "other": "Carry: y to i. Drop and mop: double the p.",
-            "double_letter_missed": "Moped? That's a kind of bike!",
-            "suffix_y_to_i": "The y needs a second look. It's {answer}."
+            "correct": "Four verbs, three rules, and one clean floor!",
+            "other": "Look at how each verb ends."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "The frog ___ away."
-          }
-        },
-        "say": "Make \"hop\" past.",
+        "say": "Moped or mopped? Hoped or hopped? One letter changes the story! See what each one does.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "show": {
-              "kind": "marked",
-              "text": "The frog ___ away."
+            "type": "word-swap",
+            "parts": [
+              "The rabbit ",
+              [
+                "hoped",
+                "hopped"
+              ],
+              " to the carrot. I ",
+              [
+                "mopped",
+                "moped"
+              ],
+              " the floor."
+            ],
+            "start": {
+              "picked": [
+                "hoped",
+                "mopped"
+              ]
             },
-            "type": "fill-blanks",
-            "text": "{0}",
-            "blanks": [
+            "goals": [
               {
-                "input": "text"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "hopped"
+                    ]
+                  }
+                ],
+                "key": "p0"
+              },
+              {
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "mopped"
+                    ]
+                  }
+                ],
+                "key": "p1"
               }
+            ],
+            "scene": {
+              "base": {
+                "who": "rabbit",
+                "to": "carrot"
+              },
+              "does": [
+                {
+                  "hoped": {
+                    "act": "still",
+                    "with": [
+                      "thought-balloon"
+                    ],
+                    "says": "He sat there, and wished."
+                  },
+                  "hopped": {
+                    "act": "jump",
+                    "says": "Boing! Lunch!"
+                  }
+                },
+                {
+                  "mopped": {},
+                  "moped": {}
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "hopped",
+              "mopped"
             ]
           },
-          "answer": [
-            "hopped"
-          ],
           "react": {
-            "correct": "Yes! Double p.",
-            "other": "Short vowel, one p: double it. Hopped."
+            "correct": "Double the letter, and the vowel stays short!",
+            "other": "Hop has a short sound.",
+            "p0": "He used his feet, not his wishes.",
+            "p1": "I had a wet mop!"
+          }
+        }
+      },
+      {
+        "say": "Two-beat verbs: where's the loud bit? Travel is special in British spelling.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
+              {
+                "name": "double the letter"
+              },
+              {
+                "name": "just add ed"
+              }
+            ],
+            "words": [
+              {
+                "text": "prefer",
+                "picture": "red-heart",
+                "at": [
+                  0
+                ],
+                "says": "Preferred. The loud bit is at the end!",
+                "no": "Say it: pre-FER."
+              },
+              {
+                "text": "open",
+                "picture": "door",
+                "at": [
+                  1
+                ],
+                "says": "Opened. The loud bit is at the start.",
+                "no": "Say it: O-pen."
+              },
+              {
+                "text": "travel",
+                "picture": "train",
+                "at": [
+                  0
+                ],
+                "says": "Travelled. British spelling always doubles that l!",
+                "no": "It's a rebel. British spelling doubles the l."
+              },
+              {
+                "text": "visit",
+                "picture": "hospital",
+                "at": [
+                  1
+                ],
+                "says": "Visited. The loud bit is at the start.",
+                "no": "Say it: VIS-it."
+              },
+              {
+                "text": "admit",
+                "picture": "speech-balloon",
+                "at": [
+                  0
+                ],
+                "says": "Admitted. The loud bit is at the end!",
+                "no": "Say it: ad-MIT."
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "in": [
+              0,
+              1,
+              0,
+              1,
+              0
+            ]
+          },
+          "react": {
+            "correct": "Loud at the end? Double it. And travel always doubles!",
+            "other": "Say it. Which beat is louder?"
           }
         }
       }
@@ -335,6 +523,295 @@
             ],
             "answerText": "married",
             "explain": "Y to i."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Write it in the past.",
+            "widget": {
+              "type": "spell-shop",
+              "orders": [
+                {
+                  "word": "hopped",
+                  "clue": "The frog __ away."
+                }
+              ],
+              "keys": [
+                "e",
+                "ed",
+                "ho",
+                "hop",
+                "p"
+              ],
+              "start": {
+                "wrote": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "wrote": [
+                [
+                  "hop",
+                  "p",
+                  "ed"
+                ]
+              ]
+            },
+            "answerText": "hopped",
+            "explain": "One short vowel, so double the p."
+          },
+          {
+            "band": 1,
+            "prompt": "Pick the right spelling.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "She ",
+                [
+                  "studyed",
+                  "studdied",
+                  "studied"
+                ],
+                " the map."
+              ],
+              "start": {
+                "picked": [
+                  "studyed"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "studied"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "studied"
+              ]
+            },
+            "answerText": "She studied the map.",
+            "explain": "Y to i after a consonant."
+          },
+          {
+            "band": 2,
+            "prompt": "Write it in the past.",
+            "widget": {
+              "type": "spell-shop",
+              "orders": [
+                {
+                  "word": "visited",
+                  "clue": "We __ Gran."
+                }
+              ],
+              "keys": [
+                "ed",
+                "t",
+                "tt",
+                "visi"
+              ],
+              "start": {
+                "wrote": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "wrote": [
+                [
+                  "visi",
+                  "t",
+                  "ed"
+                ]
+              ]
+            },
+            "answerText": "visited",
+            "explain": "The loud bit is at the start, so no double."
+          },
+          {
+            "band": 2,
+            "prompt": "Which rule does it need?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "just add ed"
+                },
+                {
+                  "name": "drop the e"
+                },
+                {
+                  "name": "double it"
+                },
+                {
+                  "name": "y to i"
+                }
+              ],
+              "words": [
+                {
+                  "text": "enjoy",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "trap",
+                  "at": [
+                    2
+                  ]
+                },
+                {
+                  "text": "invite",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "worry",
+                  "at": [
+                    3
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                2,
+                1,
+                3
+              ]
+            },
+            "answerText": "just add ed: enjoy; drop the e: invite; double it: trap; y to i: worry",
+            "explain": "Enjoyed, worried, trapped, invited."
+          },
+          {
+            "band": 3,
+            "prompt": "Write it in the past.",
+            "widget": {
+              "type": "spell-shop",
+              "orders": [
+                {
+                  "word": "admitted",
+                  "clue": "He __ that he did it."
+                }
+              ],
+              "keys": [
+                "admi",
+                "e",
+                "ed",
+                "t",
+                "tt"
+              ],
+              "start": {
+                "wrote": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "wrote": [
+                [
+                  "admi",
+                  "tt",
+                  "ed"
+                ]
+              ]
+            },
+            "answerText": "admitted",
+            "explain": "The loud bit is at the end, so double the t."
+          },
+          {
+            "band": 3,
+            "prompt": "Pick the right spellings.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "We ",
+                [
+                  "traveled",
+                  "travelled"
+                ],
+                " north and ",
+                [
+                  "staied",
+                  "stayed"
+                ],
+                " in a tent."
+              ],
+              "start": {
+                "picked": [
+                  "traveled",
+                  "staied"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "travelled"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "stayed"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "travelled",
+                "stayed"
+              ]
+            },
+            "answerText": "We travelled north and stayed in a tent.",
+            "explain": "Double l in British spelling. A vowel before the y."
           }
         ]
       }

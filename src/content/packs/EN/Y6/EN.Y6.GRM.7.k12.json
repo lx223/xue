@@ -18,103 +18,256 @@
     "title": "More, most, least",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "two things: er, more / three or more: est, most"
-          }
-        },
-        "say": "Never both. \"More better\"? No!"
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "carefully → more carefully / fast → faster / well → better"
-          }
-        },
-        "say": "Adverbs can compare as well."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "pie",
-            "alt": "pie"
-          }
-        },
-        "say": "\"This is the most tastiest pie ever.\" One word too many! Which one goes?",
+        "say": "\"This is the most tastiest pie ever.\" One word too many! Mend it, then compare two.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "pie",
-              "alt": "pie"
+            "type": "word-swap",
+            "parts": [
+              "This is the ",
+              [
+                "most tastiest",
+                "tastiest"
+              ],
+              " pie ever. It's ",
+              [
+                "more better",
+                "better"
+              ],
+              " than cake!"
+            ],
+            "start": {
+              "picked": [
+                "most tastiest",
+                "more better"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "most",
-                "value": "most"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "tastiest"
+                    ]
+                  }
+                ],
+                "key": "p0"
               },
               {
-                "label": "ever",
-                "value": "ever"
-              },
-              {
-                "label": "pie",
-                "value": "pie"
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "better"
+                    ]
+                  }
+                ],
+                "key": "p1"
               }
+            ],
+            "scene": {
+              "base": {
+                "who": "pie"
+              },
+              "does": [
+                {
+                  "most tastiest": {
+                    "with": [
+                      "thinking-face"
+                    ],
+                    "says": "Most AND est? It's full up already!"
+                  },
+                  "tastiest": {
+                    "size": "big",
+                    "with": [
+                      "trophy"
+                    ],
+                    "says": "First prize!"
+                  }
+                },
+                {
+                  "more better": {},
+                  "better": {
+                    "to": "birthday-cake",
+                    "toSize": "small"
+                  }
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "tastiest",
+              "better"
             ]
           },
-          "answer": "most",
-          "diagnose": [
-            {
-              "response": "ever",
-              "key": "mix_up"
-            }
-          ],
           "react": {
-            "correct": "Yes! Tastiest already means the most tasty.",
-            "other": "\"Est\" does the same job as \"most\". Use one of them: the tastiest.",
-            "mix_up": "But I did mean ever."
+            "correct": "Never both! One is enough.",
+            "other": "You only need to say it once.",
+            "p0": "Est already means the most.",
+            "p1": "Better already means more good."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "package",
-            "alt": "package"
-          }
-        },
-        "say": "\"Of the two boxes, this one is ___.\" Use heavy.",
+        "say": "Less and fewer: one is for things you count! Sort them.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "show": {
-              "kind": "icon",
-              "icon": "package",
-              "alt": "package"
-            },
-            "type": "fill-blanks",
-            "text": "{0}",
-            "blanks": [
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
               {
-                "input": "text"
+                "name": "fewer: you can count them"
+              },
+              {
+                "name": "less: you can't"
               }
+            ],
+            "words": [
+              {
+                "text": "biscuits",
+                "picture": "cookie",
+                "at": [
+                  0
+                ],
+                "says": "Fewer biscuits. One, two, three...",
+                "no": "Can you count them: one, two, three?"
+              },
+              {
+                "text": "people",
+                "picture": "person-standing",
+                "at": [
+                  0
+                ],
+                "says": "Fewer people.",
+                "no": "Can you count them: one, two, three?"
+              },
+              {
+                "text": "water",
+                "picture": "droplet",
+                "at": [
+                  1
+                ],
+                "says": "Less water.",
+                "no": "One water, two waters? Hmm."
+              },
+              {
+                "text": "noise",
+                "picture": "megaphone",
+                "at": [
+                  1
+                ],
+                "says": "Less noise, please!",
+                "no": "One noise, two noises? Not here!"
+              },
+              {
+                "text": "time",
+                "picture": "hourglass-not-done",
+                "at": [
+                  1
+                ],
+                "says": "Less time.",
+                "no": "One time, two times? That's something else!"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
             ]
           },
-          "answer": [
-            "heavier"
-          ],
+          "answer": {
+            "in": [
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
           "react": {
-            "correct": "Yes! Two things: er.",
-            "other": "There are only two. Use er, and change y to i: heavier."
+            "correct": "Fewer for things you count, and less for the rest!",
+            "other": "Try counting: one, two, three."
+          }
+        }
+      },
+      {
+        "say": "From most to least! Adverbs can do it too. Order my climbers.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-homes",
+            "look": "ladder",
+            "ends": [
+              "the riskiest climber",
+              "the safest climber"
+            ],
+            "words": [
+              {
+                "text": "more carefully",
+                "picture": "person-climbing",
+                "at": [
+                  2
+                ],
+                "says": "Getting better."
+              },
+              {
+                "text": "less carefully",
+                "picture": "warning",
+                "at": [
+                  1
+                ],
+                "says": "Hmm. Risky!"
+              },
+              {
+                "text": "most carefully",
+                "picture": "trophy",
+                "at": [
+                  3
+                ],
+                "says": "Safe as houses!"
+              },
+              {
+                "text": "least carefully",
+                "picture": "fearful-face",
+                "at": [
+                  0
+                ],
+                "says": "Oh no, don't look!"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "in": [
+              2,
+              1,
+              3,
+              0
+            ]
+          },
+          "react": {
+            "correct": "Least, less, more, most. They work for every long word!",
+            "other": "Who takes the least care?"
           }
         }
       }
@@ -354,6 +507,312 @@
               }
             ],
             "explain": "How can you be VERY the only one?"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Two boxes. Pick the right word.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "Of the two boxes, this one is ",
+                [
+                  "heaviest",
+                  "heavier"
+                ],
+                "."
+              ],
+              "start": {
+                "picked": [
+                  "heaviest"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "heavier"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "heavier"
+              ]
+            },
+            "answerText": "Of the two boxes, this one is heavier.",
+            "explain": "Two, so er."
+          },
+          {
+            "band": 1,
+            "prompt": "Take out the extra word.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "It's ",
+                [
+                  "more colder",
+                  "colder"
+                ],
+                " today."
+              ],
+              "start": {
+                "picked": [
+                  "more colder"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "colder"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "colder"
+              ]
+            },
+            "answerText": "It's colder today.",
+            "explain": "Er already means more."
+          },
+          {
+            "band": 2,
+            "prompt": "Fewer or less?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "fewer"
+                },
+                {
+                  "name": "less"
+                }
+              ],
+              "words": [
+                {
+                  "text": "money",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "cars",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "mistakes",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "sugar",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                0,
+                0,
+                1
+              ]
+            },
+            "answerText": "fewer: cars, mistakes; less: sugar, money",
+            "explain": "Can you count them one by one?"
+          },
+          {
+            "band": 2,
+            "prompt": "Pick the right words.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "Ty spoke ",
+                [
+                  "clearlier",
+                  "more clearly"
+                ],
+                " than Al, but Bo spoke ",
+                [
+                  "clearliest",
+                  "most clearly"
+                ],
+                "."
+              ],
+              "start": {
+                "picked": [
+                  "clearlier",
+                  "clearliest"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "more clearly"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "most clearly"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "more clearly",
+                "most clearly"
+              ]
+            },
+            "answerText": "Ty spoke more clearly than Al, but Bo spoke most clearly.",
+            "explain": "Adverbs in ly take more and most."
+          },
+          {
+            "band": 3,
+            "prompt": "Pick the right words.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "I made ",
+                [
+                  "less",
+                  "fewer"
+                ],
+                " mistakes, so I felt ",
+                [
+                  "fewer",
+                  "less"
+                ],
+                " fear."
+              ],
+              "start": {
+                "picked": [
+                  "less",
+                  "fewer"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "fewer"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "less"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "fewer",
+                "less"
+              ]
+            },
+            "answerText": "I made fewer mistakes, so I felt less fear.",
+            "explain": "You can count mistakes, but not fear."
+          },
+          {
+            "band": 3,
+            "prompt": "Pick the right words.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "Of all ten answers, it's the ",
+                [
+                  "less",
+                  "least"
+                ],
+                " likely, and the ",
+                [
+                  "worse",
+                  "worst"
+                ],
+                "."
+              ],
+              "start": {
+                "picked": [
+                  "less",
+                  "worse"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "least"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "worst"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "least",
+                "worst"
+              ]
+            },
+            "answerText": "Of all ten answers, it's the least likely, and the worst.",
+            "explain": "Beating all the rest: least and worst."
           }
         ]
       }

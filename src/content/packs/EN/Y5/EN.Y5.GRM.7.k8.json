@@ -18,93 +18,294 @@
     "title": "Mine, myself and I",
     "beats": [
       {
-        "scene": "Caption",
-        "props": {
-          "text": "possessive: mine, yours, his, hers, ours, theirs"
-        },
-        "say": "They stand alone and show who owns it."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "reflexive: myself, yourself, himself, herself, itself, ourselves, yourselves, themselves"
-        },
-        "say": "They point back to the subject."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "\"They built it theirselves,\" I said. In Standard English, what's the word?",
+        "say": "\"They built it theirselves,\" I said. What's the word in Standard English?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "word-swap",
+            "parts": [
+              "They built it ",
+              [
+                "theirselves",
+                "themselves"
+              ],
+              ". It's ",
+              [
+                "there's",
+                "theirs"
+              ],
+              "!"
+            ],
+            "start": {
+              "picked": [
+                "theirselves",
+                "there's"
+              ]
+            },
+            "goals": [
               {
-                "label": "themselves",
-                "value": "themselves"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "themselves"
+                    ]
+                  }
+                ],
+                "key": "p0"
               },
               {
-                "label": "theirselves",
-                "value": "theirselves"
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "theirs"
+                    ]
+                  }
+                ],
+                "key": "p1"
+              }
+            ],
+            "means": [
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "themselves"
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "theirs"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "tent",
+                  "hammer"
+                ],
+                "says": "Their very own den, all their own work!"
               },
               {
-                "label": "them",
-                "value": "them"
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "theirselves"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "tent",
+                  "thinking-face"
+                ],
+                "says": "Some people say that. Books don't."
+              },
+              {
+                "when": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "there's"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "red-question-mark"
+                ],
+                "says": "There's means there is!"
               }
             ]
           },
-          "answer": "themselves",
-          "diagnose": [
-            {
-              "response": "theirselves",
-              "key": "wrong_register_fix"
-            },
-            {
-              "response": "them",
-              "key": "pronoun_mixup"
-            }
-          ],
+          "answer": {
+            "picked": [
+              "themselves",
+              "theirs"
+            ]
+          },
           "react": {
-            "correct": "Yes! Them + selves.",
-            "other": "The word is themselves: them + selves.",
-            "wrong_register_fix": "I like how it sounds, but it's not in the formal set.",
-            "pronoun_mixup": "Check who it stands for. It's {answer}."
+            "correct": "Themselves points back. Theirs shows who owns it!",
+            "other": "One points back to they. One shows owning.",
+            "p0": "Books start it with them.",
+            "p1": "Which one shows owning?"
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "coat",
-            "alt": "coat"
-          }
-        },
-        "say": "\"This isn't my coat. Is it ___?\" You're asking Ana if she owns it.",
+        "say": "Owns it, or points back? Sort them out.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "show": {
-              "kind": "icon",
-              "icon": "coat",
-              "alt": "coat"
-            },
-            "type": "fill-blanks",
-            "text": "{0}",
-            "blanks": [
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
               {
-                "input": "text"
+                "name": "shows who owns it"
+              },
+              {
+                "name": "points back"
               }
+            ],
+            "words": [
+              {
+                "text": "yourselves",
+                "at": [
+                  1
+                ],
+                "says": "Help yourselves!",
+                "no": "Help ... Who?"
+              },
+              {
+                "text": "mine",
+                "at": [
+                  0
+                ],
+                "says": "It's mine!",
+                "no": "It's ... Whose is it?"
+              },
+              {
+                "text": "myself",
+                "at": [
+                  1
+                ],
+                "says": "I hurt myself.",
+                "no": "I hurt ... Who?"
+              },
+              {
+                "text": "ours",
+                "at": [
+                  0
+                ],
+                "says": "It's ours!",
+                "no": "It's ... Whose is it?"
+              },
+              {
+                "text": "itself",
+                "at": [
+                  1
+                ],
+                "says": "The door shut itself.",
+                "no": "The door shut ... Who shut it?"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
             ]
           },
-          "answer": [
-            "yours"
-          ],
+          "answer": {
+            "in": [
+              1,
+              0,
+              1,
+              0,
+              1
+            ]
+          },
           "react": {
-            "correct": "Yes! No apostrophe.",
-            "other": "Your coat: yours."
+            "correct": "Self and selves always point back to the subject!",
+            "other": "Look for self."
+          }
+        }
+      },
+      {
+        "say": "Who did the washing? Swap the word, and the cat gets busy!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-swap",
+            "parts": [
+              "The cat washed ",
+              [
+                "her",
+                "herself"
+              ],
+              ", and then she licked ",
+              [
+                "mine",
+                "myself"
+              ],
+              "."
+            ],
+            "start": {
+              "picked": [
+                "her",
+                "mine"
+              ]
+            },
+            "goals": [
+              {
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "herself"
+                    ]
+                  }
+                ],
+                "key": "p0"
+              },
+              {
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "mine"
+                    ]
+                  }
+                ],
+                "key": "p1"
+              }
+            ],
+            "scene": {
+              "base": {
+                "who": "cat",
+                "to": "girl"
+              },
+              "does": [
+                {
+                  "her": {
+                    "act": "hit",
+                    "says": "Hey! I've already had a bath!"
+                  },
+                  "herself": {
+                    "act": "shake",
+                    "to": "mirror",
+                    "says": "Clean as a whistle."
+                  }
+                },
+                {
+                  "mine": {
+                    "says": "She licked my ice cream!"
+                  },
+                  "myself": {
+                    "says": "Licked myself? That's not me!"
+                  }
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "herself",
+              "mine"
+            ]
+          },
+          "react": {
+            "correct": "Herself is the cat. Mine is my poor ice cream!",
+            "other": "Whose face did she wash?",
+            "p0": "Point back to the cat.",
+            "p1": "The ice cream belongs to me."
           }
         }
       }
@@ -360,6 +561,321 @@
               }
             ],
             "explain": "By herself: with nobody else."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "You're asking Ana if she owns it.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "This isn't my coat. Is it ",
+                [
+                  "your",
+                  "your's",
+                  "yours"
+                ],
+                "?"
+              ],
+              "start": {
+                "picked": [
+                  "your"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "yours"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "yours"
+              ]
+            },
+            "answerText": "This isn't my coat. Is it yours?",
+            "explain": "Yours has no apostrophe."
+          },
+          {
+            "band": 1,
+            "prompt": "Pick the right word.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "I taught ",
+                [
+                  "me",
+                  "myself"
+                ],
+                " to knit."
+              ],
+              "start": {
+                "picked": [
+                  "me"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "myself"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "myself"
+              ]
+            },
+            "answerText": "I taught myself to knit.",
+            "explain": "It points back to I."
+          },
+          {
+            "band": 2,
+            "prompt": "Match them.",
+            "widget": {
+              "type": "word-homes",
+              "look": "links",
+              "homes": [
+                {
+                  "name": "we"
+                },
+                {
+                  "name": "he"
+                },
+                {
+                  "name": "you two"
+                }
+              ],
+              "tie": "goes with",
+              "words": [
+                {
+                  "text": "himself",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "yourselves",
+                  "at": [
+                    2
+                  ]
+                },
+                {
+                  "text": "ourselves",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                2,
+                0
+              ]
+            },
+            "answerText": "we, ourselves; he, himself; you two, yourselves",
+            "explain": "Selves is for more than one."
+          },
+          {
+            "band": 2,
+            "prompt": "Pick the right words.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "He cut ",
+                [
+                  "hisself",
+                  "himself"
+                ],
+                ", but the blame is ",
+                [
+                  "our's",
+                  "ours"
+                ],
+                "."
+              ],
+              "start": {
+                "picked": [
+                  "hisself",
+                  "our's"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "himself"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "ours"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "himself",
+                "ours"
+              ]
+            },
+            "answerText": "He cut himself, but the blame is ours.",
+            "explain": "Himself, and ours with no apostrophe."
+          },
+          {
+            "band": 3,
+            "prompt": "Pick the right words for a formal letter.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "Please send it to Jo or ",
+                [
+                  "myself",
+                  "me"
+                ],
+                ". The error was ",
+                [
+                  "myself",
+                  "mine"
+                ],
+                "."
+              ],
+              "start": {
+                "picked": [
+                  "myself",
+                  "myself"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "me"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "mine"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "me",
+                "mine"
+              ]
+            },
+            "answerText": "Please send it to Jo or me. The error was mine.",
+            "explain": "Send it to me. Myself needs an I before it."
+          },
+          {
+            "band": 3,
+            "prompt": "Shows owning, or points back?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "shows who owns it"
+                },
+                {
+                  "name": "points back"
+                }
+              ],
+              "words": [
+                {
+                  "text": "theirs",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "oneself",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "hers",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "herself",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "answerText": "shows who owns it: hers, theirs; points back: herself, oneself",
+            "explain": "Self always points back."
           }
         ]
       }

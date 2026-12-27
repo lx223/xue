@@ -18,99 +18,307 @@
     "title": "To whom it may concern",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "he → who   him → whom"
-          }
-        },
-        "say": "Him and whom both end in m!"
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "who: does it / whom: has it done to them / after to, for, with, by: whom"
-          }
-        },
-        "say": "You'll meet whom mostly in formal writing."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "door",
-            "alt": "door"
-          }
-        },
-        "say": "I opened the door and said, \"Whom is it?\" I felt terribly posh. What was wrong?",
+        "say": "I opened the door and said, \"Whom is it?\" I felt terribly posh. Test it with he and him!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "door",
-              "alt": "door"
+            "type": "word-swap",
+            "parts": [
+              [
+                "Whom",
+                "Who"
+              ],
+              " is it? It is ",
+              [
+                "he",
+                "him"
+              ],
+              ", and I'll let ",
+              [
+                "he",
+                "him"
+              ],
+              " in."
+            ],
+            "start": {
+              "picked": [
+                "Whom",
+                "he",
+                "he"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "It should be “Who is it?”",
-                "value": "It should be “Who is it?”"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "Who"
+                    ]
+                  }
+                ],
+                "key": "p0"
               },
               {
-                "label": "I should have bowed.",
-                "value": "I should have bowed."
+                "are": [
+                  {
+                    "place": 2,
+                    "words": [
+                      "him"
+                    ]
+                  }
+                ],
+                "key": "p2"
               },
               {
-                "label": "It should be “Whose is it?”",
-                "value": "It should be “Whose is it?”"
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "he"
+                    ]
+                  }
+                ]
               }
+            ],
+            "scene": {
+              "base": {
+                "who": "man",
+                "to": "door",
+                "where": "beside"
+              },
+              "does": [
+                {
+                  "Whom": {
+                    "with": [
+                      "face-with-hand-over-mouth"
+                    ],
+                    "says": "He tried not to giggle."
+                  },
+                  "Who": {
+                    "with": [
+                      "waving-hand"
+                    ],
+                    "says": "Good evening!"
+                  }
+                },
+                {
+                  "he": {},
+                  "him": {}
+                },
+                {
+                  "he": {},
+                  "him": {}
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "Who",
+              "he",
+              "him"
             ]
           },
-          "answer": "It should be “Who is it?”",
-          "diagnose": [
-            {
-              "response": "I should have bowed.",
-              "key": "mix_up"
-            },
-            {
-              "response": "It should be “Whose is it?”",
-              "key": "homophone_swap"
-            }
-          ],
           "react": {
-            "correct": "Yes! \"He is there\", not \"him is there\".",
-            "other": "Test it: \"He is it\" or \"him is it\"? He! So: who.",
-            "mix_up": "I did bow.",
-            "homophone_swap": "It sounds the same but means something different. We need {answer}."
+            "correct": "He answers who, and him answers whom. Posh isn't always right!",
+            "other": "Whom goes with him. Look at the m!",
+            "p0": "The very formal answer is: it is he.",
+            "p2": "Let ... in."
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "\"The girl to ___ I wrote never replied.\" Write who or whom.",
+        "say": "Him has an m, and so does whom. Answer each one!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "fill-blanks",
-            "text": "{0}",
-            "blanks": [
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
               {
-                "input": "text"
+                "name": "he did it: who"
+              },
+              {
+                "name": "it's him: whom"
+              }
+            ],
+            "words": [
+              {
+                "text": "... will help?",
+                "picture": "raised-hand",
+                "at": [
+                  0
+                ],
+                "says": "He will.",
+                "no": "... will. He, or him?"
+              },
+              {
+                "text": "For ... are you waiting?",
+                "picture": "hourglass-not-done",
+                "at": [
+                  1
+                ],
+                "says": "For him.",
+                "no": "For ... He, or him?"
+              },
+              {
+                "text": "By ... was it written?",
+                "picture": "scroll",
+                "at": [
+                  1
+                ],
+                "says": "By him.",
+                "no": "By ... He, or him?"
+              },
+              {
+                "text": "... rang the bell?",
+                "picture": "bell",
+                "at": [
+                  0
+                ],
+                "says": "He rang it.",
+                "no": "... rang it. He, or him?"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "in": [
+              0,
+              1,
+              1,
+              0
+            ]
+          },
+          "react": {
+            "correct": "After by, for, to and with, it's whom!",
+            "other": "Say the answer. Is it he, or him?"
+          }
+        }
+      },
+      {
+        "say": "Turn my chatty letter into a very formal one.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-swap",
+            "parts": [
+              [
+                "Who should I write to?",
+                "To whom should I write?"
+              ],
+              " My aunt, ",
+              [
+                "who",
+                "whom"
+              ],
+              " is a judge, will know."
+            ],
+            "start": {
+              "picked": [
+                "Who should I write to?",
+                "who"
+              ]
+            },
+            "goals": [
+              {
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "To whom should I write?"
+                    ]
+                  }
+                ],
+                "key": "p0"
+              },
+              {
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "who"
+                    ]
+                  }
+                ],
+                "key": "p1"
+              }
+            ],
+            "means": [
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "To whom should I write?"
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "who"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "judge",
+                  "scroll"
+                ],
+                "says": "Most impressive!"
+              },
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "Who should I write to?"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "speech-balloon"
+                ],
+                "says": "That's fine for a chat!"
+              },
+              {
+                "when": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "whom"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "judge",
+                  "thinking-face"
+                ],
+                "says": "She is a judge, not her is a judge!"
               }
             ]
           },
-          "answer": [
-            "whom"
-          ],
+          "answer": {
+            "picked": [
+              "To whom should I write?",
+              "who"
+            ]
+          },
           "react": {
-            "correct": "Yes! I wrote to her.",
-            "other": "After \"to\", use whom. I wrote to her: whom."
+            "correct": "To whom, right at the front. That's as formal as it gets!",
+            "other": "Where does to go in a very formal letter?",
+            "p0": "Put to at the front.",
+            "p1": "She is a judge."
           }
         }
       }
@@ -332,6 +540,301 @@
               }
             ],
             "explain": "It's right, but it's wearing a top hat with its pyjamas!"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Who or whom?",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                [
+                  "Whom",
+                  "Who"
+                ],
+                " is knocking?"
+              ],
+              "start": {
+                "picked": [
+                  "Whom"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "Who"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "Who"
+              ]
+            },
+            "answerText": "Who is knocking?",
+            "explain": "He is knocking."
+          },
+          {
+            "band": 1,
+            "prompt": "Who or whom, for a formal letter?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "who"
+                },
+                {
+                  "name": "whom"
+                }
+              ],
+              "words": [
+                {
+                  "text": "with ... he lives",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "... lives there",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "from ... it came",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                0,
+                1
+              ]
+            },
+            "answerText": "who: ... lives there; whom: with ... he lives, from ... it came",
+            "explain": "After with and from, whom."
+          },
+          {
+            "band": 2,
+            "prompt": "Who or whom, for a formal letter?",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The girl to ",
+                [
+                  "who",
+                  "whom"
+                ],
+                " I wrote never replied."
+              ],
+              "start": {
+                "picked": [
+                  "who"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "whom"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "whom"
+              ]
+            },
+            "answerText": "The girl to whom I wrote never replied.",
+            "explain": "I wrote to her."
+          },
+          {
+            "band": 2,
+            "prompt": "Who or whom, for a formal letter?",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The vet ",
+                [
+                  "whom",
+                  "who"
+                ],
+                " saved my cat is the one ",
+                [
+                  "who",
+                  "whom"
+                ],
+                " I thanked."
+              ],
+              "start": {
+                "picked": [
+                  "whom",
+                  "who"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "who"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "whom"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "who",
+                "whom"
+              ]
+            },
+            "answerText": "The vet who saved my cat is the one whom I thanked.",
+            "explain": "She saved my cat. I thanked her."
+          },
+          {
+            "band": 3,
+            "prompt": "Make it as formal as you can.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                [
+                  "Who did you go with",
+                  "With whom did you go"
+                ],
+                "?"
+              ],
+              "start": {
+                "picked": [
+                  "Who did you go with"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "With whom did you go"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "With whom did you go"
+              ]
+            },
+            "answerText": "With whom did you go?",
+            "explain": "The preposition moves to the front."
+          },
+          {
+            "band": 3,
+            "prompt": "Who or whom, for a formal letter?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "who"
+                },
+                {
+                  "name": "whom"
+                }
+              ],
+              "words": [
+                {
+                  "text": "the man ... we saw",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "the man ... saw us",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "the friend ... I trust",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "the friend ... trusts me",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                0,
+                1,
+                0
+              ]
+            },
+            "answerText": "who: the man ... saw us, the friend ... trusts me; whom: the man ... we saw, the friend ... I trust",
+            "explain": "We saw him. He saw us."
           }
         ]
       }

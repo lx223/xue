@@ -18,96 +18,228 @@
     "title": "Find the right link",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "person: who, whom, that / thing or animal: which, that / belonging: whose"
-          }
-        },
-        "say": "Whose works for things as well: a house whose roof leaks."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "After a comma: who or which, not that"
-        },
-        "say": "\"My bike, which is red, squeaks.\""
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "chair",
-            "alt": "chair"
-          }
-        },
-        "say": "\"The chair who broke was Gran's.\" Poor chair! Is it a person? What should it be?",
+        "say": "\"The chair who broke was Gran's.\" Poor chair! Is it a person? Mend it.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "chair",
-              "alt": "chair"
+            "type": "word-swap",
+            "parts": [
+              "The chair ",
+              [
+                "who",
+                "which"
+              ],
+              " broke was Gran's. The boy ",
+              [
+                "which",
+                "who"
+              ],
+              " broke it hid."
+            ],
+            "start": {
+              "picked": [
+                "who",
+                "which"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "that",
-                "value": "that"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "which"
+                    ]
+                  }
+                ],
+                "key": "p0"
               },
               {
-                "label": "whom",
-                "value": "whom"
-              },
-              {
-                "label": "whose",
-                "value": "whose"
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "who"
+                    ]
+                  }
+                ],
+                "key": "p1"
               }
+            ],
+            "scene": {
+              "base": {
+                "who": "chair",
+                "to": "boy"
+              },
+              "does": [
+                {
+                  "who": {
+                    "with": [
+                      "crying-face"
+                    ],
+                    "says": "Ouch! says the chair."
+                  },
+                  "which": {
+                    "act": "shake",
+                    "says": "Crack!"
+                  }
+                },
+                {
+                  "which": {
+                    "to": "robot",
+                    "says": "He's not a thing!"
+                  },
+                  "who": {
+                    "to": "boy"
+                  }
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "which",
+              "who"
             ]
           },
-          "answer": "that",
-          "diagnose": [
-            {
-              "response": "whom",
-              "key": "pronoun_mixup"
-            },
-            {
-              "response": "whose",
-              "key": "homophone_swap"
-            }
-          ],
           "react": {
-            "correct": "Yes! It's a thing.",
-            "other": "A chair's a thing. Use that or which.",
-            "pronoun_mixup": "Even posher. Still a chair.",
-            "homophone_swap": "It sounds the same but means something different. We need {answer}."
+            "correct": "Which for things, who for people. And that can do both jobs!",
+            "other": "Is a chair a person?",
+            "p0": "A chair is a thing.",
+            "p1": "A boy is a person."
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "\"I know a boy ___ dad is a clown.\" Finish it.",
+        "say": "Join the two halves! Look at what the noun needs.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "fill-blanks",
-            "text": "{0}",
-            "blanks": [
+            "type": "word-homes",
+            "look": "links",
+            "homes": [
               {
-                "input": "text"
+                "name": "a house ... roof leaks",
+                "picture": "house"
+              },
+              {
+                "name": "a singer ... I love",
+                "picture": "singer"
+              },
+              {
+                "name": "a storm ... sank ships",
+                "picture": "ship"
               }
+            ],
+            "tie": "needs",
+            "words": [
+              {
+                "text": "who",
+                "at": [
+                  1
+                ],
+                "no": "A singer is a person."
+              },
+              {
+                "text": "whose",
+                "at": [
+                  0
+                ],
+                "no": "Its roof leaks. Who owns the roof?"
+              },
+              {
+                "text": "which",
+                "at": [
+                  2
+                ],
+                "no": "A storm is a thing."
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
             ]
           },
-          "answer": [
-            "whose"
-          ],
+          "answer": {
+            "in": [
+              1,
+              0,
+              2
+            ]
+          },
           "react": {
-            "correct": "Yes! His dad: whose dad.",
-            "other": "Try it: HIS dad is a clown. Belonging takes whose."
+            "correct": "Whose works for things too: a house whose roof leaks!",
+            "other": "Is it a person, a thing, or an owner?"
+          }
+        }
+      },
+      {
+        "say": "Commas or no commas? It changes who I'm talking about!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-swap",
+            "parts": [
+              "My ",
+              [
+                "brothers who are tall",
+                "brothers, who are tall,"
+              ],
+              " play basketball."
+            ],
+            "start": {
+              "picked": [
+                "brothers who are tall"
+              ]
+            },
+            "goals": [
+              {
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "brothers, who are tall,"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "scene": {
+              "base": {
+                "who": "man",
+                "many": 2,
+                "to": "basketball"
+              },
+              "does": [
+                {
+                  "brothers who are tall": {
+                    "many": 2,
+                    "to": "basketball",
+                    "says": "Only the tall ones play. The short ones read."
+                  },
+                  "brothers, who are tall,": {
+                    "many": 4,
+                    "size": "big",
+                    "says": "All my brothers play. And by the way, they're tall!"
+                  }
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "brothers, who are tall,"
+            ]
+          },
+          "react": {
+            "correct": "No commas picks some out. Commas just add an extra fact!",
+            "other": "Make ALL my brothers play."
           }
         }
       }
@@ -350,6 +482,295 @@
               }
             ],
             "explain": "Which can point back to a whole idea."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Pick the right word.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "I know a boy ",
+                [
+                  "who",
+                  "which",
+                  "whose"
+                ],
+                " dad is a clown."
+              ],
+              "start": {
+                "picked": [
+                  "who"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "whose"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "whose"
+              ]
+            },
+            "answerText": "I know a boy whose dad is a clown.",
+            "explain": "The dad belongs to the boy."
+          },
+          {
+            "band": 1,
+            "prompt": "Pick the right word.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The river ",
+                [
+                  "who",
+                  "which"
+                ],
+                " runs past us is deep."
+              ],
+              "start": {
+                "picked": [
+                  "who"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "which"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "which"
+              ]
+            },
+            "answerText": "The river which runs past us is deep.",
+            "explain": "A river is a thing."
+          },
+          {
+            "band": 2,
+            "prompt": "Which word is missing?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "who"
+                },
+                {
+                  "name": "which"
+                },
+                {
+                  "name": "whose"
+                }
+              ],
+              "words": [
+                {
+                  "text": "a guard ... slept",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "a tree ... leaves fell",
+                  "at": [
+                    2
+                  ]
+                },
+                {
+                  "text": "a clue ... helped",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                2,
+                1
+              ]
+            },
+            "answerText": "who: a guard ... slept; which: a clue ... helped; whose: a tree ... leaves fell",
+            "explain": "Trees can own leaves."
+          },
+          {
+            "band": 2,
+            "prompt": "Pick the right words.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The artist ",
+                [
+                  "who's",
+                  "whose"
+                ],
+                " work I love is the one ",
+                [
+                  "whose",
+                  "who's"
+                ],
+                " on TV."
+              ],
+              "start": {
+                "picked": [
+                  "who's",
+                  "whose"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "whose"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "who's"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "whose",
+                "who's"
+              ]
+            },
+            "answerText": "The artist whose work I love is the one who's on TV.",
+            "explain": "Whose shows owning. Who's means who is."
+          },
+          {
+            "band": 3,
+            "prompt": "Which one means that ALL the cakes were burnt?",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The ",
+                [
+                  "cakes which were burnt",
+                  "cakes, which were burnt,"
+                ],
+                " went in the bin."
+              ],
+              "start": {
+                "picked": [
+                  "cakes which were burnt"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "cakes, which were burnt,"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "cakes, which were burnt,"
+              ]
+            },
+            "answerText": "The cakes, which were burnt, went in the bin.",
+            "explain": "The commas add a fact about all of them."
+          },
+          {
+            "band": 3,
+            "prompt": "Pick the right words.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "My bike, ",
+                [
+                  "that",
+                  "which"
+                ],
+                " is red, has a bell ",
+                [
+                  "which",
+                  "whose"
+                ],
+                " ring is loud."
+              ],
+              "start": {
+                "picked": [
+                  "that",
+                  "which"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "which"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "whose"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "which",
+                "whose"
+              ]
+            },
+            "answerText": "My bike, which is red, has a bell whose ring is loud.",
+            "explain": "After a comma, use which, not that."
           }
         ]
       }
