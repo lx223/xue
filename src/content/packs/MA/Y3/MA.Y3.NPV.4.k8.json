@@ -18,114 +18,101 @@
     "title": "Nearer this ten or that one?",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "objects",
-            "count": 37,
-            "shape": "dot"
-          }
-        },
-        "seconds": 5,
-        "say": "There are 37 {items} here. Is that nearer to 30 or to 40?"
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "number_line",
-            "min": 30,
-            "max": 40,
-            "labelEvery": 10,
-            "arrow": 37
-          },
-          "caption": "37 is nearer 40"
-        },
-        "seconds": 7,
-        "say": "On the line, 37 is 7 steps from 30 but only 3 steps from 40. So it is nearest to 40."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "number_line",
-            "min": 30,
-            "max": 40,
-            "labelEvery": 10,
-            "arrow": 35
-          },
-          "caption": "35 → 40"
-        },
-        "seconds": 7,
-        "say": "35 is exactly halfway. When a number ends in 5, we agree to go up to the next ten: 40."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "number_line",
+        "say": "Auntie sees a price: 64p. She thinks of the nearest ten. First, put the marker on 64.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "number-line-place",
             "min": 60,
             "max": 70,
-            "labelEvery": 10,
-            "arrow": 64
-          }
-        },
-        "seconds": 5,
-        "say": "64. I always go up to the next ten, so 64 is nearest to 70! Which ten is 64 really nearest to?",
-        "yourTurn": {
-          "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "number_line",
-              "min": 60,
-              "max": 70,
-              "labelEvery": 10,
-              "arrow": 64
-            },
-            "options": [
-              {
-                "label": "60",
-                "value": "60"
-              },
-              {
-                "label": "70",
-                "value": "70"
-              },
-              {
-                "label": "80",
-                "value": "80"
-              }
-            ]
+            "step": 1,
+            "labelEvery": 10
           },
-          "answer": "60",
-          "diagnose": [
-            {
-              "response": "70",
-              "key": "next_ten_up"
-            }
-          ],
+          "answer": 64,
           "react": {
-            "correct": "Yes! 64 is 4 steps from 60 and 6 steps from 70. 60 is nearer.",
-            "next_ten_up": "That's what I did! But 64 is only 4 steps from 60 and 6 from 70. So it's 60.",
-            "other": "Count the steps: 64 is 4 from 60 and 6 from 70. The nearest ten is 60."
+            "correct": "There it is! 64 is between 60 and 70.",
+            "other": "Count on from 60. Each small mark is 1."
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "85: nearest ten?"
-        },
-        "seconds": 4,
-        "say": "Your turn. Which ten is 85 nearest to?",
+        "say": "I always go up to the next ten, so I say 70! Let's measure both walks from 64.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "number",
-              "n": 85
+            "type": "side-by-side",
+            "look": {
+              "kind": "lengths",
+              "long": [
+                4,
+                6
+              ],
+              "cubes": true
             },
-            "options": [
+            "names": [
+              "To 60",
+              "To 70"
+            ],
+            "less": true,
+            "start": {
+              "at": [
+                3,
+                0
+              ]
+            },
+            "words": [
+              "To 60",
+              "To 70"
+            ],
+            "goals": [
+              {
+                "fair": true,
+                "key": "fair"
+              },
+              {
+                "pick": true
+              }
+            ]
+          },
+          "answer": {
+            "at": [
+              0,
+              0
+            ],
+            "pick": "a"
+          },
+          "react": {
+            "correct": "Only 4 steps to 60. So 64 is about 60!",
+            "other": "Start the two walks together. Which is shorter?",
+            "fair": "Move them until they start at the same place."
+          }
+        }
+      },
+      {
+        "say": "Now 85! It's 5 steps to 80 and 5 steps to 90. In the middle, everyone agrees to go up. Sort Auntie's prices.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "drag-sort",
+            "items": [
+              {
+                "label": "85",
+                "value": "85"
+              },
+              {
+                "label": "83",
+                "value": "83"
+              },
+              {
+                "label": "88",
+                "value": "88"
+              },
+              {
+                "label": "81",
+                "value": "81"
+              }
+            ],
+            "buckets": [
               {
                 "label": "80",
                 "value": "80"
@@ -133,24 +120,30 @@
               {
                 "label": "90",
                 "value": "90"
-              },
-              {
-                "label": "100",
-                "value": "100"
               }
             ]
           },
-          "answer": "90",
-          "diagnose": [
-            {
-              "response": "80",
-              "key": "half_rounded_down"
-            }
+          "answer": [
+            [
+              "85",
+              "90"
+            ],
+            [
+              "83",
+              "80"
+            ],
+            [
+              "88",
+              "90"
+            ],
+            [
+              "81",
+              "80"
+            ]
           ],
           "react": {
-            "correct": "Yes! 85 is exactly halfway, so we go up to 90.",
-            "half_rounded_down": "85 is exactly halfway between 80 and 90. When it ends in 5, we go up: 90.",
-            "other": "85 sits halfway between 80 and 90. Halfway goes up: 90."
+            "correct": "5 or more goes up. Less than 5 goes down. That's her trick!",
+            "other": "Look at the ones digit. Is it 5 or more?"
           }
         }
       }
@@ -570,6 +563,263 @@
         },
         "where": [
           "lo - 10 * k > 0"
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Which ten is each number nearest to?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "52",
+                  "value": "52"
+                },
+                {
+                  "label": "57",
+                  "value": "57"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "50",
+                  "value": "50"
+                },
+                {
+                  "label": "60",
+                  "value": "60"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "52",
+                "50"
+              ],
+              [
+                "57",
+                "60"
+              ]
+            ],
+            "answerText": "50: 52; 60: 57",
+            "explain": "2 is less than 5, so go down. 7 is more, so go up."
+          },
+          {
+            "band": 1,
+            "prompt": "Put the marker on 39.",
+            "widget": {
+              "type": "number-line-place",
+              "min": 30,
+              "max": 40,
+              "step": 1,
+              "labelEvery": 10
+            },
+            "answer": 39,
+            "answerText": "39",
+            "explain": "39 is just 1 step from 40."
+          },
+          {
+            "band": 2,
+            "prompt": "Which ten is each number nearest to?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "44",
+                  "value": "44"
+                },
+                {
+                  "label": "45",
+                  "value": "45"
+                },
+                {
+                  "label": "49",
+                  "value": "49"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "40",
+                  "value": "40"
+                },
+                {
+                  "label": "50",
+                  "value": "50"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "44",
+                "40"
+              ],
+              [
+                "45",
+                "50"
+              ],
+              [
+                "49",
+                "50"
+              ]
+            ],
+            "answerText": "40: 44; 50: 45, 49",
+            "explain": "45 is in the middle, so it goes up."
+          },
+          {
+            "band": 2,
+            "prompt": "Which ten is each number nearest to?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "76",
+                  "value": "76"
+                },
+                {
+                  "label": "71",
+                  "value": "71"
+                },
+                {
+                  "label": "68",
+                  "value": "68"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "70",
+                  "value": "70"
+                },
+                {
+                  "label": "80",
+                  "value": "80"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "76",
+                "80"
+              ],
+              [
+                "71",
+                "70"
+              ],
+              [
+                "68",
+                "70"
+              ]
+            ],
+            "answerText": "70: 71, 68; 80: 76",
+            "explain": "68 goes up to 70."
+          },
+          {
+            "band": 3,
+            "prompt": "Which ten is each number nearest to?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "142",
+                  "value": "142"
+                },
+                {
+                  "label": "147",
+                  "value": "147"
+                },
+                {
+                  "label": "145",
+                  "value": "145"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "140",
+                  "value": "140"
+                },
+                {
+                  "label": "150",
+                  "value": "150"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "142",
+                "140"
+              ],
+              [
+                "147",
+                "150"
+              ],
+              [
+                "145",
+                "150"
+              ]
+            ],
+            "answerText": "140: 142; 150: 147, 145",
+            "explain": "Look at the ones, even in a bigger number."
+          },
+          {
+            "band": 3,
+            "prompt": "A price is about 30p. Which prices could it be?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "25p",
+                  "value": "25p"
+                },
+                {
+                  "label": "24p",
+                  "value": "24p"
+                },
+                {
+                  "label": "34p",
+                  "value": "34p"
+                },
+                {
+                  "label": "36p",
+                  "value": "36p"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "about 30p",
+                  "value": "about 30p"
+                },
+                {
+                  "label": "not about 30p",
+                  "value": "not about 30p"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "25p",
+                "about 30p"
+              ],
+              [
+                "24p",
+                "not about 30p"
+              ],
+              [
+                "34p",
+                "about 30p"
+              ],
+              [
+                "36p",
+                "not about 30p"
+              ]
+            ],
+            "answerText": "about 30p: 25p, 34p; not about 30p: 24p, 36p",
+            "explain": "From 25p up to 34p, the nearest ten is 30p."
+          }
         ]
       }
     }

@@ -18,145 +18,150 @@
     "title": "Tests that save dividing",
     "beats": [
       {
-        "scene": "Caption",
-        "props": {
-          "text": "126",
-          "sub": "÷ 2? ÷ 3? ÷ 9?"
-        },
-        "seconds": 6,
-        "say": "I have 126 {items}. Can I share them into 2, 3 or 9 equal groups, with none left?"
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
+        "say": "So many guests! Add up the digits of each number. If they make a multiple of 3, tables of 3 will work.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "table-fill",
             "header": [
-              "divides by",
-              "if"
+              "Guests",
+              "Digits added up"
             ],
             "rows": [
               [
-                "2",
-                "the last digit is even"
+                "126",
+                null
               ],
               [
-                "5",
-                "it ends in 0 or 5"
+                "134",
+                null
               ],
               [
-                "10",
-                "it ends in 0"
-              ],
-              [
-                "3",
-                "its digits add to a multiple of 3"
-              ],
-              [
-                "9",
-                "its digits add to a multiple of 9"
-              ],
-              [
-                "4",
-                "its last two digits are a multiple of 4"
-              ],
-              [
-                "6",
-                "it is even and passes the 3 test"
+                "111",
+                null
               ]
-            ]
+            ],
+            "input": "number"
           },
-          "caption": "tests for dividing"
-        },
-        "seconds": 8,
-        "say": "These tests tell us without dividing. Look at the last digits, or add up all the digits."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "1 + 2 + 6 = 9",
-          "sub": "126 divides by 2, 3 and 9"
-        },
-        "seconds": 6,
-        "say": "126 is even, so it divides by 2. Its digits add to 9, so it divides by 3 and by 9."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "134 ÷ 4?"
-        },
-        "seconds": 6,
-        "say": "Is 134 divisible by 4? It's even, so I say yes. True or false, {name}?",
-        "yourTurn": {
-          "widget": {
-            "type": "true-false",
-            "statement": "134 is divisible by 4"
-          },
-          "answer": "false",
-          "diagnose": [
-            {
-              "response": "true",
-              "key": "last_digit_test"
-            }
+          "answer": [
+            9,
+            8,
+            3
           ],
           "react": {
-            "correct": "Yes, it's false! Look at the last two digits: 34 is not in the 4s.",
-            "last_digit_test": "That's what I said! But even only shows it divides by 2. For 4, check 34: it's not in the 4s.",
-            "other": "For 4, look at the last two digits. 32 and 36 are in the 4s, but 34 isn't."
+            "correct": "126 and 111 work. 134 doesn't. And we didn't seat anybody!",
+            "other": "1 + 2 + 6 is 9."
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "÷ 9?"
-        },
-        "seconds": 6,
-        "say": "Your turn. Which number is divisible by 9?",
+        "say": "134 is even, so I say tables of 4 will work! Look at just the last two digits: 34. Pack 34 in 4s, and try 36.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "none"
+            "type": "pack-it",
+            "numbers": [
+              34,
+              36
+            ],
+            "by": 4,
+            "about": "fits",
+            "words": [
+              "a multiple of 4",
+              "not one"
+            ],
+            "start": {
+              "did": []
             },
-            "options": [
+            "goals": [
               {
-                "label": "129",
-                "value": "129"
+                "packed": true,
+                "key": "pack"
               },
+              {
+                "said": true
+              }
+            ]
+          },
+          "answer": {
+            "did": [
+              {
+                "n": 34,
+                "by": 4
+              },
+              {
+                "n": 36,
+                "by": 4
+              }
+            ],
+            "said": [
+              1,
+              0
+            ]
+          },
+          "react": {
+            "correct": "34 has 2 left over, so 134 fails. 136 would work! 100 always fits in 4s.",
+            "other": "Pack each one in 4s. Being even isn't enough.",
+            "pack": "Pack each number first. Look for some left over."
+          }
+        }
+      },
+      {
+        "say": "Tables of 9! The digits must add up to a multiple of 9. Seat the crowds.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "drag-sort",
+            "items": [
               {
                 "label": "153",
                 "value": "153"
               },
               {
-                "label": "147",
-                "value": "147"
+                "label": "129",
+                "value": "129"
               },
               {
-                "label": "156",
-                "value": "156"
+                "label": "450",
+                "value": "450"
+              },
+              {
+                "label": "209",
+                "value": "209"
+              }
+            ],
+            "buckets": [
+              {
+                "label": "no one left",
+                "value": "no one left"
+              },
+              {
+                "label": "some left",
+                "value": "some left"
               }
             ]
           },
-          "answer": "153",
-          "diagnose": [
-            {
-              "response": "129",
-              "key": "three_test_for_nine"
-            },
-            {
-              "response": "147",
-              "key": "three_test_for_nine"
-            },
-            {
-              "response": "156",
-              "key": "three_test_for_nine"
-            }
+          "answer": [
+            [
+              "153",
+              "no one left"
+            ],
+            [
+              "129",
+              "some left"
+            ],
+            [
+              "450",
+              "no one left"
+            ],
+            [
+              "209",
+              "some left"
+            ]
           ],
           "react": {
-            "correct": "Yes! 1 + 5 + 3 = 9, which is in the 9s.",
-            "three_test_for_nine": "Its digits add to 12. 12 is in the 3s but not the 9s, so it divides by 3, not 9.",
-            "other": "Add the digits: 1 + 5 + 3 = 9. The others add to 12, which is not in the 9s."
+            "correct": "153 and 450! 1 + 5 + 3 is 9. The Queen is impressed.",
+            "other": "Add the digits: 1 + 5 + 3. Is that in the 9 times table?"
           }
         }
       }
@@ -649,6 +654,290 @@
             "parity_sum_product_mixed"
           ]
         }
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Which can be shared by 5 with none left?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "135",
+                  "value": "135"
+                },
+                {
+                  "label": "152",
+                  "value": "152"
+                },
+                {
+                  "label": "240",
+                  "value": "240"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "none left",
+                  "value": "none left"
+                },
+                {
+                  "label": "some left",
+                  "value": "some left"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "135",
+                "none left"
+              ],
+              [
+                "152",
+                "some left"
+              ],
+              [
+                "240",
+                "none left"
+              ]
+            ],
+            "answerText": "none left: 135, 240; some left: 152",
+            "explain": "Look for 0 or 5 at the end."
+          },
+          {
+            "band": 1,
+            "prompt": "Add up the digits. Which can be shared by 3?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "123",
+                  "value": "123"
+                },
+                {
+                  "label": "124",
+                  "value": "124"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "none left",
+                  "value": "none left"
+                },
+                {
+                  "label": "some left",
+                  "value": "some left"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "123",
+                "none left"
+              ],
+              [
+                "124",
+                "some left"
+              ]
+            ],
+            "answerText": "none left: 123; some left: 124",
+            "explain": "1 + 2 + 3 is 6, and 6 is a multiple of 3."
+          },
+          {
+            "band": 2,
+            "prompt": "Look at the last two digits. Which can be shared by 4?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "316",
+                  "value": "316"
+                },
+                {
+                  "label": "322",
+                  "value": "322"
+                },
+                {
+                  "label": "540",
+                  "value": "540"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "none left",
+                  "value": "none left"
+                },
+                {
+                  "label": "some left",
+                  "value": "some left"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "316",
+                "none left"
+              ],
+              [
+                "322",
+                "some left"
+              ],
+              [
+                "540",
+                "none left"
+              ]
+            ],
+            "answerText": "none left: 316, 540; some left: 322",
+            "explain": "16 and 40 are multiples of 4."
+          },
+          {
+            "band": 2,
+            "prompt": "Add up the digits.",
+            "widget": {
+              "type": "table-fill",
+              "header": [
+                "Number",
+                "Digits added up"
+              ],
+              "rows": [
+                [
+                  "372",
+                  null
+                ],
+                [
+                  "819",
+                  null
+                ],
+                [
+                  "505",
+                  null
+                ]
+              ],
+              "input": "number"
+            },
+            "answer": [
+              12,
+              18,
+              10
+            ],
+            "answerText": "12, 18, 10",
+            "explain": "12 is a multiple of 3. 18 is a multiple of 9. 10 is neither."
+          },
+          {
+            "band": 3,
+            "prompt": "Which can be shared by 9?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "819",
+                  "value": "819"
+                },
+                {
+                  "label": "639",
+                  "value": "639"
+                },
+                {
+                  "label": "829",
+                  "value": "829"
+                },
+                {
+                  "label": "199",
+                  "value": "199"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "none left",
+                  "value": "none left"
+                },
+                {
+                  "label": "some left",
+                  "value": "some left"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "819",
+                "none left"
+              ],
+              [
+                "639",
+                "none left"
+              ],
+              [
+                "829",
+                "some left"
+              ],
+              [
+                "199",
+                "some left"
+              ]
+            ],
+            "answerText": "none left: 819, 639; some left: 829, 199",
+            "explain": "Add the digits. 199 ends in 9, but 1 + 9 + 9 is 19."
+          },
+          {
+            "band": 3,
+            "prompt": "Which can be shared by 6? They must be even, and shared by 3.",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "132",
+                  "value": "132"
+                },
+                {
+                  "label": "135",
+                  "value": "135"
+                },
+                {
+                  "label": "146",
+                  "value": "146"
+                },
+                {
+                  "label": "204",
+                  "value": "204"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "none left",
+                  "value": "none left"
+                },
+                {
+                  "label": "some left",
+                  "value": "some left"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "132",
+                "none left"
+              ],
+              [
+                "135",
+                "some left"
+              ],
+              [
+                "146",
+                "some left"
+              ],
+              [
+                "204",
+                "none left"
+              ]
+            ],
+            "answerText": "none left: 132, 204; some left: 135, 146",
+            "explain": "135 is odd. 146 is even, but its digits make 11."
+          }
+        ]
       }
     }
   ],

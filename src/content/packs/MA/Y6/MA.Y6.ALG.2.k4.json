@@ -18,144 +18,163 @@
     "title": "Look for the reason",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "text",
-            "text": "7, 12, 17, 22, …"
-          }
-        },
-        "say": "House numbers near {setting} go up in fives from 7. Will there be a house 100? We don't want to count that far!",
-        "seconds": 10
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "text",
-            "text": "7 = 5 + 2,  12 = 10 + 2,  17 = 15 + 2"
-          }
-        },
-        "say": "Every number is a multiple of 5, and 2 more. So they always end in 2 or 7. 100 can't be there.",
-        "seconds": 10
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
+        "say": "The train's carriages go up in fives: 7, 12, 17. Will there be a carriage 100? Go on, and watch the last digits.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "table-fill",
+            "header": [
+              "Carriage",
+              "Number"
+            ],
             "rows": [
               [
-                "odd",
-                "even",
-                "odd"
+                "4",
+                null
               ],
               [
-                "even",
-                "even",
-                "even"
+                "5",
+                null
               ],
               [
-                "odd",
-                "odd",
-                "swaps"
+                "6",
+                null
+              ],
+              [
+                "7",
+                null
               ]
             ],
-            "header": [
-              "Start",
-              "Add",
-              "Always"
-            ]
-          }
-        },
-        "say": "Odd and even follow rules too. Add an even number, and odd stays odd.",
-        "seconds": 7
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "text",
-            "text": "6, 10, 14, 18, …"
-          }
-        },
-        "say": "It adds 4 each time, so they're all multiples of 4! Which is really true?",
-        "seconds": 7,
-        "yourTurn": {
-          "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "text",
-              "text": "6, 10, 14, 18, …"
-            },
-            "options": [
-              {
-                "label": "all multiples of 4",
-                "value": "all multiples of 4"
-              },
-              {
-                "label": "all even",
-                "value": "all even"
-              },
-              {
-                "label": "all odd",
-                "value": "all odd"
-              }
-            ]
+            "input": "number"
           },
-          "answer": "all even",
-          "diagnose": [
-            {
-              "response": "all multiples of 4",
-              "key": "jump_as_multiple"
-            }
+          "answer": [
+            22,
+            27,
+            32,
+            37
           ],
           "react": {
-            "correct": "Yes! They start even, and adding 4 keeps them even.",
-            "jump_as_multiple": "I forgot to check the start! 6 isn't in the 4 times table. They're all even.",
-            "other": "6 isn't a multiple of 4. But 6 is even, and adding 4 keeps it even."
+            "correct": "Always 2 or 7 at the end. So there can never be a 100!",
+            "other": "Add 5 each time. 17 and 5 more is 22."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "text",
-            "text": "3, 9, 15, 21, …"
-          }
-        },
-        "say": "Your turn. Is 60 in this pattern?",
-        "seconds": 5,
+        "say": "6, 10, 14, 18. It adds 4 each time, so I say they're all multiples of 4! Pack them, and see.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "text",
-              "text": "3, 9, 15, 21, …"
+            "type": "pack-it",
+            "numbers": [
+              6,
+              10,
+              14,
+              18
+            ],
+            "by": 4,
+            "about": "fits",
+            "words": [
+              "a multiple of 4",
+              "not one"
+            ],
+            "start": {
+              "did": []
             },
-            "options": [
+            "goals": [
               {
-                "label": "yes",
-                "value": "yes"
+                "packed": true,
+                "key": "pack"
               },
               {
-                "label": "no",
-                "value": "no"
+                "said": true
               }
             ]
           },
-          "answer": "no",
-          "diagnose": [
-            {
-              "response": "yes",
-              "key": "shared_factor_enough"
-            }
+          "answer": {
+            "did": [
+              {
+                "n": 6,
+                "by": 4
+              },
+              {
+                "n": 10,
+                "by": 4
+              },
+              {
+                "n": 14,
+                "by": 4
+              },
+              {
+                "n": 18,
+                "by": 4
+              }
+            ],
+            "said": [
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "react": {
+            "correct": "Not one of them! They all have 2 left over. But they are all even.",
+            "other": "Pack each one in 4s. How many are left over?",
+            "pack": "Pack each number first. Look for some left over."
+          }
+        }
+      },
+      {
+        "say": "The pattern goes 3, 9, 15, 21, and on. What do you know about it?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "drag-sort",
+            "items": [
+              {
+                "label": "The numbers are odd",
+                "value": "The numbers are odd"
+              },
+              {
+                "label": "The numbers end in 5",
+                "value": "The numbers end in 5"
+              },
+              {
+                "label": "60 is one of them",
+                "value": "60 is one of them"
+              }
+            ],
+            "buckets": [
+              {
+                "label": "always",
+                "value": "always"
+              },
+              {
+                "label": "sometimes",
+                "value": "sometimes"
+              },
+              {
+                "label": "never",
+                "value": "never"
+              }
+            ]
+          },
+          "answer": [
+            [
+              "The numbers are odd",
+              "always"
+            ],
+            [
+              "The numbers end in 5",
+              "sometimes"
+            ],
+            [
+              "60 is one of them",
+              "never"
+            ]
           ],
           "react": {
-            "correct": "Right! All the numbers are odd, and 60 is even.",
-            "shared_factor_enough": "60 is a multiple of 3, but this pattern only has odd numbers. So no.",
-            "other": "It starts odd and adds 6, so every number is odd. 60 is even."
+            "correct": "Odd add even is odd, for ever. So 60 has no ticket!",
+            "other": "It adds 6 each time. Odd add even is..."
           }
         }
       }
@@ -483,6 +502,282 @@
             "id": "one_jump_too_many",
             "when": "has(response, S4)",
             "example": "[S1, S4]"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "The rule is add 3. Go on.",
+            "widget": {
+              "type": "table-fill",
+              "header": [
+                "Place",
+                "Number"
+              ],
+              "rows": [
+                [
+                  "1",
+                  "5"
+                ],
+                [
+                  "2",
+                  "8"
+                ],
+                [
+                  "3",
+                  null
+                ],
+                [
+                  "4",
+                  null
+                ]
+              ],
+              "input": "number"
+            },
+            "answer": [
+              11,
+              14
+            ],
+            "answerText": "11, 14",
+            "explain": "They are all 2 more than a multiple of 3."
+          },
+          {
+            "band": 1,
+            "prompt": "The pattern is 10, 20, 30, and on. What do you know about it?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "The numbers end in 0",
+                  "value": "The numbers end in 0"
+                },
+                {
+                  "label": "One of them is 45",
+                  "value": "One of them is 45"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "always",
+                  "value": "always"
+                },
+                {
+                  "label": "never",
+                  "value": "never"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "The numbers end in 0",
+                "always"
+              ],
+              [
+                "One of them is 45",
+                "never"
+              ]
+            ],
+            "answerText": "always: The numbers end in 0; never: One of them is 45",
+            "explain": "Multiples of 10 end in 0."
+          },
+          {
+            "band": 2,
+            "prompt": "The pattern is 4, 7, 10, 13, and on. What do you know about it?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "The numbers are even",
+                  "value": "The numbers are even"
+                },
+                {
+                  "label": "Each one is 3 more than the last",
+                  "value": "Each one is 3 more than the last"
+                },
+                {
+                  "label": "One of them is 12",
+                  "value": "One of them is 12"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "always",
+                  "value": "always"
+                },
+                {
+                  "label": "sometimes",
+                  "value": "sometimes"
+                },
+                {
+                  "label": "never",
+                  "value": "never"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "The numbers are even",
+                "sometimes"
+              ],
+              [
+                "Each one is 3 more than the last",
+                "always"
+              ],
+              [
+                "One of them is 12",
+                "never"
+              ]
+            ],
+            "answerText": "always: Each one is 3 more than the last; sometimes: The numbers are even; never: One of them is 12",
+            "explain": "They are 1 more than a multiple of 3, and 12 is a multiple of 3."
+          },
+          {
+            "band": 2,
+            "prompt": "The pattern is 5, 11, 17, 23. Which are multiples of 6?",
+            "widget": {
+              "type": "pack-it",
+              "numbers": [
+                5,
+                11,
+                17,
+                23
+              ],
+              "by": 6,
+              "about": "fits",
+              "words": [
+                "a multiple of 6",
+                "not one"
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "packed": true
+                },
+                {
+                  "said": true
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                {
+                  "n": 5,
+                  "by": 6
+                },
+                {
+                  "n": 11,
+                  "by": 6
+                },
+                {
+                  "n": 17,
+                  "by": 6
+                },
+                {
+                  "n": 23,
+                  "by": 6
+                }
+              ],
+              "said": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "answerText": "not one: 5, 11, 17, 23",
+            "explain": "They are all 1 less than a multiple of 6."
+          },
+          {
+            "band": 3,
+            "prompt": "The pattern is 8, 16, 24, and on. What do you know about it?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "The numbers are multiples of 4",
+                  "value": "The numbers are multiples of 4"
+                },
+                {
+                  "label": "The numbers are multiples of 3",
+                  "value": "The numbers are multiples of 3"
+                },
+                {
+                  "label": "The numbers are odd",
+                  "value": "The numbers are odd"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "always",
+                  "value": "always"
+                },
+                {
+                  "label": "sometimes",
+                  "value": "sometimes"
+                },
+                {
+                  "label": "never",
+                  "value": "never"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "The numbers are multiples of 4",
+                "always"
+              ],
+              [
+                "The numbers are multiples of 3",
+                "sometimes"
+              ],
+              [
+                "The numbers are odd",
+                "never"
+              ]
+            ],
+            "answerText": "always: The numbers are multiples of 4; sometimes: The numbers are multiples of 3; never: The numbers are odd",
+            "explain": "24 is a multiple of 3, but 8 isn't."
+          },
+          {
+            "band": 3,
+            "prompt": "The pattern is 2, 9, 16, 23. Go on until you pass 40.",
+            "widget": {
+              "type": "table-fill",
+              "header": [
+                "Place",
+                "Number"
+              ],
+              "rows": [
+                [
+                  "5",
+                  null
+                ],
+                [
+                  "6",
+                  null
+                ],
+                [
+                  "7",
+                  null
+                ]
+              ],
+              "input": "number"
+            },
+            "answer": [
+              30,
+              37,
+              44
+            ],
+            "answerText": "30, 37, 44",
+            "explain": "Add 7 each time. 40 isn't in the pattern."
           }
         ]
       }

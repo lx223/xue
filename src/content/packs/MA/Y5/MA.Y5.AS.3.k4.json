@@ -18,96 +18,101 @@
     "title": "Estimate, then judge",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "passage",
-            "text": "Each bus holds 48 people. 21 buses are full. Pip says that's 10,080 people."
-          }
-        },
-        "say": "Pip counts the visitors to {setting}. Can that be right?",
-        "seconds": 5
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "50 × 20 = 1000"
-        },
-        "say": "48 is about 50 and 21 is about 20. So there are about 1000 people, not 10,000!",
-        "seconds": 8
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "48 × 21 = 1008"
-        },
-        "say": "The exact answer is close to the estimate. Pip had one zero too many.",
-        "seconds": 7
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "passage",
-            "text": "Pip says 6210 − 1985 is 8195."
-          }
-        },
-        "say": "I'm sure this is right! What does an estimate tell you?",
-        "seconds": 6,
+        "say": "Headline: 48 people on each of 21 buses, so 10,080 people! Build the whopper detector. Round each number first.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "passage",
-              "text": "Pip says 6210 − 1985 is 8195."
-            },
-            "options": [
-              {
-                "label": "too big",
-                "value": "too big"
-              },
-              {
-                "label": "about right",
-                "value": "about right"
-              },
-              {
-                "label": "too small",
-                "value": "too small"
-              }
-            ]
+            "type": "table-fill",
+            "header": [
+              "Number",
+              "About"
+            ],
+            "rows": [
+              [
+                "48",
+                null
+              ],
+              [
+                "21",
+                null
+              ],
+              [
+                "50 × 20",
+                null
+              ]
+            ],
+            "input": "number"
           },
-          "answer": "too big",
-          "diagnose": [
-            {
-              "response": "about right",
-              "key": "not_checked_estimate"
-            }
+          "answer": [
+            50,
+            20,
+            1000
           ],
           "react": {
-            "correct": "Yes, it's too big! 6000 − 2000 is about 4000. I added instead of taking away!",
-            "not_checked_estimate": "That's what I thought! But 6000 − 2000 is about 4000. My answer is too big.",
-            "other": "6000 − 2000 = 4000. So 8195 is far too big."
+            "correct": "About 1,000 people, not 10,080. Whopper! One zero too many.",
+            "other": "48 is nearly 50. 21 is nearly 20."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "passage",
-            "text": "Rhys says 602 ÷ 7 is 86."
-          }
-        },
-        "say": "Your turn. What does an estimate tell you about this answer?",
-        "seconds": 6,
+        "say": "6,210 − 1,985 is 8,195. I'm sure this is right! Round them, and see.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "passage",
-              "text": "Rhys says 602 ÷ 7 is 86."
+            "type": "side-by-side",
+            "look": {
+              "kind": "hops",
+              "sums": [
+                "6,000 − 2,000",
+                "8,195"
+              ]
             },
-            "options": [
+            "start": {},
+            "goals": [
+              {
+                "fair": true,
+                "key": "fair"
+              },
+              {
+                "pick": true
+              }
+            ]
+          },
+          "answer": {
+            "hops": [
+              2,
+              1
+            ],
+            "pick": "b"
+          },
+          "react": {
+            "correct": "About 4,000. My answer was twice as big. I added!",
+            "other": "Hop back 2,000 from 6,000. Is that near 8,195?",
+            "fair": "Hop both of them first. Then look where they land."
+          }
+        }
+      },
+      {
+        "say": "Your machine works! Now run it on today's paper. Estimate each one.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "drag-sort",
+            "items": [
+              {
+                "label": "19 × 52 = 988",
+                "value": "19 × 52 = 988"
+              },
+              {
+                "label": "4,890 + 3,120 = 81,010",
+                "value": "4,890 + 3,120 = 81,010"
+              },
+              {
+                "label": "602 ÷ 7 = 6",
+                "value": "602 ÷ 7 = 6"
+              }
+            ],
+            "buckets": [
               {
                 "label": "too big",
                 "value": "too big"
@@ -122,10 +127,23 @@
               }
             ]
           },
-          "answer": "about right",
+          "answer": [
+            [
+              "19 × 52 = 988",
+              "about right"
+            ],
+            [
+              "4,890 + 3,120 = 81,010",
+              "too big"
+            ],
+            [
+              "602 ÷ 7 = 6",
+              "too small"
+            ]
+          ],
           "react": {
-            "correct": "Yes, about right! 630 ÷ 7 is 90, and 86 is close to that.",
-            "other": "560 ÷ 7 = 80 and 630 ÷ 7 = 90. So 86 is about right."
+            "correct": "988 can stay in. The other two go to the big chair!",
+            "other": "20 × 50 is 1,000. 5,000 + 3,000 is 8,000. 600 ÷ 6 is 100."
           }
         }
       }
@@ -341,6 +359,268 @@
             "id": "added",
             "when": "response == (((a + b) >= 1000000 ? str(floor((a + b) / 1000000)) + ',' + slice(str(1000 + floor((a + b) / 1000) % 1000), 1) + ',' + slice(str(1000 + (a + b) % 1000), 1) : ((a + b) >= 10000 ? str(floor((a + b) / 1000)) + ',' + slice(str(1000 + (a + b) % 1000), 1) : str((a + b))))) && (abs(num(((a + b) >= 1000000 ? str(floor((a + b) / 1000000)) + ',' + slice(str(1000 + floor((a + b) / 1000) % 1000), 1) + ',' + slice(str(1000 + (a + b) % 1000), 1) : ((a + b) >= 10000 ? str(floor((a + b) / 1000)) + ',' + slice(str(1000 + (a + b) % 1000), 1) : str((a + b))))) - num(answer)) != 1) && response != answer",
             "example": "((((a + b) >= 1000000 ? str(floor((a + b) / 1000000)) + ',' + slice(str(1000 + floor((a + b) / 1000) % 1000), 1) + ',' + slice(str(1000 + (a + b) % 1000), 1) : ((a + b) >= 10000 ? str(floor((a + b) / 1000)) + ',' + slice(str(1000 + (a + b) % 1000), 1) : str((a + b))))) == (((a * b * 10) >= 1000000 ? str(floor((a * b * 10) / 1000000)) + ',' + slice(str(1000 + floor((a * b * 10) / 1000) % 1000), 1) + ',' + slice(str(1000 + (a * b * 10) % 1000), 1) : ((a * b * 10) >= 10000 ? str(floor((a * b * 10) / 1000)) + ',' + slice(str(1000 + (a * b * 10) % 1000), 1) : str((a * b * 10))))) && (abs(num(((a * b * 10) >= 1000000 ? str(floor((a * b * 10) / 1000000)) + ',' + slice(str(1000 + floor((a * b * 10) / 1000) % 1000), 1) + ',' + slice(str(1000 + (a * b * 10) % 1000), 1) : ((a * b * 10) >= 10000 ? str(floor((a * b * 10) / 1000)) + ',' + slice(str(1000 + (a * b * 10) % 1000), 1) : str((a * b * 10))))) - num(answer)) != 1)) || !(abs(num(((a + b) >= 1000000 ? str(floor((a + b) / 1000000)) + ',' + slice(str(1000 + floor((a + b) / 1000) % 1000), 1) + ',' + slice(str(1000 + (a + b) % 1000), 1) : ((a + b) >= 10000 ? str(floor((a + b) / 1000)) + ',' + slice(str(1000 + (a + b) % 1000), 1) : str((a + b))))) - num(answer)) != 1) ? answer : (((a + b) >= 1000000 ? str(floor((a + b) / 1000000)) + ',' + slice(str(1000 + floor((a + b) / 1000) % 1000), 1) + ',' + slice(str(1000 + (a + b) % 1000), 1) : ((a + b) >= 10000 ? str(floor((a + b) / 1000)) + ',' + slice(str(1000 + (a + b) % 1000), 1) : str((a + b)))))"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Round each number to the nearest ten, then multiply.",
+            "widget": {
+              "type": "table-fill",
+              "header": [
+                "Number",
+                "About"
+              ],
+              "rows": [
+                [
+                  "31",
+                  null
+                ],
+                [
+                  "19",
+                  null
+                ],
+                [
+                  "30 × 20",
+                  null
+                ]
+              ],
+              "input": "number"
+            },
+            "answer": [
+              30,
+              20,
+              600
+            ],
+            "answerText": "30, 20, 600",
+            "explain": "3 × 2 is 6, with two zeros."
+          },
+          {
+            "band": 1,
+            "prompt": "Estimate. What do you think of each answer?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "29 + 41 = 70",
+                  "value": "29 + 41 = 70"
+                },
+                {
+                  "label": "98 + 99 = 297",
+                  "value": "98 + 99 = 297"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "too big",
+                  "value": "too big"
+                },
+                {
+                  "label": "about right",
+                  "value": "about right"
+                },
+                {
+                  "label": "too small",
+                  "value": "too small"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "29 + 41 = 70",
+                "about right"
+              ],
+              [
+                "98 + 99 = 297",
+                "too big"
+              ]
+            ],
+            "answerText": "too big: 98 + 99 = 297; about right: 29 + 41 = 70; too small: ",
+            "explain": "98 + 99 is just under 200."
+          },
+          {
+            "band": 2,
+            "prompt": "Estimate. What do you think of each answer?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "49 × 6 = 294",
+                  "value": "49 × 6 = 294"
+                },
+                {
+                  "label": "5,010 − 1,990 = 7,000",
+                  "value": "5,010 − 1,990 = 7,000"
+                },
+                {
+                  "label": "401 ÷ 2 = 20.5",
+                  "value": "401 ÷ 2 = 20.5"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "too big",
+                  "value": "too big"
+                },
+                {
+                  "label": "about right",
+                  "value": "about right"
+                },
+                {
+                  "label": "too small",
+                  "value": "too small"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "49 × 6 = 294",
+                "about right"
+              ],
+              [
+                "5,010 − 1,990 = 7,000",
+                "too big"
+              ],
+              [
+                "401 ÷ 2 = 20.5",
+                "too small"
+              ]
+            ],
+            "answerText": "too big: 5,010 − 1,990 = 7,000; about right: 49 × 6 = 294; too small: 401 ÷ 2 = 20.5",
+            "explain": "50 × 6 is 300. 5,000 − 2,000 is 3,000. 400 ÷ 2 is 200."
+          },
+          {
+            "band": 2,
+            "prompt": "Which sign is true? Estimate first.",
+            "widget": {
+              "type": "side-by-side",
+              "look": {
+                "kind": "hops",
+                "sums": [
+                  "7,980 − 3,020",
+                  "5,000"
+                ],
+                "hide": true,
+                "from": 4000,
+                "to": 8000
+              },
+              "start": {},
+              "goals": [
+                {
+                  "fair": true
+                },
+                {
+                  "pick": true
+                }
+              ]
+            },
+            "answer": {
+              "hops": [
+                2,
+                1
+              ],
+              "pick": "b"
+            },
+            "answerText": "7,980 − 3,020 < 5,000",
+            "explain": "8,000 − 3,000 is 5,000. We started lower, and took away more."
+          },
+          {
+            "band": 3,
+            "prompt": "Estimate. What do you think of each answer?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "602 ÷ 7 = 86",
+                  "value": "602 ÷ 7 = 86"
+                },
+                {
+                  "label": "31 × 29 = 89",
+                  "value": "31 × 29 = 89"
+                },
+                {
+                  "label": "12,100 + 8,950 = 21,050",
+                  "value": "12,100 + 8,950 = 21,050"
+                },
+                {
+                  "label": "9,870 − 4,900 = 14,770",
+                  "value": "9,870 − 4,900 = 14,770"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "too big",
+                  "value": "too big"
+                },
+                {
+                  "label": "about right",
+                  "value": "about right"
+                },
+                {
+                  "label": "too small",
+                  "value": "too small"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "602 ÷ 7 = 86",
+                "about right"
+              ],
+              [
+                "31 × 29 = 89",
+                "too small"
+              ],
+              [
+                "12,100 + 8,950 = 21,050",
+                "about right"
+              ],
+              [
+                "9,870 − 4,900 = 14,770",
+                "too big"
+              ]
+            ],
+            "answerText": "too big: 9,870 − 4,900 = 14,770; about right: 602 ÷ 7 = 86, 12,100 + 8,950 = 21,050; too small: 31 × 29 = 89",
+            "explain": "30 × 30 is 900."
+          },
+          {
+            "band": 3,
+            "prompt": "Round each number, then work out about how much.",
+            "widget": {
+              "type": "table-fill",
+              "header": [
+                "Number",
+                "About"
+              ],
+              "rows": [
+                [
+                  "£4.95",
+                  null
+                ],
+                [
+                  "21",
+                  null
+                ],
+                [
+                  "5 × 20",
+                  null
+                ]
+              ],
+              "input": "number"
+            },
+            "answer": [
+              5,
+              20,
+              100
+            ],
+            "answerText": "5, 20, 100",
+            "explain": "£4.95 is nearly £5."
           }
         ]
       }

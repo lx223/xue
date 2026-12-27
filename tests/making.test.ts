@@ -1,3 +1,6 @@
+import { hopsOf, worthOf } from "../src/core/making/hops";
+import { columns, madeNote, numberProblems, type NumberProps, turnOf } from "../src/core/making/number-machine";
+import { allFound, packIs, packNote, packProblems, pairsFound, verdict } from "../src/core/making/packing";
 import { beside, readSize, saySize, sizeIs, sizeNote, sizeProblems, type SizeProps } from "../src/core/making/true-size";
 import { describe, expect, it } from "vitest";
 import { columnsOf, comparedIs, compareProblems, type CompareProps, type CompareWork, digitAt, firstDifference, fits, isFair, levels, truth } from "../src/core/making/comparing";
@@ -1605,6 +1608,71 @@ describe("counting two purses", () => {
     expect(bad).toContain("no such coin");
     expect(bad).toContain("counted twice");
     expect(bad).toContain("money needs words");
+  });
+});
+describe("sums as hops", () => {
+  it("does × and ÷ before + and −", () => {
+    expect(["4 + 6 × 3", "3 × 4", "12 ÷ 3", "20 − 12 ÷ 3", "5,000 − 2,013", "0.5 + 0.25"].map((t) => worthOf(t))).toEqual([22, 12, 4, 16, 2987, 0.75]);
+    expect(hopsOf("3 × 4")).toEqual([{ from: 0, to: 12, label: "3 × 4", arcs: 3 }]);
+    expect(hopsOf("20 − 2 × 5")?.map((h) => [h.label, h.arcs, h.to])).toEqual([["20", 1, 20], ["− 2 × 5", 2, 10]]);
+    expect(hopsOf("14 ? 6")).toBeUndefined();
+    expect(worthOf("14 ? 6", "−")).toBe(8);
+    expect(["14 −", "a + 2", "3+4"].map((t) => hopsOf(t))).toEqual([undefined, undefined, undefined]);
+  });
+  const same = { kind: "hops" as const, sums: ["14 ? 6", "8"] as [string, string], signs: ["+" as const, "−" as const] };
+  it("is fair when every hop is made, and level when both land on one place", () => {
+    expect(isFair({ look: same }, { hops: [2, 1], sign: "+" })).toBe(true);
+    expect(isFair({ look: same }, { hops: [1, 1], sign: "+" })).toBe(false);
+    expect(comparedIs({ hops: [2, 1], sign: "+" }, { level: true }, { look: same })).toBe(false);
+    expect(comparedIs({ hops: [2, 1], sign: "−" }, { fair: true, level: true }, { look: same })).toBe(true);
+    expect(truth({ look: { kind: "hops", sums: ["500 − 199", "500 − 210"] } })).toBe("a");
+  });
+  it("says what is wrong", () => {
+    const bad = (sums: [string, string], more = {}) => compareProblems({ look: { kind: "hops", sums, ...more }, start: {}, goals: [{ fair: true }, { pick: true }] }, { pick: "a" }).join();
+    expect(bad(["3+4", "2"])).toContain("a space on each side");
+    expect(bad(["3 − 4", "2"])).toContain("below zero");
+    expect(bad(["2 ? 2", "4"], { signs: ["+", "×"] })).toContain("exactly one sign");
+  });
+});
+describe("the number machine", () => {
+  const ducks: NumberProps = { shows: "things", thing: { icon: "duck", one: "duck", many: "ducks" }, keys: [0, 1, 2, 3], rounds: [{ say: "Make two ducks.", make: 2 }, { say: "Make no ducks.", make: 0 }] };
+  it("goes on when the right number comes out", () => {
+    expect([[1], [1, 2], [1, 2, 3], [2, 0]].map((did) => turnOf(ducks, did))).toEqual([0, 1, 1, 2]);
+    expect(madeNote(ducks, [1]).note).toBe("That's 1 duck.");
+    expect(madeNote(ducks, [2]).aloud).toBe("Yes! two ducks.");
+  });
+  it("knows what each digit is worth", () => {
+    expect(columns(408).map((c) => c.worth)).toEqual([400, 0, 8]);
+    const tens: NumberProps = { shows: "blocks", rounds: [{ say: "Put a 6 in the tens place.", digit: 6, place: "tens" }] };
+    expect([[61], [610], [6]].map((did) => turnOf(tens, did))).toEqual([1, 0, 0]);
+    expect(madeNote(tens, [610]).note).toBe("The 6 is in the hundreds place.");
+    expect(madeNote(tens, [12]).note).toBe("There's no 6 in 12.");
+  });
+  it("finds a round that can't be done", () => {
+    const start = { did: [] };
+    expect(numberProblems({ ...ducks, start }, { did: [2, 0] })).toEqual([]);
+    expect(numberProblems({ ...ducks, rounds: [{ say: "Make five.", make: 5 }], start }, { did: [] }).join()).toContain("no key for 5");
+  });
+});
+describe("packing in rows", () => {
+  it("says what is left over", () => {
+    expect([[13, 6], [12, 6], [9, 3], [5, 6], [7, 7]].map(([n, by]) => packNote({ n, by }))).toEqual(["2 rows of 6, and 1 left over.", "2 rows of 6. None left over!", "3 rows of 3. A square!", "5 can't fill one row of 6!", "1 row of 7. None left over!"]);
+  });
+  it("counts 2 rows of 6 and 6 rows of 2 as one find", () => {
+    const did = [6, 5, 2, 1].map((by) => ({ n: 12, by }));
+    expect(pairsFound(12, did)).toEqual([[1, 12], [2, 6]]);
+    expect(allFound(12, did)).toBe(false);
+    expect(allFound(12, [...did, { n: 12, by: 4 }])).toBe(true);
+  });
+  it("knows primes, squares and what fits", () => {
+    expect([1, 2, 9, 51, 59].map((n) => verdict({ numbers: [n], about: "prime" }, n))).toEqual([2, 0, 1, 1, 0]);
+    expect([9, 12].map((n) => verdict({ numbers: [n], about: "square" }, n))).toEqual([0, 1]);
+    expect(packIs({ did: [], said: [0, 1] }, { said: true }, { numbers: [8, 9], by: 2 })).toBe(true);
+  });
+  it("finds what can't be done", () => {
+    const spec = { numbers: [12], rows: [5, 7], start: { did: [] } };
+    expect(packProblems({ ...spec, goals: [{ found: true }] }, { did: [] }).join()).toContain("can't be chosen");
+    expect(packProblems({ numbers: [12], about: "fits", start: { did: [] }, goals: [{ said: true }] }, { did: [] }).join()).toContain("needs `by`");
   });
 });
 describe("the time machine", () => {

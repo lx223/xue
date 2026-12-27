@@ -18,159 +18,148 @@
     "title": "Will any be left over?",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "number",
-            "n": 1236
-          },
-          "caption": "1236 in boxes of 3?"
-        },
-        "say": "I've got 1236 {items} to pack in boxes of 3. Will any be left over? A test can tell us without dividing.",
-        "seconds": 7
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
+        "say": "A cog with 3 teeth fits a wheel if its number divides exactly by 3. Add up the digits of each wheel.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "table-fill",
             "header": [
-              "Divides by",
-              "Test"
+              "Wheel",
+              "Digits added up"
             ],
             "rows": [
               [
-                "2",
-                "last digit even"
+                "1236",
+                null
               ],
               [
-                "5",
-                "last digit 0 or 5"
+                "2184",
+                null
               ],
               [
-                "10",
-                "last digit 0"
-              ],
-              [
-                "3",
-                "digit sum in the 3 times table"
-              ],
-              [
-                "9",
-                "digit sum in the 9 times table"
-              ],
-              [
-                "4",
-                "last two digits in the 4 times table"
-              ],
-              [
-                "6",
-                "passes the tests for 2 and 3"
+                "1405",
+                null
               ]
-            ]
-          }
-        },
-        "say": "For 2, 5 and 10, the last digit decides. For 3 and 9, add up the digits. For 4, look at the last two digits.",
-        "seconds": 9
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "1 + 2 + 3 + 6 = 12",
-          "sub": "12 is 4 threes"
-        },
-        "say": "The digits of 1236 add to 12. 12 is in the 3 times table, so 1236 divides exactly by 3. No {items} left over.",
-        "seconds": 8
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "2184 ÷ 3?"
-        },
-        "say": "Now 2184. It ends in 4, and 4 is not in the 3 times table. So 3 can't go in exactly. Does 2184 divide exactly by 3, {name}?",
-        "seconds": 8,
-        "yourTurn": {
-          "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "none"
-            },
-            "options": [
-              {
-                "label": "Yes",
-                "value": "yes"
-              },
-              {
-                "label": "No",
-                "value": "no"
-              }
-            ]
+            ],
+            "input": "number"
           },
-          "answer": "yes",
-          "diagnose": [
-            {
-              "response": "no",
-              "key": "last_digit_test"
-            }
+          "answer": [
+            12,
+            15,
+            10
           ],
           "react": {
-            "correct": "Yes! 2 + 1 + 8 + 4 = 15, and 15 is 5 threes. So 2184 ÷ 3 has no remainder.",
-            "last_digit_test": "That's what I did! The last digit only works for 2, 5 and 10. The digits add to 15, so 3 goes in exactly.",
-            "other": "Add the digits: 2 + 1 + 8 + 4 = 15. 15 is in the 3 times table, so yes."
+            "correct": "12 and 15 are in the 3 times table, so 1236 and 2184 fit. Click, click!",
+            "other": "1 + 2 + 3 + 6 is 12."
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "÷ 4?"
-        },
-        "say": "Your turn. Which number divides exactly by 4?",
-        "seconds": 6,
+        "say": "2184 ends in 4, so I said 3 won't go in. But the last digit is for other cogs! Sort these wheels for a cog of 5.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "none"
-            },
-            "options": [
+            "type": "drag-sort",
+            "items": [
               {
-                "label": "318",
-                "value": "318"
+                "label": "1405",
+                "value": "1405"
               },
               {
-                "label": "326",
-                "value": "326"
+                "label": "2184",
+                "value": "2184"
               },
               {
-                "label": "332",
-                "value": "332"
+                "label": "3560",
+                "value": "3560"
+              }
+            ],
+            "buckets": [
+              {
+                "label": "fits",
+                "value": "fits"
               },
               {
-                "label": "354",
-                "value": "354"
+                "label": "does not fit",
+                "value": "does not fit"
               }
             ]
           },
-          "answer": "332",
-          "diagnose": [
-            {
-              "response": "318",
-              "key": "last_digit_test"
-            },
-            {
-              "response": "326",
-              "key": "last_digit_test"
-            },
-            {
-              "response": "354",
-              "key": "last_digit_test"
-            }
+          "answer": [
+            [
+              "1405",
+              "fits"
+            ],
+            [
+              "2184",
+              "does not fit"
+            ],
+            [
+              "3560",
+              "fits"
+            ]
           ],
           "react": {
-            "correct": "Yes! The last two digits make 32, which is 8 fours. The hundreds always split into fours.",
-            "last_digit_test": "Being even isn't enough for 4. Check the last two digits: 18, 26 and 54 aren't in the 4 times table. 32 is.",
-            "other": "Look at the last two digits. Which is in the 4 times table: 18, 26, 32 or 54?"
+            "correct": "0 or 5 at the end fits the 5 cog. Each cog has its own test!",
+            "other": "Look at the last digit. Is it 0 or 5?"
+          }
+        }
+      },
+      {
+        "say": "A cog of 4! Just look at the last two digits. Pack 26, 32 and 18 in 4s, for 326, 332 and 318.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "pack-it",
+            "numbers": [
+              26,
+              32,
+              18
+            ],
+            "by": 4,
+            "about": "fits",
+            "words": [
+              "a multiple of 4",
+              "not one"
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "packed": true,
+                "key": "pack"
+              },
+              {
+                "said": true
+              }
+            ]
+          },
+          "answer": {
+            "did": [
+              {
+                "n": 26,
+                "by": 4
+              },
+              {
+                "n": 32,
+                "by": 4
+              },
+              {
+                "n": 18,
+                "by": 4
+              }
+            ],
+            "said": [
+              1,
+              0,
+              1
+            ]
+          },
+          "react": {
+            "correct": "32 fits, so 332 fits! 100 always divides by 4, so the hundreds don't matter.",
+            "other": "Pack each one in 4s. Is any left over?",
+            "pack": "Pack each number first. Look for some left over."
           }
         }
       }
@@ -673,6 +662,282 @@
             "last_digit_test"
           ]
         }
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Which can be divided exactly by 3?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "231",
+                  "value": "231"
+                },
+                {
+                  "label": "232",
+                  "value": "232"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "exactly",
+                  "value": "exactly"
+                },
+                {
+                  "label": "some left",
+                  "value": "some left"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "231",
+                "exactly"
+              ],
+              [
+                "232",
+                "some left"
+              ]
+            ],
+            "answerText": "exactly: 231; some left: 232",
+            "explain": "2 + 3 + 1 is 6."
+          },
+          {
+            "band": 1,
+            "prompt": "Which can be divided exactly by 10?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "450",
+                  "value": "450"
+                },
+                {
+                  "label": "405",
+                  "value": "405"
+                },
+                {
+                  "label": "1,020",
+                  "value": "1,020"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "exactly",
+                  "value": "exactly"
+                },
+                {
+                  "label": "some left",
+                  "value": "some left"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "450",
+                "exactly"
+              ],
+              [
+                "405",
+                "some left"
+              ],
+              [
+                "1,020",
+                "exactly"
+              ]
+            ],
+            "answerText": "exactly: 450, 1,020; some left: 405",
+            "explain": "They must end in 0."
+          },
+          {
+            "band": 2,
+            "prompt": "Which can be divided exactly by 4?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "716",
+                  "value": "716"
+                },
+                {
+                  "label": "722",
+                  "value": "722"
+                },
+                {
+                  "label": "1,348",
+                  "value": "1,348"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "exactly",
+                  "value": "exactly"
+                },
+                {
+                  "label": "some left",
+                  "value": "some left"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "716",
+                "exactly"
+              ],
+              [
+                "722",
+                "some left"
+              ],
+              [
+                "1,348",
+                "exactly"
+              ]
+            ],
+            "answerText": "exactly: 716, 1,348; some left: 722",
+            "explain": "Look at the last two digits: 16, 22 and 48."
+          },
+          {
+            "band": 2,
+            "prompt": "Add up the digits.",
+            "widget": {
+              "type": "table-fill",
+              "header": [
+                "Number",
+                "Digits added up"
+              ],
+              "rows": [
+                [
+                  "4,581",
+                  null
+                ],
+                [
+                  "7,302",
+                  null
+                ],
+                [
+                  "2,222",
+                  null
+                ]
+              ],
+              "input": "number"
+            },
+            "answer": [
+              18,
+              12,
+              8
+            ],
+            "answerText": "18, 12, 8",
+            "explain": "18 means it divides by 9. 12 means it divides by 3."
+          },
+          {
+            "band": 3,
+            "prompt": "Which can be divided exactly by 9?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "7,218",
+                  "value": "7,218"
+                },
+                {
+                  "label": "6,309",
+                  "value": "6,309"
+                },
+                {
+                  "label": "5,419",
+                  "value": "5,419"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "exactly",
+                  "value": "exactly"
+                },
+                {
+                  "label": "some left",
+                  "value": "some left"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "7,218",
+                "exactly"
+              ],
+              [
+                "6,309",
+                "exactly"
+              ],
+              [
+                "5,419",
+                "some left"
+              ]
+            ],
+            "answerText": "exactly: 7,218, 6,309; some left: 5,419",
+            "explain": "The digits must add up to a multiple of 9."
+          },
+          {
+            "band": 3,
+            "prompt": "Which can be divided exactly by 6?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "1,236",
+                  "value": "1,236"
+                },
+                {
+                  "label": "1,233",
+                  "value": "1,233"
+                },
+                {
+                  "label": "2,350",
+                  "value": "2,350"
+                },
+                {
+                  "label": "4,002",
+                  "value": "4,002"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "exactly",
+                  "value": "exactly"
+                },
+                {
+                  "label": "some left",
+                  "value": "some left"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "1,236",
+                "exactly"
+              ],
+              [
+                "1,233",
+                "some left"
+              ],
+              [
+                "2,350",
+                "some left"
+              ],
+              [
+                "4,002",
+                "exactly"
+              ]
+            ],
+            "answerText": "exactly: 1,236, 4,002; some left: 1,233, 2,350",
+            "explain": "It has to be even, and its digits must make a multiple of 3."
+          }
+        ]
       }
     }
   ],

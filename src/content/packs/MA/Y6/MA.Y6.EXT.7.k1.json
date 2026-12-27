@@ -18,129 +18,53 @@
     "title": "Good points and bad points",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "rows": [
-              [
-                "cash",
-                "your pocket"
-              ],
-              [
-                "debit card",
-                "your bank account"
-              ],
-              [
-                "credit card",
-                "money you borrow"
-              ]
-            ],
-            "header": [
-              "Way to pay",
-              "Where the money comes from"
-            ]
-          }
-        },
-        "say": "The café at {setting} takes cash and cards. They all pay for lunch, but the money comes from different places.",
-        "seconds": 9
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "rows": [
-              [
-                "works without a machine",
-                "safer to carry"
-              ],
-              [
-                "lost cash is gone",
-                "needs money in the bank"
-              ]
-            ],
-            "header": [
-              "Cash",
-              "Debit card"
-            ]
-          }
-        },
-        "say": "Each way has good points and bad points. Cash is simple, but if you lose it, it's gone.",
-        "seconds": 8
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "text",
-            "text": "borrow £100, pay back £110"
-          },
-          "caption": "interest"
-        },
-        "say": "A credit card lets you pay later. But if you're slow to pay it back, you pay extra. That extra is called interest.",
-        "seconds": 10
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "text",
-            "text": "a £50 game, paid by credit card"
-          }
-        },
-        "say": "A credit card is free money! What really happens next?",
-        "seconds": 5,
+        "say": "I borrowed £100 with a credit card, and I pay £10 more for every month I'm late. Fill in what I owe.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "text",
-              "text": "a £50 game, paid by credit card"
-            },
-            "options": [
-              {
-                "label": "The bank pays, so it's free.",
-                "value": "The bank pays, so it's free."
-              },
-              {
-                "label": "You must pay the £50 back.",
-                "value": "You must pay the £50 back."
-              }
-            ]
+            "type": "table-fill",
+            "header": [
+              "Months late",
+              "I owe (£)"
+            ],
+            "rows": [
+              [
+                "0",
+                "100"
+              ],
+              [
+                "1",
+                null
+              ],
+              [
+                "2",
+                null
+              ],
+              [
+                "3",
+                null
+              ]
+            ],
+            "input": "number"
           },
-          "answer": "You must pay the £50 back.",
-          "diagnose": [
-            {
-              "response": "The bank pays, so it's free.",
-              "key": "credit_is_free"
-            }
+          "answer": [
+            110,
+            120,
+            130
           ],
           "react": {
-            "correct": "Yes! You've borrowed it, and there may be interest too.",
-            "credit_is_free": "I wish! The bank only lends it. You must pay the £50 back.",
-            "other": "The bank lends you the £50. You must pay it back, maybe with interest."
+            "correct": "£30 for nothing! That extra money is called interest.",
+            "other": "Add £10 for each month."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "text",
-            "text": "£2 bus fare, no card machine"
-          }
-        },
-        "say": "Your turn. What is the best way to pay?",
-        "seconds": 5,
+        "say": "A credit card is free money, I say! Where does the money come from each time? Match them.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "text",
-              "text": "£2 bus fare, no card machine"
-            },
-            "options": [
+            "type": "match-pairs",
+            "left": [
               {
                 "label": "cash",
                 "value": "cash"
@@ -153,19 +77,98 @@
                 "label": "credit card",
                 "value": "credit card"
               }
+            ],
+            "right": [
+              {
+                "label": "borrowed, to pay back later",
+                "value": "borrowed, to pay back later"
+              },
+              {
+                "label": "from my pocket",
+                "value": "from my pocket"
+              },
+              {
+                "label": "from my bank account",
+                "value": "from my bank account"
+              }
             ]
           },
-          "answer": "cash",
-          "diagnose": [
-            {
-              "response": "debit card",
-              "key": "payment_not_accepted"
-            }
+          "answer": [
+            [
+              "cash",
+              "from my pocket"
+            ],
+            [
+              "debit card",
+              "from my bank account"
+            ],
+            [
+              "credit card",
+              "borrowed, to pay back later"
+            ]
           ],
           "react": {
-            "correct": "Yes! Cash works without a machine.",
-            "payment_not_accepted": "A card needs a machine, and there isn't one. Use cash.",
-            "other": "Cards need a machine. Cash doesn't."
+            "correct": "Credit is borrowed. You always have to pay it back!",
+            "other": "Debit takes your own money. Credit is later."
+          }
+        }
+      },
+      {
+        "say": "Good point or bad point? Help me choose wisely.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "drag-sort",
+            "items": [
+              {
+                "label": "Cash works without a machine",
+                "value": "Cash works without a machine"
+              },
+              {
+                "label": "Lost cash is gone",
+                "value": "Lost cash is gone"
+              },
+              {
+                "label": "A lost card can be stopped by the bank",
+                "value": "A lost card can be stopped by the bank"
+              },
+              {
+                "label": "Late credit costs extra",
+                "value": "Late credit costs extra"
+              }
+            ],
+            "buckets": [
+              {
+                "label": "good point",
+                "value": "good point"
+              },
+              {
+                "label": "bad point",
+                "value": "bad point"
+              }
+            ]
+          },
+          "answer": [
+            [
+              "Cash works without a machine",
+              "good point"
+            ],
+            [
+              "Lost cash is gone",
+              "bad point"
+            ],
+            [
+              "A lost card can be stopped by the bank",
+              "good point"
+            ],
+            [
+              "Late credit costs extra",
+              "bad point"
+            ]
+          ],
+          "react": {
+            "correct": "Every way to pay has good and bad points. So think before you tap!",
+            "other": "Would you be happy about it, or not?"
           }
         }
       }
@@ -376,6 +379,254 @@
             "id": "credit_is_free",
             "when": "response == (0) && (abs(num(0) - num(answer)) != 1) && response != answer",
             "example": "((0) == (m * n) && (abs(num(m * n) - num(answer)) != 1)) || !(abs(num(0) - num(answer)) != 1) ? answer : (0)"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "What does each one use?",
+            "widget": {
+              "type": "match-pairs",
+              "left": [
+                {
+                  "label": "debit card",
+                  "value": "debit card"
+                },
+                {
+                  "label": "credit card",
+                  "value": "credit card"
+                }
+              ],
+              "right": [
+                {
+                  "label": "money you borrow",
+                  "value": "money you borrow"
+                },
+                {
+                  "label": "money you have",
+                  "value": "money you have"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "debit card",
+                "money you have"
+              ],
+              [
+                "credit card",
+                "money you borrow"
+              ]
+            ],
+            "answerText": "debit card: money you have, credit card: money you borrow",
+            "explain": "Credit is borrowed."
+          },
+          {
+            "band": 1,
+            "prompt": "The bus takes only coins. Which way to pay works?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "cash",
+                  "value": "cash"
+                },
+                {
+                  "label": "debit card",
+                  "value": "debit card"
+                },
+                {
+                  "label": "credit card",
+                  "value": "credit card"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "works",
+                  "value": "works"
+                },
+                {
+                  "label": "does not work",
+                  "value": "does not work"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "cash",
+                "works"
+              ],
+              [
+                "debit card",
+                "does not work"
+              ],
+              [
+                "credit card",
+                "does not work"
+              ]
+            ],
+            "answerText": "works: cash; does not work: debit card, credit card",
+            "explain": "Without a machine, only cash works."
+          },
+          {
+            "band": 2,
+            "prompt": "You borrow £50 and pay £5 extra each month you are late.",
+            "widget": {
+              "type": "table-fill",
+              "header": [
+                "Months late",
+                "You owe (£)"
+              ],
+              "rows": [
+                [
+                  "1",
+                  null
+                ],
+                [
+                  "2",
+                  null
+                ],
+                [
+                  "4",
+                  null
+                ]
+              ],
+              "input": "number"
+            },
+            "answer": [
+              55,
+              60,
+              70
+            ],
+            "answerText": "55, 60, 70",
+            "explain": "£5 for each month."
+          },
+          {
+            "band": 2,
+            "prompt": "Put the story in order.",
+            "widget": {
+              "type": "drag-order",
+              "items": [
+                {
+                  "label": "Pay interest too",
+                  "value": "Pay interest too"
+                },
+                {
+                  "label": "The bank sends a bill",
+                  "value": "The bank sends a bill"
+                },
+                {
+                  "label": "Buy a £50 game with a credit card",
+                  "value": "Buy a £50 game with a credit card"
+                },
+                {
+                  "label": "Pay the bill late",
+                  "value": "Pay the bill late"
+                }
+              ]
+            },
+            "answer": [
+              "Buy a £50 game with a credit card",
+              "The bank sends a bill",
+              "Pay the bill late",
+              "Pay interest too"
+            ],
+            "answerText": "Buy a £50 game with a credit card, The bank sends a bill, Pay the bill late, Pay interest too",
+            "explain": "Pay the bill on time, and there is no extra."
+          },
+          {
+            "band": 3,
+            "prompt": "£200 is borrowed. The interest is 10% of £200 each year. Fill in the table.",
+            "widget": {
+              "type": "table-fill",
+              "header": [
+                "Years",
+                "Interest (£)",
+                "Owe (£)"
+              ],
+              "rows": [
+                [
+                  "1",
+                  null,
+                  null
+                ],
+                [
+                  "2",
+                  null,
+                  null
+                ]
+              ],
+              "input": "number"
+            },
+            "answer": [
+              20,
+              220,
+              40,
+              240
+            ],
+            "answerText": "20, 220, 40, 240",
+            "explain": "10% of £200 is £20."
+          },
+          {
+            "band": 3,
+            "prompt": "Sort them: true or not true.",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "A debit card spends your own money",
+                  "value": "A debit card spends your own money"
+                },
+                {
+                  "label": "Credit never has to be paid back",
+                  "value": "Credit never has to be paid back"
+                },
+                {
+                  "label": "Interest is extra money you pay",
+                  "value": "Interest is extra money you pay"
+                },
+                {
+                  "label": "Lost cash can be stopped by the bank",
+                  "value": "Lost cash can be stopped by the bank"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "true",
+                  "value": "true"
+                },
+                {
+                  "label": "not true",
+                  "value": "not true"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "A debit card spends your own money",
+                "true"
+              ],
+              [
+                "Credit never has to be paid back",
+                "not true"
+              ],
+              [
+                "Interest is extra money you pay",
+                "true"
+              ],
+              [
+                "Lost cash can be stopped by the bank",
+                "not true"
+              ]
+            ],
+            "answerText": "true: A debit card spends your own money, Interest is extra money you pay; not true: Credit never has to be paid back, Lost cash can be stopped by the bank",
+            "explain": "Credit is always paid back, and late credit costs more."
           }
         ]
       }

@@ -18,111 +18,116 @@
     "title": "Both sides the same",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
+        "say": "Somebody wrote 3 + 4 = 8. Hop both sides along the line, and see where they land.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "side-by-side",
+            "look": {
+              "kind": "hops",
+              "sums": [
+                "3 + 4",
+                "8"
+              ]
+            },
+            "start": {},
+            "goals": [
               {
-                "kind": "objects",
-                "count": 3
+                "fair": true,
+                "key": "fair"
               },
               {
-                "kind": "objects",
-                "count": 4
+                "pick": true
               }
             ]
           },
-          "caption": "3 and 4"
-        },
-        "seconds": 5,
-        "say": "I've got 3 {items} and 4 more {items}. That's 7 altogether."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "3 + 4 = 7",
-          "sub": "both sides are worth 7"
-        },
-        "seconds": 5,
-        "say": "= means both sides are worth the same. 3 + 4 is worth 7, and 7 is worth 7. True!"
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "7 = 3 + 4",
-          "sub": "still true"
-        },
-        "seconds": 5,
-        "say": "Now it's the other way round: 7 = 3 + 4. Both sides are still worth 7. Still true."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "8 = 10 − 2"
-        },
-        "seconds": 5,
-        "say": "8 = 10 − 2. The answer should go at the end, so this must be false! Am I right, {name}?",
-        "yourTurn": {
-          "widget": {
-            "type": "true-false",
-            "show": {
-              "kind": "equation",
-              "parts": [
-                8,
-                "=",
-                10,
-                "−",
-                2
-              ]
-            }
+          "answer": {
+            "hops": [
+              2,
+              1
+            ],
+            "pick": "b"
           },
-          "answer": "true",
-          "diagnose": [
-            {
-              "response": "false",
-              "key": "equal_means_answer"
-            }
-          ],
           "react": {
-            "correct": "Yes, it's true! 10 − 2 is worth 8, and 8 is worth 8. The answer can go first.",
-            "equal_means_answer": "That's what I thought! But = means the same on both sides. 10 − 2 is 8, so it's true.",
-            "other": "Work out each side: 8 is 8, and 10 − 2 is 8. Same, so it's true."
+            "correct": "3 + 4 lands on 7. So 3 + 4 = 8 is false! Case one is closed.",
+            "other": "Press Hop for each side. Then choose the sign that is true.",
+            "fair": "Hop both of them first. Then look where they land."
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Which is true?"
-        },
-        "seconds": 5,
-        "say": "Your turn. Only one of these is true. Which one?",
+        "say": "This one says 8 = 10 − 2. The answer has to go at the end, so it must be false! Check it.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "none"
+            "type": "side-by-side",
+            "look": {
+              "kind": "hops",
+              "sums": [
+                "8",
+                "10 − 2"
+              ]
             },
-            "options": [
+            "start": {},
+            "goals": [
               {
-                "label": "6 + 3 = 10",
-                "value": "a"
+                "fair": true,
+                "key": "fair"
               },
               {
-                "label": "9 = 4 + 5",
-                "value": "b"
-              },
-              {
-                "label": "8 = 12 − 5",
-                "value": "c"
+                "pick": true
               }
             ]
           },
-          "answer": "b",
+          "answer": {
+            "hops": [
+              1,
+              2
+            ],
+            "pick": "same"
+          },
           "react": {
-            "correct": "Yes! 4 + 5 is 9, so 9 = 4 + 5 is true. 6 + 3 is 9, not 10. 12 − 5 is 7, not 8.",
-            "other": "Check each side. 6 + 3 is 9, not 10. 12 − 5 is 7, not 8. 4 + 5 is 9, so 9 = 4 + 5 is true."
+            "correct": "Both land on 8! It's true. = means the same on both sides.",
+            "other": "Hop to 10, then 2 back. Where do you land?",
+            "fair": "Hop both of them first. Then look where they land."
+          }
+        }
+      },
+      {
+        "say": "The last note: 9 = 4 + 6. True, or a fib?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "side-by-side",
+            "look": {
+              "kind": "hops",
+              "sums": [
+                "9",
+                "4 + 6"
+              ]
+            },
+            "start": {},
+            "goals": [
+              {
+                "fair": true,
+                "key": "fair"
+              },
+              {
+                "pick": true
+              }
+            ]
+          },
+          "answer": {
+            "hops": [
+              1,
+              2
+            ],
+            "pick": "b"
+          },
+          "react": {
+            "correct": "4 + 6 lands on 10, not 9. We caught the fibber!",
+            "other": "Which side goes further along the line?",
+            "fair": "Hop both of them first. Then look where they land."
           }
         }
       }
@@ -375,7 +380,10 @@
         "answer": "'t'",
         "answerText": "{form == 'end' ? ex + ' = ' + v : v + ' = ' + ex}",
         "explain": "{ex} is {v}, so {form == 'end' ? ex + ' = ' + v : v + ' = ' + ex} is true. The others say {v + e1} and {v + e2}, not {v}.",
-        "band3Trap": { "reason": "the true sentence is often written answer-first, and the two wrong totals are one and two away", "when": "form == 'start'" }
+        "band3Trap": {
+          "reason": "the true sentence is often written answer-first, and the two wrong totals are one and two away",
+          "when": "form == 'start'"
+        }
       }
     },
     {
@@ -451,6 +459,206 @@
             }
           }
         }
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Which sign is true?",
+            "widget": {
+              "type": "side-by-side",
+              "look": {
+                "kind": "hops",
+                "sums": [
+                  "6 + 3",
+                  "9"
+                ]
+              },
+              "start": {},
+              "goals": [
+                {
+                  "fair": true
+                },
+                {
+                  "pick": true
+                }
+              ]
+            },
+            "answer": {
+              "hops": [
+                2,
+                1
+              ],
+              "pick": "same"
+            },
+            "answerText": "6 + 3 = 9",
+            "explain": "Both sides land on 9."
+          },
+          {
+            "band": 1,
+            "prompt": "Which sign is true?",
+            "widget": {
+              "type": "side-by-side",
+              "look": {
+                "kind": "hops",
+                "sums": [
+                  "12 − 5",
+                  "8"
+                ]
+              },
+              "start": {},
+              "goals": [
+                {
+                  "fair": true
+                },
+                {
+                  "pick": true
+                }
+              ]
+            },
+            "answer": {
+              "hops": [
+                2,
+                1
+              ],
+              "pick": "b"
+            },
+            "answerText": "12 − 5 < 8",
+            "explain": "12 take away 5 is 7. That's less than 8."
+          },
+          {
+            "band": 2,
+            "prompt": "Which sign is true?",
+            "widget": {
+              "type": "side-by-side",
+              "look": {
+                "kind": "hops",
+                "sums": [
+                  "9",
+                  "4 + 5"
+                ]
+              },
+              "start": {},
+              "goals": [
+                {
+                  "fair": true
+                },
+                {
+                  "pick": true
+                }
+              ]
+            },
+            "answer": {
+              "hops": [
+                1,
+                2
+              ],
+              "pick": "same"
+            },
+            "answerText": "9 = 4 + 5",
+            "explain": "4 add 5 is 9. Both sides are the same."
+          },
+          {
+            "band": 2,
+            "prompt": "Which sign is true?",
+            "widget": {
+              "type": "side-by-side",
+              "look": {
+                "kind": "hops",
+                "sums": [
+                  "5 + 6",
+                  "6 + 5"
+                ]
+              },
+              "start": {},
+              "goals": [
+                {
+                  "fair": true
+                },
+                {
+                  "pick": true
+                }
+              ]
+            },
+            "answer": {
+              "hops": [
+                2,
+                2
+              ],
+              "pick": "same"
+            },
+            "answerText": "5 + 6 = 6 + 5",
+            "explain": "You can add in any order."
+          },
+          {
+            "band": 3,
+            "prompt": "Which sign is true?",
+            "widget": {
+              "type": "side-by-side",
+              "look": {
+                "kind": "hops",
+                "sums": [
+                  "7 + 5",
+                  "15 − 4"
+                ]
+              },
+              "start": {},
+              "goals": [
+                {
+                  "fair": true
+                },
+                {
+                  "pick": true
+                }
+              ]
+            },
+            "answer": {
+              "hops": [
+                2,
+                2
+              ],
+              "pick": "a"
+            },
+            "answerText": "7 + 5 > 15 − 4",
+            "explain": "12 is more than 11."
+          },
+          {
+            "band": 3,
+            "prompt": "Which sign is true?",
+            "widget": {
+              "type": "side-by-side",
+              "look": {
+                "kind": "hops",
+                "sums": [
+                  "20 − 6",
+                  "8 + 6"
+                ]
+              },
+              "start": {},
+              "goals": [
+                {
+                  "fair": true
+                },
+                {
+                  "pick": true
+                }
+              ]
+            },
+            "answer": {
+              "hops": [
+                2,
+                2
+              ],
+              "pick": "same"
+            },
+            "answerText": "20 − 6 = 8 + 6",
+            "explain": "Both sides land on 14."
+          }
+        ]
       }
     }
   ],
