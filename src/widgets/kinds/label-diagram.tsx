@@ -6,7 +6,7 @@ import { VisualView } from "../../visuals/views";
 import { defineWidget } from "../types";
 
 export const widget = defineWidget("label-diagram", ({ spec, onAnswer }) => {
-  const [placed, setPlaced] = useState<Record<string, string>>({}); // target → label
+  const [placed, setPlaced] = useState<Record<string, string>>(() => Object.fromEntries(spec.start ?? [])); // target → label
   const [held, setHeld] = useState<{ label?: string; target?: string }>({});
   const labelOf = (v: string) => spec.labels.find((l) => l.value === v)?.label ?? v;
   const put = (target: string, label: string) => {

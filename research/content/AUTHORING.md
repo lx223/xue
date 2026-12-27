@@ -159,8 +159,8 @@ A beat can be a step that Pip and the child do together: the widget is on screen
     "react": { "correct": "See how thick it is? That's bold.", "other": "Tap the word Today. Then press B." } } }
 ```
 
-- A miss gets its `react` line and another go, on the same work. After two misses Pip offers **Show me**. So `other` says how to do it, and never only that it's wrong.
-- `"carry": true` starts the widget from what the child made in the beat before, so a lesson builds one thing. Both beats must be `together`, with the same widget, and it must be one that takes a `start` (`text-editor`, `circuit-build`, `code-build`, `base-10-build`, `clock-set`). Write `start` anyway: it is what the check and the storyboard use.
+- A miss gets its `react` line and another go, on the same work. After two misses Pip offers **Show me**. So `other` says how to do it, and never only that it's wrong. A widget that takes a `start` is then filled in for the child. For any other, Pip reads out `correct`, so that line must give the answer ("36! Each step is 2 degrees.").
+- `"carry": true` starts the widget from what the child made in the beat before, so a lesson builds one thing. Both beats must be `together`, with the same widget, and it must be one that takes a `start` (`text-editor`, `circuit-build`, `code-build`, `base-10-build`, `clock-set`, `chart-build`, `table-fill`, `label-diagram`). Write `start` anyway: it is what the check and the storyboard use.
 - Any widget works. With `text-editor` and `circuit-build`, Pip reacts as soon as the step is right. With the others, the child presses Check. A widget can do the same by calling `onWork` with the child's work each time it changes.
 
 Shape of a lesson: a real thing to make or fix, one new idea in each step, Pip's planted mistake as a step to put right, and a last step that is the child's own. Name the idea after they have done it ("It leans over! Leaning letters are called italic."), not before.
@@ -302,7 +302,7 @@ The answer shape is what the widget submits. The default check comes from the wi
 | `shade-fraction` | `shape?`, `parts`, `rows?`, `preset?`, `exact?` | `frac(n, d)` (by value unless `exact`) |
 | `chart-read` | `chart` (a chart Visual) + respond* | number or option |
 | `measure-read` | `instrument` (ruler/scale/jug/thermometer Visual) + respond* | number or option |
-| `table-fill` | `rows` with `null` blanks, `header?`, `input?` | list, one per blank, row by row |
+| `table-fill` | `rows` with `null` blanks, `header?`, `input?`, `start?` (what the blanks begin with) | list, one per blank, row by row |
 | `shape-pick` | `shapes[{value,label?,visual}]`, `multiple?` | value, or list if `multiple` |
 | `array-build` | `maxRows?, maxCols?, orientation?` | `dims(rows, cols)` |
 | `bar-model` | `bars[]` with `null` blanks | list, one per blank |

@@ -18,86 +18,12 @@
   "title": "Read a thermometer",
   "beats": [
    {
-    "scene": "Show",
-    "props": {
-     "visual": {
-      "kind": "thermometer",
-      "min": 0,
-      "max": 50,
-      "major": 10,
-      "minor": 2,
-      "value": 20,
-      "unit": "°C"
-     }
-    },
-    "seconds": 7,
-    "say": "A thermometer tells us how hot or cold something is. We measure in degrees Celsius."
-   },
-   {
-    "scene": "Show",
-    "props": {
-     "visual": {
-      "kind": "thermometer",
-      "min": 0,
-      "max": 50,
-      "major": 10,
-      "minor": 2,
-      "value": 24,
-      "unit": "°C"
-     }
-    },
-    "seconds": 9,
-    "say": "Look at the numbers: 20, then 30. There are five small steps between them. So each step is 2 degrees."
-   },
-   {
-    "scene": "Show",
-    "props": {
-     "visual": {
-      "kind": "thermometer",
-      "min": 0,
-      "max": 50,
-      "major": 10,
-      "minor": 2,
-      "value": 24,
-      "unit": "°C"
-     }
-    },
-    "seconds": 7,
-    "say": "The red line is two small steps above 20. 22, 24. It reads 24 degrees Celsius."
-   },
-   {
-    "scene": "Show",
-    "props": {
-     "visual": {
-      "kind": "thermometer",
-      "min": 0,
-      "max": 50,
-      "major": 10,
-      "minor": 2,
-      "value": 36,
-      "unit": "°C"
-     }
-    },
-    "seconds": 6,
-    "say": "Three small marks above 30. So that's 33! What does it really read?",
+    "say": "Three small marks above 30. So that's 33 degrees! What does it really say?",
     "yourTurn": {
+     "together": true,
      "widget": {
-      "type": "single-choice",
-      "options": [
-       {
-        "label": "36 °C",
-        "value": "36 °C"
-       },
-       {
-        "label": "33 °C",
-        "value": "33 °C"
-       },
-       {
-        "label": "30 °C",
-        "value": "30 °C"
-       }
-      ],
-      "show": {
+      "type": "measure-read",
+      "instrument": {
        "kind": "thermometer",
        "min": 0,
        "max": 50,
@@ -105,38 +31,20 @@
        "minor": 2,
        "value": 36,
        "unit": "°C"
-      }
+      },
+      "unit": "°C"
      },
-     "answer": "36 °C",
-     "diagnose": [
-      {
-       "response": "33 °C",
-       "key": "thermometer_scale_misread"
-      }
-     ],
+     "answer": 36,
      "react": {
-      "correct": "Yes! Each small step is 2, not 1.",
-      "other": "Count up in twos from 30. 32, 34, 36.",
-      "thermometer_scale_misread": "That's what I said! But each small mark is worth 2."
+      "correct": "36! There are five steps from 30 to 40, so each step is 2 degrees.",
+      "other": "How many steps are there from 30 to 40? So what is each step worth?"
      }
     }
    },
    {
-    "scene": "Show",
-    "props": {
-     "visual": {
-      "kind": "thermometer",
-      "min": 0,
-      "max": 50,
-      "major": 10,
-      "minor": 2,
-      "value": 18,
-      "unit": "°C"
-     }
-    },
-    "seconds": 4,
-    "say": "Your turn. What temperature does it show?",
+    "say": "This one is in my bedroom. One little step below 20. I say 19! Read it for me.",
     "yourTurn": {
+     "together": true,
      "widget": {
       "type": "measure-read",
       "instrument": {
@@ -152,8 +60,87 @@
      },
      "answer": 18,
      "react": {
-      "correct": "Yes! 18 degrees Celsius.",
-      "other": "Start at 10. Count up in twos to the top of the line."
+      "correct": "18! Always work out what one small step is worth first.",
+      "other": "One small step is 2 degrees. Now go down from 20."
+     }
+    }
+   },
+   {
+    "say": "How warm is each thing? Put them in order, and get to know some numbers.",
+    "yourTurn": {
+     "together": true,
+     "widget": {
+      "type": "word-homes",
+      "look": "ladder",
+      "ends": [
+       "coldest",
+       "hottest"
+      ],
+      "words": [
+       {
+        "text": "a cosy room, 20 °C",
+        "at": [
+         2
+        ],
+        "says": "Just right!",
+        "pictures": [
+         "house"
+        ]
+       },
+       {
+        "text": "your body, 37 °C",
+        "at": [
+         3
+        ],
+        "says": "Lovely and warm!",
+        "pictures": [
+         "child"
+        ]
+       },
+       {
+        "text": "an ice cube, 0 °C",
+        "at": [
+         0
+        ],
+        "says": "Water freezes here. Brr!",
+        "pictures": [
+         "ice"
+        ]
+       },
+       {
+        "text": "a fridge, 4 °C",
+        "at": [
+         1
+        ],
+        "says": "Cold, but the milk doesn't freeze.",
+        "pictures": [
+         "glass-of-milk"
+        ]
+       }
+      ],
+      "start": {
+       "in": [
+        -1,
+        -1,
+        -1,
+        -1
+       ]
+      },
+      "goals": [
+       {}
+      ]
+     },
+     "answer": {
+      "in": [
+       2,
+       3,
+       0,
+       1
+      ]
+     },
+     "react": {
+      "correct": "Now a number means something to you! 20 is cosy, and 0 is icy.",
+      "other": "The smaller number is colder."
      }
     }
    }
@@ -612,6 +599,188 @@
        "hottest"
       ],
       "explain": "Ice cream is below 0 °C. Boiling water is about 100 °C."
+     }
+    ]
+   }
+  },
+  {
+   "generator": "question-bank",
+   "params": {
+    "rep": "picture",
+    "questions": [
+     {
+      "band": 1,
+      "prompt": "What temperature does it show?",
+      "widget": {
+       "type": "measure-read",
+       "instrument": {
+        "kind": "thermometer",
+        "min": 0,
+        "max": 50,
+        "major": 10,
+        "minor": 5,
+        "value": 25,
+        "unit": "°C"
+       },
+       "unit": "°C"
+      },
+      "answer": 25,
+      "answerText": "25 °C",
+      "explain": "Halfway between 20 and 30."
+     },
+     {
+      "band": 1,
+      "prompt": "What temperature does it show?",
+      "widget": {
+       "type": "measure-read",
+       "instrument": {
+        "kind": "thermometer",
+        "min": 0,
+        "max": 50,
+        "major": 10,
+        "minor": 5,
+        "value": 40,
+        "unit": "°C"
+       },
+       "unit": "°C"
+      },
+      "answer": 40,
+      "answerText": "40 °C",
+      "explain": "The line stops at 40."
+     },
+     {
+      "band": 2,
+      "prompt": "What temperature does it show?",
+      "widget": {
+       "type": "measure-read",
+       "instrument": {
+        "kind": "thermometer",
+        "min": 0,
+        "max": 50,
+        "major": 10,
+        "minor": 2,
+        "value": 14,
+        "unit": "°C"
+       },
+       "unit": "°C"
+      },
+      "answer": 14,
+      "answerText": "14 °C",
+      "explain": "Each small step is 2 degrees. Two steps above 10."
+     },
+     {
+      "band": 2,
+      "prompt": "Which day was it?",
+      "widget": {
+       "type": "word-homes",
+       "look": "links",
+       "homes": [
+        {
+         "name": "The snowman didn't melt.",
+         "picture": "snowman-without-snow"
+        },
+        {
+         "name": "We went to the beach.",
+         "picture": "beach-with-umbrella"
+        },
+        {
+         "name": "We wore our jumpers."
+        }
+       ],
+       "tie": "was",
+       "words": [
+        {
+         "text": "28 °C",
+         "at": [
+          1
+         ]
+        },
+        {
+         "text": "0 °C",
+         "at": [
+          0
+         ]
+        },
+        {
+         "text": "12 °C",
+         "at": [
+          2
+         ]
+        }
+       ],
+       "start": {
+        "in": [
+         -1,
+         -1,
+         -1
+        ]
+       },
+       "goals": [
+        {}
+       ],
+       "quiet": true
+      },
+      "answer": {
+       "in": [
+        1,
+        0,
+        2
+       ]
+      },
+      "answerText": "The snowman didn't melt., 0 °C; We went to the beach., 28 °C; We wore our jumpers., 12 °C",
+      "explain": "0 is freezing, and 28 is hot."
+     },
+     {
+      "band": 3,
+      "prompt": "What temperature does it show?",
+      "widget": {
+       "type": "measure-read",
+       "instrument": {
+        "kind": "thermometer",
+        "min": 0,
+        "max": 50,
+        "major": 10,
+        "minor": 2,
+        "value": 28,
+        "unit": "°C"
+       },
+       "unit": "°C"
+      },
+      "answer": 28,
+      "answerText": "28 °C",
+      "explain": "One small step below 30, and each step is 2."
+     },
+     {
+      "band": 3,
+      "prompt": "Fill in the table. Each hour, it got 3 degrees warmer.",
+      "widget": {
+       "type": "table-fill",
+       "header": [
+        "Time",
+        "Temperature (°C)"
+       ],
+       "rows": [
+        [
+         "9 am",
+         "11"
+        ],
+        [
+         "10 am",
+         null
+        ],
+        [
+         "11 am",
+         null
+        ]
+       ],
+       "input": "number"
+      },
+      "answer": [
+       14,
+       17
+      ],
+      "answerText": "14, 17",
+      "explain": "11, 14, 17."
      }
     ]
    }

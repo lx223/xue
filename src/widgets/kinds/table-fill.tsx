@@ -8,7 +8,7 @@ import { defineWidget } from "../types";
 
 export const widget = defineWidget("table-fill", ({ spec, onAnswer }) => {
   const n = tableBlanks(spec.rows);
-  const [vals, setVals] = useState<string[]>(() => Array.from({ length: n }, () => ""));
+  const [vals, setVals] = useState<string[]>(() => Array.from({ length: n }, (_, i) => String(spec.start?.[i] ?? "")));
   const numeric = spec.input !== "text";
   const ready = vals.every((v) => v.trim() !== "");
   const submit = () => onAnswer(vals.map((v) => (numeric && v.trim() !== "" && !isNaN(Number(v.replace(/,/g, ""))) ? Number(v.replace(/,/g, "")) : v.trim())));

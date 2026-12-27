@@ -107,7 +107,7 @@ describe("the text-editor widget", () => {
     expect(reactionKey(yt, ["Cake sale"]).key).toBe("other");
   });
   it("only widgets with a start can carry work from step to step", () => {
-    expect(["text-editor", "code-build", "base-10-build"].map(takesStart)).toEqual([true, true, true]);
+    expect(["text-editor", "code-build", "base-10-build", "table-fill", "label-diagram"].map(takesStart)).toEqual([true, true, true, true, true]);
     expect(takesStart("single-choice")).toBe(false);
   });
 });

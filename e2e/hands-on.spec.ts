@@ -1279,3 +1279,33 @@ test("the little theatre plays the sentence as its words are swapped", async ({ 
   await expect(stage).toHaveAttribute("data-where", "under");
   await expect(bubble(page)).toContainText("It's a preposition.");
 });
+
+test("a table is filled in, and Pip shows how after two misses", async ({ page }) => {
+  await openScienceStory(page, /^Being a scientist/, "Make a results table", "Y3");
+  const cells = page.locator(".w-cell-input");
+  for (const wrong of ["25", "6"]) {
+    await cells.nth(0).fill(wrong);
+    await cells.nth(1).fill("60");
+    await button(page, "Check ✓").click();
+    await expect(bubble(page)).toContainText("Find the row for tiles.");
+  }
+  await button(page, "Show me").click();
+  await expect(cells.nth(0)).toHaveValue("60");
+  await expect(cells.nth(1)).toHaveValue("25");
+  await expect(button(page, "Check ✓")).toBeHidden();
+  await button(page, "Next ▶").click();
+  await expect(bubble(page)).toContainText("85 what?");
+});
+
+test("a thermometer's small steps are worth two", async ({ page }) => {
+  await openScienceStory(page, /^Being a scientist/, "Read a thermometer", "Y3");
+  for (let i = 0; i < 2; i++) {
+    await page.keyboard.type("33");
+    await button(page, "Check ✓").click();
+    await expect(bubble(page)).toContainText("How many steps are there from 30 to 40?");
+    for (let n = 0; n < 2; n++) await page.keyboard.press("Backspace");
+  }
+  await button(page, "Show me").click();
+  await expect(bubble(page)).toContainText("Like this! 36!"); // the number pad can't be filled in for the child, so Pip says it
+  await expect(button(page, "Next ▶")).toBeVisible();
+});
