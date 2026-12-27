@@ -25,6 +25,7 @@ export function GridInput({
   points,
   onChange,
   snap = 1,
+  snapY = snap,
   max = 20,
   draw = "points",
   labels,
@@ -34,6 +35,8 @@ export function GridInput({
   points: Pt[];
   onChange: (pts: Pt[]) => void;
   snap?: number;
+  /** The snap up and down, when the two axes have different scales. */
+  snapY?: number;
   max?: number;
   draw?: Draw;
   labels?: string[];
@@ -43,7 +46,7 @@ export function GridInput({
   const where = (p: Pt) => (coords ? `(${p.x}, ${p.y})` : `${p.x - grid.x[0] + 1} across, ${p.y - grid.y[0] + 1} up`);
   const [cursor, setCursor] = useState<Pt | undefined>(undefined);
   const [aim, setAim] = useState<Pt | undefined>(undefined);
-  const snapPt = (p: Pt): Pt => ({ x: clampTo(snapTo(p.x, snap), grid.x), y: clampTo(snapTo(p.y, snap), grid.y) });
+  const snapPt = (p: Pt): Pt => ({ x: clampTo(snapTo(p.x, snap), grid.x), y: clampTo(snapTo(p.y, snapY), grid.y) });
   const tap = (p: Pt) => onChange(togglePoint(points, snapPt(p), max));
   const start = (): Pt => ({ x: clampTo(0, grid.x), y: clampTo(0, grid.y) });
   const shown = draw === "graph" ? [...points].sort((a, b) => a.x - b.x) : points;
@@ -55,7 +58,7 @@ export function GridInput({
       aria-label={`grid: ${points.length} point${points.length === 1 ? "" : "s"} placed${points.length ? `: ${points.map(where).join(", ")}` : ""}. Arrow keys move, Enter places.`}
       onKeyDown={(e) => {
         const c = cursor ?? start();
-        const mv = (dx: number, dy: number) => setCursor(snapPt({ x: c.x + dx * snap, y: c.y + dy * snap }));
+        const mv = (dx: number, dy: number) => setCursor(snapPt({ x: c.x + dx * snap, y: c.y + dy * snapY }));
         if (e.key === "ArrowLeft") mv(-1, 0);
         else if (e.key === "ArrowRight") mv(1, 0);
         else if (e.key === "ArrowUp") mv(0, 1);

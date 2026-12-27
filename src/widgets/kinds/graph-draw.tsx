@@ -14,7 +14,7 @@ export const widget = defineWidget("graph-draw", ({ spec, onAnswer }) => {
   return (
     <div className="widget-choice">
       {spec.show && <VisualView visual={spec.show} />}
-      <GridInput grid={spec.grid} points={pts} onChange={setPts} snap={spec.snap ?? 1} max={mode === "points" ? (spec.count ?? 20) : 8} draw={mode === "line" ? "line" : spec.join ? "graph" : "points"} labels={[]} />
+      <GridInput grid={spec.grid} points={pts} onChange={setPts} snap={spec.snap ?? 1} snapY={spec.snapY} max={mode === "points" ? (spec.count ?? 20) : 8} draw={mode === "line" ? "line" : spec.join ? "graph" : "points"} labels={[]} />
       <p className="widget-help" aria-live="polite">
         {mode === "line" ? "Plot at least two points on the line." : `Plot ${spec.count ? spec.count : "the"} points.`} {pts.length ? `(${pts.length} placed)` : ""}
       </p>
