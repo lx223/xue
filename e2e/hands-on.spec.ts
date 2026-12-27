@@ -823,17 +823,22 @@ test("cropping a photo changes what people think", async ({ page }) => {
   await expect(bubble(page)).toContainText("The ants are still there.");
 });
 
-test("salt goes through the filter, and stays behind when the water has gone", async ({ page }) => {
+/** Open a Year 5 science lesson that is inside one of its topic's stories, and go to its first step. */
+async function openScienceStory(page: Page, topic: RegExp, title: string) {
   await openAs(page, { ...SAM, year: "Y5" }, []);
   await page.getByRole("button", { name: "Choose what to learn" }).click();
   await page.getByRole("button", { name: /^Science/ }).click();
-  await page.getByRole("button", { name: /^Materials/ }).click({ timeout: 30_000 });
-  const lesson = button(page, "Get the salt back");
+  await page.getByRole("button", { name: topic }).click({ timeout: 30_000 });
+  const lesson = button(page, title);
   await page.locator("button[aria-expanded]").first().waitFor();
   for (const story of await page.locator("button[aria-expanded]").all()) if (!(await lesson.isVisible()) && (await story.getAttribute("aria-expanded")) === "false") await story.click();
   await lesson.click();
   await expect(page.locator(".session")).toBeVisible();
   await play(page, { knows: () => false }, (s) => s.kind === "episode");
+}
+
+test("salt goes through the filter, and stays behind when the water has gone", async ({ page }) => {
+  await openScienceStory(page, /^Materials/, "Get the salt back");
   await button(page, "Filter it").click();
   await expect(page.getByText("The filter catches nothing! The water and salt go through.")).toBeVisible();
   await button(page, "⏳ Wait a day").click();
@@ -844,4 +849,26 @@ test("salt goes through the filter, and stays behind when the water has gone", a
   for (let i = 0; i < 2; i++) await button(page, "🔥 Hotter").click();
   await expect(page.getByRole("img", { name: "100 degrees Celsius" })).toBeVisible();
   await expect(bubble(page)).toContainText("white crystals");
+});
+
+test("a feather falls as fast as a bowling ball when there is no air", async ({ page }) => {
+  await openScienceStory(page, /^Forces and magnets/, "What goes up...");
+  const results = page.getByRole("list", { name: "Time to land" });
+  await button(page, "▶ Go").click();
+  await expect(page.getByText("They land at about the same time!")).toBeVisible();
+  await expect(bubble(page)).toContainText("They landed together!");
+  await button(page, "Next ▶").click();
+  await button(page, "a feather").click();
+  await button(page, "▶ Go").click();
+  await expect(page.getByText("A flat sheet of paper lands first.")).toBeVisible();
+  await button(page, "a ball of paper").click();
+  await button(page, "▶ Go").click();
+  await expect(bubble(page)).toContainText("Same paper, same weight!");
+  await button(page, "Next ▶").click();
+  await button(page, "▶ Go").click();
+  await expect(results.getByRole("listitem").filter({ hasText: "a feather" })).toContainText("4 s");
+  await button(page, "with no air").click();
+  await button(page, "▶ Go").click();
+  await expect(results.getByRole("listitem").filter({ hasText: "a feather, no air" })).toContainText("1 s");
+  await expect(bubble(page)).toContainText("With no air, they land together!");
 });
