@@ -18,111 +18,277 @@
     "title": "Read it again, smoothly",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "The. Fat. Cat. Sat."
-          }
-        },
-        "say": "The. Fat. Cat. Sat. Bumpy, like a robot!"
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "[The fat cat] <sat on the mat.>"
-          }
-        },
-        "say": "The next time it's smooth. The fat cat... sat on the mat."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "open-book",
-            "alt": "open book"
-          }
-        },
-        "say": "I read a book once and it was bumpy. I said, \"I'll never read that one again!\" What would help me?",
+        "say": "The. Fat. Cat. Sat. I sound like a robot! Read it to them so it sounds like talking.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "open-book",
-              "alt": "open book"
+            "type": "on-stage",
+            "place": "school",
+            "listeners": [
+              "boy",
+              "girl",
+              "dog"
+            ],
+            "moods": [
+              "sleepy",
+              "happy",
+              "cross"
+            ],
+            "moments": [
+              {
+                "who": "child",
+                "name": "You",
+                "line": "The fat cat sat on the mat.",
+                "want": {
+                  "pace": [
+                    "steadily"
+                  ]
+                },
+                "yes": "Aah! They can see that cat.",
+                "no": {
+                  "slowly": "The. Fat. Beep. Beep. It's a robot!",
+                  "quickly": "Thefatcatsat... what was that?"
+                },
+                "prop": "cat"
+              },
+              {
+                "who": "child",
+                "name": "You",
+                "line": "\"Get off my mat!\" said the dog.",
+                "want": {
+                  "pace": [
+                    "steadily"
+                  ],
+                  "mood": [
+                    "cross"
+                  ]
+                },
+                "yes": "They look for the cross dog!",
+                "no": {
+                  "slowly": "Get. Off. My. Beep!",
+                  "quickly": "Slow down! Who said it?",
+                  "happy": "Is the dog happy? He wants his mat!",
+                  "sleepy": "He's awake, and he wants his mat!"
+                },
+                "prop": "dog"
+              }
+            ],
+            "start": {
+              "said": [
+                {
+                  "pace": "slowly"
+                },
+                {}
+              ]
             },
-            "options": [
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "said": [
               {
-                "label": "Read it again.",
-                "value": "Read it again."
+                "pace": "steadily"
               },
               {
-                "label": "Never read it again.",
-                "value": "Never read it again."
-              },
-              {
-                "label": "Read the last word only.",
-                "value": "Read the last word only."
+                "pace": "steadily",
+                "mood": "cross"
               }
             ]
           },
-          "answer": "Read it again.",
-          "diagnose": [
-            {
-              "response": "Never read it again.",
-              "key": "flat_reading"
-            }
-          ],
           "react": {
-            "correct": "Yes! Each time gets smoother.",
-            "other": "Reading again makes it smooth.",
-            "flat_reading": "I gave up too soon! It gets smoother each time."
+            "correct": "Not a robot any more! It sounds just like talking.",
+            "other": "Not too slow, and not too fast."
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "Which way sounds like talking?",
+        "say": "Some words like to stay together. Which ones sound like talking?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
               {
-                "label": "The big dog / ran to me.",
-                "value": "The big dog / ran to me."
+                "name": "like talking"
               },
               {
-                "label": "The / big / dog / ran / to / me.",
-                "value": "The / big / dog / ran / to / me."
-              },
-              {
-                "label": "The big / dog ran to / me.",
-                "value": "The big / dog ran to / me."
+                "name": "like a robot",
+                "picture": "robot"
               }
+            ],
+            "words": [
+              {
+                "text": "We / went / to / bed.",
+                "at": [
+                  1
+                ],
+                "says": "Beep. Beep. Beep.",
+                "no": "Read it, and stop at each line."
+              },
+              {
+                "text": "The big dog / ran to me.",
+                "at": [
+                  0
+                ],
+                "says": "Smooth!",
+                "no": "Read it, and stop at each line."
+              },
+              {
+                "text": "The / big / dog / ran.",
+                "at": [
+                  1
+                ],
+                "says": "Beep. Beep. Beep.",
+                "no": "Read it, and stop at each line."
+              },
+              {
+                "text": "We went / to the shop.",
+                "at": [
+                  0
+                ],
+                "says": "Smooth!",
+                "no": "Read it, and stop at each line."
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
             ]
           },
-          "answer": "The big dog / ran to me.",
-          "diagnose": [
-            {
-              "response": "The / big / dog / ran / to / me.",
-              "key": "flat_reading"
-            },
-            {
-              "response": "The big / dog ran to / me.",
-              "key": "flat_reading"
-            }
-          ],
+          "answer": {
+            "in": [
+              1,
+              0,
+              1,
+              0
+            ]
+          },
           "react": {
-            "correct": "Yes! Words that go together stay together.",
-            "other": "Keep \"the big dog\" together.",
-            "flat_reading": "Read it the way you'd say it: {answer}."
+            "correct": "Read a few words in one go. Then stop for a tiny rest.",
+            "other": "Read each one out loud."
+          }
+        }
+      },
+      {
+        "say": "Ella read a book, and it was bumpy. Now she's fed up. What do you say?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "conversation",
+            "people": [
+              {
+                "picture": "girl",
+                "name": "Ella"
+              }
+            ],
+            "you": "boy",
+            "turns": [
+              {
+                "heard": [
+                  {
+                    "who": 0,
+                    "text": "It was so bumpy! I'll never read it again."
+                  }
+                ],
+                "replies": [
+                  {
+                    "text": "Yes, throw it away!",
+                    "picture": "wastebasket",
+                    "back": "But I like the cat in it."
+                  },
+                  {
+                    "text": "Read it again. I'll listen!",
+                    "picture": "ear",
+                    "back": "All right. The fat cat... Oh! That bit was easy."
+                  }
+                ],
+                "fits": [
+                  "Read it again. I'll listen!"
+                ]
+              },
+              {
+                "heard": [
+                  {
+                    "who": 0,
+                    "text": "I got stuck on this word: mat."
+                  }
+                ],
+                "replies": [
+                  {
+                    "text": "Skip it.",
+                    "picture": "person-running",
+                    "back": "The fat cat sat on the... what?"
+                  },
+                  {
+                    "text": "Let's sound it out: m, a, t.",
+                    "picture": "open-book",
+                    "back": "Mat! Now I can do the whole line."
+                  }
+                ],
+                "fits": [
+                  "Let's sound it out: m, a, t."
+                ]
+              },
+              {
+                "heard": [
+                  {
+                    "who": 0,
+                    "text": "That was my third go!"
+                  }
+                ],
+                "replies": [
+                  {
+                    "text": "And it was the smoothest!",
+                    "picture": "water-wave",
+                    "back": "It was! Can I read it to Gran?"
+                  },
+                  {
+                    "text": "It was too long.",
+                    "picture": "zzz",
+                    "back": "Oh. I thought it was good."
+                  }
+                ],
+                "fits": [
+                  "And it was the smoothest!"
+                ]
+              }
+            ],
+            "start": {
+              "said": [
+                [],
+                [],
+                []
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "said": [
+              [
+                "Read it again. I'll listen!"
+              ],
+              [
+                "Let's sound it out: m, a, t."
+              ],
+              [
+                "And it was the smoothest!"
+              ]
+            ]
+          },
+          "react": {
+            "correct": "Each time she read it, it got smoother!",
+            "other": "What would help her next time?"
           }
         }
       }
@@ -375,6 +541,307 @@
             ],
             "answer": "You read more smoothly and notice more.",
             "explain": "You know the words, so you can think about the story."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Which ones sound like talking?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "like talking"
+                },
+                {
+                  "name": "like a robot",
+                  "picture": "robot"
+                }
+              ],
+              "words": [
+                {
+                  "text": "The red hen / sat on an egg.",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "The / red / hen / sat.",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1
+              ]
+            },
+            "answerText": "like talking: The red hen / sat on an egg.; like a robot: The / red / hen / sat.",
+            "explain": "Say a few words in one go."
+          },
+          {
+            "band": 1,
+            "prompt": "Put Ella's reading in order.",
+            "widget": {
+              "type": "cut-stick",
+              "look": "page",
+              "strips": [
+                {
+                  "text": "The third go is smooth!",
+                  "after": [
+                    1
+                  ]
+                },
+                {
+                  "text": "The next go is better.",
+                  "after": [
+                    2
+                  ]
+                },
+                {
+                  "text": "The first go is bumpy."
+                }
+              ],
+              "start": {
+                "on": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "on": [
+                [
+                  2,
+                  1,
+                  0
+                ]
+              ]
+            },
+            "answerText": "The first go is bumpy. The next go is better. The third go is smooth!",
+            "explain": "It gets better every time."
+          },
+          {
+            "band": 2,
+            "prompt": "Read it so it sounds like talking.",
+            "widget": {
+              "type": "on-stage",
+              "moments": [
+                {
+                  "who": "child",
+                  "name": "You",
+                  "line": "The pig ran up the hill.",
+                  "want": {
+                    "pace": [
+                      "steadily"
+                    ]
+                  }
+                }
+              ],
+              "quiet": true,
+              "start": {
+                "said": [
+                  {}
+                ]
+              },
+              "goals": [
+                {}
+              ]
+            },
+            "answer": {
+              "said": [
+                {
+                  "pace": "steadily"
+                }
+              ]
+            },
+            "answerText": "steadily",
+            "explain": "Not too fast, and not too slow."
+          },
+          {
+            "band": 2,
+            "prompt": "Finish it, so that it makes sense.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The red hen sat on ",
+                [
+                  "an",
+                  "her"
+                ],
+                " ",
+                [
+                  "end",
+                  "egg"
+                ],
+                "."
+              ],
+              "start": {
+                "picked": [
+                  "an",
+                  "end"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "her"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "egg"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "her",
+                "egg"
+              ]
+            },
+            "answerText": "The red hen sat on her egg.",
+            "explain": "Hens sit on eggs."
+          },
+          {
+            "band": 3,
+            "prompt": "What do you say?",
+            "widget": {
+              "type": "conversation",
+              "people": [
+                {
+                  "picture": "girl",
+                  "name": "Ella"
+                }
+              ],
+              "you": "boy",
+              "turns": [
+                {
+                  "heard": [
+                    {
+                      "who": 0,
+                      "text": "My reading was bumpy."
+                    }
+                  ],
+                  "replies": [
+                    {
+                      "text": "Never read it again."
+                    },
+                    {
+                      "text": "Try it one more time."
+                    }
+                  ],
+                  "fits": [
+                    "Try it one more time."
+                  ]
+                }
+              ],
+              "quiet": true,
+              "start": {
+                "said": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ]
+            },
+            "answer": {
+              "said": [
+                [
+                  "Try it one more time."
+                ]
+              ]
+            },
+            "answerText": "Try it one more time.",
+            "explain": "Reading it again makes it smooth."
+          },
+          {
+            "band": 3,
+            "prompt": "Which ones sound like talking?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "like talking"
+                },
+                {
+                  "name": "like a robot",
+                  "picture": "robot"
+                }
+              ],
+              "words": [
+                {
+                  "text": "Can / we / go / out?",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "Can we go / to the park?",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "My best hat / is wet.",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                0,
+                0
+              ]
+            },
+            "answerText": "like talking: Can we go / to the park?, My best hat / is wet.; like a robot: Can / we / go / out?",
+            "explain": "Say a few words in one go."
           }
         ]
       }

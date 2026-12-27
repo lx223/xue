@@ -18,106 +18,310 @@
     "title": "Who, what, when, where, why",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "who → a person   where → a place"
-          }
-        },
-        "say": "Each word asks for its own kind of answer."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "when → a time   why → a reason"
-          }
-        },
-        "say": "When needs a time. Why needs a reason."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "\"When did you lose it?\" I said, \"In the garden!\" What went wrong?",
+        "say": "\"When did you lose it?\" I said, \"In the garden!\" They looked at me oddly. Match them up.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "word-homes",
+            "look": "links",
+            "homes": [
               {
-                "label": "I told them where, not when.",
-                "value": "I told them where, not when."
+                "name": "who"
               },
               {
-                "label": "I told them who.",
-                "value": "I told them who."
+                "name": "when"
               },
               {
-                "label": "Nothing went wrong.",
-                "value": "Nothing went wrong."
+                "name": "where"
+              },
+              {
+                "name": "why"
               }
+            ],
+            "tie": "wants",
+            "words": [
+              {
+                "text": "a place",
+                "picture": "house-with-garden",
+                "at": [
+                  2
+                ],
+                "says": "In the garden!",
+                "no": "Try an answer. Does it fit?"
+              },
+              {
+                "text": "a reason",
+                "picture": "thinking-face",
+                "at": [
+                  3
+                ],
+                "says": "Because I ran too fast!",
+                "no": "Try an answer. Does it fit?"
+              },
+              {
+                "text": "a time",
+                "picture": "alarm-clock",
+                "at": [
+                  1
+                ],
+                "says": "Last night!",
+                "no": "Try an answer. Does it fit?"
+              },
+              {
+                "text": "a person",
+                "picture": "person-standing",
+                "at": [
+                  0
+                ],
+                "says": "My sister!",
+                "no": "Try an answer. Does it fit?"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
             ]
           },
-          "answer": "I told them where, not when.",
-          "diagnose": [
-            {
-              "response": "I told them who.",
-              "key": "wrong_question_word"
-            },
-            {
-              "response": "Nothing went wrong.",
-              "key": "wrong_question_word"
-            }
-          ],
+          "answer": {
+            "in": [
+              2,
+              3,
+              1,
+              0
+            ]
+          },
           "react": {
-            "correct": "Yes! When needs a time, like \"last night\".",
-            "other": "\"In the garden\" is a place. That's where. When needs a time.",
-            "wrong_question_word": "That word asks about something else. We need: {answer}."
+            "correct": "Each word asks for its own kind of answer!",
+            "other": "Think of an answer. Is it a person, a time, a place or a reason?"
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "Which question word gets the answer \"Because it was cold\"?",
+        "say": "Be a detective! Someone took my jam. Ask Fox the right question to find out each thing.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "conversation",
+            "people": [
               {
-                "label": "Why",
-                "value": "Why"
+                "picture": "fox",
+                "name": "Fox"
+              }
+            ],
+            "board": [
+              "where",
+              "when",
+              "why"
+            ],
+            "turns": [
+              {
+                "heard": [
+                  {
+                    "who": 0,
+                    "text": "I know nothing about jam."
+                  }
+                ],
+                "cue": "Find out the place.",
+                "replies": [
+                  {
+                    "text": "Where were you last night?",
+                    "picture": "house",
+                    "back": "In the kitchen. Oh! I mean, in bed.",
+                    "pin": {
+                      "on": 0,
+                      "text": "kitchen",
+                      "picture": "house"
+                    }
+                  },
+                  {
+                    "text": "What's your name?",
+                    "picture": "label",
+                    "back": "Fox. It's on my door.",
+                    "face": "thinking-face"
+                  }
+                ],
+                "fits": [
+                  "Where were you last night?"
+                ]
               },
               {
-                "label": "Where",
-                "value": "Where"
+                "heard": [
+                  {
+                    "who": 0,
+                    "text": "Any more questions?"
+                  }
+                ],
+                "cue": "Find out the time.",
+                "replies": [
+                  {
+                    "text": "Who are you?",
+                    "picture": "fox",
+                    "back": "Still Fox.",
+                    "face": "thinking-face"
+                  },
+                  {
+                    "text": "When did you go in?",
+                    "picture": "alarm-clock",
+                    "back": "At midnight. Oh, bother.",
+                    "pin": {
+                      "on": 1,
+                      "text": "midnight",
+                      "picture": "alarm-clock"
+                    }
+                  }
+                ],
+                "fits": [
+                  "When did you go in?"
+                ]
               },
               {
-                "label": "Who",
-                "value": "Who"
+                "heard": [
+                  {
+                    "who": 0,
+                    "text": "I must be off now..."
+                  }
+                ],
+                "cue": "Find out the reason.",
+                "replies": [
+                  {
+                    "text": "Why is your nose sticky?",
+                    "picture": "nose",
+                    "back": "Because of the... all right! It was me!",
+                    "face": "worried-face",
+                    "pin": {
+                      "on": 2,
+                      "text": "sticky nose",
+                      "picture": "honey-pot"
+                    }
+                  },
+                  {
+                    "text": "Where is the door?",
+                    "picture": "door",
+                    "back": "Over there. Bye!",
+                    "face": "smiling-face-with-smiling-eyes"
+                  }
+                ],
+                "fits": [
+                  "Why is your nose sticky?"
+                ]
+              }
+            ],
+            "start": {
+              "said": [
+                [],
+                [],
+                []
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "said": [
+              [
+                "Where were you last night?"
+              ],
+              [
+                "When did you go in?"
+              ],
+              [
+                "Why is your nose sticky?"
+              ]
+            ]
+          },
+          "react": {
+            "correct": "Where, when, why. Case closed, and I want my jam back!",
+            "other": "The first word of the question decides the answer."
+          }
+        }
+      },
+      {
+        "say": "Here are my answers. What did I ask?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-swap",
+            "parts": [
+              [
+                "When",
+                "Who"
+              ],
+              " rang? It was Gran! ",
+              [
+                "Why",
+                "Who"
+              ],
+              " did she ring? Because she missed me. ",
+              [
+                "Why",
+                "When"
+              ],
+              " will she come? On Sunday!"
+            ],
+            "start": {
+              "picked": [
+                "When",
+                "Why",
+                "Why"
+              ]
+            },
+            "goals": [
+              {
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "Who"
+                    ]
+                  }
+                ],
+                "key": "p0"
+              },
+              {
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "Why"
+                    ]
+                  }
+                ],
+                "key": "p1"
+              },
+              {
+                "are": [
+                  {
+                    "place": 2,
+                    "words": [
+                      "When"
+                    ]
+                  }
+                ],
+                "key": "p2"
               }
             ]
           },
-          "answer": "Why",
-          "diagnose": [
-            {
-              "response": "Where",
-              "key": "wrong_question_word"
-            },
-            {
-              "response": "Who",
-              "key": "wrong_question_word"
-            }
-          ],
+          "answer": {
+            "picked": [
+              "Who",
+              "Why",
+              "When"
+            ]
+          },
           "react": {
-            "correct": "Yes!",
-            "other": "Because gives a reason, so it's why.",
-            "wrong_question_word": "That word asks about something else. We need: {answer}."
+            "correct": "You worked backwards, from the answer to the question!",
+            "other": "Is the answer a person, a reason or a time?",
+            "p0": "Gran is a person.",
+            "p1": "Because gives a...",
+            "p2": "Sunday is a..."
           }
         }
       }
@@ -428,6 +632,341 @@
             "left": "how",
             "right": "very slowly",
             "band": 3
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Which word fits?",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                [
+                  "Why",
+                  "Where"
+                ],
+                " is the park? It's next to the shop."
+              ],
+              "start": {
+                "picked": [
+                  "Why"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "Where"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "Where"
+              ]
+            },
+            "answerText": "Where is the park? It's next to the shop.",
+            "explain": "Next to the shop is a place."
+          },
+          {
+            "band": 1,
+            "prompt": "Match them up.",
+            "widget": {
+              "type": "word-homes",
+              "look": "links",
+              "homes": [
+                {
+                  "name": "Who?"
+                },
+                {
+                  "name": "When?"
+                }
+              ],
+              "tie": "is answered by",
+              "words": [
+                {
+                  "text": "at six o'clock",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "my dad",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                0
+              ]
+            },
+            "answerText": "Who?, my dad; When?, at six o'clock",
+            "explain": "My dad is a person."
+          },
+          {
+            "band": 2,
+            "prompt": "Sort the answers.",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "When?"
+                },
+                {
+                  "name": "Where?"
+                },
+                {
+                  "name": "Why?"
+                }
+              ],
+              "words": [
+                {
+                  "text": "behind the shed",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "because it was wet",
+                  "at": [
+                    2
+                  ]
+                },
+                {
+                  "text": "after lunch",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                2,
+                0
+              ]
+            },
+            "answerText": "When?: after lunch; Where?: behind the shed; Why?: because it was wet",
+            "explain": "After lunch is a time."
+          },
+          {
+            "band": 2,
+            "prompt": "Which word fits?",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                [
+                  "Where",
+                  "Why"
+                ],
+                " did the hen cross the road? To get to the other side!"
+              ],
+              "start": {
+                "picked": [
+                  "Where"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "Why"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "Why"
+              ]
+            },
+            "answerText": "Why did the hen cross the road? To get to the other side!",
+            "explain": "Why asks for a reason."
+          },
+          {
+            "band": 3,
+            "prompt": "Find out the time, then the reason.",
+            "widget": {
+              "type": "conversation",
+              "people": [
+                {
+                  "picture": "girl",
+                  "name": "Isla"
+                }
+              ],
+              "you": "boy",
+              "turns": [
+                {
+                  "heard": [
+                    {
+                      "who": 0,
+                      "text": "We had to leave the party.",
+                      "picture": "balloon"
+                    }
+                  ],
+                  "ask": "Find out the time.",
+                  "replies": [
+                    {
+                      "text": "When did you leave?"
+                    },
+                    {
+                      "text": "Who was there?"
+                    }
+                  ],
+                  "fits": [
+                    "When did you leave?"
+                  ]
+                },
+                {
+                  "heard": [
+                    {
+                      "who": 0,
+                      "text": "Just after the cake."
+                    }
+                  ],
+                  "ask": "Find out the reason.",
+                  "replies": [
+                    {
+                      "text": "Where was it?"
+                    },
+                    {
+                      "text": "Why did you go?"
+                    }
+                  ],
+                  "fits": [
+                    "Why did you go?"
+                  ]
+                }
+              ],
+              "quiet": true,
+              "start": {
+                "said": [
+                  [],
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ]
+            },
+            "answer": {
+              "said": [
+                [
+                  "When did you leave?"
+                ],
+                [
+                  "Why did you go?"
+                ]
+              ]
+            },
+            "answerText": "When did you leave?; Why did you go?",
+            "explain": "When is for time. Why is for a reason."
+          },
+          {
+            "band": 3,
+            "prompt": "Make the questions fit the answers.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                [
+                  "Who",
+                  "What"
+                ],
+                " did Max find? A key! ",
+                [
+                  "When",
+                  "Where"
+                ],
+                " was it? Under a rock. ",
+                [
+                  "Where",
+                  "Who"
+                ],
+                " had lost it? The old king."
+              ],
+              "start": {
+                "picked": [
+                  "Who",
+                  "When",
+                  "Where"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "What"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "Where"
+                      ]
+                    },
+                    {
+                      "place": 2,
+                      "words": [
+                        "Who"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "What",
+                "Where",
+                "Who"
+              ]
+            },
+            "answerText": "What, Who",
+            "explain": "A key is a thing, so we ask what."
           }
         ]
       }

@@ -18,124 +18,201 @@
     "title": "Meet a book",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "blue-book",
-            "alt": "blue book"
-          }
-        },
-        "say": "This is the front. It's called the cover."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "passage",
-            "title": "Max and the Moon",
-            "text": "by Priya Lane"
-          }
-        },
-        "say": "The title is the book's name. Priya Lane wrote it. She is the author."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "passage",
-            "title": "Max and the Moon",
-            "text": "by Priya Lane",
-            "read": true
-          }
-        },
-        "say": "I think this book is called Priya Lane. What is this book called?",
+        "say": "A new book! I got its name mixed up. Help me sort.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "passage",
-              "title": "Max and the Moon",
-              "text": "by Priya Lane",
-              "read": true
-            },
-            "options": [
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
               {
-                "label": "Max and the Moon",
-                "value": "Max and the Moon"
+                "name": "the book's name",
+                "picture": "closed-book"
               },
               {
-                "label": "Priya Lane",
-                "value": "Priya Lane"
-              },
-              {
-                "label": "The End",
-                "value": "The End"
+                "name": "who wrote it",
+                "picture": "pencil"
               }
             ],
-            "readOptions": true
+            "words": [
+              {
+                "text": "Max and the Moon",
+                "picture": "full-moon",
+                "at": [
+                  0
+                ],
+                "says": "That's the title!",
+                "no": "That's not a person!"
+              },
+              {
+                "text": "Priya Lane",
+                "picture": "woman",
+                "at": [
+                  1
+                ],
+                "says": "She's the author. She wrote it!",
+                "no": "That's a person. She wrote it!"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
+            ]
           },
-          "answer": "Max and the Moon",
-          "diagnose": [
-            {
-              "response": "Priya Lane",
-              "key": "title_author_mixup"
-            }
-          ],
+          "answer": {
+            "in": [
+              0,
+              1
+            ]
+          },
           "react": {
-            "correct": "Yes! That's the title.",
-            "other": "The title is in big words at the top. It's Max and the Moon.",
-            "title_author_mixup": "That was my muddle! Priya Lane wrote it."
+            "correct": "The title is its name. The author wrote it!",
+            "other": "Which one is a person?"
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "passage",
-            "title": "Max and the Moon",
-            "text": "by Priya Lane",
-            "read": true
-          }
-        },
-        "say": "Who wrote this book?",
+        "say": "Now let's read it! What do we do first?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "passage",
-              "title": "Max and the Moon",
-              "text": "by Priya Lane",
-              "read": true
-            },
-            "options": [
+            "type": "cut-stick",
+            "look": "page",
+            "strips": [
               {
-                "label": "Priya Lane",
-                "value": "Priya Lane"
+                "text": "Look at the cover.",
+                "pictures": [
+                  "closed-book"
+                ]
               },
               {
-                "label": "Max",
-                "value": "Max"
+                "text": "Read the story.",
+                "pictures": [
+                  "full-moon",
+                  "boy"
+                ],
+                "after": [
+                  3
+                ],
+                "why": "It's still shut!"
               },
               {
-                "label": "the moon",
-                "value": "the moon"
+                "text": "Shut the book.",
+                "pictures": [
+                  "sleeping-face"
+                ],
+                "after": [
+                  1
+                ],
+                "why": "But we didn't read it yet!"
+              },
+              {
+                "text": "Open the book.",
+                "pictures": [
+                  "open-book"
+                ],
+                "after": [
+                  0
+                ],
+                "why": "Open what? We need to see it first!"
               }
             ],
-            "readOptions": true
+            "start": {
+              "on": [
+                []
+              ]
+            },
+            "goals": [
+              {}
+            ]
           },
-          "answer": "Priya Lane",
-          "diagnose": [
-            {
-              "response": "Max",
-              "key": "title_author_mixup"
-            }
-          ],
+          "answer": {
+            "on": [
+              [
+                0,
+                3,
+                1,
+                2
+              ]
+            ]
+          },
           "react": {
-            "correct": "Yes! Priya Lane is the author.",
-            "other": "Look after the word \"by\". Priya Lane wrote it.",
-            "title_author_mixup": "Max is in the story. The author's name comes after \"by\"."
+            "correct": "Cover, open, read, shut. That's how we read!",
+            "other": "What do you see first?"
+          }
+        }
+      },
+      {
+        "say": "Which bits are in a book? Sort them!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
+              {
+                "name": "in a book",
+                "picture": "open-book"
+              },
+              {
+                "name": "not in a book"
+              }
+            ],
+            "words": [
+              {
+                "text": "words",
+                "picture": "memo",
+                "at": [
+                  0
+                ],
+                "says": "Lots of words!",
+                "no": "Look in a book. Can you see any?"
+              },
+              {
+                "text": "pictures",
+                "picture": "artist-palette",
+                "at": [
+                  0
+                ],
+                "says": "I love pictures!",
+                "no": "Look in a book. Can you see any?"
+              },
+              {
+                "text": "a sandwich",
+                "picture": "sandwich",
+                "at": [
+                  1
+                ],
+                "says": "Yuck! Not in my book!",
+                "no": "Mmm. But not in a book!"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "in": [
+              0,
+              0,
+              1
+            ]
+          },
+          "react": {
+            "correct": "Words and pictures. That's a book!",
+            "other": "What do you see in a book?"
           }
         }
       }
@@ -405,6 +482,306 @@
               }
             ],
             "explain": "Big Cats is the title. Tom Reed is the author."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Which is the title?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "the book's name"
+                },
+                {
+                  "name": "who wrote it"
+                }
+              ],
+              "words": [
+                {
+                  "text": "The Red Hen",
+                  "picture": "chicken",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "Tom Hill",
+                  "picture": "man",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1
+              ]
+            },
+            "answerText": "the book's name: The Red Hen; who wrote it: Tom Hill",
+            "explain": "The Red Hen is the book's name."
+          },
+          {
+            "band": 1,
+            "prompt": "Which is the author?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "the book's name"
+                },
+                {
+                  "name": "who wrote it"
+                }
+              ],
+              "words": [
+                {
+                  "text": "My Big Bus",
+                  "picture": "bus",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "Mia Park",
+                  "picture": "woman",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1
+              ]
+            },
+            "answerText": "the book's name: My Big Bus; who wrote it: Mia Park",
+            "explain": "Mia Park is a person. She wrote it."
+          },
+          {
+            "band": 2,
+            "prompt": "What do we do first?",
+            "widget": {
+              "type": "cut-stick",
+              "look": "page",
+              "strips": [
+                {
+                  "text": "Read it.",
+                  "after": [
+                    1
+                  ]
+                },
+                {
+                  "text": "Open the book."
+                }
+              ],
+              "start": {
+                "on": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "on": [
+                [
+                  1,
+                  0
+                ]
+              ]
+            },
+            "answerText": "Open the book. Read it.",
+            "explain": "You must open it to read it."
+          },
+          {
+            "band": 2,
+            "prompt": "What is in a book?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "in a book"
+                },
+                {
+                  "name": "not in a book"
+                }
+              ],
+              "words": [
+                {
+                  "text": "words",
+                  "picture": "memo",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "a fish and chips",
+                  "picture": "french-fries",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1
+              ]
+            },
+            "answerText": "in a book: words; not in a book: a fish and chips",
+            "explain": "A book has words in it."
+          },
+          {
+            "band": 3,
+            "prompt": "Sort them all.",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "the book's name"
+                },
+                {
+                  "name": "who wrote it"
+                }
+              ],
+              "words": [
+                {
+                  "text": "The Lost Sock",
+                  "picture": "socks",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "Sam Reed",
+                  "picture": "man",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "Frog Can Hop",
+                  "picture": "frog",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1,
+                0
+              ]
+            },
+            "answerText": "the book's name: The Lost Sock, Frog Can Hop; who wrote it: Sam Reed",
+            "explain": "Sam Reed is a person."
+          },
+          {
+            "band": 3,
+            "prompt": "Put them in order.",
+            "widget": {
+              "type": "cut-stick",
+              "look": "page",
+              "strips": [
+                {
+                  "text": "Open it.",
+                  "after": [
+                    1
+                  ]
+                },
+                {
+                  "text": "See the cover."
+                },
+                {
+                  "text": "Read to the end.",
+                  "after": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "on": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "on": [
+                [
+                  1,
+                  0,
+                  2
+                ]
+              ]
+            },
+            "answerText": "See the cover. Open it. Read to the end.",
+            "explain": "Cover, open, read."
           }
         ]
       }
