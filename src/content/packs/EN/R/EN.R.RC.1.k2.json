@@ -18,142 +18,233 @@
     "title": "Real or make-believe?",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "cat",
-            "alt": "cat"
-          }
-        },
-        "say": "This cat drinks milk. Real cats do that."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "icon",
-                "icon": "cat",
-                "alt": "cat"
-              },
-              {
-                "kind": "icon",
-                "icon": "rocket",
-                "alt": "rocket"
-              }
-            ]
-          }
-        },
-        "say": "This cat flies a rocket! That's make-believe."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "icon",
-                "icon": "frog",
-                "alt": "frog"
-              },
-              {
-                "kind": "icon",
-                "icon": "crown",
-                "alt": "crown"
-              }
-            ]
-          }
-        },
-        "say": "In my story, a frog wears a crown and talks. I think I'll meet him on the way home! Is a talking frog real or make-believe?",
+        "say": "A cat can drink milk. Can it fly a rocket? Sort them!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "row",
-              "items": [
-                {
-                  "kind": "icon",
-                  "icon": "frog",
-                  "alt": "frog"
-                },
-                {
-                  "kind": "icon",
-                  "icon": "crown",
-                  "alt": "crown"
-                }
-              ]
-            },
-            "options": [
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
               {
-                "label": "make-believe",
-                "value": "make-believe"
+                "name": "real"
               },
               {
-                "label": "real",
-                "value": "real"
+                "name": "make-believe",
+                "picture": "magic-wand"
               }
             ],
-            "readOptions": true
+            "words": [
+              {
+                "text": "A cat drinks milk.",
+                "picture": "cat",
+                "at": [
+                  0
+                ],
+                "says": "Lap, lap, lap!",
+                "no": "Real cats do that!"
+              },
+              {
+                "text": "A cat flies a rocket.",
+                "picture": "rocket",
+                "at": [
+                  1
+                ],
+                "says": "Zoom! That's make-believe!",
+                "no": "Real cats can't do that!"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
+            ]
           },
-          "answer": "make-believe",
-          "diagnose": [
-            {
-              "response": "real",
-              "key": "story_seems_real"
-            }
-          ],
+          "answer": {
+            "in": [
+              0,
+              1
+            ]
+          },
           "react": {
-            "correct": "Yes! Real frogs croak. They don't talk.",
-            "other": "Real frogs croak. A talking frog is make-believe.",
-            "story_seems_real": "I hoped so too! But real frogs croak. They can't talk."
+            "correct": "Real cats drink milk. Only story cats fly!",
+            "other": "Could a real cat do it?"
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "duck",
-            "alt": "duck"
-          }
-        },
-        "say": "What about this? A duck swims on a pond. Is it real or make-believe?",
+        "say": "Now you make a story. Make it make-believe!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "duck",
-              "alt": "duck"
+            "type": "word-swap",
+            "parts": [
+              "The pig ",
+              [
+                "ran",
+                "flew"
+              ],
+              " to the ",
+              [
+                "farm",
+                "moon"
+              ],
+              "."
+            ],
+            "start": {
+              "picked": [
+                "ran",
+                "farm"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "real",
-                "value": "real"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "flew"
+                    ]
+                  }
+                ],
+                "key": "p0"
               },
               {
-                "label": "make-believe",
-                "value": "make-believe"
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "moon"
+                    ]
+                  }
+                ],
+                "key": "p1"
               }
             ],
-            "readOptions": true
-          },
-          "answer": "real",
-          "diagnose": [
-            {
-              "response": "make-believe",
-              "key": "mix_up"
+            "scene": {
+              "base": {
+                "who": "pig",
+                "act": "walk"
+              },
+              "does": [
+                {
+                  "ran": {
+                    "act": "run",
+                    "says": "Trot, trot!"
+                  },
+                  "flew": {
+                    "act": "fly",
+                    "where": "above",
+                    "says": "Wheee!"
+                  }
+                },
+                {
+                  "farm": {
+                    "to": "tractor"
+                  },
+                  "moon": {
+                    "to": "full-moon",
+                    "sky": "night",
+                    "says": "Hello, moon!"
+                  }
+                }
+              ]
             }
-          ],
+          },
+          "answer": {
+            "picked": [
+              "flew",
+              "moon"
+            ]
+          },
           "react": {
-            "correct": "Yes! You can see that at a pond.",
-            "other": "Ducks do swim on ponds. It's real.",
-            "mix_up": "Think of ducks at the park. They do swim!"
+            "correct": "A pig on the moon! That's make-believe!",
+            "other": "What can't a real pig do?",
+            "p0": "Real pigs run. What can't they do?",
+            "p1": "Where can't a real pig go?"
+          }
+        }
+      },
+      {
+        "say": "Will I meet a frog with a crown? Sort these!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
+              {
+                "name": "real"
+              },
+              {
+                "name": "make-believe",
+                "picture": "magic-wand"
+              }
+            ],
+            "words": [
+              {
+                "text": "A frog hops.",
+                "picture": "frog",
+                "at": [
+                  0
+                ],
+                "says": "Boing!",
+                "no": "Real frogs do that!"
+              },
+              {
+                "text": "A frog has a crown.",
+                "picture": "crown",
+                "at": [
+                  1
+                ],
+                "says": "A story frog!",
+                "no": "Do real frogs do that?"
+              },
+              {
+                "text": "A dog wags its tail.",
+                "picture": "dog",
+                "at": [
+                  0
+                ],
+                "says": "Good dog!",
+                "no": "Real dogs do that!"
+              },
+              {
+                "text": "A tree sings.",
+                "picture": "deciduous-tree",
+                "at": [
+                  1
+                ],
+                "says": "La la la!",
+                "no": "Do real trees do that?"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "in": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "react": {
+            "correct": "You can tell real from make-believe!",
+            "other": "Could you see it in the park?"
           }
         }
       }
@@ -546,6 +637,323 @@
             "value": "a wizard",
             "alt": "a wizard",
             "icon": "person-mage"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Real or make-believe?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "real"
+                },
+                {
+                  "name": "make-believe"
+                }
+              ],
+              "words": [
+                {
+                  "text": "A duck reads a book.",
+                  "picture": "open-book",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "A duck swims.",
+                  "picture": "duck",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                0
+              ]
+            },
+            "answerText": "real: A duck swims.; make-believe: A duck reads a book.",
+            "explain": "Real ducks swim. They can't read."
+          },
+          {
+            "band": 1,
+            "prompt": "Real or make-believe?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "real"
+                },
+                {
+                  "name": "make-believe"
+                }
+              ],
+              "words": [
+                {
+                  "text": "A man bakes a cake.",
+                  "picture": "cook",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "A dragon bakes a cake.",
+                  "picture": "dragon",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1
+              ]
+            },
+            "answerText": "real: A man bakes a cake.; make-believe: A dragon bakes a cake.",
+            "explain": "Dragons are only in stories."
+          },
+          {
+            "band": 2,
+            "prompt": "Real or make-believe?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "real"
+                },
+                {
+                  "name": "make-believe"
+                }
+              ],
+              "words": [
+                {
+                  "text": "A bird sings.",
+                  "picture": "bird",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "A bus talks.",
+                  "picture": "bus",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "A bee buzzes.",
+                  "picture": "honeybee",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1,
+                0
+              ]
+            },
+            "answerText": "real: A bee buzzes., A bird sings.; make-believe: A bus talks.",
+            "explain": "Real buses can't talk."
+          },
+          {
+            "band": 2,
+            "prompt": "Make it make-believe.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The cow jumped over the ",
+                [
+                  "log",
+                  "moon"
+                ],
+                "."
+              ],
+              "start": {
+                "picked": [
+                  "log"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "moon"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "moon"
+              ]
+            },
+            "answerText": "The cow jumped over the moon.",
+            "explain": "No cow can jump over the moon."
+          },
+          {
+            "band": 3,
+            "prompt": "Make it real.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The fish ",
+                [
+                  "sang a song",
+                  "swam"
+                ],
+                " in the ",
+                [
+                  "sky",
+                  "sea"
+                ],
+                "."
+              ],
+              "start": {
+                "picked": [
+                  "sang a song",
+                  "sky"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "swam"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "sea"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "swam",
+                "sea"
+              ]
+            },
+            "answerText": "The fish swam in the sea.",
+            "explain": "Real fish swim in the sea."
+          },
+          {
+            "band": 3,
+            "prompt": "Real or make-believe?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "real"
+                },
+                {
+                  "name": "make-believe"
+                }
+              ],
+              "words": [
+                {
+                  "text": "Snow is cold.",
+                  "picture": "snowflake",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "A cat has a bath in jam.",
+                  "picture": "cat",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "A snowman eats lunch.",
+                  "picture": "snowman",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1,
+                1
+              ]
+            },
+            "answerText": "real: Snow is cold.; make-believe: A snowman eats lunch., A cat has a bath in jam.",
+            "explain": "Snow is cold. The rest is silly!"
           }
         ]
       }

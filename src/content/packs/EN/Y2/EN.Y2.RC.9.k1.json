@@ -18,115 +18,245 @@
     "title": "Could it really happen?",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "icon",
-                "icon": "cow",
-                "alt": "cow"
-              },
-              {
-                "kind": "icon",
-                "icon": "crescent-moon",
-                "alt": "crescent moon"
-              }
-            ]
-          }
-        },
-        "say": "\"The cow jumped over the moon.\" Could that really happen?"
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "What do I already know?"
-        },
-        "say": "I know cows can't jump that high. And the moon is far away. So it's make-believe!"
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "\"Ravi's gran flew over the town in a hot air balloon.\" I said, \"Make-believe! Grans can't fly!\" What do you think?",
+        "say": "\"Ravi's gran flew over the town.\" I said, \"Make-believe! Grans can't fly!\" Read on, then sort them.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
               {
-                "label": "It could really happen.",
-                "value": "It could really happen."
+                "name": "could really happen"
               },
               {
-                "label": "It's make-believe.",
-                "value": "It's make-believe."
+                "name": "make-believe",
+                "picture": "magic-wand"
               }
+            ],
+            "words": [
+              {
+                "text": "Gran flew in a hot air balloon.",
+                "picture": "balloon",
+                "at": [
+                  0
+                ],
+                "says": "Up she goes! People really do.",
+                "no": "Could a person really do that?"
+              },
+              {
+                "text": "The teapot put on its hat.",
+                "picture": "teapot",
+                "at": [
+                  1
+                ],
+                "says": "How do you do?",
+                "no": "Can a teapot do that?"
+              },
+              {
+                "text": "The teapot fell and broke.",
+                "picture": "teapot",
+                "at": [
+                  0
+                ],
+                "says": "Crash! Oh dear.",
+                "no": "Can that happen to a teapot?"
+              },
+              {
+                "text": "Gran flew on a broom.",
+                "picture": "broom",
+                "at": [
+                  1
+                ],
+                "says": "Whoosh! Only in stories.",
+                "no": "Could a person really do that?"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
             ]
           },
-          "answer": "It could really happen.",
-          "diagnose": [
-            {
-              "response": "It's make-believe.",
-              "key": "knowledge_ignored"
-            }
-          ],
+          "answer": {
+            "in": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
           "react": {
-            "correct": "Yes! People do go up in balloons.",
-            "other": "She was in a hot air balloon. People really do that.",
-            "knowledge_ignored": "Grans can't fly on their own. But look what she was in!"
+            "correct": "You looked at HOW it happened, not just what!",
+            "other": "Read it all. How did she fly?"
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "teapot",
-            "alt": "teapot"
-          }
-        },
-        "say": "\"The teapot sighed and put on its hat.\" How do you know it's make-believe?",
+        "say": "Now you be the writer. Turn this real morning into make-believe!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "teapot",
-              "alt": "teapot"
+            "type": "word-swap",
+            "parts": [
+              "The ",
+              [
+                "girl",
+                "teapot"
+              ],
+              " ",
+              [
+                "walked",
+                "danced"
+              ],
+              " to the ",
+              [
+                "shop",
+                "moon"
+              ],
+              "."
+            ],
+            "start": {
+              "picked": [
+                "girl",
+                "walked",
+                "shop"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "Teapots can't sigh.",
-                "value": "Teapots can't sigh."
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "teapot"
+                    ]
+                  }
+                ],
+                "key": "p0"
               },
               {
-                "label": "Teapots aren't real.",
-                "value": "Teapots aren't real."
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "danced"
+                    ]
+                  }
+                ],
+                "key": "p1"
               },
               {
-                "label": "Hats aren't real.",
-                "value": "Hats aren't real."
+                "are": [
+                  {
+                    "place": 2,
+                    "words": [
+                      "moon"
+                    ]
+                  }
+                ],
+                "key": "p2"
+              }
+            ],
+            "scene": {
+              "base": {
+                "who": "girl",
+                "to": "shopping-cart",
+                "act": "walk"
+              },
+              "does": [
+                {
+                  "teapot": {
+                    "who": "teapot",
+                    "says": "It has legs?"
+                  }
+                },
+                {
+                  "danced": {
+                    "act": "jump",
+                    "says": "La la la!"
+                  }
+                },
+                {
+                  "moon": {
+                    "to": "full-moon",
+                    "sky": "night",
+                    "says": "What a long way!"
+                  }
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "teapot",
+              "danced",
+              "moon"
+            ]
+          },
+          "react": {
+            "correct": "A teapot danced to the moon. That could never happen, and I love it!",
+            "other": "Pick the words that can't be real.",
+            "p0": "Who can't really walk?",
+            "p1": "What would be a silly way to go?",
+            "p2": "Where can't you go before lunch?"
+          }
+        }
+      },
+      {
+        "say": "Some stories mix them up. Mark three bits that could never happen.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "clue-hunt",
+            "title": "Tim's Odd Day",
+            "text": "Tim had egg on toast. {The egg said, \"Good morning.\"} Tim put on his coat. {His coat was cross and buttoned itself.} Then he ran for the bus. {The bus had wings.}",
+            "pens": [
+              {
+                "name": "something make-believe"
+              }
+            ],
+            "clues": [
+              {
+                "mark": "The egg said, \"Good morning.\"",
+                "says": "Eggs can't talk!",
+                "picture": "egg"
+              },
+              {
+                "mark": "His coat was cross and buttoned itself.",
+                "says": "By itself?",
+                "picture": "coat"
+              },
+              {
+                "mark": "The bus had wings.",
+                "says": "Hold on tight!",
+                "picture": "bus"
+              }
+            ],
+            "start": {
+              "marks": {}
+            },
+            "goals": [
+              {
+                "found": 3
               }
             ]
           },
-          "answer": "Teapots can't sigh.",
-          "diagnose": [
-            {
-              "response": "Teapots aren't real.",
-              "key": "knowledge_ignored"
-            },
-            {
-              "response": "Hats aren't real.",
-              "key": "knowledge_ignored"
+          "answer": {
+            "marks": {
+              "The egg said, \"Good morning.\"": "something make-believe",
+              "His coat was cross and buttoned itself.": "something make-believe",
+              "The bus had wings.": "something make-believe"
             }
-          ],
+          },
           "react": {
-            "correct": "Yes! And they don't wear hats.",
-            "other": "Teapots are real, but they can't sigh.",
-            "knowledge_ignored": "Think about what you already know. It's {answer}."
+            "correct": "Real toast, magic egg! Lots of stories mix the two.",
+            "other": "Which bits would make you jump?"
           }
         }
       }
@@ -426,6 +556,292 @@
             "bucket": "make-believe",
             "band": 3,
             "label": "A cat read me a story."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Real or make-believe?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "could happen"
+                },
+                {
+                  "name": "make-believe"
+                }
+              ],
+              "words": [
+                {
+                  "text": "A dog drove a car.",
+                  "picture": "automobile",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "A dog dug up a bone.",
+                  "picture": "bone",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                0
+              ]
+            },
+            "answerText": "could happen: A dog dug up a bone.; make-believe: A dog drove a car.",
+            "explain": "Dogs dig. They can't drive."
+          },
+          {
+            "band": 1,
+            "prompt": "Make it make-believe.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The ",
+                [
+                  "boy",
+                  "spoon"
+                ],
+                " said, “I'm hungry.”"
+              ],
+              "start": {
+                "picked": [
+                  "boy"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "spoon"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "spoon"
+              ]
+            },
+            "answerText": "The spoon said, “I'm hungry.”",
+            "explain": "Spoons can't talk."
+          },
+          {
+            "band": 2,
+            "prompt": "Real or make-believe?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "could happen"
+                },
+                {
+                  "name": "make-believe"
+                }
+              ],
+              "words": [
+                {
+                  "text": "A woman swam across the sea to France.",
+                  "picture": "person-swimming",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "A man walked on the Moon.",
+                  "picture": "astronaut",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "A cow jumped over the Moon.",
+                  "picture": "cow",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                0,
+                1
+              ]
+            },
+            "answerText": "could happen: A man walked on the Moon., A woman swam across the sea to France.; make-believe: A cow jumped over the Moon.",
+            "explain": "People really have walked on the Moon."
+          },
+          {
+            "band": 2,
+            "prompt": "Mark two bits that could never happen.",
+            "widget": {
+              "type": "clue-hunt",
+              "text": "Nan made soup. {The carrots sang as they cooked.} It was hot. {She stirred it with a rainbow.}",
+              "pens": [
+                {
+                  "name": "a clue"
+                }
+              ],
+              "clues": [
+                {
+                  "mark": "The carrots sang as they cooked."
+                },
+                {
+                  "mark": "She stirred it with a rainbow."
+                }
+              ],
+              "quiet": true,
+              "start": {
+                "marks": {}
+              },
+              "goals": [
+                {
+                  "found": 2,
+                  "clean": true
+                }
+              ]
+            },
+            "answer": {
+              "marks": {
+                "The carrots sang as they cooked.": "a clue",
+                "She stirred it with a rainbow.": "a clue"
+              }
+            },
+            "answerText": "The carrots sang as they cooked.; She stirred it with a rainbow.",
+            "explain": "Carrots can't sing, and you can't hold a rainbow."
+          },
+          {
+            "band": 3,
+            "prompt": "Make it real.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The snowman ",
+                [
+                  "waved and ran off",
+                  "melted in the sun"
+                ],
+                ". By lunch, he was ",
+                [
+                  "a king",
+                  "a puddle"
+                ],
+                "."
+              ],
+              "start": {
+                "picked": [
+                  "waved and ran off",
+                  "a king"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "melted in the sun"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "a puddle"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "melted in the sun",
+                "a puddle"
+              ]
+            },
+            "answerText": "The snowman melted in the sun. By lunch, he was a puddle.",
+            "explain": "Real snowmen melt."
+          },
+          {
+            "band": 3,
+            "prompt": "How do you know that it's make-believe?",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "“The clock yawned and went to bed.” It's make-believe because ",
+                [
+                  "it was late",
+                  "clocks can't yawn"
+                ],
+                "."
+              ],
+              "start": {
+                "picked": [
+                  "it was late"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "clocks can't yawn"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "clocks can't yawn"
+              ]
+            },
+            "answerText": "“The clock yawned and went to bed.” It's make-believe because clocks can't yawn.",
+            "explain": "Yawning is something that people and animals do."
           }
         ]
       }

@@ -18,114 +18,189 @@
     "title": "Find the same word",
     "beats": [
       {
-        "scene": "Caption",
-        "props": {
-          "text": "the"
-        },
-        "say": "This word is the. T, h, e."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "[the] cat / [the] dog"
-          }
-        },
-        "say": "Look! The same word is here twice."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "on"
-          }
-        },
-        "say": "I'm looking for the word \"on\". I found \"no\"! It has the same letters. Which word is the same as this?",
+        "say": "I mix up on and no! Find the twin of each word.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "marked",
-              "text": "on"
-            },
-            "options": [
+            "type": "word-homes",
+            "look": "links",
+            "homes": [
               {
-                "label": "on",
-                "value": "on"
+                "name": "on"
               },
               {
-                "label": "no",
-                "value": "no"
+                "name": "no"
               },
               {
-                "label": "in",
-                "value": "in"
+                "name": "in"
               }
+            ],
+            "tie": "is the same as",
+            "words": [
+              {
+                "text": "on",
+                "at": [
+                  0
+                ],
+                "says": "on, on. Twins!",
+                "no": "Look at the first letter."
+              },
+              {
+                "text": "in",
+                "at": [
+                  2
+                ],
+                "says": "in, in. Twins!",
+                "no": "Look at the first letter."
+              },
+              {
+                "text": "no",
+                "at": [
+                  1
+                ],
+                "says": "no, no. Twins!",
+                "no": "Look at the first letter."
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
             ]
           },
-          "answer": "on",
-          "diagnose": [
-            {
-              "response": "no",
-              "key": "tricky_word_guess"
-            }
-          ],
+          "answer": {
+            "in": [
+              0,
+              2,
+              1
+            ]
+          },
           "react": {
-            "correct": "Yes! o, then n.",
-            "other": "Look at the first letter. It has to be o.",
-            "tricky_word_guess": "Same letters, but the wrong way round. I did that too!"
+            "correct": "The same letters, in the same order!",
+            "other": "Look at each letter in turn."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "dog"
-          }
-        },
-        "say": "Which word is the same as this?",
+        "say": "T, h, e says the. Find it three times!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "marked",
-              "text": "dog"
+            "type": "clue-hunt",
+            "text": "I can see {the dog,} {the cat} and {the pig.} {They} can see me.",
+            "pens": [
+              {
+                "name": "the word the"
+              }
+            ],
+            "clues": [
+              {
+                "mark": "the dog,",
+                "says": "t, h, e. The!",
+                "picture": "dog"
+              },
+              {
+                "mark": "the cat",
+                "says": "t, h, e. The!",
+                "picture": "cat"
+              },
+              {
+                "mark": "the pig.",
+                "says": "t, h, e. The!",
+                "picture": "pig"
+              }
+            ],
+            "traps": [
+              {
+                "mark": "They",
+                "says": "Look at the end. There's a y!"
+              }
+            ],
+            "start": {
+              "marks": {}
             },
-            "options": [
+            "goals": [
               {
-                "label": "dog",
-                "value": "dog"
-              },
-              {
-                "label": "dig",
-                "value": "dig"
-              },
-              {
-                "label": "bog",
-                "value": "bog"
+                "found": 3
               }
             ]
           },
-          "answer": "dog",
-          "diagnose": [
-            {
-              "response": "dig",
-              "key": "vowel_swap"
-            },
-            {
-              "response": "bog",
-              "key": "letter_lookalikes"
+          "answer": {
+            "marks": {
+              "the dog,": "the word the",
+              "the cat": "the word the",
+              "the pig.": "the word the"
             }
-          ],
+          },
           "react": {
-            "correct": "Yes! Every letter matches.",
-            "other": "Check each letter: d, o, g.",
-            "vowel_swap": "Look at the middle letter. The word is {answer}.",
-            "letter_lookalikes": "Those letters look alike. Check which way it faces: {answer}."
+            "correct": "You found them all! T, h, e.",
+            "other": "Look for t, h, e."
+          }
+        }
+      },
+      {
+        "say": "The word is dog. I made bog! Make it the same.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-machine",
+            "columns": [
+              [
+                "b",
+                "d"
+              ],
+              [
+                "o",
+                "i"
+              ],
+              [
+                "g"
+              ]
+            ],
+            "words": {
+              "bog": {},
+              "big": {},
+              "dog": {
+                "pictures": [
+                  "dog"
+                ]
+              },
+              "dig": {}
+            },
+            "start": {
+              "tiles": [
+                "b",
+                "o",
+                "g"
+              ],
+              "made": []
+            },
+            "goals": [
+              {
+                "word": [
+                  "dog"
+                ]
+              }
+            ]
+          },
+          "answer": {
+            "tiles": [
+              "d",
+              "o",
+              "g"
+            ],
+            "made": [
+              "dog"
+            ]
+          },
+          "react": {
+            "correct": "D, o, g. Now it's the same!",
+            "other": "Look at the first letter."
           }
         }
       }
@@ -385,6 +460,352 @@
               }
             ],
             "explain": "Look at the order: n, o."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "word-card",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Find the twins.",
+            "widget": {
+              "type": "word-homes",
+              "look": "links",
+              "homes": [
+                {
+                  "name": "cat"
+                },
+                {
+                  "name": "hat"
+                },
+                {
+                  "name": "can"
+                }
+              ],
+              "tie": "is the same as",
+              "words": [
+                {
+                  "text": "cat",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "can",
+                  "at": [
+                    2
+                  ]
+                },
+                {
+                  "text": "hat",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                2,
+                1
+              ]
+            },
+            "answerText": "cat, cat; hat, hat; can, can",
+            "explain": "Every letter is the same."
+          },
+          {
+            "band": 1,
+            "prompt": "Find the twins.",
+            "widget": {
+              "type": "word-homes",
+              "look": "links",
+              "homes": [
+                {
+                  "name": "is"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "tie": "is the same as",
+              "words": [
+                {
+                  "text": "is",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "it",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1
+              ]
+            },
+            "answerText": "is, is; it, it",
+            "explain": "Look at the last letter."
+          },
+          {
+            "band": 2,
+            "prompt": "Find the twins.",
+            "widget": {
+              "type": "word-homes",
+              "look": "links",
+              "homes": [
+                {
+                  "name": "was"
+                },
+                {
+                  "name": "saw"
+                }
+              ],
+              "tie": "is the same as",
+              "words": [
+                {
+                  "text": "saw",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "was",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                0
+              ]
+            },
+            "answerText": "was, was; saw, saw",
+            "explain": "The same letters, in the same order."
+          },
+          {
+            "band": 2,
+            "prompt": "Find the twins.",
+            "widget": {
+              "type": "word-homes",
+              "look": "links",
+              "homes": [
+                {
+                  "name": "he"
+                },
+                {
+                  "name": "she"
+                },
+                {
+                  "name": "the"
+                }
+              ],
+              "tie": "is the same as",
+              "words": [
+                {
+                  "text": "she",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "he",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "the",
+                  "at": [
+                    2
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                0,
+                2
+              ]
+            },
+            "answerText": "he, he; she, she; the, the",
+            "explain": "Look at all the letters."
+          },
+          {
+            "band": 3,
+            "prompt": "Match the words.",
+            "widget": {
+              "type": "word-homes",
+              "look": "links",
+              "homes": [
+                {
+                  "name": "The"
+                },
+                {
+                  "name": "Then"
+                },
+                {
+                  "name": "They"
+                }
+              ],
+              "tie": "is the same word as",
+              "words": [
+                {
+                  "text": "then",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "they",
+                  "at": [
+                    2
+                  ]
+                },
+                {
+                  "text": "the",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                2,
+                0
+              ]
+            },
+            "answerText": "The, the; Then, then; They, they",
+            "explain": "A big letter, but the same word."
+          },
+          {
+            "band": 3,
+            "prompt": "Find the twins.",
+            "widget": {
+              "type": "word-homes",
+              "look": "links",
+              "homes": [
+                {
+                  "name": "dog"
+                },
+                {
+                  "name": "dig"
+                },
+                {
+                  "name": "bog"
+                }
+              ],
+              "tie": "is the same as",
+              "words": [
+                {
+                  "text": "dig",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "dog",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "bog",
+                  "at": [
+                    2
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                0,
+                2
+              ]
+            },
+            "answerText": "dog, dog; dig, dig; bog, bog",
+            "explain": "Look at the start and the middle."
           }
         ]
       }

@@ -18,109 +18,214 @@
     "title": "First tricky words",
     "beats": [
       {
-        "scene": "Caption",
-        "props": {
-          "text": "the"
-        },
-        "say": "This says the. We see it in every story."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "he   she"
-          }
-        },
-        "say": "This says he. This says she. She starts with s, h."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "go   to"
-          }
-        },
-        "say": "This says go. This says to. They both end in o, but they don't rhyme!"
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "This word says he... I think? Which word says she?",
+        "say": "Read the words, and watch! Make the girl hop.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "word-swap",
+            "parts": [
+              [
+                "He",
+                "She"
+              ],
+              " can ",
+              [
+                "go",
+                "hop"
+              ],
+              "."
+            ],
+            "start": {
+              "picked": [
+                "He",
+                "go"
+              ]
+            },
+            "goals": [
               {
-                "label": "she",
-                "value": "she"
-              },
-              {
-                "label": "he",
-                "value": "he"
-              },
-              {
-                "label": "the",
-                "value": "the"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "She"
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "hop"
+                    ]
+                  }
+                ]
               }
+            ],
+            "scene": {
+              "base": {
+                "who": "boy"
+              },
+              "does": [
+                {
+                  "He": {
+                    "who": "boy"
+                  },
+                  "She": {
+                    "who": "girl",
+                    "says": "She! It starts with s, h."
+                  }
+                },
+                {
+                  "go": {
+                    "act": "walk"
+                  },
+                  "hop": {
+                    "act": "jump",
+                    "says": "Hop, hop!"
+                  }
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "She",
+              "hop"
             ]
           },
-          "answer": "she",
-          "diagnose": [
-            {
-              "response": "he",
-              "key": "tricky_word_guess"
-            }
-          ],
           "react": {
-            "correct": "Yes! s, h, e. She.",
-            "other": "Look for s at the start: she.",
-            "tricky_word_guess": "That was my slip. She has an s at the start."
+            "correct": "She can hop! You read it.",
+            "other": "She starts with s, h."
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "Which word says go?",
+        "say": "Oh no! My words make no sense. Swap one.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "word-swap",
+            "parts": [
+              "The dog can run. I ",
+              [
+                "the",
+                "go"
+              ],
+              " to bed."
+            ],
+            "start": {
+              "picked": [
+                "the"
+              ]
+            },
+            "goals": [
               {
-                "label": "go",
-                "value": "go"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "go"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "means": [
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "the"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "thinking-face"
+                ],
+                "says": "I the to bed? That's silly!"
               },
               {
-                "label": "to",
-                "value": "to"
-              },
-              {
-                "label": "no",
-                "value": "no"
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "go"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "bed",
+                  "zzz"
+                ],
+                "says": "I go to bed. Night, night!"
               }
             ]
           },
-          "answer": "go",
-          "diagnose": [
-            {
-              "response": "to",
-              "key": "tricky_word_guess"
-            },
-            {
-              "response": "no",
-              "key": "tricky_word_guess"
-            }
-          ],
+          "answer": {
+            "picked": [
+              "go"
+            ]
+          },
           "react": {
-            "correct": "Yes! g, o. Go.",
-            "other": "Look for g at the start: go.",
-            "tricky_word_guess": "They look alike. This one is {answer}."
+            "correct": "I go to bed. Now it makes sense!",
+            "other": "Read it out loud."
+          }
+        }
+      },
+      {
+        "say": "He and she look alike. Match them!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-homes",
+            "look": "links",
+            "homes": [
+              {
+                "name": "he"
+              },
+              {
+                "name": "she"
+              }
+            ],
+            "tie": "is",
+            "words": [
+              {
+                "text": "a girl",
+                "picture": "girl",
+                "at": [
+                  1
+                ],
+                "says": "She is a girl.",
+                "no": "Look for s, h."
+              },
+              {
+                "text": "a boy",
+                "picture": "boy",
+                "at": [
+                  0
+                ],
+                "says": "He is a boy.",
+                "no": "Look for s, h."
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "in": [
+              1,
+              0
+            ]
+          },
+          "react": {
+            "correct": "She has s, h at the start.",
+            "other": "She starts with s, h."
           }
         }
       }
@@ -548,6 +653,298 @@
             "answer": "2",
             "answerText": "he",
             "explain": "Look for h, e, all by itself."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "audio",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Find the twins.",
+            "widget": {
+              "type": "word-homes",
+              "look": "links",
+              "homes": [
+                {
+                  "name": "the"
+                },
+                {
+                  "name": "go"
+                },
+                {
+                  "name": "to"
+                }
+              ],
+              "tie": "is the same as",
+              "words": [
+                {
+                  "text": "go",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "to",
+                  "at": [
+                    2
+                  ]
+                },
+                {
+                  "text": "the",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                2,
+                0
+              ]
+            },
+            "answerText": "the, the; go, go; to, to",
+            "explain": "The, go, to."
+          },
+          {
+            "band": 1,
+            "prompt": "Finish it.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "I ",
+                [
+                  "the",
+                  "go"
+                ],
+                " up."
+              ],
+              "start": {
+                "picked": [
+                  "the"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "go"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "go"
+              ]
+            },
+            "answerText": "I go up.",
+            "explain": "I go up."
+          },
+          {
+            "band": 2,
+            "prompt": "Finish it.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "Look at Mum! ",
+                [
+                  "To",
+                  "She"
+                ],
+                " is happy."
+              ],
+              "start": {
+                "picked": [
+                  "To"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "She"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "She"
+              ]
+            },
+            "answerText": "Look at Mum! She is happy.",
+            "explain": "She is Mum."
+          },
+          {
+            "band": 2,
+            "prompt": "Finish it.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "I go ",
+                [
+                  "he",
+                  "to"
+                ],
+                " bed."
+              ],
+              "start": {
+                "picked": [
+                  "he"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "to"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "to"
+              ]
+            },
+            "answerText": "I go to bed.",
+            "explain": "I go to bed."
+          },
+          {
+            "band": 3,
+            "prompt": "Listen. What rhymes with he?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "rhymes with he"
+                },
+                {
+                  "name": "does not"
+                }
+              ],
+              "words": [
+                {
+                  "text": "she",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "to",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "me",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1,
+                0
+              ]
+            },
+            "answerText": "rhymes with he: she, me; does not: to",
+            "explain": "He, she, me."
+          },
+          {
+            "band": 3,
+            "prompt": "Mend it.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                [
+                  "To",
+                  "The"
+                ],
+                " cat can ",
+                [
+                  "he",
+                  "go"
+                ],
+                " in."
+              ],
+              "start": {
+                "picked": [
+                  "To",
+                  "he"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "The"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "go"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "The",
+                "go"
+              ]
+            },
+            "answerText": "The cat can go in.",
+            "explain": "The cat can go in."
           }
         ]
       }

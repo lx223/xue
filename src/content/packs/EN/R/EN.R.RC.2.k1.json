@@ -18,134 +18,204 @@
     "title": "What happens next?",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "icon",
-                "icon": "umbrella",
-                "alt": "umbrella"
-              },
-              {
-                "kind": "icon",
-                "icon": "cloud",
-                "alt": "cloud"
-              }
-            ]
-          }
-        },
-        "say": "Gran looks at the grey cloud. She gets her umbrella."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "cloud-with-rain",
-            "alt": "rain"
-          }
-        },
-        "say": "The clues say rain is coming. And it does!"
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "passage",
-            "title": "Muddy Rex",
-            "text": "Rex the dog ran in the mud.\nHe rolled and rolled.\nHis fur went brown.\nDad saw Rex. \"Oh, Rex!\" he said.\nDad turned on the tap...",
-            "read": true
-          }
-        },
-        "say": "Rex the dog is very muddy. Dad runs the tap. I think Rex will go to the moon! What will happen next?",
+        "say": "Rex is so muddy! Dad has the tap on. What happens next?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "passage",
-              "title": "Muddy Rex",
-              "text": "Rex the dog ran in the mud.\nHe rolled and rolled.\nHis fur went brown.\nDad saw Rex. \"Oh, Rex!\" he said.\nDad turned on the tap...",
-              "read": true
-            },
-            "options": [
+            "type": "cut-stick",
+            "look": "page",
+            "strips": [
               {
-                "label": "Rex will have a bath.",
-                "value": "Rex will have a bath."
+                "text": "Rex rolls in the mud.",
+                "pictures": [
+                  "dog"
+                ]
               },
               {
-                "label": "Rex will go to the moon.",
-                "value": "Rex will go to the moon."
+                "text": "Rex has a bath!",
+                "pictures": [
+                  "bathtub",
+                  "dog"
+                ],
+                "after": [
+                  2
+                ],
+                "why": "The bath has no water yet!"
               },
               {
-                "label": "Rex will drive a car.",
-                "value": "Rex will drive a car."
+                "text": "Dad turns on the tap.",
+                "pictures": [
+                  "man",
+                  "shower"
+                ],
+                "after": [
+                  0
+                ],
+                "why": "Why? Is Rex muddy?"
               }
             ],
-            "readOptions": true
+            "start": {
+              "on": [
+                [
+                  0
+                ]
+              ]
+            },
+            "goals": [
+              {}
+            ]
           },
-          "answer": "Rex will have a bath.",
-          "diagnose": [
-            {
-              "response": "Rex will go to the moon.",
-              "key": "ignored_clues"
-            }
-          ],
+          "answer": {
+            "on": [
+              [
+                0,
+                2,
+                1
+              ]
+            ]
+          },
           "react": {
-            "correct": "Yes! Mud and a tap are the clues.",
-            "other": "Look at the clues: mud, and a tap. It's bath time!",
-            "ignored_clues": "That was my silly guess. There are no clues for that!"
+            "correct": "Splash! You guessed what comes next!",
+            "other": "Rex is muddy. What will Dad do?"
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "passage",
-            "title": "Three Little Pigs",
-            "text": "A pig made a house of straw.\nA wolf came by.\n\"I will huff and puff!\" said the wolf.\nHe took a big, big breath...",
-            "read": true
-          }
-        },
-        "say": "The wolf takes a big breath. What will he do?",
+        "say": "The wolf takes a big breath. What next?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "passage",
-              "title": "Three Little Pigs",
-              "text": "A pig made a house of straw.\nA wolf came by.\n\"I will huff and puff!\" said the wolf.\nHe took a big, big breath...",
-              "read": true
+            "type": "word-swap",
+            "parts": [
+              "The wolf will ",
+              [
+                "sleep",
+                "blow"
+              ],
+              "."
+            ],
+            "start": {
+              "picked": [
+                "sleep"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "blow on the house",
-                "value": "blow on the house"
-              },
-              {
-                "label": "have a nap",
-                "value": "have a nap"
-              },
-              {
-                "label": "sing a song",
-                "value": "sing a song"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "blow"
+                    ]
+                  }
+                ]
               }
             ],
-            "readOptions": true
-          },
-          "answer": "blow on the house",
-          "diagnose": [
-            {
-              "response": "have a nap",
-              "key": "ignored_clues"
+            "scene": {
+              "base": {
+                "who": "wolf",
+                "to": "sheaf-of-rice"
+              },
+              "does": [
+                {
+                  "sleep": {
+                    "act": "sleep",
+                    "says": "Zzz. No, he took a big breath!"
+                  },
+                  "blow": {
+                    "size": "big",
+                    "with": [
+                      "wind-face"
+                    ],
+                    "says": "HUFF! PUFF!"
+                  }
+                }
+              ]
             }
-          ],
+          },
+          "answer": {
+            "picked": [
+              "blow"
+            ]
+          },
           "react": {
-            "correct": "Yes! He'll huff and puff.",
-            "other": "He said, \"I will huff and puff!\" So he will blow.",
-            "ignored_clues": "He said, \"I will huff and puff!\" That's not a nap."
+            "correct": "Huff, puff! The breath was a clue!",
+            "other": "He took a big, big breath. Why?"
+          }
+        }
+      },
+      {
+        "say": "Look at the clue. What comes next?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-homes",
+            "look": "links",
+            "homes": [
+              {
+                "name": "a big grey cloud",
+                "picture": "cloud"
+              },
+              {
+                "name": "an egg that cracks",
+                "picture": "egg"
+              },
+              {
+                "name": "a cake with candles",
+                "picture": "birthday-cake"
+              }
+            ],
+            "tie": "next",
+            "words": [
+              {
+                "text": "a chick",
+                "picture": "hatching-chick",
+                "at": [
+                  1
+                ],
+                "says": "Cheep!",
+                "no": "Is that what comes next?"
+              },
+              {
+                "text": "a party",
+                "picture": "balloon",
+                "at": [
+                  2
+                ],
+                "says": "Hooray!",
+                "no": "Is that what comes next?"
+              },
+              {
+                "text": "rain",
+                "picture": "cloud-with-rain",
+                "at": [
+                  0
+                ],
+                "says": "Drip, drop!",
+                "no": "Is that what comes next?"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "in": [
+              1,
+              2,
+              0
+            ]
+          },
+          "react": {
+            "correct": "You used the clues to guess!",
+            "other": "What have you seen before?"
           }
         }
       }
@@ -480,6 +550,273 @@
               "last"
             ],
             "explain": "It grows a bit, then more, then it flowers."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "text-passage",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "What comes next?",
+            "widget": {
+              "type": "cut-stick",
+              "look": "page",
+              "strips": [
+                {
+                  "text": "Ben gets in.",
+                  "after": [
+                    1
+                  ]
+                },
+                {
+                  "text": "Mum runs a bath."
+                }
+              ],
+              "start": {
+                "on": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "on": [
+                [
+                  1,
+                  0
+                ]
+              ]
+            },
+            "answerText": "Mum runs a bath. Ben gets in.",
+            "explain": "The bath comes first."
+          },
+          {
+            "band": 1,
+            "prompt": "What comes next?",
+            "widget": {
+              "type": "word-homes",
+              "look": "links",
+              "homes": [
+                {
+                  "name": "a seed",
+                  "picture": "seedling"
+                },
+                {
+                  "name": "an egg",
+                  "picture": "egg"
+                }
+              ],
+              "tie": "next",
+              "words": [
+                {
+                  "text": "a chick",
+                  "picture": "hatching-chick",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "a flower",
+                  "picture": "sunflower",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                0
+              ]
+            },
+            "answerText": "a seed, a flower; an egg, a chick",
+            "explain": "A seed grows. An egg hatches."
+          },
+          {
+            "band": 2,
+            "prompt": "What comes next?",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "It is dark. Sam is in bed. He will ",
+                [
+                  "run",
+                  "sleep"
+                ],
+                "."
+              ],
+              "start": {
+                "picked": [
+                  "run"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "sleep"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "sleep"
+              ]
+            },
+            "answerText": "It is dark. Sam is in bed. He will sleep.",
+            "explain": "We sleep at night."
+          },
+          {
+            "band": 2,
+            "prompt": "Put them in order.",
+            "widget": {
+              "type": "cut-stick",
+              "look": "page",
+              "strips": [
+                {
+                  "text": "It rains.",
+                  "after": [
+                    2
+                  ]
+                },
+                {
+                  "text": "Gran puts up her umbrella.",
+                  "after": [
+                    0
+                  ]
+                },
+                {
+                  "text": "The sky goes grey."
+                }
+              ],
+              "start": {
+                "on": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "on": [
+                [
+                  2,
+                  0,
+                  1
+                ]
+              ]
+            },
+            "answerText": "The sky goes grey. It rains. Gran puts up her umbrella.",
+            "explain": "Grey sky, rain, then the umbrella."
+          },
+          {
+            "band": 3,
+            "prompt": "What will the dog do?",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The dog sees a ball. He will ",
+                [
+                  "read it",
+                  "run to it"
+                ],
+                "."
+              ],
+              "start": {
+                "picked": [
+                  "read it"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "run to it"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "run to it"
+              ]
+            },
+            "answerText": "The dog sees a ball. He will run to it.",
+            "explain": "Dogs run to balls."
+          },
+          {
+            "band": 3,
+            "prompt": "Put them in order.",
+            "widget": {
+              "type": "cut-stick",
+              "look": "page",
+              "strips": [
+                {
+                  "text": "It hits a pin.",
+                  "after": [
+                    1
+                  ]
+                },
+                {
+                  "text": "Mia has a balloon."
+                },
+                {
+                  "text": "Bang!",
+                  "after": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "on": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "on": [
+                [
+                  1,
+                  0,
+                  2
+                ]
+              ]
+            },
+            "answerText": "Mia has a balloon. It hits a pin. Bang!",
+            "explain": "It pops after it hits the pin."
           }
         ]
       }

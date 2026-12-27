@@ -18,102 +18,180 @@
     "title": "Find the letter",
     "beats": [
       {
-        "scene": "Caption",
-        "props": {
-          "text": "m"
-        },
-        "say": "This is the letter m. It has two humps."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "n"
-        },
-        "say": "This is the letter n. It has one hump."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "b   d"
-          }
-        },
-        "say": "These two look alike. b has its tummy in front. d has its tummy behind."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "I need the letter b. I'll take this one: d! Which one is b?",
+        "say": "I want a bug. I got a dug! Oops. Swap b and d.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
-              {
-                "label": "b",
-                "value": "b"
+            "type": "word-machine",
+            "columns": [
+              [
+                "d",
+                "b",
+                "h"
+              ],
+              [
+                "u"
+              ],
+              [
+                "g"
+              ]
+            ],
+            "words": {
+              "dug": {
+                "says": "Dug. I dug a hole!"
               },
-              {
-                "label": "d",
-                "value": "d"
+              "bug": {
+                "pictures": [
+                  "bug"
+                ]
               },
+              "hug": {
+                "pictures": [
+                  "hugging-face"
+                ]
+              }
+            },
+            "start": {
+              "tiles": [
+                "d",
+                "u",
+                "g"
+              ],
+              "made": []
+            },
+            "goals": [
               {
-                "label": "t",
-                "value": "t"
+                "word": [
+                  "bug"
+                ]
               }
             ]
           },
-          "answer": "b",
-          "diagnose": [
-            {
-              "response": "d",
-              "key": "letter_lookalikes"
-            }
-          ],
+          "answer": {
+            "tiles": [
+              "b",
+              "u",
+              "g"
+            ],
+            "made": [
+              "bug"
+            ]
+          },
           "react": {
-            "correct": "Yes! Tall stick, then the tummy. That's b.",
-            "other": "Look for a tall stick with a tummy after it. That's b.",
-            "letter_lookalikes": "That's d. I picked that too! The letter b has its tummy in front."
+            "correct": "Bug! b has its tummy in front.",
+            "other": "Tap the b. Tall back, then tummy."
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "Which one is the letter s?",
+        "say": "n and m look alike! Put each letter in its home.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
               {
-                "label": "s",
-                "value": "s"
+                "name": "one hump"
               },
               {
-                "label": "z",
-                "value": "z"
+                "name": "two humps"
+              }
+            ],
+            "words": [
+              {
+                "text": "n",
+                "at": [
+                  0
+                ],
+                "says": "n has one hump.",
+                "no": "Count the humps."
               },
               {
-                "label": "o",
-                "value": "o"
+                "text": "m",
+                "at": [
+                  1
+                ],
+                "says": "m has two humps.",
+                "no": "Count the humps."
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "in": [
+              0,
+              1
+            ]
+          },
+          "react": {
+            "correct": "One hump is n. Two humps is m!",
+            "other": "Count the humps."
+          }
+        }
+      },
+      {
+        "say": "Which words start with b? Mark them for me.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "clue-hunt",
+            "text": "{bed} {dog} {bat} pig {bus}",
+            "pens": [
+              {
+                "name": "a word that starts with b"
+              }
+            ],
+            "clues": [
+              {
+                "mark": "bed",
+                "says": "b for bed!",
+                "picture": "bed"
+              },
+              {
+                "mark": "bat",
+                "says": "b for bat!",
+                "picture": "bat"
+              },
+              {
+                "mark": "bus",
+                "says": "b for bus!",
+                "picture": "bus"
+              }
+            ],
+            "traps": [
+              {
+                "mark": "dog",
+                "says": "That's d. Its tummy is behind."
+              }
+            ],
+            "start": {
+              "marks": {}
+            },
+            "goals": [
+              {
+                "found": 3
               }
             ]
           },
-          "answer": "s",
-          "diagnose": [
-            {
-              "response": "z",
-              "key": "letter_lookalikes"
+          "answer": {
+            "marks": {
+              "bed": "a word that starts with b",
+              "bat": "a word that starts with b",
+              "bus": "a word that starts with b"
             }
-          ],
+          },
           "react": {
-            "correct": "Yes! It curves like a snake.",
-            "other": "Look for the curvy one, like a snake.",
-            "letter_lookalikes": "Close! z has sharp corners. s is curvy, like a snake."
+            "correct": "Bed, bat, bus. All the bs!",
+            "other": "b has its tummy in front."
           }
         }
       }
@@ -535,6 +613,370 @@
             ],
             "answerText": "e e e",
             "explain": "Look for the line across the middle."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "audio",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Match the same letters.",
+            "widget": {
+              "type": "word-homes",
+              "look": "links",
+              "homes": [
+                {
+                  "name": "s"
+                },
+                {
+                  "name": "o"
+                },
+                {
+                  "name": "t"
+                }
+              ],
+              "tie": "is the same as",
+              "words": [
+                {
+                  "text": "t",
+                  "at": [
+                    2
+                  ]
+                },
+                {
+                  "text": "s",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "o",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                2,
+                0,
+                1
+              ]
+            },
+            "answerText": "s, s; o, o; t, t",
+            "explain": "They look just the same."
+          },
+          {
+            "band": 1,
+            "prompt": "Make the word for this picture.",
+            "widget": {
+              "type": "word-machine",
+              "columns": [
+                [
+                  "n",
+                  "m"
+                ],
+                [
+                  "a"
+                ],
+                [
+                  "p"
+                ]
+              ],
+              "words": {
+                "nap": {},
+                "map": {
+                  "pictures": [
+                    "world-map"
+                  ]
+                }
+              },
+              "show": {
+                "kind": "icon",
+                "icon": "world-map",
+                "alt": "map"
+              },
+              "start": {
+                "tiles": [
+                  "n",
+                  "a",
+                  "p"
+                ],
+                "made": []
+              },
+              "goals": [
+                {
+                  "word": [
+                    "map"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "tiles": [
+                "m",
+                "a",
+                "p"
+              ],
+              "made": [
+                "map"
+              ]
+            },
+            "answerText": "map",
+            "explain": "The word is map."
+          },
+          {
+            "band": 2,
+            "prompt": "Make the word for this picture.",
+            "widget": {
+              "type": "word-machine",
+              "columns": [
+                [
+                  "d",
+                  "b",
+                  "w"
+                ],
+                [
+                  "e"
+                ],
+                [
+                  "d"
+                ]
+              ],
+              "words": {
+                "bed": {
+                  "pictures": [
+                    "bed"
+                  ]
+                },
+                "wed": {}
+              },
+              "show": {
+                "kind": "icon",
+                "icon": "bed",
+                "alt": "bed"
+              },
+              "start": {
+                "tiles": [
+                  "w",
+                  "e",
+                  "d"
+                ],
+                "made": []
+              },
+              "goals": [
+                {
+                  "word": [
+                    "bed"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "tiles": [
+                "b",
+                "e",
+                "d"
+              ],
+              "made": [
+                "bed"
+              ]
+            },
+            "answerText": "bed",
+            "explain": "The word is bed."
+          },
+          {
+            "band": 2,
+            "prompt": "What do they start with?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "starts with d"
+                },
+                {
+                  "name": "starts with b"
+                }
+              ],
+              "words": [
+                {
+                  "text": "duck",
+                  "picture": "duck",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "ball",
+                  "picture": "soccer-ball",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "dog",
+                  "picture": "dog",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1,
+                0
+              ]
+            },
+            "answerText": "starts with d: dog, duck; starts with b: ball",
+            "explain": "Dog and duck start with d."
+          },
+          {
+            "band": 3,
+            "prompt": "Make the word for this picture.",
+            "widget": {
+              "type": "word-machine",
+              "columns": [
+                [
+                  "b",
+                  "d"
+                ],
+                [
+                  "o"
+                ],
+                [
+                  "g"
+                ]
+              ],
+              "words": {
+                "bog": {},
+                "dog": {
+                  "pictures": [
+                    "dog"
+                  ]
+                }
+              },
+              "show": {
+                "kind": "icon",
+                "icon": "dog",
+                "alt": "dog"
+              },
+              "start": {
+                "tiles": [
+                  "b",
+                  "o",
+                  "g"
+                ],
+                "made": []
+              },
+              "goals": [
+                {
+                  "word": [
+                    "dog"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "tiles": [
+                "d",
+                "o",
+                "g"
+              ],
+              "made": [
+                "dog"
+              ]
+            },
+            "answerText": "dog",
+            "explain": "The word is dog."
+          },
+          {
+            "band": 3,
+            "prompt": "What do they start with?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "starts with p"
+                },
+                {
+                  "name": "starts with b"
+                }
+              ],
+              "words": [
+                {
+                  "text": "pig",
+                  "picture": "pig",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "bee",
+                  "picture": "honeybee",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "pen",
+                  "picture": "pen",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1,
+                0
+              ]
+            },
+            "answerText": "starts with p: pig, pen; starts with b: bee",
+            "explain": "Pig and pen start with p."
           }
         ]
       }
