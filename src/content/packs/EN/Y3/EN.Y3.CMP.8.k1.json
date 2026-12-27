@@ -18,116 +18,225 @@
     "title": "Too short, too long, just right",
     "beats": [
       {
-        "scene": "Caption",
-        "props": {
-          "text": "fragment: The cat on the roof."
-        },
-        "say": "What about it? Something's missing."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "run-on: I got up I had toast I went out."
-        },
-        "say": "Three sentences squashed into one, with nothing to join them."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "bed",
-            "alt": "bed"
-          }
-        },
-        "say": "\"Under the bed with the dog.\" I put a full stop, so it's a sentence! Is it?",
+        "say": "\"Under the bed with the dog.\" It has a capital and a full stop, so it must be a sentence! Add trucks until it is one.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "bed",
-              "alt": "bed"
+            "type": "sentence-train",
+            "trucks": [
+              {
+                "id": "t0",
+                "text": "under the bed",
+                "job": "where",
+                "pictures": [
+                  "bed"
+                ]
+              },
+              {
+                "id": "t1",
+                "text": "with the dog",
+                "job": "how",
+                "pictures": [
+                  "dog"
+                ]
+              },
+              {
+                "id": "t2",
+                "text": "I",
+                "job": "who",
+                "pictures": [
+                  "child"
+                ]
+              },
+              {
+                "id": "t3",
+                "text": "hid",
+                "job": "does"
+              },
+              {
+                "id": "t4",
+                "text": "a slipper",
+                "job": "who"
+              }
+            ],
+            "signs": {
+              "who": "who or what",
+              "does": "does what",
+              "where": "where",
+              "how": "with who"
             },
-            "options": [
+            "start": {
+              "trucks": [
+                "t0",
+                "t1"
+              ]
+            },
+            "goals": [
               {
-                "label": "No. We don't know who did what.",
-                "value": "No. We don't know who did what."
-              },
-              {
-                "label": "Yes. It has a full stop.",
-                "value": "Yes. It has a full stop."
-              },
-              {
-                "label": "Yes. It has six words.",
-                "value": "Yes. It has six words."
+                "jobs": [
+                  [
+                    "who",
+                    "does",
+                    "where",
+                    "how"
+                  ],
+                  [
+                    "who",
+                    "does",
+                    "how",
+                    "where"
+                  ],
+                  [
+                    "where",
+                    "who",
+                    "does",
+                    "how"
+                  ],
+                  [
+                    "where",
+                    "how",
+                    "who",
+                    "does"
+                  ],
+                  [
+                    "how",
+                    "where",
+                    "who",
+                    "does"
+                  ],
+                  [
+                    "how",
+                    "who",
+                    "does",
+                    "where"
+                  ]
+                ],
+                "without": [
+                  "t4"
+                ]
               }
             ]
           },
-          "answer": "No. We don't know who did what.",
-          "diagnose": [
-            {
-              "response": "Yes. It has a full stop.",
-              "key": "fragment_as_sentence"
-            },
-            {
-              "response": "Yes. It has six words.",
-              "key": "fragment_as_sentence"
-            }
-          ],
+          "answer": {
+            "trucks": [
+              "t2",
+              "t3",
+              "t0",
+              "t1"
+            ]
+          },
           "react": {
-            "correct": "Right! It's only a bit of one.",
-            "other": "Who was under the bed? What did they do? It needs a someone and a verb: a fragment.",
-            "fragment_as_sentence": "Something is missing. A whole one is: {answer}."
+            "correct": "Now we know who, and what they did. It's whole!",
+            "other": "Who was under the bed? What did they do?"
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "It was late we went home."
-          }
-        },
-        "say": "How can I fix this?",
+        "say": "This one goes on and on! Put in the stops, and I can breathe.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "marked",
-              "text": "It was late we went home."
+            "type": "punctuate",
+            "start": {
+              "text": "We got to the beach it was hot I ran into the sea."
             },
-            "options": [
+            "goals": [
               {
-                "label": "It was late, so we went home.",
-                "value": "It was late, so we went home."
-              },
-              {
-                "label": "It was late, we went home.",
-                "value": "It was late, we went home."
-              },
-              {
-                "label": "It was late we, went home.",
-                "value": "It was late we, went home."
+                "text": [
+                  "We got to the beach. It was hot. I ran into the sea."
+                ]
               }
+            ],
+            "pens": [
+              ".",
+              "capital",
+              ","
             ]
           },
-          "answer": "It was late, so we went home.",
-          "diagnose": [
-            {
-              "response": "It was late, we went home.",
-              "key": "comma_before_and"
-            },
-            {
-              "response": "It was late we, went home.",
-              "key": "comma_before_and"
-            }
-          ],
+          "answer": {
+            "text": "We got to the beach. It was hot. I ran into the sea."
+          },
           "react": {
-            "correct": "Yes! A joining word does it.",
-            "other": "Join them with a word like \"so\". Or use a full stop.",
-            "comma_before_and": "The and does the last join. It's {answer}."
+            "correct": "Three ideas, three sentences. Aah, that's better!",
+            "other": "Read it out loud. Where does an idea finish?"
+          }
+        }
+      },
+      {
+        "say": "Too short, too long, or just right? You be the judge!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
+              {
+                "name": "too short: a bit is missing"
+              },
+              {
+                "name": "too long: a run-on"
+              },
+              {
+                "name": "just right"
+              }
+            ],
+            "words": [
+              {
+                "text": "I ran it chased me I fell.",
+                "at": [
+                  1
+                ],
+                "says": "Puff, puff!",
+                "no": "How many ideas are in there?"
+              },
+              {
+                "text": "Stop!",
+                "at": [
+                  2
+                ],
+                "says": "One word, and it's whole. It's a command.",
+                "no": "Can you do what it says?"
+              },
+              {
+                "text": "The tree fell with a crash.",
+                "at": [
+                  2
+                ],
+                "says": "Timber!",
+                "no": "Is there a who, and what it did?"
+              },
+              {
+                "text": "The old tree by the river.",
+                "at": [
+                  0
+                ],
+                "says": "What about it?",
+                "no": "Does it say what the tree did?"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "in": [
+              1,
+              2,
+              2,
+              0
+            ]
+          },
+          "react": {
+            "correct": "Even one word can be whole, and a long one can be broken!",
+            "other": "Is there a who and a does? How many ideas?"
           }
         }
       }
@@ -417,6 +526,265 @@
             "bucket": "run-on",
             "band": 3,
             "label": "He knocked nobody came he left."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Make it a whole sentence.",
+            "widget": {
+              "type": "sentence-train",
+              "trucks": [
+                {
+                  "id": "t0",
+                  "text": "the green parrot",
+                  "pictures": [
+                    "parrot"
+                  ]
+                },
+                {
+                  "id": "t1",
+                  "text": "flew away"
+                },
+                {
+                  "id": "t2",
+                  "text": "in the"
+                }
+              ],
+              "start": {
+                "trucks": [
+                  "t0"
+                ]
+              },
+              "goals": [
+                {
+                  "says": [
+                    "The green parrot flew away."
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "trucks": [
+                "t0",
+                "t1"
+              ]
+            },
+            "answerText": "The green parrot flew away.",
+            "explain": "Now it says what the parrot did."
+          },
+          {
+            "band": 1,
+            "prompt": "Split the run-on.",
+            "widget": {
+              "type": "punctuate",
+              "start": {
+                "text": "The bell rang we went in."
+              },
+              "goals": [
+                {
+                  "text": [
+                    "The bell rang. We went in."
+                  ]
+                }
+              ],
+              "pens": [
+                ".",
+                "capital"
+              ]
+            },
+            "answer": {
+              "text": "The bell rang. We went in."
+            },
+            "answerText": "The bell rang. We went in.",
+            "explain": "Two ideas, two sentences."
+          },
+          {
+            "band": 2,
+            "prompt": "Sort them.",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "a fragment: a bit is missing"
+                },
+                {
+                  "name": "a whole sentence"
+                }
+              ],
+              "words": [
+                {
+                  "text": "My best friend Amir.",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "We hid.",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "Behind the old shed.",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1,
+                0
+              ]
+            },
+            "answerText": "a fragment: a bit is missing: Behind the old shed., My best friend Amir.; a whole sentence: We hid.",
+            "explain": "We hid is short, but it says who and what."
+          },
+          {
+            "band": 2,
+            "prompt": "Mend the run-on with a joining word.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "I was cold",
+                [
+                  " I",
+                  ", so I"
+                ],
+                " put on my coat."
+              ],
+              "start": {
+                "picked": [
+                  " I"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        ", so I"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                ", so I"
+              ]
+            },
+            "answerText": "I was cold, so I put on my coat.",
+            "explain": "So joins the two ideas."
+          },
+          {
+            "band": 3,
+            "prompt": "Sort them.",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "fragment"
+                },
+                {
+                  "name": "run-on"
+                },
+                {
+                  "name": "whole sentence"
+                }
+              ],
+              "words": [
+                {
+                  "text": "It was late we were tired.",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "When the lights went out.",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "When it got dark, we went home.",
+                  "at": [
+                    2
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                0,
+                2
+              ]
+            },
+            "answerText": "fragment: When the lights went out.; run-on: It was late we were tired.; whole sentence: When it got dark, we went home.",
+            "explain": "\"When the lights went out\" leaves us waiting: what happened then?"
+          },
+          {
+            "band": 3,
+            "prompt": "There are three ideas. Mend them.",
+            "widget": {
+              "type": "punctuate",
+              "start": {
+                "text": "The boat rocked I held on tight a whale swam past."
+              },
+              "goals": [
+                {
+                  "text": [
+                    "The boat rocked. I held on tight. A whale swam past."
+                  ]
+                }
+              ],
+              "pens": [
+                ".",
+                "capital",
+                ","
+              ]
+            },
+            "answer": {
+              "text": "The boat rocked. I held on tight. A whale swam past."
+            },
+            "answerText": "The boat rocked. I held on tight. A whale swam past.",
+            "explain": "The boat, then me, then the whale."
           }
         ]
       }

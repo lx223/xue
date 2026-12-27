@@ -18,95 +18,311 @@
     "title": "Words that travel in pairs",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "either... or / neither... nor / both... and / not only... but also / whether... or"
-          }
-        },
-        "say": "Like a pair of socks: they belong together."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "She not only SINGS but also DANCES."
-        },
-        "say": "Verb and verb. Keep the two halves the same shape."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "\"I like neither sprouts or cabbage.\" One of my socks doesn't match! What should it be?",
+        "say": "\"I like neither sprouts or cabbage.\" One of my socks doesn't match! Some words only travel in pairs.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "word-homes",
+            "look": "links",
+            "homes": [
               {
-                "label": "neither sprouts nor cabbage",
-                "value": "neither sprouts nor cabbage"
+                "name": "neither",
+                "picture": "cross-mark"
               },
               {
-                "label": "neither sprouts and cabbage",
-                "value": "neither sprouts and cabbage"
+                "name": "either",
+                "picture": "red-question-mark"
               },
               {
-                "label": "not sprouts neither cabbage",
-                "value": "not sprouts neither cabbage"
+                "name": "both",
+                "picture": "plus"
+              },
+              {
+                "name": "not only",
+                "picture": "star"
               }
+            ],
+            "tie": "goes with",
+            "words": [
+              {
+                "text": "but also",
+                "at": [
+                  3
+                ],
+                "says": "Not only fast, but also quiet!",
+                "no": "Say them together. Do they sound right?"
+              },
+              {
+                "text": "nor",
+                "at": [
+                  0
+                ],
+                "says": "Neither rain nor snow!",
+                "no": "Say them together. Do they sound right?"
+              },
+              {
+                "text": "or",
+                "at": [
+                  1
+                ],
+                "says": "Either tea or milk.",
+                "no": "Say them together. Do they sound right?"
+              },
+              {
+                "text": "and",
+                "at": [
+                  2
+                ],
+                "says": "Both cats and dogs.",
+                "no": "Say them together. Do they sound right?"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
             ]
           },
-          "answer": "neither sprouts nor cabbage",
-          "diagnose": [
-            {
-              "response": "neither sprouts and cabbage",
-              "key": "conjunction_mixup"
-            },
-            {
-              "response": "not sprouts neither cabbage",
-              "key": "conjunction_mixup"
-            }
-          ],
+          "answer": {
+            "in": [
+              3,
+              0,
+              1,
+              2
+            ]
+          },
           "react": {
-            "correct": "Yes! N with n.",
-            "other": "Neither goes with nor. They both start with n!",
-            "conjunction_mixup": "That word joins them in a different way. We need {answer}."
+            "correct": "Neither, nor. Either, or. Both, and. All the socks are in pairs!",
+            "other": "Say each pair out loud."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "door",
-            "alt": "door"
-          }
-        },
-        "say": "\"Either you leave, ___ I do.\" Finish it.",
+        "say": "I want TWO dinners tonight! Swap the pair of words, and watch my plate.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "show": {
-              "kind": "icon",
-              "icon": "door",
-              "alt": "door"
+            "type": "word-swap",
+            "parts": [
+              "I'll have ",
+              [
+                "both",
+                "either",
+                "neither"
+              ],
+              " soup ",
+              [
+                "or",
+                "and",
+                "nor"
+              ],
+              " pie."
+            ],
+            "start": {
+              "picked": [
+                "both",
+                "or"
+              ]
             },
-            "type": "fill-blanks",
-            "text": "{0}",
-            "blanks": [
+            "goals": [
               {
-                "input": "text"
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "and"
+                    ]
+                  }
+                ],
+                "key": "p1"
+              },
+              {
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "both"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "means": [
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "both"
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "and"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "steaming-bowl",
+                  "pie"
+                ],
+                "says": "Two dinners! Yum!"
+              },
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "either"
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "or"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "steaming-bowl",
+                  "red-question-mark",
+                  "pie"
+                ],
+                "says": "Only one. I can't choose!"
+              },
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "neither"
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "nor"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "cross-mark"
+                ],
+                "says": "No tea at all? That's cruel."
               }
             ]
           },
-          "answer": [
-            "or"
-          ],
+          "answer": {
+            "picked": [
+              "both",
+              "and"
+            ]
+          },
           "react": {
-            "correct": "Yes! Either, or.",
-            "other": "Either always goes with or."
+            "correct": "Both, and: two dinners, please! Now try the other pairs, and see what I lose.",
+            "other": "I'd like two dinners. Which pair gives me both?",
+            "p1": "I'm very hungry. I want two dinners!"
+          }
+        }
+      },
+      {
+        "say": "One more rule. The two halves should be the same shape. This one limps!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-swap",
+            "parts": [
+              "She not only ",
+              [
+                "sings",
+                "singing"
+              ],
+              " but also ",
+              [
+                "to dance",
+                "dances"
+              ],
+              ". He is both ",
+              [
+                "brave",
+                "bravely"
+              ],
+              " and ",
+              [
+                "has kindness",
+                "kind"
+              ],
+              "."
+            ],
+            "start": {
+              "picked": [
+                "sings",
+                "to dance",
+                "brave",
+                "has kindness"
+              ]
+            },
+            "goals": [
+              {
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "dances"
+                    ]
+                  }
+                ],
+                "key": "p1"
+              },
+              {
+                "are": [
+                  {
+                    "place": 3,
+                    "words": [
+                      "kind"
+                    ]
+                  }
+                ],
+                "key": "p3"
+              },
+              {
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "sings"
+                    ]
+                  },
+                  {
+                    "place": 2,
+                    "words": [
+                      "brave"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "answer": {
+            "picked": [
+              "sings",
+              "dances",
+              "brave",
+              "kind"
+            ]
+          },
+          "react": {
+            "correct": "Sings and dances. Brave and kind. Now it walks on two good legs!",
+            "other": "Look at the first half. Copy its shape.",
+            "p1": "Sings is a verb like this: she sings, she...",
+            "p3": "Brave is an adjective. Find another one."
           }
         }
       }
@@ -346,6 +562,327 @@
               }
             ],
             "explain": "His hat, his way: two matching halves."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Finish the pairs.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "Either you leave, ",
+                [
+                  "and",
+                  "or"
+                ],
+                " I do. Neither of us will win, ",
+                [
+                  "or",
+                  "nor"
+                ],
+                " should we."
+              ],
+              "start": {
+                "picked": [
+                  "and",
+                  "or"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "or"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "nor"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "or",
+                "nor"
+              ]
+            },
+            "answerText": "Either you leave, or I do. Neither of us will win, nor should we.",
+            "explain": "Either goes with or. Neither goes with nor."
+          },
+          {
+            "band": 1,
+            "prompt": "Which word is its partner?",
+            "widget": {
+              "type": "word-homes",
+              "look": "links",
+              "homes": [
+                {
+                  "name": "both"
+                },
+                {
+                  "name": "neither"
+                }
+              ],
+              "tie": "goes with",
+              "words": [
+                {
+                  "text": "nor",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "and",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                0
+              ]
+            },
+            "answerText": "both, and; neither, nor",
+            "explain": "Both, and. Neither, nor."
+          },
+          {
+            "band": 2,
+            "prompt": "Mend the pairs.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The cave was not only dark ",
+                [
+                  "and",
+                  "but also"
+                ],
+                " damp. We had neither a torch ",
+                [
+                  "or",
+                  "nor"
+                ],
+                " a map."
+              ],
+              "start": {
+                "picked": [
+                  "and",
+                  "or"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "but also"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "nor"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "but also",
+                "nor"
+              ]
+            },
+            "answerText": "The cave was not only dark but also damp. We had neither a torch nor a map.",
+            "explain": "Not only, but also. Neither, nor."
+          },
+          {
+            "band": 2,
+            "prompt": "Make the halves match.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "You can either walk or ",
+                [
+                  "cycling",
+                  "cycle",
+                  "a bike"
+                ],
+                "."
+              ],
+              "start": {
+                "picked": [
+                  "cycling"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "cycle"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "cycle"
+              ]
+            },
+            "answerText": "You can either walk or cycle.",
+            "explain": "Walk and cycle are both plain verbs."
+          },
+          {
+            "band": 3,
+            "prompt": "Join the two ideas, using a pair.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                [
+                  "Either",
+                  "Not only"
+                ],
+                " did it rain, ",
+                [
+                  "or",
+                  "but"
+                ],
+                " it ",
+                [
+                  "nor",
+                  "also"
+                ],
+                " snowed!"
+              ],
+              "start": {
+                "picked": [
+                  "Either",
+                  "or",
+                  "nor"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "Not only"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "but"
+                      ]
+                    },
+                    {
+                      "place": 2,
+                      "words": [
+                        "also"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "Not only",
+                "but",
+                "also"
+              ]
+            },
+            "answerText": "Not only did it rain, but it also snowed!",
+            "explain": "Not only did it rain, but it also snowed."
+          },
+          {
+            "band": 3,
+            "prompt": "Which ones are well balanced?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "balanced"
+                },
+                {
+                  "name": "lopsided"
+                }
+              ],
+              "words": [
+                {
+                  "text": "both quick and clever",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "either swimming or to run",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "neither rich nor famous",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1,
+                0
+              ]
+            },
+            "answerText": "balanced: both quick and clever, neither rich nor famous; lopsided: either swimming or to run",
+            "explain": "Swimming and to run are different shapes."
           }
         ]
       }
