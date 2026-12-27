@@ -1316,3 +1316,73 @@ button.so-thing { border-color: #cbd5e1; background: #fff; cursor: pointer; }
 .bs-solve p { margin: 0; font-size: 18px; font-weight: 700; }
 .bs .w-check { display: flex; justify-content: center; gap: 8px; }
 @media (prefers-reduced-motion: reduce) { .bs-beam, .bs-pan { transition: none; } }
+
+/* The word machine: the word in its window, and the tiles that can drop into each column. */
+.wm { gap: 8px; }
+.wm-screen { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; width: min(460px, 100%); min-height: 96px; padding: 8px 14px; border-radius: 16px; background: #dcfce7; }
+.wm-screen[data-odd] { background: #f1f5f9; }
+.wm-screen > div { display: flex; gap: 4px; min-height: 76px; align-items: center; animation: wm-in 0.35s ease-out; }
+.wm-screen img { width: 76px; height: 76px; }
+.wm-screen div > img:nth-last-child(n + 2), .wm-screen div > img:nth-last-child(n + 2) ~ img { width: 52px; height: 52px; }
+.wm-screen p { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.25; text-align: left; }
+.wm-screen p > span { display: block; }
+.wm-screen p b { padding: 0 5px; border-radius: 6px; background: #fde68a; }
+.wm-machine { display: grid; justify-items: center; gap: 8px; max-width: 100%; padding: 10px; border-radius: 18px; background: #1e3a8a; }
+.wm-columns { display: flex; justify-content: center; align-items: flex-start; }
+.wm-column { display: grid; min-width: 60px; }
+.wm-choices { display: grid; gap: 6px; padding: 0 4px; }
+.wm-choices[data-many] { grid-template-columns: 1fr 1fr; }
+.wm-machine > .wm-choices { display: flex; flex-wrap: wrap; justify-content: center; }
+.wm-tile { display: grid; place-items: center; min-height: 68px; margin-bottom: 8px; padding: 0 6px; background: #fff; color: #1c1917; font-size: 42px; font-weight: 700; line-height: 1; animation: wm-drop 0.25s ease-out; }
+.wm-column:first-child .wm-tile { border-radius: 12px 0 0 12px; }
+.wm-column:last-child .wm-tile { border-radius: 0 12px 12px 0; }
+.wm-tile[data-empty] { background: repeating-linear-gradient(45deg, #fff 0 8px, #e2e8f0 8px 16px); }
+.wm-choices button { min-width: 50px; min-height: 46px; padding: 0 8px; border: 3px solid transparent; border-radius: 10px; background: #dbeafe; color: #1c1917; font: inherit; font-size: 26px; font-weight: 700; line-height: 1; cursor: pointer; }
+.wm-choices button[aria-pressed="true"] { border-color: #f59e0b; background: #fef3c7; }
+.wm-choices button:focus-visible { outline: 4px solid var(--gold); outline-offset: 2px; }
+.wm-choices button[aria-label="nothing"]::before { content: "–"; color: #475569; }
+.wm-made { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; min-height: 28px; margin: 0; padding: 0; list-style: none; }
+.wm-made li { padding: 2px 12px; border-radius: 99px; background: #bbf7d0; color: #14532d; font-size: 16px; font-weight: 700; }
+.wm .w-check, .wc .w-check, .wq .w-check { display: flex; justify-content: center; gap: 8px; }
+.together[data-done] .wm-choices { display: none; }
+.wm-machine > .wm-columns:not(:last-child) .wm-tile { margin-bottom: 0; }
+@keyframes wm-drop { from { transform: translateY(26px); opacity: 0; } }
+@keyframes wm-in { from { transform: scale(0.7); } }
+
+/* Scissors for a word. */
+.wc { gap: 10px; }
+.wc-picture { width: 92px; height: 92px; }
+.wc-word { --pitch: min(52px, calc((100cqw - 14px * (var(--pieces) - 1)) / var(--letters))); display: flex; justify-content: center; gap: 14px; width: 100%; min-height: 128px; padding: 26px 0 0; container-type: inline-size; touch-action: none; cursor: pointer; user-select: none; }
+.wc-piece { display: grid; align-content: start; justify-items: center; gap: 5px; }
+.wc-letters { display: flex; padding: 6px 0; border-radius: 10px; background: #fff; box-shadow: 0 0 0 2px #cbd5e1; }
+.wc-letters > span { position: relative; display: grid; place-items: center; width: var(--pitch); height: 58px; font-size: calc(var(--pitch) * 0.98); font-weight: 700; line-height: 1; }
+.wc-letters button { position: absolute; z-index: 1; top: -6px; bottom: -6px; left: 100%; width: 12px; padding: 0; border: 0; background: none; translate: -50% 0; pointer-events: none; }
+.wc-letters button::before { content: ""; position: absolute; inset: 14px 5px; border-left: 2px dotted #94a3b8; }
+.wc-letters button[aria-pressed="true"] { left: calc(100% + 7px); }
+.wc-letters button i { position: absolute; bottom: 100%; left: 50%; translate: -50% 0; color: #b91c1c; font-size: 30px; font-style: normal; line-height: 1; rotate: 90deg; opacity: 0; }
+.wc-letters button i::before { content: "✂"; }
+.wc-letters button[data-aim] i, .wc-letters button:focus-visible i { opacity: 1; }
+.wc-letters button[data-aim]::before, .wc-letters button:focus-visible::before { border-left: 3px dashed #b91c1c; inset: -4px 4px; }
+.wc-letters button:focus-visible { outline: 4px solid var(--gold); }
+.wc-piece[data-paint="0"] .wc-letters { background: #bfdbfe; box-shadow: 0 0 0 2px #1d4ed8; }
+.wc-piece[data-paint="1"] .wc-letters { background: #fde68a; box-shadow: 0 0 0 2px #a16207; }
+.wc-piece[data-paint="2"] .wc-letters { background: #bbf7d0; box-shadow: 0 0 0 2px #15803d; }
+.wc-piece[data-paint="3"] .wc-letters { background: #e9d5ff; box-shadow: 0 0 0 2px #7e22ce; }
+.wc-dot { width: 13px; height: 13px; border-radius: 99px; background: #1e3a8a; }
+.wc-dot[data-team] { width: 80%; height: 9px; }
+.wc-clap { font-size: 24px; font-style: normal; line-height: 1; animation: wm-in 0.3s ease-out; }
+.wc-piece small { max-width: 110px; font-size: 16px; font-weight: 700; line-height: 1.15; text-align: center; }
+.together[data-done] :is(.wc-count span, .wc-letters button) { display: none; }
+.wc-count { margin: 0; font-size: 20px; font-weight: 700; }
+
+/* The squasher: two words, and the letters that pop out of them. */
+.wq { gap: 10px; }
+.wq-words { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; max-width: 100%; padding: 14px 8px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 2px #cbd5e1; }
+.wq-words > span { display: flex; gap: 2px; min-width: 0; }
+.wq-words button { flex: 0 1 46px; width: 46px; min-width: 0; height: 62px; padding: 0; border: 0; border-bottom: 4px solid #93c5fd; border-radius: 10px; background: #eff6ff; color: #1c1917; font: inherit; font-size: 40px; font-weight: 700; line-height: 1; cursor: pointer; }
+.wq-words button[data-mark] { border-color: #f59e0b; background: #fef3c7; color: #b91c1c; animation: wm-drop 0.25s ease-out; }
+.wq-words button:focus-visible { outline: 4px solid var(--gold); outline-offset: 2px; }
+.wq-out { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 5px; min-height: 34px; margin: 0; font-size: 18px; font-weight: 700; }
+.wq-out b { padding: 1px 10px; border-radius: 8px; background: #e7e5e4; }
+.wq-out span { width: 100%; text-align: center; }
+@media (prefers-reduced-motion: reduce) { .wm-screen > div, .wm-tile, .wc-clap, .wq-words button { animation: none !important; } }
