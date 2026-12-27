@@ -1028,6 +1028,26 @@ export const GALLERY: GalleryDemo[] = [
     },
   },
   {
+    type: "food-web",
+    title: "Feed the hunter",
+    unit: "SC.Y2.LIV.4.k2",
+    params: {
+      vars: { i: { int: [0, 1] } },
+      rep: "picture",
+      prompt: "Make a food chain that feeds the {at(['fox', 'owl'], i)}.",
+      widget: {
+        type: "food-web",
+        game: "chain",
+        lives: ["{at(['fox', 'owl'], i)}", "wheat", "mouse"],
+        start: { did: [] },
+        goals: [{ fed: true }],
+      },
+      answer: "{did: ['0:wheat', '1:mouse', '2:' + at(['fox', 'owl'], i), 'sun']}",
+      answerText: "Wheat, then mouse, then {at(['fox', 'owl'], i)}.",
+      explain: "A food chain starts with a plant. The arrows show where the food goes.",
+    },
+  },
+  {
     type: "word-swap",
     title: "Be the editor",
     unit: "EN.Y3.CMP.3.k1",

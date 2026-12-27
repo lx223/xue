@@ -916,3 +916,21 @@ test("a key is made by asking questions, and a question that all say yes to is n
   await expect(page.locator('[data-group="y"]')).toHaveText(/duck.*bee/);
   await expect(bubble(page)).toContainText("Wings splits them two and two.");
 });
+
+test("the biggest animal can't be the producer: only a plant gets food from the sun", async ({ page }) => {
+  await openScienceStory(page, /^Living things/, "Who makes the food?", "Y4");
+  await button(page, "☀️ Let the sun shine").click();
+  await expect(page.getByText("The hawk got nothing.")).toBeVisible();
+  await expect(page.locator('.fw-place[data-fed="true"]')).toHaveText(/oak tree/);
+  await expect(bubble(page)).toContainText("the oak is the producer");
+});
+
+test("cutting down the trees sends the owls away, and then there are more mice", async ({ page }) => {
+  await openScienceStory(page, /^Living things/, "When a habitat changes", "Y4");
+  await button(page, "Take out the oak trees").click();
+  await button(page, "⏳ Let a year go by").click();
+  await expect(page.getByText("No owls left!")).toBeVisible();
+  await button(page, "⏳ Let a year go by").click();
+  await expect(page.locator('[data-herd="mouse"] [data-up]')).toBeVisible();
+  await expect(bubble(page)).toContainText("the mice grew in number");
+});

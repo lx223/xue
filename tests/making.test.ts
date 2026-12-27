@@ -13,6 +13,7 @@ import { type NetProps, netIs, netProblems, packetsOf, toggleLink, wayFrom } fro
 import { canCrawl, type FindProps, findIs, findProblems, indexOf, results } from "../src/core/making/searching";
 import { dishNow, labIs, type LabProps, labProblems } from "../src/core/making/materials";
 import { belongs, canSort, hoopOf, sortIs, sortNow, sortProblems, type SortProps } from "../src/core/making/sorting";
+import { canFeed, chainNow, feedIs, feedProblems, type FeedProps, LIVES, webNow } from "../src/core/making/feeding";
 import { answers, ASKS, finds, LOOKS, THINGS } from "../src/core/making/things";
 import { cutStrip, paintOut, pasteIn, relight, thinksNow, trickIs, trickProblems, type TrickProps } from "../src/core/making/tricks";
 import { addClip, dropClip, lengthOf, moveClip, secondsOf, trimClip, videoIs, videoProblems, type VideoProps } from "../src/core/making/video";
@@ -730,6 +731,65 @@ describe("sorting games", () => {
     expect(sortProblems({ ...boxes, things: ["bat", "trout"], start, goals: [] }, { did: ["bat>fish"] })).toEqual(['"trout" doesn\'t belong in just one box', '"bat>fish" can\'t be done']);
     expect(sortProblems({ ...rule, things: ["key", "coin"], start, goals: [] }, start)).toEqual(['"shiny" can\'t be told from the rule']);
     expect(sortProblems({ ...tree, things: ["duck", "book"], asks: ["feathers"], start, goals: [] }, start)).toEqual(['"book" has no answer to "feathers"']);
+  });
+});
+
+describe("food chains and food webs", () => {
+  it("knows something to eat, and a picture, for everything that lives there", () => {
+    for (const [id, { eats, from }] of Object.entries(LIVES)) {
+      expect(THINGS[id], id).toBeDefined();
+      for (const food of [...eats, ...(from ?? [])]) expect(LIVES[food], `${id}: ${food}`).toBeDefined();
+    }
+  });
+
+  const chain: FeedProps = { game: "chain", lives: ["fox", "grass", "rabbit"] };
+  const right = ["0:grass", "1:rabbit", "2:fox", "sun"];
+  it("starts the food in a plant, and sends it the way the arrows point", () => {
+    expect(chainNow(chain, { did: right })).toMatchObject({ fed: ["grass", "rabbit", "fox"], note: "The food got all the way along!" });
+    expect(chainNow(chain, { did: ["0:grass", "1:fox", "2:rabbit", "sun"] })).toMatchObject({ fed: ["grass"], note: "The food stops! A fox doesn't eat grass." });
+    expect(chainNow(chain, { did: ["0:fox", "1:rabbit", "sun"] }).note).toBe("Nothing here can make food from sunlight!");
+    expect(chainNow(chain, { did: ["flip:1", ...right] })).toMatchObject({ fed: ["grass", "rabbit"], note: "The fox got nothing. No arrow brings it any food." });
+    const back = ["0:fox", "1:rabbit", "2:grass", "flip:0", "flip:1", "sun"];
+    expect(feedIs({ did: back }, { fed: true }, chain)).toBe(true);
+  });
+  it("wants the sun after the last change, and every place filled", () => {
+    expect(feedIs({ did: right }, { fed: true }, chain)).toBe(true);
+    expect(feedIs({ did: right.slice(0, -1) }, { fed: true }, chain)).toBe(false);
+    expect(feedIs({ did: ["0:grass", "1:rabbit", "sun"] }, { fed: true }, chain)).toBe(false);
+    expect(feedIs({ did: ["0:grass", "1:rabbit", "sun"] }, { fed: ["rabbit"] }, chain)).toBe(true);
+    expect(feedIs({ did: ["0:fox", "sun"] }, { hungry: "fox" }, chain)).toBe(true);
+  });
+
+  const field: FeedProps = { game: "web", lives: ["grass", "wheat", "rabbit", "mouse", "fox", "oak", "owl"], drought: true };
+  const last = (did: string[]) => webNow(field, { did }).counts.at(-1)!;
+  it("stays as it is until somebody changes it", () => {
+    for (const lives of [field.lives, ["pondweed", "tadpole", "trout", "otter"], ["apple-tree", "bee", "apples", "blackbird"]]) {
+      const { counts, note } = webNow({ game: "web", lives }, { did: ["year", "year", "year"] });
+      expect(counts[3]).toEqual(counts[0]);
+      expect(note).toBe("Nothing changed this year.");
+    }
+  });
+  it("lets one change go through the whole web", () => {
+    expect(feedIs({ did: ["-fox", "year", "year", "year"] }, { more: ["rabbit"], fewer: ["grass"], took: ["fox"], years: 3 }, field)).toBe(true);
+    expect(last(["-rabbit", "year"]).mouse).toBeLessThan(LIVES.mouse.usual);
+    expect(last(["-oak", "year"]).owl).toBe(0);
+    expect(last(["dry", "year", "year", "year", "year"])).toMatchObject({ grass: 0, rabbit: 0, oak: 0 });
+    const garden: FeedProps = { game: "web", lives: ["apple-tree", "bee", "apples", "blackbird"] };
+    expect(feedIs({ did: ["-bee", "year", "year", "year"] }, { gone: ["apples"], fewer: ["blackbird"] }, garden)).toBe(true);
+  });
+  it("brings nothing back that has nobody left to have young, until the child does", () => {
+    expect(last(["-rabbit", "year", "year"]).rabbit).toBe(0);
+    expect(last(["-rabbit", "year", "+rabbit", "year"]).rabbit).toBeGreaterThan(0);
+    expect(canFeed(field, { did: ["-rabbit"] }, "-rabbit")).toBe(false);
+    expect(feedIs({ did: ["-rabbit", "+rabbit"] }, { all: true }, field)).toBe(false);
+    expect(feedIs({ did: ["-rabbit", "+rabbit", "year"] }, { all: true }, field)).toBe(true);
+  });
+
+  it("says what is wrong with one", () => {
+    const start = { did: [] };
+    expect(feedProblems({ ...chain, start, goals: [{ fed: ["owl"] }] }, { did: ["0:grass", "flip:0", "sun"] })).toEqual(['"owl" doesn\'t live here', '"flip:0" can\'t be done']);
+    expect(feedProblems({ ...chain, places: 4, start, goals: [] }, start)).toEqual(["there are more places than living things"]);
+    expect(feedProblems({ game: "web", lives: ["grass", "owl"], start, goals: [] }, { did: ["dry"] })).toEqual(['"owl" has nothing to eat here', '"dry" can\'t be done']);
   });
 });
 
