@@ -24,3 +24,12 @@ export const Glide = ({ on, ms, x = 0, y = 0, turn, at, ease, children }: { on: 
     {children}
   </g>
 );
+/** Right or wrong. */
+export const Mark = ({ good, x, y }: { good: boolean; x: number; y: number }) => (
+  <g transform={`translate(${x} ${y})`} strokeWidth="6" fill="none" strokeLinecap="round" strokeLinejoin="round">
+    <circle r="17" fill="#fff" stroke="none" />
+    <path d={good ? "M-8 0 L-2 8 L9 -8" : "M-7 -7 L7 7 M7 -7 L-7 7"} stroke={good ? "#15803d" : "#b91c1c"} />
+  </g>
+);
+/** Something that fades in once the test is done. */
+export const Then = ({ on, ms, children }: { on: boolean; ms: number; children: ReactNode }) => (on ? <g style={{ animation: `rig-show 0.3s ${ms}ms both` }}>{children}</g> : null);

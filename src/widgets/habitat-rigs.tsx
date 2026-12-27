@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import type { IconName } from "../core/content/icon-names";
 import type { HABITAT_TESTS } from "../core/making/habitat-tests";
 import { THINGS } from "../core/making/things";
-import { Glide, Icon, move, type RigView, value } from "./rig-parts";
+import { Glide, Icon, Mark, move, type RigView, Then, value } from "./rig-parts";
 import { ThingPic } from "./things-pics";
 
 const Waves = ({ from, fill = "#38bdf8" }: { from: number; fill?: string }) => (
@@ -21,15 +21,6 @@ const Pic = ({ id, x, y, size }: { id: string; x: number; y: number; size: numbe
     </svg>
   );
 };
-const Mark = ({ good, x, y }: { good: boolean; x: number; y: number }) => (
-  <g transform={`translate(${x} ${y})`} strokeWidth="6" fill="none" strokeLinecap="round" strokeLinejoin="round">
-    <circle r="17" fill="#fff" stroke="none" />
-    <path d={good ? "M-8 0 L-2 8 L9 -8" : "M-7 -7 L7 7 M7 -7 L-7 7"} stroke={good ? "#15803d" : "#b91c1c"} />
-  </g>
-);
-/** Something that fades in once the test is done. */
-const Then = ({ on, ms, children }: { on: boolean; ms: number; children: ReactNode }) => (on ? <g style={{ animation: `rig-show 0.3s ${ms}ms both` }}>{children}</g> : null);
-
 function Travel({ set, on, ms }: RigView) {
   const { who, how } = set;
   const far = value("travel", set);
