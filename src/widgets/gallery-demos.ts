@@ -986,6 +986,26 @@ export const GALLERY: GalleryDemo[] = [
     },
   },
   {
+    type: "test-bench",
+    title: "Which floor grips?",
+    unit: "SC.Y3.FRC.1.k1",
+    params: {
+      vars: { i: { int: [0, 1] } },
+      rep: "picture",
+      prompt: "Test the car on two floors. Give it the same {at(['small', 'big'], i)} push.",
+      widget: {
+        type: "test-bench",
+        rig: "roll",
+        stuck: ["push", "load"],
+        start: { set: { surface: "carpet", push: "{at(['small', 'big'], i)}", load: "empty" }, tests: [] },
+        goals: [{ fair: { dial: "surface", tests: 2 } }],
+      },
+      answer: "{set: {surface: 'ice', push: at(['small', 'big'], i), load: 'empty'}, tests: [{surface: 'carpet', push: at(['small', 'big'], i), load: 'empty'}, {surface: 'ice', push: at(['small', 'big'], i), load: 'empty'}]}",
+      answerText: "Test carpet, then ice.",
+      explain: "Rough floors have more friction, so the car stops sooner.",
+    },
+  },
+  {
     type: "word-swap",
     title: "Be the editor",
     unit: "EN.Y3.CMP.3.k1",

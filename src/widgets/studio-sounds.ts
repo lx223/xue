@@ -23,6 +23,7 @@ const NOISES: Record<string, [at: number, long: number, pitch: number][]> = {
     [0.24, 0.22, 700],
   ],
   bang: [[0, 0.4, 160]],
+  tap: [[0, 0.12, 240]],
 };
 export function playNoise(name: string) {
   const c = context();
@@ -70,4 +71,17 @@ export function playMusic(level: number): () => void {
     clearInterval(timer);
     gain.gain.setTargetAtTime(0, c.currentTime, 0.08);
   };
+}
+
+/** One note that dies away: this many wobbles in a second, this loud (0 to 1), for this long. */
+export function playNote(pitch: number, loud: number, seconds: number) {
+  const c = context();
+  const [osc, gain] = [c.createOscillator(), c.createGain()];
+  osc.type = "triangle";
+  osc.frequency.value = pitch;
+  gain.gain.setValueAtTime(Math.max(0.002, loud * 0.4), c.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + seconds);
+  osc.connect(gain).connect(out);
+  osc.start();
+  osc.stop(c.currentTime + seconds);
 }

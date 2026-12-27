@@ -14,6 +14,7 @@ import { type DrawWork, withGroup } from "../src/core/making/drawing";
 import { allOf, type SoundWork } from "../src/core/making/sound";
 import type { NetWork } from "../src/core/making/network";
 import type { FindWork } from "../src/core/making/searching";
+import type { TestWork } from "../src/core/making/experiment";
 import type { LabWork } from "../src/core/making/materials";
 import type { TrickWork } from "../src/core/making/tricks";
 import type { VideoWork } from "../src/core/making/video";
@@ -366,6 +367,7 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
     case "video-editor":
     case "photo-tricks":
     case "material-lab":
+    case "test-bench":
     case "shape-moves":
       if (answer !== widget.start) await make(page, widget, answer as Made);
       return check.click();
@@ -605,7 +607,7 @@ async function solve(root: Locator, widget: BalanceProps & { start: BalanceWork 
 
 /** Make with the tool what the answer made, one tap at a time. Leaves the step unmarked. */
 export async function make(page: Page, widget: Extract<WidgetSpec, { type: MakerSpec["type"] }>, answer: Made) {
-  const root = page.locator(".mt, .ve, .pt, .nb, .fe, .ps, .tr, .bs, .ty, .ph, .sm, .se, .sd, .ws, .pu, .sw, .pg, .ld, .st");
+  const root = page.locator(".tb, .mt, .ve, .pt, .nb, .fe, .ps, .tr, .bs, .ty, .ph, .sm, .se, .sd, .ws, .pu, .sw, .pg, .ld, .st");
   const press = (name: string | RegExp) => root.getByRole("button", { name, exact: true }).click();
   if (widget.type === "typing") {
     let now = widget.start.text;
@@ -874,6 +876,22 @@ export async function make(page: Page, widget: Extract<WidgetSpec, { type: Maker
     }
   } else if (widget.type === "material-lab") {
     for (const op of (answer as LabWork).did.slice(widget.start.did.length)) if (!(await page.locator(".together[data-done]").isVisible())) await root.locator(`[data-do="${op}"]`).click();
+  } else if (widget.type === "test-bench") {
+    const want = answer as TestWork;
+    let { set } = widget.start;
+    const done = () => page.locator(".together[data-done]").isVisible();
+    const turn = async (to: TestWork["set"]) => {
+      for (const [dial, x] of Object.entries(to)) if (set[dial] !== x && !(await done())) await root.locator(`[data-dial="${dial}"][data-to="${x}"]`).click();
+      set = to;
+    };
+    for (const t of want.tests.slice(widget.start.tests.length)) {
+      await turn(t);
+      if (await done()) return;
+      const go = root.getByRole("button", { name: "▶ Go", exact: true });
+      await go.click();
+      await expect(go.and(page.locator(":enabled")).or(page.locator(".together[data-done]")).first()).toBeVisible({ timeout: 10_000 });
+    }
+    await turn(want.set);
   } else if (widget.type === "photo-tricks") {
     const want = answer as TrickWork;
     const { start } = widget;
@@ -996,7 +1014,7 @@ export function wrongAnswer(a: Answer, widget: WidgetSpec): Answer {
   if (widget.type === "equation-entry") return "1 = 2";
   if (widget.type === "single-choice" || widget.type === "audio-choice") return widget.options!.find((o) => o.value !== a)!.value;
   if (widget.type === "word-build" || widget.type === "sentence-build") return [...(a as string[])].reverse();
-  if (["text-editor", "circuit-build", "spreadsheet", "file-desk", "typing", "photo-editor", "stop-motion", "sound-editor", "shape-drawing", "website", "punctuate", "word-swap", "pegboard", "lucky-dip", "shape-moves", "balance-scale", "sentence-train", "pretend-screen", "network-build", "search-engine", "video-editor", "photo-tricks", "material-lab"].includes(widget.type)) return (widget as Extract<WidgetSpec, { type: "text-editor" }>).start; // handed in as it was
+  if (["text-editor", "circuit-build", "spreadsheet", "file-desk", "typing", "photo-editor", "stop-motion", "sound-editor", "shape-drawing", "website", "punctuate", "word-swap", "pegboard", "lucky-dip", "shape-moves", "balance-scale", "sentence-train", "pretend-screen", "network-build", "search-engine", "video-editor", "photo-tricks", "material-lab", "test-bench"].includes(widget.type)) return (widget as Extract<WidgetSpec, { type: "text-editor" }>).start; // handed in as it was
   if (widget.type === "database") return (widget.start ??= {});
   if (widget.type === "magnet-lab") return widget.start ?? { tried: [] };
   if (widget.type === "light-lab") return (widget.start ??= startOf(widget)); // handed in as it was

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { fairTests, RIG_NAMES, type RigName, rigOf, runTest, type Settings, testIs, testProblems, type TestWork, turnDial } from "../src/core/making/experiment";
 import { addShape, copyShape, type DrawnShape, drawingIs, type DrawWork, groupUp, moveShapes, toBack, toFront, withGroup } from "../src/core/making/drawing";
 import { filmIs, type FilmWork, jumps, moveToy, shoot, takeOut } from "../src/core/making/film";
 import { madeProblems, type MakerSpec, unmetGoal } from "../src/core/making/making";
@@ -603,6 +604,44 @@ describe("a lab bench", () => {
     expect(labProblems(lesson, { did: ["+salt", "stir"] })).toEqual([]);
     expect(labProblems(lesson, { did: ["+salt", "+salt", "+sand", "wait"] })).toHaveLength(3); // twice, not on the shelf, not a tool
     expect(labProblems({ ...lesson, start: { did: ["stir"] } }, { did: ["+salt", "stir"] })).toHaveLength(1);
+  });
+});
+
+describe("a test bench", () => {
+  const set = { surface: "carpet", push: "medium", load: "empty" };
+  const roll = (...changes: Settings[]) => changes.reduce<TestWork>((w, c) => runTest(Object.entries(c).reduce((x, [d, to]) => turnDial(x, d, to), w)), { set, tests: [] });
+  const read = (rig: RigName, x: Settings) => rigOf({ rig }).read(x).map((r) => r.value);
+  it("has a true result for every way to set up every test", () => {
+    for (const rig of RIG_NAMES) {
+      const { dials, most, says } = rigOf({ rig });
+      const all = Object.entries(dials).reduce<Settings[]>((sets, [d, { options }]) => sets.flatMap((x) => Object.keys(options).map((o) => ({ ...x, [d]: o }))), [{}]);
+      for (const x of all) {
+        expect(says(x), `${rig} ${JSON.stringify(x)}`).toMatch(/[.!]$/);
+        for (const value of read(rig, x)) expect(value >= 0 && value <= most, `${rig} ${JSON.stringify(x)}: ${value}`).toBe(true);
+      }
+    }
+    expect(read("fall", { left: "ball", right: "apple", air: "air" })).toEqual([1, 1]);
+    expect(read("fall", { left: "feather", right: "ball", air: "none" })).toEqual([1, 1]);
+    expect(read("lever", { pivot: "load", push: "10" })[0]).toBeGreaterThan(0);
+    expect(read("lever", { pivot: "hand", push: "30" })).toEqual([0]);
+    expect(read("gears", { teeth: "12" })).toEqual([2]);
+    expect(read("bell", { through: "none" })).toEqual([0]);
+  });
+  it("knows a fair test: only one thing changes", () => {
+    expect(fairTests(roll({ surface: "ice" }, { surface: "wood" }, { surface: "ice" }).tests, "surface")).toBe(2);
+    expect(fairTests(roll({ surface: "ice" }, { surface: "wood", push: "big" }).tests, "surface")).toBe(1);
+  });
+  it("marks the tests that were done, and what the last one read", () => {
+    const w = roll({}, { surface: "ice" });
+    expect(testIs(w, { tested: [{ surface: "carpet" }, { surface: "ice" }], last: { surface: "ice" }, reads: { least: 3, most: 4 } }, { rig: "roll" })).toBe(true);
+    expect(testIs(w, { last: { surface: "carpet" } }, { rig: "roll" })).toBe(false);
+    expect(testIs({ set, tests: [] }, {}, { rig: "roll" })).toBe(false);
+  });
+  it("finds mistakes in a lesson", () => {
+    const lesson = { rig: "roll" as const, stuck: ["push"], start: { set, tests: [] }, goals: [{ last: { surface: "ice" } }] };
+    expect(testProblems(lesson, roll({ surface: "ice" }))).toEqual([]);
+    expect(testProblems({ ...lesson, goals: [{ last: { surface: "sand" } }, { fair: { dial: "colour", tests: 2 } }] }, roll({}))).toHaveLength(2);
+    expect(testProblems(lesson, roll({ push: "big" })).length).toBeGreaterThan(0);
   });
 });
 

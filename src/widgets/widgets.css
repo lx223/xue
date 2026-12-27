@@ -872,6 +872,41 @@ button.nb-part { cursor: pointer; }
 .mt-tools button[aria-pressed="true"] { border-color: #0f766e; background: #ccfbf1; }
 .mt-tools button:focus-visible { outline: 4px solid var(--gold); outline-offset: 1px; }
 .together[data-done] .mt-tools { display: none; }
+
+/* a test bench: the rig, its dials, and the results as bars */
+.tb { gap: 9px; }
+.tb-rig { width: min(460px, 100%); border-radius: 16px; overflow: hidden; background: #f1f5f9; color: #1f2937; }
+.tb-rig svg { display: block; width: 100%; }
+.tb-says { min-height: 32px; margin: 0; padding: 4px 10px; font-size: 18px; font-weight: 700; line-height: 1.25; text-align: center; }
+.tb-dials { display: grid; justify-items: center; gap: 7px; width: min(600px, 100%); }
+.tb-dials > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
+.tb-dials span { font-size: 16px; font-weight: 700; }
+.tb-dials [data-long] span { flex-basis: 100%; text-align: center; }
+.tb-dials button { min-height: 46px; min-width: 46px; padding: 4px 12px; border: 3px solid #94a3b8; border-radius: 12px; background: #fff; color: #1f2937; font: inherit; font-size: 17px; font-weight: 700; line-height: 1.1; cursor: pointer; }
+.tb-dials button[aria-pressed="true"] { border-color: #1d4ed8; background: #1d4ed8; color: #fff; }
+.tb-dials button:disabled { cursor: default; }
+.tb-dials button:focus-visible { outline: 4px solid var(--gold); outline-offset: 1px; }
+.tb-bars { display: grid; gap: 4px; width: min(460px, 100%); margin: 0; padding: 6px 10px; border-radius: 12px; background: #fff; color: #1f2937; list-style: none; }
+.tb-bars li { display: grid; grid-template-columns: minmax(0, 44%) minmax(0, 1fr) auto; align-items: center; gap: 8px; font-size: 16px; line-height: 1.15; }
+.tb-bars li:first-child { display: block; font-weight: 700; text-align: center; }
+.tb-bars span { text-align: right; font-weight: 600; }
+.tb-bars i { display: block; height: 16px; min-width: 2px; border-radius: 3px; background: #0f766e; }
+.tb .w-check { gap: 10px; }
+.rig-wag[data-on] { animation: rig-wag 200ms ease-in-out 6 alternate; }
+@keyframes rig-wag { from { transform: rotate(calc(-1 * var(--wag))); } to { transform: rotate(var(--wag)); } }
+.rig-hum { --wag: 1.2deg; }
+.rig-hum[data-on] { animation: rig-wag 60ms ease-in-out 16 alternate; }
+@keyframes rig-go { from { transform: var(--from); } }
+.rig-hop[data-on] { animation: rig-hop 200ms ease-out 5; }
+@keyframes rig-hop { 50% { transform: translateY(var(--hop)); } }
+.rig-wave { opacity: 0.25; }
+.rig-wave[data-on] { animation: rig-wave 500ms ease-in-out 2; }
+@keyframes rig-wave { 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .rig-move { animation: none !important; }
+  .rig-wag[data-on], .rig-hop[data-on], .rig-wave[data-on] { animation: none; }
+}
+.together[data-done] .tb-dials { display: none; }
 .together[data-done] :is(.ve-bin, .ve-extras, .ve-cut, .pt .ph-tools) { display: none; }
 
 /* mending a sentence */
