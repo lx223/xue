@@ -3,6 +3,7 @@
 import { Button } from "@ui-sdk/react/button";
 import { useState } from "react";
 import { canSort, groupAt, sortNow, type SortNow, type SortProps, type SortWork, the } from "../../core/making/sorting";
+import { SOLIDS } from "../../core/making/shapes";
 import { ASKS, finds, LOOKS, THINGS } from "../../core/making/things";
 import { VisualView } from "../../visuals/views";
 import { useSayTile } from "../CardFace";
@@ -128,6 +129,7 @@ export const widget = defineWidget("sorting-game", ({ spec, onAnswer, onWork }) 
             ))}
             {!now.found[held] && <li data-hint>What can you find out?</li>}
           </ul>
+          {now.found[held]?.includes("print") && SOLIDS[THINGS[held].facts.solid]?.prints.map((p) => <VisualView key={p} visual={{ kind: "shape", shape: p, tone: "b" }} />)}
         </div>
       )}
       {!(looks && held) && (

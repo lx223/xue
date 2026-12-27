@@ -19,154 +19,160 @@
     "title": "Count the sides",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "shape",
-                "shape": "circle"
-              },
-              {
-                "kind": "shape",
-                "shape": "triangle"
-              },
-              {
-                "kind": "shape",
-                "shape": "square"
-              },
-              {
-                "kind": "shape",
-                "shape": "rectangle"
-              }
-            ]
-          },
-          "caption": "circle, triangle, square, rectangle"
-        },
-        "seconds": 6,
-        "say": "I found some shapes at {setting}. I know these four: circle, triangle, square and rectangle."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "shape",
-                "shape": "pentagon",
-                "label": "5 sides"
-              },
-              {
-                "kind": "shape",
-                "shape": "hexagon",
-                "label": "6 sides"
-              },
-              {
-                "kind": "shape",
-                "shape": "octagon",
-                "label": "8 sides"
-              }
-            ]
-          },
-          "caption": "pentagon, hexagon, octagon"
-        },
-        "seconds": 7,
-        "say": "These have more sides. A pentagon has 5 sides. A hexagon has 6. An octagon has 8."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "octagon: 8 sides",
-          "sub": "count the sides to find the name"
-        },
-        "seconds": 6,
-        "say": "To name a shape, count its straight sides. Octagon sounds like octopus, and an octopus has 8 legs."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "shape",
-            "shape": "square",
-            "rotate": 45
-          }
-        },
-        "seconds": 5,
-        "say": "This shape is standing on its corner. I think it's not a square any more. Is it a square, {name}?",
+        "say": "The name signs are mixed up! Count each shape's sides, and take it home.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "true-false",
-            "show": {
-              "kind": "shape",
-              "shape": "square",
-              "rotate": 45
+            "type": "sorting-game",
+            "game": "boxes",
+            "things": [
+              "hexagon",
+              "octagon",
+              "pentagon",
+              "hexagon-bent"
+            ],
+            "asks": [
+              "five-sides",
+              "six-sides",
+              "eight-sides"
+            ],
+            "looks": [
+              "sides"
+            ],
+            "start": {
+              "did": []
             },
-            "statement": "This is a square."
+            "goals": [
+              {
+                "looked": [
+                  "hexagon",
+                  "octagon",
+                  "pentagon"
+                ],
+                "key": "look"
+              },
+              {
+                "placed": true
+              }
+            ]
           },
-          "answer": "true",
-          "diagnose": [
-            {
-              "response": "false",
-              "key": "orientation_matters"
-            }
-          ],
+          "answer": {
+            "did": [
+              "hexagon?sides",
+              "hexagon>six-sides",
+              "octagon?sides",
+              "octagon>eight-sides",
+              "pentagon?sides",
+              "pentagon>five-sides",
+              "hexagon-bent>six-sides"
+            ]
+          },
           "react": {
-            "correct": "Yes! It still has 4 equal sides and 4 square corners. Turning a square doesn't change it.",
-            "orientation_matters": "That's what I thought! But it still has 4 equal sides. A turned square is still a square.",
-            "other": "Count the sides: 4, all the same length. It's a square, just turned round."
+            "correct": "5 sides is a pentagon, 6 is a hexagon and 8 is an octagon. The bent one is a hexagon too!",
+            "other": "Count the straight sides.",
+            "look": "Tap a shape. Then count its sides."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "shape",
-            "shape": "hexagon"
-          }
-        },
-        "seconds": 4,
-        "say": "Your turn. Count the sides. Which shape is this?",
+        "say": "This blue shape is on its corner. So I say it can't be a square! Check it.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "shape",
-              "shape": "hexagon"
+            "type": "sorting-game",
+            "game": "boxes",
+            "things": [
+              "square-tilted",
+              "square",
+              "rectangle-tilted",
+              "rectangle"
+            ],
+            "asks": [
+              "square",
+              "oblong"
+            ],
+            "looks": [
+              "corners",
+              "equal"
+            ],
+            "start": {
+              "did": [
+                "square-tilted>oblong"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "pentagon",
-                "value": "pentagon"
+                "placed": [
+                  "square-tilted"
+                ],
+                "looked": [
+                  "square-tilted"
+                ],
+                "key": "fix"
               },
               {
-                "label": "hexagon",
-                "value": "hexagon"
-              },
-              {
-                "label": "octagon",
-                "value": "octagon"
+                "placed": true
               }
             ]
           },
-          "answer": "hexagon",
-          "diagnose": [
-            {
-              "response": "pentagon",
-              "key": "polygon_names_mixed"
-            },
-            {
-              "response": "octagon",
-              "key": "octagon"
-            }
-          ],
+          "answer": {
+            "did": [
+              "square-tilted>oblong",
+              "square-tilted?corners",
+              "square-tilted>square",
+              "square>square",
+              "rectangle-tilted>oblong",
+              "rectangle>oblong"
+            ]
+          },
           "react": {
-            "correct": "Yes! 6 sides, so it's a hexagon.",
-            "polygon_names_mixed": "A pentagon has 5 sides. Count again: this one has 6, so it's a hexagon.",
-            "octagon": "An octagon has 8 sides, like an octopus's legs. This one has 6: a hexagon.",
-            "other": "Count the sides: 1, 2, 3, 4, 5, 6. Six sides makes a hexagon."
+            "correct": "4 equal sides and 4 square corners. It's a square, any way up!",
+            "other": "Measure its sides. Check its corners.",
+            "fix": "Tap the blue shape. Then measure its sides."
+          }
+        }
+      },
+      {
+        "say": "A shape is hiding! Ask about its sides to find it.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "sorting-game",
+            "game": "who",
+            "things": [
+              "triangle",
+              "pentagon",
+              "hexagon",
+              "octagon",
+              "circle"
+            ],
+            "asks": [
+              "three-sides",
+              "five-sides",
+              "six-sides",
+              "curved-edge"
+            ],
+            "secret": "octagon",
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "solved": true
+              }
+            ]
+          },
+          "answer": {
+            "did": [
+              "=three-sides",
+              "=five-sides",
+              "=six-sides",
+              "=curved-edge"
+            ]
+          },
+          "react": {
+            "correct": "The octagon! It has 8 sides, like an octopus has 8 legs.",
+            "other": "Ask another question."
           }
         }
       }
@@ -613,6 +619,238 @@
           ]
         },
         "isRight": "at([3, 4, 4, 5, 6, 8, 0], indexOf(O, option)) == len(at(P, g)) && (option != 'square' || at(GN, g) == 'square')"
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Take each shape home.",
+            "widget": {
+              "type": "sorting-game",
+              "game": "boxes",
+              "things": [
+                "triangle",
+                "pentagon",
+                "hexagon"
+              ],
+              "asks": [
+                "three-sides",
+                "five-sides",
+                "six-sides"
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "placed": true
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "triangle>three-sides",
+                "pentagon>five-sides",
+                "hexagon>six-sides"
+              ]
+            },
+            "answerText": "Triangles: blue shape. Pentagons: red shape. Hexagons: orange shape.",
+            "explain": "Count the sides."
+          },
+          {
+            "band": 1,
+            "prompt": "Which are squares?",
+            "widget": {
+              "type": "sorting-game",
+              "game": "boxes",
+              "things": [
+                "square",
+                "rectangle-tall",
+                "square-small"
+              ],
+              "asks": [
+                "square",
+                "oblong"
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "placed": true
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "square>square",
+                "rectangle-tall>oblong",
+                "square-small>square"
+              ]
+            },
+            "answerText": "Squares: yellow shape, pink shape. Long rectangles: orange shape.",
+            "explain": "A square has 4 equal sides."
+          },
+          {
+            "band": 2,
+            "prompt": "Which are hexagons?",
+            "widget": {
+              "type": "sorting-game",
+              "game": "boxes",
+              "things": [
+                "hexagon",
+                "pentagon-house",
+                "hexagon-bent"
+              ],
+              "asks": [
+                "five-sides",
+                "six-sides"
+              ],
+              "looks": [
+                "sides"
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "placed": true
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "hexagon>six-sides",
+                "pentagon-house>five-sides",
+                "hexagon-bent>six-sides"
+              ]
+            },
+            "answerText": "Pentagons: pink shape. Hexagons: orange shape, blue shape.",
+            "explain": "Any shape with 6 straight sides is a hexagon."
+          },
+          {
+            "band": 2,
+            "prompt": "Which are octagons?",
+            "widget": {
+              "type": "sorting-game",
+              "game": "boxes",
+              "things": [
+                "octagon",
+                "hexagon",
+                "pentagon",
+                "stop-sign"
+              ],
+              "asks": [
+                "five-sides",
+                "six-sides",
+                "eight-sides"
+              ],
+              "looks": [
+                "sides"
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "placed": true
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "octagon>eight-sides",
+                "hexagon>six-sides",
+                "pentagon>five-sides",
+                "stop-sign>eight-sides"
+              ]
+            },
+            "answerText": "Pentagons: red shape. Hexagons: orange shape. Octagons: purple shape, stop sign.",
+            "explain": "An octagon has 8 sides."
+          },
+          {
+            "band": 3,
+            "prompt": "This square is turned. Sort them all.",
+            "widget": {
+              "type": "sorting-game",
+              "game": "boxes",
+              "things": [
+                "square-tilted",
+                "rectangle-tilted",
+                "triangle-thin"
+              ],
+              "asks": [
+                "square",
+                "oblong",
+                "three-sides"
+              ],
+              "looks": [
+                "equal"
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "placed": true
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "square-tilted>square",
+                "rectangle-tilted>oblong",
+                "triangle-thin>three-sides"
+              ]
+            },
+            "answerText": "Squares: blue shape. Long rectangles: pink shape. Triangles: red shape.",
+            "explain": "Turning a shape doesn't change what it is."
+          },
+          {
+            "band": 3,
+            "prompt": "What is the secret rule?",
+            "widget": {
+              "type": "sorting-game",
+              "game": "rule",
+              "things": [
+                "pentagon",
+                "hexagon",
+                "pentagon-house",
+                "octagon",
+                "square"
+              ],
+              "asks": [
+                "five-sides",
+                "six-sides",
+                "eight-sides"
+              ],
+              "secret": "five-sides",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "solved": 2,
+                  "fed": 3
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "pentagon",
+                "hexagon",
+                "pentagon-house",
+                "=five-sides"
+              ]
+            },
+            "answerText": "The rule is: 5 sides.",
+            "explain": "Pentagons go in, even wonky ones."
+          }
+        ]
       }
     }
   ],

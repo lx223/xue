@@ -1,6 +1,7 @@
 // Things that can be sorted, what a child can find out about each of them, and the questions that sort them.
 // Every question is about something that can be found out: `of` is what to look at, and `is` is what makes the answer yes.
 import type { IconName } from "../content/icon-names";
+import { factsOf, FLATS, SOLIDS } from "./shapes";
 
 /** Ways to find something out. `label` is on the button; what isn't there can be seen just by looking at the picture, or can only be asked. */
 export const LOOKS = {
@@ -29,6 +30,18 @@ export const LOOKS = {
   roll: { label: "Give it a push", says: { rolls: "It rolls away!", slides: "It slides, and stops." } },
   scratch: { label: "Scratch it", says: { nail: "My fingernail makes a mark!", steel: "My fingernail does nothing. A steel nail makes a mark.", never: "Even a steel nail makes no mark!" } },
   drip: { label: "💧 Drip water on it", says: { soaks: "The water soaks in.", stays: "The water stays on top." } },
+  edge: { label: "👆 Trace round it", says: { straight: "Straight sides, with corners.", curved: "It's curved. My finger goes round and round!" } },
+  joins: { label: "🐞 Walk round it", says: { yes: "All the way round! It's closed.", no: "Stop! There's a gap. It's open." } },
+  sides: { label: "Count its sides", says: { "0": "No straight sides. It's just a curve.", half: "1 straight side, and a curve.", "3": "3 straight sides.", "4": "4 straight sides.", "5": "5 straight sides.", "6": "6 straight sides.", "8": "8 straight sides." } },
+  corners: { label: "📐 Check its corners", says: { none: "It has no square corners.", some: "Some corners are square corners, but not all.", all: "All its corners are square corners." } },
+  equal: { label: "📏 Measure its sides", says: { yes: "All its sides are the same length.", some: "Some sides are the same length, but not all.", no: "Its sides are all different lengths.", none: "It's curved. There are no straight sides to measure." } },
+  room: { label: "💧 Try to fill it", says: { flat: "It's flat. There's no room inside.", space: "There's room inside. It takes up space!" } },
+  stack: { label: "🧱 Put one on top", says: { yes: "It stays! It's sitting on a flat face.", no: "Oops! It falls off." } },
+  surface: { label: "✋ Feel it", says: { flat: "Every face is flat.", curved: "It's curved all over.", both: "One part is curved, and one part is flat." } },
+  print: { label: "🎨 Print with it", says: { square: "It prints a square.", rectangle: "It prints a rectangle.", circle: "It prints a circle.", nothing: "It has no flat face. It just makes a smudge.", "square-triangle": "Its base prints a square. Its sides print triangles.", "triangle-rectangle": "Its ends print triangles. Its sides print rectangles.", "hexagon-rectangle": "Its ends print hexagons. Its sides print rectangles." } },
+  faces: { label: "Count its flat faces", says: { "0": "No flat faces.", "1": "1 flat face.", "2": "2 flat faces.", "5": "5 faces.", "6": "6 faces.", "8": "8 faces." } },
+  edges: { label: "Count its edges", says: { "0": "No edges.", "8": "8 edges.", "9": "9 edges.", "12": "12 edges.", "18": "18 edges." } },
+  vertices: { label: "Count its vertices", says: { "0": "No vertices.", "5": "5 vertices.", "6": "6 vertices.", "8": "8 vertices.", "12": "12 vertices." } },
   close: { label: "🔍 Look closely", says: { crystals: "I can see crystals, locked together.", grains: "I can see lots of tiny grains, stuck together.", sheets: "It's smooth, in thin, flat sheets.", powder: "It's white and powdery." } },
 } satisfies Record<string, { label: string; says: Record<string, string> }>;
 export type LookName = keyof typeof LOOKS;
@@ -115,6 +128,47 @@ export const ASKS: Record<string, Ask> = {
   sphere: is("solid", "sphere", "Is it a sphere?", "a sphere", "not a sphere", "Spheres"),
   cylinder: is("solid", "cylinder", "Is it a cylinder?", "a cylinder", "not a cylinder", "Cylinders"),
   cuboid: is("solid", "cuboid cube", "Is it a cuboid?", "a cuboid", "not a cuboid", "Cuboids"),
+  cube: is("solid", "cube", "Is it a cube?", "a cube", "not a cube", "Cubes"),
+  "long-cuboid": is("solid", "cuboid", "Is it a cuboid, but not a cube?", "a cuboid", "not that", "Cuboids"),
+  cone: is("solid", "cone", "Is it a cone?", "a cone", "not a cone", "Cones"),
+  pyramid: is("solid", "pyramid", "Is it a pyramid?", "a pyramid", "not a pyramid", "Pyramids"),
+  prism: is("solid", "prism hexagonal-prism", "Is it a prism?", "a prism", "not a prism", "Prisms"),
+  stacks: is("stack", "yes", "Does it stack?", "stacks", "doesn't stack", "Stacks"),
+  topples: is("stack", "no", "Does it fall off?", "falls off", "stays", "Falls off"),
+  slides: is("roll", "slides", "Does it slide?", "slides", "rolls", "Slides"),
+  "all-flat": is("surface", "flat", "Are all its faces flat?", "flat faces only", "a curved part", "All flat"),
+  "flat-face": is("surface", "flat both", "Has it got a flat face?", "a flat face", "no flat face"),
+  curvy: is("surface", "curved both", "Has it got a curved surface?", "a curved surface", "no curved surface", "Has a curve"),
+  "curve-only": is("surface", "curved", "Is it curved all over?", "curved all over", "not all over", "Curved all over"),
+  "flat-and-curved": is("surface", "both", "Is it curved and flat?", "curved and flat", "just one of them", "Curved and flat"),
+  "prints-circle": is("print", "circle", "Does it print a circle?", "prints a circle", "no circle", "Prints a circle"),
+  "prints-square": is("print", "square square-triangle", "Does it print a square?", "prints a square", "no square", "Prints a square"),
+  "prints-rectangle": is("print", "rectangle triangle-rectangle hexagon-rectangle", "Does it print a rectangle?", "prints a rectangle", "no rectangle", "Prints a rectangle"),
+  "prints-triangle": is("print", "square-triangle triangle-rectangle", "Does it print a triangle?", "prints a triangle", "no triangle", "Prints a triangle"),
+  "prints-nothing": is("print", "nothing", "Does it just make a smudge?", "makes a smudge", "prints a shape", "Just a smudge"),
+  "five-faces": is("faces", "5", "Has it got 5 faces?", "5 faces", "not 5", "5 faces"),
+  "six-faces": is("faces", "6", "Has it got 6 faces?", "6 faces", "not 6", "6 faces"),
+  "eight-vertices": is("vertices", "8", "Has it got 8 vertices?", "8 vertices", "not 8", "8 vertices"),
+  "six-vertices": is("vertices", "6", "Has it got 6 vertices?", "6 vertices", "not 6", "6 vertices"),
+  flat: is("room", "flat", "Is it flat?", "flat", "not flat", "Flat: only area"),
+  solid: is("room", "space", "Does it take up space?", "has volume", "no volume", "Has volume"),
+  "flat-thing": is("room", "flat", "Is it flat?", "flat", "not flat", "Flat shape"),
+  "solid-thing": is("room", "space", "Is it a solid?", "a solid", "flat", "Solid shape"),
+  "curved-edge": is("edge", "curved", "Is it curved?", "curved", "not curved", "Curved"),
+  "straight-sided": is("edge", "straight", "Has it got only straight sides?", "straight sides", "not only straight", "Straight sides"),
+  "circle-shape": is("sides", "0", "Has it got no straight sides?", "no straight sides", "straight sides", "Circles"),
+  "three-sides": is("sides", "3", "Has it got 3 sides?", "3 sides", "not 3 sides", "Triangles"),
+  "four-sides": is("sides", "4", "Has it got 4 sides?", "4 sides", "not 4 sides", "4 sides"),
+  "five-sides": is("sides", "5", "Has it got 5 sides?", "5 sides", "not 5 sides", "Pentagons"),
+  "six-sides": is("sides", "6", "Has it got 6 sides?", "6 sides", "not 6 sides", "Hexagons"),
+  "eight-sides": is("sides", "8", "Has it got 8 sides?", "8 sides", "not 8 sides", "Octagons"),
+  square: is("flat", "square", "Is it a square?", "a square", "not a square", "Squares"),
+  oblong: is("flat", "oblong", "Is it long, with 4 square corners?", "a long rectangle", "not that", "Long rectangles"),
+  "all-square-corners": is("corners", "all", "Are all its corners square corners?", "all square corners", "not all"),
+  "right-angle": is("corners", "some all", "Has it got a right angle?", "right angle", "no right angle"),
+  "equal-sides": is("equal", "yes", "Are all its sides the same length?", "equal sides", "not all equal"),
+  closed: is("joins", "yes", "Does it join up?", "joins up", "a gap", "Closed"),
+  open: is("joins", "no", "Is there a gap?", "a gap", "joins up", "Open"),
   rolls: is("roll", "rolls", "Does it roll?", "rolls", "doesn't roll", "Rolls"),
   food: is("use", "food", "Is it food?", "food", "not food", "Food"),
   soft: is("squash", "soft", "Is it soft?", "soft", "hard", "Soft"),
@@ -306,6 +360,13 @@ export const THINGS: Record<string, Thing> = {
   candle: thing("candle", "candle", "object", "solid:cylinder roll:rolls use:not"),
   drum: thing("drum", "drum", "object", "solid:cylinder roll:rolls use:not"),
 
+  "party-hat": thing("party hat", undefined, "object", "solid:cone use:not"),
+  "traffic-cone": thing("traffic cone", undefined, "object", "solid:cone use:not"),
+  tent: thing("tent", undefined, "object", "solid:prism use:not"),
+  "chocolate-box": thing("chocolate box", undefined, "object", "solid:prism use:food"),
+  "stone-pyramid": thing("old pyramid", undefined, "object", "solid:pyramid use:not"),
+  "ice-cube": thing("ice cube", "ice", "object", "solid:cube use:not"),
+
   apple: thing("apple", "red-apple", "object", "colour:red use:food shape:round"),
   tomato: thing("tomato", "tomato", "object", "colour:red use:food shape:round"),
   strawberry: thing("strawberry", "strawberry", "object", "colour:red use:food"),
@@ -339,9 +400,28 @@ Object.assign(THINGS, FILES);
 
 /** Rocks to look at: grey-stripy-round, brown-plain-jagged and so on. */
 export const ROCK_LOOKS = { colour: ["grey", "brown", "white"], pattern: ["plain", "stripy", "spotty"], shape: ["round", "jagged"] } as const;
+/** The ids of those rocks. A rock's name leaves out its shape, for the child to see. */
+export const ROCKS = new Set<string>();
 for (const colour of ROCK_LOOKS.colour)
   for (const pattern of ROCK_LOOKS.pattern)
-    for (const shape of ROCK_LOOKS.shape) THINGS[`${colour}-${pattern}-${shape}`] = thing(`${colour} ${pattern} rock`, undefined, "object", `colour:${colour} pattern:${pattern} shape:${shape} made:rock squash:hard`);
+    for (const shape of ROCK_LOOKS.shape) {
+      const id = `${colour}-${pattern}-${shape}`;
+      THINGS[id] = thing(`${colour} ${pattern} rock`, undefined, "object", `colour:${colour} pattern:${pattern} shape:${shape} made:rock squash:hard`);
+      ROCKS.add(id);
+    }
+
+/** Flat shapes, and solids. A real thing in the shape of a solid does what that solid does, unless it says otherwise. */
+for (const [id, flat] of Object.entries(FLATS)) {
+  const found = factsOf(flat);
+  const kind = found.sides === "4" && found.corners === "all" ? { flat: found.equal === "yes" ? "square" : "oblong" } : { flat: "other" };
+  THINGS[id] = { name: flat.name, facts: { ...found, ...kind } };
+}
+for (const [id, { facts: own }] of Object.entries(SOLIDS)) {
+  THINGS[id] = { name: id.replace("-", " "), facts: { solid: id, room: "space", ...facts(own) } };
+  for (const t of Object.values(THINGS)) if (t.facts.solid === id) t.facts = { ...THINGS[id].facts, ...t.facts };
+}
+THINGS.cylinder.says = { stack: "It stays, when I stand it on its flat end." };
+THINGS.cone.says = { roll: "It rolls round in a circle!" };
 
 export const THING_NAMES = Object.keys(THINGS);
 export const ASK_NAMES = Object.keys(ASKS);

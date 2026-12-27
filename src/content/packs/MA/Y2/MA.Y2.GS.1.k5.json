@@ -19,166 +19,126 @@
     "title": "Clues about sides",
     "beats": [
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Guess my shape!",
-          "sub": "listen to the clues"
-        },
-        "seconds": 5,
-        "say": "Let's play a game with my {items}. I hide a shape behind them. You guess it from clues."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "shape",
-                "shape": "triangle"
-              },
-              {
-                "kind": "shape",
-                "shape": "square"
-              },
-              {
-                "kind": "shape",
-                "shape": "pentagon"
-              },
-              {
-                "kind": "shape",
-                "shape": "hexagon"
-              }
-            ]
-          },
-          "caption": "5 vertices"
-        },
-        "seconds": 7,
-        "say": "Clue 1: I have straight sides. That doesn't help much! Clue 2: I have 5 vertices."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "shape",
-            "shape": "pentagon",
-            "label": "5 sides, 5 vertices"
-          },
-          "caption": "a pentagon"
-        },
-        "seconds": 6,
-        "say": "5 vertices means 5 sides too. It's a pentagon! Sides, vertices and square corners tell us the shape."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "4 square corners",
-          "sub": "2 long sides, 2 short sides"
-        },
-        "seconds": 8,
-        "say": "Next clue: 4 sides and 4 square corners. 2 sides are long, 2 are short. Square corners, so it's a square! Which shape is it, {name}?",
+        "say": "I'm hiding a shape! Ask me about it.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "none"
+            "type": "sorting-game",
+            "game": "who",
+            "things": [
+              "triangle",
+              "square",
+              "rectangle",
+              "pentagon",
+              "hexagon"
+            ],
+            "asks": [
+              "straight-sided",
+              "three-sides",
+              "five-sides",
+              "six-sides"
+            ],
+            "secret": "pentagon",
+            "start": {
+              "did": []
             },
-            "options": [
+            "goals": [
               {
-                "label": "square",
-                "value": "square",
-                "visual": {
-                  "kind": "shape",
-                  "shape": "square"
-                }
-              },
-              {
-                "label": "rectangle",
-                "value": "rectangle",
-                "visual": {
-                  "kind": "shape",
-                  "shape": "rectangle"
-                }
-              },
-              {
-                "label": "pentagon",
-                "value": "pentagon",
-                "visual": {
-                  "kind": "shape",
-                  "shape": "pentagon"
-                }
+                "solved": true
               }
             ]
           },
-          "answer": "rectangle",
-          "diagnose": [
-            {
-              "response": "square",
-              "key": "ignored_side_lengths"
-            }
-          ],
+          "answer": {
+            "did": [
+              "=straight-sided",
+              "=six-sides",
+              "=three-sides",
+              "=five-sides"
+            ]
+          },
           "react": {
-            "correct": "Yes! A square's sides are all the same. 2 long and 2 short makes a rectangle.",
-            "ignored_side_lengths": "That's what I said! But I forgot the long and short sides. A square's sides all match. It's a rectangle.",
-            "other": "4 sides and 4 square corners, with 2 long and 2 short sides: a rectangle."
+            "correct": "It was the pentagon! 5 sides, and 5 corners too.",
+            "other": "Ask another question."
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "6 sides"
-        },
-        "seconds": 5,
-        "say": "Your turn. I have 6 straight sides and 6 vertices. What am I?",
+        "say": "It has square corners, so I said square! That was wrong. Ask me more.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "none"
+            "type": "sorting-game",
+            "game": "who",
+            "things": [
+              "square",
+              "rectangle",
+              "triangle-right",
+              "rhombus"
+            ],
+            "asks": [
+              "all-square-corners",
+              "equal-sides",
+              "three-sides"
+            ],
+            "secret": "rectangle",
+            "start": {
+              "did": []
             },
-            "options": [
+            "goals": [
               {
-                "label": "pentagon",
-                "value": "pentagon",
-                "visual": {
-                  "kind": "shape",
-                  "shape": "pentagon"
-                }
-              },
-              {
-                "label": "hexagon",
-                "value": "hexagon",
-                "visual": {
-                  "kind": "shape",
-                  "shape": "hexagon"
-                }
-              },
-              {
-                "label": "octagon",
-                "value": "octagon",
-                "visual": {
-                  "kind": "shape",
-                  "shape": "octagon"
-                }
+                "solved": true
               }
             ]
           },
-          "answer": "hexagon",
-          "diagnose": [
-            {
-              "response": "pentagon",
-              "key": "polygon_names_mixed"
-            },
-            {
-              "response": "octagon",
-              "key": "polygon_names_mixed"
-            }
-          ],
+          "answer": {
+            "did": [
+              "=all-square-corners",
+              "=equal-sides"
+            ]
+          },
           "react": {
-            "correct": "Yes! 6 sides and 6 vertices: a hexagon.",
-            "polygon_names_mixed": "Count the sides on each one. The one with 6 is the hexagon.",
-            "other": "6 sides means a hexagon."
+            "correct": "The rectangle has square corners too. One clue wasn't enough!",
+            "other": "Ask about its sides as well."
+          }
+        }
+      },
+      {
+        "say": "Find this one with only 2 questions! Which clues help the most?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "sorting-game",
+            "game": "who",
+            "things": [
+              "triangle",
+              "hexagon",
+              "rhombus",
+              "rectangle"
+            ],
+            "asks": [
+              "four-sides",
+              "all-square-corners",
+              "three-sides"
+            ],
+            "secret": "rhombus",
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "solved": 2
+              }
+            ]
+          },
+          "answer": {
+            "did": [
+              "=four-sides",
+              "=all-square-corners"
+            ]
+          },
+          "react": {
+            "correct": "2 good clues, and there was only one left!",
+            "other": "Undo, and try the clue that takes away the most."
           }
         }
       }
@@ -645,6 +605,223 @@
           "reason": "irregular dot shapes that don't look like the textbook ones",
           "when": "has([1, 7, 9, 11], g)"
         }
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Find the hidden shape.",
+            "widget": {
+              "type": "sorting-game",
+              "game": "who",
+              "things": [
+                "triangle",
+                "square",
+                "pentagon"
+              ],
+              "asks": [
+                "three-sides",
+                "four-sides"
+              ],
+              "secret": "triangle",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "solved": true
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "=three-sides"
+              ]
+            },
+            "answerText": "It's the blue shape.",
+            "explain": "Only the triangle has 3 sides."
+          },
+          {
+            "band": 1,
+            "prompt": "Find the hidden shape.",
+            "widget": {
+              "type": "sorting-game",
+              "game": "who",
+              "things": [
+                "hexagon",
+                "circle",
+                "octagon"
+              ],
+              "asks": [
+                "curved-edge",
+                "six-sides"
+              ],
+              "secret": "octagon",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "solved": true
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "=curved-edge",
+                "=six-sides"
+              ]
+            },
+            "answerText": "It's the purple shape.",
+            "explain": "It has 8 straight sides."
+          },
+          {
+            "band": 2,
+            "prompt": "Find the hidden shape in 2 questions.",
+            "widget": {
+              "type": "sorting-game",
+              "game": "who",
+              "things": [
+                "triangle",
+                "square",
+                "rectangle",
+                "pentagon"
+              ],
+              "asks": [
+                "four-sides",
+                "equal-sides",
+                "three-sides"
+              ],
+              "secret": "rectangle",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "solved": 2
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "=four-sides",
+                "=equal-sides"
+              ]
+            },
+            "answerText": "It's the green shape.",
+            "explain": "4 sides, but they're not all equal."
+          },
+          {
+            "band": 2,
+            "prompt": "Which clue tells these apart?",
+            "widget": {
+              "type": "sorting-game",
+              "game": "who",
+              "things": [
+                "square",
+                "rhombus"
+              ],
+              "asks": [
+                "four-sides",
+                "equal-sides",
+                "all-square-corners"
+              ],
+              "secret": "square",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "solved": 1
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "=all-square-corners"
+              ]
+            },
+            "answerText": "It's the yellow shape.",
+            "explain": "They both have 4 equal sides."
+          },
+          {
+            "band": 3,
+            "prompt": "Find the hidden shape in 2 questions.",
+            "widget": {
+              "type": "sorting-game",
+              "game": "who",
+              "things": [
+                "triangle",
+                "triangle-right",
+                "square",
+                "rectangle"
+              ],
+              "asks": [
+                "three-sides",
+                "right-angle",
+                "equal-sides"
+              ],
+              "secret": "rectangle",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "solved": 2
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "=three-sides",
+                "=equal-sides"
+              ]
+            },
+            "answerText": "It's the green shape.",
+            "explain": "4 sides, and they're not all equal."
+          },
+          {
+            "band": 3,
+            "prompt": "Ask questions until each shape is by itself.",
+            "widget": {
+              "type": "sorting-game",
+              "game": "tree",
+              "things": [
+                "triangle",
+                "square",
+                "rectangle",
+                "hexagon"
+              ],
+              "asks": [
+                "four-sides",
+                "equal-sides",
+                "three-sides",
+                "six-sides"
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "alone": true
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                ":four-sides",
+                "y:equal-sides",
+                "n:three-sides"
+              ]
+            },
+            "answerText": "Ask: Has it got 4 sides? Are all its sides the same length? Has it got 3 sides?",
+            "explain": "Three questions are enough."
+          }
+        ]
       }
     }
   ],

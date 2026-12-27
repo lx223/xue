@@ -6,7 +6,7 @@
 //   rule    a machine with a secret rule. Feed it things, then say what the rule is
 //   who     somebody is hiding. Ask as few questions as you can
 import { s } from "../schema";
-import { answers, ASK_NAMES, ASKS, finds, LOOK_NAMES, type LookName, THING_NAMES, THINGS } from "./things";
+import { answers, ASK_NAMES, ASKS, finds, LOOK_NAMES, type LookName, ROCKS, THING_NAMES, THINGS } from "./things";
 
 export const SORT_GAMES = ["boxes", "hoops", "tree", "key", "rule", "who"] as const;
 export type SortGame = (typeof SORT_GAMES)[number];
@@ -207,6 +207,10 @@ export function sortProblems(spec: SortProps & { start: SortWork; goals: SortGoa
   }
   for (const end of Object.keys(spec.ends ?? {})) if (!(end.slice(0, -1) in (key ?? {})) || end in (key ?? {})) out.push(`"${end}" is not an end of the key`);
   if (new Set(things).size < things.length) out.push(`a thing is there twice`);
+  else {
+    const names = things.filter((t) => !ROCKS.has(t)).map((t) => THINGS[t].name);
+    for (const n of new Set(names.filter((x, i) => names.indexOf(x) < i))) out.push(`two things are called "${n}"`);
+  }
   if (game === "key" ? !key?.[""] : asks.length === 0) out.push(`there are no questions`);
   if (game === "hoops" && asks.length > 2) out.push(`there are only two hoops`);
   if (game === "boxes") for (const t of things) if (asks.filter((q) => answers(t, q)).length !== 1) out.push(`"${t}" doesn't belong in just one box`);

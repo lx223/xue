@@ -824,10 +824,10 @@ test("cropping a photo changes what people think", async ({ page }) => {
 });
 
 /** Open a science lesson that is inside one of its topic's stories, and go to its first step. */
-async function openScienceStory(page: Page, topic: RegExp, title: string, year: (typeof SAM)["year"] = "Y5") {
+async function openStory(page: Page, topic: RegExp, title: string, year: (typeof SAM)["year"], subject = /^Science/) {
   await openAs(page, { ...SAM, year }, []);
   await page.getByRole("button", { name: "Choose what to learn" }).click();
-  await page.getByRole("button", { name: /^Science/ }).click();
+  await page.getByRole("button", { name: subject }).click();
   await page.getByRole("button", { name: topic }).click({ timeout: 30_000 });
   const lesson = button(page, title);
   await page.locator("button[aria-expanded]").first().waitFor();
@@ -836,6 +836,7 @@ async function openScienceStory(page: Page, topic: RegExp, title: string, year: 
   await expect(page.locator(".session")).toBeVisible();
   await play(page, { knows: () => false }, (s) => s.kind === "episode");
 }
+const openScienceStory = (page: Page, topic: RegExp, title: string, year: (typeof SAM)["year"] = "Y5") => openStory(page, topic, title, year);
 
 test("salt goes through the filter, and stays behind when the water has gone", async ({ page }) => {
   await openScienceStory(page, /^Materials/, "Get the salt back");
@@ -1368,4 +1369,40 @@ test("two ribbons are pulled to the same line before one can be called longer", 
   await page.mouse.up();
   await expect(page.locator(".sb-move svg")).toHaveAttribute("aria-label", "Carl starts at 0, Cleo starts at 0");
   await expect(bubble(page)).toContainText("Carl goes further");
+});
+
+test("Pip's unfair cut is undone, and the pizza is cut into two equal parts by pulling the knife", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await openChosenLesson(page, "Y2", "Equal parts first", /^Fractions/, /^Maths/);
+  const note = page.locator(".fc-note");
+  await expect(note).toHaveText("2 parts. They're not equal!");
+  await expectFits(page, "fold and cut");
+  await button(page, "Check ✓").click();
+  await expect(bubble(page)).toContainText("Undo my cut");
+  await button(page, "Undo").click();
+  const pizza = (await page.locator(".fc-table").boundingBox())!;
+  const y = pizza.y + pizza.height / 2;
+  await page.mouse.move(pizza.x + pizza.width / 4, y);
+  await page.mouse.down();
+  await page.mouse.move(pizza.x + pizza.width / 2, y, { steps: 5 });
+  await page.mouse.up();
+  await button(page, "Cut it").click();
+  await expect(note).toHaveText("2 equal parts: halves!");
+  await expect(bubble(page)).toContainText("a half!");
+});
+
+test("Pip looks where the child says, then the child hides the cat", async ({ page }) => {
+  await openStory(page, /^Position/, "In front, behind, inside, outside", "Y1", /^Maths/);
+  const [note, where] = [page.locator(".hs-note"), page.getByRole("group", { name: "where?" })];
+  await where.getByRole("button", { name: "in front of the box" }).click(); // a wrong word: Pip looks there, and finds nobody
+  await expect(note).not.toHaveAttribute("data-ok");
+  for (const words of ["inside the box", "behind the box", "in front of the box"]) await where.getByRole("button", { name: words }).click();
+  await expect(note).toHaveText("Yes! In front of the box.");
+  await button(page, "Next ▶").click();
+  for (const words of ["in front of the box", "inside the box", "behind the box"]) {
+    await expect(page.locator(".clue-sign")).toContainText(`Put Mittens ${words}`);
+    await page.locator(".hs-stage").getByRole("button", { name: words, exact: true }).click();
+  }
+  await expect(page.locator(".clue-sign")).toHaveText("All done!");
+  await expect(bubble(page)).toContainText("good hiding places");
 });

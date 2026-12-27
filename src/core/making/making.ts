@@ -1,6 +1,8 @@
 // The tools children make things with: a keyboard, a camera, a film, a recording, a drawing, a website, a piece of writing, a pegboard, a lucky dip, a shape to move, a balance scale, a sentence train, a pretend screen, a network, a search engine, a video, a photo that tricks people, a lab bench for materials, a bench for testing forces and sounds, games for sorting things out, food chains and food webs, a machine, scissors and a squasher for words, pens for hunting clues in a text, a stage for acting, and a conversation. Each has its own small engine beside this
 // file. All of them are marked the same way: by the first goal that the finished work doesn't meet.
 import { check, s, type Schema } from "../schema";
+import { FOLD_GOAL, FOLD_PROPS, FOLD_WORK, foldIs, type FoldGoal, foldProblems, type FoldProps, type FoldWork } from "./folding";
+import { HIDE_GOAL, HIDE_PROPS, HIDE_WORK, hideIs, type HideGoal, hideProblems, type HideProps, type HideWork } from "./hiding";
 import { COMPARE_GOAL, COMPARE_PROPS, COMPARE_WORK, comparedIs, type CompareGoal, compareProblems, type CompareProps, type CompareWork } from "./comparing";
 import { SPELL_GOAL, SPELL_PROPS, SPELL_WORK, spellingIs, type SpellGoal, spellProblems, type SpellProps, type SpellWork } from "./spelling";
 import { STRIPS_GOAL, STRIPS_PROPS, STRIPS_WORK, stripsAre, type StripsGoal, stripsProblems, type StripsProps, type StripsWork } from "./strips";
@@ -83,6 +85,10 @@ export type MakerSpec =
   | ({ type: "spell-shop"; start: SpellWork; goals: SpellGoal[] } & SpellProps)
   /** Make two things fair to compare, by lining up, matching, pouring, cutting or moving, and say which is more. */
   | ({ type: "side-by-side"; start: CompareWork; goals: CompareGoal[] } & CompareProps)
+  /** Move a line, then fold along it to see if the halves match, or cut along it to make equal parts. */
+  | ({ type: "fold-and-cut"; start: FoldWork; goals: FoldGoal[] } & FoldProps)
+  /** Put somebody in, behind or above something, or say where they are hiding. */
+  | ({ type: "hide-and-seek"; start: HideWork; goals: HideGoal[] } & HideProps)
   /** Try out what to do in a chat, a game or on a web page, and see what happens. Nothing on it is real. */
   | ({ type: "pretend-screen"; start: PretendWork; goals: PretendGoal[] } & PretendProps)
   /** Join devices with cables, then send something and see which way it goes. */
@@ -117,7 +123,7 @@ export type MakerSpec =
   | ({ type: "balance-scale"; start: BalanceWork; goals: BalanceGoal[] } & BalanceProps)
   /** Visit a website, and add links (their words come from `words`) and pictures. */
   | { type: "website"; start: SiteWork; goals: SiteGoal[]; address: string; words?: string[]; pictures?: WebPicture[] };
-export type Made = TypeWork | PhotoWork | FilmWork | SoundWork | DrawWork | SiteWork | SentenceWork | SwapWork | PegWork | ChanceWork | MoveWork | BalanceWork | TrainWork | PretendWork | NetWork | FindWork | VideoWork | TrickWork | LabWork | TestWork | SortWork | FeedWork | LiveWork | StepWork | MachineWork | CutWork | SquashWork | HuntWork | StageWork | TalkWork | HomesWork | StripsWork | SpellWork | CompareWork | SpaceWork;
+export type Made = FoldWork | HideWork | TypeWork | PhotoWork | FilmWork | SoundWork | DrawWork | SiteWork | SentenceWork | SwapWork | PegWork | ChanceWork | MoveWork | BalanceWork | TrainWork | PretendWork | NetWork | FindWork | VideoWork | TrickWork | LabWork | TestWork | SortWork | FeedWork | LiveWork | StepWork | MachineWork | CutWork | SquashWork | HuntWork | StageWork | TalkWork | HomesWork | StripsWork | SpellWork | CompareWork | SpaceWork;
 export type MakerType = MakerSpec["type"];
 
 interface Maker {
@@ -145,6 +151,8 @@ export const MAKERS: Record<MakerType, Maker> = {
   "word-homes": { work: HOMES_WORK, goal: HOMES_GOAL, props: HOMES_PROPS, meets: homesAre },
   "cut-stick": { work: STRIPS_WORK, goal: STRIPS_GOAL, props: STRIPS_PROPS, meets: stripsAre },
   "spell-shop": { work: SPELL_WORK, goal: SPELL_GOAL, props: SPELL_PROPS, meets: spellingIs },
+  "fold-and-cut": { work: FOLD_WORK, goal: FOLD_GOAL, props: FOLD_PROPS, meets: foldIs },
+  "hide-and-seek": { work: HIDE_WORK, goal: HIDE_GOAL, props: HIDE_PROPS, meets: hideIs },
   "side-by-side": { work: COMPARE_WORK, goal: COMPARE_GOAL, props: COMPARE_PROPS, meets: comparedIs },
   "pretend-screen": { work: PRETEND_WORK, goal: PRETEND_GOAL, props: PRETEND_PROPS, meets: pretendIs },
   "network-build": { work: NET_WORK, goal: NET_GOAL, props: NET_PROPS, meets: netIs },
@@ -201,6 +209,8 @@ export function madeProblems(spec: MakerSpec, answer: unknown): string[] {
   if (spec.type === "word-homes") out.push(...homesProblems(spec, answer as HomesWork));
   if (spec.type === "cut-stick") out.push(...stripsProblems(spec, answer as StripsWork));
   if (spec.type === "spell-shop") out.push(...spellProblems(spec, answer as SpellWork));
+  if (spec.type === "fold-and-cut") out.push(...foldProblems(spec, answer as FoldWork));
+  if (spec.type === "hide-and-seek") out.push(...hideProblems(spec, answer as HideWork));
   if (spec.type === "side-by-side") out.push(...compareProblems(spec, answer as CompareWork));
   if (spec.type === "pretend-screen") out.push(...pretendProblems(spec, answer as PretendWork));
   if (spec.type === "network-build") out.push(...netProblems(spec, answer as NetWork));

@@ -19,177 +19,124 @@
     "title": "Check every clue",
     "beats": [
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Mystery solid",
-          "sub": "clue 1: all my faces are flat"
-        },
-        "seconds": 6,
-        "say": "I've hidden a solid behind my {items}. Here are the clues. Clue 1: all my faces are flat."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "shape",
-                "shape": "cube"
-              },
-              {
-                "kind": "shape",
-                "shape": "square-pyramid"
-              },
-              {
-                "kind": "shape",
-                "shape": "triangular-prism"
-              },
-              {
-                "kind": "shape",
-                "shape": "cylinder"
-              }
-            ]
-          },
-          "caption": "clue 2: 5 faces"
-        },
-        "seconds": 7,
-        "say": "All faces flat, so it isn't the cylinder. That has a curved surface. Clue 2: I have 5 faces."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "shape",
-                "shape": "square-pyramid"
-              },
-              {
-                "kind": "shape",
-                "shape": "triangular-prism"
-              }
-            ]
-          },
-          "caption": "clue 3: 6 vertices"
-        },
-        "seconds": 7,
-        "say": "The pyramid and the prism both have 5 faces! We need one more clue. Clue 3: I have 6 vertices."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "shape",
-                "shape": "square-pyramid"
-              },
-              {
-                "kind": "shape",
-                "shape": "triangular-prism"
-              }
-            ]
-          }
-        },
-        "seconds": 5,
-        "say": "5 faces... it's the pyramid! I got it, didn't I, {name}?",
+        "say": "I'm hiding a solid from the museum! Ask me about it.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "none"
+            "type": "sorting-game",
+            "game": "who",
+            "things": [
+              "cube",
+              "cylinder",
+              "pyramid",
+              "prism"
+            ],
+            "asks": [
+              "all-flat",
+              "five-faces",
+              "six-vertices"
+            ],
+            "secret": "prism",
+            "start": {
+              "did": []
             },
-            "options": [
+            "goals": [
               {
-                "label": "pyramid",
-                "value": "pyramid",
-                "visual": {
-                  "kind": "shape",
-                  "shape": "square-pyramid"
-                }
-              },
-              {
-                "label": "prism",
-                "value": "prism",
-                "visual": {
-                  "kind": "shape",
-                  "shape": "triangular-prism"
-                }
+                "solved": true
               }
             ]
           },
-          "answer": "prism",
-          "diagnose": [
-            {
-              "response": "pyramid",
-              "key": "checked_one_property"
-            }
-          ],
+          "answer": {
+            "did": [
+              "=all-flat",
+              "=five-faces",
+              "=six-vertices"
+            ]
+          },
           "react": {
-            "correct": "Yes! The pyramid has 5 vertices. The prism has 6, so it's the prism.",
-            "checked_one_property": "That's what I said! But I forgot clue 3. The pyramid has 5 vertices, the prism has 6. It's the prism.",
-            "other": "Count the vertices: the prism has 6. It's the prism."
+            "correct": "5 faces wasn't enough. The 6 vertices told us: it's the prism!",
+            "other": "Ask another question."
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "1 curved surface"
-        },
-        "seconds": 5,
-        "say": "Your turn. I have one curved surface and no flat faces. What am I?",
+        "say": "It has a flat face, so I said it's a cube! Oops. Find it for me.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "none"
+            "type": "sorting-game",
+            "game": "who",
+            "things": [
+              "cube",
+              "cone",
+              "sphere",
+              "cylinder"
+            ],
+            "asks": [
+              "flat-face",
+              "curvy",
+              "stacks"
+            ],
+            "secret": "cone",
+            "start": {
+              "did": []
             },
-            "options": [
+            "goals": [
               {
-                "label": "sphere",
-                "value": "sphere",
-                "visual": {
-                  "kind": "shape",
-                  "shape": "sphere"
-                }
-              },
-              {
-                "label": "cylinder",
-                "value": "cylinder",
-                "visual": {
-                  "kind": "shape",
-                  "shape": "cylinder"
-                }
-              },
-              {
-                "label": "cone",
-                "value": "cone",
-                "visual": {
-                  "kind": "shape",
-                  "shape": "cone"
-                }
+                "solved": true
               }
             ]
           },
-          "answer": "sphere",
-          "diagnose": [
-            {
-              "response": "cylinder",
-              "key": "flat_faces"
-            },
-            {
-              "response": "cone",
-              "key": "flat_faces"
-            }
-          ],
+          "answer": {
+            "did": [
+              "=flat-face",
+              "=curvy",
+              "=stacks"
+            ]
+          },
           "react": {
-            "correct": "Yes! A sphere is curved all over, with no flat faces.",
-            "flat_faces": "That one has flat circle faces too. No flat faces at all means a sphere.",
-            "other": "Curved all over and no flat faces: a sphere."
+            "correct": "The cone! It has a flat face and a curved surface, but it can't stack.",
+            "other": "Ask about its surface, and if it stacks."
+          }
+        }
+      },
+      {
+        "say": "Now make a chart that finds any of them. Each question needs a yes or no!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "sorting-game",
+            "game": "tree",
+            "things": [
+              "cube",
+              "pyramid",
+              "sphere",
+              "cylinder"
+            ],
+            "asks": [
+              "all-flat",
+              "five-faces",
+              "flat-face"
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "alone": true
+              }
+            ]
+          },
+          "answer": {
+            "did": [
+              ":all-flat",
+              "y:five-faces",
+              "n:flat-face"
+            ]
+          },
+          "react": {
+            "correct": "Every solid has its own place. Now nothing can hide!",
+            "other": "Tap a group. Then ask it a question."
           }
         }
       }
@@ -613,6 +560,222 @@
             "d1": "i == 5 ? 6 : (i == 6 ? 5 : 0)"
           }
         }
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Find the hidden solid.",
+            "widget": {
+              "type": "sorting-game",
+              "game": "who",
+              "things": [
+                "sphere",
+                "cube",
+                "pyramid"
+              ],
+              "asks": [
+                "curve-only",
+                "all-flat"
+              ],
+              "secret": "sphere",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "solved": true
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "=curve-only"
+              ]
+            },
+            "answerText": "It's the sphere.",
+            "explain": "Only the sphere is curved all over."
+          },
+          {
+            "band": 1,
+            "prompt": "Find the hidden solid.",
+            "widget": {
+              "type": "sorting-game",
+              "game": "who",
+              "things": [
+                "cube",
+                "pyramid",
+                "cylinder"
+              ],
+              "asks": [
+                "all-flat",
+                "six-faces"
+              ],
+              "secret": "cube",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "solved": true
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "=all-flat",
+                "=six-faces"
+              ]
+            },
+            "answerText": "It's the cube.",
+            "explain": "6 flat faces."
+          },
+          {
+            "band": 2,
+            "prompt": "Find the hidden solid in 2 questions.",
+            "widget": {
+              "type": "sorting-game",
+              "game": "who",
+              "things": [
+                "cone",
+                "cylinder",
+                "cube",
+                "pyramid"
+              ],
+              "asks": [
+                "curvy",
+                "stacks",
+                "five-faces"
+              ],
+              "secret": "cylinder",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "solved": 2
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "=curvy",
+                "=stacks"
+              ]
+            },
+            "answerText": "It's the cylinder.",
+            "explain": "It's curved, and it stacks."
+          },
+          {
+            "band": 2,
+            "prompt": "Which clue tells these apart?",
+            "widget": {
+              "type": "sorting-game",
+              "game": "who",
+              "things": [
+                "pyramid",
+                "prism"
+              ],
+              "asks": [
+                "all-flat",
+                "five-faces",
+                "six-vertices"
+              ],
+              "secret": "pyramid",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "solved": 1
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "=six-vertices"
+              ]
+            },
+            "answerText": "It's the pyramid.",
+            "explain": "They both have 5 flat faces."
+          },
+          {
+            "band": 3,
+            "prompt": "Ask questions until each solid is by itself.",
+            "widget": {
+              "type": "sorting-game",
+              "game": "tree",
+              "things": [
+                "cuboid",
+                "prism",
+                "cone",
+                "sphere"
+              ],
+              "asks": [
+                "all-flat",
+                "six-faces",
+                "flat-face"
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "alone": true
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                ":all-flat",
+                "y:six-faces",
+                "n:flat-face"
+              ]
+            },
+            "answerText": "Ask: Are all its faces flat? Has it got 6 faces? Has it got a flat face?",
+            "explain": "Start with a question that makes 2 and 2."
+          },
+          {
+            "band": 3,
+            "prompt": "Find the hidden solid in 2 questions.",
+            "widget": {
+              "type": "sorting-game",
+              "game": "who",
+              "things": [
+                "cube",
+                "cuboid",
+                "pyramid",
+                "prism"
+              ],
+              "asks": [
+                "prints-square",
+                "prints-triangle",
+                "six-faces"
+              ],
+              "secret": "pyramid",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "solved": 2
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "=prints-square",
+                "=prints-triangle"
+              ]
+            },
+            "answerText": "It's the pyramid.",
+            "explain": "It has a square face and triangle faces."
+          }
+        ]
       }
     }
   ],

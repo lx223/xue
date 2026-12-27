@@ -1,6 +1,8 @@
 // Pictures of the things in the sorting games: an icon, or a drawing where no icon will do.
+import { FLATS, outline, SOLIDS } from "../core/making/shapes";
 import { THINGS } from "../core/making/things";
 import { iconUrl } from "../visuals/more";
+import { VisualView } from "../visuals/views";
 
 const EDGE = "#334155";
 const ROUND = "M8 62 Q12 22 50 16 Q92 22 92 60 Q70 84 8 62Z";
@@ -170,16 +172,65 @@ const DRAWN: Record<string, React.ReactNode> = {
       <circle cx="23" cy="50" r="2.4" fill="#0f172a" />
     </>
   ),
+  "party-hat": (
+    <>
+      <path d="M50 14 L84 84 Q50 98 16 84Z" fill="#f9a8d4" stroke={EDGE} strokeWidth="3" strokeLinejoin="round" />
+      <path d="M40 36 L63 41 M30 58 L74 64 M22 74 L82 81" stroke="#a21caf" strokeWidth="5" />
+      <circle cx="50" cy="13" r="8" fill="#facc15" stroke={EDGE} strokeWidth="2.5" />
+    </>
+  ),
+  "traffic-cone": (
+    <>
+      <path d="M50 8 L82 82 Q50 96 18 82Z" fill="#f97316" stroke={EDGE} strokeWidth="3" strokeLinejoin="round" />
+      <path d="M39 33 Q50 38 61 33 L66 45 Q50 52 34 45Z M29 57 Q50 66 71 57 L76 69 Q50 79 24 69Z" fill="#fff" />
+    </>
+  ),
+  tent: (
+    <>
+      <path d="M30 22 L70 10 L96 64 L56 84Z" fill="#22c55e" stroke={EDGE} strokeWidth="3" strokeLinejoin="round" />
+      <path d="M30 22 L56 84 H4Z" fill="#86efac" stroke={EDGE} strokeWidth="3" strokeLinejoin="round" />
+      <path d="M30 42 L42 84 H20Z" fill="#14532d" />
+    </>
+  ),
+  "chocolate-box": (
+    <>
+      <path d="M22 40 L72 18 L96 56 L44 84Z" fill="#facc15" stroke={EDGE} strokeWidth="3" strokeLinejoin="round" />
+      <path d="M22 40 L44 84 H2Z" fill="#fef08a" stroke={EDGE} strokeWidth="3" strokeLinejoin="round" />
+      <path d="M42 50 L78 33 M48 62 L84 44" stroke="#b91c1c" strokeWidth="6" />
+    </>
+  ),
+  "stone-pyramid": (
+    <>
+      <path d="M50 14 L96 78 L58 90Z" fill="#d9a441" stroke={EDGE} strokeWidth="3" strokeLinejoin="round" />
+      <path d="M50 14 L58 90 L4 74Z" fill="#fcd34d" stroke={EDGE} strokeWidth="3" strokeLinejoin="round" />
+      <path d="M36 36 L52 38 M24 52 L54 57 M14 66 L56 74" stroke="#a16207" strokeWidth="2.5" />
+    </>
+  ),
   "shopping-bag": <path d="M18 34 H82 L88 92 H12Z M34 34 Q36 8 50 8 Q64 8 66 34" fill="#bae6fd" stroke="#0369a1" strokeWidth="4" />,
 };
+
+function FlatPic({ id }: { id: string }) {
+  const flat = FLATS[id];
+  return (
+    <>
+      <path d={outline(flat)} fill={flat.open === undefined ? flat.fill : "none"} stroke={flat.open === undefined ? "#1f2937" : "#b45309"} strokeWidth={flat.open === undefined ? 4 : 7} strokeLinejoin="round" strokeLinecap="round" />
+      {flat.paint?.map(({ d, fill = "none", stroke }) => (
+        <path key={d} d={d} fill={fill} stroke={stroke} strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
+      ))}
+    </>
+  );
+}
 
 export function ThingPic({ id }: { id: string }) {
   const { icon, facts } = THINGS[id];
   if (icon) return <img src={iconUrl(icon)} alt="" draggable={false} />;
+  if (SOLIDS[id]) return <VisualView visual={{ kind: "shape", shape: SOLIDS[id].looks }} />;
   return (
     <svg viewBox="0 0 100 100" aria-hidden>
       {DRAWN[id] ??
-        (facts.pattern ? (
+        (FLATS[id] ? (
+          <FlatPic id={id} />
+        ) : facts.pattern ? (
           <Rock paint={PAINT[facts.colour]} pattern={facts.pattern} shape={facts.shape} />
         ) : (
           <>

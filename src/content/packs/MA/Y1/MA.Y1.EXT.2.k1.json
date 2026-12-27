@@ -17,204 +17,143 @@
     "title": "Odd one out",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "shape",
-                "shape": "circle"
-              },
-              {
-                "kind": "shape",
-                "shape": "circle"
-              },
-              {
-                "kind": "shape",
-                "shape": "square"
-              },
-              {
-                "kind": "shape",
-                "shape": "circle"
-              }
-            ]
-          },
-          "caption": "one is different"
-        },
-        "seconds": 6,
-        "say": "My {items} sorted some shapes. One of them does not belong."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "shape",
-                "shape": "circle"
-              },
-              {
-                "kind": "shape",
-                "shape": "circle"
-              },
-              {
-                "kind": "shape",
-                "shape": "square"
-              },
-              {
-                "kind": "shape",
-                "shape": "circle"
-              }
-            ]
-          },
-          "caption": "the odd one out"
-        },
-        "seconds": 7,
-        "say": "Three are circles. One is a square. The square is the odd one out."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "shape",
-                "shape": "triangle"
-              },
-              {
-                "kind": "shape",
-                "shape": "triangle",
-                "rotate": 180
-              },
-              {
-                "kind": "shape",
-                "shape": "triangle"
-              },
-              {
-                "kind": "shape",
-                "shape": "square"
-              }
-            ]
-          }
-        },
-        "seconds": 7,
-        "say": "One triangle is upside down. So that one is the odd one out! Which one is different, {name}?",
+        "say": "What a messy pile! Which stones are the same? Look at their pattern.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "words",
-              "text": "Which one is different?"
+            "type": "sorting-game",
+            "game": "boxes",
+            "things": [
+              "grey-stripy-round",
+              "brown-stripy-round",
+              "grey-spotty-round",
+              "brown-spotty-round"
+            ],
+            "asks": [
+              "stripes",
+              "spots"
+            ],
+            "start": {
+              "did": []
             },
-            "options": [
+            "goals": [
               {
-                "value": "A",
-                "alt": "a flat shape",
-                "visual": {
-                  "kind": "shape",
-                  "shape": "triangle"
-                }
-              },
-              {
-                "value": "B",
-                "alt": "a flat shape",
-                "visual": {
-                  "kind": "shape",
-                  "shape": "triangle",
-                  "rotate": 180
-                }
-              },
-              {
-                "value": "C",
-                "alt": "a flat shape",
-                "visual": {
-                  "kind": "shape",
-                  "shape": "triangle"
-                }
-              },
-              {
-                "value": "D",
-                "alt": "a flat shape",
-                "visual": {
-                  "kind": "shape",
-                  "shape": "square"
-                }
+                "placed": true
               }
             ]
           },
-          "answer": "D",
-          "diagnose": [
-            {
-              "response": "B",
-              "key": "orientation_matters"
-            }
-          ],
+          "answer": {
+            "did": [
+              "grey-stripy-round>stripes",
+              "brown-stripy-round>stripes",
+              "grey-spotty-round>spots",
+              "brown-spotty-round>spots"
+            ]
+          },
           "react": {
-            "correct": "Yes! Three are triangles. One is just turned round. The square is different.",
-            "orientation_matters": "That's what I said! But a turned triangle is still a triangle. The square is different.",
-            "other": "Count the sides. Three shapes have 3 sides. The square has 4: it's the odd one out."
+            "correct": "The same pattern goes together, even if the colour is different!",
+            "other": "Look for stripes and spots."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "shape",
-            "shape": "rectangle"
-          }
-        },
-        "seconds": 6,
-        "say": "Your turn. Which shape is the same as this one?",
+        "say": "This triangle is upside down, so I say it's different! Count its sides.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "shape",
-              "shape": "rectangle"
+            "type": "sorting-game",
+            "game": "boxes",
+            "things": [
+              "triangle-down",
+              "triangle",
+              "square",
+              "rectangle-tall"
+            ],
+            "asks": [
+              "three-sides",
+              "four-sides"
+            ],
+            "looks": [
+              "sides"
+            ],
+            "start": {
+              "did": [
+                "triangle-down>four-sides"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "value": "A",
-                "alt": "a flat shape",
-                "visual": {
-                  "kind": "shape",
-                  "shape": "square"
-                }
+                "placed": [
+                  "triangle-down"
+                ],
+                "looked": [
+                  "triangle-down"
+                ],
+                "key": "fix"
               },
               {
-                "value": "B",
-                "alt": "a flat shape",
-                "visual": {
-                  "kind": "shape",
-                  "shape": "rectangle",
-                  "rotate": 90
-                }
-              },
-              {
-                "value": "C",
-                "alt": "a flat shape",
-                "visual": {
-                  "kind": "shape",
-                  "shape": "triangle"
-                }
+                "placed": true
               }
             ]
           },
-          "answer": "B",
-          "diagnose": [
-            {
-              "response": "A",
-              "key": "square_rectangle_confused"
-            }
-          ],
+          "answer": {
+            "did": [
+              "triangle-down>four-sides",
+              "triangle-down?sides",
+              "triangle-down>three-sides",
+              "triangle>three-sides",
+              "square>four-sides",
+              "rectangle-tall>four-sides"
+            ]
+          },
           "react": {
-            "correct": "Yes! It's the same shape, just turned on its side.",
-            "square_rectangle_confused": "That's a square: its 4 sides are all the same length. This shape is longer one way. The turned one matches.",
-            "other": "This shape is longer one way than the other. The turned one is the same shape."
+            "correct": "3 sides! It's still a triangle, any way up.",
+            "other": "Count the sides. Then pick a box.",
+            "fix": "Tap the green shape. Then count its sides."
+          }
+        }
+      },
+      {
+        "say": "My machine lets things in if they're the same in one way. What is it?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "sorting-game",
+            "game": "rule",
+            "things": [
+              "circle",
+              "square",
+              "oval",
+              "triangle",
+              "semicircle"
+            ],
+            "asks": [
+              "curved-edge",
+              "four-sides",
+              "three-sides"
+            ],
+            "secret": "curved-edge",
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "solved": true,
+                "fed": 3
+              }
+            ]
+          },
+          "answer": {
+            "did": [
+              "circle",
+              "square",
+              "oval",
+              "=curved-edge"
+            ]
+          },
+          "react": {
+            "correct": "The curved ones go in. That's how they're the same!",
+            "other": "Put some shapes in. Then tap the rule."
           }
         }
       }
@@ -428,6 +367,224 @@
           }
         ],
         "band3Trap": "a close look-alike is an option (cube and cuboid, cone and pyramid)"
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Put the same kinds together.",
+            "widget": {
+              "type": "sorting-game",
+              "game": "boxes",
+              "things": [
+                "circle",
+                "square",
+                "oval",
+                "rectangle"
+              ],
+              "asks": [
+                "curved-edge",
+                "straight-sided"
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "placed": true
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "circle>curved-edge",
+                "square>straight-sided",
+                "oval>curved-edge",
+                "rectangle>straight-sided"
+              ]
+            },
+            "answerText": "Curved: pink shape, purple shape. Straight sides: yellow shape, green shape.",
+            "explain": "Look for curves."
+          },
+          {
+            "band": 1,
+            "prompt": "Put the same patterns together.",
+            "widget": {
+              "type": "sorting-game",
+              "game": "boxes",
+              "things": [
+                "brown-stripy-jagged",
+                "white-spotty-round",
+                "white-stripy-round"
+              ],
+              "asks": [
+                "stripes",
+                "spots"
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "placed": true
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "brown-stripy-jagged>stripes",
+                "white-spotty-round>spots",
+                "white-stripy-round>stripes"
+              ]
+            },
+            "answerText": "Stripy: brown stripy rock, white stripy rock. Spotty: white spotty rock.",
+            "explain": "Look at the pattern, not the shape."
+          },
+          {
+            "band": 2,
+            "prompt": "Which shapes have 3 sides?",
+            "widget": {
+              "type": "sorting-game",
+              "game": "boxes",
+              "things": [
+                "triangle-thin",
+                "square-tilted",
+                "triangle-down"
+              ],
+              "asks": [
+                "three-sides",
+                "four-sides"
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "placed": true
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "triangle-thin>three-sides",
+                "square-tilted>four-sides",
+                "triangle-down>three-sides"
+              ]
+            },
+            "answerText": "Triangles: red shape, green shape. 4 sides: blue shape.",
+            "explain": "Turning a shape doesn't change its sides."
+          },
+          {
+            "band": 2,
+            "prompt": "Which colour is each stone?",
+            "widget": {
+              "type": "sorting-game",
+              "game": "boxes",
+              "things": [
+                "grey-spotty-round",
+                "brown-spotty-jagged",
+                "grey-plain-jagged"
+              ],
+              "asks": [
+                "grey",
+                "brown"
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "placed": true
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "grey-spotty-round>grey",
+                "brown-spotty-jagged>brown",
+                "grey-plain-jagged>grey"
+              ]
+            },
+            "answerText": "Grey: grey spotty rock, grey plain rock. Brown: brown spotty rock.",
+            "explain": "Look at the colour this time."
+          },
+          {
+            "band": 3,
+            "prompt": "What is the secret rule?",
+            "widget": {
+              "type": "sorting-game",
+              "game": "rule",
+              "things": [
+                "square",
+                "triangle",
+                "rectangle",
+                "circle"
+              ],
+              "asks": [
+                "three-sides",
+                "four-sides",
+                "curved-edge"
+              ],
+              "secret": "four-sides",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "solved": 2,
+                  "fed": 3
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "square",
+                "triangle",
+                "rectangle",
+                "=four-sides"
+              ]
+            },
+            "answerText": "The rule is: 4 sides.",
+            "explain": "Only shapes with 4 sides go in."
+          },
+          {
+            "band": 3,
+            "prompt": "Find a question that makes two groups of the same size.",
+            "widget": {
+              "type": "sorting-game",
+              "game": "tree",
+              "things": [
+                "triangle",
+                "triangle-thin",
+                "square",
+                "circle"
+              ],
+              "asks": [
+                "three-sides",
+                "curved-edge"
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "even": true
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                ":three-sides"
+              ]
+            },
+            "answerText": "Ask: Has it got 3 sides?",
+            "explain": "Two have 3 sides, and two don't."
+          }
+        ]
       }
     }
   ],

@@ -34,6 +34,8 @@ export interface MoveProps {
   pin?: Dot;
   /** Flip over these lines. Without it, the shape flips on the spot. */
   mirror?: { x?: number; y?: number };
+  /** Other shapes that lie there and can't be moved, such as a tile to push this one against. */
+  beside?: Dot[][];
   /** Show the place to land on. */
   target?: boolean;
   /** Mark this corner, and say where it is. */
@@ -101,6 +103,7 @@ export function moveProblems(spec: MoveProps & { start: MoveWork; goals: MoveGoa
   if (spec.can.includes("turn") && !spec.pin && (x[1] - x[0] + y[1] - y[0]) % 2) out.push("to turn on the spot, the shape's width and height must both be odd or both be even");
   if (spec.picture && (spec.shape.length !== 4 || x[1] - x[0] !== y[1] - y[0])) out.push("a picture needs the 4 corners of a square box");
   if (spec.target && !spec.goals.some((g) => g.at)) out.push("`target` needs a goal with `at`");
+  if (spec.beside?.some((b) => !inside(b, spec))) out.push("a shape in `beside` is off the grid");
   if (spec.track !== undefined && !spec.shape[spec.track]) out.push(`there is no corner ${spec.track}`);
   if (spec.around && spec.around.length !== 4) out.push("`around` needs four pictures: above, right, below, left");
   let at = spec.shape;
@@ -126,6 +129,7 @@ export const MOVE_PROPS = {
   can: s.arr(s.str(KINDS), 1, 3),
   pin: s.opt(DOT),
   mirror: s.opt(s.obj({ x: s.opt(AT), y: s.opt(AT) })),
+  beside: s.opt(s.arr(s.arr(DOT, 3, 9), 1, 4)),
   target: s.opt(s.bool()),
   track: s.opt(s.int(0, 8)),
   around: s.opt(s.arr(s.str(ICON_NAMES), 4, 4)),

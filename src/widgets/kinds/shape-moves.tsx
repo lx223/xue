@@ -84,6 +84,7 @@ export const widget = defineWidget("shape-moves", ({ spec, onAnswer, onWork }) =
         })}
         {flips?.x !== undefined && <line className="st-mirror" x1={X(flips.x)} x2={X(flips.x)} y1={Y(y0) + 3} y2={Y(y1) - 3} />}
         {flips?.y !== undefined && <line className="st-mirror" x1={X(x0) - 3} x2={X(x1) + 3} y1={Y(flips.y)} y2={Y(flips.y)} />}
+        {spec.beside?.map((b, i) => <Shape key={i} at={b} className="st-beside" poly={poly} />)}
         {work.moves.length > 0 && <Shape at={spec.shape} className="st-was" poly={poly} />}
         {goal && <Shape at={goal} className="st-goal" picture={spec.picture} poly={poly} X={X} Y={Y} />}
         <g transform={pulled ? `translate(${pulled[0] * U} ${-pulled[1] * U})` : undefined}>

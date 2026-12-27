@@ -35,6 +35,8 @@ import type { Move, MoveWork } from "../src/core/making/moving";
 import { COLS, type Peg, type PegWork } from "../src/core/making/pegboard";
 import { mark, type Pen, PEN_NAMES, putInside, type SentenceWork, takeApostrophe, wordsOf } from "../src/core/making/punctuation";
 import { columnsOf, type CompareWork, namesOf } from "../src/core/making/comparing";
+import type { FoldWork } from "../src/core/making/folding";
+import type { HideWork } from "../src/core/making/hiding";
 import type { SpellWork } from "../src/core/making/spelling";
 import { stick, type StripsWork } from "../src/core/making/strips";
 import { type HomesWork, putHome } from "../src/core/making/homes";
@@ -318,7 +320,9 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
       return check.click();
     }
     case "shape-pick":
-      return root.locator(".w-shape-btn").nth(widget.shapes.findIndex((x) => x.value === answer)).click();
+      for (const v of [answer].flat()) await root.locator(".w-shape-btn").nth(widget.shapes.findIndex((x) => x.value === v)).click();
+      if (await check.isVisible()) await check.click(); // more than one can be picked, or the shapes are read aloud
+      return;
     case "solid-count": {
       // Tap everything in sight, then look from lower down and go all the way round, until enough are marked.
       const unmarked = root.locator(".turn-3d .tap[aria-pressed='false']");
@@ -415,6 +419,8 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
     case "cut-stick":
     case "spell-shop":
     case "side-by-side":
+    case "fold-and-cut":
+    case "hide-and-seek":
     case "shape-moves":
       if (answer !== widget.start) await make(page, widget, answer as Made);
       return check.click();
@@ -654,7 +660,7 @@ async function solve(root: Locator, widget: BalanceProps & { start: BalanceWork 
 
 /** Make with the tool what the answer made, one tap at a time. Leaves the step unmarked. */
 export async function make(page: Page, widget: Extract<WidgetSpec, { type: MakerSpec["type"] }>, answer: Made) {
-  const root = page.locator(".sb, .sp-shop, .sk, .ho, .cv, .os, .hu, .wm, .wc, .wq, .lv, .ev, .fw, .so, .tb, .mt, .ve, .pt, .nb, .fe, .ps, .tr, .bs, .ty, .ph, .sm, .se, .sd, .ws, .pu, .sw, .pg, .ld, .st");
+  const root = page.locator(".sb, .fc, .hs, .sp-shop, .sk, .ho, .cv, .os, .hu, .wm, .wc, .wq, .lv, .ev, .fw, .so, .tb, .mt, .ve, .pt, .nb, .fe, .ps, .tr, .bs, .ty, .ph, .sm, .se, .sd, .ws, .pu, .sw, .pg, .ld, .st");
   const press = (name: string | RegExp) => root.getByRole("button", { name, exact: true }).click();
   if (widget.type === "typing") {
     let now = widget.start.text;
@@ -988,6 +994,21 @@ export async function make(page: Page, widget: Extract<WidgetSpec, { type: Maker
         }
     }
     await expect(root.locator("[data-now]")).toHaveCount(0); // the page has been read out
+  } else if (widget.type === "fold-and-cut") {
+    const want = answer as FoldWork;
+    const by = { ...widget.start.line };
+    for (const _ of widget.start.cuts ?? []) await press("Undo");
+    for (const line of (widget.by === "fold" ? want.folds : want.cuts) ?? []) {
+      while (by.turn !== line.turn) {
+        await press("↻ Turn");
+        by.turn = (by.turn + 1) % 4;
+      }
+      for (; by.at !== line.at; by.at += Math.sign(line.at - by.at)) await press(line.at > by.at ? (by.turn === 2 ? "down" : "right") : by.turn === 2 ? "up" : "left");
+      await press(widget.by === "fold" ? "Fold it" : "Cut it");
+    }
+    for (const i of want.on ?? []) await press(`part ${i + 1}`);
+  } else if (widget.type === "hide-and-seek") {
+    for (const did of (answer as HideWork).did) await (widget.by === "put" ? root.locator(`[data-spot="${did}"]`) : root.locator(".hs-words").getByRole("button", { name: did, exact: true })).click();
   } else if (widget.type === "side-by-side") {
     const want = answer as CompareWork;
     const { look } = widget;
@@ -1220,7 +1241,7 @@ export function wrongAnswer(a: Answer, widget: WidgetSpec): Answer {
   if (widget.type === "equation-entry") return "1 = 2";
   if (widget.type === "single-choice" || widget.type === "audio-choice") return widget.options!.find((o) => o.value !== a)!.value;
   if (widget.type === "word-build" || widget.type === "sentence-build") return [...(a as string[])].reverse();
-  if (["text-editor", "circuit-build", "spreadsheet", "file-desk", "typing", "photo-editor", "stop-motion", "sound-editor", "shape-drawing", "website", "punctuate", "word-swap", "pegboard", "lucky-dip", "shape-moves", "balance-scale", "sentence-train", "pretend-screen", "network-build", "search-engine", "video-editor", "photo-tricks", "material-lab", "test-bench", "sorting-game", "food-web", "who-survives", "living-lab", "word-machine", "word-cut", "word-squash", "clue-hunt", "on-stage", "conversation", "word-homes", "cut-stick", "spell-shop", "side-by-side", "space-lab"].includes(widget.type)) return (widget as Extract<WidgetSpec, { type: "text-editor" }>).start; // handed in as it was
+  if (["fold-and-cut", "hide-and-seek", "text-editor", "circuit-build", "spreadsheet", "file-desk", "typing", "photo-editor", "stop-motion", "sound-editor", "shape-drawing", "website", "punctuate", "word-swap", "pegboard", "lucky-dip", "shape-moves", "balance-scale", "sentence-train", "pretend-screen", "network-build", "search-engine", "video-editor", "photo-tricks", "material-lab", "test-bench", "sorting-game", "food-web", "who-survives", "living-lab", "word-machine", "word-cut", "word-squash", "clue-hunt", "on-stage", "conversation", "word-homes", "cut-stick", "spell-shop", "side-by-side", "space-lab"].includes(widget.type)) return (widget as Extract<WidgetSpec, { type: "text-editor" }>).start; // handed in as it was
   if (widget.type === "database") return (widget.start ??= {});
   if (widget.type === "magnet-lab") return widget.start ?? { tried: [] };
   if (widget.type === "light-lab") return (widget.start ??= startOf(widget)); // handed in as it was
@@ -1233,7 +1254,7 @@ export function wrongAnswer(a: Answer, widget: WidgetSpec): Answer {
   if (widget.type === "label-diagram" && (a as [string, string][]).length === 1) return (a as [string, string][]).map(([spot, l]) => [spot, widget.labels.find((x) => x.value !== l)!.value]);
   if (widget.type === "match-pairs" || widget.type === "label-diagram") return (a as [string, string][]).map(([l], i, all) => [l, all[(i + 1) % all.length][1]]);
   if (widget.type === "solid-count" || widget.type === "cube-fill") return (a as number) - 1;
-  if (widget.type === "shape-pick") return widget.shapes.find((x) => x.value !== a)!.value;
+  if (widget.type === "shape-pick") return Array.isArray(a) ? [widget.shapes.find((x) => !(a as string[]).includes(x.value))!.value] : widget.shapes.find((x) => x.value !== a)!.value;
   if (widget.type === "net-build") return "overlap"; // checked as it is
   if (widget.type === "shape-draw") {
     const [first, ...rest] = a as Pt[];
