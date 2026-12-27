@@ -35,6 +35,7 @@ import {
   MACHINE_GOAL, MACHINE_PROPS, MACHINE_WORK, type MachineGoal, machineIs, machineProblems, type MachineProps, type MachineWork,
   SQUASH_GOAL, SQUASH_PROPS, SQUASH_WORK, type SquashGoal, squashIs, squashProblems, type SquashProps, type SquashWork,
 } from "./words";
+import { SPACE_GOAL, SPACE_PROPS, SPACE_WORK, type SpaceGoal, spaceIs, spaceProblems, type SpaceProps, type SpaceWork } from "../space/lab";
 import { VIDEO_GOAL, VIDEO_PROPS, VIDEO_WORK, type VideoGoal, videoIs, videoProblems, type VideoProps, type VideoWork } from "./video";
 import { ICON_NAMES, type IconName } from "../content/icon-names";
 
@@ -97,6 +98,8 @@ export type MakerSpec =
   | ({ type: "food-web"; start: FeedWork; goals: FeedGoal[] } & FeedProps)
   /** Go from place to place inside a living thing, and see what each step changes. */
   | ({ type: "living-lab"; start: StepWork; goals: StepGoal[] } & SceneProps)
+  /** Move a model of the sky or of space, in 3D, and see what changes. */
+  | ({ type: "space-lab"; start: SpaceWork; goals: SpaceGoal[] } & SpaceProps)
   /** Hunt, or let a hard year come, and see how a group of living things changes from parents to young. */
   | ({ type: "who-survives"; start: LiveWork; goals: LiveGoal[] } & LiveProps)
   /** Look closely at things and sort them: into boxes or hoops, with yes or no questions, or by finding out a secret rule. */
@@ -111,7 +114,7 @@ export type MakerSpec =
   | ({ type: "balance-scale"; start: BalanceWork; goals: BalanceGoal[] } & BalanceProps)
   /** Visit a website, and add links (their words come from `words`) and pictures. */
   | { type: "website"; start: SiteWork; goals: SiteGoal[]; address: string; words?: string[]; pictures?: WebPicture[] };
-export type Made = TypeWork | PhotoWork | FilmWork | SoundWork | DrawWork | SiteWork | SentenceWork | SwapWork | PegWork | ChanceWork | MoveWork | BalanceWork | TrainWork | PretendWork | NetWork | FindWork | VideoWork | TrickWork | LabWork | TestWork | SortWork | FeedWork | LiveWork | StepWork | MachineWork | CutWork | SquashWork | HuntWork | StageWork | TalkWork | HomesWork | StripsWork | SpellWork;
+export type Made = TypeWork | PhotoWork | FilmWork | SoundWork | DrawWork | SiteWork | SentenceWork | SwapWork | PegWork | ChanceWork | MoveWork | BalanceWork | TrainWork | PretendWork | NetWork | FindWork | VideoWork | TrickWork | LabWork | TestWork | SortWork | FeedWork | LiveWork | StepWork | SpaceWork | MachineWork | CutWork | SquashWork | HuntWork | StageWork | TalkWork | HomesWork | StripsWork | SpellWork;
 export type MakerType = MakerSpec["type"];
 
 interface Maker {
@@ -149,6 +152,7 @@ export const MAKERS: Record<MakerType, Maker> = {
   "sorting-game": { work: SORT_WORK, goal: SORT_GOAL, props: SORT_PROPS, meets: sortIs },
   "food-web": { work: FEED_WORK, goal: FEED_GOAL, props: FEED_PROPS, meets: feedIs },
   "living-lab": { work: STEP_WORK, goal: STEP_GOAL, props: STEP_PROPS, meets: stepsAre },
+  "space-lab": { work: SPACE_WORK, goal: SPACE_GOAL, props: SPACE_PROPS, meets: spaceIs },
   "who-survives": { work: LIVE_WORK, goal: LIVE_GOAL, props: LIVE_PROPS, meets: liveIs },
   pegboard: { work: PEG_WORK, goal: PEG_GOAL, props: PEG_PROPS, meets: pegIs },
   "lucky-dip": { work: CHANCE_WORK, goal: CHANCE_GOAL, props: CHANCE_PROPS, meets: chanceIs },
@@ -203,6 +207,7 @@ export function madeProblems(spec: MakerSpec, answer: unknown): string[] {
   if (spec.type === "sorting-game") out.push(...sortProblems(spec, answer as SortWork));
   if (spec.type === "food-web") out.push(...feedProblems(spec, answer as FeedWork));
   if (spec.type === "living-lab") out.push(...stepProblems(spec, answer as StepWork));
+  if (spec.type === "space-lab") out.push(...spaceProblems(spec, answer as SpaceWork));
   if (spec.type === "who-survives") out.push(...liveProblems(spec, answer as LiveWork));
   if (spec.type === "word-swap") out.push(...swapProblems(spec, answer as SwapWork));
   if (spec.type === "punctuate") {

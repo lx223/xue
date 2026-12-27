@@ -1,6 +1,10 @@
 // The Sun, the Earth and the Moon, painted by code: there are no picture files.
 // Maps are drawn flat, with longitude across (−180 to 180) and latitude down (90 to −90), then wrapped round a ball.
-import { AdditiveBlending, CanvasTexture, type ColorRepresentation, Mesh, MeshBasicMaterial, MeshStandardMaterial, ShaderChunk, SphereGeometry, Sprite, SpriteMaterial, SRGBColorSpace } from "three";
+import {
+  AdditiveBlending, BufferGeometry, CanvasTexture, type ColorRepresentation, DoubleSide, Float32BufferAttribute, Mesh, MeshBasicMaterial, MeshLambertMaterial, MeshStandardMaterial, Points, PointsMaterial, RingGeometry, ShaderChunk, SphereGeometry, Sprite,
+  SpriteMaterial, SRGBColorSpace,
+} from "three";
+import type { PlanetName } from "../core/space/planets";
 import { LAND } from "./land";
 
 const { PI, cos, sin, sqrt } = Math;
@@ -188,3 +192,67 @@ export function buildSun(): Mesh {
 }
 
 export const flat = (color: ColorRepresentation, opacity = 1) => new MeshBasicMaterial({ color, transparent: opacity < 1, opacity, depthWrite: opacity === 1 });
+
+/** The other planets, in stripes from north to south, with a few marks. */
+const FACES: Record<Exclude<PlanetName, "earth">, { bands: [lat: number, colour: string][]; rough?: [string, number, number]; streaks?: number }> = {
+  mercury: { bands: [[90, "#9c948a"], [0, "#b3a99c"], [-90, "#948b82"]], rough: ["rgba(70,62,58,0.35)", 170, 5] },
+  venus: { bands: [[90, "#e6cf98"], [45, "#f3dfae"], [10, "#e9c987"], [-30, "#f5e2b4"], [-90, "#dfc388"]], streaks: 60 },
+  mars: { bands: [[90, "#fff6ee"], [80, "#f0d9c8"], [74, "#c9683f"], [10, "#d2734a"], [-40, "#bd5a35"], [-80, "#c9683f"], [-86, "#fff6ee"], [-90, "#ffffff"]], rough: ["rgba(110,48,30,0.28)", 60, 13] },
+  jupiter: { bands: [[90, "#a88f7a"], [60, "#cdb498"], [40, "#efe0c6"], [26, "#b9805a"], [14, "#c28b62"], [8, "#f6ead2"], [-6, "#f4e5c8"], [-10, "#a96f4c"], [-22, "#b87a52"], [-28, "#efdcbc"], [-50, "#c9ab8c"], [-90, "#a28a76"]], streaks: 220 },
+  saturn: { bands: [[90, "#c9ad74"], [55, "#dcc48c"], [30, "#efdcaa"], [10, "#e3c98d"], [-15, "#f2e0b0"], [-45, "#d8bd83"], [-90, "#c0a46c"]], streaks: 60 },
+  uranus: { bands: [[90, "#c5f1f2"], [0, "#97dde2"], [-90, "#7fcfd8"]] },
+  neptune: { bands: [[90, "#3a62d8"], [20, "#4472ea"], [-20, "#335fd6"], [-90, "#2b4fbf"]], streaks: 40 },
+};
+export function buildPlanet(name: Exclude<PlanetName, "earth">): Mesh {
+  const { c, g } = canvas(W / 2, H / 2);
+  g.scale(0.5, 0.5);
+  const { bands, rough, streaks = 0 } = FACES[name];
+  const paint = g.createLinearGradient(0, 0, 0, H);
+  for (const [lat, colour] of bands) paint.addColorStop((90 - lat) / 180, colour);
+  g.fillStyle = paint;
+  g.fillRect(0, 0, W, H);
+  const next = random(name.length * 7 + name.charCodeAt(0));
+  if (rough) for (let i = 0; i < rough[1]; i++) patch(g, next() * 360 - 180, next() * 140 - 70, 1 + next() * rough[2], rough[0], 0.7);
+  for (let i = 0; i < streaks; i++) {
+    g.fillStyle = next() > 0.5 ? "rgba(255,255,255,0.16)" : "rgba(80,40,20,0.12)";
+    g.beginPath();
+    g.ellipse(next() * W, py((next() - 0.5) * 130), 40 + next() * 190, 2 + next() * 7, 0, 0, 2 * PI);
+    g.fill();
+  }
+  if (name === "jupiter") for (const lon of [-150, -30, 90]) for (const [r, colour] of [[11, "rgba(246,232,206,0.8)"], [8.5, "#c4532f"], [5, "#d9714a"]] as const) patch(g, lon, -21, r, colour, 0.62); // the storm, more than once so that it always shows
+  if (name === "neptune") patch(g, 20, -20, 9, "rgba(22,40,120,0.7)", 0.6);
+  return new Mesh(BALL, new MeshLambertMaterial({ map: texture(c) }));
+}
+
+/** Saturn's rings, for a planet one unit in radius. */
+export function buildRings(): Mesh {
+  const { c, g } = canvas(256, 4);
+  for (const [from, to, colour] of [[0, 0.2, "rgba(214,196,150,0.35)"], [0.2, 0.62, "rgba(240,224,182,0.95)"], [0.62, 0.68, "rgba(0,0,0,0)"], [0.68, 0.94, "rgba(216,198,156,0.85)"], [0.94, 1, "rgba(216,198,156,0.2)"]] as const) {
+    g.fillStyle = colour;
+    g.fillRect(from * 256, 0, (to - from) * 256, 4);
+  }
+  const [inner, outer] = [1.25, 2.25];
+  const ring = new RingGeometry(inner, outer, 96, 1);
+  const at = ring.getAttribute("position");
+  const uv = ring.getAttribute("uv");
+  for (let i = 0; i < at.count; i++) uv.setXY(i, (Math.hypot(at.getX(i), at.getY(i)) - inner) / (outer - inner), 0.5);
+  return new Mesh(ring, new MeshBasicMaterial({ map: texture(c), transparent: true, side: DoubleSide, depthWrite: false }));
+}
+
+/** The background stars: even over the whole sky, in a fixed pattern. */
+export function starField(): Points<BufferGeometry, PointsMaterial> {
+  const at: number[] = [];
+  const tint: number[] = [];
+  for (let i = 0; i < 1500; i++) {
+    const y = 1 - (2 * (i + 0.5)) / 1500;
+    const turn = i * 2.39996 + sin(i * 12.9898) * 2;
+    const r = sqrt(1 - y * y);
+    at.push(cos(turn) * r * 80, y * 80, sin(turn) * r * 80);
+    const bright = 0.25 + 0.75 * Math.abs(sin(i * 78.233)) ** 4;
+    tint.push(bright, bright, bright * (i % 5 ? 1 : 0.8));
+  }
+  const g = new BufferGeometry();
+  g.setAttribute("position", new Float32BufferAttribute(at, 3));
+  g.setAttribute("color", new Float32BufferAttribute(tint, 3));
+  return new Points(g, new PointsMaterial({ size: 4.5, sizeAttenuation: false, map: dot(), vertexColors: true, transparent: true, depthWrite: false }));
+}
