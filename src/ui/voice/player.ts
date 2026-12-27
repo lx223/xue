@@ -36,8 +36,14 @@ export async function audioRunning(): Promise<boolean> {
 
 export const stopPlaying = () => stopCurrent();
 
+/** How a line is said when somebody acts it: 1 is Pip's usual pace, and as loud as it goes. */
+export interface Delivery {
+  volume: number;
+  rate: number;
+}
+
 /** Say `text`. Resolves with how fast it was made once it has been made and played, or stopped (undefined). */
-export async function say(tts: PhononTTS, text: string, voice: string, { silent = false } = {}): Promise<Timing | undefined> {
+export async function say(tts: PhononTTS, text: string, voice: string, { silent = false, how }: { silent?: boolean; how?: Delivery } = {}): Promise<Timing | undefined> {
   stopCurrent();
   const abort = new AbortController();
   const sources: AudioBufferSourceNode[] = [];
@@ -53,6 +59,13 @@ export async function say(tts: PhononTTS, text: string, voice: string, { silent 
   let first = 0;
   let samples = 0;
   let playAt = 0;
+  let out: AudioNode | undefined = ctx?.destination;
+  if (ctx && how) {
+    const gain = ctx.createGain();
+    gain.gain.value = how.volume;
+    gain.connect(ctx.destination);
+    out = gain;
+  }
   let lastEnds: Promise<void> = Promise.resolve();
   for await (const pcm of tts.stream(spoken(text), { voice, signal: abort.signal })) {
     first ||= performance.now() - start;
@@ -62,10 +75,11 @@ export async function say(tts: PhononTTS, text: string, voice: string, { silent 
     buffer.getChannelData(0).set(pcm);
     const source = ctx.createBufferSource();
     source.buffer = buffer;
-    source.connect(ctx.destination);
+    source.playbackRate.value = how?.rate ?? 1;
+    source.connect(out ?? ctx.destination);
     if (playAt < ctx.currentTime) playAt = ctx.currentTime + 0.05; // a little room for the next piece to arrive in
     source.start(playAt);
-    playAt += buffer.duration;
+    playAt += buffer.duration / source.playbackRate.value;
     lastEnds = new Promise((r) => (source.onended = () => r()));
     sources.push(source);
   }

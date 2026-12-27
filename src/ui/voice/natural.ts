@@ -2,7 +2,7 @@
 // speech.ts uses it when it is ready, and the browser's own voice until then or instead.
 import type { PhononTTS } from "phonon-tts";
 import { clearOldFiles, downloadFile } from "./download";
-import { audioRunning, say, stopPlaying, unlockAudio } from "./player";
+import { audioRunning, type Delivery, say, stopPlaying, unlockAudio } from "./player";
 import { DEVICE_VOICE, type Pace, PACES, voiceFolder } from "./voices";
 
 /** Below this many seconds of speech per second of work, a voice that keeps up in the test would stutter in a lesson. */
@@ -153,12 +153,12 @@ async function load(signal: AbortSignal) {
  * Say `text` in the chosen voice, unless it is out of date by the time the sound is on. Resolves to false if it couldn't,
  * so that the device's own voice can say it.
  */
-export async function sayNaturally(text: string, outOfDate: () => boolean): Promise<boolean> {
+export async function sayNaturally(text: string, outOfDate: () => boolean, how?: Delivery): Promise<boolean> {
   if (!(await audioRunning())) return false;
   if (outOfDate()) return true;
   if (!tts) return false;
   try {
-    const timing = await say(tts, text, speaker);
+    const timing = await say(tts, text, speaker, { how });
     slowLines = timing && timing.timesRealTime < 1 ? slowLines + 1 : 0;
     if (slowLines >= 3) giveUp("slow"); // fast enough when tested, but not now: a hot or nearly flat tablet, say
     return true;

@@ -1119,3 +1119,26 @@ test("two pens mark two sorts of thing in a text", async ({ page }) => {
   await page.getByRole("checkbox", { name: /huge puddle/ }).click();
   await expect(bubble(page)).toContainText("Rain, then puddle.");
 });
+
+test("the listeners react to how a line is said, and a line that works opens the next", async ({ page }) => {
+  await openChosenLesson(page, "Y4", "Play it like an actor", /^Stories and reading/);
+  const dial = (name: string) => page.getByRole("group", { name, exact: true });
+  const choose = (name: string, choice: string) => dial(name).getByRole("button", { name: choice, exact: true }).click();
+  const note = page.locator(".os-note");
+  await expect(note).toContainText("GRIM (booming)");
+  await expect(button(page, "Line 2")).toBeDisabled();
+  await choose("How loud?", "whisper");
+  await choose("What mood?", "cross");
+  await expect(note).toContainText("Nobody at the back heard that.");
+  await choose("How loud?", "loud");
+  await expect(note).toContainText("They shiver.");
+  await expectFits(page, "the stage");
+  await button(page, "Next line ▶").click();
+  await choose("How loud?", "normal");
+  await choose("What mood?", "happy");
+  await button(page, "Next line ▶").click();
+  await expect(note).toContainText("Give them a second!"); // this is how Pip did it
+  await choose("Before it?", "stop first");
+  await choose("How loud?", "whisper");
+  await expect(bubble(page)).toContainText("The joke needed him to go quiet.");
+});

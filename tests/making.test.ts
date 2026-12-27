@@ -11,6 +11,7 @@ import { makeRng } from "../src/core/util/rng";
 import { act, balanceIs, balanceProblems, type BalanceProps, putOn, SIDES, sideSays, signOf, takeOff, tips } from "../src/core/making/balance";
 import { type NetProps, netIs, netProblems, packetsOf, toggleLink, wayFrom } from "../src/core/making/network";
 import { canCrawl, type FindProps, findIs, findProblems, indexOf, results } from "../src/core/making/searching";
+import { canSay, reactionTo, stageIs, type StageProps, stageProblems } from "../src/core/making/acting";
 import { type HuntProps, huntIs, huntPieces, huntProblems, isRight, markWith } from "../src/core/making/hunting";
 import { dishNow, labIs, type LabProps, labProblems } from "../src/core/making/materials";
 import { belongs, canSort, hoopOf, sortIs, sortNow, sortProblems, type SortProps } from "../src/core/making/sorting";
@@ -1223,5 +1224,38 @@ describe("marking and checking what was made", () => {
     expect(hyphen("It's well known", "It's well-known", ["."])).toEqual([`the answer needs the pen "-"`]);
     expect(hyphen("It's well-known", "It's well known", ["-"])).toEqual([`the answer needs the pen "unhyphen"`]);
     expect(hyphen("It's well-known", "It's well known", ["unhyphen"])).toEqual([]);
+  });
+});
+
+describe("the stage", () => {
+  const spec: StageProps = {
+    moods: ["scared", "happy"],
+    moments: [
+      { who: "mouse", line: "Shh!", want: { volume: ["whisper"], mood: ["scared"] }, no: { loud: "Now the cat knows!" }, yes: "Phew!" },
+      { who: "mouse", words: ["Run!", "I like cheese."], want: { words: ["Run!"] }, no: { "I like cheese.": "Not now!" } },
+    ],
+  };
+  const [shh, run] = spec.moments;
+  it("says what doesn't work about a line, the first thing first", () => {
+    expect(canSay(shh, { volume: "loud" })).toBe(false);
+    expect(reactionTo(shh, { volume: "loud", mood: "happy" })).toBe("Now the cat knows!");
+    expect(reactionTo(shh, { volume: "normal", mood: "happy" })).toBe("That was louder than a whisper.");
+    expect(reactionTo(shh, { volume: "whisper", mood: "happy" })).toBe("Hmm. Would they sound happy here?");
+    expect(reactionTo(shh, { volume: "whisper", mood: "scared" })).toBe("Phew!");
+    expect(reactionTo(run, { words: "Run!" })).toBe("That works!");
+  });
+  it("wants every line right, or the lines that a goal names", () => {
+    const half = { said: [{}, { words: "Run!" }] };
+    expect(stageIs(half, {}, spec)).toBe(false);
+    expect(stageIs(half, { right: [1] }, spec)).toBe(true);
+    expect(stageIs({ said: [{ volume: "whisper", mood: "scared" }, { words: "Run!" }] }, {}, spec)).toBe(true);
+  });
+  it("finds mistakes in a lesson", () => {
+    const answer = { said: [{ volume: "whisper", mood: "scared" }, { words: "Run!" }] };
+    const lesson = { ...spec, start: { said: [{}, {}] }, goals: [{}] };
+    expect(stageProblems(lesson, answer)).toEqual([]);
+    const bad = { ...lesson, goals: [{ right: [4] }], moments: [{ ...shh, want: { mood: ["proud"] } }, { ...run, no: {} }] };
+    // "proud" isn't a choice, nor is "loud"; nothing is said about the cheese; there is no line 4; an answer is missing
+    expect(stageProblems(bad, { said: [{}] })).toHaveLength(5);
   });
 });

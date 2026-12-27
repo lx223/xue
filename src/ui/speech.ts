@@ -2,6 +2,7 @@
 
 import { reportProblem } from "../analytics";
 import * as natural from "./voice/natural";
+import type { Delivery } from "./voice/player";
 import { type Pace, PACES } from "./voice/voices";
 
 let voice: SpeechSynthesisVoice | undefined;
@@ -168,11 +169,11 @@ const timeFor = (text: string) => (Math.min(9000, 600 + text.split(/\s+/).length
 
 /**
  * Speak a line; resolves when finished, or after about as long when there is no sound, so that lessons keep their pace.
- * `evenIfMuted` is for a grown-up who asks to hear something in Settings.
+ * `evenIfMuted` is for a grown-up who asks to hear something in Settings. `how` is for acting it out.
  */
-export function speak(text: string, { evenIfMuted = false } = {}): Promise<void> {
+export function speak(text: string, { evenIfMuted = false, how }: { evenIfMuted?: boolean; how?: Delivery } = {}): Promise<void> {
   const aloud = startLine(evenIfMuted);
-  current = finishReading(text, aloud && natural.naturalVoiceReady() ? speakNaturally(text) : speakOnDevice(text, aloud));
+  current = finishReading(text, aloud && natural.naturalVoiceReady() ? speakNaturally(text, how) : speakOnDevice(text, aloud, how));
   return current;
 }
 
@@ -197,14 +198,14 @@ async function finishReading(text: string, said: Promise<void>): Promise<void> {
   if (mutedAt === mine && generation === mine && stoppedAt !== mine) await wait(timeFor(text) - (performance.now() - start));
 }
 
-async function speakNaturally(text: string): Promise<void> {
+async function speakNaturally(text: string, how?: Delivery): Promise<void> {
   const mine = generation;
   if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel(); // an earlier line, from before the voice was ready
-  if ((await natural.sayNaturally(respell(text), () => outOfDate(mine))) || outOfDate(mine)) return;
-  return speakOnDevice(text, true);
+  if ((await natural.sayNaturally(respell(text), () => outOfDate(mine), how)) || outOfDate(mine)) return;
+  return speakOnDevice(text, true, how);
 }
 
-async function speakOnDevice(text: string, aloud: boolean): Promise<void> {
+async function speakOnDevice(text: string, aloud: boolean, how?: Delivery): Promise<void> {
   const mine = generation;
   if (!aloud) return wait(testing ? 300 : timeFor(text));
   if (typeof speechSynthesis === "undefined") {
@@ -225,7 +226,8 @@ async function speakOnDevice(text: string, aloud: boolean): Promise<void> {
     const u = new SpeechSynthesisUtterance(speakable(respell(text)));
     u.voice = chosen;
     u.lang = "en-GB";
-    u.rate = rate;
+    u.rate = rate * (how?.rate ?? 1);
+    u.volume = how?.volume ?? 1;
     u.pitch = 1.15;
     let done = false;
     const finish = () => {

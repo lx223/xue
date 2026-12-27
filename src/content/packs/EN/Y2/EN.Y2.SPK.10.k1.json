@@ -18,129 +18,275 @@
     "title": "Hook your listeners",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "yawning-face",
-            "alt": "yawning face"
-          }
-        },
-        "say": "Uh-oh. If your listeners yawn or look around, they've lost interest."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "loudspeaker",
-            "alt": "loudspeaker"
-          }
-        },
-        "say": "Change your voice! Go quiet for a secret. Go loud for a surprise."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "hugging-face",
-            "alt": "hugging face"
-          }
-        },
-        "say": "Use your face and your hands too."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "ghost",
-            "alt": "ghost"
-          }
-        },
-        "say": "I'm telling a spooky story. I'm looking at my feet, and everyone's fidgeting! What could I do?",
+        "say": "I'm telling a spooky story to my feet. Everyone's fidgeting! What would hook them?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "ghost",
-              "alt": "ghost"
+            "type": "on-stage",
+            "place": "night",
+            "listeners": [
+              "boy",
+              "girl",
+              "child"
+            ],
+            "moments": [
+              {
+                "who": "ghost",
+                "name": "You",
+                "line": "It was a dark, dark night.",
+                "want": {
+                  "volume": [
+                    "whisper",
+                    "normal"
+                  ],
+                  "pace": [
+                    "slowly"
+                  ]
+                },
+                "yes": "They stop fidgeting.",
+                "feel": "worried-face"
+              },
+              {
+                "who": "ghost",
+                "name": "You",
+                "line": "Then... a creak!",
+                "want": {
+                  "volume": [
+                    "whisper"
+                  ]
+                },
+                "yes": "They all lean in!",
+                "feel": "fearful-face",
+                "no": {
+                  "normal": "Hmm. That's not very spooky."
+                }
+              },
+              {
+                "who": "ghost",
+                "name": "You",
+                "line": "BOO! It was only the cat!",
+                "want": {
+                  "volume": [
+                    "loud"
+                  ]
+                },
+                "yes": "They scream, and then they laugh!",
+                "feel": "grinning-face",
+                "prop": "black-cat"
+              }
+            ],
+            "start": {
+              "said": [
+                {
+                  "volume": "normal",
+                  "pace": "quickly"
+                },
+                {},
+                {}
+              ]
             },
-            "options": [
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "said": [
               {
-                "label": "Look up and whisper, \"Then... a creak!\"",
-                "value": "Look up and whisper, \"Then... a creak!\""
+                "volume": "whisper",
+                "pace": "slowly"
               },
               {
-                "label": "Keep going just the same.",
-                "value": "Keep going just the same."
+                "volume": "whisper"
               },
               {
-                "label": "Tell them off.",
-                "value": "Tell them off."
+                "volume": "loud"
               }
             ]
           },
-          "answer": "Look up and whisper, \"Then... a creak!\"",
-          "diagnose": [
-            {
-              "response": "Keep going just the same.",
-              "key": "listener_ignored"
-            },
-            {
-              "response": "Tell them off.",
-              "key": "disagree_unkindly"
-            }
-          ],
           "react": {
-            "correct": "Yes! Now they're listening.",
-            "other": "Look at them. Use a whisper. Make them wonder!",
-            "listener_ignored": "I tried that. Yusuf fell asleep!",
-            "disagree_unkindly": "You can disagree and still be kind. Try: {answer}."
+            "correct": "Quiet for a secret, loud for a surprise. You had them hooked!",
+            "other": "Is it a secret, or a surprise?"
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "How can you tell someone is interested?",
+        "say": "Watch their faces. When they look away, change something!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "on-stage",
+            "place": "school",
+            "listeners": [
+              "boy",
+              "girl",
+              "dog"
+            ],
+            "moments": [
               {
-                "label": "They look at you and lean in.",
-                "value": "They look at you and lean in."
+                "who": "girl",
+                "name": "You",
+                "words": [
+                  "My shoe is a shoe.",
+                  "Guess what I found in my shoe?"
+                ],
+                "cue": "They look a bit bored.",
+                "want": {
+                  "words": [
+                    "Guess what I found in my shoe?"
+                  ]
+                },
+                "yes": "They look up. What was it?",
+                "no": {
+                  "My shoe is a shoe.": "They look out of the window."
+                }
               },
               {
-                "label": "They look out of the window.",
-                "value": "They look out of the window."
+                "who": "girl",
+                "name": "You",
+                "line": "It was green, and it jumped!",
+                "want": {
+                  "pace": [
+                    "quickly"
+                  ]
+                },
+                "yes": "Eek!",
+                "feel": "astonished-face"
               },
               {
-                "label": "They yawn.",
-                "value": "They yawn."
+                "who": "girl",
+                "name": "You",
+                "line": "A tiny frog.",
+                "want": {
+                  "volume": [
+                    "whisper"
+                  ]
+                },
+                "yes": "Aww!",
+                "feel": "red-heart",
+                "no": {
+                  "loud": "You'll scare the frog!"
+                },
+                "prop": "frog"
+              }
+            ],
+            "start": {
+              "said": [
+                {},
+                {},
+                {}
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "said": [
+              {
+                "words": "Guess what I found in my shoe?"
+              },
+              {
+                "pace": "quickly"
+              },
+              {
+                "volume": "whisper"
               }
             ]
           },
-          "answer": "They look at you and lean in.",
-          "diagnose": [
-            {
-              "response": "They look out of the window.",
-              "key": "listener_ignored"
-            },
-            {
-              "response": "They yawn.",
-              "key": "listener_ignored"
-            }
-          ],
           "react": {
-            "correct": "Yes! Leaning in is a good sign.",
-            "other": "Look for eyes on you, and people leaning in.",
-            "listener_ignored": "Look at the listener. The best thing is: {answer}."
+            "correct": "A question, a quick bit, a whisper. You kept changing, and they kept listening.",
+            "other": "What makes you want to know more?"
+          }
+        }
+      },
+      {
+        "say": "How does a hero's story sound? Tell all three bits.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "on-stage",
+            "listeners": [
+              "boy",
+              "girl",
+              "dog"
+            ],
+            "moods": [
+              "bored",
+              "worried",
+              "happy",
+              "scared"
+            ],
+            "moments": [
+              {
+                "who": "person-superhero",
+                "name": "You",
+                "line": "The bridge was starting to fall.",
+                "want": {
+                  "mood": [
+                    "worried",
+                    "scared"
+                  ]
+                },
+                "yes": "Oh no!",
+                "feel": "fearful-face",
+                "prop": "bridge-at-night"
+              },
+              {
+                "who": "person-superhero",
+                "name": "You",
+                "line": "She ran, she jumped, she FLEW!",
+                "want": {
+                  "pace": [
+                    "quickly"
+                  ]
+                },
+                "yes": "Go on, go on!",
+                "feel": "astonished-face"
+              },
+              {
+                "who": "person-superhero",
+                "name": "You",
+                "line": "And everyone was safe.",
+                "want": {
+                  "pace": [
+                    "slowly"
+                  ],
+                  "mood": [
+                    "happy"
+                  ]
+                },
+                "yes": "Phew!",
+                "feel": "relieved-face"
+              }
+            ],
+            "start": {
+              "said": [
+                {},
+                {},
+                {}
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "said": [
+              {
+                "mood": "worried"
+              },
+              {
+                "pace": "quickly"
+              },
+              {
+                "pace": "slowly",
+                "mood": "happy"
+              }
+            ]
+          },
+          "react": {
+            "correct": "Your voice had ups and downs, like a real storyteller's.",
+            "other": "What is happening in this bit?"
           }
         }
       }
@@ -423,6 +569,279 @@
               }
             ],
             "explain": "That's the surprise!"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "They look bored. What should you say?",
+            "widget": {
+              "type": "on-stage",
+              "moments": [
+                {
+                  "who": "boy",
+                  "name": "You",
+                  "words": [
+                    "Blah, blah, blah.",
+                    "Do you want to hear a secret?"
+                  ],
+                  "want": {
+                    "words": [
+                      "Do you want to hear a secret?"
+                    ]
+                  }
+                }
+              ],
+              "quiet": true,
+              "start": {
+                "said": [
+                  {}
+                ]
+              },
+              "goals": [
+                {}
+              ]
+            },
+            "answer": {
+              "said": [
+                {
+                  "words": "Do you want to hear a secret?"
+                }
+              ]
+            },
+            "answerText": "Do you want to hear a secret?",
+            "explain": "A secret makes people look up."
+          },
+          {
+            "band": 1,
+            "prompt": "It's a big surprise. How should you say it?",
+            "widget": {
+              "type": "on-stage",
+              "moments": [
+                {
+                  "who": "girl",
+                  "name": "You",
+                  "line": "The box was EMPTY!",
+                  "want": {
+                    "volume": [
+                      "loud"
+                    ]
+                  }
+                }
+              ],
+              "quiet": true,
+              "start": {
+                "said": [
+                  {}
+                ]
+              },
+              "goals": [
+                {}
+              ]
+            },
+            "answer": {
+              "said": [
+                {
+                  "volume": "loud"
+                }
+              ]
+            },
+            "answerText": "loud",
+            "explain": "Loud for a surprise."
+          },
+          {
+            "band": 2,
+            "prompt": "Tell it well.",
+            "widget": {
+              "type": "on-stage",
+              "moments": [
+                {
+                  "who": "fox",
+                  "name": "You",
+                  "line": "The fox crept closer and closer...",
+                  "want": {
+                    "volume": [
+                      "whisper",
+                      "normal"
+                    ],
+                    "pace": [
+                      "slowly"
+                    ]
+                  }
+                },
+                {
+                  "who": "fox",
+                  "name": "You",
+                  "line": "SNAP!",
+                  "want": {
+                    "volume": [
+                      "loud"
+                    ]
+                  }
+                }
+              ],
+              "quiet": true,
+              "start": {
+                "said": [
+                  {},
+                  {}
+                ]
+              },
+              "goals": [
+                {}
+              ]
+            },
+            "answer": {
+              "said": [
+                {
+                  "volume": "whisper",
+                  "pace": "slowly"
+                },
+                {
+                  "volume": "loud"
+                }
+              ]
+            },
+            "answerText": "whisper, slowly; loud",
+            "explain": "Slow and quiet, then a loud snap."
+          },
+          {
+            "band": 2,
+            "prompt": "Which one hooks them?",
+            "widget": {
+              "type": "on-stage",
+              "moments": [
+                {
+                  "who": "girl",
+                  "name": "You",
+                  "words": [
+                    "Last night, something ate my hat.",
+                    "I have a hat."
+                  ],
+                  "want": {
+                    "words": [
+                      "Last night, something ate my hat."
+                    ]
+                  }
+                }
+              ],
+              "quiet": true,
+              "start": {
+                "said": [
+                  {}
+                ]
+              },
+              "goals": [
+                {}
+              ]
+            },
+            "answer": {
+              "said": [
+                {
+                  "words": "Last night, something ate my hat."
+                }
+              ]
+            },
+            "answerText": "Last night, something ate my hat.",
+            "explain": "We want to know what ate it."
+          },
+          {
+            "band": 3,
+            "prompt": "They start to fidget. What do you do?",
+            "widget": {
+              "type": "on-stage",
+              "moments": [
+                {
+                  "who": "boy",
+                  "name": "You",
+                  "words": [
+                    "Look at my feet.",
+                    "Look up and lower my voice.",
+                    "Read on, a bit faster."
+                  ],
+                  "want": {
+                    "words": [
+                      "Look up and lower my voice."
+                    ]
+                  }
+                }
+              ],
+              "quiet": true,
+              "start": {
+                "said": [
+                  {}
+                ]
+              },
+              "goals": [
+                {}
+              ]
+            },
+            "answer": {
+              "said": [
+                {
+                  "words": "Look up and lower my voice."
+                }
+              ]
+            },
+            "answerText": "Look up and lower my voice.",
+            "explain": "A change makes them listen again."
+          },
+          {
+            "band": 3,
+            "prompt": "Tell it well.",
+            "widget": {
+              "type": "on-stage",
+              "moments": [
+                {
+                  "who": "rabbit",
+                  "name": "You",
+                  "line": "He ran, and ran, and ran!",
+                  "want": {
+                    "pace": [
+                      "quickly"
+                    ]
+                  }
+                },
+                {
+                  "who": "rabbit",
+                  "name": "You",
+                  "line": "Then he stopped. Not a sound.",
+                  "want": {
+                    "volume": [
+                      "whisper"
+                    ]
+                  }
+                }
+              ],
+              "quiet": true,
+              "start": {
+                "said": [
+                  {},
+                  {}
+                ]
+              },
+              "goals": [
+                {}
+              ]
+            },
+            "answer": {
+              "said": [
+                {
+                  "pace": "quickly"
+                },
+                {
+                  "volume": "whisper"
+                }
+              ]
+            },
+            "answerText": "quickly; whisper",
+            "explain": "Fast to run, and quiet to stop."
           }
         ]
       }
