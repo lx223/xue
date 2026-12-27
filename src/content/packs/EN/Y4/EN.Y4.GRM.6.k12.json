@@ -18,93 +18,281 @@
     "title": "Which one? What kind? How many?",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "what kind: furry / which colour: green / how many: six / what size: vast"
-          }
-        },
-        "say": "Adjectives answer questions about nouns."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "a tiny, silver, broken key"
-        },
-        "say": "Three adjectives, one key. Now I'd know it anywhere."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "dragon",
-            "alt": "dragon"
-          }
-        },
-        "say": "\"In 'the dragon was hungry', there's no adjective, because it isn't next to the noun.\" Was I right?",
+        "say": "Three keys on a hook, and only one opens the chest! Describe it, so I can't get it wrong.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "dragon",
-              "alt": "dragon"
+            "type": "word-swap",
+            "parts": [
+              "Bring me the ",
+              [
+                "big",
+                "tiny"
+              ],
+              " ",
+              [
+                "old",
+                "new"
+              ],
+              " key with the ",
+              [
+                "square",
+                "round"
+              ],
+              " end."
+            ],
+            "start": {
+              "picked": [
+                "big",
+                "old",
+                "square"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "No, hungry describes the dragon.",
-                "value": "No, hungry describes the dragon."
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "tiny"
+                    ]
+                  }
+                ],
+                "key": "p0"
               },
               {
-                "label": "Yes, it must be next to it.",
-                "value": "Yes, it must be next to it."
+                "are": [
+                  {
+                    "place": 2,
+                    "words": [
+                      "round"
+                    ]
+                  }
+                ],
+                "key": "p2"
               },
               {
-                "label": "Yes, hungry is a verb.",
-                "value": "Yes, hungry is a verb."
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "old"
+                    ]
+                  }
+                ]
               }
+            ],
+            "scene": {
+              "base": {
+                "who": "old-key",
+                "many": 3
+              },
+              "does": [
+                {
+                  "big": {
+                    "many": 3
+                  },
+                  "tiny": {
+                    "many": 2,
+                    "size": "tiny"
+                  }
+                },
+                {
+                  "old": {},
+                  "new": {}
+                },
+                {
+                  "square": {},
+                  "round": {
+                    "many": 1,
+                    "says": "That's the one! Click!"
+                  }
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "tiny",
+              "old",
+              "round"
             ]
           },
-          "answer": "No, hungry describes the dragon.",
-          "diagnose": [
-            {
-              "response": "Yes, it must be next to it.",
-              "key": "adjective_noun_mixup"
-            },
-            {
-              "response": "Yes, hungry is a verb.",
-              "key": "noun_verb_mixup"
-            }
-          ],
           "react": {
-            "correct": "Yes! It comes after \"was\".",
-            "other": "Hungry tells us about the dragon. An adjective can come after was, is, looked or felt.",
-            "adjective_noun_mixup": "What was the dragon like, though?",
-            "noun_verb_mixup": "One names a thing. The other says what it does. It's {answer}."
+            "correct": "Each adjective leaves fewer keys. Which one? What kind?",
+            "other": "The lock is tiny and round.",
+            "p0": "The chest has a tiny lock.",
+            "p2": "The hole in the lock is round."
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "Tap both adjectives.",
+        "say": "\"In 'the dragon was hungry' there's no adjective. It isn't next to the noun!\" Was I right?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "highlight-text",
-            "text": "A thick fog covered the silent town.",
-            "multiple": true
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
+              {
+                "name": "an adjective"
+              },
+              {
+                "name": "not an adjective"
+              }
+            ],
+            "title": "The green dragon was hungry.",
+            "words": [
+              {
+                "text": "dragon",
+                "picture": "dragon",
+                "at": [
+                  1
+                ],
+                "says": "It's the noun.",
+                "no": "It names something."
+              },
+              {
+                "text": "hungry",
+                "picture": "fork-and-knife",
+                "at": [
+                  0
+                ],
+                "says": "What was the dragon like? Hungry!",
+                "no": "What was the dragon like?"
+              },
+              {
+                "text": "green",
+                "at": [
+                  0
+                ],
+                "says": "What kind of dragon? Green!",
+                "no": "What kind of dragon?"
+              },
+              {
+                "text": "was",
+                "at": [
+                  1
+                ],
+                "says": "It's the verb.",
+                "no": "It links the dragon to a word."
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
+            ]
           },
-          "answer": [
-            "1",
-            "5"
-          ],
+          "answer": {
+            "in": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
           "react": {
-            "correct": "Yes! What kind of fog? What kind of town?",
-            "other": "Thick describes the fog. Silent describes the town."
+            "correct": "Hungry tells us about the dragon, even after was!",
+            "other": "What was the dragon like?"
+          }
+        }
+      },
+      {
+        "say": "Adjectives answer questions about a noun. Which question does each one answer?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
+              {
+                "name": "what kind?"
+              },
+              {
+                "name": "how many?"
+              },
+              {
+                "name": "what colour?"
+              }
+            ],
+            "words": [
+              {
+                "text": "golden",
+                "picture": "star",
+                "at": [
+                  2
+                ],
+                "says": "Golden scales.",
+                "no": "Can you paint it?"
+              },
+              {
+                "text": "seven",
+                "at": [
+                  1
+                ],
+                "says": "Seven dragons!",
+                "no": "Can you count it?"
+              },
+              {
+                "text": "purple",
+                "picture": "grapes",
+                "at": [
+                  2
+                ],
+                "says": "A purple tail.",
+                "no": "Can you paint it?"
+              },
+              {
+                "text": "fierce",
+                "picture": "fire",
+                "at": [
+                  0
+                ],
+                "says": "A fierce dragon.",
+                "no": "What's it like?"
+              },
+              {
+                "text": "sleepy",
+                "picture": "sleeping-face",
+                "at": [
+                  0
+                ],
+                "says": "A sleepy dragon.",
+                "no": "What's it like?"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "in": [
+              2,
+              1,
+              2,
+              0,
+              0
+            ]
+          },
+          "react": {
+            "correct": "What kind, how many, what colour. All about the noun!",
+            "other": "Put it before the word dragons."
           }
         }
       }
@@ -326,6 +514,358 @@
             ],
             "answer": "knee-deep",
             "explain": "Snow is nearly always white and cold. Knee-deep tells us more."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Which words are adjectives?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "an adjective"
+                },
+                {
+                  "name": "not an adjective"
+                }
+              ],
+              "title": "The rusty gate creaked.",
+              "words": [
+                {
+                  "text": "gate",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "rusty",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "creaked",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                0,
+                1
+              ]
+            },
+            "answerText": "an adjective: rusty; not an adjective: gate, creaked",
+            "explain": "Rusty tells us what the gate was like."
+          },
+          {
+            "band": 1,
+            "prompt": "Pick an adjective.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "It was a ",
+                [
+                  "quickly",
+                  "storm",
+                  "wild"
+                ],
+                " night."
+              ],
+              "start": {
+                "picked": [
+                  "quickly"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "wild"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "wild"
+              ]
+            },
+            "answerText": "It was a wild night.",
+            "explain": "What kind of night? Wild."
+          },
+          {
+            "band": 2,
+            "prompt": "Which words are adjectives?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "an adjective"
+                },
+                {
+                  "name": "not an adjective"
+                }
+              ],
+              "title": "The cold soup tasted salty.",
+              "words": [
+                {
+                  "text": "cold",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "soup",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "salty",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "tasted",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "answerText": "an adjective: salty, cold; not an adjective: soup, tasted",
+            "explain": "Both tell us about the soup."
+          },
+          {
+            "band": 2,
+            "prompt": "Which question does it answer?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "what kind?"
+                },
+                {
+                  "name": "how many?"
+                }
+              ],
+              "words": [
+                {
+                  "text": "gentle",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "ten",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "several",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "ancient",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1,
+                1,
+                0
+              ]
+            },
+            "answerText": "what kind?: gentle, ancient; how many?: several, ten",
+            "explain": "Several and ten tell how many."
+          },
+          {
+            "band": 3,
+            "prompt": "Pick two adjectives.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The ",
+                [
+                  "badly",
+                  "brave"
+                ],
+                " knight was ",
+                [
+                  "bravery",
+                  "tired",
+                  "slept"
+                ],
+                "."
+              ],
+              "start": {
+                "picked": [
+                  "badly",
+                  "bravery"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "brave"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "tired"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "brave",
+                "tired"
+              ]
+            },
+            "answerText": "The brave knight was tired.",
+            "explain": "Brave and tired both describe the knight."
+          },
+          {
+            "band": 3,
+            "prompt": "Which words are adjectives?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "an adjective"
+                },
+                {
+                  "name": "not an adjective"
+                }
+              ],
+              "title": "The fast, silver car stopped quickly.",
+              "words": [
+                {
+                  "text": "silver",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "quickly",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "fast",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "car",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "answerText": "an adjective: fast, silver; not an adjective: car, quickly",
+            "explain": "Quickly tells how it stopped, so it's an adverb."
           }
         ]
       }

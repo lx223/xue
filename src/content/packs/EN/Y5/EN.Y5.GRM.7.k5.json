@@ -18,95 +18,264 @@
     "title": "Odd plurals",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "man, men / goose, geese / louse, lice / ox, oxen"
-          }
-        },
-        "say": "The middle or the end changes."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "sheep, deer, aircraft, series"
-        },
-        "say": "One or a hundred: just the same."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "house",
-            "alt": "house"
-          }
-        },
-        "say": "\"One mouse, two mice. One house, two... hice!\" It was so logical. What is it really?",
+        "say": "\"One mouse, two mice. One house, two... hice!\" It was so logical! Sort out my street.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "house",
-              "alt": "house"
+            "type": "word-swap",
+            "parts": [
+              "Six ",
+              [
+                "mouses",
+                "mice"
+              ],
+              " live in two ",
+              [
+                "hice",
+                "houses"
+              ],
+              "."
+            ],
+            "start": {
+              "picked": [
+                "mouses",
+                "hice"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "houses",
-                "value": "houses"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "mice"
+                    ]
+                  }
+                ],
+                "key": "p0"
               },
               {
-                "label": "hice",
-                "value": "hice"
-              },
-              {
-                "label": "housen",
-                "value": "housen"
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "houses"
+                    ]
+                  }
+                ],
+                "key": "p1"
               }
+            ],
+            "scene": {
+              "base": {
+                "who": "mouse",
+                "to": "house"
+              },
+              "does": [
+                {
+                  "mouses": {
+                    "many": 1
+                  },
+                  "mice": {
+                    "many": 6,
+                    "says": "Squeak, squeak!"
+                  }
+                },
+                {
+                  "hice": {
+                    "toMany": 1
+                  },
+                  "houses": {
+                    "toMany": 2
+                  }
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "mice",
+              "houses"
             ]
           },
-          "answer": "houses",
-          "diagnose": [
-            {
-              "response": "hice",
-              "key": "plural_irregular"
-            },
-            {
-              "response": "housen",
-              "key": "plural_irregular"
-            }
-          ],
           "react": {
-            "correct": "Yes! It's just a normal plural.",
-            "other": "English isn't always logical. House becomes houses.",
-            "plural_irregular": "That one has its own special plural: {answer}."
+            "correct": "Mice are rebels, but houses follow the rule!",
+            "other": "One of them is a rebel, and one isn't.",
+            "p0": "One mouse, six...",
+            "p1": "House is no rebel. It follows the rule!"
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "\"The ___ flew south.\" More than one goose.",
+        "say": "Words from Latin and Greek kept their own endings. Match one to many!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "fill-blanks",
-            "text": "{0}",
-            "blanks": [
+            "type": "word-homes",
+            "look": "links",
+            "homes": [
               {
-                "input": "text"
+                "name": "one cactus",
+                "picture": "cactus"
+              },
+              {
+                "name": "one crisis",
+                "picture": "warning"
+              },
+              {
+                "name": "one bacterium",
+                "picture": "microbe"
               }
+            ],
+            "tie": "turns into",
+            "words": [
+              {
+                "text": "two crises",
+                "at": [
+                  1
+                ],
+                "no": "Is turns into es."
+              },
+              {
+                "text": "two cacti",
+                "at": [
+                  0
+                ],
+                "no": "Us turns into i."
+              },
+              {
+                "text": "many bacteria",
+                "at": [
+                  2
+                ],
+                "no": "Um turns into a."
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
             ]
           },
-          "answer": [
-            "geese"
-          ],
+          "answer": {
+            "in": [
+              1,
+              0,
+              2
+            ]
+          },
           "react": {
-            "correct": "Yes!",
-            "other": "Goose, geese."
+            "correct": "Us to i, is to es, um to a. Old words, old rules!",
+            "other": "Look at how the word ends."
+          }
+        }
+      },
+      {
+        "say": "Which gang is each word in?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
+              {
+                "name": "changes inside"
+              },
+              {
+                "name": "f to v"
+              },
+              {
+                "name": "never changes"
+              }
+            ],
+            "words": [
+              {
+                "text": "salmon",
+                "picture": "fish",
+                "at": [
+                  2
+                ],
+                "says": "One salmon, ten salmon.",
+                "no": "One salmon, two..."
+              },
+              {
+                "text": "goose",
+                "picture": "goose",
+                "at": [
+                  0
+                ],
+                "says": "Geese!",
+                "no": "One goose, two..."
+              },
+              {
+                "text": "aircraft",
+                "picture": "airplane",
+                "at": [
+                  2
+                ],
+                "says": "One aircraft, ten aircraft.",
+                "no": "One aircraft, two..."
+              },
+              {
+                "text": "wolf",
+                "picture": "wolf",
+                "at": [
+                  1
+                ],
+                "says": "Wolves!",
+                "no": "One wolf, two..."
+              },
+              {
+                "text": "shelf",
+                "picture": "books",
+                "at": [
+                  1
+                ],
+                "says": "Shelves!",
+                "no": "One shelf, two..."
+              },
+              {
+                "text": "woman",
+                "picture": "woman",
+                "at": [
+                  0
+                ],
+                "says": "Women!",
+                "no": "One woman, two..."
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "in": [
+              2,
+              0,
+              2,
+              1,
+              1,
+              0
+            ]
+          },
+          "react": {
+            "correct": "Inside, f to v, or no change. You know all the gangs!",
+            "other": "Say \"two\" in front."
           }
         }
       }
@@ -353,6 +522,310 @@
               }
             ],
             "explain": "News ends in s, but it's one thing."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "word-card",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "More than one. Write it.",
+            "widget": {
+              "type": "spell-shop",
+              "orders": [
+                {
+                  "word": "geese",
+                  "clue": "The __ flew south."
+                }
+              ],
+              "keys": [
+                "ee",
+                "es",
+                "g",
+                "oo",
+                "s",
+                "se"
+              ],
+              "start": {
+                "wrote": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "wrote": [
+                [
+                  "g",
+                  "ee",
+                  "se"
+                ]
+              ]
+            },
+            "answerText": "geese",
+            "explain": "One goose, two geese."
+          },
+          {
+            "band": 1,
+            "prompt": "More than one. Pick the word.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "Both ",
+                [
+                  "thiefs",
+                  "thieves"
+                ],
+                " ran off."
+              ],
+              "start": {
+                "picked": [
+                  "thiefs"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "thieves"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "thieves"
+              ]
+            },
+            "answerText": "Both thieves ran off.",
+            "explain": "The f turns into v."
+          },
+          {
+            "band": 2,
+            "prompt": "Match one to many.",
+            "widget": {
+              "type": "word-homes",
+              "look": "links",
+              "homes": [
+                {
+                  "name": "foot"
+                },
+                {
+                  "name": "half"
+                },
+                {
+                  "name": "cactus"
+                }
+              ],
+              "tie": "turns into",
+              "words": [
+                {
+                  "text": "cacti",
+                  "at": [
+                    2
+                  ]
+                },
+                {
+                  "text": "feet",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "halves",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                2,
+                0,
+                1
+              ]
+            },
+            "answerText": "foot, feet; half, halves; cactus, cacti",
+            "explain": "Feet, halves and cacti."
+          },
+          {
+            "band": 2,
+            "prompt": "More than one. Pick the words.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "Four ",
+                [
+                  "oxes",
+                  "oxen"
+                ],
+                " and two ",
+                [
+                  "sheeps",
+                  "sheep"
+                ],
+                " blocked the road."
+              ],
+              "start": {
+                "picked": [
+                  "oxes",
+                  "sheeps"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "oxen"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "sheep"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "oxen",
+                "sheep"
+              ]
+            },
+            "answerText": "Four oxen and two sheep blocked the road.",
+            "explain": "Oxen has an old ending. Sheep never changes."
+          },
+          {
+            "band": 3,
+            "prompt": "More than one. Write it.",
+            "widget": {
+              "type": "spell-shop",
+              "orders": [
+                {
+                  "word": "crises",
+                  "clue": "We had two __ in one day!"
+                }
+              ],
+              "keys": [
+                "cri",
+                "es",
+                "i",
+                "is",
+                "s",
+                "ses"
+              ],
+              "start": {
+                "wrote": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "wrote": [
+                [
+                  "cri",
+                  "ses"
+                ]
+              ]
+            },
+            "answerText": "crises",
+            "explain": "Is turns into es."
+          },
+          {
+            "band": 3,
+            "prompt": "Rebel, or rule follower?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "a rebel"
+                },
+                {
+                  "name": "just add s"
+                }
+              ],
+              "words": [
+                {
+                  "text": "roof",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "tooth",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "chief",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "knife",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                0,
+                1,
+                0
+              ]
+            },
+            "answerText": "a rebel: tooth, knife; just add s: roof, chief",
+            "explain": "Roofs and chiefs just add s."
           }
         ]
       }

@@ -18,107 +18,263 @@
     "title": "In the middle of it",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "past: I was running / present: I am running / future: I will be running"
-          }
-        },
-        "say": "be + ing. Only \"be\" changes."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "I was washing up when the plate broke."
-        },
-        "say": "One long action, and one sudden one!"
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "\"I was eat my soup when a fly landed in it.\" Poor me. What's missing?",
+        "say": "\"I was eat my soup when a fly landed in it.\" Poor me! What's missing? Then look at the line.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "word-swap",
+            "parts": [
+              "I was ",
+              [
+                "eat",
+                "eating"
+              ],
+              " my soup when a fly ",
+              [
+                "was landing",
+                "landed"
+              ],
+              " in it."
+            ],
+            "start": {
+              "picked": [
+                "eat",
+                "was landing"
+              ]
+            },
+            "goals": [
               {
-                "label": "ing on the end of eat",
-                "value": "ing on the end of eat"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "eating"
+                    ]
+                  }
+                ],
+                "key": "p0"
               },
               {
-                "label": "a spoon",
-                "value": "a spoon"
-              },
-              {
-                "label": "has before eat",
-                "value": "has before eat"
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "landed"
+                    ]
+                  }
+                ],
+                "key": "p1"
               }
+            ],
+            "scene": {
+              "base": {
+                "time": [
+                  {
+                    "icon": "bowl-with-spoon",
+                    "at": 1,
+                    "until": 4
+                  }
+                ]
+              },
+              "does": [
+                {
+                  "eat": {
+                    "time": [
+                      {
+                        "icon": "bowl-with-spoon",
+                        "at": 2
+                      }
+                    ]
+                  },
+                  "eating": {
+                    "time": [
+                      {
+                        "icon": "bowl-with-spoon",
+                        "at": 1,
+                        "until": 4
+                      },
+                      {
+                        "icon": "fly",
+                        "at": 3
+                      }
+                    ],
+                    "says": "Slurp, slurp, slurp... plop!"
+                  }
+                },
+                {
+                  "was landing": {
+                    "says": "Land! Land! Land! It never stopped."
+                  },
+                  "landed": {}
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "eating",
+              "landed"
             ]
           },
-          "answer": "ing on the end of eat",
-          "diagnose": [
-            {
-              "response": "a spoon",
-              "key": "mix_up"
-            },
-            {
-              "response": "has before eat",
-              "key": "tense_mixup"
-            }
-          ],
           "react": {
-            "correct": "Yes! I was eating.",
-            "other": "Was needs an ing verb after it: was eating.",
-            "mix_up": "I had one!",
-            "tense_mixup": "Check when it happened. It's {answer}."
+            "correct": "Was eating goes on and on. Landed is one quick plop!",
+            "other": "Which one takes a long time?",
+            "p0": "After was, the verb needs an ending.",
+            "p1": "It landed just once. Quick!"
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "airplane",
-            "alt": "airplane"
-          }
-        },
-        "say": "\"This time tomorrow, we ___ flying over the sea.\" Two words.",
+        "say": "Only be changes! Move my surfer from yesterday to tomorrow.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "show": {
-              "kind": "icon",
-              "icon": "airplane",
-              "alt": "airplane"
+            "type": "word-swap",
+            "parts": [
+              "This time tomorrow, she ",
+              [
+                "was",
+                "is",
+                "will be"
+              ],
+              " surfing."
+            ],
+            "start": {
+              "picked": [
+                "was"
+              ]
             },
-            "type": "fill-blanks",
-            "text": "{0}",
-            "blanks": [
+            "goals": [
               {
-                "input": "text"
-              }
-            ]
-          },
-          "answer": [
-            "will be"
-          ],
-          "check": {
-            "kind": "blanks",
-            "blanks": [
-              {
-                "kind": "text",
-                "accept": [
-                  "'ll be"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "will be"
+                    ]
+                  }
                 ]
               }
+            ],
+            "scene": {
+              "base": {
+                "who": "person-surfing",
+                "sky": "sea"
+              },
+              "does": [
+                {
+                  "was": {
+                    "when": "past",
+                    "says": "That's an old photo!"
+                  },
+                  "is": {
+                    "when": "now",
+                    "says": "Look at her go! But it's only today."
+                  },
+                  "will be": {
+                    "when": "next",
+                    "says": "I can picture it now."
+                  }
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "will be"
             ]
           },
           "react": {
-            "correct": "Yes!",
-            "other": "Tomorrow: will be flying."
+            "correct": "Was, is, will be surfing. The ing stays the same!",
+            "other": "Tomorrow is still to come."
+          }
+        }
+      },
+      {
+        "say": "Is it going on, or is it done? Sort the verbs.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
+              {
+                "name": "going on (progressive)"
+              },
+              {
+                "name": "done (simple)"
+              }
+            ],
+            "words": [
+              {
+                "text": "was snowing",
+                "picture": "snowflake",
+                "at": [
+                  0
+                ],
+                "says": "Be, and ing.",
+                "no": "Look for be, and ing."
+              },
+              {
+                "text": "snowed",
+                "at": [
+                  1
+                ],
+                "says": "Just one word.",
+                "no": "There's no ing."
+              },
+              {
+                "text": "melted",
+                "at": [
+                  1
+                ],
+                "says": "Just one word.",
+                "no": "There's no ing."
+              },
+              {
+                "text": "are building",
+                "picture": "snowman",
+                "at": [
+                  0
+                ],
+                "says": "Be, and ing.",
+                "no": "Look for be, and ing."
+              },
+              {
+                "text": "will be melting",
+                "picture": "sun",
+                "at": [
+                  0
+                ],
+                "says": "Be, and ing.",
+                "no": "Look for be, and ing."
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "in": [
+              0,
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          "react": {
+            "correct": "A bit of be, and an ing. That's progressive!",
+            "other": "Can you see be and ing together?"
           }
         }
       }
@@ -370,6 +526,300 @@
               }
             ],
             "explain": "Was sinking: it wasn't all over yet."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Pick the right word.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The kettle ",
+                [
+                  "were",
+                  "was"
+                ],
+                " boiling."
+              ],
+              "start": {
+                "picked": [
+                  "were"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "was"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "was"
+              ]
+            },
+            "answerText": "The kettle was boiling.",
+            "explain": "One kettle, in the past."
+          },
+          {
+            "band": 1,
+            "prompt": "Which ones are progressive?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "progressive"
+                },
+                {
+                  "name": "not"
+                }
+              ],
+              "words": [
+                {
+                  "text": "were running",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "slept",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "is sleeping",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1,
+                0
+              ]
+            },
+            "answerText": "progressive: is sleeping, were running; not: slept",
+            "explain": "Be, and ing."
+          },
+          {
+            "band": 2,
+            "prompt": "Pick the right words.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "This time tomorrow, we ",
+                [
+                  "are",
+                  "were",
+                  "will be"
+                ],
+                " flying over the sea."
+              ],
+              "start": {
+                "picked": [
+                  "are"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "will be"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "will be"
+              ]
+            },
+            "answerText": "This time tomorrow, we will be flying over the sea.",
+            "explain": "Tomorrow needs will be."
+          },
+          {
+            "band": 2,
+            "prompt": "One long action, one quick one.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "I ",
+                [
+                  "walked",
+                  "was walking"
+                ],
+                " home when I ",
+                [
+                  "was finding",
+                  "found"
+                ],
+                " a coin."
+              ],
+              "start": {
+                "picked": [
+                  "walked",
+                  "was finding"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "was walking"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "found"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "was walking",
+                "found"
+              ]
+            },
+            "answerText": "I was walking home when I found a coin.",
+            "explain": "The walk went on. The find was quick."
+          },
+          {
+            "band": 3,
+            "prompt": "Match each one to its time.",
+            "widget": {
+              "type": "word-homes",
+              "look": "links",
+              "homes": [
+                {
+                  "name": "was digging"
+                },
+                {
+                  "name": "am digging"
+                },
+                {
+                  "name": "will be digging"
+                }
+              ],
+              "tie": "is",
+              "words": [
+                {
+                  "text": "future progressive",
+                  "at": [
+                    2
+                  ]
+                },
+                {
+                  "text": "past progressive",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "present progressive",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                2,
+                0,
+                1
+              ]
+            },
+            "answerText": "was digging, past progressive; am digging, present progressive; will be digging, future progressive",
+            "explain": "Be tells you when."
+          },
+          {
+            "band": 3,
+            "prompt": "Mark the progressive verbs.",
+            "widget": {
+              "type": "clue-hunt",
+              "text": "The band {was playing} when the lights went out. We {were dancing} in the dark!",
+              "pens": [
+                {
+                  "name": "progressive verb"
+                }
+              ],
+              "clues": [
+                {
+                  "mark": "was playing"
+                },
+                {
+                  "mark": "were dancing"
+                }
+              ],
+              "quiet": true,
+              "start": {
+                "marks": {}
+              },
+              "goals": [
+                {
+                  "found": 2,
+                  "clean": true
+                }
+              ]
+            },
+            "answer": {
+              "marks": {
+                "was playing": "progressive verb",
+                "were dancing": "progressive verb"
+              }
+            },
+            "answerText": "was playing; were dancing",
+            "explain": "Was playing and were dancing."
           }
         ]
       }

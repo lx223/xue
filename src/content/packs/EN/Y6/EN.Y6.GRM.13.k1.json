@@ -18,108 +18,212 @@
     "title": "Point by point",
     "beats": [
       {
-        "scene": "Caption",
-        "props": {
-          "text": "You will need: • a pen • some string • two corks"
-        },
-        "say": "Colon first. Small letters. No full stops needed."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "These are our rules: • Walk in the corridors. • Listen to each other."
-        },
-        "say": "Whole sentences: capital letters and full stops."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "My list says, \"• Bring lunch. • water bottle • You'll need boots!\" It looks like three different people wrote it. What should I fix?",
+        "say": "\"Bring lunch. / water bottle / You'll need boots!\" Three different people wrote my list! Make it all one style.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "word-swap",
+            "parts": [
+              "For the trip, bring:\n• ",
+              [
+                "Bring lunch.",
+                "a packed lunch"
+              ],
+              "\n• a water bottle\n• ",
+              [
+                "You'll need boots!",
+                "strong boots"
+              ]
+            ],
+            "start": {
+              "picked": [
+                "Bring lunch.",
+                "You'll need boots!"
+              ]
+            },
+            "goals": [
               {
-                "label": "Give every point the same style.",
-                "value": "Give every point the same style."
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "a packed lunch"
+                    ]
+                  }
+                ],
+                "key": "p0"
               },
               {
-                "label": "Add more bullets.",
-                "value": "Add more bullets."
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "strong boots"
+                    ]
+                  }
+                ],
+                "key": "p1"
+              }
+            ],
+            "means": [
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "a packed lunch"
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "strong boots"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "backpack",
+                  "hiking-boot"
+                ],
+                "says": "Lunch, bottle, boots. All things, all small letters!"
               },
               {
-                "label": "Use bigger dots.",
-                "value": "Use bigger dots."
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "Bring lunch."
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "thinking-face"
+                ],
+                "says": "Bring bring lunch? Read it after the first line."
               }
             ]
           },
-          "answer": "Give every point the same style.",
-          "diagnose": [
-            {
-              "response": "Add more bullets.",
-              "key": "mix_up"
-            },
-            {
-              "response": "Use bigger dots.",
-              "key": "weak_evidence"
-            }
-          ],
+          "answer": {
+            "picked": [
+              "a packed lunch",
+              "strong boots"
+            ]
+          },
           "react": {
-            "correct": "Yes! Lunch, a bottle, boots.",
-            "other": "One's an order, one's a thing, one's a sentence. Choose one style, and stick to it.",
-            "mix_up": "• Help!",
-            "weak_evidence": "That doesn't back it up. The strongest one is: {answer}."
+            "correct": "Every point fits after \"bring\". That's the test!",
+            "other": "Read each point straight after \"bring\".",
+            "p0": "Read it straight after bring.",
+            "p1": "A thing, not a sentence."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "To make a kite, you need___"
-          }
-        },
-        "say": "What goes at the end of the line before the bullets?",
+        "say": "Now whole sentences! Which style should each of these have?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "marked",
-              "text": "To make a kite, you need___"
-            },
-            "options": [
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
               {
-                "label": "a colon",
-                "value": "a colon"
+                "name": "small letter, no full stop"
               },
               {
-                "label": "a question mark",
-                "value": "a question mark"
-              },
-              {
-                "label": "a bracket",
-                "value": "a bracket"
+                "name": "capital and full stop"
               }
+            ],
+            "words": [
+              {
+                "text": "keep to the path",
+                "picture": "footprints",
+                "at": [
+                  1
+                ],
+                "says": "It's a whole command!",
+                "no": "It has a verb. Could it stand alone?"
+              },
+              {
+                "text": "two pencils",
+                "picture": "pencil",
+                "at": [
+                  0
+                ],
+                "says": "Just things.",
+                "no": "Is it a whole sentence?"
+              },
+              {
+                "text": "never feed the bears",
+                "picture": "bear",
+                "at": [
+                  1
+                ],
+                "says": "It's a whole command!",
+                "no": "It has a verb. Could it stand alone?"
+              },
+              {
+                "text": "a warm hat",
+                "picture": "top-hat",
+                "at": [
+                  0
+                ],
+                "says": "It's just a thing.",
+                "no": "Is it a whole sentence?"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
             ]
           },
-          "answer": "a colon",
-          "diagnose": [
-            {
-              "response": "a question mark",
-              "key": "end_mark_swap"
-            },
-            {
-              "response": "a bracket",
-              "key": "end_mark_swap"
-            }
-          ],
+          "answer": {
+            "in": [
+              1,
+              0,
+              1,
+              0
+            ]
+          },
           "react": {
-            "correct": "Yes! It opens the list.",
-            "other": "The line introduces the list, so it ends with a colon.",
-            "end_mark_swap": "The end mark doesn't match what it's doing. It's {answer}."
+            "correct": "Things can be small. Whole sentences need their capital and full stop!",
+            "other": "Could it stand alone as a sentence?"
+          }
+        }
+      },
+      {
+        "say": "Last job. Which mark goes at the end of the line before the bullets?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "punctuate",
+            "start": {
+              "text": "Follow these rules at the lake."
+            },
+            "goals": [
+              {
+                "text": [
+                  "Follow these rules at the lake:"
+                ]
+              }
+            ],
+            "pens": [
+              ":",
+              ".",
+              ";"
+            ]
+          },
+          "answer": {
+            "text": "Follow these rules at the lake:"
+          },
+          "react": {
+            "correct": "A colon. Here come the rules!",
+            "other": "Take off the full stop, and put the drum roll there."
           }
         }
       }
@@ -385,6 +489,315 @@
               }
             ],
             "explain": "Bullets are for quick points."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Which mark goes before the bullets?",
+            "widget": {
+              "type": "punctuate",
+              "start": {
+                "text": "You will need"
+              },
+              "goals": [
+                {
+                  "text": [
+                    "You will need:"
+                  ]
+                }
+              ],
+              "pens": [
+                ":",
+                ".",
+                ";"
+              ]
+            },
+            "answer": {
+              "text": "You will need:"
+            },
+            "answerText": "You will need:",
+            "explain": "In bullet lists, the colon comes even after you will need."
+          },
+          {
+            "band": 1,
+            "prompt": "Make the points match.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The club offers:\n• chess\n• ",
+                [
+                  "we do judo",
+                  "judo"
+                ],
+                "\n• art"
+              ],
+              "start": {
+                "picked": [
+                  "we do judo"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "judo"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "judo"
+              ]
+            },
+            "answerText": "The club offers: • chess • judo • art",
+            "explain": "Chess, judo, art: three things."
+          },
+          {
+            "band": 2,
+            "prompt": "Make the points match.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "To make tea:\n• Boil the water.\n• ",
+                [
+                  "the teabag",
+                  "Add the teabag."
+                ],
+                "\n• ",
+                [
+                  "two minutes",
+                  "Wait two minutes."
+                ]
+              ],
+              "start": {
+                "picked": [
+                  "the teabag",
+                  "two minutes"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "Add the teabag."
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "Wait two minutes."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "Add the teabag.",
+                "Wait two minutes."
+              ]
+            },
+            "answerText": "To make tea: • Boil the water. • Add the teabag. • Wait two minutes.",
+            "explain": "Each one is a command, with a capital and full stop."
+          },
+          {
+            "band": 2,
+            "prompt": "Do the points match?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "they match"
+                },
+                {
+                  "name": "they don't"
+                }
+              ],
+              "words": [
+                {
+                  "text": "Sit. / Stay. / Roll over.",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "reading / painting / swimming",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "reading / to paint / swim",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                0,
+                1
+              ]
+            },
+            "answerText": "they match: reading / painting / swimming, Sit. / Stay. / Roll over.; they don't: reading / to paint / swim",
+            "explain": "The verbs need the same ending."
+          },
+          {
+            "band": 3,
+            "prompt": "Make every point fit after the first line.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "Our robot is able to:\n• ",
+                [
+                  "lifting heavy boxes",
+                  "lift heavy boxes"
+                ],
+                "\n• ",
+                [
+                  "it can climb",
+                  "climb stairs"
+                ],
+                "\n• ",
+                [
+                  "toast",
+                  "make toast"
+                ]
+              ],
+              "start": {
+                "picked": [
+                  "lifting heavy boxes",
+                  "it can climb",
+                  "toast"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "lift heavy boxes"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "climb stairs"
+                      ]
+                    },
+                    {
+                      "place": 2,
+                      "words": [
+                        "make toast"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "lift heavy boxes",
+                "climb stairs",
+                "make toast"
+              ]
+            },
+            "answerText": "Our robot is able to: • lift heavy boxes • climb stairs • make toast",
+            "explain": "Able to lift, able to climb, able to make."
+          },
+          {
+            "band": 3,
+            "prompt": "Which style is it?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "small letter, no full stop"
+                },
+                {
+                  "name": "capital and full stop"
+                }
+              ],
+              "words": [
+                {
+                  "text": "a clean apron",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "wash your hands first",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "six eggs",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "switch off the oven",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "answerText": "small letter, no full stop: six eggs, a clean apron; capital and full stop: switch off the oven, wash your hands first",
+            "explain": "Commands are whole sentences."
           }
         ]
       }

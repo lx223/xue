@@ -18,118 +18,279 @@
     "title": "Oxen, mice and scissors",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "f or fe → ves: leaf, leaves; wolf, wolves / but: roof, roofs; chief, chiefs"
-          }
-        },
-        "say": "Some follow the rule, some don't."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "ox, oxen / child, children / person, people / crisis, crises"
-          }
-        },
-        "say": "These come from very old words."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "sheep",
-            "alt": "sheep"
-          }
-        },
-        "say": "I saw two \"sheeps\" and three \"mooses\". The farmer laughed. What should I have said?",
+        "say": "I told the farmer, \"I saw two sheeps and three mooses!\" The farmer laughed. Mend it!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "sheep",
-              "alt": "sheep"
+            "type": "word-swap",
+            "parts": [
+              "I saw two ",
+              [
+                "sheeps",
+                "sheep"
+              ],
+              " and three ",
+              [
+                "mooses",
+                "moose"
+              ],
+              "."
+            ],
+            "start": {
+              "picked": [
+                "sheeps",
+                "mooses"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "two sheep and three moose",
-                "value": "two sheep and three moose"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "sheep"
+                    ]
+                  }
+                ],
+                "key": "p0"
               },
               {
-                "label": "two sheeps and three meese",
-                "value": "two sheeps and three meese"
-              },
-              {
-                "label": "two sheep and three mooses",
-                "value": "two sheep and three mooses"
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "moose"
+                    ]
+                  }
+                ],
+                "key": "p1"
               }
+            ],
+            "scene": {
+              "base": {
+                "who": "sheep",
+                "to": "moose"
+              },
+              "does": [
+                {
+                  "sheeps": {
+                    "many": 1,
+                    "says": "Sheeps? Baa... no."
+                  },
+                  "sheep": {
+                    "many": 2,
+                    "says": "Baa! Baa!"
+                  }
+                },
+                {
+                  "mooses": {
+                    "toMany": 1
+                  },
+                  "moose": {
+                    "toMany": 3
+                  }
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "sheep",
+              "moose"
             ]
           },
-          "answer": "two sheep and three moose",
-          "diagnose": [
-            {
-              "response": "two sheeps and three meese",
-              "key": "plural_irregular"
-            },
-            {
-              "response": "two sheep and three mooses",
-              "key": "plural_irregular"
-            }
-          ],
           "react": {
-            "correct": "Yes! Neither one changes.",
-            "other": "Sheep and moose stay the same, however many there are.",
-            "plural_irregular": "That one has its own special plural: {answer}."
+            "correct": "Sheep, moose, deer, fish. They stay just as they are!",
+            "other": "Say it: one sheep, two...",
+            "p0": "One sheep, two...",
+            "p1": "One moose, three..."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "horse",
-            "alt": "horse"
-          }
-        },
-        "say": "\"One hoof, four ___.\" What has a horse got?",
+        "say": "Some words are ALWAYS more than one, and some never change. Sort them!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "show": {
-              "kind": "icon",
-              "icon": "horse",
-              "alt": "horse"
-            },
-            "type": "fill-blanks",
-            "text": "{0}",
-            "blanks": [
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
               {
-                "input": "text"
+                "name": "always plural"
+              },
+              {
+                "name": "never changes"
+              },
+              {
+                "name": "changes a lot"
               }
+            ],
+            "words": [
+              {
+                "text": "trousers",
+                "picture": "jeans",
+                "at": [
+                  0
+                ],
+                "says": "You can't have one trouser!",
+                "no": "Can you have just one?"
+              },
+              {
+                "text": "scissors",
+                "picture": "scissors",
+                "at": [
+                  0
+                ],
+                "says": "You can't have one scissor!",
+                "no": "Can you have just one?"
+              },
+              {
+                "text": "person",
+                "picture": "person-standing",
+                "at": [
+                  2
+                ],
+                "says": "One person, two people!",
+                "no": "One person, two..."
+              },
+              {
+                "text": "ox",
+                "picture": "ox",
+                "at": [
+                  2
+                ],
+                "says": "One ox, two oxen!",
+                "no": "One ox, two..."
+              },
+              {
+                "text": "deer",
+                "picture": "deer",
+                "at": [
+                  1
+                ],
+                "says": "One deer, two deer.",
+                "no": "One deer, two..."
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
             ]
           },
-          "answer": [
-            "hooves"
-          ],
-          "check": {
-            "kind": "blanks",
-            "blanks": [
-              {
-                "kind": "text",
-                "accept": [
-                  "hoofs"
-                ]
-              }
+          "answer": {
+            "in": [
+              0,
+              0,
+              2,
+              2,
+              1
             ]
           },
           "react": {
-            "correct": "Yes! Clip-clop.",
-            "other": "Hoof becomes hooves."
+            "correct": "Scissors and trousers come in pairs, so they're always plural!",
+            "other": "Try it with one. Then try it with two."
+          }
+        }
+      },
+      {
+        "say": "The blacksmith has a long list. Write each one for more than one!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "spell-shop",
+            "orders": [
+              {
+                "word": "hooves",
+                "pictures": [
+                  "horse",
+                  "horse"
+                ],
+                "clue": "The horse has four __.",
+                "done": "Clip, clop!"
+              },
+              {
+                "word": "oxen",
+                "pictures": [
+                  "ox",
+                  "ox"
+                ],
+                "clue": "Two __ pulled the cart.",
+                "done": "Heave!"
+              },
+              {
+                "word": "leaves",
+                "pictures": [
+                  "leaf-fluttering-in-wind",
+                  "leaf-fluttering-in-wind"
+                ],
+                "clue": "The __ blew away.",
+                "done": "Whoosh!"
+              }
+            ],
+            "keys": [
+              "en",
+              "es",
+              "f",
+              "hoo",
+              "lea",
+              "ox",
+              "s",
+              "v"
+            ],
+            "sent": {
+              "hoofs": {
+                "says": "Some books do allow that one! Today, use the one with v."
+              },
+              "oxes": {
+                "says": "It's a very old word, with a very old ending."
+              },
+              "leafs": {
+                "says": "Say it: one leaf, two..."
+              },
+              "oxs": {
+                "says": "It's a very old word, with a very old ending."
+              }
+            },
+            "start": {
+              "wrote": [
+                [],
+                [],
+                []
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "wrote": [
+              [
+                "hoo",
+                "v",
+                "es"
+              ],
+              [
+                "ox",
+                "en"
+              ],
+              [
+                "lea",
+                "v",
+                "es"
+              ]
+            ]
+          },
+          "react": {
+            "correct": "Hooves, oxen, leaves. The blacksmith is pleased!",
+            "other": "Say it: one hoof, four..."
           }
         }
       }
@@ -391,6 +552,321 @@
               }
             ],
             "explain": "People means more than one person."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "word-card",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "More than one. Pick the word.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "We saw six ",
+                [
+                  "deers",
+                  "deer"
+                ],
+                " in the park."
+              ],
+              "start": {
+                "picked": [
+                  "deers"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "deer"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "deer"
+              ]
+            },
+            "answerText": "We saw six deer in the park.",
+            "explain": "Deer doesn't change."
+          },
+          {
+            "band": 1,
+            "prompt": "Match one to two.",
+            "widget": {
+              "type": "word-homes",
+              "look": "links",
+              "homes": [
+                {
+                  "name": "goose"
+                },
+                {
+                  "name": "louse"
+                },
+                {
+                  "name": "ox"
+                }
+              ],
+              "tie": "turns into",
+              "words": [
+                {
+                  "text": "geese",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "lice",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "oxen",
+                  "at": [
+                    2
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1,
+                2
+              ]
+            },
+            "answerText": "goose, geese; louse, lice; ox, oxen",
+            "explain": "Geese, lice and oxen."
+          },
+          {
+            "band": 2,
+            "prompt": "More than one. Write it.",
+            "widget": {
+              "type": "spell-shop",
+              "orders": [
+                {
+                  "word": "loaves",
+                  "clue": "She baked two __."
+                }
+              ],
+              "keys": [
+                "es",
+                "f",
+                "loa",
+                "s",
+                "v"
+              ],
+              "start": {
+                "wrote": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "wrote": [
+                [
+                  "loa",
+                  "v",
+                  "es"
+                ]
+              ]
+            },
+            "answerText": "loaves",
+            "explain": "One loaf, two loaves."
+          },
+          {
+            "band": 2,
+            "prompt": "Always plural, or never changes?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "always plural"
+                },
+                {
+                  "name": "never changes"
+                }
+              ],
+              "words": [
+                {
+                  "text": "salmon",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "glasses",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "tweezers",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "aircraft",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                0,
+                0,
+                1
+              ]
+            },
+            "answerText": "always plural: glasses, tweezers; never changes: salmon, aircraft",
+            "explain": "One aircraft, two aircraft."
+          },
+          {
+            "band": 3,
+            "prompt": "More than one. Pick the words.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The ",
+                [
+                  "thiefs",
+                  "thieves"
+                ],
+                " stole the ",
+                [
+                  "knifes",
+                  "knives"
+                ],
+                " and forks."
+              ],
+              "start": {
+                "picked": [
+                  "thiefs",
+                  "knifes"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "thieves"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "knives"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "thieves",
+                "knives"
+              ]
+            },
+            "answerText": "The thieves stole the knives and forks.",
+            "explain": "The f turns into v."
+          },
+          {
+            "band": 3,
+            "prompt": "Make the verb agree.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "My scissors ",
+                [
+                  "is",
+                  "are"
+                ],
+                " blunt, and one sheep ",
+                [
+                  "are",
+                  "is"
+                ],
+                " still woolly."
+              ],
+              "start": {
+                "picked": [
+                  "is",
+                  "are"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "are"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "is"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "are",
+                "is"
+              ]
+            },
+            "answerText": "My scissors are blunt, and one sheep is still woolly.",
+            "explain": "Scissors are always plural. Just one sheep, so is."
           }
         ]
       }

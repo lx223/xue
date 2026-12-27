@@ -18,107 +18,265 @@
     "title": "Faster, more slowly, best",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "two → er, more, less / three or more → est, most, least"
-          }
-        },
-        "say": "Count first."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "well better best / badly worse worst / little less least"
-          }
-        },
-        "say": "Rebels again!"
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "brick",
-            "alt": "brick"
-          }
-        },
-        "say": "\"My tower is more taller than yours!\" I was so proud that I doubled it. What should I say?",
+        "say": "\"My tower is more taller than yours!\" I was so proud that I doubled it. Mend it, then win!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "brick",
-              "alt": "brick"
+            "type": "word-swap",
+            "parts": [
+              "My tower is ",
+              [
+                "more taller",
+                "taller"
+              ],
+              " than yours. It's the ",
+              [
+                "more tall",
+                "tallest"
+              ],
+              " in town!"
+            ],
+            "start": {
+              "picked": [
+                "more taller",
+                "more tall"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "taller",
-                "value": "taller"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "taller"
+                    ]
+                  }
+                ],
+                "key": "p0"
               },
               {
-                "label": "more taller",
-                "value": "more taller"
-              },
-              {
-                "label": "most tall",
-                "value": "most tall"
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "tallest"
+                    ]
+                  }
+                ],
+                "key": "p1"
               }
+            ],
+            "scene": {
+              "base": {
+                "who": "castle",
+                "to": "house"
+              },
+              "does": [
+                {
+                  "more taller": {
+                    "size": "small",
+                    "says": "More AND er? Pick one!"
+                  },
+                  "taller": {
+                    "size": "big",
+                    "says": "That's plenty!"
+                  }
+                },
+                {
+                  "more tall": {},
+                  "tallest": {
+                    "size": "huge",
+                    "with": [
+                      "trophy"
+                    ],
+                    "says": "It tickles the clouds!"
+                  }
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "taller",
+              "tallest"
             ]
           },
-          "answer": "taller",
-          "diagnose": [
-            {
-              "response": "more taller",
-              "key": "compare_mixup"
-            },
-            {
-              "response": "most tall",
-              "key": "compare_mixup"
-            }
-          ],
           "react": {
-            "correct": "Yes! er already means more.",
-            "other": "Use er or more, never both: taller.",
-            "compare_mixup": "-er compares two. -est picks out the top one. It's {answer}."
+            "correct": "Er OR more. Never both!",
+            "other": "You only need to say it once.",
+            "p0": "Er already means more.",
+            "p1": "It beats every tower in town."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "world-map",
-            "alt": "world map"
-          }
-        },
-        "say": "\"Of the three routes, this is the ___ dangerous.\" You want the highest amount.",
+        "say": "Which words take er and est? And which ones need more and most?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "show": {
-              "kind": "icon",
-              "icon": "world-map",
-              "alt": "world map"
-            },
-            "type": "fill-blanks",
-            "text": "{0}",
-            "blanks": [
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
               {
-                "input": "text"
+                "name": "er, est"
+              },
+              {
+                "name": "more, most"
               }
+            ],
+            "words": [
+              {
+                "text": "happy",
+                "picture": "grinning-face",
+                "at": [
+                  0
+                ],
+                "says": "Happier, happiest.",
+                "no": "Say it both ways."
+              },
+              {
+                "text": "dangerous",
+                "picture": "shark",
+                "at": [
+                  1
+                ],
+                "says": "More dangerous.",
+                "no": "Dangerouser? Oh no!"
+              },
+              {
+                "text": "quickly",
+                "picture": "rabbit",
+                "at": [
+                  1
+                ],
+                "says": "More quickly.",
+                "no": "It ends in ly."
+              },
+              {
+                "text": "brave",
+                "picture": "person-superhero",
+                "at": [
+                  0
+                ],
+                "says": "Braver, bravest.",
+                "no": "Say it both ways."
+              },
+              {
+                "text": "famous",
+                "picture": "star",
+                "at": [
+                  1
+                ],
+                "says": "More famous.",
+                "no": "Famouser? Oh no!"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
             ]
           },
-          "answer": [
-            "most"
-          ],
+          "answer": {
+            "in": [
+              0,
+              1,
+              1,
+              0,
+              1
+            ]
+          },
           "react": {
-            "correct": "Yes! Three routes.",
-            "other": "Three, and a long word: most dangerous."
+            "correct": "Short words take er. Long ones, and ly adverbs, take more!",
+            "other": "Count the beats. Say it out loud."
+          }
+        }
+      },
+      {
+        "say": "Here come the rebels: good and bad. And less, for going down! Order my trips.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-homes",
+            "look": "ladder",
+            "ends": [
+              "the one to avoid",
+              "the one to choose"
+            ],
+            "words": [
+              {
+                "text": "best",
+                "picture": "trophy",
+                "at": [
+                  4
+                ],
+                "says": "Nothing beats it!"
+              },
+              {
+                "text": "worse",
+                "picture": "nauseated-face",
+                "at": [
+                  1
+                ],
+                "says": "Not as bad as the worst."
+              },
+              {
+                "text": "better",
+                "picture": "grinning-face",
+                "at": [
+                  3
+                ],
+                "says": "Even nicer!"
+              },
+              {
+                "text": "worst",
+                "picture": "crying-face",
+                "at": [
+                  0
+                ],
+                "says": "Never again!"
+              },
+              {
+                "text": "good",
+                "picture": "smiling-face-with-smiling-eyes",
+                "at": [
+                  2
+                ],
+                "says": "Quite nice!"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "in": [
+              4,
+              1,
+              3,
+              0,
+              2
+            ]
+          },
+          "react": {
+            "correct": "Worst, worse, good, better, best. Learn them by heart!",
+            "other": "Which two are for bad things?"
           }
         }
       }
@@ -378,6 +536,309 @@
             ],
             "answerText": "more carefully",
             "explain": "It ends in ly, so use more."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Compare two.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "A cheetah is ",
+                [
+                  "more fast",
+                  "fastest",
+                  "faster"
+                ],
+                " than a horse."
+              ],
+              "start": {
+                "picked": [
+                  "more fast"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "faster"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "faster"
+              ]
+            },
+            "answerText": "A cheetah is faster than a horse.",
+            "explain": "Two animals, so faster."
+          },
+          {
+            "band": 1,
+            "prompt": "Pick the winner.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "It was the ",
+                [
+                  "goodest",
+                  "better",
+                  "best"
+                ],
+                " day ever."
+              ],
+              "start": {
+                "picked": [
+                  "goodest"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "best"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "best"
+              ]
+            },
+            "answerText": "It was the best day ever.",
+            "explain": "Good, better, best."
+          },
+          {
+            "band": 2,
+            "prompt": "You want the highest amount.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "Of the three routes, this is the ",
+                [
+                  "more",
+                  "most"
+                ],
+                " dangerous."
+              ],
+              "start": {
+                "picked": [
+                  "more"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "most"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "most"
+              ]
+            },
+            "answerText": "Of the three routes, this is the most dangerous.",
+            "explain": "Three routes, so most."
+          },
+          {
+            "band": 2,
+            "prompt": "Er, or more?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "add er"
+                },
+                {
+                  "name": "use more"
+                }
+              ],
+              "words": [
+                {
+                  "text": "slowly",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "wise",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "careful",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "thin",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                0,
+                1,
+                0
+              ]
+            },
+            "answerText": "add er: wise, thin; use more: careful, slowly",
+            "explain": "Wiser, thinner. More careful, more slowly."
+          },
+          {
+            "band": 3,
+            "prompt": "Compare the right number.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "Of the two, Ann ran ",
+                [
+                  "furthest",
+                  "further"
+                ],
+                ". Of all of us, Zed ran ",
+                [
+                  "less",
+                  "least"
+                ],
+                " far."
+              ],
+              "start": {
+                "picked": [
+                  "furthest",
+                  "less"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "further"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "least"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "further",
+                "least"
+              ]
+            },
+            "answerText": "Of the two, Ann ran further. Of all of us, Zed ran least far.",
+            "explain": "Two, and then everyone."
+          },
+          {
+            "band": 3,
+            "prompt": "Put them in order.",
+            "widget": {
+              "type": "word-homes",
+              "look": "ladder",
+              "ends": [
+                "lowest",
+                "highest"
+              ],
+              "words": [
+                {
+                  "text": "least careful",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "less careful",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "most careful",
+                  "at": [
+                    3
+                  ]
+                },
+                {
+                  "text": "more careful",
+                  "at": [
+                    2
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1,
+                3,
+                2
+              ]
+            },
+            "answerText": "least careful, less careful, more careful, most careful",
+            "explain": "Least, less, more, most."
           }
         ]
       }

@@ -18,121 +18,297 @@
     "title": "What's this sentence for?",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "statement / question / command / exclamation"
-          }
-        },
-        "say": "Tell, ask, order, exclaim."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "What a day! How we laughed!"
-        },
-        "say": "Exclamations start with What or How. A plain \"Wow!\" is just a shout."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "cookie",
-            "alt": "cookie"
-          }
-        },
-        "say": "\"Please may I have a bun.\" There's no question mark, so I called it a statement. What did the writer forget?",
+        "say": "\"Please may I have a bun.\" There's no question mark, so is it a statement? What is it asking for?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "cookie",
-              "alt": "cookie"
+            "type": "word-swap",
+            "parts": [
+              [
+                "I have",
+                "Please may I have"
+              ],
+              " a bun",
+              [
+                ".",
+                "?",
+                "!"
+              ]
+            ],
+            "start": {
+              "picked": [
+                "I have",
+                "."
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "a question mark",
-                "value": "a question mark"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "Please may I have"
+                    ]
+                  }
+                ],
+                "key": "p0"
               },
               {
-                "label": "a capital letter",
-                "value": "a capital letter"
-              },
-              {
-                "label": "nothing",
-                "value": "nothing"
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "?"
+                    ]
+                  }
+                ],
+                "key": "p1"
               }
+            ],
+            "scene": {
+              "base": {
+                "who": "bread"
+              },
+              "does": [
+                {
+                  "I have": {
+                    "size": "big",
+                    "says": "Lucky you!"
+                  },
+                  "Please may I have": {
+                    "with": [
+                      "red-question-mark"
+                    ],
+                    "says": "Yes, you may!"
+                  }
+                },
+                {}
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "Please may I have",
+              "?"
             ]
           },
-          "answer": "a question mark",
-          "diagnose": [
-            {
-              "response": "a capital letter",
-              "key": "capital_missing"
-            },
-            {
-              "response": "nothing",
-              "key": "question_as_statement"
-            }
-          ],
           "react": {
-            "correct": "Yes! It asks for something.",
-            "other": "\"May I\" makes it a question. It needs a question mark.",
-            "capital_missing": "It's there: Please.",
-            "question_as_statement": "Asking sentences want an answer. This one is {answer}."
+            "correct": "It wants an answer, so it's a question. The mark was missing!",
+            "other": "Ask for it, and give it the right mark.",
+            "p0": "Ask for it nicely.",
+            "p1": "It wants an answer. Which mark?"
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "Fold the paper in half."
-          }
-        },
-        "say": "What type is this?",
+        "say": "I shouted \"Wow!\" and called it an exclamation sentence. Which ones really are?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "marked",
-              "text": "Fold the paper in half."
-            },
-            "options": [
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
               {
-                "label": "command",
-                "value": "command"
+                "name": "exclamation sentence"
               },
               {
-                "label": "statement",
-                "value": "statement"
+                "name": "just a shout"
               },
               {
-                "label": "exclamation",
-                "value": "exclamation"
+                "name": "command"
               }
+            ],
+            "words": [
+              {
+                "text": "Look at that!",
+                "picture": "eyes",
+                "at": [
+                  2
+                ],
+                "says": "It tells you to look.",
+                "no": "It tells you to do something."
+              },
+              {
+                "text": "How loud it is!",
+                "picture": "speaker-high-volume",
+                "at": [
+                  0
+                ],
+                "says": "How, and a verb: is.",
+                "no": "It starts with How, and it has a verb."
+              },
+              {
+                "text": "Ouch!",
+                "at": [
+                  1
+                ],
+                "says": "No verb at all.",
+                "no": "Where's the verb?"
+              },
+              {
+                "text": "Wow!",
+                "at": [
+                  1
+                ],
+                "says": "No verb at all.",
+                "no": "Where's the verb?"
+              },
+              {
+                "text": "What a storm that was!",
+                "picture": "cloud-with-lightning",
+                "at": [
+                  0
+                ],
+                "says": "What, and a verb: was.",
+                "no": "It starts with What, and it has a verb."
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
             ]
           },
-          "answer": "command",
-          "diagnose": [
-            {
-              "response": "statement",
-              "key": "command_as_question"
-            },
-            {
-              "response": "exclamation",
-              "key": "end_mark_swap"
-            }
-          ],
+          "answer": {
+            "in": [
+              2,
+              0,
+              1,
+              1,
+              0
+            ]
+          },
           "react": {
-            "correct": "Yes! It starts with a bossy verb.",
-            "other": "It tells you to do something. It's a command.",
-            "command_as_question": "Look at the job it does. It's {answer}.",
-            "end_mark_swap": "The end mark doesn't match what it's doing. It's {answer}."
+            "correct": "What or How, and a verb. That makes a real one!",
+            "other": "Does it start with What or How, and have a verb?"
+          }
+        }
+      },
+      {
+        "say": "One lion, four sentences. Make it a command!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-swap",
+            "parts": [
+              [
+                "The lion opened",
+                "Did the lion open",
+                "Open"
+              ],
+              " the ",
+              [
+                "small",
+                "huge"
+              ],
+              " gate",
+              [
+                ".",
+                "?",
+                "!"
+              ]
+            ],
+            "start": {
+              "picked": [
+                "The lion opened",
+                "small",
+                "."
+              ]
+            },
+            "goals": [
+              {
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "Open"
+                    ]
+                  }
+                ],
+                "key": "p0"
+              },
+              {
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "huge"
+                    ]
+                  }
+                ],
+                "key": "p1"
+              },
+              {
+                "are": [
+                  {
+                    "place": 2,
+                    "words": [
+                      "!"
+                    ]
+                  }
+                ],
+                "key": "p2"
+              }
+            ],
+            "scene": {
+              "base": {
+                "who": "lion",
+                "to": "door",
+                "where": "beside"
+              },
+              "does": [
+                {
+                  "The lion opened": {
+                    "act": "still",
+                    "says": "That tells us."
+                  },
+                  "Did the lion open": {
+                    "act": "still",
+                    "with": [
+                      "red-question-mark"
+                    ],
+                    "says": "That asks."
+                  },
+                  "Open": {
+                    "act": "shake",
+                    "with": [
+                      "megaphone"
+                    ],
+                    "says": "Are you sure? There's a lion!"
+                  }
+                },
+                {
+                  "small": {
+                    "toSize": "small"
+                  },
+                  "huge": {
+                    "toSize": "huge"
+                  }
+                },
+                {}
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "Open",
+              "huge",
+              "!"
+            ]
+          },
+          "react": {
+            "correct": "Open! A command starts with its verb.",
+            "other": "Which one gives an order?",
+            "p0": "Give an order. Start with the verb.",
+            "p1": "Make it a big one!",
+            "p2": "Shout it!"
           }
         }
       }
@@ -433,6 +609,365 @@
             "bucket": "exclamation",
             "band": 2,
             "label": "How kind you are!"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "What type is it?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "statement"
+                },
+                {
+                  "name": "question"
+                },
+                {
+                  "name": "command"
+                }
+              ],
+              "words": [
+                {
+                  "text": "Whose boots are these?",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "Wash your boots.",
+                  "at": [
+                    2
+                  ]
+                },
+                {
+                  "text": "Your boots are muddy.",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                2,
+                0
+              ]
+            },
+            "answerText": "statement: Your boots are muddy.; question: Whose boots are these?; command: Wash your boots.",
+            "explain": "It orders, it tells, it asks."
+          },
+          {
+            "band": 1,
+            "prompt": "Turn it into an exclamation.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                [
+                  "It is",
+                  "Is it",
+                  "What"
+                ],
+                " a tall tower",
+                [
+                  ".",
+                  "?",
+                  "!"
+                ]
+              ],
+              "start": {
+                "picked": [
+                  "It is",
+                  "."
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "What"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "!"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "What",
+                "!"
+              ]
+            },
+            "answerText": "What a tall tower!",
+            "explain": "It starts with What."
+          },
+          {
+            "band": 2,
+            "prompt": "What type is it?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "exclamation"
+                },
+                {
+                  "name": "question"
+                }
+              ],
+              "words": [
+                {
+                  "text": "How tall it is!",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "How tall is it?",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "What a view!",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1,
+                0
+              ]
+            },
+            "answerText": "exclamation: How tall it is!, What a view!; question: How tall is it?",
+            "explain": "How tall is it? The verb comes first, so it asks."
+          },
+          {
+            "band": 2,
+            "prompt": "Turn it into a command.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                [
+                  "You should bring",
+                  "Will you bring",
+                  "Bring"
+                ],
+                " a coat",
+                [
+                  "?",
+                  "."
+                ]
+              ],
+              "start": {
+                "picked": [
+                  "You should bring",
+                  "?"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "Bring"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "Bring",
+                "."
+              ]
+            },
+            "answerText": "Bring a coat.",
+            "explain": "It starts with the verb."
+          },
+          {
+            "band": 3,
+            "prompt": "What type is it?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "statement"
+                },
+                {
+                  "name": "question"
+                },
+                {
+                  "name": "command"
+                },
+                {
+                  "name": "exclamation"
+                }
+              ],
+              "words": [
+                {
+                  "text": "I'm leaving.",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "Leave it!",
+                  "at": [
+                    2
+                  ]
+                },
+                {
+                  "text": "May I leave?",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "What a shame it is!",
+                  "at": [
+                    3
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                2,
+                1,
+                3
+              ]
+            },
+            "answerText": "statement: I'm leaving.; question: May I leave?; command: Leave it!; exclamation: What a shame it is!",
+            "explain": "Look at the job, not only at the mark."
+          },
+          {
+            "band": 3,
+            "prompt": "Make it a real exclamation.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                [
+                  "Look",
+                  "Wow",
+                  "How"
+                ],
+                " brave ",
+                [
+                  "was she",
+                  "she was"
+                ],
+                [
+                  "?",
+                  "!"
+                ]
+              ],
+              "start": {
+                "picked": [
+                  "Look",
+                  "was she",
+                  "?"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "How"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "she was"
+                      ]
+                    },
+                    {
+                      "place": 2,
+                      "words": [
+                        "!"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "How",
+                "she was",
+                "!"
+              ]
+            },
+            "answerText": "How brave she was!",
+            "explain": "How brave she was! How, and a verb."
           }
         ]
       }

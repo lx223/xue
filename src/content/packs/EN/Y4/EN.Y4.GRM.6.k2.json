@@ -18,93 +18,311 @@
     "title": "The whole subject",
     "beats": [
       {
-        "scene": "Caption",
-        "props": {
-          "text": "The three old ships in the harbour"
-        },
-        "say": "creaked. | Everything before the line is the whole subject. The key word is \"ships\"."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "The whole predicate has the verb: creaked"
-        },
-        "say": "It might be one word, or twenty!"
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "dog",
-            "alt": "dog"
-          }
-        },
-        "say": "\"The dog with the long ears barked.\" I said the key word of the subject is \"ears\". What is it really?",
+        "say": "Cut my sentence in two! Who or what is it about, and what about it?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "dog",
-              "alt": "dog"
-            },
-            "options": [
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
               {
-                "label": "dog",
-                "value": "dog"
+                "name": "subject"
               },
               {
-                "label": "ears",
-                "value": "ears"
-              },
-              {
-                "label": "long",
-                "value": "long"
+                "name": "predicate"
               }
+            ],
+            "words": [
+              {
+                "text": "My little brother",
+                "at": [
+                  0
+                ],
+                "says": "That's who it's about.",
+                "no": "Who ate it?"
+              },
+              {
+                "text": "ate a whole pie",
+                "picture": "pie",
+                "at": [
+                  1
+                ],
+                "says": "That's what he did.",
+                "no": "What did he do?"
+              },
+              {
+                "text": "The three old ships",
+                "at": [
+                  0
+                ],
+                "says": "That's who it's about.",
+                "no": "What creaked?"
+              },
+              {
+                "text": "creaked in the wind",
+                "at": [
+                  1
+                ],
+                "says": "That's what they did.",
+                "no": "What did the ships do?"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
             ]
           },
-          "answer": "dog",
-          "diagnose": [
-            {
-              "response": "ears",
-              "key": "noun_verb_mixup"
-            },
-            {
-              "response": "long",
-              "key": "adjective_noun_mixup"
-            }
-          ],
+          "answer": {
+            "in": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
           "react": {
-            "correct": "Yes! The dog barked.",
-            "other": "Who barked? Not the ears. The dog!",
-            "noun_verb_mixup": "Did the ears bark?",
-            "adjective_noun_mixup": "One is the thing. The other tells us about it. It's {answer}."
+            "correct": "Every sentence has two halves: the subject and the predicate!",
+            "other": "Who is it about? What happened to them?"
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "Tap the whole subject.",
+        "say": "\"The dog with the long ears barked.\" Which is the key word? Swap words, and see who barks!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "highlight-text",
-            "text": "A gang of small monkeys stole our lunch.",
-            "multiple": true
+            "type": "word-swap",
+            "parts": [
+              "The ",
+              [
+                "dog",
+                "bird"
+              ],
+              " with the ",
+              [
+                "long",
+                "muddy"
+              ],
+              " ears ",
+              [
+                "slept",
+                "barked"
+              ],
+              "."
+            ],
+            "start": {
+              "picked": [
+                "dog",
+                "long",
+                "slept"
+              ]
+            },
+            "goals": [
+              {
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "muddy"
+                    ]
+                  }
+                ],
+                "key": "p1"
+              },
+              {
+                "are": [
+                  {
+                    "place": 2,
+                    "words": [
+                      "barked"
+                    ]
+                  }
+                ],
+                "key": "p2"
+              },
+              {
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "dog"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "scene": {
+              "base": {
+                "who": "dog"
+              },
+              "does": [
+                {
+                  "dog": {
+                    "who": "dog"
+                  },
+                  "bird": {
+                    "who": "bird",
+                    "says": "A bird with ears?"
+                  }
+                },
+                {
+                  "long": {},
+                  "muddy": {
+                    "with": [
+                      "footprints"
+                    ]
+                  }
+                },
+                {
+                  "slept": {
+                    "act": "sleep"
+                  },
+                  "barked": {
+                    "act": "shake",
+                    "with": [
+                      "speaker-high-volume"
+                    ]
+                  }
+                }
+              ]
+            }
           },
-          "answer": [
-            "0",
-            "1",
-            "2",
-            "3",
-            "4"
-          ],
+          "answer": {
+            "picked": [
+              "dog",
+              "muddy",
+              "barked"
+            ]
+          },
           "react": {
-            "correct": "Yes! All five words.",
-            "other": "Who stole it? A gang of small monkeys."
+            "correct": "Ears only tell us which dog. The dog barked, so dog is the key word!",
+            "other": "Did the ears bark, or the dog?",
+            "p1": "Try the ears. Does it change who barks?",
+            "p2": "Now make the noise!"
+          }
+        }
+      },
+      {
+        "say": "The key word tells the verb what to do. One bag, or lots of sweets?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-swap",
+            "parts": [
+              "The bag of sweets ",
+              [
+                "are",
+                "is"
+              ],
+              " heavy. The boys on the bus ",
+              [
+                "is",
+                "are"
+              ],
+              " loud."
+            ],
+            "start": {
+              "picked": [
+                "are",
+                "is"
+              ]
+            },
+            "goals": [
+              {
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "is"
+                    ]
+                  }
+                ],
+                "key": "p0"
+              },
+              {
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "are"
+                    ]
+                  }
+                ],
+                "key": "p1"
+              }
+            ],
+            "means": [
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "is"
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "are"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "lollipop",
+                  "bus"
+                ],
+                "says": "The bag is. The boys are!"
+              },
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "are"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "candy",
+                  "thinking-face"
+                ],
+                "says": "What's heavy? The bag! There's one of it."
+              },
+              {
+                "when": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "is"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "bus",
+                  "thinking-face"
+                ],
+                "says": "Who's loud? The boys!"
+              }
+            ]
+          },
+          "answer": {
+            "picked": [
+              "is",
+              "are"
+            ]
+          },
+          "react": {
+            "correct": "Find the key word, and the verb follows it.",
+            "other": "What is heavy? Who is loud?",
+            "p0": "The key word is bag.",
+            "p1": "The key word is boys."
           }
         }
       }
@@ -356,6 +574,292 @@
               }
             ],
             "explain": "What rolled? The cheese. The writer turned the sentence round."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Subject or predicate?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "subject"
+                },
+                {
+                  "name": "predicate"
+                }
+              ],
+              "words": [
+                {
+                  "text": "The tired nurse",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "sat down at last",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1
+              ]
+            },
+            "answerText": "subject: The tired nurse; predicate: sat down at last",
+            "explain": "The nurse is who it's about."
+          },
+          {
+            "band": 1,
+            "prompt": "Mark the whole subject.",
+            "widget": {
+              "type": "clue-hunt",
+              "text": "{The boy in the red hat} won the race.",
+              "pens": [
+                {
+                  "name": "subject"
+                }
+              ],
+              "clues": [
+                {
+                  "mark": "The boy in the red hat"
+                }
+              ],
+              "quiet": true,
+              "start": {
+                "marks": {}
+              },
+              "goals": [
+                {
+                  "found": 1,
+                  "clean": true
+                }
+              ]
+            },
+            "answer": {
+              "marks": {
+                "The boy in the red hat": "subject"
+              }
+            },
+            "answerText": "The boy in the red hat",
+            "explain": "All of it tells us who won."
+          },
+          {
+            "band": 2,
+            "prompt": "Which is the key word of the subject?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "key word"
+                },
+                {
+                  "name": "not the key word"
+                }
+              ],
+              "title": "The box of toys in the corner fell over.",
+              "words": [
+                {
+                  "text": "box",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "toys",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "corner",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1,
+                1
+              ]
+            },
+            "answerText": "key word: box; not the key word: toys, corner",
+            "explain": "The box fell over."
+          },
+          {
+            "band": 2,
+            "prompt": "Mark the whole predicate.",
+            "widget": {
+              "type": "clue-hunt",
+              "text": "The clever fox {slipped away into the dark wood}.",
+              "pens": [
+                {
+                  "name": "predicate"
+                }
+              ],
+              "clues": [
+                {
+                  "mark": "slipped away into the dark wood"
+                }
+              ],
+              "quiet": true,
+              "start": {
+                "marks": {}
+              },
+              "goals": [
+                {
+                  "found": 1,
+                  "clean": true
+                }
+              ]
+            },
+            "answer": {
+              "marks": {
+                "slipped away into the dark wood": "predicate"
+              }
+            },
+            "answerText": "slipped away into the dark wood",
+            "explain": "It's all that we learn about the fox."
+          },
+          {
+            "band": 3,
+            "prompt": "Find the key word, and make the verb agree.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The key to the cupboards ",
+                [
+                  "are",
+                  "is"
+                ],
+                " lost."
+              ],
+              "start": {
+                "picked": [
+                  "are"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "is"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "is"
+              ]
+            },
+            "answerText": "The key to the cupboards is lost.",
+            "explain": "One key is lost."
+          },
+          {
+            "band": 3,
+            "prompt": "Subject or predicate?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "subject"
+                },
+                {
+                  "name": "predicate"
+                }
+              ],
+              "words": [
+                {
+                  "text": "laughed",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "Everyone in my class",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "Rain",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "fell on the roof all night",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                0,
+                0,
+                1
+              ]
+            },
+            "answerText": "subject: Everyone in my class, Rain; predicate: laughed, fell on the roof all night",
+            "explain": "Either half can be just one word."
           }
         ]
       }

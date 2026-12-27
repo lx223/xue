@@ -18,123 +18,252 @@
     "title": "Tell, ask, order, exclaim",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "statement = declarative / question = interrogative / command = imperative / exclamation = exclamatory"
-          }
-        },
-        "say": "New names, old friends."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "declare = tell / interrogate = question someone"
-          }
-        },
-        "say": "The names give you clues."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "salt",
-            "alt": "salt"
-          }
-        },
-        "say": "\"Could you pass the salt?\" You answered yes, and didn't pass it! It's an interrogative. What is it really doing?",
+        "say": "\"Could you pass the salt?\" You said yes, and didn't pass it! What kind of sentence is it really?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "salt",
-              "alt": "salt"
+            "type": "word-swap",
+            "parts": [
+              [
+                "Could you pass",
+                "Pass",
+                "You passed"
+              ],
+              " the salt",
+              [
+                "?",
+                ".",
+                "!"
+              ]
+            ],
+            "start": {
+              "picked": [
+                "Could you pass",
+                "?"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "asking politely for something",
-                "value": "asking politely for something"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "Pass"
+                    ]
+                  }
+                ],
+                "key": "p0"
               },
               {
-                "label": "asking if your arms work",
-                "value": "asking if your arms work"
-              },
-              {
-                "label": "telling a fact",
-                "value": "telling a fact"
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "."
+                    ]
+                  }
+                ],
+                "key": "p1"
               }
+            ],
+            "scene": {
+              "base": {
+                "who": "salt",
+                "to": "girl"
+              },
+              "does": [
+                {
+                  "Could you pass": {
+                    "with": [
+                      "red-question-mark"
+                    ],
+                    "says": "Yes, I could! But I didn't."
+                  },
+                  "Pass": {
+                    "act": "jump",
+                    "says": "Here you are!"
+                  },
+                  "You passed": {
+                    "says": "Oh, did I?"
+                  }
+                },
+                {}
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "Pass",
+              "."
             ]
           },
-          "answer": "asking politely for something",
-          "diagnose": [
-            {
-              "response": "asking if your arms work",
-              "key": "flat_reading"
-            },
-            {
-              "response": "telling a fact",
-              "key": "question_as_statement"
-            }
-          ],
           "react": {
-            "correct": "Yes! Question on the outside, request on the inside.",
-            "other": "It's shaped like a question. But it's a polite way to say, \"Pass the salt.\"",
-            "flat_reading": "Do your arms work? Then... salt?",
-            "question_as_statement": "Asking sentences want an answer. This one is {answer}."
+            "correct": "It looked like a question, but it was a polite command!",
+            "other": "Which one tells me straight what to do?",
+            "p0": "Turn it into a clear order.",
+            "p1": "It isn't asking any more."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "Never swim alone."
-          }
-        },
-        "say": "What type is this?",
+        "say": "New names for old friends! Match them up.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "marked",
-              "text": "Never swim alone."
-            },
-            "options": [
+            "type": "word-homes",
+            "look": "links",
+            "homes": [
               {
-                "label": "imperative",
-                "value": "imperative"
+                "name": "declarative"
               },
               {
-                "label": "declarative",
-                "value": "declarative"
+                "name": "interrogative"
               },
               {
-                "label": "interrogative",
-                "value": "interrogative"
+                "name": "imperative"
+              },
+              {
+                "name": "exclamative"
               }
+            ],
+            "tie": "is the expert name for",
+            "words": [
+              {
+                "text": "command",
+                "at": [
+                  2
+                ],
+                "no": "Imperial rulers gave orders."
+              },
+              {
+                "text": "question",
+                "at": [
+                  1
+                ],
+                "no": "An interrogator asks and asks."
+              },
+              {
+                "text": "statement",
+                "at": [
+                  0
+                ],
+                "no": "You declare it: you tell us."
+              },
+              {
+                "text": "exclamation",
+                "at": [
+                  3
+                ],
+                "no": "You exclaim: how amazing!"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
             ]
           },
-          "answer": "imperative",
-          "diagnose": [
-            {
-              "response": "declarative",
-              "key": "command_as_question"
-            },
-            {
-              "response": "interrogative",
-              "key": "command_as_question"
-            }
-          ],
+          "answer": {
+            "in": [
+              2,
+              1,
+              0,
+              3
+            ]
+          },
           "react": {
-            "correct": "Yes! It's a command.",
-            "other": "It tells you not to do something. That's an order: imperative.",
-            "command_as_question": "Look at the job it does. It's {answer}."
+            "correct": "Declare, interrogate, order, exclaim. The clue is in the name!",
+            "other": "Look for a word you know inside it."
+          }
+        }
+      },
+      {
+        "say": "Which kind is each one? Look at the job, and not just the mark!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
+              {
+                "name": "declarative"
+              },
+              {
+                "name": "interrogative"
+              },
+              {
+                "name": "imperative"
+              },
+              {
+                "name": "exclamative"
+              }
+            ],
+            "words": [
+              {
+                "text": "Stop running!",
+                "picture": "raised-hand",
+                "at": [
+                  2
+                ],
+                "says": "It's an order.",
+                "no": "It tells you what to do."
+              },
+              {
+                "text": "I ran!",
+                "picture": "person-running",
+                "at": [
+                  0
+                ],
+                "says": "It just tells us, loudly.",
+                "no": "It tells us something."
+              },
+              {
+                "text": "What a mess it is!",
+                "picture": "wastebasket",
+                "at": [
+                  3
+                ],
+                "says": "What, and a verb.",
+                "no": "It starts with What, and it isn't asking."
+              },
+              {
+                "text": "Who ran?",
+                "at": [
+                  1
+                ],
+                "says": "It wants an answer.",
+                "no": "It wants an answer."
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "in": [
+              2,
+              0,
+              3,
+              1
+            ]
+          },
+          "react": {
+            "correct": "Even \"I ran!\" is a declarative. The mark only shows the feeling!",
+            "other": "Does it tell, ask, order or exclaim?"
           }
         }
       }
@@ -408,6 +537,336 @@
               }
             ],
             "explain": "It's called a rhetorical question."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "What kind is it?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "declarative"
+                },
+                {
+                  "name": "interrogative"
+                },
+                {
+                  "name": "imperative"
+                }
+              ],
+              "words": [
+                {
+                  "text": "Shut the gate.",
+                  "at": [
+                    2
+                  ]
+                },
+                {
+                  "text": "Is it shut?",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "It is shut.",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                2,
+                1,
+                0
+              ]
+            },
+            "answerText": "declarative: It is shut.; interrogative: Is it shut?; imperative: Shut the gate.",
+            "explain": "It orders, it asks, it tells."
+          },
+          {
+            "band": 1,
+            "prompt": "Turn it into an imperative.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                [
+                  "You will eat",
+                  "Eat"
+                ],
+                " your greens."
+              ],
+              "start": {
+                "picked": [
+                  "You will eat"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "Eat"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "Eat"
+              ]
+            },
+            "answerText": "Eat your greens.",
+            "explain": "It starts with the verb."
+          },
+          {
+            "band": 2,
+            "prompt": "Turn it into an exclamative.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                [
+                  "It is",
+                  "What"
+                ],
+                " a strange noise ",
+                [
+                  "is it",
+                  "it is"
+                ],
+                [
+                  ".",
+                  "?",
+                  "!"
+                ]
+              ],
+              "start": {
+                "picked": [
+                  "It is",
+                  "is it",
+                  "."
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "What"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "it is"
+                      ]
+                    },
+                    {
+                      "place": 2,
+                      "words": [
+                        "!"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "What",
+                "it is",
+                "!"
+              ]
+            },
+            "answerText": "What a strange noise it is!",
+            "explain": "What a strange noise it is!"
+          },
+          {
+            "band": 2,
+            "prompt": "What kind is it?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "declarative"
+                },
+                {
+                  "name": "exclamative"
+                }
+              ],
+              "words": [
+                {
+                  "text": "We won!",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "How lovely it is!",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "I love it!",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1,
+                0
+              ]
+            },
+            "answerText": "declarative: I love it!, We won!; exclamative: How lovely it is!",
+            "explain": "Only What or How sentences are exclamatives."
+          },
+          {
+            "band": 3,
+            "prompt": "What is each one really doing?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "really asking"
+                },
+                {
+                  "name": "really an order"
+                }
+              ],
+              "words": [
+                {
+                  "text": "What's the time?",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "Would you all sit down?",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "Can you stop that?",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1,
+                1
+              ]
+            },
+            "answerText": "really asking: What's the time?; really an order: Would you all sit down?, Can you stop that?",
+            "explain": "Polite orders can look like questions."
+          },
+          {
+            "band": 3,
+            "prompt": "Turn the declarative into an interrogative.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                [
+                  "The bus has",
+                  "Has the bus"
+                ],
+                " left",
+                [
+                  ".",
+                  "?"
+                ]
+              ],
+              "start": {
+                "picked": [
+                  "The bus has",
+                  "."
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "Has the bus"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "?"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "Has the bus",
+                "?"
+              ]
+            },
+            "answerText": "Has the bus left?",
+            "explain": "The helper moves to the front."
           }
         ]
       }

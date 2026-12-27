@@ -18,104 +18,303 @@
     "title": "Whose job is it?",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "people: who, whom / things: which / both: that / owning: whose"
-          }
-        },
-        "say": "Match the word to the noun."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "the boy whose hat blew off = his hat"
-        },
-        "say": "Whose is for owning."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "parrot",
-            "alt": "parrot"
-          }
-        },
-        "say": "\"I met a man which had a parrot.\" The man was offended! Which word should I have used?",
+        "say": "\"I met a man which had a parrot.\" The man was offended! Mend it, before the parrot hears.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "parrot",
-              "alt": "parrot"
+            "type": "word-swap",
+            "parts": [
+              "I met a man ",
+              [
+                "which",
+                "who"
+              ],
+              " had a parrot ",
+              [
+                "who's",
+                "whose"
+              ],
+              " beak was gold."
+            ],
+            "start": {
+              "picked": [
+                "which",
+                "who's"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "who",
-                "value": "who"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "who"
+                    ]
+                  }
+                ],
+                "key": "p0"
               },
               {
-                "label": "which",
-                "value": "which"
-              },
-              {
-                "label": "whose",
-                "value": "whose"
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "whose"
+                    ]
+                  }
+                ],
+                "key": "p1"
               }
+            ],
+            "scene": {
+              "base": {
+                "who": "man",
+                "to": "parrot",
+                "where": "beside"
+              },
+              "does": [
+                {
+                  "which": {
+                    "with": [
+                      "angry-face"
+                    ],
+                    "says": "Which? I'm a person, not a teapot!"
+                  },
+                  "who": {
+                    "with": [
+                      "smiling-face-with-smiling-eyes"
+                    ],
+                    "says": "That's better, thank you."
+                  }
+                },
+                {
+                  "who's": {},
+                  "whose": {}
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "who",
+              "whose"
             ]
           },
-          "answer": "who",
-          "diagnose": [
-            {
-              "response": "which",
-              "key": "pronoun_mixup"
-            },
-            {
-              "response": "whose",
-              "key": "pronoun_mixup"
-            }
-          ],
           "react": {
-            "correct": "Yes! He's a person.",
-            "other": "For people, use who or that.",
-            "pronoun_mixup": "Check who it stands for. It's {answer}."
+            "correct": "Who for people, which for things, and whose for owning!",
+            "other": "A man isn't a thing.",
+            "p0": "Is a man a person, or a thing?",
+            "p1": "The beak belongs to the parrot."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "bicycle",
-            "alt": "bicycle"
-          }
-        },
-        "say": "\"The girl ___ bike was stolen has got it back.\" Which word is missing?",
+        "say": "Give each noun its partner.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "show": {
-              "kind": "icon",
-              "icon": "bicycle",
-              "alt": "bicycle"
-            },
-            "type": "fill-blanks",
-            "text": "{0}",
-            "blanks": [
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
               {
-                "input": "text"
+                "name": "who"
+              },
+              {
+                "name": "which"
+              },
+              {
+                "name": "whose"
+              }
+            ],
+            "words": [
+              {
+                "text": "the boy ... shoe fell off",
+                "picture": "running-shoe",
+                "at": [
+                  2
+                ],
+                "says": "His shoe, so whose.",
+                "no": "The shoe belongs to him."
+              },
+              {
+                "text": "the chair ... wobbles",
+                "picture": "chair",
+                "at": [
+                  1
+                ],
+                "says": "It's a thing: which.",
+                "no": "Is it a person, or a thing?"
+              },
+              {
+                "text": "the girl ... bike it is",
+                "picture": "bicycle",
+                "at": [
+                  2
+                ],
+                "says": "Her bike, so whose.",
+                "no": "The bike belongs to her."
+              },
+              {
+                "text": "the storm ... hit us",
+                "picture": "cloud-with-lightning",
+                "at": [
+                  1
+                ],
+                "says": "It's a thing: which.",
+                "no": "Is it a person, or a thing?"
+              },
+              {
+                "text": "the nurse ... helped me",
+                "picture": "health-worker",
+                "at": [
+                  0
+                ],
+                "says": "She's a person: who.",
+                "no": "Is it a person, or a thing?"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "in": [
+              2,
+              1,
+              2,
+              1,
+              0
+            ]
+          },
+          "react": {
+            "correct": "That can do the job of who or which, but never whose!",
+            "other": "Is it a person, a thing, or an owner?"
+          }
+        }
+      },
+      {
+        "say": "Whose, or who's? One of them means who is. Test it!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-swap",
+            "parts": [
+              "That's the boy ",
+              [
+                "who's",
+                "whose"
+              ],
+              " dog ate my sock, and ",
+              [
+                "whose",
+                "who's"
+              ],
+              " hiding now."
+            ],
+            "start": {
+              "picked": [
+                "who's",
+                "whose"
+              ]
+            },
+            "goals": [
+              {
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "whose"
+                    ]
+                  }
+                ],
+                "key": "p0"
+              },
+              {
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "who's"
+                    ]
+                  }
+                ],
+                "key": "p1"
+              }
+            ],
+            "means": [
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "whose"
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "who's"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "boy",
+                  "dog",
+                  "socks"
+                ],
+                "says": "The dog ate it. The boy is hiding!"
+              },
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "who's"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "dog",
+                  "red-question-mark"
+                ],
+                "says": "The boy who is dog? A dog boy?"
+              },
+              {
+                "when": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "whose"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "red-question-mark"
+                ],
+                "says": "Whose hiding? His hiding what?"
               }
             ]
           },
-          "answer": [
-            "whose"
-          ],
+          "answer": {
+            "picked": [
+              "whose",
+              "who's"
+            ]
+          },
           "react": {
-            "correct": "Yes! Her bike.",
-            "other": "The bike belongs to her. So: whose."
+            "correct": "Whose shows an owner. Who's is short for who is!",
+            "other": "Say who is in each place.",
+            "p0": "The dog belongs to him.",
+            "p1": "He is hiding. Which one means who is?"
           }
         }
       }
@@ -368,6 +567,295 @@
               }
             ],
             "explain": "People: who. After the comma: which."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Pick the right word.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The doctor ",
+                [
+                  "which",
+                  "who"
+                ],
+                " came was kind."
+              ],
+              "start": {
+                "picked": [
+                  "which"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "who"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "who"
+              ]
+            },
+            "answerText": "The doctor who came was kind.",
+            "explain": "A doctor is a person."
+          },
+          {
+            "band": 1,
+            "prompt": "Pick the right word.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The boat ",
+                [
+                  "who",
+                  "which"
+                ],
+                " sank was old."
+              ],
+              "start": {
+                "picked": [
+                  "who"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "which"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "which"
+              ]
+            },
+            "answerText": "The boat which sank was old.",
+            "explain": "A boat is a thing."
+          },
+          {
+            "band": 2,
+            "prompt": "Pick the right word.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The girl ",
+                [
+                  "who",
+                  "which",
+                  "whose"
+                ],
+                " bike was stolen has got it back."
+              ],
+              "start": {
+                "picked": [
+                  "who"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "whose"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "whose"
+              ]
+            },
+            "answerText": "The girl whose bike was stolen has got it back.",
+            "explain": "The bike belongs to her."
+          },
+          {
+            "band": 2,
+            "prompt": "Which word is missing?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "who"
+                },
+                {
+                  "name": "which"
+                },
+                {
+                  "name": "whose"
+                }
+              ],
+              "words": [
+                {
+                  "text": "a book ... I love",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "a friend ... sings",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "a cat ... tail is short",
+                  "at": [
+                    2
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                0,
+                2
+              ]
+            },
+            "answerText": "who: a friend ... sings; which: a book ... I love; whose: a cat ... tail is short",
+            "explain": "Cats own tails too!"
+          },
+          {
+            "band": 3,
+            "prompt": "Pick the right words.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The man ",
+                [
+                  "who's",
+                  "whose"
+                ],
+                " hat blew away is the one ",
+                [
+                  "whose",
+                  "who's"
+                ],
+                " running."
+              ],
+              "start": {
+                "picked": [
+                  "who's",
+                  "whose"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "whose"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "who's"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "whose",
+                "who's"
+              ]
+            },
+            "answerText": "The man whose hat blew away is the one who's running.",
+            "explain": "His hat. He is running."
+          },
+          {
+            "band": 3,
+            "prompt": "Pick the right words.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The house ",
+                [
+                  "who",
+                  "whose"
+                ],
+                " roof leaks is the one ",
+                [
+                  "who",
+                  "which"
+                ],
+                " we bought."
+              ],
+              "start": {
+                "picked": [
+                  "who",
+                  "who"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "whose"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "which"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "whose",
+                "which"
+              ]
+            },
+            "answerText": "The house whose roof leaks is the one which we bought.",
+            "explain": "Whose works for things as well."
           }
         ]
       }

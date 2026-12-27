@@ -18,108 +18,256 @@
     "title": "The apostrophe detective",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "cats: more than one / cat's: belonging to one cat / cats': belonging to many cats"
-          }
-        },
-        "say": "One mark. One big difference."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "the children's coats / the men's race"
-          }
-        },
-        "say": "Plural without an s? Add apostrophe s."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "pea-pod",
-            "alt": "pea pod"
-          }
-        },
-        "say": "The shop sign said, \"Fresh pea's\". Whose pea is it? What's wrong?",
+        "say": "The shop sign said, \"Fresh pea's\". Whose pea is it? Fix the sign, and the queue.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "pea-pod",
-              "alt": "pea pod"
+            "type": "word-swap",
+            "parts": [
+              "Fresh ",
+              [
+                "pea's",
+                "peas"
+              ],
+              "! Mind the ",
+              [
+                "ladys",
+                "lady's",
+                "ladies'"
+              ],
+              " feet."
+            ],
+            "start": {
+              "picked": [
+                "pea's",
+                "ladys"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "It's just a plural: no apostrophe.",
-                "value": "It's just a plural: no apostrophe."
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "peas"
+                    ]
+                  }
+                ],
+                "key": "p0"
               },
               {
-                "label": "It should be peas'.",
-                "value": "It should be peas'."
-              },
-              {
-                "label": "It should be pease.",
-                "value": "It should be pease."
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "ladies'"
+                    ]
+                  }
+                ],
+                "key": "p1"
               }
+            ],
+            "scene": {
+              "base": {
+                "who": "pea-pod",
+                "to": "woman"
+              },
+              "does": [
+                {
+                  "pea's": {
+                    "many": 1,
+                    "says": "One pea owns... what?"
+                  },
+                  "peas": {
+                    "many": 5,
+                    "says": "Lots of peas. Lovely!"
+                  }
+                },
+                {
+                  "ladys": {
+                    "toMany": 1
+                  },
+                  "lady's": {
+                    "toMany": 1,
+                    "says": "One lady's feet."
+                  },
+                  "ladies'": {
+                    "toMany": 3,
+                    "says": "Three ladies, six feet!"
+                  }
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "peas",
+              "ladies'"
             ]
           },
-          "answer": "It's just a plural: no apostrophe.",
-          "diagnose": [
-            {
-              "response": "It should be peas'.",
-              "key": "apostrophe_place"
-            },
-            {
-              "response": "It should be pease.",
-              "key": "sound_spelling"
-            }
-          ],
           "react": {
-            "correct": "Yes! Peas. Nobody owns them.",
-            "other": "More than one pea? Just add s: peas. Apostrophes are for owning.",
-            "apostrophe_place": "Now it belongs to all the peas!",
-            "sound_spelling": "That's how it sounds, but we write it {answer}."
+            "correct": "Peas own nothing. The ladies own their feet!",
+            "other": "Does the pea own something?",
+            "p0": "Nobody owns anything. It's just a plural.",
+            "p1": "There are three ladies in the queue!"
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "dog",
-            "alt": "dog"
-          }
-        },
-        "say": "The dogs have one bowl to share. Finish it.",
+        "say": "Same sound, four spellings! Which one means what?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "show": {
-              "kind": "icon",
-              "icon": "dog",
-              "alt": "dog"
-            },
-            "type": "fill-blanks",
-            "text": "It's the {0} bowl.",
-            "blanks": [
+            "type": "word-homes",
+            "look": "links",
+            "homes": [
               {
-                "input": "text"
+                "name": "the cook's hats",
+                "picture": "cook"
+              },
+              {
+                "name": "the cooks' hats",
+                "picture": "cook"
+              },
+              {
+                "name": "the cooks wear hats",
+                "picture": "cook"
               }
+            ],
+            "tie": "means",
+            "words": [
+              {
+                "text": "many cooks, many hats",
+                "at": [
+                  1
+                ],
+                "no": "After the s: many owners."
+              },
+              {
+                "text": "many cooks, no owners",
+                "at": [
+                  2
+                ],
+                "no": "There's no mark at all."
+              },
+              {
+                "text": "one cook, many hats",
+                "at": [
+                  0
+                ],
+                "no": "Before the s: one owner."
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
             ]
           },
-          "answer": [
-            "dogs'"
-          ],
+          "answer": {
+            "in": [
+              1,
+              2,
+              0
+            ]
+          },
           "react": {
-            "correct": "Yes! After the s.",
-            "other": "Write the owners first: dogs. It already ends in s. So add only an apostrophe: dogs'."
+            "correct": "Your ears can't tell, but your eyes can!",
+            "other": "Look where the mark is."
+          }
+        }
+      },
+      {
+        "say": "Now some that don't end in s. Write the owners.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "spell-shop",
+            "orders": [
+              {
+                "word": "people's",
+                "clue": "The __ choice was cake.",
+                "done": "People is plural, with no s."
+              },
+              {
+                "word": "oxen's",
+                "pictures": [
+                  "ox",
+                  "ox"
+                ],
+                "clue": "The __ horns were huge.",
+                "done": "Oxen is plural, with no s."
+              },
+              {
+                "word": "James's",
+                "pictures": [
+                  "boy"
+                ],
+                "clue": "That is __ bike.",
+                "done": "One James, and now he owns it."
+              }
+            ],
+            "keys": [
+              "'s",
+              "en",
+              "James",
+              "ox",
+              "peo",
+              "ple",
+              "s",
+              "s'"
+            ],
+            "sent": {
+              "peoples'": {
+                "says": "Peoples is a different word!"
+              },
+              "oxens'": {
+                "says": "Oxens isn't a word!"
+              },
+              "James": {
+                "says": "Now he doesn't own it!",
+                "pictures": [
+                  "boy"
+                ]
+              }
+            },
+            "start": {
+              "wrote": [
+                [],
+                [],
+                []
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "wrote": [
+              [
+                "peo",
+                "ple",
+                "'s"
+              ],
+              [
+                "ox",
+                "en",
+                "'s"
+              ],
+              [
+                "James",
+                "'s"
+              ]
+            ]
+          },
+          "react": {
+            "correct": "Plural without an s? Add 's. And one James can have 's too!",
+            "other": "Write who owns it. Does it end in s?"
           }
         }
       }
@@ -357,6 +505,297 @@
               }
             ],
             "explain": "Look at what comes before the apostrophe."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "The dogs have one bowl to share.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The ",
+                [
+                  "dogs",
+                  "dog's",
+                  "dogs'"
+                ],
+                " bowl is empty."
+              ],
+              "start": {
+                "picked": [
+                  "dogs"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "dogs'"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "dogs'"
+              ]
+            },
+            "answerText": "The dogs' bowl is empty.",
+            "explain": "Many dogs, so after the s."
+          },
+          {
+            "band": 1,
+            "prompt": "Take off the mark that isn't needed.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "We sell ",
+                [
+                  "book's",
+                  "books"
+                ],
+                " and maps."
+              ],
+              "start": {
+                "picked": [
+                  "book's"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "books"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "books"
+              ]
+            },
+            "answerText": "We sell books and maps.",
+            "explain": "Just a plural."
+          },
+          {
+            "band": 2,
+            "prompt": "One owner, many owners, or no owner?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "one owner"
+                },
+                {
+                  "name": "many owners"
+                },
+                {
+                  "name": "no owner"
+                }
+              ],
+              "words": [
+                {
+                  "text": "two red buses",
+                  "at": [
+                    2
+                  ]
+                },
+                {
+                  "text": "the bus's wheels",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "the buses' wheels",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                2,
+                0,
+                1
+              ]
+            },
+            "answerText": "one owner: the bus's wheels; many owners: the buses' wheels; no owner: two red buses",
+            "explain": "Look where the mark is."
+          },
+          {
+            "band": 2,
+            "prompt": "Write the owners.",
+            "widget": {
+              "type": "spell-shop",
+              "orders": [
+                {
+                  "word": "children's",
+                  "clue": "The __ ward is upstairs."
+                }
+              ],
+              "keys": [
+                "'s",
+                "child",
+                "ren",
+                "s",
+                "s'"
+              ],
+              "start": {
+                "wrote": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "wrote": [
+                [
+                  "child",
+                  "ren",
+                  "'s"
+                ]
+              ]
+            },
+            "answerText": "children's",
+            "explain": "Children has no s, so add 's."
+          },
+          {
+            "band": 3,
+            "prompt": "Pick the right words.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The two ",
+                [
+                  "witch's",
+                  "witches'"
+                ],
+                " hats hung on ",
+                [
+                  "hook's",
+                  "hooks"
+                ],
+                "."
+              ],
+              "start": {
+                "picked": [
+                  "witch's",
+                  "hook's"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "witches'"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "hooks"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "witches'",
+                "hooks"
+              ]
+            },
+            "answerText": "The two witches' hats hung on hooks.",
+            "explain": "There are two witches. Hooks own nothing."
+          },
+          {
+            "band": 3,
+            "prompt": "Pick the right words.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "In two ",
+                [
+                  "week's",
+                  "weeks",
+                  "weeks'"
+                ],
+                " time, the ",
+                [
+                  "Smith's",
+                  "Smiths"
+                ],
+                " are moving."
+              ],
+              "start": {
+                "picked": [
+                  "week's",
+                  "Smith's"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "weeks'"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "Smiths"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "weeks'",
+                "Smiths"
+              ]
+            },
+            "answerText": "In two weeks' time, the Smiths are moving.",
+            "explain": "The time of two weeks. The Smiths are just a family."
           }
         ]
       }
