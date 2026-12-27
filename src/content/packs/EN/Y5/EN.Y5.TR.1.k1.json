@@ -18,98 +18,150 @@
     "title": "Pre-, re- or mis-?",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "[pre]: before: preview / [re]: again: rebuild / [mis]: wrongly: misread"
-          }
-        },
-        "say": "Three beginnings, three meanings."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "reach   pretty   missile"
-          }
-        },
-        "say": "Careful! These only LOOK as if they have a prefix. Take it off, and nothing's left."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "I told Mum, \"I didn't break it. I pre-behaved.\" What did I mean?",
+        "say": "I didn't break it. I pre-behaved! What did I mean? Swap the prefix.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
-              {
-                "label": "misbehaved",
-                "value": "misbehaved"
+            "type": "word-machine",
+            "columns": [
+              [
+                "pre",
+                "re",
+                "mis"
+              ],
+              [
+                "behave"
+              ]
+            ],
+            "words": {
+              "prebehave": {
+                "wrong": true,
+                "says": "Behave before? No!"
               },
-              {
-                "label": "rebehaved",
-                "value": "rebehaved"
+              "rebehave": {
+                "wrong": true,
+                "says": "Behave again? No!"
               },
+              "misbehave": {}
+            },
+            "start": {
+              "tiles": [
+                "pre",
+                "behave"
+              ],
+              "made": []
+            },
+            "goals": [
               {
-                "label": "prebehaved",
-                "value": "prebehaved"
+                "word": [
+                  "misbehave"
+                ]
               }
             ]
           },
-          "answer": "misbehaved",
-          "diagnose": [
-            {
-              "response": "rebehaved",
-              "key": "prefix_suffix_mixup"
-            },
-            {
-              "response": "prebehaved",
-              "key": "prefix_suffix_mixup"
-            }
-          ],
+          "answer": {
+            "tiles": [
+              "mis",
+              "behave"
+            ],
+            "made": [
+              "misbehave"
+            ]
+          },
           "react": {
-            "correct": "Yes! Behaved badly.",
-            "other": "Mis means wrongly or badly. So it's misbehaved.",
-            "prefix_suffix_mixup": "That little part means something else. It's {answer}."
+            "correct": "Misbehaved. Mis means badly.",
+            "other": "Which prefix means badly?"
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "soccer-ball",
-            "alt": "soccer ball"
-          }
-        },
-        "say": "\"The match was rained off, so they had to ___play it.\" Which beginning is missing?",
+        "say": "Careful! Reading only looks as if it has a prefix. Cut it where the root ends.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "show": {
-              "kind": "icon",
-              "icon": "soccer-ball",
-              "alt": "soccer ball"
+            "type": "word-cut",
+            "word": "reading",
+            "by": "parts",
+            "start": {
+              "pieces": [
+                "re",
+                "ading"
+              ]
             },
-            "type": "fill-blanks",
-            "text": "{0}",
-            "blanks": [
+            "goals": [
               {
-                "input": "text"
+                "pieces": [
+                  [
+                    "read",
+                    "ing"
+                  ]
+                ]
               }
             ]
           },
-          "answer": [
-            "re"
-          ],
+          "answer": {
+            "pieces": [
+              "read",
+              "ing"
+            ]
+          },
           "react": {
-            "correct": "Yes! Replay.",
-            "other": "Play it again. Again is re."
+            "correct": "Take re off, and nothing's left. So it's not a prefix!",
+            "other": "Glue my cut first."
+          }
+        }
+      },
+      {
+        "say": "The match was rained off. Finish the word.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-machine",
+            "columns": [
+              [
+                "pre",
+                "re",
+                "mis"
+              ],
+              [
+                "play",
+                "view"
+              ]
+            ],
+            "words": {
+              "preview": {},
+              "replay": {},
+              "review": {},
+              "misplay": {}
+            },
+            "line": "They will __ the match on Monday.",
+            "start": {
+              "tiles": [
+                "pre",
+                "view"
+              ],
+              "made": []
+            },
+            "goals": [
+              {
+                "word": [
+                  "replay"
+                ]
+              }
+            ]
+          },
+          "answer": {
+            "tiles": [
+              "re",
+              "play"
+            ],
+            "made": [
+              "replay"
+            ]
+          },
+          "react": {
+            "correct": "Replay: play it again.",
+            "other": "Which prefix means again?"
           }
         }
       }
@@ -381,6 +433,280 @@
               }
             ],
             "explain": "The word prearrange is spelt P, R, E, A, R, R, A, N, G, E."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "word-card",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Finish it.",
+            "widget": {
+              "type": "word-machine",
+              "columns": [
+                [
+                  "re",
+                  "mis",
+                  "pre"
+                ],
+                [
+                  "count",
+                  "judge"
+                ]
+              ],
+              "words": {
+                "recount": {},
+                "miscount": {},
+                "misjudge": {},
+                "prejudge": {}
+              },
+              "line": "Look twice, or you may __ the gap.",
+              "start": {
+                "tiles": [
+                  "re",
+                  "count"
+                ],
+                "made": []
+              },
+              "goals": [
+                {
+                  "word": [
+                    "misjudge"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "tiles": [
+                "mis",
+                "judge"
+              ],
+              "made": [
+                "misjudge"
+              ]
+            },
+            "answerText": "misjudge",
+            "explain": "Mis means wrongly."
+          },
+          {
+            "band": 1,
+            "prompt": "Finish it.",
+            "widget": {
+              "type": "word-machine",
+              "columns": [
+                [
+                  "mis",
+                  "pre",
+                  "re"
+                ],
+                [
+                  "heat",
+                  "place"
+                ]
+              ],
+              "words": {
+                "misplace": {},
+                "preheat": {},
+                "reheat": {},
+                "replace": {}
+              },
+              "line": "First, __ the oven.",
+              "start": {
+                "tiles": [
+                  "re",
+                  "place"
+                ],
+                "made": []
+              },
+              "goals": [
+                {
+                  "word": [
+                    "preheat"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "tiles": [
+                "pre",
+                "heat"
+              ],
+              "made": [
+                "preheat"
+              ]
+            },
+            "answerText": "preheat",
+            "explain": "Pre means before."
+          },
+          {
+            "band": 2,
+            "prompt": "Real is not re and al! Cut this one where the prefix ends.",
+            "widget": {
+              "type": "word-cut",
+              "word": "rewrite",
+              "by": "parts",
+              "pieces": {
+                "re": "again"
+              },
+              "start": {
+                "pieces": [
+                  "rewrite"
+                ]
+              },
+              "goals": [
+                {
+                  "pieces": [
+                    [
+                      "re",
+                      "write"
+                    ]
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "pieces": [
+                "re",
+                "write"
+              ]
+            },
+            "answerText": "re, write",
+            "explain": "Write is a whole word, so re is a prefix."
+          },
+          {
+            "band": 2,
+            "prompt": "Finish it.",
+            "widget": {
+              "type": "word-machine",
+              "columns": [
+                [
+                  "pre",
+                  "re",
+                  "mis"
+                ],
+                [
+                  "understand",
+                  "open"
+                ]
+              ],
+              "words": {
+                "reopen": {},
+                "misunderstand": {}
+              },
+              "line": "Speak clearly, so nobody can __ you.",
+              "start": {
+                "tiles": [
+                  "re",
+                  "open"
+                ],
+                "made": []
+              },
+              "goals": [
+                {
+                  "word": [
+                    "misunderstand"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "tiles": [
+                "mis",
+                "understand"
+              ],
+              "made": [
+                "misunderstand"
+              ]
+            },
+            "answerText": "misunderstand",
+            "explain": "Mis means wrongly."
+          },
+          {
+            "band": 3,
+            "prompt": "Is mis a prefix in misty? Cut it where the root ends.",
+            "widget": {
+              "type": "word-cut",
+              "word": "misty",
+              "by": "parts",
+              "start": {
+                "pieces": [
+                  "mis",
+                  "ty"
+                ]
+              },
+              "goals": [
+                {
+                  "pieces": [
+                    [
+                      "mist",
+                      "y"
+                    ]
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "pieces": [
+                "mist",
+                "y"
+              ]
+            },
+            "answerText": "mist, y",
+            "explain": "Mist is the root word. Mis is not a prefix here."
+          },
+          {
+            "band": 3,
+            "prompt": "Finish it.",
+            "widget": {
+              "type": "word-machine",
+              "columns": [
+                [
+                  "pre",
+                  "re",
+                  "mis"
+                ],
+                [
+                  "pay",
+                  "use"
+                ]
+              ],
+              "words": {
+                "prepay": {},
+                "repay": {},
+                "reuse": {},
+                "misuse": {}
+              },
+              "line": "You must __ online before the show.",
+              "start": {
+                "tiles": [
+                  "mis",
+                  "use"
+                ],
+                "made": []
+              },
+              "goals": [
+                {
+                  "word": [
+                    "prepay"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "tiles": [
+                "pre",
+                "pay"
+              ],
+              "made": [
+                "prepay"
+              ]
+            },
+            "answerText": "prepay",
+            "explain": "Pre means before."
           }
         ]
       }

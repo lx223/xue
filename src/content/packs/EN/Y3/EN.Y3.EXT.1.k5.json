@@ -18,102 +18,184 @@
     "title": "Cat or city, goat or giant",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "c + e, i, y → soft, like city / c + a, o, u → hard, like cat"
-          }
-        },
-        "say": "The next letter decides."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "g + e, i, y → often soft, like giant / g + a, o, u → hard, like goat"
-          }
-        },
-        "say": "The same goes for g. Mostly!"
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "I read \"circle\" as \"kirkle\"! How many different sounds does c make in circle?",
+        "say": "C says k in cat. Now put i or e after it, and listen! Make two words with a soft c.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
-              {
-                "label": "2",
-                "value": "2"
+            "type": "word-machine",
+            "columns": [
+              [
+                "c"
+              ],
+              [
+                "at",
+                "ity",
+                "ell",
+                "oat"
+              ]
+            ],
+            "words": {
+              "cat": {
+                "pictures": [
+                  "cat"
+                ],
+                "says": "Cat. The c sounds like k."
               },
-              {
-                "label": "1",
-                "value": "1"
+              "city": {
+                "says": "City. The c sounds like s!"
               },
+              "cell": {
+                "says": "Cell. The c sounds like s!"
+              },
+              "coat": {
+                "pictures": [
+                  "coat"
+                ],
+                "says": "Coat. The c sounds like k."
+              }
+            },
+            "start": {
+              "tiles": [
+                "c",
+                "at"
+              ],
+              "made": []
+            },
+            "goals": [
               {
-                "label": "3",
-                "value": "3"
+                "through": [
+                  "city",
+                  "cell"
+                ]
               }
             ]
           },
-          "answer": "2",
-          "diagnose": [
-            {
-              "response": "1",
-              "key": "soft_hard_mixup"
-            }
-          ],
+          "answer": {
+            "tiles": [
+              "c",
+              "ell"
+            ],
+            "made": [
+              "city",
+              "cell"
+            ]
+          },
           "react": {
-            "correct": "Yes! First soft, then hard.",
-            "other": "The first c is before i, so it's soft, like s. The second one is hard, like k.",
-            "soft_hard_mixup": "The first c is before i. The second is before l. Do they sound alike?"
+            "correct": "Before e, i or y, c goes soft. It says s.",
+            "other": "Make city. Then make cell."
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "Which word has a soft g?",
+        "say": "G does the same, mostly. Turn a hard g into a soft one!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
-              {
-                "label": "giraffe",
-                "value": "giraffe"
+            "type": "word-machine",
+            "columns": [
+              [
+                "g"
+              ],
+              [
+                "oat",
+                "ate",
+                "um",
+                "em",
+                "iant"
+              ]
+            ],
+            "words": {
+              "goat": {
+                "pictures": [
+                  "goat"
+                ],
+                "says": "Goat. A hard g."
               },
-              {
-                "label": "goose",
-                "value": "goose"
+              "gate": {
+                "says": "Gate. A hard g."
               },
+              "gum": {
+                "says": "Gum. A hard g."
+              },
+              "gem": {
+                "says": "Gem. A soft g, like j!"
+              },
+              "giant": {
+                "says": "Giant. A soft g, like j!"
+              }
+            },
+            "start": {
+              "tiles": [
+                "g",
+                "oat"
+              ],
+              "made": []
+            },
+            "goals": [
               {
-                "label": "gate",
-                "value": "gate"
+                "word": [
+                  "gem",
+                  "giant"
+                ]
               }
             ]
           },
-          "answer": "giraffe",
-          "diagnose": [
-            {
-              "response": "goose",
-              "key": "soft_hard_mixup"
-            },
-            {
-              "response": "gate",
-              "key": "soft_hard_mixup"
-            }
-          ],
+          "answer": {
+            "tiles": [
+              "g",
+              "em"
+            ],
+            "made": [
+              "gem"
+            ]
+          },
           "react": {
-            "correct": "Yes! It sounds like j.",
-            "other": "g before i is often soft: giraffe.",
-            "soft_hard_mixup": "Look at the letter that comes next. It's {answer}."
+            "correct": "Before e, i or y, g often says j.",
+            "other": "Look for an e or an i after the g."
+          }
+        }
+      },
+      {
+        "say": "I read circle as kirkle! Cut it into its two beats.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-cut",
+            "word": "circle",
+            "by": "beats",
+            "pieces": {
+              "cir": "soft c",
+              "cle": "hard c"
+            },
+            "start": {
+              "pieces": [
+                "circle"
+              ]
+            },
+            "goals": [
+              {
+                "pieces": [
+                  [
+                    "cir",
+                    "cle"
+                  ],
+                  [
+                    "circ",
+                    "le"
+                  ]
+                ]
+              }
+            ]
+          },
+          "answer": {
+            "pieces": [
+              "cir",
+              "cle"
+            ]
+          },
+          "react": {
+            "correct": "One soft c before i, and one hard c before l. The next letter decides!",
+            "other": "Cir, cle."
           }
         }
       }
@@ -464,6 +546,330 @@
             "bucket": "soft",
             "band": 3,
             "label": "gym"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Make a word with a soft c.",
+            "widget": {
+              "type": "word-machine",
+              "columns": [
+                [
+                  "c"
+                ],
+                [
+                  "up",
+                  "ake",
+                  "ity"
+                ]
+              ],
+              "words": {
+                "cup": {
+                  "pictures": [
+                    "teacup-without-handle"
+                  ]
+                },
+                "cake": {
+                  "pictures": [
+                    "birthday-cake"
+                  ]
+                },
+                "city": {}
+              },
+              "start": {
+                "tiles": [
+                  "c",
+                  "up"
+                ],
+                "made": []
+              },
+              "goals": [
+                {
+                  "word": [
+                    "city"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "tiles": [
+                "c",
+                "ity"
+              ],
+              "made": [
+                "city"
+              ]
+            },
+            "answerText": "city",
+            "explain": "C is soft before i."
+          },
+          {
+            "band": 1,
+            "prompt": "Make a word with a hard c.",
+            "widget": {
+              "type": "word-machine",
+              "columns": [
+                [
+                  "c"
+                ],
+                [
+                  "ent",
+                  "ity",
+                  "orn"
+                ]
+              ],
+              "words": {
+                "cent": {},
+                "city": {},
+                "corn": {
+                  "pictures": [
+                    "ear-of-corn"
+                  ]
+                }
+              },
+              "start": {
+                "tiles": [
+                  "c",
+                  "ent"
+                ],
+                "made": []
+              },
+              "goals": [
+                {
+                  "word": [
+                    "corn"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "tiles": [
+                "c",
+                "orn"
+              ],
+              "made": [
+                "corn"
+              ]
+            },
+            "answerText": "corn",
+            "explain": "C is hard before o."
+          },
+          {
+            "band": 2,
+            "prompt": "Make a word with a soft g.",
+            "widget": {
+              "type": "word-machine",
+              "columns": [
+                [
+                  "g"
+                ],
+                [
+                  "ate",
+                  "ame",
+                  "em"
+                ]
+              ],
+              "words": {
+                "gate": {},
+                "game": {},
+                "gem": {}
+              },
+              "start": {
+                "tiles": [
+                  "g",
+                  "ame"
+                ],
+                "made": []
+              },
+              "goals": [
+                {
+                  "word": [
+                    "gem"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "tiles": [
+                "g",
+                "em"
+              ],
+              "made": [
+                "gem"
+              ]
+            },
+            "answerText": "gem",
+            "explain": "G is soft before e here."
+          },
+          {
+            "band": 2,
+            "prompt": "Make a word where c says s.",
+            "widget": {
+              "type": "word-machine",
+              "columns": [
+                [
+                  "i",
+                  "ra",
+                  "fa"
+                ],
+                [
+                  "ce",
+                  "ck",
+                  "n"
+                ]
+              ],
+              "words": {
+                "ice": {
+                  "pictures": [
+                    "ice"
+                  ]
+                },
+                "in": {},
+                "race": {},
+                "rack": {},
+                "ran": {},
+                "face": {},
+                "fan": {
+                  "pictures": [
+                    "wind-face"
+                  ]
+                }
+              },
+              "start": {
+                "tiles": [
+                  "ra",
+                  "ck"
+                ],
+                "made": []
+              },
+              "goals": [
+                {
+                  "word": [
+                    "ice",
+                    "race",
+                    "face"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "tiles": [
+                "i",
+                "ce"
+              ],
+              "made": [
+                "ice"
+              ]
+            },
+            "answerText": "ice",
+            "explain": "C is soft before e."
+          },
+          {
+            "band": 3,
+            "prompt": "Make a word where g says j.",
+            "widget": {
+              "type": "word-machine",
+              "columns": [
+                [
+                  "ca",
+                  "pa"
+                ],
+                [
+                  "ge",
+                  "ne"
+                ]
+              ],
+              "words": {
+                "cage": {},
+                "cane": {},
+                "page": {},
+                "pane": {}
+              },
+              "start": {
+                "tiles": [
+                  "ca",
+                  "ne"
+                ],
+                "made": []
+              },
+              "goals": [
+                {
+                  "word": [
+                    "page",
+                    "cage"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "tiles": [
+                "pa",
+                "ge"
+              ],
+              "made": [
+                "page"
+              ]
+            },
+            "answerText": "page",
+            "explain": "G is soft before e here."
+          },
+          {
+            "band": 3,
+            "prompt": "Girl has an i after the g, but it breaks the rule! Make it.",
+            "widget": {
+              "type": "word-machine",
+              "columns": [
+                [
+                  "g"
+                ],
+                [
+                  "irl",
+                  "iant",
+                  "em"
+                ]
+              ],
+              "words": {
+                "girl": {
+                  "pictures": [
+                    "girl"
+                  ]
+                },
+                "giant": {},
+                "gem": {}
+              },
+              "start": {
+                "tiles": [
+                  "g",
+                  "em"
+                ],
+                "made": []
+              },
+              "goals": [
+                {
+                  "word": [
+                    "girl"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "tiles": [
+                "g",
+                "irl"
+              ],
+              "made": [
+                "girl"
+              ]
+            },
+            "answerText": "girl",
+            "explain": "Girl has a hard g. That's why we say mostly."
           }
         ]
       }
