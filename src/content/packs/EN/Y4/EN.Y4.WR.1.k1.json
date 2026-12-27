@@ -18,115 +18,154 @@
     "title": "Bits on the front and end",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "<re>[play]   <pre>[heat]   <mis>[spell]"
-          }
-        },
-        "say": "Re is again. Pre is before. Mis is wrongly."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "[pain]<ful>   [pain]<less>"
-          }
-        },
-        "say": "Ful is full of. Less is without."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "pill",
-            "alt": "pill"
-          }
-        },
-        "say": "The label said the medicine was \"painless\". I thought it meant full of pain, so I hid! What does it mean?",
+        "say": "The label said painless. I thought it meant full of pain, so I hid! Cut it up.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "pill",
-              "alt": "pill"
+            "type": "word-cut",
+            "word": "painless",
+            "by": "parts",
+            "pieces": {
+              "less": "without"
             },
-            "options": [
+            "start": {
+              "pieces": [
+                "painless"
+              ]
+            },
+            "goals": [
               {
-                "label": "without pain",
-                "value": "without pain"
-              },
-              {
-                "label": "full of pain",
-                "value": "full of pain"
-              },
-              {
-                "label": "painful again",
-                "value": "painful again"
+                "pieces": [
+                  [
+                    "pain",
+                    "less"
+                  ]
+                ]
               }
             ]
           },
-          "answer": "without pain",
-          "diagnose": [
-            {
-              "response": "full of pain",
-              "key": "prefix_suffix_mixup"
-            },
-            {
-              "response": "painful again",
-              "key": "prefix_suffix_mixup"
-            }
-          ],
+          "answer": {
+            "pieces": [
+              "pain",
+              "less"
+            ]
+          },
           "react": {
-            "correct": "Yes! Less means without.",
-            "other": "Less means without. So painless is without pain.",
-            "prefix_suffix_mixup": "That little part means something else. It's {answer}."
+            "correct": "Without pain! Less means without. I can come out now.",
+            "other": "Cut in front of less."
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "What is the base word in \"misbehaved\"?",
+        "say": "Misbehaved. There's a whole word in the middle. Find it with the scissors!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "word-cut",
+            "word": "misbehaved",
+            "by": "parts",
+            "pieces": {
+              "mis": "badly",
+              "ed": "done"
+            },
+            "start": {
+              "pieces": [
+                "misbehaved"
+              ]
+            },
+            "goals": [
               {
-                "label": "behave",
-                "value": "behave"
-              },
-              {
-                "label": "mis",
-                "value": "mis"
-              },
-              {
-                "label": "behaved",
-                "value": "behaved"
+                "pieces": [
+                  [
+                    "mis",
+                    "behav",
+                    "ed"
+                  ],
+                  [
+                    "mis",
+                    "behave",
+                    "d"
+                  ]
+                ]
               }
             ]
           },
-          "answer": "behave",
-          "diagnose": [
-            {
-              "response": "mis",
-              "key": "affix_split_wrong"
-            },
-            {
-              "response": "behaved",
-              "key": "affix_split_wrong"
-            }
-          ],
+          "answer": {
+            "pieces": [
+              "mis",
+              "behav",
+              "ed"
+            ]
+          },
           "react": {
-            "correct": "Yes! Mis, behave, d.",
-            "other": "Take off mis and the ending. You're left with behave.",
-            "affix_split_wrong": "Take off the extra part and a real word should be left: {answer}."
+            "correct": "Behave is the base word. Take the ends off, and it's easy to read.",
+            "other": "Take off mis. Then take off the ending."
+          }
+        }
+      },
+      {
+        "say": "Make four words. One little bit changes everything!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-machine",
+            "columns": [
+              [
+                "",
+                "mis",
+                "re"
+              ],
+              [
+                "use",
+                "judge",
+                "place"
+              ],
+              [
+                "",
+                "ful"
+              ]
+            ],
+            "words": {
+              "use": {},
+              "useful": {},
+              "judge": {},
+              "place": {},
+              "misuse": {},
+              "misjudge": {},
+              "misplace": {},
+              "reuse": {},
+              "replace": {}
+            },
+            "start": {
+              "tiles": [
+                "",
+                "use",
+                ""
+              ],
+              "made": []
+            },
+            "goals": [
+              {
+                "made": 4
+              }
+            ]
+          },
+          "answer": {
+            "tiles": [
+              "mis",
+              "place",
+              ""
+            ],
+            "made": [
+              "useful",
+              "judge",
+              "place",
+              "misplace"
+            ]
+          },
+          "react": {
+            "correct": "Re is again, mis is wrongly, and ful is full of.",
+            "other": "Add a bit on the front, or on the end."
           }
         }
       }
@@ -376,6 +415,268 @@
               }
             ],
             "explain": "Loved before: it's second-hand."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "word-card",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Build a word that means without a use.",
+            "widget": {
+              "type": "word-machine",
+              "columns": [
+                [
+                  "use",
+                  "care"
+                ],
+                [
+                  "ful",
+                  "less"
+                ]
+              ],
+              "words": {
+                "useful": {},
+                "useless": {},
+                "careful": {},
+                "careless": {}
+              },
+              "start": {
+                "tiles": [
+                  "use",
+                  "ful"
+                ],
+                "made": []
+              },
+              "goals": [
+                {
+                  "word": [
+                    "useless"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "tiles": [
+                "use",
+                "less"
+              ],
+              "made": [
+                "useless"
+              ]
+            },
+            "answerText": "useless",
+            "explain": "Less means without."
+          },
+          {
+            "band": 1,
+            "prompt": "Build a word that means count again.",
+            "widget": {
+              "type": "word-machine",
+              "columns": [
+                [
+                  "mis",
+                  "re"
+                ],
+                [
+                  "count"
+                ]
+              ],
+              "words": {
+                "miscount": {},
+                "recount": {}
+              },
+              "start": {
+                "tiles": [
+                  "mis",
+                  "count"
+                ],
+                "made": []
+              },
+              "goals": [
+                {
+                  "word": [
+                    "recount"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "tiles": [
+                "re",
+                "count"
+              ],
+              "made": [
+                "recount"
+              ]
+            },
+            "answerText": "recount",
+            "explain": "Re means again."
+          },
+          {
+            "band": 2,
+            "prompt": "Cut the word into its parts.",
+            "widget": {
+              "type": "word-cut",
+              "word": "reopened",
+              "by": "parts",
+              "pieces": {
+                "re": "again",
+                "ed": "done"
+              },
+              "start": {
+                "pieces": [
+                  "reopened"
+                ]
+              },
+              "goals": [
+                {
+                  "pieces": [
+                    [
+                      "re",
+                      "open",
+                      "ed"
+                    ]
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "pieces": [
+                "re",
+                "open",
+                "ed"
+              ]
+            },
+            "answerText": "re, open, ed",
+            "explain": "Open is the base word."
+          },
+          {
+            "band": 2,
+            "prompt": "Build a word that means pay before.",
+            "widget": {
+              "type": "word-machine",
+              "columns": [
+                [
+                  "re",
+                  "pre"
+                ],
+                [
+                  "pay",
+                  "view"
+                ]
+              ],
+              "words": {
+                "repay": {},
+                "review": {},
+                "prepay": {},
+                "preview": {}
+              },
+              "start": {
+                "tiles": [
+                  "re",
+                  "pay"
+                ],
+                "made": []
+              },
+              "goals": [
+                {
+                  "word": [
+                    "prepay"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "tiles": [
+                "pre",
+                "pay"
+              ],
+              "made": [
+                "prepay"
+              ]
+            },
+            "answerText": "prepay",
+            "explain": "Pre means before."
+          },
+          {
+            "band": 3,
+            "prompt": "Cut the word into its parts.",
+            "widget": {
+              "type": "word-cut",
+              "word": "misleading",
+              "by": "parts",
+              "pieces": {
+                "mis": "wrongly"
+              },
+              "start": {
+                "pieces": [
+                  "misleading"
+                ]
+              },
+              "goals": [
+                {
+                  "pieces": [
+                    [
+                      "mis",
+                      "lead",
+                      "ing"
+                    ]
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "pieces": [
+                "mis",
+                "lead",
+                "ing"
+              ]
+            },
+            "answerText": "mis, lead, ing",
+            "explain": "Lead is the base word."
+          },
+          {
+            "band": 3,
+            "prompt": "Cut the word into its parts.",
+            "widget": {
+              "type": "word-cut",
+              "word": "cheerlessly",
+              "by": "parts",
+              "pieces": {
+                "less": "without",
+                "ly": "in this way"
+              },
+              "start": {
+                "pieces": [
+                  "cheerlessly"
+                ]
+              },
+              "goals": [
+                {
+                  "pieces": [
+                    [
+                      "cheer",
+                      "less",
+                      "ly"
+                    ]
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "pieces": [
+                "cheer",
+                "less",
+                "ly"
+              ]
+            },
+            "answerText": "cheer, less, ly",
+            "explain": "Cheer is the base word."
           }
         ]
       }

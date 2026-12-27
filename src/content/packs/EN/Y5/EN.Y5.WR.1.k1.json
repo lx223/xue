@@ -18,104 +18,163 @@
     "title": "Take the word apart",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "<dis>agree<ment> → not + agree + the result of it"
-          }
-        },
-        "say": "A long word is just small bits in a row."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "in, im, il, ir → not: invisible, impossible, illegal, irregular"
-        },
-        "say": "One meaning, four spellings!"
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "I read \"irreplaceable\" and thought it meant \"easy to replace\". Which bit did I miss?",
+        "say": "Irreplaceable. I thought it meant easy to replace! Cut off the bit I missed.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "word-cut",
+            "word": "irreplaceable",
+            "by": "parts",
+            "pieces": {
+              "ir": "not",
+              "able": "can be",
+              "replace": "swap for a new one"
+            },
+            "start": {
+              "pieces": [
+                "irreplaceable"
+              ]
+            },
+            "goals": [
               {
-                "label": "ir",
-                "value": "ir"
-              },
-              {
-                "label": "re",
-                "value": "re"
-              },
-              {
-                "label": "able",
-                "value": "able"
+                "pieces": [
+                  [
+                    "ir",
+                    "replace",
+                    "able"
+                  ],
+                  [
+                    "ir",
+                    "re",
+                    "place",
+                    "able"
+                  ]
+                ]
               }
             ]
           },
-          "answer": "ir",
-          "diagnose": [
-            {
-              "response": "re",
-              "key": "mix_up"
-            },
-            {
-              "response": "able",
-              "key": "affix_split_wrong"
-            }
-          ],
+          "answer": {
+            "pieces": [
+              "ir",
+              "replace",
+              "able"
+            ]
+          },
           "react": {
-            "correct": "Yes! Ir means not. It can't be replaced.",
-            "other": "Ir means not. So it's \"not able to be replaced\".",
-            "mix_up": "That means again. It's not the one that tripped me up.",
-            "affix_split_wrong": "Take off the extra part and a real word should be left: {answer}."
+            "correct": "Not, replace, can be. It can't be replaced!",
+            "other": "The front bit means not. The end bit means can be."
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "What does \"misjudged\" mean?",
+        "say": "In changes its shape to fit the next letter. Make legal and regular mean not!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
-              {
-                "label": "judged wrongly",
-                "value": "judged wrongly"
+            "type": "word-machine",
+            "columns": [
+              [
+                "in",
+                "il",
+                "ir",
+                "im"
+              ],
+              [
+                "legal",
+                "regular",
+                "polite"
+              ]
+            ],
+            "words": {
+              "inlegal": {
+                "wrong": true,
+                "says": "Say it fast. It trips you up!"
               },
-              {
-                "label": "judged again",
-                "value": "judged again"
+              "inregular": {
+                "wrong": true,
+                "says": "Say it fast. It trips you up!"
               },
+              "inpolite": {
+                "wrong": true,
+                "says": "Say it fast. It trips you up!"
+              },
+              "illegal": {},
+              "irregular": {},
+              "impolite": {}
+            },
+            "start": {
+              "tiles": [
+                "in",
+                "legal"
+              ],
+              "made": []
+            },
+            "goals": [
               {
-                "label": "judged before",
-                "value": "judged before"
+                "word": [
+                  "illegal"
+                ],
+                "through": [
+                  "irregular"
+                ]
               }
             ]
           },
-          "answer": "judged wrongly",
-          "diagnose": [
-            {
-              "response": "judged again",
-              "key": "prefix_suffix_mixup"
-            },
-            {
-              "response": "judged before",
-              "key": "prefix_suffix_mixup"
-            }
-          ],
+          "answer": {
+            "tiles": [
+              "il",
+              "legal"
+            ],
+            "made": [
+              "irregular",
+              "illegal"
+            ]
+          },
           "react": {
-            "correct": "Yes! Mis means wrongly.",
-            "other": "Mis means wrongly: misjudged, mistake, misheard.",
-            "prefix_suffix_mixup": "That little part means something else. It's {answer}."
+            "correct": "Il before l, ir before r, im before p. One meaning, four spellings!",
+            "other": "The prefix often copies the next letter."
+          }
+        }
+      },
+      {
+        "say": "Disagreement. A long word is just small bits in a row. Cut it up!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-cut",
+            "word": "disagreement",
+            "by": "parts",
+            "pieces": {
+              "dis": "not",
+              "ment": "makes a noun"
+            },
+            "start": {
+              "pieces": [
+                "disagreement"
+              ]
+            },
+            "goals": [
+              {
+                "pieces": [
+                  [
+                    "dis",
+                    "agree",
+                    "ment"
+                  ]
+                ]
+              }
+            ]
+          },
+          "answer": {
+            "pieces": [
+              "dis",
+              "agree",
+              "ment"
+            ]
+          },
+          "react": {
+            "correct": "Now it's easy to read: dis, agree, ment.",
+            "other": "Find agree first."
           }
         }
       }
@@ -362,6 +421,282 @@
             ],
             "answer": "four",
             "explain": "Un + help + ful + ness."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "word-card",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Build a word that means not possible.",
+            "widget": {
+              "type": "word-machine",
+              "columns": [
+                [
+                  "in",
+                  "im",
+                  "il"
+                ],
+                [
+                  "possible",
+                  "legal"
+                ]
+              ],
+              "words": {
+                "inpossible": {
+                  "wrong": true,
+                  "says": "Say it fast!"
+                },
+                "inlegal": {
+                  "wrong": true,
+                  "says": "Say it fast!"
+                },
+                "impossible": {},
+                "illegal": {}
+              },
+              "start": {
+                "tiles": [
+                  "in",
+                  "possible"
+                ],
+                "made": []
+              },
+              "goals": [
+                {
+                  "word": [
+                    "impossible"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "tiles": [
+                "im",
+                "possible"
+              ],
+              "made": [
+                "impossible"
+              ]
+            },
+            "answerText": "impossible",
+            "explain": "Im before p."
+          },
+          {
+            "band": 1,
+            "prompt": "Cut the word into its parts.",
+            "widget": {
+              "type": "word-cut",
+              "word": "misjudged",
+              "by": "parts",
+              "pieces": {
+                "mis": "wrongly"
+              },
+              "start": {
+                "pieces": [
+                  "misjudged"
+                ]
+              },
+              "goals": [
+                {
+                  "pieces": [
+                    [
+                      "mis",
+                      "judge",
+                      "d"
+                    ],
+                    [
+                      "mis",
+                      "judg",
+                      "ed"
+                    ]
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "pieces": [
+                "mis",
+                "judge",
+                "d"
+              ]
+            },
+            "answerText": "mis, judge, d",
+            "explain": "Judge is the root word."
+          },
+          {
+            "band": 2,
+            "prompt": "Build a word that means can't be seen.",
+            "widget": {
+              "type": "word-machine",
+              "columns": [
+                [
+                  "in",
+                  "im",
+                  "ir"
+                ],
+                [
+                  "visible",
+                  "regular"
+                ]
+              ],
+              "words": {
+                "invisible": {},
+                "inregular": {
+                  "wrong": true,
+                  "says": "Not that one!"
+                },
+                "imvisible": {
+                  "wrong": true,
+                  "says": "Not that one!"
+                },
+                "irregular": {}
+              },
+              "start": {
+                "tiles": [
+                  "im",
+                  "visible"
+                ],
+                "made": []
+              },
+              "goals": [
+                {
+                  "word": [
+                    "invisible"
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "tiles": [
+                "in",
+                "visible"
+              ],
+              "made": [
+                "invisible"
+              ]
+            },
+            "answerText": "invisible",
+            "explain": "In before v."
+          },
+          {
+            "band": 2,
+            "prompt": "Cut the word into its parts.",
+            "widget": {
+              "type": "word-cut",
+              "word": "unbreakable",
+              "by": "parts",
+              "pieces": {
+                "un": "not",
+                "able": "can be"
+              },
+              "start": {
+                "pieces": [
+                  "unbreakable"
+                ]
+              },
+              "goals": [
+                {
+                  "pieces": [
+                    [
+                      "un",
+                      "break",
+                      "able"
+                    ]
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "pieces": [
+                "un",
+                "break",
+                "able"
+              ]
+            },
+            "answerText": "un, break, able",
+            "explain": "It can't be broken."
+          },
+          {
+            "band": 3,
+            "prompt": "Cut the word into its parts.",
+            "widget": {
+              "type": "word-cut",
+              "word": "unexpectedly",
+              "by": "parts",
+              "pieces": {
+                "un": "not",
+                "ly": "in this way"
+              },
+              "start": {
+                "pieces": [
+                  "unexpectedly"
+                ]
+              },
+              "goals": [
+                {
+                  "pieces": [
+                    [
+                      "un",
+                      "expect",
+                      "ed",
+                      "ly"
+                    ]
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "pieces": [
+                "un",
+                "expect",
+                "ed",
+                "ly"
+              ]
+            },
+            "answerText": "un, expect, ed, ly",
+            "explain": "Expect is the root word."
+          },
+          {
+            "band": 3,
+            "prompt": "Cut the word into its parts.",
+            "widget": {
+              "type": "word-cut",
+              "word": "uncomfortable",
+              "by": "parts",
+              "pieces": {
+                "un": "not",
+                "able": "can be"
+              },
+              "start": {
+                "pieces": [
+                  "uncomfortable"
+                ]
+              },
+              "goals": [
+                {
+                  "pieces": [
+                    [
+                      "un",
+                      "comfort",
+                      "able"
+                    ]
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "pieces": [
+                "un",
+                "comfort",
+                "able"
+              ]
+            },
+            "answerText": "un, comfort, able",
+            "explain": "Comfort is the root word."
           }
         ]
       }

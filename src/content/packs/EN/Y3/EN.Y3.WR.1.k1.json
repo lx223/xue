@@ -18,116 +18,162 @@
     "title": "Take a word to pieces",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "[un] + <help> + [ful]"
-          }
-        },
-        "say": "Three parts. A prefix, a root word, and a suffix."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "prefix: at the front / suffix: at the end"
-          }
-        },
-        "say": "Prefix and suffix. The root is what's left."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "closed-book",
-            "alt": "book"
-          }
-        },
-        "say": "I split \"reading\" into \"re\" and \"ading\", because re means again. What went wrong?",
+        "say": "I cut reading into re and ading, because re means again. Mend my cut!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "closed-book",
-              "alt": "book"
+            "type": "word-cut",
+            "word": "reading",
+            "by": "parts",
+            "pieces": {
+              "ading": "huh?",
+              "ing": "happening",
+              "read": "root word"
             },
-            "options": [
+            "start": {
+              "pieces": [
+                "re",
+                "ading"
+              ]
+            },
+            "goals": [
               {
-                "label": "The root is read, and ing was added.",
-                "value": "The root is read, and ing was added."
-              },
-              {
-                "label": "Nothing went wrong.",
-                "value": "Nothing went wrong."
-              },
-              {
-                "label": "The root is adin.",
-                "value": "The root is adin."
+                "pieces": [
+                  [
+                    "read",
+                    "ing"
+                  ]
+                ]
               }
             ]
           },
-          "answer": "The root is read, and ing was added.",
-          "diagnose": [
-            {
-              "response": "Nothing went wrong.",
-              "key": "affix_split_wrong"
-            },
-            {
-              "response": "The root is adin.",
-              "key": "affix_split_wrong"
-            }
-          ],
+          "answer": {
+            "pieces": [
+              "read",
+              "ing"
+            ]
+          },
           "react": {
-            "correct": "Yes! Read, then ing.",
-            "other": "\"Ading\" isn't a word. The root should be a word you know: read.",
-            "affix_split_wrong": "Take off the extra part and a real word should be left: {answer}."
+            "correct": "Read is the root word. It just happens to start with r, e!",
+            "other": "Glue my cut. Then find a word you know inside."
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "What is the root word in \"unkindness\"?",
+        "say": "Unkindness has three parts. Find the word in the middle first!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "word-cut",
+            "word": "unkindness",
+            "by": "parts",
+            "pieces": {
+              "un": "prefix",
+              "kind": "root word",
+              "ness": "suffix"
+            },
+            "start": {
+              "pieces": [
+                "unkindness"
+              ]
+            },
+            "goals": [
               {
-                "label": "kind",
-                "value": "kind"
-              },
-              {
-                "label": "unkind",
-                "value": "unkind"
-              },
-              {
-                "label": "ness",
-                "value": "ness"
+                "pieces": [
+                  [
+                    "un",
+                    "kind",
+                    "ness"
+                  ]
+                ]
               }
             ]
           },
-          "answer": "kind",
-          "diagnose": [
-            {
-              "response": "unkind",
-              "key": "mix_up"
-            },
-            {
-              "response": "ness",
-              "key": "affix_split_wrong"
-            }
-          ],
+          "answer": {
+            "pieces": [
+              "un",
+              "kind",
+              "ness"
+            ]
+          },
           "react": {
-            "correct": "Yes! Un, kind, ness.",
-            "other": "Take off un. Take off ness. Kind is left.",
-            "mix_up": "That's closer. But there's still a part you can take off.",
-            "affix_split_wrong": "Take off the extra part and a real word should be left: {answer}."
+            "correct": "Prefix, root word, suffix. Now you can read any long word!",
+            "other": "Look for kind. Cut on both sides of it."
+          }
+        }
+      },
+      {
+        "say": "Now build your own. Make three words from the parts!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-machine",
+            "columns": [
+              [
+                "",
+                "un",
+                "mis"
+              ],
+              [
+                "read",
+                "kind",
+                "happy"
+              ],
+              [
+                "",
+                "ness"
+              ]
+            ],
+            "words": {
+              "read": {},
+              "kind": {},
+              "kindness": {},
+              "happy": {
+                "pictures": [
+                  "grinning-face"
+                ]
+              },
+              "happyness": {
+                "word": "happiness"
+              },
+              "unread": {},
+              "unkind": {},
+              "unkindness": {},
+              "unhappy": {},
+              "unhappyness": {
+                "word": "unhappiness"
+              },
+              "misread": {}
+            },
+            "start": {
+              "tiles": [
+                "",
+                "read",
+                ""
+              ],
+              "made": []
+            },
+            "goals": [
+              {
+                "made": 3
+              }
+            ]
+          },
+          "answer": {
+            "tiles": [
+              "",
+              "kind",
+              "ness"
+            ],
+            "made": [
+              "happy",
+              "kind",
+              "kindness"
+            ]
+          },
+          "react": {
+            "correct": "One root word can grow at both ends!",
+            "other": "Add a prefix at the front, or a suffix at the end."
           }
         }
       }
@@ -411,6 +457,233 @@
             "bucket": "just part of the word",
             "band": 3,
             "label": "disc"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "word-card",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Cut the word into its parts.",
+            "widget": {
+              "type": "word-cut",
+              "word": "playful",
+              "by": "parts",
+              "pieces": {
+                "ful": "full of"
+              },
+              "start": {
+                "pieces": [
+                  "playful"
+                ]
+              },
+              "goals": [
+                {
+                  "pieces": [
+                    [
+                      "play",
+                      "ful"
+                    ]
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "pieces": [
+                "play",
+                "ful"
+              ]
+            },
+            "answerText": "play, ful",
+            "explain": "Play is the root word."
+          },
+          {
+            "band": 1,
+            "prompt": "Cut the word into its parts.",
+            "widget": {
+              "type": "word-cut",
+              "word": "unlock",
+              "by": "parts",
+              "pieces": {
+                "un": "not"
+              },
+              "start": {
+                "pieces": [
+                  "unlock"
+                ]
+              },
+              "goals": [
+                {
+                  "pieces": [
+                    [
+                      "un",
+                      "lock"
+                    ]
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "pieces": [
+                "un",
+                "lock"
+              ]
+            },
+            "answerText": "un, lock",
+            "explain": "Lock is the root word."
+          },
+          {
+            "band": 2,
+            "prompt": "Cut the word into its parts.",
+            "widget": {
+              "type": "word-cut",
+              "word": "replayed",
+              "by": "parts",
+              "pieces": {
+                "re": "again",
+                "ed": "done"
+              },
+              "start": {
+                "pieces": [
+                  "replayed"
+                ]
+              },
+              "goals": [
+                {
+                  "pieces": [
+                    [
+                      "re",
+                      "play",
+                      "ed"
+                    ]
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "pieces": [
+                "re",
+                "play",
+                "ed"
+              ]
+            },
+            "answerText": "re, play, ed",
+            "explain": "Play is the root word."
+          },
+          {
+            "band": 2,
+            "prompt": "Cut the word into its parts.",
+            "widget": {
+              "type": "word-cut",
+              "word": "misspelling",
+              "by": "parts",
+              "pieces": {
+                "mis": "wrongly",
+                "ing": "happening"
+              },
+              "start": {
+                "pieces": [
+                  "misspelling"
+                ]
+              },
+              "goals": [
+                {
+                  "pieces": [
+                    [
+                      "mis",
+                      "spell",
+                      "ing"
+                    ]
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "pieces": [
+                "mis",
+                "spell",
+                "ing"
+              ]
+            },
+            "answerText": "mis, spell, ing",
+            "explain": "Spell is the root word."
+          },
+          {
+            "band": 3,
+            "prompt": "Cut the word into its parts.",
+            "widget": {
+              "type": "word-cut",
+              "word": "unhelpful",
+              "by": "parts",
+              "pieces": {
+                "un": "not",
+                "ful": "full of"
+              },
+              "start": {
+                "pieces": [
+                  "unhelpful"
+                ]
+              },
+              "goals": [
+                {
+                  "pieces": [
+                    [
+                      "un",
+                      "help",
+                      "ful"
+                    ]
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "pieces": [
+                "un",
+                "help",
+                "ful"
+              ]
+            },
+            "answerText": "un, help, ful",
+            "explain": "Help is the root word."
+          },
+          {
+            "band": 3,
+            "prompt": "Careful! Cut the word into its parts.",
+            "widget": {
+              "type": "word-cut",
+              "word": "resting",
+              "by": "parts",
+              "pieces": {
+                "ing": "happening"
+              },
+              "start": {
+                "pieces": [
+                  "resting"
+                ]
+              },
+              "goals": [
+                {
+                  "pieces": [
+                    [
+                      "rest",
+                      "ing"
+                    ]
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "pieces": [
+                "rest",
+                "ing"
+              ]
+            },
+            "answerText": "rest, ing",
+            "explain": "Rest is the root word. It's not re!"
           }
         ]
       }
