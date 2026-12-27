@@ -138,7 +138,7 @@ export function GridSVG({
         <g>
           <line x1={X(x0)} x2={X(x1) + 14} y1={Y(ay)} y2={Y(ay)} stroke={C.ink} strokeWidth={3} />
           <line x1={X(ax)} x2={X(ax)} y1={Y(y0)} y2={Y(y1) - 14} stroke={C.ink} strokeWidth={3} />
-          <text x={X(x1) + 20} y={Y(ay) + 6} fontSize={18} fontWeight={800} fontStyle="italic" fill={C.ink}>
+          <text {...(g.fit && g.xLabel ? { x: X(x1) + 14, y: Y(ay) + 42, textAnchor: "end" } : { x: X(x1) + 20, y: Y(ay) + 6 })} fontSize={18} fontWeight={800} fontStyle="italic" fill={C.ink}>
             {g.xLabel ?? "x"}
           </text>
           <text x={X(ax) + 8} y={Y(y1) - 18} fontSize={18} fontWeight={800} fontStyle="italic" fill={C.ink}>

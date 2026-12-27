@@ -9,7 +9,7 @@ import { defineWidget } from "../types";
 
 export const widget = defineWidget("graph-draw", ({ spec, onAnswer }) => {
   const mode = spec.mode ?? "line";
-  const [pts, setPts] = useState<Pt[]>([]);
+  const [pts, setPts] = useState<Pt[]>(spec.start ?? []);
   const need = mode === "points" ? (spec.count ?? 2) : 2;
   return (
     <div className="widget-choice">

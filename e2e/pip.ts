@@ -377,6 +377,7 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
       return check.click();
     case "shape-draw":
     case "plot-point":
+    case "graph-draw":
       await placePoints(page, widget, (Array.isArray(answer) ? answer : [answer]) as Pt[]);
       return check.click();
     case "typing":
@@ -1168,7 +1169,7 @@ const MOVE_NAMES: Record<Move, RegExp> = {
 };
 
 /** Put points on a grid with the arrow keys and Enter. */
-async function placePoints(page: Page, widget: Extract<WidgetSpec, { type: "shape-draw" | "plot-point" }>, points: Pt[]): Promise<void> {
+async function placePoints(page: Page, widget: Extract<WidgetSpec, { type: "shape-draw" | "plot-point" | "graph-draw" }>, points: Pt[]): Promise<void> {
   const { grid, snap = 1 } = widget;
   const near0 = ([lo, hi]: [number, number]) => Math.min(Math.max(0, lo), hi);
   const at = { x: near0(grid.x), y: near0(grid.y) };

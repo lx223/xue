@@ -24,6 +24,12 @@ describe("read-and-answer widgets (number-line-read, chart-read, graph-read, mea
     ok({ type: "audio-choice", say: "forty-two" }, 42);
     bad({ type: "audio-choice", say: "" }, 42, /must not be empty/);
   });
+  it("number-entry: the pad must have the keys for the answer", () => {
+    bad({ type: "number-entry" }, 0.2, /allowDecimal/);
+    bad({ type: "number-entry" }, -3, /allowNegative/);
+    ok({ type: "number-entry", allowDecimal: true, allowNegative: true }, -0.2);
+    ok({ type: "number-entry" }, 12);
+  });
   it("default check follows the response mode", () => {
     expect(defaultCheck({ type: "chart-read", chart: { kind: "none" } } as never)).toEqual({ kind: "number" });
     expect(defaultCheck({ type: "chart-read", chart: { kind: "none" }, input: "text" } as never)).toEqual({ kind: "text" });
