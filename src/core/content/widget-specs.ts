@@ -825,6 +825,7 @@ export const MORE_WIDGET_SPECS: Record<T, SpecDef> = {
   "word-machine": maker("word-machine"),
   "word-cut": maker("word-cut"),
   "word-squash": maker("word-squash"),
+  "clue-hunt": maker("clue-hunt"),
   "pretend-screen": maker("pretend-screen"),
   "network-build": maker("network-build"),
   "search-engine": maker("search-engine"),

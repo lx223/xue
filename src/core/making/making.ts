@@ -1,4 +1,4 @@
-// The tools children make things with: a keyboard, a camera, a film, a recording, a drawing, a website, a piece of writing, a pegboard, a lucky dip, a shape to move, a balance scale, a sentence train, a pretend screen, a network, a search engine, a video, a photo that tricks people, a lab bench for materials, a bench for testing forces and sounds, games for sorting things out, food chains and food webs, and a machine, scissors and a squasher for words. Each has its own small engine beside this
+// The tools children make things with: a keyboard, a camera, a film, a recording, a drawing, a website, a piece of writing, a pegboard, a lucky dip, a shape to move, a balance scale, a sentence train, a pretend screen, a network, a search engine, a video, a photo that tricks people, a lab bench for materials, a bench for testing forces and sounds, games for sorting things out, food chains and food webs, a machine, scissors and a squasher for words, and pens for hunting clues in a text. Each has its own small engine beside this
 // file. All of them are marked the same way: by the first goal that the finished work doesn't meet.
 import { check, s, type Schema } from "../schema";
 import { BALANCE_GOAL, BALANCE_PROPS, BALANCE_WORK, type BalanceGoal, balanceIs, balanceProblems, type BalanceProps, type BalanceWork } from "./balance";
@@ -8,6 +8,7 @@ import { TEST_GOAL, TEST_PROPS, TEST_WORK, type TestGoal, testIs, testProblems, 
 import { LIVE_GOAL, LIVE_PROPS, LIVE_WORK, type LiveGoal, liveIs, liveProblems, type LiveProps, type LiveWork } from "./evolving";
 import { FEED_GOAL, FEED_PROPS, FEED_WORK, type FeedGoal, feedIs, feedProblems, type FeedProps, type FeedWork } from "./feeding";
 import { FILM_GOAL, FILM_WORK, type FilmGoal, filmIs, type FilmWork } from "./film";
+import { HUNT_GOAL, HUNT_PROPS, HUNT_WORK, type HuntGoal, huntIs, huntProblems, type HuntProps, type HuntWork } from "./hunting";
 import { LAB_GOAL, LAB_PROPS, LAB_WORK, type LabGoal, labIs, labProblems, type LabProps, type LabWork } from "./materials";
 import { STEP_GOAL, STEP_PROPS, STEP_WORK, type SceneProps, type StepGoal, stepProblems, stepsAre, type StepWork } from "./living";
 import { MOVE_GOAL, MOVE_PROPS, MOVE_WORK, type MoveGoal, moveIs, moveProblems, type MoveProps, type MoveWork } from "./moving";
@@ -61,6 +62,8 @@ export type MakerSpec =
   | ({ type: "word-cut"; start: CutWork; goals: CutGoal[] } & CutProps)
   /** Pop letters out of two words, so that an apostrophe takes their place, or put them back. */
   | ({ type: "word-squash"; start: SquashWork; goals: SquashGoal[] } & SquashProps)
+  /** Mark the clues in a passage, see what each one tells, and choose the idea that fits them. */
+  | ({ type: "clue-hunt"; start: HuntWork; goals: HuntGoal[] } & HuntProps)
   /** Try out what to do in a chat, a game or on a web page, and see what happens. Nothing on it is real. */
   | ({ type: "pretend-screen"; start: PretendWork; goals: PretendGoal[] } & PretendProps)
   /** Join devices with cables, then send something and see which way it goes. */
@@ -93,7 +96,7 @@ export type MakerSpec =
   | ({ type: "balance-scale"; start: BalanceWork; goals: BalanceGoal[] } & BalanceProps)
   /** Visit a website, and add links (their words come from `words`) and pictures. */
   | { type: "website"; start: SiteWork; goals: SiteGoal[]; address: string; words?: string[]; pictures?: WebPicture[] };
-export type Made = TypeWork | PhotoWork | FilmWork | SoundWork | DrawWork | SiteWork | SentenceWork | SwapWork | PegWork | ChanceWork | MoveWork | BalanceWork | TrainWork | PretendWork | NetWork | FindWork | VideoWork | TrickWork | LabWork | TestWork | SortWork | FeedWork | LiveWork | StepWork | MachineWork | CutWork | SquashWork;
+export type Made = TypeWork | PhotoWork | FilmWork | SoundWork | DrawWork | SiteWork | SentenceWork | SwapWork | PegWork | ChanceWork | MoveWork | BalanceWork | TrainWork | PretendWork | NetWork | FindWork | VideoWork | TrickWork | LabWork | TestWork | SortWork | FeedWork | LiveWork | StepWork | MachineWork | CutWork | SquashWork | HuntWork;
 export type MakerType = MakerSpec["type"];
 
 interface Maker {
@@ -115,6 +118,7 @@ export const MAKERS: Record<MakerType, Maker> = {
   "word-machine": { work: MACHINE_WORK, goal: MACHINE_GOAL, props: MACHINE_PROPS, meets: machineIs },
   "word-cut": { work: CUT_WORK, goal: CUT_GOAL, props: CUT_PROPS, meets: cutIs },
   "word-squash": { work: SQUASH_WORK, goal: SQUASH_GOAL, props: SQUASH_PROPS, meets: squashIs },
+  "clue-hunt": { work: HUNT_WORK, goal: HUNT_GOAL, props: HUNT_PROPS, meets: huntIs },
   "pretend-screen": { work: PRETEND_WORK, goal: PRETEND_GOAL, props: PRETEND_PROPS, meets: pretendIs },
   "network-build": { work: NET_WORK, goal: NET_GOAL, props: NET_PROPS, meets: netIs },
   "search-engine": { work: FIND_WORK, goal: FIND_GOAL, props: FIND_PROPS, meets: findIs },
@@ -163,6 +167,7 @@ export function madeProblems(spec: MakerSpec, answer: unknown): string[] {
   if (spec.type === "word-machine") out.push(...machineProblems(spec, answer as MachineWork));
   if (spec.type === "word-cut") out.push(...cutProblems(spec, answer as CutWork));
   if (spec.type === "word-squash") out.push(...squashProblems(spec, answer as SquashWork));
+  if (spec.type === "clue-hunt") out.push(...huntProblems(spec, answer as HuntWork));
   if (spec.type === "pretend-screen") out.push(...pretendProblems(spec, answer as PretendWork));
   if (spec.type === "network-build") out.push(...netProblems(spec, answer as NetWork));
   if (spec.type === "search-engine") out.push(...findProblems(spec, answer as FindWork));

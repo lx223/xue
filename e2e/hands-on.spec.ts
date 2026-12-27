@@ -1085,3 +1085,37 @@ test("letters pop out, and an apostrophe brings them back", async ({ page }) => 
   await expect(words).toHaveText("I’m");
   await expect(bubble(page)).toContainText("It sits where the a was.");
 });
+
+test("clues in a story get stickers, and rule out what Pip thought", async ({ page }) => {
+  await openChosenLesson(page, "Y4", "A longer real-life story", /^Stories and reading/);
+  const story = page.getByRole("group", { name: "Table Nine" });
+  const clue = (words: string) => story.getByRole("checkbox", { name: words });
+  const idea = (words: string) => page.getByRole("group", { name: "ideas" }).getByRole("button", { name: words });
+  await expect(idea("He can't choose his lunch.")).toBeDisabled();
+  await clue("Every seat").click();
+  await expect(page.locator(".hu-note")).toContainText("I don't think that helps us.");
+  await clue("His ears burned.").click();
+  await clue("His ears burned.").press("ArrowRight");
+  await page.keyboard.press("Enter");
+  await expect(story.locator(".hu-sticker")).toHaveCount(2);
+  await idea("He can't choose his lunch.").click();
+  await expect(page.locator(".hu-note")).toContainText("He's already got it!");
+  await expectFits(page, "the reading detective");
+  await idea("He's hiding how awkward he feels.").click();
+  await expect(bubble(page)).toContainText("He's hiding it!");
+  await button(page, "Next ▶").click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});
+
+test("two pens mark two sorts of thing in a text", async ({ page }) => {
+  await openChosenLesson(page, "Y3", "Because of this, that", /^Stories and reading/);
+  const rain = page.getByRole("checkbox", { name: "It rained all night long." });
+  await button(page, "effect").click();
+  await rain.click();
+  await expect(page.locator(".hu-note")).toContainText("a job for another pen");
+  await button(page, "cause").click();
+  await rain.click();
+  await button(page, "effect").click();
+  await page.getByRole("checkbox", { name: /huge puddle/ }).click();
+  await expect(bubble(page)).toContainText("Rain, then puddle.");
+});
