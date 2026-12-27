@@ -18,201 +18,204 @@
   "title": "Ask a science question",
   "beats": [
    {
-    "scene": "Show",
-    "props": {
-     "visual": {
-      "kind": "row",
-      "items": [
-       {
-        "kind": "icon",
-        "icon": "snail"
-       },
-       {
-        "kind": "icon",
-        "icon": "rock"
-       },
-       {
-        "kind": "icon",
-        "icon": "leafy-green"
-       }
-      ]
-     }
-    },
-    "seconds": 4,
-    "say": "Scientists wonder. I wonder what snails like to eat."
-   },
-   {
-    "scene": "Show",
-    "props": {
-     "visual": {
-      "kind": "row",
-      "items": [
-       {
-        "kind": "icon",
-        "icon": "red-question-mark"
-       },
-       {
-        "kind": "icon",
-        "icon": "speech-balloon"
-       }
-      ]
-     }
-    },
-    "seconds": 6,
-    "say": "A question asks something. It can start with what, where, how or why."
-   },
-   {
-    "scene": "Show",
-    "props": {
-     "visual": {
-      "kind": "row",
-      "items": [
-       {
-        "kind": "icon",
-        "icon": "eye"
-       },
-       {
-        "kind": "icon",
-        "icon": "magnifying-glass-tilted-left"
-       },
-       {
-        "kind": "icon",
-        "icon": "books"
-       }
-      ]
-     }
-    },
-    "seconds": 6,
-    "say": "Then we find out! We can look, test, or use a book."
-   },
-   {
-    "scene": "Show",
-    "props": {
-     "visual": {
-      "kind": "row",
-      "items": [
-       {
-        "kind": "icon",
-        "icon": "snail"
-       },
-       {
-        "kind": "icon",
-        "icon": "leafy-green"
-       },
-       {
-        "kind": "icon",
-        "icon": "carrot"
-       }
-      ]
-     }
-    },
-    "seconds": 8,
-    "say": "Do snails like carrot or lettuce? I'll just guess and stop there! What should I do next?",
+    "say": "I say, \"Snails are nice!\" Is that a question? Sort these.",
     "yourTurn": {
+     "together": true,
      "widget": {
-      "type": "single-choice",
-      "options": [
+      "type": "word-homes",
+      "look": "boxes",
+      "homes": [
        {
-        "label": "go to sleep",
-        "value": "go to sleep"
+        "name": "a question"
        },
        {
-        "label": "watch some snails eat",
-        "value": "watch some snails eat"
-       },
-       {
-        "label": "guess again",
-        "value": "guess again"
+        "name": "not a question"
        }
       ],
-      "show": {
-       "kind": "row",
-       "items": [
-        {
-         "kind": "icon",
-         "icon": "snail"
-        },
-        {
-         "kind": "icon",
-         "icon": "leafy-green"
-        },
-        {
-         "kind": "icon",
-         "icon": "carrot"
-        }
+      "words": [
+       {
+        "text": "Snails are nice.",
+        "picture": "snail",
+        "at": [
+         1
+        ],
+        "says": "That tells us something.",
+        "no": "It doesn't ask anything."
+       },
+       {
+        "text": "I saw a snail.",
+        "picture": "eyes",
+        "at": [
+         1
+        ],
+        "says": "That tells us something.",
+        "no": "It doesn't ask anything."
+       },
+       {
+        "text": "What do snails eat?",
+        "picture": "leafy-green",
+        "at": [
+         0
+        ],
+        "says": "Ooh! Let's find out.",
+        "no": "It asks something!"
+       },
+       {
+        "text": "Where do snails sleep?",
+        "picture": "zzz",
+        "at": [
+         0
+        ],
+        "says": "Good one!",
+        "no": "It asks something!"
+       }
+      ],
+      "start": {
+       "in": [
+        -1,
+        -1,
+        -1,
+        -1
        ]
       },
-      "readOptions": true
+      "goals": [
+       {}
+      ]
      },
-     "answer": "watch some snails eat",
-     "diagnose": [
-      {
-       "response": "guess again",
-       "key": "guess_not_look"
-      }
-     ],
+     "answer": {
+      "in": [
+       1,
+       1,
+       0,
+       0
+      ]
+     },
      "react": {
-      "correct": "Yes! Watching gives us a real answer.",
-      "other": "A guess is only a start. Watch the snails to find out.",
-      "guess_not_look": "That's what I said! But we need to look to find out."
+      "correct": "A question asks something. Then we can find out!",
+      "other": "Does it ask, or does it tell?"
      }
     }
    },
    {
-    "scene": "Show",
-    "props": {
-     "visual": {
-      "kind": "row",
-      "items": [
-       {
-        "kind": "icon",
-        "icon": "ice"
+    "say": "Where do snails like to hide? I'll just guess and stop there! No? Then look in both places.",
+    "yourTurn": {
+     "together": true,
+     "widget": {
+      "type": "test-bench",
+      "rig": "log",
+      "stuck": [
+       "who"
+      ],
+      "start": {
+       "set": {
+        "who": "snail",
+        "place": "stone"
        },
+       "tests": []
+      },
+      "goals": [
        {
-        "kind": "icon",
-        "icon": "sun"
+        "tested": [
+         {
+          "place": "stone"
+         },
+         {
+          "place": "log"
+         }
+        ]
        }
       ]
+     },
+     "answer": {
+      "set": {
+       "who": "snail",
+       "place": "log"
+      },
+      "tests": [
+       {
+        "who": "snail",
+        "place": "stone"
+       },
+       {
+        "who": "snail",
+        "place": "log"
+       }
+      ]
+     },
+     "react": {
+      "correct": "Under the log, in the dark and damp! You looked, so now you know.",
+      "other": "Look in the other place, too."
      }
-    },
-    "seconds": 4,
-    "say": "Your turn. Which one is a question?",
+    }
+   },
+   {
+    "say": "Now you be the scientist. What do we do, and in what order?",
     "yourTurn": {
+     "together": true,
      "widget": {
-      "type": "single-choice",
-      "options": [
+      "type": "cut-stick",
+      "look": "page",
+      "title": "How to find out",
+      "strips": [
        {
-        "label": "Why does ice melt?",
-        "value": "Why does ice melt?"
+        "text": "I ask a question.",
+        "pictures": [
+         "red-question-mark"
+        ],
+        "after": [
+         2
+        ],
+        "why": "What did you wonder?"
        },
        {
-        "label": "Ice is cold.",
-        "value": "Ice is cold."
+        "text": "I look and test.",
+        "pictures": [
+         "magnifying-glass-tilted-left"
+        ],
+        "after": [
+         0
+        ],
+        "why": "What are you trying to find out?"
        },
        {
-        "label": "Look at the ice.",
-        "value": "Look at the ice."
+        "text": "I wonder about snails.",
+        "pictures": [
+         "thought-balloon"
+        ]
+       },
+       {
+        "text": "I know the answer!",
+        "pictures": [
+         "light-bulb"
+        ],
+        "after": [
+         1
+        ],
+        "why": "How do you know?"
        }
       ],
-      "show": {
-       "kind": "row",
-       "items": [
-        {
-         "kind": "icon",
-         "icon": "ice"
-        },
-        {
-         "kind": "icon",
-         "icon": "sun"
-        }
+      "start": {
+       "on": [
+        []
        ]
       },
-      "readOptions": true
+      "goals": [
+       {}
+      ]
      },
-     "answer": "Why does ice melt?",
+     "answer": {
+      "on": [
+       [
+        2,
+        0,
+        1,
+        3
+       ]
+      ]
+     },
      "react": {
-      "correct": "Yes! It asks something.",
-      "other": "A question asks something. Why does ice melt?"
+      "correct": "Wonder, ask, look, know! That's what scientists do.",
+      "other": "Which comes first, asking or knowing?"
      }
     }
    }
@@ -496,6 +499,300 @@
       "answer": true,
       "answerText": "that's true",
       "explain": "We can look, test, ask or read."
+     }
+    ]
+   }
+  },
+  {
+   "generator": "question-bank",
+   "params": {
+    "rep": "picture",
+    "questions": [
+     {
+      "band": 1,
+      "prompt": "Ask or tell?",
+      "widget": {
+       "type": "word-homes",
+       "look": "boxes",
+       "homes": [
+        {
+         "name": "asks"
+        },
+        {
+         "name": "tells"
+        }
+       ],
+       "words": [
+        {
+         "text": "Why is grass green?",
+         "at": [
+          0
+         ]
+        },
+        {
+         "text": "Grass is green.",
+         "at": [
+          1
+         ]
+        }
+       ],
+       "start": {
+        "in": [
+         -1,
+         -1
+        ]
+       },
+       "goals": [
+        {}
+       ],
+       "quiet": true
+      },
+      "answer": {
+       "in": [
+        0,
+        1
+       ]
+      },
+      "answerText": "asks: Why is grass green?; tells: Grass is green.",
+      "explain": "The first one ends with a question mark."
+     },
+     {
+      "band": 1,
+      "prompt": "Finish it.",
+      "widget": {
+       "type": "word-swap",
+       "parts": [
+        [
+         "This",
+         "What"
+        ],
+        " do birds eat?"
+       ],
+       "start": {
+        "picked": [
+         "This"
+        ]
+       },
+       "goals": [
+        {
+         "are": [
+          {
+           "place": 0,
+           "words": [
+            "What"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "answer": {
+       "picked": [
+        "What"
+       ]
+      },
+      "answerText": "What do birds eat?",
+      "explain": "What starts a question."
+     },
+     {
+      "band": 2,
+      "prompt": "How could we find out?",
+      "widget": {
+       "type": "word-homes",
+       "look": "links",
+       "homes": [
+        {
+         "name": "Do snails like lettuce or carrot?"
+        },
+        {
+         "name": "How many legs has an ant?"
+        },
+        {
+         "name": "What did dinosaurs look like?"
+        }
+       ],
+       "tie": "Best way:",
+       "words": [
+        {
+         "text": "give them both and watch",
+         "at": [
+          0
+         ]
+        },
+        {
+         "text": "read a book",
+         "at": [
+          2
+         ]
+        },
+        {
+         "text": "look very closely",
+         "at": [
+          1
+         ]
+        }
+       ],
+       "start": {
+        "in": [
+         -1,
+         -1,
+         -1
+        ]
+       },
+       "goals": [
+        {}
+       ],
+       "quiet": true
+      },
+      "answer": {
+       "in": [
+        0,
+        2,
+        1
+       ]
+      },
+      "answerText": "Do snails like lettuce or carrot?, give them both and watch; How many legs has an ant?, look very closely; What did dinosaurs look like?, read a book",
+      "explain": "We can test, look or read."
+     },
+     {
+      "band": 2,
+      "prompt": "Put it in order.",
+      "widget": {
+       "type": "cut-stick",
+       "look": "page",
+       "strips": [
+        {
+         "text": "ask a question"
+        },
+        {
+         "text": "find the answer",
+         "after": [
+          2
+         ]
+        },
+        {
+         "text": "test it",
+         "after": [
+          0
+         ]
+        }
+       ],
+       "start": {
+        "on": [
+         []
+        ]
+       },
+       "goals": [
+        {}
+       ],
+       "quiet": true
+      },
+      "answer": {
+       "on": [
+        [
+         0,
+         2,
+         1
+        ]
+       ]
+      },
+      "answerText": "ask a question test it find the answer",
+      "explain": "First we ask. Then we test."
+     },
+     {
+      "band": 3,
+      "prompt": "Can we find out by testing?",
+      "widget": {
+       "type": "word-homes",
+       "look": "boxes",
+       "homes": [
+        {
+         "name": "we can test it"
+        },
+        {
+         "name": "we can't test it"
+        }
+       ],
+       "words": [
+        {
+         "text": "Which ball bounces higher?",
+         "at": [
+          0
+         ]
+        },
+        {
+         "text": "Is blue the best colour?",
+         "at": [
+          1
+         ]
+        },
+        {
+         "text": "Which paper soaks up more?",
+         "at": [
+          0
+         ]
+        }
+       ],
+       "start": {
+        "in": [
+         -1,
+         -1,
+         -1
+        ]
+       },
+       "goals": [
+        {}
+       ],
+       "quiet": true
+      },
+      "answer": {
+       "in": [
+        0,
+        1,
+        0
+       ]
+      },
+      "answerText": "we can test it: Which paper soaks up more?, Which ball bounces higher?; we can't test it: Is blue the best colour?",
+      "explain": "People like different colours, so no test can tell us."
+     },
+     {
+      "band": 3,
+      "prompt": "Finish it.",
+      "widget": {
+       "type": "word-swap",
+       "parts": [
+        "I don't know the answer. I should ",
+        [
+         "guess and stop",
+         "look and test"
+        ],
+        "."
+       ],
+       "start": {
+        "picked": [
+         "guess and stop"
+        ]
+       },
+       "goals": [
+        {
+         "are": [
+          {
+           "place": 0,
+           "words": [
+            "look and test"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "answer": {
+       "picked": [
+        "look and test"
+       ]
+      },
+      "answerText": "I don't know the answer. I should look and test.",
+      "explain": "Scientists check."
      }
     ]
    }
