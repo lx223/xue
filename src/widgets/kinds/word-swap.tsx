@@ -55,9 +55,10 @@ export const widget = defineWidget("word-swap", ({ spec, onAnswer, onWork }) => 
                 <button type="button" aria-pressed={open === n} aria-label={word.trim() || "put words back here"} data-out={word ? undefined : true} onClick={() => setOpen(open === n ? undefined : n)}>
                   {word.trim() || "✂"}
                 </button>
-                {word.endsWith(" ") && " "}
-                {marksOf(spec.parts[i + 1])}
+                {!word.endsWith(" ") && marksOf(spec.parts[i + 1])}
               </span>
+              <wbr />
+              {word.endsWith(" ") && ` ${marksOf(spec.parts[i + 1])}`}
             </Fragment>
           );
         })}
