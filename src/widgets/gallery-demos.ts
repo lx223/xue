@@ -1006,6 +1006,28 @@ export const GALLERY: GalleryDemo[] = [
     },
   },
   {
+    type: "sorting-game",
+    title: "Which group is it in?",
+    unit: "SC.Y4.LIV.1.k2",
+    params: {
+      vars: { i: { int: [0, 1] } },
+      rep: "picture",
+      prompt: "Look for clues about the {at(['bat', 'whale'], i)}. Then sort all three.",
+      widget: {
+        type: "sorting-game",
+        game: "boxes",
+        things: ["{at(['bat', 'whale'], i)}", "owl", "trout"],
+        asks: ["mammal", "bird", "fish"],
+        looks: ["skin", "breathes", "young"],
+        start: { did: [] },
+        goals: [{ placed: true }],
+      },
+      answer: "{did: [at(['bat', 'whale'], i) + '>mammal', 'owl>bird', 'trout>fish']}",
+      answerText: "The {at(['bat', 'whale'], i)} is a mammal, the owl is a bird and the trout is a fish.",
+      explain: "Mammals have hair, and feed their babies milk.",
+    },
+  },
+  {
     type: "word-swap",
     title: "Be the editor",
     unit: "EN.Y3.CMP.3.k1",

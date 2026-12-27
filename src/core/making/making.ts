@@ -1,4 +1,4 @@
-// The tools children make things with: a keyboard, a camera, a film, a recording, a drawing, a website, a piece of writing, a pegboard, a lucky dip, a shape to move, a balance scale, a sentence train, a pretend screen, a network, a search engine, a video, a photo that tricks people, a lab bench for materials, a bench for testing forces and sounds. Each has its own small engine beside this
+// The tools children make things with: a keyboard, a camera, a film, a recording, a drawing, a website, a piece of writing, a pegboard, a lucky dip, a shape to move, a balance scale, a sentence train, a pretend screen, a network, a search engine, a video, a photo that tricks people, a lab bench for materials, a bench for testing forces and sounds, games for sorting things out. Each has its own small engine beside this
 // file. All of them are marked the same way: by the first goal that the finished work doesn't meet.
 import { check, s, type Schema } from "../schema";
 import { BALANCE_GOAL, BALANCE_PROPS, BALANCE_WORK, type BalanceGoal, balanceIs, balanceProblems, type BalanceProps, type BalanceWork } from "./balance";
@@ -14,6 +14,7 @@ import { PRETEND_GOAL, PRETEND_PROPS, PRETEND_WORK, type PretendGoal, pretendIs,
 import { NET_GOAL, NET_PROPS, NET_WORK, type NetGoal, netIs, netProblems, type NetProps, type NetWork } from "./network";
 import { FIND_GOAL, FIND_PROPS, FIND_WORK, type FindGoal, findIs, findProblems, type FindProps, type FindWork } from "./searching";
 import { lettersOf, PEN, type Pen, SENTENCE_GOAL, SENTENCE_WORK, type SentenceGoal, sentenceIs, type SentenceWork, wordsOf } from "./punctuation";
+import { SORT_GOAL, SORT_PROPS, SORT_WORK, type SortGoal, sortIs, sortProblems, type SortProps, type SortWork } from "./sorting";
 import { SOUND_GOAL, SOUND_WORK, type SoundGoal, soundIs, type SoundWork } from "./sound";
 import { SWAP_GOAL, SWAP_PROPS, SWAP_WORK, type SwapGoal, swapIs, swapProblems, type SwapProps, type SwapWork } from "./swapping";
 import { TRAIN_GOAL, TRAIN_PROPS, TRAIN_WORK, type TrainGoal, trainIs, trainProblems, type TrainProps, type TrainWork } from "./train";
@@ -60,6 +61,8 @@ export type MakerSpec =
   | ({ type: "material-lab"; start: LabWork; goals: LabGoal[] } & LabProps)
   /** Set up a test, press Go, and compare the results. */
   | ({ type: "test-bench"; start: TestWork; goals: TestGoal[] } & TestProps)
+  /** Look closely at things and sort them: into boxes or hoops, with yes or no questions, or by finding out a secret rule. */
+  | ({ type: "sorting-game"; start: SortWork; goals: SortGoal[] } & SortProps)
   /** Pull the corners of a shape, an angle or two lines from peg to peg. `says`: what the board says about it as it changes. */
   | ({ type: "pegboard"; start: PegWork; goals: PegGoal[] } & PegProps)
   /** Fill a bag with coloured balls, or paint a spinner, and try it out. What comes up is left to chance. */
@@ -70,7 +73,7 @@ export type MakerSpec =
   | ({ type: "balance-scale"; start: BalanceWork; goals: BalanceGoal[] } & BalanceProps)
   /** Visit a website, and add links (their words come from `words`) and pictures. */
   | { type: "website"; start: SiteWork; goals: SiteGoal[]; address: string; words?: string[]; pictures?: WebPicture[] };
-export type Made = TypeWork | PhotoWork | FilmWork | SoundWork | DrawWork | SiteWork | SentenceWork | SwapWork | PegWork | ChanceWork | MoveWork | BalanceWork | TrainWork | PretendWork | NetWork | FindWork | VideoWork | TrickWork | LabWork | TestWork;
+export type Made = TypeWork | PhotoWork | FilmWork | SoundWork | DrawWork | SiteWork | SentenceWork | SwapWork | PegWork | ChanceWork | MoveWork | BalanceWork | TrainWork | PretendWork | NetWork | FindWork | VideoWork | TrickWork | LabWork | TestWork | SortWork;
 export type MakerType = MakerSpec["type"];
 
 interface Maker {
@@ -96,6 +99,7 @@ export const MAKERS: Record<MakerType, Maker> = {
   "photo-tricks": { work: TRICK_WORK, goal: TRICK_GOAL, props: TRICK_PROPS, meets: trickIs },
   "material-lab": { work: LAB_WORK, goal: LAB_GOAL, props: LAB_PROPS, meets: labIs },
   "test-bench": { work: TEST_WORK, goal: TEST_GOAL, props: TEST_PROPS, meets: testIs },
+  "sorting-game": { work: SORT_WORK, goal: SORT_GOAL, props: SORT_PROPS, meets: sortIs },
   pegboard: { work: PEG_WORK, goal: PEG_GOAL, props: PEG_PROPS, meets: pegIs },
   "lucky-dip": { work: CHANCE_WORK, goal: CHANCE_GOAL, props: CHANCE_PROPS, meets: chanceIs },
   "shape-moves": { work: MOVE_WORK, goal: MOVE_GOAL, props: MOVE_PROPS, meets: moveIs },
@@ -137,6 +141,7 @@ export function madeProblems(spec: MakerSpec, answer: unknown): string[] {
   if (spec.type === "photo-tricks") out.push(...trickProblems(spec, answer as TrickWork));
   if (spec.type === "material-lab") out.push(...labProblems(spec, answer as LabWork));
   if (spec.type === "test-bench") out.push(...testProblems(spec, answer as TestWork));
+  if (spec.type === "sorting-game") out.push(...sortProblems(spec, answer as SortWork));
   if (spec.type === "word-swap") out.push(...swapProblems(spec, answer as SwapWork));
   if (spec.type === "punctuate") {
     const [from, to] = [spec.start.text, (answer as SentenceWork).text];

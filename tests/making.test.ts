@@ -12,6 +12,8 @@ import { act, balanceIs, balanceProblems, type BalanceProps, putOn, SIDES, sideS
 import { type NetProps, netIs, netProblems, packetsOf, toggleLink, wayFrom } from "../src/core/making/network";
 import { canCrawl, type FindProps, findIs, findProblems, indexOf, results } from "../src/core/making/searching";
 import { dishNow, labIs, type LabProps, labProblems } from "../src/core/making/materials";
+import { belongs, canSort, hoopOf, sortIs, sortNow, sortProblems, type SortProps } from "../src/core/making/sorting";
+import { answers, ASKS, finds, LOOKS, THINGS } from "../src/core/making/things";
 import { cutStrip, paintOut, pasteIn, relight, thinksNow, trickIs, trickProblems, type TrickProps } from "../src/core/making/tricks";
 import { addClip, dropClip, lengthOf, moveClip, secondsOf, trimClip, videoIs, videoProblems, type VideoProps } from "../src/core/making/video";
 import { actsNow, doAct, goBack, markRow, pretendIs, pretendProblems, type PretendProps, rowsNow } from "../src/core/making/pretend";
@@ -657,6 +659,77 @@ describe("a test bench", () => {
     expect(testProblems(lesson, roll({ surface: "ice" }))).toEqual([]);
     expect(testProblems({ ...lesson, goals: [{ last: { surface: "sand" } }, { fair: { dial: "colour", tests: 2 } }] }, roll({}))).toHaveLength(2);
     expect(testProblems(lesson, roll({ push: "big" })).length).toBeGreaterThan(0);
+  });
+});
+
+describe("sorting games", () => {
+  it("has words for everything that can be found out", () => {
+    for (const [id, { facts }] of Object.entries(THINGS)) for (const look of Object.keys(LOOKS)) if (facts[look]) expect(finds(id, look), `${id} ${look}`).toBeTruthy();
+    for (const [q, { of, is }] of Object.entries(ASKS)) if (q !== "like") expect(Object.values(THINGS).some(({ facts }) => is.includes(facts[of])), q).toBe(true);
+  });
+  it("knows its animals", () => {
+    expect(["whale", "bat", "hedgehog", "file-2"].every((t) => answers(t, "mammal") && answers(t, "milk"))).toBe(true);
+    expect(["snake", "tortoise", "trout", "frog", "penguin"].every((t) => answers(t, "backbone"))).toBe(true);
+    expect(["snail", "crab", "octopus", "spider", "worm"].some((t) => answers(t, "backbone"))).toBe(false);
+    expect(answers("robin", "like")).toBeUndefined();
+  });
+
+  const boxes: SortProps = { game: "boxes", things: ["bat", "owl"], asks: ["mammal", "bird"], looks: ["skin"] };
+  it("puts things in boxes, and takes the last place that was picked", () => {
+    const did = ["bat>bird", "owl>bird"];
+    expect(sortIs({ did }, { placed: true }, boxes)).toBe(false);
+    expect(sortIs({ did: [...did, "bat>mammal"] }, { placed: true }, boxes)).toBe(true);
+    expect(sortNow(boxes, { did: ["bat?skin"] }).note).toBe("It has fur or hair.");
+    expect(sortIs({ did: ["bat?skin"] }, { looked: ["bat"] }, boxes)).toBe(true);
+    expect(sortIs({ did: ["bat?skin"] }, { looked: ["owl?skin"] }, boxes)).toBe(false);
+  });
+  it("puts what fits both rules in the middle of the hoops", () => {
+    expect(["duck", "eagle", "dolphin", "horse"].map((t) => hoopOf(t, ["flies", "water"]))).toEqual(["ab", "a", "b", "out"]);
+  });
+
+  const tree: SortProps = { game: "tree", things: ["duck", "bee", "frog", "worm"], asks: ["alive", "like", "wings", "feathers", "legs"] };
+  it("splits a group only with a question that some say yes to, and some no", () => {
+    expect(sortNow(tree, { did: [":alive"] })).toMatchObject({ tree: {}, note: "They all say yes! So that doesn't sort them." });
+    expect(sortNow(tree, { did: [":like"] }).tree).toEqual({});
+    expect(sortNow(tree, { did: [":wings"] }).at).toEqual({ duck: "y", bee: "y", frog: "n", worm: "n" });
+    expect(sortIs({ did: [":wings"] }, { even: true }, tree)).toBe(true);
+    expect(sortIs({ did: [":feathers"] }, { even: true }, tree)).toBe(false);
+    expect(sortIs({ did: [":wings", "y:feathers", "n:legs"] }, { alone: true }, tree)).toBe(true);
+    expect(sortNow(tree, { did: [":wings", "y:feathers", ":legs"] }).tree).toEqual({ "": "legs" });
+  });
+  it("lets a thing go the wrong way down a key", () => {
+    const key: SortProps = { game: "key", things: ["ant"], asks: [], key: { "": "backbone", n: "six" }, ends: { y: "a vertebrate", ny: "ant", nn: "snail" } };
+    expect(sortIs({ did: ["ant:n", "ant:y"] }, { placed: true }, key)).toBe(true);
+    expect(sortIs({ did: ["ant:y"] }, { placed: true }, key)).toBe(false);
+    const now = sortNow(key, { did: ["ant:n"] });
+    expect(belongs(key, now, "ant")).toBe(false);
+    expect(canSort(key, now, "ant:y")).toBe(true);
+    expect(canSort(key, sortNow(key, { did: ["ant:y"] }), "ant:y")).toBe(false);
+  });
+
+  const rule: SortProps = { game: "rule", things: ["key", "jar", "coin", "teddy"], asks: ["shiny", "metal"], secret: "metal" };
+  it("answers a wrong guess with something that doesn't fit", () => {
+    const now = sortNow(rule, { did: ["key", "coin", "=shiny"] });
+    expect(now.solved).toBeUndefined();
+    expect(now.at.jar).toBe("out");
+    expect(now.note).toBe("It could have been! But look: the jar stayed out.");
+    expect(sortNow(rule, { did: ["jar", "=shiny"] }).note).toContain("It can't be that.");
+    expect(sortIs({ did: ["key", "jar", "=metal"] }, { solved: 1, fed: 2 }, rule)).toBe(true);
+    expect(sortIs({ did: ["=metal"] }, { solved: true, fed: 2 }, rule)).toBe(false);
+  });
+  it("finds who is hiding, and counts the questions", () => {
+    const who: SortProps = { game: "who", things: ["dog", "rose", "snail", "robot"], asks: ["alive", "animal", "legs", "like"], secret: "snail" };
+    expect(sortNow(who, { did: ["=alive"] }).left).toEqual(["dog", "rose", "snail"]);
+    expect(sortNow(who, { did: ["=like"] }).left).toHaveLength(4);
+    expect(sortNow(who, { did: ["=animal", "=legs"] }).solved).toBe("snail");
+    expect(sortIs({ did: ["=alive", "=animal", "=legs"] }, { solved: 2 }, who)).toBe(false);
+  });
+
+  it("says what is wrong with a game", () => {
+    const start = { did: [] };
+    expect(sortProblems({ ...boxes, things: ["bat", "trout"], start, goals: [] }, { did: ["bat>fish"] })).toEqual(['"trout" doesn\'t belong in just one box', '"bat>fish" can\'t be done']);
+    expect(sortProblems({ ...rule, things: ["key", "coin"], start, goals: [] }, start)).toEqual(['"shiny" can\'t be told from the rule']);
+    expect(sortProblems({ ...tree, things: ["duck", "book"], asks: ["feathers"], start, goals: [] }, start)).toEqual(['"book" has no answer to "feathers"']);
   });
 });
 
