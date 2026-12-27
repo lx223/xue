@@ -203,7 +203,24 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
   };
   switch (widget.type) {
     case "number-entry":
+    case "measure-read": // read off an instrument, then typed
       await type(answer as number);
+      return check.click();
+    case "table-fill":
+      for (const [i, v] of (answer as (string | number)[]).entries()) await root.locator(".w-cell-input").nth(i).fill(String(v));
+      return check.click();
+    case "chart-build":
+      for (const [i, v] of (answer as number[]).entries()) {
+        const taps = Math.round((v - (widget.start?.[i] ?? 0)) / (widget.step ?? 1));
+        const press = root.locator(".w-chart-stepper").nth(i).getByRole("button", { name: taps > 0 ? /^more/ : /^less/ });
+        for (let n = 0; n < Math.abs(taps); n++) await press.click();
+      }
+      return check.click();
+    case "label-diagram":
+      for (const [spot, label] of answer as [string, string][]) {
+        await root.getByRole("group", { name: "labels" }).getByRole("button", { name: widget.labels.find((l) => l.value === label)!.label, exact: true }).click();
+        await root.locator(".w-spot").nth(widget.targets.findIndex((t) => t.value === spot)).click();
+      }
       return check.click();
     case "fill-blanks":
       for (const [i, v] of (answer as (string | number)[]).entries()) await root.getByLabel(`blank ${i + 1}`).fill(String(v));

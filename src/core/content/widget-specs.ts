@@ -266,6 +266,7 @@ export const MORE_WIDGET_SPECS: Record<T, SpecDef> = {
       header: s.opt(s.arr(s.union(s.str(), s.num()), 1, 12)),
       rows: s.arr(s.arr(s.union(s.str(), s.num(), s.nul()), 1, 12), 1, 30),
       input: s.opt(s.str(["number", "text"])),
+      start: s.opt(s.arr(s.union(s.str(), s.num()))),
       caption: optText(),
     }),
     check: "list",
@@ -586,6 +587,7 @@ export const MORE_WIDGET_SPECS: Record<T, SpecDef> = {
       base: visualRef,
       targets: s.arr(s.obj({ value: s.text(), x: s.num({ min: 0, max: 100 }), y: s.num({ min: 0, max: 100 }) }), 1, 12),
       labels: s.arr(card, 1, 16),
+      start: s.opt(s.arr(s.tuple(s.text(), s.text()))),
     }),
     check: "pairs",
     answerProblems: (spec, a) => {

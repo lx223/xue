@@ -373,7 +373,7 @@ export type MoreWidgetSpec =
   | { type: "shade-fraction"; show?: Visual; shape?: "rect" | "circle" | "bar" | "grid"; parts: number; rows?: number; preset?: number[]; exact?: boolean }
   | ({ type: "chart-read"; show?: Visual; chart: Visual } & Respond)
   | ({ type: "graph-read"; show?: Visual; graph: Visual } & Respond)
-  | { type: "table-fill"; show?: Visual; header?: (string | number)[]; rows: (string | number | null)[][]; input?: "number" | "text"; caption?: string }
+  | { type: "table-fill"; show?: Visual; header?: (string | number)[]; rows: (string | number | null)[][]; input?: "number" | "text"; start?: (string | number)[]; caption?: string }
   | { type: "shape-pick"; show?: Visual; shapes: { value: string; label?: string; visual: Visual; say?: string; alt?: string }[]; multiple?: boolean; readOptions?: boolean }
   | { type: "array-build"; show?: Visual; maxRows?: number; maxCols?: number; orientation?: "either" | "exact" }
   | { type: "bar-model"; show?: Visual; bars: BarSpec[]; input?: "number" | "text" }
@@ -403,7 +403,7 @@ export type MoreWidgetSpec =
   | { type: "highlight-text"; show?: Visual; text: string; unit?: "word" | "sentence" | "segment"; multiple?: boolean; punctuation?: boolean }
   | { type: "sentence-build"; show?: Visual; cards: string[] }
   | { type: "word-build"; show?: Visual; tiles: string[]; slots?: number }
-  | { type: "label-diagram"; show?: Visual; base: Visual; targets: { value: string; x: number; y: number }[]; labels: Card[] }
+  | { type: "label-diagram"; show?: Visual; base: Visual; targets: { value: string; x: number; y: number }[]; labels: Card[]; start?: [string, string][] }
   | ({ type: "audio-choice"; show?: Visual; say: string; autoplay?: boolean; options?: AudioOption[] } & Omit<Respond, "options">)
   | { type: "shape-draw"; show?: Visual; grid: GridSpec; closed?: boolean; maxPoints?: number; match?: "exact" | "translate" | "congruent"; snap?: number }
   | {

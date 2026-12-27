@@ -75,11 +75,12 @@ export function Together({ yourTurn, line, vars, from, progress, onDone }: Toget
   };
   const showMe = () => {
     const answer = expectedAnswer(yourTurn);
-    if (takesStart(widget.type)) {
+    const shows = takesStart(widget.type);
+    if (shows) {
       work.current = answer;
       setStart(answer);
     }
-    say(`Like this! ${yourTurn.react.other}`, "happy");
+    say(`Like this! ${shows ? yourTurn.react.other : yourTurn.react.correct}`, "happy"); // what can't be shown has to be said
     setDone(true);
   };
 
