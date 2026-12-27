@@ -18,104 +18,320 @@
     "title": "Verbs that agree",
     "beats": [
       {
-        "scene": "Caption",
-        "props": {
-          "text": "The dog barks. The dogs bark."
-        },
-        "say": "One dog: s on the verb. Two dogs: s on the noun."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "was, were / is, are / has, have / does, do"
-          }
-        },
-        "say": "These change too."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "key",
-            "alt": "key"
-          }
-        },
-        "say": "In my story I wrote, \"The keys was on the table.\" What fits in formal writing?",
+        "say": "One dog barks. Two dogs... barks? Listen, and mend it!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "key",
-              "alt": "key"
+            "type": "word-swap",
+            "parts": [
+              "One dog ",
+              [
+                "bark",
+                "barks"
+              ],
+              ". Two dogs ",
+              [
+                "barks",
+                "bark"
+              ],
+              "."
+            ],
+            "start": {
+              "picked": [
+                "bark",
+                "barks"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "The keys were on the table.",
-                "value": "The keys were on the table."
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "barks"
+                    ]
+                  }
+                ],
+                "key": "p0"
               },
               {
-                "label": "The keys was on the table.",
-                "value": "The keys was on the table."
-              },
-              {
-                "label": "The keys is on the table.",
-                "value": "The keys is on the table."
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "bark"
+                    ]
+                  }
+                ],
+                "key": "p1"
               }
+            ],
+            "scene": {
+              "base": {
+                "who": "dog"
+              },
+              "does": [
+                {
+                  "bark": {},
+                  "barks": {
+                    "act": "shake",
+                    "with": [
+                      "speaker-high-volume"
+                    ]
+                  }
+                },
+                {
+                  "barks": {
+                    "many": 2
+                  },
+                  "bark": {
+                    "many": 2,
+                    "act": "shake",
+                    "with": [
+                      "speaker-high-volume"
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "barks",
+              "bark"
             ]
           },
-          "answer": "The keys were on the table.",
-          "diagnose": [
-            {
-              "response": "The keys was on the table.",
-              "key": "agreement_mixup"
-            },
-            {
-              "response": "The keys is on the table.",
-              "key": "agreement_mixup"
-            }
-          ],
           "react": {
-            "correct": "Yes! More than one: were.",
-            "other": "Keys means more than one, so in formal writing it's were.",
-            "agreement_mixup": "In formal writing, the verb has to match who does it: {answer}."
+            "correct": "One dog: s on the verb. Two dogs: s on the noun. They share it!",
+            "other": "There's only one s to go round.",
+            "p0": "Just one dog. Which one needs the s?",
+            "p1": "Two dogs. The s has moved!"
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "person-swimming",
-            "alt": "swim"
-          }
-        },
-        "say": "\"My sister ___ to swim.\" Use love or loves.",
+        "say": "\"The keys was on the table.\" People say it! But what fits in a book?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "show": {
-              "kind": "icon",
-              "icon": "person-swimming",
-              "alt": "swim"
+            "type": "word-swap",
+            "parts": [
+              "The keys ",
+              [
+                "was",
+                "were"
+              ],
+              " on the table. The map ",
+              [
+                "were",
+                "was"
+              ],
+              " under it."
+            ],
+            "start": {
+              "picked": [
+                "was",
+                "were"
+              ]
             },
-            "type": "fill-blanks",
-            "text": "{0}",
-            "blanks": [
+            "goals": [
               {
-                "input": "text"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "were"
+                    ]
+                  }
+                ],
+                "key": "p0"
+              },
+              {
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "was"
+                    ]
+                  }
+                ],
+                "key": "p1"
               }
+            ],
+            "scene": {
+              "base": {
+                "who": "key",
+                "many": 3,
+                "to": "package",
+                "where": "on"
+              },
+              "does": [
+                {
+                  "was": {
+                    "many": 1,
+                    "says": "Was? That's for just one key."
+                  },
+                  "were": {
+                    "many": 3,
+                    "says": "Three keys. They were!"
+                  }
+                },
+                {
+                  "were": {},
+                  "was": {}
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "were",
+              "was"
             ]
           },
-          "answer": [
-            "loves"
-          ],
           "react": {
-            "correct": "Yes! One sister: loves.",
-            "other": "One sister, she loves. Put an s on the verb."
+            "correct": "They were, and it was.",
+            "other": "Is it one, or more than one?",
+            "p0": "More than one key.",
+            "p1": "Just one map."
+          }
+        }
+      },
+      {
+        "say": "Change who it is, and the verb has to follow!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-swap",
+            "parts": [
+              [
+                "The cat",
+                "The cats"
+              ],
+              " ",
+              [
+                "love",
+                "loves"
+              ],
+              " fish. ",
+              [
+                "She",
+                "They"
+              ],
+              " ",
+              [
+                "eat",
+                "eats"
+              ],
+              " it all day."
+            ],
+            "start": {
+              "picked": [
+                "The cat",
+                "love",
+                "She",
+                "eat"
+              ]
+            },
+            "goals": [
+              {
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "The cats"
+                    ]
+                  }
+                ],
+                "key": "p0"
+              },
+              {
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "love"
+                    ]
+                  }
+                ],
+                "key": "p1"
+              },
+              {
+                "are": [
+                  {
+                    "place": 2,
+                    "words": [
+                      "She"
+                    ]
+                  }
+                ],
+                "key": "p2"
+              },
+              {
+                "are": [
+                  {
+                    "place": 3,
+                    "words": [
+                      "eats"
+                    ]
+                  }
+                ],
+                "key": "p3"
+              }
+            ],
+            "scene": {
+              "base": {
+                "who": "cat",
+                "to": "fish",
+                "where": "beside"
+              },
+              "does": [
+                {
+                  "The cat": {
+                    "many": 1
+                  },
+                  "The cats": {
+                    "many": 3
+                  }
+                },
+                {
+                  "love": {
+                    "with": [
+                      "red-heart"
+                    ]
+                  },
+                  "loves": {
+                    "with": [
+                      "red-heart"
+                    ]
+                  }
+                },
+                {
+                  "She": {},
+                  "They": {}
+                },
+                {
+                  "eat": {},
+                  "eats": {}
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "The cats",
+              "love",
+              "She",
+              "eats"
+            ]
+          },
+          "react": {
+            "correct": "The cats love it, and she eats it. They all agree!",
+            "other": "Check each pair out loud.",
+            "p0": "The verb is love. Is it one cat, or more?",
+            "p1": "More than one cat.",
+            "p2": "The verb will be eats. Is it she, or they?",
+            "p3": "Just one. It needs an s."
           }
         }
       }
@@ -360,6 +576,300 @@
             ],
             "answerText": "was",
             "explain": "One of them was blue."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Make the verb agree.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "My sister ",
+                [
+                  "love",
+                  "loves"
+                ],
+                " to swim."
+              ],
+              "start": {
+                "picked": [
+                  "love"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "loves"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "loves"
+              ]
+            },
+            "answerText": "My sister loves to swim.",
+            "explain": "One sister, so loves."
+          },
+          {
+            "band": 1,
+            "prompt": "Make the verb agree.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The boys ",
+                [
+                  "runs",
+                  "run"
+                ],
+                " home."
+              ],
+              "start": {
+                "picked": [
+                  "runs"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "run"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "run"
+              ]
+            },
+            "answerText": "The boys run home.",
+            "explain": "More than one boy, so run."
+          },
+          {
+            "band": 2,
+            "prompt": "Who goes with each verb?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "he ..."
+                },
+                {
+                  "name": "they ..."
+                }
+              ],
+              "words": [
+                {
+                  "text": "go",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "goes",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "has",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "have",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                0,
+                0,
+                1
+              ]
+            },
+            "answerText": "he ...: goes, has; they ...: go, have",
+            "explain": "He goes, he has. They go, they have."
+          },
+          {
+            "band": 2,
+            "prompt": "Make the verb agree for a book.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "My shoes ",
+                [
+                  "is",
+                  "was",
+                  "are"
+                ],
+                " wet."
+              ],
+              "start": {
+                "picked": [
+                  "is"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "are"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "are"
+              ]
+            },
+            "answerText": "My shoes are wet.",
+            "explain": "More than one shoe, so are."
+          },
+          {
+            "band": 3,
+            "prompt": "Make both verbs agree.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "Tom ",
+                [
+                  "try",
+                  "tries"
+                ],
+                " hard, and his friends ",
+                [
+                  "helps",
+                  "help"
+                ],
+                " him."
+              ],
+              "start": {
+                "picked": [
+                  "try",
+                  "helps"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "tries"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "help"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "tries",
+                "help"
+              ]
+            },
+            "answerText": "Tom tries hard, and his friends help him.",
+            "explain": "Tom tries. His friends help."
+          },
+          {
+            "band": 3,
+            "prompt": "Make both verbs agree for a book.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "We ",
+                [
+                  "was",
+                  "were"
+                ],
+                " cold, but the soup ",
+                [
+                  "were",
+                  "was"
+                ],
+                " hot."
+              ],
+              "start": {
+                "picked": [
+                  "was",
+                  "were"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "were"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "was"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "were",
+                "was"
+              ]
+            },
+            "answerText": "We were cold, but the soup was hot.",
+            "explain": "We were. The soup was."
           }
         ]
       }

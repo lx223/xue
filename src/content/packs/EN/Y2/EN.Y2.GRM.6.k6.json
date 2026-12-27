@@ -18,130 +18,272 @@
     "title": "Mine, yours, theirs",
     "beats": [
       {
-        "scene": "Caption",
-        "props": {
-          "text": "It's my hat. → It's mine."
-        },
-        "say": "Mine stands for \"my hat\"."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "my → mine / your → yours / her → hers / our → ours / their → theirs"
-          }
-        },
-        "say": "They go in pairs."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "his → [his]"
-          }
-        },
-        "say": "His stays just the same."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "handbag",
-            "alt": "bag"
-          }
-        },
-        "say": "I wrote, \"That bag is her's.\" Which one is right?",
+        "say": "\"This is my hat. This is my hat!\" Two hats, or one? Say it with one word.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "handbag",
-              "alt": "bag"
+            "type": "word-swap",
+            "parts": [
+              "That's ",
+              [
+                "my",
+                "mine"
+              ],
+              " hat. It's ",
+              [
+                "my",
+                "mine"
+              ],
+              "!"
+            ],
+            "start": {
+              "picked": [
+                "my",
+                "my"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "That bag is hers.",
-                "value": "That bag is hers."
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "my"
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "mine"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "means": [
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "my"
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "mine"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "top-hat",
+                  "grinning-face"
+                ],
+                "says": "Mine means my hat. So quick!"
               },
               {
-                "label": "That bag is her's.",
-                "value": "That bag is her's."
-              },
-              {
-                "label": "That bag is she.",
-                "value": "That bag is she."
+                "when": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "my"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "top-hat",
+                  "red-question-mark"
+                ],
+                "says": "It's my... my what?"
               }
             ]
           },
-          "answer": "That bag is hers.",
-          "diagnose": [
-            {
-              "response": "That bag is her's.",
-              "key": "apostrophe_place"
-            },
-            {
-              "response": "That bag is she.",
-              "key": "pronoun_mixup"
-            }
-          ],
+          "answer": {
+            "picked": [
+              "my",
+              "mine"
+            ]
+          },
           "react": {
-            "correct": "Yes! No apostrophe.",
-            "other": "Hers, ours, yours and theirs never have an apostrophe.",
-            "apostrophe_place": "It shows owning, so I wanted an apostrophe! But these words don't need one.",
-            "pronoun_mixup": "Check who it stands for. It's {answer}."
+            "correct": "My needs a noun after it. Mine stands on its own!",
+            "other": "It's my... what? Which word can stop there?"
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "That's my pen!"
-          }
-        },
-        "say": "Swap \"my pen\" for one word.",
+        "say": "They go in pairs. Match them up!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "marked",
-              "text": "That's my pen!"
+            "type": "word-homes",
+            "look": "links",
+            "homes": [
+              {
+                "name": "my hat",
+                "picture": "top-hat"
+              },
+              {
+                "name": "your hat",
+                "picture": "top-hat"
+              },
+              {
+                "name": "her hat",
+                "picture": "womans-hat"
+              },
+              {
+                "name": "their hat",
+                "picture": "top-hat"
+              }
+            ],
+            "tie": "turns into",
+            "words": [
+              {
+                "text": "theirs",
+                "at": [
+                  3
+                ],
+                "no": "Say it: it's their hat. It's..."
+              },
+              {
+                "text": "hers",
+                "at": [
+                  2
+                ],
+                "no": "Say it: it's her hat. It's..."
+              },
+              {
+                "text": "mine",
+                "at": [
+                  0
+                ],
+                "no": "Say it: it's my hat. It's..."
+              },
+              {
+                "text": "yours",
+                "at": [
+                  1
+                ],
+                "no": "Say it: it's your hat. It's..."
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
             },
-            "options": [
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "in": [
+              3,
+              2,
+              0,
+              1
+            ]
+          },
+          "react": {
+            "correct": "Mine, yours, hers, theirs. The hat isn't needed any more!",
+            "other": "Say it with \"it's\" in front."
+          }
+        }
+      },
+      {
+        "say": "I wrote, \"That bag is her's.\" Do these words want an apostrophe?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-swap",
+            "parts": [
+              "That bag is ",
+              [
+                "her's",
+                "hers"
+              ],
+              ". This one is ",
+              [
+                "ours",
+                "our's"
+              ],
+              "."
+            ],
+            "start": {
+              "picked": [
+                "her's",
+                "ours"
+              ]
+            },
+            "goals": [
               {
-                "label": "That's mine!",
-                "value": "That's mine!"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "hers"
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "ours"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "means": [
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "hers"
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "ours"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "handbag",
+                  "backpack"
+                ],
+                "says": "Neat and tidy. No marks at all!"
               },
               {
-                "label": "That's my!",
-                "value": "That's my!"
-              },
-              {
-                "label": "That's me!",
-                "value": "That's me!"
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "her's"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "handbag",
+                  "thinking-face"
+                ],
+                "says": "That mark isn't needed!"
               }
             ]
           },
-          "answer": "That's mine!",
-          "diagnose": [
-            {
-              "response": "That's my!",
-              "key": "pronoun_mixup"
-            },
-            {
-              "response": "That's me!",
-              "key": "pronoun_mixup"
-            }
-          ],
+          "answer": {
+            "picked": [
+              "hers",
+              "ours"
+            ]
+          },
           "react": {
-            "correct": "Yes!",
-            "other": "Mine means \"my pen\".",
-            "pronoun_mixup": "Check who it stands for. It's {answer}."
+            "correct": "No apostrophe, ever! The word already means it's hers.",
+            "other": "These words never have an apostrophe."
           }
         }
       }
@@ -419,6 +561,312 @@
             "left": "their",
             "right": "theirs",
             "band": 3
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Swap in the right word.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "Is this pen ",
+                [
+                  "your",
+                  "yours"
+                ],
+                "?"
+              ],
+              "start": {
+                "picked": [
+                  "your"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "yours"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "yours"
+              ]
+            },
+            "answerText": "Is this pen yours?",
+            "explain": "Yours stands on its own."
+          },
+          {
+            "band": 1,
+            "prompt": "Match them.",
+            "widget": {
+              "type": "word-homes",
+              "look": "links",
+              "homes": [
+                {
+                  "name": "my cup"
+                },
+                {
+                  "name": "your cup"
+                }
+              ],
+              "tie": "turns into",
+              "words": [
+                {
+                  "text": "mine",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "yours",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1
+              ]
+            },
+            "answerText": "my cup, mine; your cup, yours",
+            "explain": "Mine is my cup. Yours is your cup."
+          },
+          {
+            "band": 2,
+            "prompt": "Swap in the right words.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "This is ",
+                [
+                  "ours",
+                  "our"
+                ],
+                " house. That one is ",
+                [
+                  "their",
+                  "theirs"
+                ],
+                "."
+              ],
+              "start": {
+                "picked": [
+                  "ours",
+                  "their"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "our"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "theirs"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "our",
+                "theirs"
+              ]
+            },
+            "answerText": "This is our house. That one is theirs.",
+            "explain": "Our needs a noun. Theirs stands alone."
+          },
+          {
+            "band": 2,
+            "prompt": "Which ones can stand alone?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "needs a noun"
+                },
+                {
+                  "name": "stands alone"
+                }
+              ],
+              "words": [
+                {
+                  "text": "hers",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "my",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "mine",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "her",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                0,
+                1,
+                0
+              ]
+            },
+            "answerText": "needs a noun: my, her; stands alone: mine, hers",
+            "explain": "It's mine. It's hers."
+          },
+          {
+            "band": 3,
+            "prompt": "Swap in the right words.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The red one is ",
+                [
+                  "her's",
+                  "her",
+                  "hers"
+                ],
+                ". Which is ",
+                [
+                  "your's",
+                  "yours",
+                  "your"
+                ],
+                "?"
+              ],
+              "start": {
+                "picked": [
+                  "her's",
+                  "your's"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "hers"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "yours"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "hers",
+                "yours"
+              ]
+            },
+            "answerText": "The red one is hers. Which is yours?",
+            "explain": "No apostrophes in hers or yours."
+          },
+          {
+            "band": 3,
+            "prompt": "Swap in the right word.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "Ben has a kite. That kite is ",
+                [
+                  "him",
+                  "he's",
+                  "his"
+                ],
+                "."
+              ],
+              "start": {
+                "picked": [
+                  "him"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "his"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "his"
+              ]
+            },
+            "answerText": "Ben has a kite. That kite is his.",
+            "explain": "His stays just the same."
           }
         ]
       }

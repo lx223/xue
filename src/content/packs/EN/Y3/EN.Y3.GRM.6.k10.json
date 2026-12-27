@@ -18,123 +18,259 @@
     "title": "Yesterday, today, tomorrow",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "I walked.   I walk.   I will walk."
-          }
-        },
-        "say": "Past, present, future. One verb, three times."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "will   going to"
-          }
-        },
-        "say": "Two ways to talk about the future."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "rocket",
-            "alt": "rocket"
-          }
-        },
-        "say": "\"Tomorrow, I went to the moon.\" Oops! How do I say it hasn't happened yet?",
+        "say": "\"Tomorrow, I went to the moon.\" My time machine is stuck! Set it to the future.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "rocket",
-              "alt": "rocket"
+            "type": "word-swap",
+            "parts": [
+              "Tomorrow, I ",
+              [
+                "went",
+                "go",
+                "will go"
+              ],
+              " to the moon."
+            ],
+            "start": {
+              "picked": [
+                "went"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "Tomorrow, I will go to the moon.",
-                "value": "Tomorrow, I will go to the moon."
-              },
-              {
-                "label": "Tomorrow, I went to the moon.",
-                "value": "Tomorrow, I went to the moon."
-              },
-              {
-                "label": "Tomorrow, I goed to the moon.",
-                "value": "Tomorrow, I goed to the moon."
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "will go"
+                    ]
+                  }
+                ]
               }
+            ],
+            "scene": {
+              "base": {
+                "who": "rocket",
+                "to": "full-moon",
+                "sky": "night",
+                "act": "fly"
+              },
+              "does": [
+                {
+                  "went": {
+                    "when": "past",
+                    "says": "An old photo? But it's tomorrow!"
+                  },
+                  "go": {
+                    "when": "now",
+                    "says": "Not yet!"
+                  },
+                  "will go": {
+                    "when": "next",
+                    "says": "I can only dream of it... for now."
+                  }
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "will go"
             ]
           },
-          "answer": "Tomorrow, I will go to the moon.",
-          "diagnose": [
-            {
-              "response": "Tomorrow, I went to the moon.",
-              "key": "tense_mixup"
-            },
-            {
-              "response": "Tomorrow, I goed to the moon.",
-              "key": "regular_past_overuse"
-            }
-          ],
           "react": {
-            "correct": "Yes! 3, 2, 1...",
-            "other": "Tomorrow is in the future, so use will: I will go.",
-            "tense_mixup": "I've been already?!",
-            "regular_past_overuse": "That verb likes to be different. It's {answer}."
+            "correct": "Will go! It hasn't happened yet.",
+            "other": "Tomorrow is still to come. Which word says so?"
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "Dad is cooking tea."
-          }
-        },
-        "say": "What tense is this in?",
+        "say": "Past, present, future. Send my kangaroo to all three! Start with the past.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "marked",
-              "text": "Dad is cooking tea."
+            "type": "word-swap",
+            "parts": [
+              [
+                "Now",
+                "Last week",
+                "Next week"
+              ],
+              " she ",
+              [
+                "jumped",
+                "jumps",
+                "will jump"
+              ],
+              " over the box."
+            ],
+            "start": {
+              "picked": [
+                "Now",
+                "jumped"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "present",
-                "value": "present"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "Last week"
+                    ]
+                  }
+                ],
+                "key": "p0"
               },
               {
-                "label": "past",
-                "value": "past"
-              },
-              {
-                "label": "future",
-                "value": "future"
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "jumped"
+                    ]
+                  }
+                ],
+                "key": "p1"
               }
+            ],
+            "scene": {
+              "base": {
+                "who": "kangaroo",
+                "to": "package",
+                "act": "jump"
+              },
+              "does": [
+                {
+                  "Now": {
+                    "when": "now"
+                  },
+                  "Last week": {
+                    "when": "past"
+                  },
+                  "Next week": {
+                    "when": "next"
+                  }
+                },
+                {
+                  "jumped": {
+                    "when": "past"
+                  },
+                  "jumps": {
+                    "when": "now"
+                  },
+                  "will jump": {
+                    "when": "next"
+                  }
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "Last week",
+              "jumped"
             ]
           },
-          "answer": "present",
-          "diagnose": [
-            {
-              "response": "past",
-              "key": "tense_mixup"
-            },
-            {
-              "response": "future",
-              "key": "tense_mixup"
-            }
-          ],
           "react": {
-            "correct": "Yes! It's happening now.",
-            "other": "Is cooking: it's going on at this moment. Present.",
-            "tense_mixup": "Check when it happened. It's {answer}."
+            "correct": "Last week, and jumped. They match!",
+            "other": "The time and the verb have to match.",
+            "p0": "Which one is in the past?",
+            "p1": "Which verb is over and done with?"
+          }
+        }
+      },
+      {
+        "say": "Now put these on the line of time.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
+              {
+                "name": "past"
+              },
+              {
+                "name": "present"
+              },
+              {
+                "name": "future"
+              }
+            ],
+            "words": [
+              {
+                "text": "I will eat",
+                "picture": "thought-balloon",
+                "at": [
+                  2
+                ],
+                "says": "It's still to come.",
+                "no": "Look for will."
+              },
+              {
+                "text": "I eat",
+                "picture": "sandwich",
+                "at": [
+                  1
+                ],
+                "says": "It's now.",
+                "no": "Ask: is it over, now, or still to come?"
+              },
+              {
+                "text": "I ate",
+                "picture": "fork-and-knife",
+                "at": [
+                  0
+                ],
+                "says": "It's over.",
+                "no": "Ask: is it over, now, or still to come?"
+              },
+              {
+                "text": "I am going to eat",
+                "picture": "thinking-face",
+                "at": [
+                  2
+                ],
+                "says": "It's still to come.",
+                "no": "Going to is another way to say the future."
+              },
+              {
+                "text": "I baked",
+                "picture": "bread",
+                "at": [
+                  0
+                ],
+                "says": "It's over.",
+                "no": "It ends in e, d."
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "in": [
+              2,
+              1,
+              0,
+              2,
+              0
+            ]
+          },
+          "react": {
+            "correct": "Will, or going to: two ways to say the future!",
+            "other": "Look at the verb. When is it?"
           }
         }
       }
@@ -406,6 +542,316 @@
               }
             ],
             "explain": "Think, thought. Will, would."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Pick the verb for the future.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "Next year I ",
+                [
+                  "was",
+                  "am",
+                  "will be"
+                ],
+                " nine."
+              ],
+              "start": {
+                "picked": [
+                  "was"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "will be"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "will be"
+              ]
+            },
+            "answerText": "Next year I will be nine.",
+            "explain": "Will be is still to come."
+          },
+          {
+            "band": 1,
+            "prompt": "When is it?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "past"
+                },
+                {
+                  "name": "present"
+                },
+                {
+                  "name": "future"
+                }
+              ],
+              "words": [
+                {
+                  "text": "he runs",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "he will run",
+                  "at": [
+                    2
+                  ]
+                },
+                {
+                  "text": "he ran",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                2,
+                0
+              ]
+            },
+            "answerText": "past: he ran; present: he runs; future: he will run",
+            "explain": "Will run is the future."
+          },
+          {
+            "band": 2,
+            "prompt": "Make the verb match the time.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "Yesterday we ",
+                [
+                  "will plant",
+                  "plant",
+                  "planted"
+                ],
+                " a tree."
+              ],
+              "start": {
+                "picked": [
+                  "will plant"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "planted"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "planted"
+              ]
+            },
+            "answerText": "Yesterday we planted a tree.",
+            "explain": "Yesterday is over."
+          },
+          {
+            "band": 2,
+            "prompt": "When is it?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "past"
+                },
+                {
+                  "name": "present"
+                },
+                {
+                  "name": "future"
+                }
+              ],
+              "words": [
+                {
+                  "text": "it rained",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "it is going to rain",
+                  "at": [
+                    2
+                  ]
+                },
+                {
+                  "text": "it is raining",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                2,
+                1
+              ]
+            },
+            "answerText": "past: it rained; present: it is raining; future: it is going to rain",
+            "explain": "Going to rain is still to come."
+          },
+          {
+            "band": 3,
+            "prompt": "Make both verbs match.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "Last night I ",
+                [
+                  "dream",
+                  "dreamed"
+                ],
+                " that I ",
+                [
+                  "can",
+                  "could"
+                ],
+                " fly."
+              ],
+              "start": {
+                "picked": [
+                  "dream",
+                  "can"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "dreamed"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "could"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "dreamed",
+                "could"
+              ]
+            },
+            "answerText": "Last night I dreamed that I could fly.",
+            "explain": "Last night is over, so both are in the past."
+          },
+          {
+            "band": 3,
+            "prompt": "Make both verbs match.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "Tomorrow we ",
+                [
+                  "pack",
+                  "will pack"
+                ],
+                ", and on Friday we ",
+                [
+                  "left",
+                  "will leave"
+                ],
+                "."
+              ],
+              "start": {
+                "picked": [
+                  "pack",
+                  "left"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "will pack"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "will leave"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "will pack",
+                "will leave"
+              ]
+            },
+            "answerText": "Tomorrow we will pack, and on Friday we will leave.",
+            "explain": "Both are still to come."
           }
         ]
       }

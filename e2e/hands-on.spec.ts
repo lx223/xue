@@ -1265,3 +1265,17 @@ test("look, cover, write, check: a word can't be written while it can be seen", 
   await button(page, "Send it 🚚").click();
   await expect(bubble(page)).toContainText("There's an end in friend!");
 });
+
+test("the little theatre plays the sentence as its words are swapped", async ({ page }) => {
+  await openChosenLesson(page, "Y2", "In, under, between", /^Sentences and punctuation/);
+  const stage = page.locator(".lt-stage");
+  await expect(stage).toHaveAttribute("data-where", "on");
+  await button(page, "on").click();
+  await button(page, "above").click();
+  await expect(stage).toHaveAttribute("data-where", "above");
+  await expect(page.locator(".lt")).toContainText("A flying cat?");
+  await expectFits(page, "the little theatre");
+  await button(page, "under").click();
+  await expect(stage).toHaveAttribute("data-where", "under");
+  await expect(bubble(page)).toContainText("It's a preposition.");
+});

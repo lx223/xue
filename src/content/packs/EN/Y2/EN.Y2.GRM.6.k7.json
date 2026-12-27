@@ -18,122 +18,247 @@
     "title": "Verbs with muscle",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "icon",
-                "icon": "person-running",
-                "alt": "person running"
-              },
-              {
-                "kind": "icon",
-                "icon": "person-climbing",
-                "alt": "person climbing"
-              }
-            ]
-          }
-        },
-        "say": "Run, climb. Verbs name what we do."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "went → crept, raced, stomped, tiptoed"
-        },
-        "say": "Pick a strong verb and I can see it!"
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "\"The giant went down the stairs.\" Is there a stronger verb for how a giant moves?",
+        "say": "\"The giant went down the stairs.\" That's so weak! Give him a stronger verb.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "word-swap",
+            "parts": [
+              "The giant ",
+              [
+                "went",
+                "stomped",
+                "thundered"
+              ],
+              " down the stairs."
+            ],
+            "start": {
+              "picked": [
+                "went"
+              ]
+            },
+            "goals": [
               {
-                "label": "stomped",
-                "value": "stomped"
-              },
-              {
-                "label": "tiptoed",
-                "value": "tiptoed"
-              },
-              {
-                "label": "stairs",
-                "value": "stairs"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "stomped",
+                      "thundered"
+                    ]
+                  }
+                ]
               }
+            ],
+            "scene": {
+              "base": {
+                "who": "mammoth",
+                "size": "big",
+                "sky": "room"
+              },
+              "does": [
+                {
+                  "went": {
+                    "act": "walk",
+                    "says": "Did he walk? Did he skip? I can't tell!"
+                  },
+                  "stomped": {
+                    "act": "shake",
+                    "says": "Boom! Boom! Boom!"
+                  },
+                  "thundered": {
+                    "act": "shake",
+                    "pace": "fast",
+                    "says": "The whole house shook!"
+                  }
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "stomped"
             ]
           },
-          "answer": "stomped",
-          "diagnose": [
-            {
-              "response": "tiptoed",
-              "key": "mix_up"
-            },
-            {
-              "response": "stairs",
-              "key": "noun_verb_mixup"
-            }
-          ],
           "react": {
-            "correct": "Yes! THUMP, THUMP.",
-            "other": "A giant is heavy. Stomped fits him.",
-            "mix_up": "He could, I suppose. If he was sneaking!",
-            "noun_verb_mixup": "One names a thing. The other says what it does. It's {answer}."
+            "correct": "One strong verb, and I can see it and hear it!",
+            "other": "How would a giant move? Pick a heavy word."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "The kettle hissed on the stove."
-          }
-        },
-        "say": "Which word is the verb?",
+        "say": "Which verb does each one do? Swap them, and watch!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "marked",
-              "text": "The kettle hissed on the stove."
+            "type": "word-swap",
+            "parts": [
+              "The snail ",
+              [
+                "races",
+                "crawls"
+              ],
+              ". The leopard ",
+              [
+                "crawls",
+                "races"
+              ],
+              "."
+            ],
+            "start": {
+              "picked": [
+                "races",
+                "crawls"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "hissed",
-                "value": "hissed"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "crawls"
+                    ]
+                  }
+                ],
+                "key": "p0"
               },
               {
-                "label": "kettle",
-                "value": "kettle"
-              },
-              {
-                "label": "stove",
-                "value": "stove"
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "races"
+                    ]
+                  }
+                ],
+                "key": "p1"
               }
+            ],
+            "scene": {
+              "base": {
+                "who": "snail",
+                "to": "leopard"
+              },
+              "does": [
+                {
+                  "races": {
+                    "act": "run",
+                    "pace": "fast",
+                    "says": "What a snail!"
+                  },
+                  "crawls": {
+                    "act": "walk",
+                    "pace": "slow",
+                    "says": "No hurry."
+                  }
+                },
+                {
+                  "crawls": {},
+                  "races": {}
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "crawls",
+              "races"
             ]
           },
-          "answer": "hissed",
-          "diagnose": [
-            {
-              "response": "kettle",
-              "key": "noun_verb_mixup"
-            },
-            {
-              "response": "stove",
-              "key": "noun_verb_mixup"
-            }
-          ],
           "react": {
-            "correct": "Yes! That's what it did.",
-            "other": "What did the kettle do? It hissed.",
-            "noun_verb_mixup": "One names a thing. The other says what it does. It's {answer}."
+            "correct": "The verb tells us how they move.",
+            "other": "Which one is slow, and which one is fast?",
+            "p0": "Snails are never in a hurry.",
+            "p1": "What does a fast animal do?"
+          }
+        }
+      },
+      {
+        "say": "Strong or weak? Which verbs help you see it?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
+              {
+                "name": "I can see it!"
+              },
+              {
+                "name": "I can't quite see it"
+              }
+            ],
+            "words": [
+              {
+                "text": "sprinted",
+                "picture": "person-running",
+                "at": [
+                  0
+                ],
+                "says": "So fast! I see it!",
+                "no": "Can you act it out?"
+              },
+              {
+                "text": "went",
+                "at": [
+                  1
+                ],
+                "says": "Went how?",
+                "no": "Can you act out went? Not really!"
+              },
+              {
+                "text": "got",
+                "at": [
+                  1
+                ],
+                "says": "Got how?",
+                "no": "Can you act out got? Not really!"
+              },
+              {
+                "text": "crept",
+                "picture": "cat",
+                "at": [
+                  0
+                ],
+                "says": "Slow and quiet. I see it!",
+                "no": "Can you act it out?"
+              },
+              {
+                "text": "pounced",
+                "picture": "tiger",
+                "at": [
+                  0
+                ],
+                "says": "Grr! I see it!",
+                "no": "Can you act it out?"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "in": [
+              0,
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          "react": {
+            "correct": "If you can act it out, it's a strong verb!",
+            "other": "Try to act it out."
           }
         }
       }
@@ -387,6 +512,313 @@
             },
             "right": "waddles",
             "band": 3
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Pick a stronger verb.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The rabbit ",
+                [
+                  "went",
+                  "hopped"
+                ],
+                " away."
+              ],
+              "start": {
+                "picked": [
+                  "went"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "hopped"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "hopped"
+              ]
+            },
+            "answerText": "The rabbit hopped away.",
+            "explain": "Hopped shows us how."
+          },
+          {
+            "band": 1,
+            "prompt": "Which word is the verb?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "the verb"
+                },
+                {
+                  "name": "not the verb"
+                }
+              ],
+              "title": "The horse galloped across the field.",
+              "words": [
+                {
+                  "text": "horse",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "galloped",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "field",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                0,
+                1
+              ]
+            },
+            "answerText": "the verb: galloped; not the verb: horse, field",
+            "explain": "Galloped is what the horse did."
+          },
+          {
+            "band": 2,
+            "prompt": "Pick a verb for a quiet mouse.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The mouse ",
+                [
+                  "stomped",
+                  "tiptoed"
+                ],
+                " past the cat."
+              ],
+              "start": {
+                "picked": [
+                  "stomped"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "tiptoed"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "tiptoed"
+              ]
+            },
+            "answerText": "The mouse tiptoed past the cat.",
+            "explain": "Tiptoed is very quiet."
+          },
+          {
+            "band": 2,
+            "prompt": "Match each animal to its verb.",
+            "widget": {
+              "type": "word-homes",
+              "look": "links",
+              "homes": [
+                {
+                  "name": "a fish"
+                },
+                {
+                  "name": "a snake"
+                },
+                {
+                  "name": "a kangaroo"
+                }
+              ],
+              "tie": "can",
+              "words": [
+                {
+                  "text": "swims",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "bounces",
+                  "at": [
+                    2
+                  ]
+                },
+                {
+                  "text": "slithers",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                2,
+                1
+              ]
+            },
+            "answerText": "a fish, swims; a snake, slithers; a kangaroo, bounces",
+            "explain": "Swims, slithers and bounces."
+          },
+          {
+            "band": 3,
+            "prompt": "Pick two stronger verbs.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The hungry boy ",
+                [
+                  "ate",
+                  "gobbled"
+                ],
+                " his lunch and ",
+                [
+                  "went",
+                  "dashed"
+                ],
+                " outside."
+              ],
+              "start": {
+                "picked": [
+                  "ate",
+                  "went"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "gobbled"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "dashed"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "gobbled",
+                "dashed"
+              ]
+            },
+            "answerText": "The hungry boy gobbled his lunch and dashed outside.",
+            "explain": "Gobbled and dashed show us how."
+          },
+          {
+            "band": 3,
+            "prompt": "Put them from slow to fast.",
+            "widget": {
+              "type": "word-homes",
+              "look": "ladder",
+              "ends": [
+                "slow",
+                "fast"
+              ],
+              "words": [
+                {
+                  "text": "run",
+                  "at": [
+                    2
+                  ]
+                },
+                {
+                  "text": "crawl",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "walk",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                2,
+                0,
+                1
+              ]
+            },
+            "answerText": "crawl, walk, run",
+            "explain": "Crawl, walk, run."
           }
         ]
       }

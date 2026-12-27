@@ -18,127 +18,270 @@
     "title": "Mouse, mice, goose, geese",
     "beats": [
       {
-        "scene": "Caption",
-        "props": {
-          "text": "one dog → two dogs"
-        },
-        "say": "Most nouns add s, or e and s."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "one mouse → two mice / one foot → two feet"
-          }
-        },
-        "say": "But some change inside!"
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "one sheep → two sheep"
-        },
-        "say": "And some don't change at all."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "tooth",
-            "alt": "tooth"
-          }
-        },
-        "say": "\"I brushed all my tooths.\" What should I say?",
+        "say": "\"I brushed all my tooths!\" My mirror giggled. Fix my rebels!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "tooth",
-              "alt": "tooth"
+            "type": "word-swap",
+            "parts": [
+              "Three ",
+              [
+                "mouses",
+                "mice"
+              ],
+              " ran under my ",
+              [
+                "foots",
+                "feet"
+              ],
+              "."
+            ],
+            "start": {
+              "picked": [
+                "mouses",
+                "foots"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "teeth",
-                "value": "teeth"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "mice"
+                    ]
+                  }
+                ],
+                "key": "p0"
               },
               {
-                "label": "tooths",
-                "value": "tooths"
-              },
-              {
-                "label": "toothes",
-                "value": "toothes"
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "feet"
+                    ]
+                  }
+                ],
+                "key": "p1"
               }
+            ],
+            "scene": {
+              "base": {
+                "who": "mouse",
+                "to": "foot",
+                "act": "run",
+                "pace": "fast"
+              },
+              "does": [
+                {
+                  "mouses": {
+                    "many": 1,
+                    "says": "Mouses? Only one came."
+                  },
+                  "mice": {
+                    "many": 3,
+                    "says": "Squeak, squeak, squeak!"
+                  }
+                },
+                {
+                  "foots": {},
+                  "feet": {
+                    "toMany": 2
+                  }
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "mice",
+              "feet"
             ]
           },
-          "answer": "teeth",
-          "diagnose": [
-            {
-              "response": "tooths",
-              "key": "plural_irregular"
-            },
-            {
-              "response": "toothes",
-              "key": "plural_irregular"
-            }
-          ],
           "react": {
-            "correct": "Yes! One tooth, two teeth.",
-            "other": "Tooth changes inside: teeth.",
-            "plural_irregular": "That one has its own special plural: {answer}."
+            "correct": "Mice and feet! They change in the middle.",
+            "other": "Say it: one mouse, two...",
+            "p0": "One mouse, two...",
+            "p1": "One foot, two..."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "Three ___ were playing."
-          }
-        },
-        "say": "Which word fits?",
+        "say": "Match one to lots. Some change inside, and some don't change at all!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "marked",
-              "text": "Three ___ were playing."
-            },
-            "options": [
+            "type": "word-homes",
+            "look": "links",
+            "homes": [
               {
-                "label": "children",
-                "value": "children"
+                "name": "one goose",
+                "picture": "goose"
               },
               {
-                "label": "childs",
-                "value": "childs"
+                "name": "one child",
+                "picture": "child"
               },
               {
-                "label": "child",
-                "value": "child"
+                "name": "one sheep",
+                "picture": "sheep"
+              },
+              {
+                "name": "one tooth",
+                "picture": "tooth"
               }
+            ],
+            "tie": "turns into",
+            "words": [
+              {
+                "text": "two sheep",
+                "at": [
+                  2
+                ],
+                "says": "It didn't change at all!",
+                "no": "Say it: one sheep, two..."
+              },
+              {
+                "text": "two teeth",
+                "at": [
+                  3
+                ],
+                "says": "Smile!",
+                "no": "Say it: one tooth, two..."
+              },
+              {
+                "text": "two geese",
+                "at": [
+                  0
+                ],
+                "says": "Honk, honk!",
+                "no": "Say it: one goose, two..."
+              },
+              {
+                "text": "two children",
+                "at": [
+                  1
+                ],
+                "says": "Hello, hello!",
+                "no": "Say it: one child, two..."
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
             ]
           },
-          "answer": "children",
-          "diagnose": [
-            {
-              "response": "childs",
-              "key": "plural_irregular"
-            },
-            {
-              "response": "child",
-              "key": "plural_s_ignored"
-            }
-          ],
+          "answer": {
+            "in": [
+              2,
+              3,
+              0,
+              1
+            ]
+          },
           "react": {
-            "correct": "Yes! One child, three children.",
-            "other": "Child has its own plural: children.",
-            "plural_irregular": "That one has its own special plural: {answer}.",
-            "plural_s_ignored": "Look at the end of the word. The s tells us how many."
+            "correct": "Geese, teeth, children, and sheep that never change!",
+            "other": "Say \"one\", and then \"two\"."
+          }
+        }
+      },
+      {
+        "say": "Fill my farm! Write each one for more than one.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "spell-shop",
+            "orders": [
+              {
+                "word": "sheep",
+                "pictures": [
+                  "sheep",
+                  "sheep"
+                ],
+                "clue": "I have ten __.",
+                "done": "Baa!"
+              },
+              {
+                "word": "geese",
+                "pictures": [
+                  "goose",
+                  "goose"
+                ],
+                "clue": "I have two __.",
+                "done": "Honk!"
+              },
+              {
+                "word": "children",
+                "pictures": [
+                  "child",
+                  "child"
+                ],
+                "clue": "Three __ came to see them.",
+                "done": "Welcome!"
+              }
+            ],
+            "keys": [
+              "child",
+              "ee",
+              "g",
+              "oo",
+              "p",
+              "ren",
+              "s",
+              "se",
+              "sh"
+            ],
+            "sent": {
+              "sheeps": {
+                "says": "Sheep don't want an s!"
+              },
+              "gooses": {
+                "says": "That sounds funny! The middle has to change."
+              },
+              "childs": {
+                "says": "That sounds funny! It ends with r, e, n."
+              }
+            },
+            "start": {
+              "wrote": [
+                [],
+                [],
+                []
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "wrote": [
+              [
+                "sh",
+                "ee",
+                "p"
+              ],
+              [
+                "g",
+                "ee",
+                "se"
+              ],
+              [
+                "child",
+                "ren"
+              ]
+            ]
+          },
+          "react": {
+            "correct": "No s in sight! They're all rebels.",
+            "other": "Say it out loud. Does it want an s?"
           }
         }
       }
@@ -428,6 +571,314 @@
             "left": "goose",
             "right": "geese",
             "band": 3
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "More than one. Pick the word.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "Two ",
+                [
+                  "mans",
+                  "men"
+                ],
+                " dug a hole."
+              ],
+              "start": {
+                "picked": [
+                  "mans"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "men"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "men"
+              ]
+            },
+            "answerText": "Two men dug a hole.",
+            "explain": "One man, two men."
+          },
+          {
+            "band": 1,
+            "prompt": "Match one to two.",
+            "widget": {
+              "type": "word-homes",
+              "look": "links",
+              "homes": [
+                {
+                  "name": "foot"
+                },
+                {
+                  "name": "man"
+                },
+                {
+                  "name": "mouse"
+                }
+              ],
+              "tie": "turns into",
+              "words": [
+                {
+                  "text": "men",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "mice",
+                  "at": [
+                    2
+                  ]
+                },
+                {
+                  "text": "feet",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                2,
+                0
+              ]
+            },
+            "answerText": "foot, feet; man, men; mouse, mice",
+            "explain": "Feet, men and mice."
+          },
+          {
+            "band": 2,
+            "prompt": "More than one. Write it.",
+            "widget": {
+              "type": "spell-shop",
+              "orders": [
+                {
+                  "word": "teeth",
+                  "clue": "I have ten __."
+                }
+              ],
+              "keys": [
+                "ee",
+                "oo",
+                "s",
+                "t",
+                "th"
+              ],
+              "start": {
+                "wrote": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "wrote": [
+                [
+                  "t",
+                  "ee",
+                  "th"
+                ]
+              ]
+            },
+            "answerText": "teeth",
+            "explain": "One tooth, two teeth."
+          },
+          {
+            "band": 2,
+            "prompt": "Which ones just add s?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "add s"
+                },
+                {
+                  "name": "a rebel"
+                }
+              ],
+              "words": [
+                {
+                  "text": "cat",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "fish",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "tree",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "woman",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "answerText": "add s: cat, tree; a rebel: woman, fish",
+            "explain": "Two cats, two trees. But two women, and two fish."
+          },
+          {
+            "band": 3,
+            "prompt": "More than one. Pick the words.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "Five ",
+                [
+                  "childs",
+                  "childrens",
+                  "children"
+                ],
+                " fed the ",
+                [
+                  "deers",
+                  "deer"
+                ],
+                "."
+              ],
+              "start": {
+                "picked": [
+                  "childs",
+                  "deers"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "children"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "deer"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "children",
+                "deer"
+              ]
+            },
+            "answerText": "Five children fed the deer.",
+            "explain": "Children and deer. No s on either."
+          },
+          {
+            "band": 3,
+            "prompt": "More than one. Write it.",
+            "widget": {
+              "type": "spell-shop",
+              "orders": [
+                {
+                  "word": "women",
+                  "clue": "Two __ won the race."
+                }
+              ],
+              "keys": [
+                "a",
+                "e",
+                "m",
+                "n",
+                "o",
+                "s",
+                "w"
+              ],
+              "start": {
+                "wrote": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "wrote": [
+                [
+                  "w",
+                  "o",
+                  "m",
+                  "e",
+                  "n"
+                ]
+              ]
+            },
+            "answerText": "women",
+            "explain": "One woman, two women."
           }
         ]
       }

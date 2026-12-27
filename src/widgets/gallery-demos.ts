@@ -1326,6 +1326,7 @@ export const GALLERY: GalleryDemo[] = [
         type: "word-swap",
         parts: ["The {at(['mouse', 'fox'], i)} ", ["went", "tiptoed", "stomped"], " past the sleeping cat."],
         start: { picked: ["went"] },
+        scene: { base: { who: "{at(['mouse', 'fox'], i)}", to: "cat", act: "walk", sky: "night" }, does: [{ tiptoed: { act: "walk", pace: "slow" }, stomped: { act: "run", size: "big", pace: "fast" } }] },
         means: [
           { when: [{ place: 0, words: ["tiptoed"] }], pictures: ["cat"], says: "Zzz. The cat didn't hear." },
           { when: [{ place: 0, words: ["stomped"] }], pictures: ["angry-face"], says: "Uh-oh! The cat is awake." },

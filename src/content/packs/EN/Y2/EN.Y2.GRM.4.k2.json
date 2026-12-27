@@ -18,99 +18,248 @@
     "title": "Add ed for the past",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "I walk. → I walk[ed]."
-          }
-        },
-        "say": "Add e, d, and it's in the past."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "sto[pp]ed   bake[d]   cr[ied]"
-          }
-        },
-        "say": "Sometimes the word changes a bit first."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "bed",
-            "alt": "bed"
-          }
-        },
-        "say": "\"Yesterday we jump on the bed.\" Something's not right. What should I say?",
+        "say": "I have a time machine! Send my frog back to yesterday.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "bed",
-              "alt": "bed"
+            "type": "word-swap",
+            "parts": [
+              [
+                "Today",
+                "Yesterday"
+              ],
+              " the frog ",
+              [
+                "jumps",
+                "jumped"
+              ],
+              "."
+            ],
+            "start": {
+              "picked": [
+                "Today",
+                "jumps"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "jumped",
-                "value": "jumped"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "Yesterday"
+                    ]
+                  }
+                ],
+                "key": "p0"
               },
               {
-                "label": "jump",
-                "value": "jump"
-              },
-              {
-                "label": "jumping",
-                "value": "jumping"
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "jumped"
+                    ]
+                  }
+                ],
+                "key": "p1"
               }
+            ],
+            "scene": {
+              "base": {
+                "who": "frog",
+                "act": "jump",
+                "when": "now"
+              },
+              "does": [
+                {
+                  "Today": {},
+                  "Yesterday": {}
+                },
+                {
+                  "jumps": {
+                    "act": "jump",
+                    "when": "now",
+                    "says": "Boing!"
+                  },
+                  "jumped": {
+                    "act": "jump",
+                    "when": "past",
+                    "says": "It's an old photo now."
+                  }
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "Yesterday",
+              "jumped"
             ]
           },
-          "answer": "jumped",
-          "diagnose": [
-            {
-              "response": "jump",
-              "key": "tense_mixup"
-            },
-            {
-              "response": "jumping",
-              "key": "ending_mixup"
-            }
-          ],
           "react": {
-            "correct": "Yes! Yesterday we jumped.",
-            "other": "Yesterday is the past. So add e, d: jumped.",
-            "tense_mixup": "That's for now, or every day.",
-            "ending_mixup": "That ending does a different job. We need: {answer}."
+            "correct": "Jumped! E, d sends a verb into the past.",
+            "other": "Which word means the day before today?",
+            "p0": "Which day has gone?",
+            "p1": "It's over. Which ending says so?"
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "Write \"play\" in the past.",
+        "say": "My diary is all about yesterday. Send every verb back!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "fill-blanks",
-            "text": "Last week I {0} chess.",
-            "blanks": [
+            "type": "spell-shop",
+            "orders": [
               {
-                "input": "text"
+                "word": "jumped",
+                "clue": "I __ on the bed.",
+                "done": "Just add e, d."
+              },
+              {
+                "word": "hopped",
+                "clue": "I __ to the door.",
+                "done": "Double the p!"
+              },
+              {
+                "word": "baked",
+                "clue": "I __ a cake.",
+                "done": "It has an e already!"
               }
+            ],
+            "keys": [
+              "bak",
+              "ed",
+              "hop",
+              "jump",
+              "p",
+              "t"
+            ],
+            "sent": {
+              "jumpt": {
+                "says": "It sounds like that! But it's e, d."
+              },
+              "hoped": {
+                "says": "That's what you do for snow! Double the p."
+              },
+              "hopt": {
+                "says": "It sounds like that! But it's e, d."
+              },
+              "bakt": {
+                "says": "It sounds like that! But it's e, d."
+              }
+            },
+            "start": {
+              "wrote": [
+                [],
+                [],
+                []
+              ]
+            },
+            "goals": [
+              {}
             ]
           },
-          "answer": [
-            "played"
-          ],
+          "answer": {
+            "wrote": [
+              [
+                "jump",
+                "ed"
+              ],
+              [
+                "hop",
+                "p",
+                "ed"
+              ],
+              [
+                "bak",
+                "ed"
+              ]
+            ]
+          },
           "react": {
-            "correct": "Yes! Just add e, d.",
-            "other": "Play, then e, d: played."
+            "correct": "The sound can change, but the ending is always e, d.",
+            "other": "Write the verb. Then add the past."
+          }
+        }
+      },
+      {
+        "say": "Is it now, or is it over? Sort my photos!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
+              {
+                "name": "now"
+              },
+              {
+                "name": "over"
+              }
+            ],
+            "words": [
+              {
+                "text": "I cooked.",
+                "picture": "bowl-with-spoon",
+                "at": [
+                  1
+                ],
+                "says": "All done.",
+                "no": "It ends in e, d."
+              },
+              {
+                "text": "I am cooking.",
+                "picture": "cooking",
+                "at": [
+                  0
+                ],
+                "says": "It's still in the pan!",
+                "no": "It's happening!"
+              },
+              {
+                "text": "She played.",
+                "picture": "trophy",
+                "at": [
+                  1
+                ],
+                "says": "The game is over.",
+                "no": "It ends in e, d."
+              },
+              {
+                "text": "She plays.",
+                "picture": "soccer-ball",
+                "at": [
+                  0
+                ],
+                "says": "It's happening.",
+                "no": "There's no e, d."
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "in": [
+              1,
+              0,
+              1,
+              0
+            ]
+          },
+          "react": {
+            "correct": "E, d is the past tense. It's over!",
+            "other": "Look for e, d."
           }
         }
       }
@@ -421,6 +570,286 @@
             "bucket": "double the letter",
             "band": 3,
             "label": "plan"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Send it to the past.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "Last night I ",
+                [
+                  "walk",
+                  "walked"
+                ],
+                " home."
+              ],
+              "start": {
+                "picked": [
+                  "walk"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "walked"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "walked"
+              ]
+            },
+            "answerText": "Last night I walked home.",
+            "explain": "Last night is over, so walked."
+          },
+          {
+            "band": 1,
+            "prompt": "Write it in the past.",
+            "widget": {
+              "type": "spell-shop",
+              "orders": [
+                {
+                  "word": "played",
+                  "clue": "Yesterday we __ outside."
+                }
+              ],
+              "keys": [
+                "ed",
+                "ing",
+                "play",
+                "s"
+              ],
+              "start": {
+                "wrote": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "wrote": [
+                [
+                  "play",
+                  "ed"
+                ]
+              ]
+            },
+            "answerText": "played",
+            "explain": "Play and e, d."
+          },
+          {
+            "band": 2,
+            "prompt": "Write it in the past.",
+            "widget": {
+              "type": "spell-shop",
+              "orders": [
+                {
+                  "word": "stopped",
+                  "clue": "The bus __."
+                }
+              ],
+              "keys": [
+                "ed",
+                "p",
+                "stop",
+                "t"
+              ],
+              "start": {
+                "wrote": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "wrote": [
+                [
+                  "stop",
+                  "p",
+                  "ed"
+                ]
+              ]
+            },
+            "answerText": "stopped",
+            "explain": "A short vowel, so double the p."
+          },
+          {
+            "band": 2,
+            "prompt": "Which ones are in the past?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "now"
+                },
+                {
+                  "name": "past"
+                }
+              ],
+              "words": [
+                {
+                  "text": "we laughed",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "we laugh",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "he shouts",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "he shouted",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                0,
+                0,
+                1
+              ]
+            },
+            "answerText": "now: he shouts, we laugh; past: he shouted, we laughed",
+            "explain": "Shouted and laughed end in e, d."
+          },
+          {
+            "band": 3,
+            "prompt": "Write it in the past.",
+            "widget": {
+              "type": "spell-shop",
+              "orders": [
+                {
+                  "word": "cried",
+                  "clue": "The baby __ all night."
+                }
+              ],
+              "keys": [
+                "cr",
+                "d",
+                "ed",
+                "i",
+                "y"
+              ],
+              "start": {
+                "wrote": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "wrote": [
+                [
+                  "cr",
+                  "i",
+                  "ed"
+                ]
+              ]
+            },
+            "answerText": "cried",
+            "explain": "Change the y to i, and then add e, d."
+          },
+          {
+            "band": 3,
+            "prompt": "Send it all to the past.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "We ",
+                [
+                  "pack",
+                  "packed"
+                ],
+                " a bag and ",
+                [
+                  "climb",
+                  "climbed"
+                ],
+                " the hill."
+              ],
+              "start": {
+                "picked": [
+                  "pack",
+                  "climb"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "packed"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "climbed"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "packed",
+                "climbed"
+              ]
+            },
+            "answerText": "We packed a bag and climbed the hill.",
+            "explain": "Both verbs need e, d."
           }
         ]
       }

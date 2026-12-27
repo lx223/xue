@@ -18,104 +18,281 @@
     "title": "One mouse, two mice",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "foot → feet / mouse → mice / child → children"
-          }
-        },
-        "say": "No s in sight! These are the rebels."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "one sheep, two sheep"
-        },
-        "say": "Some don't change at all."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "tooth",
-            "alt": "tooth"
-          }
-        },
-        "say": "\"I brushed all my tooths!\" Oh, that's not it. What should I say?",
+        "say": "\"I brushed all my tooths!\" Oh, that's not it. Put my rebels right!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "tooth",
-              "alt": "tooth"
+            "type": "word-swap",
+            "parts": [
+              "Two ",
+              [
+                "gooses",
+                "geese"
+              ],
+              " chased six ",
+              [
+                "mouses",
+                "mice"
+              ],
+              "."
+            ],
+            "start": {
+              "picked": [
+                "gooses",
+                "mouses"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "teeth",
-                "value": "teeth"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "geese"
+                    ]
+                  }
+                ],
+                "key": "p0"
               },
               {
-                "label": "tooths",
-                "value": "tooths"
-              },
-              {
-                "label": "teeths",
-                "value": "teeths"
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "mice"
+                    ]
+                  }
+                ],
+                "key": "p1"
               }
+            ],
+            "scene": {
+              "base": {
+                "who": "goose",
+                "to": "mouse",
+                "act": "chase"
+              },
+              "does": [
+                {
+                  "gooses": {
+                    "many": 1,
+                    "says": "Gooses? Just one came."
+                  },
+                  "geese": {
+                    "many": 2,
+                    "says": "Honk, honk!"
+                  }
+                },
+                {
+                  "mouses": {
+                    "toMany": 1
+                  },
+                  "mice": {
+                    "toMany": 6
+                  }
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "geese",
+              "mice"
             ]
           },
-          "answer": "teeth",
-          "diagnose": [
-            {
-              "response": "tooths",
-              "key": "plural_irregular"
-            },
-            {
-              "response": "teeths",
-              "key": "plural_irregular"
-            }
-          ],
           "react": {
-            "correct": "Yes! One tooth, two teeth.",
-            "other": "Tooth changes in the middle: teeth.",
-            "plural_irregular": "That one has its own special plural: {answer}."
+            "correct": "Geese and mice! They change on the inside.",
+            "other": "Say it: one goose, two...",
+            "p0": "One goose, two...",
+            "p1": "One mouse, two..."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "child",
-            "alt": "child"
-          }
-        },
-        "say": "\"One child, two ___.\" Make it more than one.",
+        "say": "Three gangs of rebels! Which one does each word join?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "show": {
-              "kind": "icon",
-              "icon": "child",
-              "alt": "child"
-            },
-            "type": "fill-blanks",
-            "text": "{0}",
-            "blanks": [
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
               {
-                "input": "text"
+                "name": "changes inside"
+              },
+              {
+                "name": "doesn't change"
+              },
+              {
+                "name": "adds -en or -ren"
               }
+            ],
+            "words": [
+              {
+                "text": "fish",
+                "picture": "fish",
+                "at": [
+                  1
+                ],
+                "says": "One fish, ten fish.",
+                "no": "One fish, two..."
+              },
+              {
+                "text": "ox",
+                "picture": "ox",
+                "at": [
+                  2
+                ],
+                "says": "Oxen!",
+                "no": "One ox, two..."
+              },
+              {
+                "text": "tooth",
+                "picture": "tooth",
+                "at": [
+                  0
+                ],
+                "says": "Teeth!",
+                "no": "One tooth, two..."
+              },
+              {
+                "text": "child",
+                "picture": "child",
+                "at": [
+                  2
+                ],
+                "says": "Children!",
+                "no": "One child, two..."
+              },
+              {
+                "text": "sheep",
+                "picture": "sheep",
+                "at": [
+                  1
+                ],
+                "says": "One sheep, ten sheep.",
+                "no": "One sheep, two..."
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
             ]
           },
-          "answer": [
-            "children"
-          ],
+          "answer": {
+            "in": [
+              1,
+              2,
+              0,
+              2,
+              1
+            ]
+          },
           "react": {
-            "correct": "Yes!",
-            "other": "Child becomes children."
+            "correct": "Teeth, sheep, children, oxen. Not one s!",
+            "other": "Say \"two\" in front of it."
+          }
+        }
+      },
+      {
+        "say": "Now some that change at the end. Write them for more than one!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "spell-shop",
+            "orders": [
+              {
+                "word": "wolves",
+                "pictures": [
+                  "wolf",
+                  "wolf"
+                ],
+                "clue": "Two __ howled.",
+                "done": "Awooo!"
+              },
+              {
+                "word": "knives",
+                "pictures": [
+                  "kitchen-knife",
+                  "kitchen-knife"
+                ],
+                "clue": "Put the __ away.",
+                "done": "Safe and sound."
+              },
+              {
+                "word": "roofs",
+                "pictures": [
+                  "house",
+                  "house"
+                ],
+                "clue": "The __ need mending.",
+                "done": "Roofs is a rebel among rebels!"
+              }
+            ],
+            "keys": [
+              "e",
+              "es",
+              "f",
+              "kni",
+              "roo",
+              "s",
+              "v",
+              "wol"
+            ],
+            "sent": {
+              "wolfs": {
+                "says": "Say it! The f turns into v."
+              },
+              "knifs": {
+                "says": "The f turns into v, and there's an e."
+              },
+              "rooves": {
+                "says": "Some people used to write that! These days, it just adds s."
+              },
+              "knifes": {
+                "says": "Nearly! The f turns into v."
+              }
+            },
+            "start": {
+              "wrote": [
+                [],
+                [],
+                []
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "wrote": [
+              [
+                "wol",
+                "v",
+                "es"
+              ],
+              [
+                "kni",
+                "v",
+                "es"
+              ],
+              [
+                "roo",
+                "f",
+                "s"
+              ]
+            ]
+          },
+          "react": {
+            "correct": "F often turns into v. But not in roofs!",
+            "other": "Say it: one wolf, two..."
           }
         }
       }
@@ -387,6 +564,310 @@
               }
             ],
             "explain": "One person, many people."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "word-card",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "More than one. Pick the word.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "Three ",
+                [
+                  "womans",
+                  "women"
+                ],
+                " sang."
+              ],
+              "start": {
+                "picked": [
+                  "womans"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "women"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "women"
+              ]
+            },
+            "answerText": "Three women sang.",
+            "explain": "One woman, three women."
+          },
+          {
+            "band": 1,
+            "prompt": "More than one. Write it.",
+            "widget": {
+              "type": "spell-shop",
+              "orders": [
+                {
+                  "word": "children",
+                  "clue": "Two __ laughed."
+                }
+              ],
+              "keys": [
+                "child",
+                "es",
+                "ren",
+                "s"
+              ],
+              "start": {
+                "wrote": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "wrote": [
+                [
+                  "child",
+                  "ren"
+                ]
+              ]
+            },
+            "answerText": "children",
+            "explain": "One child, two children."
+          },
+          {
+            "band": 2,
+            "prompt": "Match one to two.",
+            "widget": {
+              "type": "word-homes",
+              "look": "links",
+              "homes": [
+                {
+                  "name": "foot"
+                },
+                {
+                  "name": "leaf"
+                },
+                {
+                  "name": "person"
+                }
+              ],
+              "tie": "turns into",
+              "words": [
+                {
+                  "text": "leaves",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "people",
+                  "at": [
+                    2
+                  ]
+                },
+                {
+                  "text": "feet",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                2,
+                0
+              ]
+            },
+            "answerText": "foot, feet; leaf, leaves; person, people",
+            "explain": "Feet, leaves and people."
+          },
+          {
+            "band": 2,
+            "prompt": "Does it change?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "changes"
+                },
+                {
+                  "name": "stays the same"
+                }
+              ],
+              "words": [
+                {
+                  "text": "mouse",
+                  "picture": "mouse",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "man",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "sheep",
+                  "picture": "sheep",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "deer",
+                  "picture": "deer",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            "answerText": "changes: mouse, man; stays the same: deer, sheep",
+            "explain": "One deer, two deer. One sheep, two sheep."
+          },
+          {
+            "band": 3,
+            "prompt": "More than one. Pick the words.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The ",
+                [
+                  "thiefs",
+                  "thieves"
+                ],
+                " hid under some ",
+                [
+                  "shelfs",
+                  "shelves"
+                ],
+                "."
+              ],
+              "start": {
+                "picked": [
+                  "thiefs",
+                  "shelfs"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "thieves"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "shelves"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "thieves",
+                "shelves"
+              ]
+            },
+            "answerText": "The thieves hid under some shelves.",
+            "explain": "The f turns into v in both."
+          },
+          {
+            "band": 3,
+            "prompt": "More than one. Write it.",
+            "widget": {
+              "type": "spell-shop",
+              "orders": [
+                {
+                  "word": "halves",
+                  "clue": "Two __ make a whole."
+                }
+              ],
+              "keys": [
+                "es",
+                "f",
+                "hal",
+                "s",
+                "v"
+              ],
+              "start": {
+                "wrote": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "wrote": [
+                [
+                  "hal",
+                  "v",
+                  "es"
+                ]
+              ]
+            },
+            "answerText": "halves",
+            "explain": "One half, two halves."
           }
         ]
       }

@@ -18,101 +18,251 @@
     "title": "Tell me or ask me?",
     "beats": [
       {
-        "scene": "Caption",
-        "props": {
-          "text": "The dog is wet."
-        },
-        "say": "This tells you something."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Is the dog wet?"
-        },
-        "say": "This asks you something. It wants an answer."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "Where is my sock?"
-          }
-        },
-        "say": "\"Where is my sock?\" I thought that was telling me about a sock! What is it doing?",
+        "say": "I'm playing hide and seek! Make my sentence ask where the cat is.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "marked",
-              "text": "Where is my sock?"
+            "type": "word-swap",
+            "parts": [
+              [
+                "The cat is",
+                "Where is the cat"
+              ],
+              [
+                ".",
+                "?"
+              ]
+            ],
+            "start": {
+              "picked": [
+                "The cat is",
+                "."
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "asking",
-                "value": "asking"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "Where is the cat"
+                    ]
+                  }
+                ],
+                "key": "p0"
               },
               {
-                "label": "telling",
-                "value": "telling"
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "?"
+                    ]
+                  }
+                ],
+                "key": "p1"
               }
             ],
-            "readOptions": true
-          },
-          "answer": "asking",
-          "diagnose": [
-            {
-              "response": "telling",
-              "key": "question_as_statement"
+            "scene": {
+              "base": {
+                "who": "cat",
+                "to": "package",
+                "where": "behind",
+                "sky": "room"
+              },
+              "does": [
+                {
+                  "The cat is": {
+                    "who": "cat",
+                    "where": "behind",
+                    "says": "The cat is... what? It just stops!"
+                  },
+                  "Where is the cat": {
+                    "who": "cat",
+                    "where": "behind",
+                    "with": [
+                      "red-question-mark"
+                    ],
+                    "says": "Someone wants an answer!"
+                  }
+                },
+                {}
+              ]
             }
-          ],
+          },
+          "answer": {
+            "picked": [
+              "Where is the cat",
+              "?"
+            ]
+          },
           "react": {
-            "correct": "Yes! It wants an answer.",
-            "other": "Where is my sock? It wants an answer. It's asking.",
-            "question_as_statement": "It says sock, but it wants you to tell it where!"
+            "correct": "It asks, and it has a question mark!",
+            "other": "Tap the first box. Which words ask?",
+            "p0": "Which words ask something?",
+            "p1": "It asks something, so it needs the curly mark."
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "Which one is a question?",
+        "say": "Telling or asking? Put my sentences in the right boxes.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
               {
-                "label": "Can we go out?",
-                "value": "Can we go out?"
+                "name": "it tells you"
               },
               {
-                "label": "We can go out.",
-                "value": "We can go out."
-              },
-              {
-                "label": "Out we go.",
-                "value": "Out we go."
+                "name": "it asks you"
               }
             ],
-            "readOptions": true
-          },
-          "answer": "Can we go out?",
-          "diagnose": [
-            {
-              "response": "We can go out.",
-              "key": "question_as_statement"
+            "words": [
+              {
+                "text": "Where is my sock?",
+                "picture": "socks",
+                "at": [
+                  1
+                ],
+                "says": "It wants an answer!",
+                "no": "I don't know where it is. I'm asking!"
+              },
+              {
+                "text": "My hat is red.",
+                "picture": "top-hat",
+                "at": [
+                  0
+                ],
+                "says": "That tells you something.",
+                "no": "Does it want an answer? No!"
+              },
+              {
+                "text": "Can you swim?",
+                "picture": "person-swimming",
+                "at": [
+                  1
+                ],
+                "says": "Yes or no? It wants an answer!",
+                "no": "It wants you to say yes or no."
+              },
+              {
+                "text": "I can swim.",
+                "picture": "fish",
+                "at": [
+                  0
+                ],
+                "says": "Good for you! That tells us.",
+                "no": "Does it want an answer? No!"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
             },
-            {
-              "response": "Out we go.",
-              "key": "question_as_statement"
-            }
-          ],
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "in": [
+              1,
+              0,
+              1,
+              0
+            ]
+          },
           "react": {
-            "correct": "Yes! You could answer yes or no.",
-            "other": "Can we go out? You could say yes or no. That's a question.",
-            "question_as_statement": "Asking sentences want an answer. This one is {answer}."
+            "correct": "If it wants an answer, it's a question!",
+            "other": "Read it out. Does it want an answer?"
+          }
+        }
+      },
+      {
+        "say": "Here's a trick. Swap two words, and telling turns into asking!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-swap",
+            "parts": [
+              [
+                "It is",
+                "Is it"
+              ],
+              " raining",
+              [
+                ".",
+                "?"
+              ]
+            ],
+            "start": {
+              "picked": [
+                "It is",
+                "."
+              ]
+            },
+            "goals": [
+              {
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "Is it"
+                    ]
+                  }
+                ],
+                "key": "p0"
+              },
+              {
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "?"
+                    ]
+                  }
+                ],
+                "key": "p1"
+              }
+            ],
+            "scene": {
+              "base": {
+                "who": "umbrella",
+                "sky": "rain"
+              },
+              "does": [
+                {
+                  "It is": {
+                    "act": "still",
+                    "says": "We know. We are getting wet!"
+                  },
+                  "Is it": {
+                    "with": [
+                      "red-question-mark"
+                    ],
+                    "says": "We want to know!"
+                  }
+                },
+                {}
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "Is it",
+              "?"
+            ]
+          },
+          "react": {
+            "correct": "It is, is it? Two words changed places!",
+            "other": "Tap the first box.",
+            "p0": "Swap the two words round.",
+            "p1": "Now it asks. Which mark does it need?"
           }
         }
       }
@@ -422,6 +572,336 @@
             "bucket": "asking",
             "band": 3,
             "label": "Will you help me?"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Which ones are questions?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "a question"
+                },
+                {
+                  "name": "not a question"
+                }
+              ],
+              "words": [
+                {
+                  "text": "Is it cold?",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "It is Mum.",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "Who is it?",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1,
+                0
+              ]
+            },
+            "answerText": "a question: Who is it?, Is it cold?; not a question: It is Mum.",
+            "explain": "They want an answer."
+          },
+          {
+            "band": 1,
+            "prompt": "Make it a question.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                [
+                  "I can",
+                  "Can I"
+                ],
+                " go",
+                [
+                  ".",
+                  "?"
+                ]
+              ],
+              "start": {
+                "picked": [
+                  "I can",
+                  "."
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "Can I"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "?"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "Can I",
+                "?"
+              ]
+            },
+            "answerText": "Can I go?",
+            "explain": "Can I go? It wants an answer."
+          },
+          {
+            "band": 2,
+            "prompt": "Which ones are questions?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "a question"
+                },
+                {
+                  "name": "not a question"
+                }
+              ],
+              "words": [
+                {
+                  "text": "Is he sad?",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "That is a bug.",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "He is sad.",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "What is that?",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1,
+                1,
+                0
+              ]
+            },
+            "answerText": "a question: What is that?, Is he sad?; not a question: That is a bug., He is sad.",
+            "explain": "What is that? Is he sad? They want an answer."
+          },
+          {
+            "band": 2,
+            "prompt": "Make it tell, not ask.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                [
+                  "Is she",
+                  "She is"
+                ],
+                " my friend",
+                [
+                  "?",
+                  "."
+                ]
+              ],
+              "start": {
+                "picked": [
+                  "Is she",
+                  "?"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "She is"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "She is",
+                "."
+              ]
+            },
+            "answerText": "She is my friend.",
+            "explain": "She is my friend. It tells you."
+          },
+          {
+            "band": 3,
+            "prompt": "Make it a question.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                [
+                  "This is",
+                  "This",
+                  "Is this"
+                ],
+                " your bag",
+                [
+                  ".",
+                  "?"
+                ]
+              ],
+              "start": {
+                "picked": [
+                  "This is",
+                  "."
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "Is this"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "?"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "Is this",
+                "?"
+              ]
+            },
+            "answerText": "Is this your bag?",
+            "explain": "Is this your bag? It wants an answer."
+          },
+          {
+            "band": 3,
+            "prompt": "Pick the best question word.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                [
+                  "Red",
+                  "Where",
+                  "Hat"
+                ],
+                " is my hat",
+                [
+                  ".",
+                  "?"
+                ]
+              ],
+              "start": {
+                "picked": [
+                  "Red",
+                  "."
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "Where"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "?"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "Where",
+                "?"
+              ]
+            },
+            "answerText": "Where is my hat?",
+            "explain": "Where asks about a place."
           }
         ]
       }

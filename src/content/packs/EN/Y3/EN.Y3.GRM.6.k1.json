@@ -18,124 +18,302 @@
     "title": "Four kinds of sentence",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "statement: tells / question: asks / command: orders"
-          }
-        },
-        "say": "Three jobs."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "What a mess it is! / How tall you are!"
-          }
-        },
-        "say": "An exclamation starts with what or how."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "door",
-            "alt": "door"
-          }
-        },
-        "say": "\"Shut the door!\" I called it an exclamation because of the mark at the end. What is it?",
+        "say": "I called \"Shut the door!\" an exclamation, because of the mark. What does it do? Sort them!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "door",
-              "alt": "door"
-            },
-            "options": [
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
               {
-                "label": "a command",
-                "value": "a command"
+                "name": "statement"
               },
               {
-                "label": "an exclamation",
-                "value": "an exclamation"
+                "name": "question"
               },
               {
-                "label": "a statement",
-                "value": "a statement"
+                "name": "command"
+              },
+              {
+                "name": "exclamation"
               }
+            ],
+            "words": [
+              {
+                "text": "Is the door shut?",
+                "at": [
+                  1
+                ],
+                "says": "It wants an answer.",
+                "no": "It wants a yes or a no."
+              },
+              {
+                "text": "Shut the door!",
+                "picture": "door",
+                "at": [
+                  2
+                ],
+                "says": "It gives an order.",
+                "no": "It tells someone what to do!"
+              },
+              {
+                "text": "The door is shut.",
+                "at": [
+                  0
+                ],
+                "says": "It just tells you.",
+                "no": "It just tells you."
+              },
+              {
+                "text": "What a cold wind!",
+                "picture": "wind-face",
+                "at": [
+                  3
+                ],
+                "says": "It starts with What, and it's amazed.",
+                "no": "It starts with What. Is it asking?"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
             ]
           },
-          "answer": "a command",
-          "diagnose": [
-            {
-              "response": "an exclamation",
-              "key": "end_mark_swap"
-            },
-            {
-              "response": "a statement",
-              "key": "term_mixup"
-            }
-          ],
+          "answer": {
+            "in": [
+              1,
+              2,
+              0,
+              3
+            ]
+          },
           "react": {
-            "correct": "Yes! It tells you to do something.",
-            "other": "It's an order, so it's a command. Commands can end with an exclamation mark too.",
-            "end_mark_swap": "An exclamation starts with what or how.",
-            "term_mixup": "Letters make words. Words make sentences. It's {answer}."
+            "correct": "Look at the job it does, not only at the mark.",
+            "other": "Does it tell, ask, order, or sound amazed?"
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "How brave you were!"
-          }
-        },
-        "say": "What kind of sentence is this?",
+        "say": "One idea, four jobs! Turn my statement into a command for the robot.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "marked",
-              "text": "How brave you were!"
+            "type": "word-swap",
+            "parts": [
+              [
+                "You are dancing",
+                "Are you dancing",
+                "What a dance",
+                "Dance"
+              ],
+              [
+                ".",
+                "?",
+                "!"
+              ]
+            ],
+            "start": {
+              "picked": [
+                "You are dancing",
+                "."
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "an exclamation",
-                "value": "an exclamation"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "Dance"
+                    ]
+                  }
+                ],
+                "key": "p0"
               },
               {
-                "label": "a question",
-                "value": "a question"
-              },
-              {
-                "label": "a command",
-                "value": "a command"
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "!"
+                    ]
+                  }
+                ],
+                "key": "p1"
               }
+            ],
+            "scene": {
+              "base": {
+                "who": "robot",
+                "sky": "room",
+                "act": "still"
+              },
+              "does": [
+                {
+                  "You are dancing": {
+                    "act": "still",
+                    "says": "He just nods."
+                  },
+                  "Are you dancing": {
+                    "act": "still",
+                    "with": [
+                      "red-question-mark"
+                    ],
+                    "says": "No, he says."
+                  },
+                  "What a dance": {
+                    "act": "still",
+                    "with": [
+                      "red-heart"
+                    ],
+                    "says": "Thank you, he says."
+                  },
+                  "Dance": {
+                    "act": "roll",
+                    "pace": "fast",
+                    "says": "Beep! He obeys!"
+                  }
+                },
+                {}
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "Dance",
+              "!"
             ]
           },
-          "answer": "an exclamation",
-          "diagnose": [
-            {
-              "response": "a question",
-              "key": "question_as_statement"
-            },
-            {
-              "response": "a command",
-              "key": "command_as_question"
-            }
-          ],
           "react": {
-            "correct": "Yes! It starts with how, and it's full of feeling.",
-            "other": "It starts with how, has a verb, and ends with an exclamation mark.",
-            "question_as_statement": "I'm not asking anything.",
-            "command_as_question": "Look at the job it does. It's {answer}."
+            "correct": "Just the verb! That's how commands begin.",
+            "other": "Which one tells him what to do?",
+            "p0": "Which one gives an order?",
+            "p1": "A strong order can end with this mark."
+          }
+        }
+      },
+      {
+        "say": "Now an exclamation. A true one starts with What or How!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-swap",
+            "parts": [
+              [
+                "It is",
+                "Is it",
+                "What",
+                "Look at"
+              ],
+              " a ",
+              [
+                "small",
+                "huge"
+              ],
+              " spider",
+              [
+                ".",
+                "?",
+                "!"
+              ]
+            ],
+            "start": {
+              "picked": [
+                "It is",
+                "small",
+                "."
+              ]
+            },
+            "goals": [
+              {
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "What"
+                    ]
+                  }
+                ],
+                "key": "p0"
+              },
+              {
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "huge"
+                    ]
+                  }
+                ],
+                "key": "p1"
+              },
+              {
+                "are": [
+                  {
+                    "place": 2,
+                    "words": [
+                      "!"
+                    ]
+                  }
+                ],
+                "key": "p2"
+              }
+            ],
+            "scene": {
+              "base": {
+                "who": "spider"
+              },
+              "does": [
+                {
+                  "It is": {},
+                  "Is it": {
+                    "with": [
+                      "red-question-mark"
+                    ]
+                  },
+                  "What": {
+                    "with": [
+                      "fearful-face"
+                    ]
+                  },
+                  "Look at": {
+                    "with": [
+                      "eyes"
+                    ]
+                  }
+                },
+                {
+                  "small": {
+                    "size": "tiny"
+                  },
+                  "huge": {
+                    "size": "huge"
+                  }
+                },
+                {}
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "What",
+              "huge",
+              "!"
+            ]
+          },
+          "react": {
+            "correct": "What a huge spider! Eek!",
+            "other": "Start with What.",
+            "p0": "It must start with What or How.",
+            "p1": "Make it scary!",
+            "p2": "Which mark shows a big feeling?"
           }
         }
       }
@@ -453,6 +631,363 @@
             "bucket": "exclamation",
             "band": 2,
             "label": "How odd it looks!"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "What kind of sentence is it?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "statement"
+                },
+                {
+                  "name": "question"
+                },
+                {
+                  "name": "command"
+                }
+              ],
+              "words": [
+                {
+                  "text": "Find my keys.",
+                  "at": [
+                    2
+                  ]
+                },
+                {
+                  "text": "My keys are lost.",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "Where are my keys?",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                2,
+                0,
+                1
+              ]
+            },
+            "answerText": "statement: My keys are lost.; question: Where are my keys?; command: Find my keys.",
+            "explain": "It asks, it orders, it tells."
+          },
+          {
+            "band": 1,
+            "prompt": "Turn it into a question.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                [
+                  "They are",
+                  "Are they"
+                ],
+                " coming",
+                [
+                  ".",
+                  "?"
+                ]
+              ],
+              "start": {
+                "picked": [
+                  "They are",
+                  "."
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "Are they"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "?"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "Are they",
+                "?"
+              ]
+            },
+            "answerText": "Are they coming?",
+            "explain": "Are they coming? It wants an answer."
+          },
+          {
+            "band": 2,
+            "prompt": "What kind of sentence is it?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "command"
+                },
+                {
+                  "name": "exclamation"
+                }
+              ],
+              "words": [
+                {
+                  "text": "How brave you are!",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "What a brave dog!",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "Be brave!",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                1,
+                0
+              ]
+            },
+            "answerText": "command: Be brave!; exclamation: How brave you are!, What a brave dog!",
+            "explain": "Exclamations start with How or What."
+          },
+          {
+            "band": 2,
+            "prompt": "Turn it into a command.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                [
+                  "You must",
+                  "Will you",
+                  "Please"
+                ],
+                " feed the fish",
+                [
+                  "?",
+                  "."
+                ]
+              ],
+              "start": {
+                "picked": [
+                  "You must",
+                  "?"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "Please"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "Please",
+                "."
+              ]
+            },
+            "answerText": "Please feed the fish.",
+            "explain": "Please feed the fish. It still gives an order."
+          },
+          {
+            "band": 3,
+            "prompt": "What kind of sentence is it?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "statement"
+                },
+                {
+                  "name": "question"
+                },
+                {
+                  "name": "command"
+                },
+                {
+                  "name": "exclamation"
+                }
+              ],
+              "words": [
+                {
+                  "text": "Tell me your age.",
+                  "at": [
+                    2
+                  ]
+                },
+                {
+                  "text": "How old you are!",
+                  "at": [
+                    3
+                  ]
+                },
+                {
+                  "text": "I am eight.",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "How old are you?",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                2,
+                3,
+                0,
+                1
+              ]
+            },
+            "answerText": "statement: I am eight.; question: How old are you?; command: Tell me your age.; exclamation: How old you are!",
+            "explain": "How can start a question or an exclamation."
+          },
+          {
+            "band": 3,
+            "prompt": "Turn it into an exclamation.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                [
+                  "It was",
+                  "What"
+                ],
+                " a strange dream ",
+                [
+                  "was it",
+                  "it was"
+                ],
+                [
+                  ".",
+                  "?",
+                  "!"
+                ]
+              ],
+              "start": {
+                "picked": [
+                  "It was",
+                  "was it",
+                  "."
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "What"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "it was"
+                      ]
+                    },
+                    {
+                      "place": 2,
+                      "words": [
+                        "!"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "What",
+                "it was",
+                "!"
+              ]
+            },
+            "answerText": "What a strange dream it was!",
+            "explain": "What a strange dream it was!"
           }
         ]
       }
