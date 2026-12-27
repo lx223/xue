@@ -1198,6 +1198,30 @@ export const GALLERY: GalleryDemo[] = [
     },
   },
   {
+    type: "spell-shop",
+    title: "Spelling shop",
+    unit: "EN.Y2.TR.2.k2",
+    params: {
+      vars: { i: { int: [0, 1] } },
+      rep: "picture",
+      prompt: "Write the {at(['word', 'label'], i)}, and send it.",
+      widget: {
+        type: "spell-shop",
+        orders: [
+          { word: "pear", pictures: ["pear"], done: "One juicy pear!" },
+          { word: "train", clue: "We went to the seaside by __.", done: "Choo choo!", pictures: ["train"] },
+        ],
+        keys: ["p", "t", "r", "n", "air", "ear", "ai", "ay"],
+        sent: { pair: { says: "Two socks? That's a pair!", pictures: ["socks"] }, trayn: { says: "It sounds right! But a, y likes to be at the end." } },
+        start: { wrote: [[], []] },
+        goals: [{}],
+      },
+      answer: "{wrote: [['p', 'ear'], ['t', 'r', 'ai', 'n']]}",
+      answerText: "pear, train",
+      explain: "Pear is p, e, a, r. Train has a, i in the middle.",
+    },
+  },
+  {
     type: "cut-stick",
     title: "Cut and stick",
     unit: "EN.Y1.CMP.3.k1",

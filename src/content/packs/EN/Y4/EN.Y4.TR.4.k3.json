@@ -18,88 +18,318 @@
     "title": "Fix that sign!",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "CARROT'S 50p / LADIES SHOES / ITS OPEN!"
-          }
-        },
-        "say": "Three signs, three mistakes. Can you feel them itching?"
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "1. More than one? No apostrophe. 2. Owning? Who? 3. Squashed? What's gone?"
-        },
-        "say": "Check each one."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "running-shoe",
-            "alt": "shoe"
-          }
-        },
-        "say": "I fixed the sign \"LADIES SHOES\" like this: \"LADIE'S SHOES\". Did I get it right?",
+        "say": "My sign says \"LADIE'S SHOES\". Who is Ladie? Mend my sign!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "running-shoe",
-              "alt": "shoe"
-            },
-            "options": [
+            "type": "spell-shop",
+            "orders": [
               {
-                "label": "No, it should be LADIES'",
-                "value": "No, it should be LADIES'"
-              },
-              {
-                "label": "Yes, it's perfect",
-                "value": "Yes, it's perfect"
-              },
-              {
-                "label": "No, it should be LADIES SHOE'S",
-                "value": "No, it should be LADIES SHOE'S"
+                "word": "LADIES'",
+                "pictures": [
+                  "running-shoe"
+                ],
+                "clue": "__ SHOES",
+                "done": "Lots of ladies own the shoes."
               }
+            ],
+            "keys": [
+              "'S",
+              "IE",
+              "IES",
+              "IES'",
+              "LAD",
+              "S",
+              "S'",
+              "Y"
+            ],
+            "sent": {
+              "LADIES": {
+                "says": "Nearly! They own the shoes, so what's missing?"
+              },
+              "LADY'S": {
+                "says": "That's just one lady!",
+                "pictures": [
+                  "woman"
+                ]
+              }
+            },
+            "start": {
+              "wrote": [
+                [
+                  "LAD",
+                  "IE",
+                  "'S"
+                ]
+              ]
+            },
+            "goals": [
+              {}
             ]
           },
-          "answer": "No, it should be LADIES'",
-          "diagnose": [
-            {
-              "response": "Yes, it's perfect",
-              "key": "apostrophe_place"
-            },
-            {
-              "response": "No, it should be LADIES SHOE'S",
-              "key": "apostrophe_place"
-            }
-          ],
+          "answer": {
+            "wrote": [
+              [
+                "LAD",
+                "IES'"
+              ]
+            ]
+          },
           "react": {
-            "correct": "Yes! Ladies, then the apostrophe.",
-            "other": "The owners are ladies. Write that, then add an apostrophe: ladies'.",
-            "apostrophe_place": "The apostrophe has a special spot. It's {answer}."
+            "correct": "Write ladies first. Then add the mark!",
+            "other": "More than one lady is ladies. Does it end in s?"
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "Tap the word with a mistake.",
+        "say": "Someone has been scattering apostrophes in the café! Clear up the menu.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "highlight-text",
-            "text": "Fresh egg's for sale at the farmer's gate."
+            "type": "word-swap",
+            "parts": [
+              [
+                "Tea's",
+                "Teas"
+              ],
+              " and ",
+              [
+                "cake's",
+                "cakes"
+              ],
+              ". Try our ",
+              [
+                "chefs",
+                "chef's"
+              ],
+              " special soup!"
+            ],
+            "start": {
+              "picked": [
+                "Tea's",
+                "cake's",
+                "chefs"
+              ]
+            },
+            "goals": [
+              {
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "Teas"
+                    ]
+                  }
+                ],
+                "key": "p0"
+              },
+              {
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "cakes"
+                    ]
+                  }
+                ],
+                "key": "p1"
+              },
+              {
+                "are": [
+                  {
+                    "place": 2,
+                    "words": [
+                      "chef's"
+                    ]
+                  }
+                ],
+                "key": "p2"
+              }
+            ],
+            "means": [
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "Teas"
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "cakes"
+                    ]
+                  },
+                  {
+                    "place": 2,
+                    "words": [
+                      "chef's"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "hot-beverage",
+                  "birthday-cake",
+                  "bowl-with-spoon"
+                ],
+                "says": "A perfect menu!"
+              },
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "Tea's"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "hot-beverage",
+                  "thinking-face"
+                ],
+                "says": "The tea's what?"
+              }
+            ]
           },
-          "answer": "1",
+          "answer": {
+            "picked": [
+              "Teas",
+              "cakes",
+              "chef's"
+            ]
+          },
           "react": {
-            "correct": "Yes! Just eggs.",
-            "other": "The eggs don't own anything. The farmer does own the gate."
+            "correct": "More than one tea owns nothing. But the chef owns the soup!",
+            "other": "Ask each one: does it own something?",
+            "p0": "Do the teas own anything?",
+            "p1": "Do the cakes own anything?",
+            "p2": "One chef has a special soup."
+          }
+        }
+      },
+      {
+        "say": "Its and it's! Try saying it is, and see if it works.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-swap",
+            "parts": [
+              [
+                "Its",
+                "It's"
+              ],
+              " a shame! The dog has lost ",
+              [
+                "it's",
+                "its"
+              ],
+              " bone, and ",
+              [
+                "its",
+                "it's"
+              ],
+              " sad."
+            ],
+            "start": {
+              "picked": [
+                "Its",
+                "it's",
+                "its"
+              ]
+            },
+            "goals": [
+              {
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "It's"
+                    ]
+                  }
+                ],
+                "key": "p0"
+              },
+              {
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "its"
+                    ]
+                  }
+                ],
+                "key": "p1"
+              },
+              {
+                "are": [
+                  {
+                    "place": 2,
+                    "words": [
+                      "it's"
+                    ]
+                  }
+                ],
+                "key": "p2"
+              }
+            ],
+            "means": [
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "It's"
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "its"
+                    ]
+                  },
+                  {
+                    "place": 2,
+                    "words": [
+                      "it's"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "dog",
+                  "bone"
+                ],
+                "says": "It is a shame. Poor dog!"
+              },
+              {
+                "when": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "it's"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "dog"
+                ],
+                "says": "The dog has lost it is bone?"
+              }
+            ]
+          },
+          "answer": {
+            "picked": [
+              "It's",
+              "its",
+              "it's"
+            ]
+          },
+          "react": {
+            "correct": "It's is always it is, or it has. Its is the owner!",
+            "other": "Say it is every time.",
+            "p0": "Say it is. Does it work?",
+            "p1": "The bone belongs to the dog. Say it is. Does it work?",
+            "p2": "Say it is. Does it work?"
           }
         }
       }
@@ -299,6 +529,313 @@
             "answer": "7",
             "answerText": "Lee's",
             "explain": "The Lees are a family: the Lees' car."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Mend the sign.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                [
+                  "Dog's",
+                  "Dogs"
+                ],
+                " welcome!"
+              ],
+              "start": {
+                "picked": [
+                  "Dog's"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "Dogs"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "Dogs"
+              ]
+            },
+            "answerText": "Dogs welcome!",
+            "explain": "The dogs own nothing here."
+          },
+          {
+            "band": 1,
+            "prompt": "Mend the sign.",
+            "widget": {
+              "type": "spell-shop",
+              "orders": [
+                {
+                  "word": "tomatoes",
+                  "pictures": [
+                    "tomato",
+                    "tomato"
+                  ],
+                  "clue": "Fresh __!"
+                }
+              ],
+              "keys": [
+                "'s",
+                "es",
+                "s",
+                "tomato"
+              ],
+              "start": {
+                "wrote": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "wrote": [
+                [
+                  "tomato",
+                  "es"
+                ]
+              ]
+            },
+            "answerText": "tomatoes",
+            "explain": "Just more than one tomato."
+          },
+          {
+            "band": 2,
+            "prompt": "Mend the note.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The ",
+                [
+                  "babys",
+                  "baby's"
+                ],
+                " cot is in ",
+                [
+                  "Grans",
+                  "Gran's"
+                ],
+                " room."
+              ],
+              "start": {
+                "picked": [
+                  "babys",
+                  "Grans"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "baby's"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "Gran's"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "baby's",
+                "Gran's"
+              ]
+            },
+            "answerText": "The baby's cot is in Gran's room.",
+            "explain": "The baby owns the cot, and Gran owns the room."
+          },
+          {
+            "band": 2,
+            "prompt": "Mend the sign.",
+            "widget": {
+              "type": "spell-shop",
+              "orders": [
+                {
+                  "word": "children's",
+                  "clue": "The __ library is upstairs."
+                }
+              ],
+              "keys": [
+                "'s",
+                "children",
+                "s",
+                "s'"
+              ],
+              "start": {
+                "wrote": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "wrote": [
+                [
+                  "children",
+                  "'s"
+                ]
+              ]
+            },
+            "answerText": "children's",
+            "explain": "There's no such word as childrens."
+          },
+          {
+            "band": 3,
+            "prompt": "Mend the note.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                [
+                  "Its",
+                  "It's"
+                ],
+                " raining, and the ",
+                [
+                  "hen's",
+                  "hens'"
+                ],
+                " house has lost ",
+                [
+                  "it's",
+                  "its"
+                ],
+                " door. All ten are wet!"
+              ],
+              "start": {
+                "picked": [
+                  "Its",
+                  "hen's",
+                  "it's"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "It's"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "hens'"
+                      ]
+                    },
+                    {
+                      "place": 2,
+                      "words": [
+                        "its"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "It's",
+                "hens'",
+                "its"
+              ]
+            },
+            "answerText": "It's raining, and the hens' house has lost its door. All ten are wet!",
+            "explain": "It is raining. Ten hens own the house. The house owns the door."
+          },
+          {
+            "band": 3,
+            "prompt": "Mend the note.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "Two ",
+                [
+                  "bus's",
+                  "buses"
+                ],
+                " were late, so the ",
+                [
+                  "team's",
+                  "teams"
+                ],
+                " missed ",
+                [
+                  "there",
+                  "their"
+                ],
+                " match."
+              ],
+              "start": {
+                "picked": [
+                  "bus's",
+                  "team's",
+                  "there"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "buses"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "teams"
+                      ]
+                    },
+                    {
+                      "place": 2,
+                      "words": [
+                        "their"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "buses",
+                "teams",
+                "their"
+              ]
+            },
+            "answerText": "Two buses were late, so the teams missed their match.",
+            "explain": "More than one bus and team. The match is theirs."
           }
         ]
       }

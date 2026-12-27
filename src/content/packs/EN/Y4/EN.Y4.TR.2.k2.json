@@ -18,94 +18,326 @@
     "title": "Choose your twin",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "[accept]: say yes / [except]: not including"
-          }
-        },
-        "say": "\"I accept the prize. Everyone except me got one.\""
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "[medal]: a prize / [meddle]: poke your nose in"
-          }
-        },
-        "say": "Win one. Don't do the other!"
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "trophy",
-            "alt": "trophy"
-          }
-        },
-        "say": "I wrote, \"Stop medalling with my things!\" What did I mean?",
+        "say": "I muddled up accept and except. One says yes, and one leaves something out! Swap them.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "trophy",
-              "alt": "trophy"
+            "type": "word-swap",
+            "parts": [
+              "I ",
+              [
+                "except",
+                "accept"
+              ],
+              " this prize. Everyone ",
+              [
+                "accept",
+                "except"
+              ],
+              " me got one!"
+            ],
+            "start": {
+              "picked": [
+                "except",
+                "accept"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "meddling",
-                "value": "meddling"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "accept"
+                    ]
+                  }
+                ],
+                "key": "p0"
               },
               {
-                "label": "medalling",
-                "value": "medalling"
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "except"
+                    ]
+                  }
+                ],
+                "key": "p1"
+              }
+            ],
+            "means": [
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "accept"
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "except"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "trophy",
+                  "grinning-face"
+                ],
+                "says": "Yes, please! And only you got one."
               },
               {
-                "label": "metalling",
-                "value": "metalling"
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "except"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "trophy",
+                  "thinking-face"
+                ],
+                "says": "All but this prize?"
+              },
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "accept"
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "accept"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "trophy"
+                ],
+                "says": "You took it! But the end is odd."
               }
             ]
           },
-          "answer": "meddling",
-          "diagnose": [
-            {
-              "response": "medalling",
-              "key": "homophone_swap"
-            }
-          ],
+          "answer": {
+            "picked": [
+              "accept",
+              "except"
+            ]
+          },
           "react": {
-            "correct": "Yes! Meddle: m, e, double d, l, e.",
-            "other": "To poke your nose in is to meddle.",
-            "homophone_swap": "As if they were giving them prizes!"
+            "correct": "Accept means say yes. Except means but not!",
+            "other": "Ex, like exit, leaves something out.",
+            "p0": "Which one means say yes to it?",
+            "p1": "Which one means all but me?"
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "\"The film had a big ___ on me.\" Write affect or effect.",
+        "say": "My brave dog won a prize for saving a duck. Write it, or you'll get trouble!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "fill-blanks",
-            "text": "{0}",
-            "blanks": [
+            "type": "spell-shop",
+            "orders": [
               {
-                "input": "text"
+                "word": "medal",
+                "pictures": [
+                  "trophy"
+                ],
+                "clue": "She won a gold __.",
+                "done": "Shiny!"
+              },
+              {
+                "word": "meddle",
+                "clue": "Don't __ with my things!",
+                "done": "Hands off!"
+              }
+            ],
+            "keys": [
+              "al",
+              "d",
+              "e",
+              "el",
+              "le",
+              "m"
+            ],
+            "sent": {
+              "meddle": {
+                "says": "That means poke your nose in! She wants a prize.",
+                "pictures": [
+                  "nose"
+                ]
+              },
+              "medal": {
+                "says": "Don't give a prize to my things?",
+                "pictures": [
+                  "trophy"
+                ]
+              }
+            },
+            "start": {
+              "wrote": [
+                [],
+                []
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "wrote": [
+              [
+                "m",
+                "e",
+                "d",
+                "al"
+              ],
+              [
+                "m",
+                "e",
+                "d",
+                "d",
+                "le"
+              ]
+            ]
+          },
+          "react": {
+            "correct": "A medal has an a in it, like a prize for an ace!",
+            "other": "One hangs round your neck. One means interfere."
+          }
+        }
+      },
+      {
+        "say": "Whose and who's, whether and weather. Put the right ones in!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-swap",
+            "parts": [
+              [
+                "Whose",
+                "Who's"
+              ],
+              " coming to the match? I don't know ",
+              [
+                "weather",
+                "whether"
+              ],
+              " it will rain. ",
+              [
+                "Who's",
+                "Whose"
+              ],
+              " umbrella is this?"
+            ],
+            "start": {
+              "picked": [
+                "Whose",
+                "weather",
+                "Who's"
+              ]
+            },
+            "goals": [
+              {
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "Who's"
+                    ]
+                  }
+                ],
+                "key": "p0"
+              },
+              {
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "whether"
+                    ]
+                  }
+                ],
+                "key": "p1"
+              },
+              {
+                "are": [
+                  {
+                    "place": 2,
+                    "words": [
+                      "Whose"
+                    ]
+                  }
+                ],
+                "key": "p2"
+              }
+            ],
+            "means": [
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "Who's"
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "whether"
+                    ]
+                  },
+                  {
+                    "place": 2,
+                    "words": [
+                      "Whose"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "umbrella",
+                  "soccer-ball"
+                ],
+                "says": "Who is coming? And who owns it? All clear!"
+              },
+              {
+                "when": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "weather"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "sun",
+                  "cloud-with-rain"
+                ],
+                "says": "I know the weather? Hmm, not here."
               }
             ]
           },
-          "answer": [
-            "effect"
-          ],
+          "answer": {
+            "picked": [
+              "Who's",
+              "whether",
+              "Whose"
+            ]
+          },
           "react": {
-            "correct": "Yes! After \"a\", it's a noun.",
-            "other": "\"A big\" needs a noun after it: effect."
+            "correct": "Who's is who is. Whose asks who owns it!",
+            "other": "Try saying who is in the gap.",
+            "p0": "Say who is. Does it fit?",
+            "p1": "Which one means if?",
+            "p2": "Who does it belong to?"
           }
         }
       }
@@ -369,6 +601,301 @@
               }
             ],
             "explain": "Whose bike: who owns it. Who's riding: who is."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Write the one that fits.",
+            "widget": {
+              "type": "spell-shop",
+              "orders": [
+                {
+                  "word": "grown",
+                  "pictures": [
+                    "seedling"
+                  ],
+                  "clue": "My plant has __!"
+                }
+              ],
+              "keys": [
+                "gr",
+                "n",
+                "oa",
+                "ow"
+              ],
+              "start": {
+                "wrote": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "wrote": [
+                [
+                  "gr",
+                  "ow",
+                  "n"
+                ]
+              ]
+            },
+            "answerText": "grown",
+            "explain": "Grown comes from grow. A groan is a moan."
+          },
+          {
+            "band": 1,
+            "prompt": "Swap in the right twins.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The bus ",
+                [
+                  "fair",
+                  "fare"
+                ],
+                " was one pound. That's ",
+                [
+                  "fare",
+                  "fair"
+                ],
+                "!"
+              ],
+              "start": {
+                "picked": [
+                  "fair",
+                  "fare"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "fare"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "fair"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "fare",
+                "fair"
+              ]
+            },
+            "answerText": "The bus fare was one pound. That's fair!",
+            "explain": "A fare is what you pay. Fair means just."
+          },
+          {
+            "band": 2,
+            "prompt": "Write the one that fits.",
+            "widget": {
+              "type": "spell-shop",
+              "orders": [
+                {
+                  "word": "guessed",
+                  "clue": "I __ the answer."
+                }
+              ],
+              "keys": [
+                "ed",
+                "guess",
+                "guest",
+                "t"
+              ],
+              "start": {
+                "wrote": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "wrote": [
+                [
+                  "guess",
+                  "ed"
+                ]
+              ]
+            },
+            "answerText": "guessed",
+            "explain": "Guessed is what you did. A guest is a visitor."
+          },
+          {
+            "band": 2,
+            "prompt": "Swap in the right twins.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The dog will ",
+                [
+                  "berry",
+                  "bury"
+                ],
+                " its bone in ",
+                [
+                  "piece",
+                  "peace"
+                ],
+                "."
+              ],
+              "start": {
+                "picked": [
+                  "berry",
+                  "piece"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "bury"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "peace"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "bury",
+                "peace"
+              ]
+            },
+            "answerText": "The dog will bury its bone in peace.",
+            "explain": "Bury means hide in the ground. Peace is quiet."
+          },
+          {
+            "band": 3,
+            "prompt": "Swap in the right word.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The film had a big ",
+                [
+                  "affect",
+                  "effect"
+                ],
+                " on me. It didn't ",
+                [
+                  "effect",
+                  "affect"
+                ],
+                " my sister."
+              ],
+              "start": {
+                "picked": [
+                  "affect",
+                  "effect"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "effect"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "affect"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "effect",
+                "affect"
+              ]
+            },
+            "answerText": "The film had a big effect on me. It didn't affect my sister.",
+            "explain": "An effect is a thing. To affect is to change something."
+          },
+          {
+            "band": 3,
+            "prompt": "Swap in the right words.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                [
+                  "Who's",
+                  "Whose"
+                ],
+                " bike is it, and ",
+                [
+                  "whose",
+                  "who's"
+                ],
+                " riding it?"
+              ],
+              "start": {
+                "picked": [
+                  "Who's",
+                  "whose"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "Whose"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "who's"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "Whose",
+                "who's"
+              ]
+            },
+            "answerText": "Whose bike is it, and who's riding it?",
+            "explain": "Whose asks who owns it. Who's means who is."
           }
         ]
       }
