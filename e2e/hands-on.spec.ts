@@ -1327,3 +1327,28 @@ test("a line graph is drawn point by point, and Pip shows how after two misses",
   await button(page, "Next ▶").click();
   await expect(bubble(page)).toContainText("My bean next!");
 });
+
+test("on a small phone, a long table of results is all in view, and the points go where they are tapped", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await openScienceStory(page, /^Being a scientist/, "Plot the pulse", "Y6");
+  expect(await page.locator(".v-table-wrap").evaluate((x) => x.scrollWidth - x.clientWidth)).toBeLessThanOrEqual(1);
+  const step = await page.evaluate(() => (window as PipWindow).__beat!.yourTurn!);
+  const [svg, dots] = [page.locator(".w-grid-input svg"), page.locator(".w-grid-input circle")];
+  const { grid } = step.widget as Extract<WidgetSpec, { type: "graph-draw" }>;
+  // From the lines' own numbers, not their boxes: Firefox gives a line with no stroke an empty box in the corner.
+  const place = await svg.evaluate((el) => {
+    const toScreen = (el as unknown as SVGSVGElement).getScreenCTM()!;
+    const starts = [...el.querySelectorAll("line")].map((l) => new DOMPoint(l.x1.baseVal.value, l.y1.baseVal.value).matrixTransform(toScreen));
+    const [xs, ys] = [starts.map((p) => p.x), starts.map((p) => p.y)];
+    return { left: Math.min(...xs), right: Math.max(...xs), top: Math.min(...ys), bottom: Math.max(...ys) };
+  });
+  const answer = step.answer as { x: number; y: number }[];
+  for (const [i, { x, y }] of answer.entries()) {
+    const at = { x: place.left + ((place.right - place.left) * x) / grid.x[1], y: place.bottom - ((place.bottom - place.top) * y) / grid.y[1] };
+    await page.mouse.click(at.x, at.y);
+    await expect(dots).toHaveCount(i + 1);
+    await expect(page.locator("div.w-grid-input")).toHaveAttribute("aria-label", new RegExp(`\\(${x}, ${y}\\)\\. Arrow`));
+  }
+  await button(page, "Check ✓").click();
+  await expect(bubble(page)).toContainText("One look tells you the whole story.");
+});

@@ -396,6 +396,7 @@ export const MORE_WIDGET_SPECS: Record<T, SpecDef> = {
       mode: s.opt(s.str(["line", "points"])),
       count: s.opt(s.int(2, 20)),
       snap: s.opt(s.num({ min: 0 })),
+      snapY: s.opt(s.num({ min: 0 })),
       join: s.opt(s.bool()),
       start: s.opt(s.arr(s.obj({ x: s.num(), y: s.num() }))),
     }),
@@ -403,7 +404,9 @@ export const MORE_WIDGET_SPECS: Record<T, SpecDef> = {
     answerProblems: (spec, a) => {
       if (!isPointList(a) || a.length < 2) return [`answer must be a list of at least two points`];
       if (spec.mode === "points" && spec.count && a.length !== spec.count) return [`answer must have ${spec.count} points`];
-      return a.every((p) => inGrid(spec.grid, p)) ? [] : [`a point is off the grid`];
+      if (!a.every((p) => inGrid(spec.grid, p))) return [`a point is off the grid`];
+      const [snapX, snapY] = [spec.snap ?? 1, spec.snapY ?? spec.snap ?? 1];
+      return spec.mode !== "points" || a.every((p) => onSnap(p.x, snapX) && onSnap(p.y, snapY)) ? [] : [`a point is between the places that a finger can reach: change snap or snapY`];
     },
   }),
 
