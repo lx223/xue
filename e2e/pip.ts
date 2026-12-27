@@ -17,6 +17,7 @@ import type { FindWork } from "../src/core/making/searching";
 import type { TestWork } from "../src/core/making/experiment";
 import type { LiveWork } from "../src/core/making/evolving";
 import type { StepWork } from "../src/core/making/living";
+import type { SpaceWork } from "../src/core/space/lab";
 import type { FeedWork } from "../src/core/making/feeding";
 import type { SortWork } from "../src/core/making/sorting";
 import type { LabWork } from "../src/core/making/materials";
@@ -402,6 +403,7 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
     case "food-web":
     case "who-survives":
     case "living-lab":
+    case "space-lab":
     case "word-machine":
     case "word-cut":
     case "word-squash":
@@ -1024,6 +1026,14 @@ export async function make(page: Page, widget: Extract<WidgetSpec, { type: Maker
       await root.locator(`[data-do="${did}"]`).click();
       if (await page.locator(".together[data-done]").isVisible()) return;
     }
+  } else if (widget.type === "space-lab") {
+    for (const did of (answer as SpaceWork).did.slice(widget.start.did.length)) {
+      const to = Number(did.split(":")[1]);
+      if (!did.startsWith("to:")) await root.locator(`[data-do="${did}"]`).click();
+      else if (widget.lab !== "stars") await root.getByRole("slider").fill(String(to));
+      else for (let n = (await root.locator(".space-spot[data-made]").count()) + 1; n <= to; n++) await root.locator(`[data-do="to:${n}"]`).click();
+      if (await page.locator(".together[data-done]").isVisible()) return;
+    }
   } else if (widget.type === "food-web") {
     for (const did of (answer as FeedWork).did.slice(widget.start.did.length)) {
       const [at, id] = did.split(":");
@@ -1190,7 +1200,7 @@ export function wrongAnswer(a: Answer, widget: WidgetSpec): Answer {
   if (widget.type === "equation-entry") return "1 = 2";
   if (widget.type === "single-choice" || widget.type === "audio-choice") return widget.options!.find((o) => o.value !== a)!.value;
   if (widget.type === "word-build" || widget.type === "sentence-build") return [...(a as string[])].reverse();
-  if (["text-editor", "circuit-build", "spreadsheet", "file-desk", "typing", "photo-editor", "stop-motion", "sound-editor", "shape-drawing", "website", "punctuate", "word-swap", "pegboard", "lucky-dip", "shape-moves", "balance-scale", "sentence-train", "pretend-screen", "network-build", "search-engine", "video-editor", "photo-tricks", "material-lab", "test-bench", "sorting-game", "food-web", "who-survives", "living-lab", "word-machine", "word-cut", "word-squash", "clue-hunt", "on-stage", "conversation", "word-homes", "cut-stick", "spell-shop"].includes(widget.type)) return (widget as Extract<WidgetSpec, { type: "text-editor" }>).start; // handed in as it was
+  if (["text-editor", "circuit-build", "spreadsheet", "file-desk", "typing", "photo-editor", "stop-motion", "sound-editor", "shape-drawing", "website", "punctuate", "word-swap", "pegboard", "lucky-dip", "shape-moves", "balance-scale", "sentence-train", "pretend-screen", "network-build", "search-engine", "video-editor", "photo-tricks", "material-lab", "test-bench", "sorting-game", "food-web", "who-survives", "living-lab", "space-lab", "word-machine", "word-cut", "word-squash", "clue-hunt", "on-stage", "conversation", "word-homes", "cut-stick", "spell-shop"].includes(widget.type)) return (widget as Extract<WidgetSpec, { type: "text-editor" }>).start; // handed in as it was
   if (widget.type === "database") return (widget.start ??= {});
   if (widget.type === "magnet-lab") return widget.start ?? { tried: [] };
   if (widget.type === "light-lab") return (widget.start ??= startOf(widget)); // handed in as it was
