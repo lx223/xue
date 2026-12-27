@@ -1,6 +1,6 @@
 // Side by side: two things that can only be compared fairly after something is done to them. Ribbons are lined up, towers come
-// down from their boxes, rows are matched one to one, a full jug is poured into the other, bars are cut into equal parts, and
-// numbers are moved until their places line up. Then the child says which is more.
+// down from their boxes, rows are matched one to one, a full jug is poured into the other, bars are cut into equal parts,
+// numbers are moved until their places line up, and money is counted. Then the child says which is more.
 import { ICON_NAMES, type IconName } from "../content/icon-names";
 import { s, type Schema } from "../schema";
 
@@ -21,7 +21,9 @@ export type Look =
    */
   | { kind: "line"; numbers: Pair<number>; min: number; max: number; every: number; mark?: number; snap: number; near?: number }
   /** Numbers in a place value chart, such as "0.48". */
-  | { kind: "places"; numbers: Pair<string> };
+  | { kind: "places"; numbers: Pair<string> }
+  /** Two purses of coins and notes to count, in pence. A number instead of coins is a price. */
+  | { kind: "coins"; piles: Pair<number[] | number> };
 export interface CompareProps {
   look: Look;
   names?: Pair<string>;
@@ -53,6 +55,8 @@ export interface CompareWork {
   /** jugs: which one was filled and poured into the other. */
   poured?: "a" | "b";
   bars?: Pair<Bar>;
+  /** coins: which have been counted from each purse, by their place in it. */
+  counted?: Pair<number[]>;
   /** places: the column being looked at, counted from the ones: tens is 1, tenths is −1. */
   col?: number;
   pick?: Pick;
@@ -97,6 +101,9 @@ export function fits(numbers: Pair<string>, i: 0 | 1, by: number): boolean {
 /** The first column, from the left, where the digits are not the same. An empty place counts as 0. */
 export const firstDifference = (numbers: Pair<string>) => columnsOf(numbers).find((c) => (digitAt(numbers[0], c) || "0") !== (digitAt(numbers[1], c) || "0"));
 
+export const total = (coins: number[]) => coins.reduce((sum, c) => sum + c, 0);
+/** What has been counted so far, in pence. */
+export const countedSoFar = (pile: number[], counted: number[] = []) => total(counted.map((n) => pile[n]));
 export function sizes(look: Look): Pair<number> {
   const both = <T>(p: Pair<T>, f: (x: T) => number): Pair<number> => [f(p[0]), f(p[1])];
   if (look.kind === "lengths") return look.long;
@@ -104,6 +111,7 @@ export function sizes(look: Look): Pair<number> {
   if (look.kind === "line") return look.numbers;
   if (look.kind === "jugs") return both(look.size, ([w, h]) => w * h);
   if (look.kind === "places") return both(look.numbers, Number);
+  if (look.kind === "coins") return both(look.piles, (p) => (typeof p === "number" ? p : total(p)));
   return both(look.make, (t) => {
     const { whole, n, d } = readFraction(t)!;
     return whole + n / d;
@@ -121,6 +129,7 @@ export function isFair({ look }: CompareProps, work: CompareWork): boolean {
   if (look.kind === "line") return look.numbers.every((_, i) => onSpot(look, work, i as 0 | 1));
   if (look.kind === "rows") return work.pairs === Math.min(...look.count);
   if (look.kind === "jugs") return !!work.poured;
+  if (look.kind === "coins") return look.piles.every((p, i) => typeof p === "number" || new Set(work.counted?.[i]).size === p.length);
   if (look.kind === "bars") return look.make.every((_, i) => barIs(look, work, i as 0 | 1));
   return !work.at?.some(Boolean) && work.col === firstDifference(look.numbers);
 }
@@ -171,6 +180,13 @@ export function compareProblems(spec: CompareProps & { start: CompareWork; goals
     else if (columnsOf(look.numbers).length > 8) out.push("too many places to fit on a phone");
     else if (look.numbers.some((_, i) => !fits(look.numbers, i as 0 | 1, spec.start.at?.[i] ?? 0))) out.push("a number starts off the side of the chart");
   }
+  if (look.kind === "coins") {
+    const counted = [spec.start, answer].flatMap((w) => w.counted?.map((c, i) => [c, look.piles[i]] as const) ?? []);
+    if (look.piles.every((p) => typeof p === "number")) out.push("one side needs coins to count");
+    if (look.piles.some((p) => typeof p !== "number" && p.some((c) => !MONEY.includes(c)))) out.push("there is no such coin or note");
+    if (counted.some(([c, p]) => new Set(c).size < c.length || c.some((n) => typeof p === "number" || n >= p.length))) out.push("a coin is counted twice, or isn't there");
+    if (!words) out.push("money needs words");
+  }
   if (less && !words) out.push("signs always say which is greater, so `less` needs words");
   if (words && words.length < 3 && truth(spec) === "same") out.push("they are the same, but that can't be said");
   if (!spec.goals.some((g) => g.fair)) out.push("a goal needs `fair`, or it can be guessed by looking");
@@ -179,6 +195,7 @@ export function compareProblems(spec: CompareProps & { start: CompareWork; goals
   return out;
 }
 
+const MONEY = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000];
 const pair = (x: Schema) => s.tuple(x, x);
 const BAR = s.obj({ cut: s.int(1, 12), on: s.int(0, 36) });
 export const COMPARE_WORK = s.obj({
@@ -186,6 +203,7 @@ export const COMPARE_WORK = s.obj({
   pairs: s.opt(s.int(0, 12)),
   poured: s.opt(s.str(["a", "b"])),
   bars: s.opt(pair(BAR)),
+  counted: s.opt(pair(s.arr(s.int(0, 9), 0, 10))),
   col: s.opt(s.int(-3, 7)),
   pick: s.opt(s.str(["a", "b", "same"])),
 });
@@ -199,6 +217,7 @@ export const COMPARE_PROPS = {
     jugs: s.obj({ kind: s.lit("jugs"), size: pair(pair(s.num({ min: 1, max: 10 }))) }),
     bars: s.obj({ kind: s.lit("bars"), make: pair(FRACTION), cuts: s.arr(s.int(1, 12), 1, 6) }),
     places: s.obj({ kind: s.lit("places"), numbers: pair(s.text()) }),
+    coins: s.obj({ kind: s.lit("coins"), piles: pair(s.union(s.int(1, 10_000), s.arr(s.int(1, 5000), 1, 10))) }),
   }),
   names: s.opt(pair(s.text())),
   ask: s.opt(s.text()),

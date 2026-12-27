@@ -1,3 +1,4 @@
+import { beside, readSize, saySize, sizeIs, sizeNote, sizeProblems, type SizeProps } from "../src/core/making/true-size";
 import { describe, expect, it } from "vitest";
 import { columnsOf, comparedIs, compareProblems, type CompareProps, type CompareWork, digitAt, firstDifference, fits, isFair, levels, truth } from "../src/core/making/comparing";
 import { canWrite, rub, send, sentenceFor, spellProblems, type SpellProps, spellingIs, write } from "../src/core/making/spelling";
@@ -28,6 +29,8 @@ import { PAST_TESTS } from "../src/core/making/past-tests";
 import { type SceneName, SCENES, type SceneProps, stepProblems, stepsAre, stepsNow } from "../src/core/making/living";
 import { canFeed, chainNow, feedIs, feedProblems, type FeedProps, LIVES, webNow } from "../src/core/making/feeding";
 import { equal, type FoldGoal, foldIs, foldProblems, type FoldProps, type FoldWork, matches, type PaperName, parts } from "../src/core/making/folding";
+import { patternIs, patternNow, patternProblems, type PatternProps, unitOf } from "../src/core/making/patterns";
+import { clockWords, digits, go, seasonOf, timeIs, timeNow, timeProblems, type TimeProps } from "../src/core/making/time-travel";
 import { hideIs, hideNow, hideProblems, type HideProps } from "../src/core/making/hiding";
 import { factsOf, FLATS } from "../src/core/making/shapes";
 import { answers, ASKS, finds, LOOKS, THINGS } from "../src/core/making/things";
@@ -1527,5 +1530,106 @@ describe("hide and seek", () => {
     const start = { did: [] };
     expect(hideProblems({ place: "table", who, by: "put", clues: ["inside the box"], start, goals: [{ done: true }] }, start)).toEqual(['there is no "inside the box" with the table']);
     expect(hideProblems({ place: "row", who, by: "tell", clues: ["left"], words: ["in the middle", "on the right"], start, goals: [{ done: true }] }, start)).toEqual(['nothing in `words` is true of "left"']);
+  });
+});
+
+describe("patterns", () => {
+  const row = ["star", "circle", "circle", "star", "circle", null] as PatternProps["row"];
+  const carpet: PatternProps = { by: "lay", on: "carpet", row, tray: ["star", "circle", "moon"] };
+  it("finds the part that repeats, once it is there twice", () => {
+    expect(unitOf(["red", "blue", "red", "blue", "red"])).toBe(2);
+    expect(unitOf(["red", "blue", "blue", "red", "blue"])).toBeUndefined(); // seen only once and a bit
+    expect(unitOf(row)).toBeUndefined();
+  });
+  it("wants the row to go on, not just to be full", () => {
+    expect(patternIs({ laid: ["circle"] }, { repeats: true }, carpet)).toBe(true);
+    expect(patternIs({ laid: ["star"] }, { repeats: true }, carpet)).toBe(false);
+    expect(patternNow(carpet, { laid: ["star"] })).toMatchObject({ ok: false });
+    const own: PatternProps = { ...carpet, row: [null, null, null, null] };
+    expect(patternIs({ laid: ["star", "star", "star", "star"] }, { repeats: true }, own)).toBe(false); // one tile is not a pattern
+    expect(patternIs({ laid: ["star", "moon", "star", "moon"] }, { repeats: 2 }, own)).toBe(true);
+  });
+  it("wants the smallest stamp that fits, and says where another goes wrong", () => {
+    const wall: PatternProps = { by: "stamp", on: "wall", row: ["red", "blue", "red", "blue", "red", "blue", "red", "blue"] };
+    expect(patternIs({ laid: [], did: [3, 2] }, { fits: true }, wall)).toBe(true);
+    expect(patternIs({ laid: [], did: [4] }, { fits: true }, wall)).toBe(false);
+    expect(patternNow(wall, { laid: [], did: [4] }).note).toContain("smaller stamp");
+    expect(patternNow(wall, { laid: [], did: [3] }).note).toBe("It doesn't fit! The stamp says red, but there's a blue.");
+  });
+  it("rejects gaps that can be filled in two ways, and a row that never repeats", () => {
+    const start = { laid: [] };
+    expect(patternProblems({ ...carpet, start, goals: [{ repeats: true }] }, { laid: ["circle"] })).toEqual([]);
+    expect(patternProblems({ ...carpet, row: ["star", null, null, null], start, goals: [{ repeats: true }] }, { laid: ["moon", "star", "moon"] })).toContain("the gaps can be filled in more than one way");
+    expect(patternProblems({ by: "stamp", on: "wall", row: ["red", "blue", "blue", "green"], start, goals: [{ fits: true }] }, { laid: [], did: [2] })).toContain("the row doesn't repeat, so no stamp fits");
+  });
+});
+
+describe("true size", () => {
+  const bug: SizeProps = { things: [{ thing: "ladybird", of: "long", sizes: ["7 mm", "7 cm", "7 m"] }] };
+  const spec = (things: SizeProps["things"], set = [0]) => sizeProblems({ things, start: { set: [-1] }, goals: [{ right: true }] }, { set });
+  it("reads sizes and says them", () => {
+    expect(readSize("1,500 m")?.value).toBe(1_500_000);
+    expect(readSize("−18 °C")?.value).toBe(-18);
+    expect(readSize("7 bananas")).toBeUndefined();
+    expect(["1 mm", "7 mm", "−5 °C", "6 feet"].map(saySize)).toEqual(["1 millimetre", "7 millimetres", "minus 5 degrees Celsius", "6 feet"]);
+  });
+  it("shows what a size is like, without the thing itself", () => {
+    expect(bug.things[0].sizes.map((t) => beside("ladybird", t).say)).toEqual(["as long as 7 grains of sand", "as long as 7 finger ends", "as long as 2 cars"]);
+    expect(beside("car", "4 m").say).toBe("as long as 4 big steps");
+    expect(beside("door", "2 mm").say).toBe("as tall as 2 grains of sand");
+    expect(beside("bath", "100 ml").say).toBe("as much as 2 egg cups");
+    expect(beside("bathwater", "80 °C").say).toBe("hot enough to burn you");
+    expect(sizeNote({ thing: "cat", of: "heavy", sizes: [] }, "9 miles")).toBe("Miles measure how long something is!");
+  });
+  it("only calls a size right if it can be true", () => {
+    expect([0, 1, 2, -1].map((n) => sizeIs({ set: [n] }, { right: true }, bug))).toEqual([true, false, false, false]);
+    expect(sizeIs({ set: [2] }, { try: { item: 0, size: "7 m" } }, bug)).toBe(true);
+  });
+  it("finds things that can't be answered", () => {
+    expect(spec(bug.things)).toEqual([]);
+    expect(spec([{ thing: "ladybird", of: "long", sizes: ["7 mm", "8 mm"] }]).join()).toContain("exactly one size must be true");
+    expect(spec([{ thing: "ladybird", of: "hot", sizes: ["7 °C", "8 °C"] }]).join()).toContain("add it to REAL");
+    expect(spec([{ thing: "ladybird", of: "long", sizes: ["7 mm", "8 steps"] }]).join()).toContain("isn't a size");
+  });
+});
+describe("counting two purses", () => {
+  const look = { kind: "coins" as const, piles: [[10, 10], [5, 2, 2, 1, 1]] as [number[], number[]] };
+  it("is fair when every coin is counted", () => {
+    expect(isFair({ look }, { counted: [[0, 1], [0, 1, 2, 3]] })).toBe(false);
+    expect(isFair({ look }, { counted: [[1, 0], [0, 1, 2, 3, 4]] })).toBe(true);
+    expect(isFair({ look: { ...look, piles: [[10, 10], 15] } }, { counted: [[0, 1], []] })).toBe(true);
+    expect(truth({ look })).toBe("a");
+  });
+  it("says what is wrong", () => {
+    const bad = compareProblems({ look: { ...look, piles: [[3], 15] }, start: {}, goals: [{ fair: true }] }, { counted: [[0, 0], []], pick: "b" }).join();
+    expect(bad).toContain("no such coin");
+    expect(bad).toContain("counted twice");
+    expect(bad).toContain("money needs words");
+  });
+});
+describe("the time machine", () => {
+  const week: TimeProps = { trip: "week", foggy: true, stops: [{ say: "Go to tomorrow.", at: 0 }] };
+  const day: TimeProps = { trip: "day", step: 15, clocks: ["face"], stops: [{ say: "Go to quarter past 5.", at: 1035 }, { say: "Go to quarter to 5.", at: 1005 }] };
+  it("goes round from the end to the start, both ways", () => {
+    expect(go("week", 6, 1)).toBe(0);
+    expect(go("year", 0, -1)).toBe(11);
+    expect(go("day", 30, -60)).toBe(1410);
+  });
+  it("knows the seasons of the months, and what each clock shows", () => {
+    expect([11, 0, 1, 2, 5, 8, 10].map(seasonOf)).toEqual([3, 3, 3, 0, 1, 2, 2]);
+    expect([0, 45, 720, 1185].map((at) => digits(at, "ampm"))).toEqual(["12:00 a.m.", "12:45 a.m.", "12:00 p.m.", "7:45 p.m."]);
+    expect([0, 1185].map((at) => digits(at, "24"))).toEqual(["00:00", "19:45"]);
+    expect([705, 765, 1050].map((at) => clockWords(at))).toEqual(["quarter to 12", "quarter to 1", "half past 5"]);
+  });
+  it("says where a wrong stop is, and which of two times is earlier", () => {
+    expect(timeNow(week, { at: 5, did: [5] })).toMatchObject({ ok: false, note: "Oh! It's Saturday. It's the weekend! Pip goes to the park." });
+    expect(timeIs({ at: 0, did: [5, 0] }, { done: true }, week)).toBe(true);
+    expect(timeNow(day, { at: 1005, did: [1035, 1005] }).note).toBe("Yes! It's quarter to 5. That's earlier than quarter past 5.");
+  });
+  it("rejects a stop that the steps never reach", () => {
+    const goals = [{ done: true as const }];
+    expect(timeProblems({ ...day, start: { at: 960, did: [] }, goals }, { at: 1005, did: [1035, 1005] })).toEqual([]);
+    expect(timeProblems({ ...day, start: { at: 970, did: [] }, goals }, { at: 1005, did: [1035, 1005] })).toContain("5:15 can't be reached from 4:10");
+    expect(timeProblems({ ...week, step: 5, start: { at: 6, did: [] }, goals }, { at: 0, did: [0] })).toContain("a day needs `clocks` and `step`, and nothing else has them");
   });
 });

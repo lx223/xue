@@ -18,189 +18,129 @@
     "title": "Hours first",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "clock",
-                "h": 8,
-                "m": 42
-              },
-              {
-                "kind": "clock",
-                "h": 8,
-                "m": 27
-              }
-            ]
-          }
-        },
-        "seconds": 6,
-        "say": "Two buses leave {setting} this morning, at these times. Which bus leaves earlier?"
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "clock",
-                "h": 8,
-                "m": 42,
-                "style": "digital"
-              },
-              {
-                "kind": "clock",
-                "h": 8,
-                "m": 27,
-                "style": "digital"
-              }
-            ]
-          },
-          "caption": "same hour: compare the minutes"
-        },
-        "seconds": 9,
-        "say": "Both are after 8 o'clock, so the hours match. Now compare the minutes: 27 is less than 42. So 8:27 is earlier."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "hours first",
-          "sub": "then the minutes"
-        },
-        "seconds": 6,
-        "say": "Always look at the hours first. Only when the hours are the same do the minutes decide."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "clock",
-                "h": 4,
-                "m": 50,
-                "style": "digital"
-              },
-              {
-                "kind": "clock",
-                "h": 5,
-                "m": 10,
-                "style": "digital"
-              }
-            ]
-          }
-        },
-        "seconds": 6,
-        "say": "Which time is later? 50 is more than 10, so 4:50 is later! Which time is really later, {name}?",
+        "say": "Two buses go to the future: at 8:27 and 8:42. Catch the earlier one! Then see the other go.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "row",
-              "items": [
-                {
-                  "kind": "clock",
-                  "h": 4,
-                  "m": 50,
-                  "style": "digital"
-                },
-                {
-                  "kind": "clock",
-                  "h": 5,
-                  "m": 10,
-                  "style": "digital"
-                }
-              ]
-            },
-            "options": [
+            "type": "time-machine",
+            "trip": "day",
+            "step": 1,
+            "clocks": [
+              "face",
+              "digital"
+            ],
+            "stops": [
               {
-                "label": "4:50",
-                "value": "4:50"
+                "say": "Catch the earlier bus.",
+                "at": 507
               },
               {
-                "label": "5:10",
-                "value": "5:10"
+                "say": "See the later bus go.",
+                "at": 522
+              }
+            ],
+            "start": {
+              "at": 500,
+              "did": []
+            },
+            "goals": [
+              {
+                "done": true
               }
             ]
           },
-          "answer": "5:10",
-          "diagnose": [
-            {
-              "response": "4:50",
-              "key": "minutes_first"
-            }
-          ],
+          "answer": {
+            "at": 522,
+            "did": [
+              507,
+              522
+            ]
+          },
           "react": {
-            "correct": "Yes! Look at the hours first: 5 is after 4. So 5:10 is later, even with fewer minutes.",
-            "minutes_first": "That's what I did! But the hours come first. 5 o'clock comes after 4 o'clock, so 5:10 is later.",
-            "other": "Compare the hours first: 5 comes after 4. 5:10 is later."
+            "correct": "The hour is the same, so the minutes decide. 27 is less than 42!",
+            "other": "Both hours are 8. Which minutes are fewer?"
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "clock",
-                "h": 6,
-                "m": 55
-              },
-              {
-                "kind": "clock",
-                "h": 7,
-                "m": 5
-              }
-            ]
-          }
-        },
-        "seconds": 5,
-        "say": "Your turn. Which clock shows the earlier time?",
+        "say": "50 is more than 10. So I say 4:50 is later than 5:10! Land at them both.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "words",
-              "text": "Which is earlier?"
-            },
-            "options": [
+            "type": "time-machine",
+            "trip": "day",
+            "step": 5,
+            "clocks": [
+              "face",
+              "digital"
+            ],
+            "stops": [
               {
-                "label": "A",
-                "value": "A",
-                "visual": {
-                  "kind": "clock",
-                  "h": 6,
-                  "m": 55
-                }
+                "say": "Land at 4:50.",
+                "at": 1010
               },
               {
-                "label": "B",
-                "value": "B",
-                "visual": {
-                  "kind": "clock",
-                  "h": 7,
-                  "m": 5
-                }
+                "say": "Land at 5:10.",
+                "at": 1030
+              }
+            ],
+            "start": {
+              "at": 1000,
+              "did": []
+            },
+            "goals": [
+              {
+                "done": true
               }
             ]
           },
-          "answer": "A",
-          "diagnose": [
-            {
-              "response": "B",
-              "key": "hour_hand_ignores_minutes"
-            }
+          "answer": {
+            "at": 1030,
+            "did": [
+              1010,
+              1030
+            ]
+          },
+          "react": {
+            "correct": "You went on, so 5:10 is later. Always look at the hours first!",
+            "other": "Which hour comes first?"
+          }
+        }
+      },
+      {
+        "say": "My landing notes are all muddled. Put them in order!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "drag-order",
+            "items": [
+              {
+                "label": "7:30",
+                "value": "7:30"
+              },
+              {
+                "label": "8:02",
+                "value": "8:02"
+              },
+              {
+                "label": "6:55",
+                "value": "6:55"
+              },
+              {
+                "label": "7:05",
+                "value": "7:05"
+              }
+            ]
+          },
+          "answer": [
+            "6:55",
+            "7:05",
+            "7:30",
+            "8:02"
           ],
           "react": {
-            "correct": "Yes! Clock A is 6:55: the short hand hasn't reached the 7 yet. Clock B is 7:05. So A is earlier.",
-            "hour_hand_ignores_minutes": "In clock A, the short hand is nearly at 7, but not there yet. A is 6:55, so it's earlier than 7:05.",
-            "other": "Clock A shows 6:55 and clock B shows 7:05. 6 o'clock comes before 7, so A is earlier."
+            "correct": "Hours first, then minutes. Now I know when I've been!",
+            "other": "Find the smallest hour. Then look at the minutes."
           }
         }
       }
@@ -564,6 +504,208 @@
             "earlier_later_confused"
           ]
         }
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "3:15 or 3:40? Land at the later time.",
+            "widget": {
+              "type": "time-machine",
+              "trip": "day",
+              "step": 5,
+              "clocks": [
+                "digital"
+              ],
+              "stops": [
+                {
+                  "say": "Land at the later time.",
+                  "at": 940
+                }
+              ],
+              "start": {
+                "at": 900,
+                "did": []
+              },
+              "goals": [
+                {
+                  "done": true
+                }
+              ]
+            },
+            "answer": {
+              "at": 940,
+              "did": [
+                940
+              ]
+            },
+            "answerText": "3:40",
+            "explain": "The hours match, and 40 is more than 15."
+          },
+          {
+            "band": 1,
+            "prompt": "Put the times in order. Start with the earliest.",
+            "widget": {
+              "type": "drag-order",
+              "items": [
+                {
+                  "label": "2:50",
+                  "value": "2:50"
+                },
+                {
+                  "label": "2:05",
+                  "value": "2:05"
+                },
+                {
+                  "label": "2:25",
+                  "value": "2:25"
+                }
+              ]
+            },
+            "answer": [
+              "2:05",
+              "2:25",
+              "2:50"
+            ],
+            "answerText": "2:05, 2:25, 2:50",
+            "explain": "The hours match, so look at the minutes."
+          },
+          {
+            "band": 2,
+            "prompt": "9:55 or 10:05? Land at the earlier time.",
+            "widget": {
+              "type": "time-machine",
+              "trip": "day",
+              "step": 5,
+              "clocks": [
+                "digital"
+              ],
+              "stops": [
+                {
+                  "say": "Land at the earlier time.",
+                  "at": 595
+                }
+              ],
+              "start": {
+                "at": 585,
+                "did": []
+              },
+              "goals": [
+                {
+                  "done": true
+                }
+              ]
+            },
+            "answer": {
+              "at": 595,
+              "did": [
+                595
+              ]
+            },
+            "answerText": "9:55",
+            "explain": "9 comes before 10."
+          },
+          {
+            "band": 2,
+            "prompt": "Put the times in order. Start with the earliest.",
+            "widget": {
+              "type": "drag-order",
+              "items": [
+                {
+                  "label": "6:31",
+                  "value": "6:31"
+                },
+                {
+                  "label": "6:09",
+                  "value": "6:09"
+                },
+                {
+                  "label": "5:48",
+                  "value": "5:48"
+                }
+              ]
+            },
+            "answer": [
+              "5:48",
+              "6:09",
+              "6:31"
+            ],
+            "answerText": "5:48, 6:09, 6:31",
+            "explain": "5 comes before 6, so 5:48 is first."
+          },
+          {
+            "band": 3,
+            "prompt": "Put these morning times in order. Start with the earliest.",
+            "widget": {
+              "type": "drag-order",
+              "items": [
+                {
+                  "label": "five past 7",
+                  "value": "five past 7"
+                },
+                {
+                  "label": "6:58",
+                  "value": "6:58"
+                },
+                {
+                  "label": "ten to 7",
+                  "value": "ten to 7"
+                },
+                {
+                  "label": "7 o'clock",
+                  "value": "7 o'clock"
+                }
+              ]
+            },
+            "answer": [
+              "ten to 7",
+              "6:58",
+              "7 o'clock",
+              "five past 7"
+            ],
+            "answerText": "ten to 7, 6:58, 7 o'clock, five past 7",
+            "explain": "Ten to 7 is 6:50."
+          },
+          {
+            "band": 3,
+            "prompt": "11:45 a.m. or 12:15 p.m.? Land at the later time.",
+            "widget": {
+              "type": "time-machine",
+              "trip": "day",
+              "step": 15,
+              "clocks": [
+                "ampm"
+              ],
+              "stops": [
+                {
+                  "say": "Land at the later time.",
+                  "at": 735
+                }
+              ],
+              "start": {
+                "at": 690,
+                "did": []
+              },
+              "goals": [
+                {
+                  "done": true
+                }
+              ]
+            },
+            "answer": {
+              "at": 735,
+              "did": [
+                735
+              ]
+            },
+            "answerText": "12:15 p.m.",
+            "explain": "12:15 p.m. is just after noon."
+          }
+        ]
       }
     }
   ],

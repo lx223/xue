@@ -1,10 +1,11 @@
 // Side by side: make two things fair to compare, then say which is more. Slide ribbons and towers until they start together,
 // tap to join two rows one to one, pour a full jug into the other, cut and colour bars, or move numbers until their places
-// line up and look for the first place where they differ.
+// line up and look for the first place where they differ, or tap coins to count two purses.
 import { Button } from "@ui-sdk/react/button";
 import { type PointerEvent, type ReactNode, useRef, useState } from "react";
-import { type Bar, barIs, barsFor, columnsOf, type CompareProps, type CompareWork, digitAt, fits, isFair, levels, type Look, namesOf, onSpot, type Pair, type Pick, readFraction, SPACE } from "../../core/making/comparing";
+import { type Bar, barIs, barsFor, columnsOf, type CompareProps, type CompareWork, countedSoFar, digitAt, fits, isFair, levels, type Look, namesOf, onSpot, type Pair, type Pick, readFraction, sizes, SPACE } from "../../core/making/comparing";
 import { speak } from "../../ui/speech";
+import { MoneySVG, moneyLabel } from "../../visuals/coins";
 import { iconUrl } from "../../visuals/more";
 import { VisualView } from "../../visuals/views";
 import { defineWidget } from "../types";
@@ -41,6 +42,7 @@ export const widget = defineWidget("side-by-side", ({ spec, onAnswer, onWork }) 
       {look.kind === "jugs" && <Jugs look={look} {...props} />}
       {look.kind === "bars" && <Bars look={look} {...props} />}
       {look.kind === "places" && <Places look={look} {...props} />}
+      {look.kind === "coins" && <Coins look={look} {...props} />}
       {spec.goals.some((g) => g.pick) && <Picks spec={spec} names={names} pick={work.pick} onPick={(pick) => change({ pick })} />}
       <div className="w-check">
         <Button className="btn btn-go" onClick={() => onAnswer(work)}>
@@ -346,6 +348,48 @@ function Places({ look, names, work, change }: Part<"places">) {
       ))}
       {loose && <Nudges names={names} can={(i, way) => fits(look.numbers, i, at[i] + way)} go={(i, way) => move(i, way)} />}
       <p>{loose && at.some(Boolean) ? "Move them until the ones are in the O column." : "From the left, tap the first place where they are different."}</p>
+    </div>
+  );
+}
+
+/** Tap each coin to count it. It joins a bar that is as long as the money is worth, so 5 little coins can be shorter than one. */
+function Coins({ look, names, work, fair, change }: Part<"coins">) {
+  const counted: Pair<number[]> = work.counted ?? [[], []];
+  const worth = sizes(look);
+  const most = Math.max(...worth);
+  const count = (i: 0 | 1, n: number) => {
+    const next = [...counted[i], n];
+    void speak(moneyLabel(countedSoFar(look.piles[i] as number[], next)));
+    change({ counted: swap(counted, i, next) });
+  };
+  return (
+    <div className="sb-coins">
+      {BOTH.map((i) => {
+        const pile = look.piles[i];
+        const price = typeof pile === "number";
+        const now = price ? pile : countedSoFar(pile, counted[i]);
+        return (
+          <div key={i} className="sb-purse" role="group" aria-label={names[i]}>
+            <p>
+              <b>{names[i]}</b> <span aria-live="polite">{moneyLabel(now)}</span>
+            </p>
+            {!price && (
+              <div className="sb-money">
+                {pile.map((c, n) => (
+                  <Button key={n} disabled={counted[i].includes(n)} aria-label={`count ${moneyLabel(c)}`} onClick={() => count(i, n)}>
+                    <MoneySVG value={c} size={c >= 500 ? 0.55 : 0.5} />
+                  </Button>
+                ))}
+              </div>
+            )}
+            <div className="sb-worth" aria-hidden="true">
+              {price ? <i style={{ width: `${(100 * pile) / most}%`, background: PALE[i], borderColor: TONE[i] }} /> : counted[i].map((n) => <i key={n} style={{ width: `${(100 * pile[n]) / most}%`, background: PALE[i], borderColor: TONE[i] }} />)}
+              {fair && <u style={{ left: `${(100 * Math.min(...worth)) / most}%` }} />}
+            </div>
+          </div>
+        );
+      })}
+      {!fair && <p className="sb-tip">Tap the coins to count them. Biggest first is easiest!</p>}
     </div>
   );
 }

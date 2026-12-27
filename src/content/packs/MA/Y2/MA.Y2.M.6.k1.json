@@ -18,178 +18,129 @@
     "title": "Hours first",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "clock",
-                "h": 3,
-                "m": 0
-              },
-              {
-                "kind": "clock",
-                "h": 4,
-                "m": 0
-              }
-            ]
-          },
-          "caption": "3 o'clock and 4 o'clock"
-        },
-        "seconds": 5,
-        "say": "We can go to {setting} at 3 o'clock or at 4 o'clock. Which is earlier?"
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "clock",
-                "h": 3,
-                "m": 30
-              },
-              {
-                "kind": "clock",
-                "h": 4,
-                "m": 15
-              }
-            ]
-          },
-          "caption": "half past 3 and quarter past 4"
-        },
-        "seconds": 6,
-        "say": "Look at the hours first. 3 comes before 4. So half past 3 is earlier than quarter past 4."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Hours first",
-          "sub": "same hour? look at the minutes"
-        },
-        "seconds": 5,
-        "say": "If the hour is the same, look at the minutes. Quarter past 3 is earlier than half past 3."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "clock",
-                "h": 5,
-                "m": 15
-              },
-              {
-                "kind": "clock",
-                "h": 4,
-                "m": 45
-              }
-            ]
-          },
-          "caption": "Which is later?"
-        },
-        "seconds": 6,
-        "say": "Quarter past 5, or quarter to 5? 45 is more than 15, so quarter to 5 is later. Right, {name}?",
+        "say": "The clock tower needs you! Go to half past 3, then to quarter past 4.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "words",
-              "text": "Which time is later?"
-            },
-            "options": [
+            "type": "time-machine",
+            "trip": "day",
+            "step": 15,
+            "clocks": [
+              "face",
+              "digital"
+            ],
+            "stops": [
               {
-                "label": "quarter past 5",
-                "value": "5:15",
-                "visual": {
-                  "kind": "clock",
-                  "h": 5,
-                  "m": 15
-                }
+                "say": "Go to half past 3.",
+                "at": 930
               },
               {
-                "label": "quarter to 5",
-                "value": "4:45",
-                "visual": {
-                  "kind": "clock",
-                  "h": 4,
-                  "m": 45
-                }
+                "say": "Go to quarter past 4.",
+                "at": 975
+              }
+            ],
+            "start": {
+              "at": 900,
+              "did": []
+            },
+            "goals": [
+              {
+                "done": true
               }
             ]
           },
-          "answer": "5:15",
-          "diagnose": [
-            {
-              "response": "4:45",
-              "key": "minutes_first"
-            }
-          ],
+          "answer": {
+            "at": 975,
+            "did": [
+              930,
+              975
+            ]
+          },
           "react": {
-            "correct": "Yes! Quarter to 5 is before 5 o'clock. Quarter past 5 is after it, so it's later.",
-            "minutes_first": "That's what I did! But quarter to 5 comes before 5 o'clock. Quarter past 5 is later.",
-            "other": "Quarter to 5 is 4:45, before 5 o'clock. Quarter past 5 is 5:15, so it's later."
+            "correct": "You went on, so quarter past 4 is later. Look at the hour first!",
+            "other": "Press 1 hour, or 15 min."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
+        "say": "45 is more than 15. So I say quarter to 5 is later than quarter past 5! Go to them both.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "time-machine",
+            "trip": "day",
+            "step": 15,
+            "clocks": [
+              "face",
+              "digital"
+            ],
+            "stops": [
               {
-                "kind": "clock",
-                "h": 2,
-                "m": 10
+                "say": "Go to quarter past 5.",
+                "at": 1035
               },
               {
-                "kind": "clock",
-                "h": 2,
-                "m": 35
+                "say": "Now go to quarter to 5.",
+                "at": 1005
+              }
+            ],
+            "start": {
+              "at": 960,
+              "did": []
+            },
+            "goals": [
+              {
+                "done": true
               }
             ]
           },
-          "caption": "Which is earlier?"
-        },
-        "seconds": 4,
-        "say": "Your turn. Which is earlier, 2:10 or 2:35?",
+          "answer": {
+            "at": 1005,
+            "did": [
+              1035,
+              1005
+            ]
+          },
+          "react": {
+            "correct": "You had to go back! Quarter to 5 is 4:45. The hour is 4, so it's earlier.",
+            "other": "Quarter to 5 comes before 5 o'clock."
+          }
+        }
+      },
+      {
+        "say": "I'm late! The show starts at 2:35. I got there at 2:10. Put all my times in order.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "words",
-              "text": "Which time is earlier?"
-            },
-            "options": [
+            "type": "drag-order",
+            "items": [
               {
-                "label": "2:10",
-                "value": "2:10",
-                "visual": {
-                  "kind": "clock",
-                  "h": 2,
-                  "m": 10
-                }
+                "label": "3:05",
+                "value": "3:05"
               },
               {
                 "label": "2:35",
-                "value": "2:35",
-                "visual": {
-                  "kind": "clock",
-                  "h": 2,
-                  "m": 35
-                }
+                "value": "2:35"
+              },
+              {
+                "label": "3:20",
+                "value": "3:20"
+              },
+              {
+                "label": "2:10",
+                "value": "2:10"
               }
             ]
           },
-          "answer": "2:10",
+          "answer": [
+            "2:10",
+            "2:35",
+            "3:05",
+            "3:20"
+          ],
           "react": {
-            "correct": "Yes! Same hour, so look at the minutes. Ten past two comes before 2:35.",
-            "other": "Both are after 2 o'clock. Ten past comes before twenty-five to three, so 2:10 is earlier."
+            "correct": "I was early after all! Same hour? Then look at the minutes.",
+            "other": "Look at the hours first. Then look at the minutes."
           }
         }
       }
@@ -468,6 +419,209 @@
         ],
         "answerText": "{sa}, {tw}",
         "band3Trap": "different hours with the minutes pointing the other way (4:45 vs 5:15)"
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Half past 6, or half past 7? Go to the earlier time.",
+            "widget": {
+              "type": "time-machine",
+              "trip": "day",
+              "step": 30,
+              "clocks": [
+                "face"
+              ],
+              "stops": [
+                {
+                  "say": "Go to the earlier time.",
+                  "at": 1110
+                }
+              ],
+              "start": {
+                "at": 1020,
+                "did": []
+              },
+              "goals": [
+                {
+                  "done": true
+                }
+              ]
+            },
+            "answer": {
+              "at": 1110,
+              "did": [
+                1110
+              ]
+            },
+            "answerText": "6:30",
+            "explain": "6 comes before 7."
+          },
+          {
+            "band": 1,
+            "prompt": "Put the times in order. Start with the earliest.",
+            "widget": {
+              "type": "drag-order",
+              "items": [
+                {
+                  "label": "1:45",
+                  "value": "1:45"
+                },
+                {
+                  "label": "1:15",
+                  "value": "1:15"
+                },
+                {
+                  "label": "1:30",
+                  "value": "1:30"
+                }
+              ]
+            },
+            "answer": [
+              "1:15",
+              "1:30",
+              "1:45"
+            ],
+            "answerText": "1:15, 1:30, 1:45",
+            "explain": "The hour is the same, so look at the minutes."
+          },
+          {
+            "band": 2,
+            "prompt": "Quarter past 9, or quarter to 9? Go to the later time.",
+            "widget": {
+              "type": "time-machine",
+              "trip": "day",
+              "step": 15,
+              "clocks": [
+                "face"
+              ],
+              "stops": [
+                {
+                  "say": "Go to the later time.",
+                  "at": 555
+                }
+              ],
+              "start": {
+                "at": 480,
+                "did": []
+              },
+              "goals": [
+                {
+                  "done": true
+                }
+              ]
+            },
+            "answer": {
+              "at": 555,
+              "did": [
+                555
+              ]
+            },
+            "answerText": "9:15",
+            "explain": "Quarter to 9 comes before 9 o'clock."
+          },
+          {
+            "band": 2,
+            "prompt": "Put the times in order. Start with the earliest.",
+            "widget": {
+              "type": "drag-order",
+              "items": [
+                {
+                  "label": "4:20",
+                  "value": "4:20"
+                },
+                {
+                  "label": "3:50",
+                  "value": "3:50"
+                },
+                {
+                  "label": "4:05",
+                  "value": "4:05"
+                }
+              ]
+            },
+            "answer": [
+              "3:50",
+              "4:05",
+              "4:20"
+            ],
+            "answerText": "3:50, 4:05, 4:20",
+            "explain": "3 comes before 4, so 3:50 is first."
+          },
+          {
+            "band": 3,
+            "prompt": "Put the times in order. Start with the earliest.",
+            "widget": {
+              "type": "drag-order",
+              "items": [
+                {
+                  "label": "quarter past 6",
+                  "value": "quarter past 6"
+                },
+                {
+                  "label": "quarter to 6",
+                  "value": "quarter to 6"
+                },
+                {
+                  "label": "half past 6",
+                  "value": "half past 6"
+                },
+                {
+                  "label": "6 o'clock",
+                  "value": "6 o'clock"
+                }
+              ]
+            },
+            "answer": [
+              "quarter to 6",
+              "6 o'clock",
+              "quarter past 6",
+              "half past 6"
+            ],
+            "answerText": "quarter to 6, 6 o'clock, quarter past 6, half past 6",
+            "explain": "Quarter to 6 comes before 6 o'clock."
+          },
+          {
+            "band": 3,
+            "prompt": "Go to a time 15 minutes earlier than 8 o'clock.",
+            "widget": {
+              "type": "time-machine",
+              "trip": "day",
+              "step": 15,
+              "clocks": [
+                "face",
+                "digital"
+              ],
+              "stops": [
+                {
+                  "say": "Go 15 minutes earlier.",
+                  "at": 465
+                }
+              ],
+              "start": {
+                "at": 480,
+                "did": []
+              },
+              "goals": [
+                {
+                  "done": true
+                }
+              ]
+            },
+            "answer": {
+              "at": 465,
+              "did": [
+                465
+              ]
+            },
+            "answerText": "7:45",
+            "explain": "15 minutes before 8:00 is 7:45."
+          }
+        ]
       }
     }
   ],

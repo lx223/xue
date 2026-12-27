@@ -18,138 +18,130 @@
     "title": "Keep counting past 12",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "number_line",
-            "min": 0,
-            "max": 24,
-            "step": 1,
-            "labelEvery": 3,
-            "marks": [
-              9,
-              15
-            ]
-          }
-        },
-        "say": "A day is 24 hours. After 12, a 24-hour clock doesn't start again. It goes on to 13, 14, 15…",
-        "seconds": 9
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "3 p.m. = 15:00",
-          "sub": "3 + 12 = 15"
-        },
-        "say": "The {items} show opens at 3 p.m. Add 12 to the hour: 3 + 12 = 15.",
-        "seconds": 8
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "8:20 a.m. = 08:20"
-        },
-        "say": "Morning times stay the same. Just write two digits for the hour.",
-        "seconds": 6
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "7:45 p.m."
-        },
-        "say": "7:45 p.m. I put a 0 in front: 07:45. What is it on a 24-hour clock?",
-        "seconds": 8,
+        "say": "The tower clock counts all 24 hours. Go past midday, and watch what happens after 12!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "time-machine",
+            "trip": "day",
+            "step": 60,
+            "clocks": [
+              "ampm",
+              "24"
+            ],
+            "stops": [
               {
-                "label": "07:45",
-                "value": "07:45"
+                "say": "Go to 1 p.m.",
+                "at": 780
               },
               {
-                "label": "19:45",
-                "value": "19:45"
-              },
+                "say": "Go to 3 p.m.",
+                "at": 900
+              }
+            ],
+            "start": {
+              "at": 660,
+              "did": []
+            },
+            "goals": [
               {
-                "label": "17:45",
-                "value": "17:45"
+                "done": true
               }
             ]
           },
-          "answer": "19:45",
-          "diagnose": [
-            {
-              "response": "07:45",
-              "key": "twelve_not_added"
-            },
-            {
-              "response": "17:45",
-              "key": "added_ten"
-            }
-          ],
+          "answer": {
+            "at": 900,
+            "did": [
+              780,
+              900
+            ]
+          },
           "react": {
-            "correct": "Yes! 7 + 12 = 19, so it is 19:45.",
-            "twelve_not_added": "That's what I did! But 07:45 is breakfast time. 7 p.m. is 19, so 19:45.",
-            "added_ten": "17:45 is 5:45 p.m. Add 12, not 10: 19:45.",
-            "other": "p.m. means add 12: 7 + 12 = 19. So 19:45."
+            "correct": "13, 14, 15! It doesn't start again after 12.",
+            "other": "Press 1 hour, and watch both clocks."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "clock",
-            "h": 21,
-            "m": 10,
-            "style": "digital",
-            "hour24": true
-          }
-        },
-        "say": "Your turn. What is 21:10 in p.m. time?",
-        "seconds": 5,
+        "say": "Now only the 24-hour clock. Add 12 to find these!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "clock",
-              "h": 21,
-              "m": 10,
-              "style": "digital",
-              "hour24": true
+            "type": "time-machine",
+            "trip": "day",
+            "step": 30,
+            "clocks": [
+              "24"
+            ],
+            "stops": [
+              {
+                "say": "Land at 6:30 p.m.",
+                "at": 1110
+              },
+              {
+                "say": "Land at 9 p.m.",
+                "at": 1260
+              }
+            ],
+            "start": {
+              "at": 720,
+              "did": []
             },
-            "options": [
+            "goals": [
               {
-                "label": "9:10 p.m.",
-                "value": "9:10 p.m."
-              },
-              {
-                "label": "11:10 p.m.",
-                "value": "11:10 p.m."
-              },
-              {
-                "label": "9:10 a.m.",
-                "value": "9:10 a.m."
+                "done": true
               }
             ]
           },
-          "answer": "9:10 p.m.",
-          "diagnose": [
-            {
-              "response": "11:10 p.m.",
-              "key": "added_ten"
-            },
-            {
-              "response": "9:10 a.m.",
-              "key": "am_pm_swap"
-            }
-          ],
+          "answer": {
+            "at": 1260,
+            "did": [
+              1110,
+              1260
+            ]
+          },
           "react": {
-            "correct": "Yes! 21 − 12 = 9, so 9:10 p.m.",
-            "added_ten": "Take away 12, not 10. 21 − 12 = 9.",
-            "am_pm_swap": "Any hour from 12 on is p.m. It is 9:10 p.m.",
-            "other": "Take away 12: 21 − 12 = 9. It is 9:10 p.m."
+            "correct": "6 + 12 = 18, and 9 + 12 = 21. No a.m. or p.m. needed!",
+            "other": "For p.m. times, add 12 to the hour."
+          }
+        }
+      },
+      {
+        "say": "My plane lands at 7:45 p.m. I put a 0 in front, and it landed at 07:45! Mend it.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "time-machine",
+            "trip": "day",
+            "step": 15,
+            "clocks": [
+              "24"
+            ],
+            "stops": [
+              {
+                "say": "Land at 7:45 p.m.",
+                "at": 1185
+              }
+            ],
+            "start": {
+              "at": 465,
+              "did": []
+            },
+            "goals": [
+              {
+                "done": true
+              }
+            ]
+          },
+          "answer": {
+            "at": 1185,
+            "did": [
+              1185
+            ]
+          },
+          "react": {
+            "correct": "19:45! Only morning times keep the same hour.",
+            "other": "07:45 is in the morning. Add 12 to 7."
           }
         }
       }
@@ -373,6 +365,220 @@
           "reason": "midday, and the late hours from 20 to 23",
           "when": "h >= 12"
         }
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Land at 2 p.m.",
+            "widget": {
+              "type": "time-machine",
+              "trip": "day",
+              "step": 60,
+              "clocks": [
+                "24"
+              ],
+              "stops": [
+                {
+                  "say": "Land at 2 p.m.",
+                  "at": 840
+                }
+              ],
+              "start": {
+                "at": 720,
+                "did": []
+              },
+              "goals": [
+                {
+                  "done": true
+                }
+              ]
+            },
+            "answer": {
+              "at": 840,
+              "did": [
+                840
+              ]
+            },
+            "answerText": "14:00",
+            "explain": "2 + 12 = 14."
+          },
+          {
+            "band": 1,
+            "prompt": "Land at 8:30 a.m.",
+            "widget": {
+              "type": "time-machine",
+              "trip": "day",
+              "step": 30,
+              "clocks": [
+                "24"
+              ],
+              "stops": [
+                {
+                  "say": "Land at 8:30 a.m.",
+                  "at": 510
+                }
+              ],
+              "start": {
+                "at": 720,
+                "did": []
+              },
+              "goals": [
+                {
+                  "done": true
+                }
+              ]
+            },
+            "answer": {
+              "at": 510,
+              "did": [
+                510
+              ]
+            },
+            "answerText": "08:30",
+            "explain": "Morning times keep the same hour: 08:30."
+          },
+          {
+            "band": 2,
+            "prompt": "Write each time as p.m.",
+            "widget": {
+              "type": "table-fill",
+              "header": [
+                "24-hour",
+                "p.m."
+              ],
+              "rows": [
+                [
+                  "16:00",
+                  null
+                ],
+                [
+                  "21:00",
+                  null
+                ],
+                [
+                  "23:00",
+                  null
+                ]
+              ],
+              "input": "number"
+            },
+            "answer": [
+              4,
+              9,
+              11
+            ],
+            "answerText": "4, 9, 11",
+            "explain": "Take 12 away from the hour."
+          },
+          {
+            "band": 2,
+            "prompt": "Land at 10:15 p.m.",
+            "widget": {
+              "type": "time-machine",
+              "trip": "day",
+              "step": 15,
+              "clocks": [
+                "24"
+              ],
+              "stops": [
+                {
+                  "say": "Land at 10:15 p.m.",
+                  "at": 1335
+                }
+              ],
+              "start": {
+                "at": 1080,
+                "did": []
+              },
+              "goals": [
+                {
+                  "done": true
+                }
+              ]
+            },
+            "answer": {
+              "at": 1335,
+              "did": [
+                1335
+              ]
+            },
+            "answerText": "22:15",
+            "explain": "10 + 12 = 22."
+          },
+          {
+            "band": 3,
+            "prompt": "Land at quarter to 6 in the evening.",
+            "widget": {
+              "type": "time-machine",
+              "trip": "day",
+              "step": 15,
+              "clocks": [
+                "24"
+              ],
+              "stops": [
+                {
+                  "say": "Land at quarter to 6 in the evening.",
+                  "at": 1065
+                }
+              ],
+              "start": {
+                "at": 720,
+                "did": []
+              },
+              "goals": [
+                {
+                  "done": true
+                }
+              ]
+            },
+            "answer": {
+              "at": 1065,
+              "did": [
+                1065
+              ]
+            },
+            "answerText": "17:45",
+            "explain": "5:45 p.m. is 17:45."
+          },
+          {
+            "band": 3,
+            "prompt": "Put the landings in order. Start with the earliest.",
+            "widget": {
+              "type": "drag-order",
+              "items": [
+                {
+                  "label": "2:40 p.m.",
+                  "value": "2:40 p.m."
+                },
+                {
+                  "label": "07:50",
+                  "value": "07:50"
+                },
+                {
+                  "label": "13:05",
+                  "value": "13:05"
+                },
+                {
+                  "label": "11:15 a.m.",
+                  "value": "11:15 a.m."
+                }
+              ]
+            },
+            "answer": [
+              "07:50",
+              "11:15 a.m.",
+              "13:05",
+              "2:40 p.m."
+            ],
+            "answerText": "07:50, 11:15 a.m., 13:05, 2:40 p.m.",
+            "explain": "13:05 is 1:05 p.m., and 2:40 p.m. is 14:40."
+          }
+        ]
       }
     }
   ],
