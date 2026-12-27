@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { columnsOf, comparedIs, compareProblems, type CompareProps, type CompareWork, digitAt, firstDifference, fits, isFair, levels, truth } from "../src/core/making/comparing";
 import { canWrite, rub, send, sentenceFor, spellProblems, type SpellProps, spellingIs, write } from "../src/core/making/spelling";
 import { firstTrouble, missing, sheetOf, stick, stripsAre, stripsProblems, type StripsProps, whyFirst } from "../src/core/making/strips";
 import { homesAre, homesProblems, type HomesProps, putHome } from "../src/core/making/homes";
@@ -1407,5 +1408,51 @@ describe("the spelling shop", () => {
     expect(spellProblems({ ...spec, start, goals: [{}] }, answer)).toEqual([]);
     const bad = { ...spec, orders: [{ word: "pears", clue: "No gap." }, { word: "night", tricky: "n[igh]t" }], start, goals: [{}] };
     expect(spellProblems(bad, answer).join(" ")).toMatch(/can't be written.*needs one gap.*needs a clue or a picture.*give the spelling away/);
+  });
+});
+
+describe("two things side by side", () => {
+  const ribbons: CompareProps = { look: { kind: "lengths", long: [6, 5] } };
+  const goals = [{ fair: true, key: "fair" }, { pick: true }] as const;
+  const wrong = (spec: CompareProps, start: CompareWork, answer: CompareWork) => compareProblems({ ...spec, start, goals: [...goals] }, answer);
+  it("can only be compared when they start together", () => {
+    expect(isFair(ribbons, { at: [0, 3] })).toBe(false);
+    expect(isFair(ribbons, { at: [2, 2] })).toBe(true);
+    expect(comparedIs({ at: [0, 3], pick: "a" }, goals[0], ribbons)).toBe(false); // a guess isn't enough
+    expect(comparedIs({ at: [0, 0], pick: "a" }, goals[1], ribbons)).toBe(true);
+    expect(truth({ ...ribbons, words: ["A is shorter", "B is shorter"], less: true })).toBe("b");
+  });
+  it("joins every one that can have a partner", () => {
+    const rows: CompareProps = { look: { kind: "rows", count: [5, 4], pictures: ["egg", "bone"] } };
+    expect(isFair(rows, { pairs: 3 })).toBe(false);
+    expect(isFair(rows, { pairs: 4 })).toBe(true);
+  });
+  it("pours a full jug into the other: some is left, or there is room for more", () => {
+    const look = { kind: "jugs" as const, size: [[2, 8], [8, 4]] as [[number, number], [number, number]] };
+    expect(levels({ look }, "a")).toEqual([0, 0.5]);
+    expect(levels({ look }, "b")).toEqual([1, 0.5]);
+    expect(truth({ look })).toBe("b");
+  });
+  it("lines up places, and finds the first one that is different", () => {
+    expect(columnsOf(["0.48", "10.6"])).toEqual([1, 0, -1, -2]);
+    expect([digitAt("0.48", 0), digitAt("0.48", -2), digitAt("0.48", 1)]).toEqual(["0", "8", ""]);
+    expect(firstDifference(["6098", "6120"])).toBe(2);
+    expect(firstDifference(["0.5", "0.50"])).toBeUndefined(); // nothing on the end is worth nothing
+    expect([fits(["2.5", "2.09"], 0, 1), fits(["2.5", "2.09"], 0, 2), fits(["2.5", "2.09"], 0, -1)]).toEqual([true, false, false]);
+    const spec: CompareProps = { look: { kind: "places", numbers: ["2.5", "2.09"] } };
+    expect(isFair(spec, { at: [1, 0], col: -1 })).toBe(false);
+    expect(isFair(spec, { at: [0, 0], col: -1 })).toBe(true);
+  });
+  it("wants bars cut as the fraction says", () => {
+    const spec: CompareProps = { look: { kind: "bars", make: ["1 3/4", "2/3"], cuts: [2, 3, 4] } };
+    expect(isFair(spec, { bars: [{ cut: 4, on: 7 }, { cut: 3, on: 2 }] })).toBe(true);
+    expect(isFair(spec, { bars: [{ cut: 4, on: 3 }, { cut: 3, on: 2 }] })).toBe(false);
+  });
+  it("finds what is wrong in a lesson", () => {
+    expect(wrong(ribbons, { at: [0, 3] }, { at: [0, 0], pick: "a" })).toEqual([]);
+    expect(wrong(ribbons, { at: [0, 3] }, { at: [0, 0], pick: "b" })).toEqual(["the answer says b, but it is a"]);
+    expect(wrong({ ...ribbons, less: true }, { at: [0, 3] }, { at: [0, 0], pick: "b" })).toEqual(["signs always say which is greater, so `less` needs words"]);
+    expect(wrong({ ...ribbons, names: ["Red", "Red"] }, { at: [0, 3] }, { at: [0, 0], pick: "a" })[0]).toContain('both are called "Red"');
+    expect(wrong({ look: { kind: "bars", make: ["1/2", "1/5"], cuts: [2, 3] } }, {}, { pick: "a" })).toEqual(['"1/5" needs a bar cut into 5']);
   });
 });

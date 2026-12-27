@@ -1352,3 +1352,20 @@ test("on a small phone, a long table of results is all in view, and the points g
   await button(page, "Check ✓").click();
   await expect(bubble(page)).toContainText("One look tells you the whole story.");
 });
+
+test("two ribbons are pulled to the same line before one can be called longer", async ({ page }) => {
+  await openChosenLesson(page, "Y1", "Longer, shorter, wider", /^Measuring/, /^Maths/);
+  await expect(page.locator(".sb-move")).toBeVisible();
+  await expectFits(page, "side by side");
+  await button(page, "Carl is longer").click();
+  await button(page, "Check ✓").click();
+  await expect(bubble(page)).toContainText("start at the same place"); // right, but only a guess
+  const cleo = page.locator(".sb-pull").nth(1);
+  const box = (await cleo.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(0, box.y + box.height / 2, { steps: 5 }); // past the line: it stops there
+  await page.mouse.up();
+  await expect(page.locator(".sb-move svg")).toHaveAttribute("aria-label", "Carl starts at 0, Cleo starts at 0");
+  await expect(bubble(page)).toContainText("Carl goes further");
+});
