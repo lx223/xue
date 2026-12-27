@@ -84,9 +84,9 @@ const HenEgg = ({ so }: { so: Set<string> }) => (
   </>
 );
 
-type Stage = [flag: string, name: string, draw: Draw];
+export type Stage = [flag: string, name: string, draw: Draw];
 /** The stages in a ring. A stage that hasn't come along yet is a question mark. */
-const ring = (stages: Stage[], sky: string): SceneView => ({
+export const ring = (stages: Stage[], sky: string): SceneView => ({
   high: 264,
   places: {},
   chips: [["gills", "gills"], ["lungs", "lungs"], ["round", "✓ all the way round", "good"]],
@@ -99,7 +99,8 @@ const ring = (stages: Stage[], sky: string): SceneView => ({
       <>
         <rect width="360" height="264" fill={sky} />
         {stages.map((_, i) => {
-          const [x, y] = at(angle(i + 0.5), n > 5 && i % 3 === 1 ? 1.29 : 1); // clear of the names
+          // Clear of the names, which are under the circles.
+          const [x, y] = n === 5 && i % 2 ? at(angle(i === 1 ? 1.64 : 3.36), 1.1) : at(angle(i + 0.5), n > 5 && i % 3 === 1 ? 1.29 : 1);
           const turn = (Math.atan2(84 * Math.cos(angle(i + 0.5)), -132 * Math.sin(angle(i + 0.5))) * 180) / Math.PI;
           return i < n - 1 || was.has("round") || n < 6 ? <path key={i} d="M-12 0 H11 M3 -8 L12 0 L3 8" transform={`translate(${x} ${y}) rotate(${turn})`} fill="none" stroke={i === n - 1 && !was.has("round") ? "#cbd5e1" : "#475569"} strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" /> : null;
         })}

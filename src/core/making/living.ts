@@ -1,6 +1,7 @@
-// Inside a living thing: a place where the child does one step at a time, and sees what each one changes. Every step can be tried. One that
+// Inside a living thing, or deep in the Earth: a place where the child does one step at a time, and sees what each one changes. Every step can be tried. One that
 // can't work yet says why, and changes nothing.
 import { s } from "../schema";
+import { EARTH } from "./earth-scenes";
 import { CYCLES } from "./life-cycles";
 
 interface Act {
@@ -61,6 +62,7 @@ export const SCENES = {
     },
   },
   ...CYCLES,
+  ...EARTH,
 } satisfies Record<string, Scene>;
 export type SceneName = keyof typeof SCENES;
 export const sceneOf = (spec: { scene: SceneName }): Scene => SCENES[spec.scene];

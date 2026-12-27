@@ -17,7 +17,8 @@ import { canLive, KINDS, liveIs, liveNow, liveProblems, type LiveProps } from ".
 import { BODY_TESTS } from "../src/core/making/body-tests";
 import type { Rig } from "../src/core/making/experiment";
 import { CYCLE_TESTS } from "../src/core/making/cycle-tests";
-import { type SceneName, type SceneProps, stepProblems, stepsAre, stepsNow } from "../src/core/making/living";
+import { PAST_TESTS } from "../src/core/making/past-tests";
+import { type SceneName, SCENES, type SceneProps, stepProblems, stepsAre, stepsNow } from "../src/core/making/living";
 import { canFeed, chainNow, feedIs, feedProblems, type FeedProps, LIVES, webNow } from "../src/core/making/feeding";
 import { answers, ASKS, finds, LOOKS, THINGS } from "../src/core/making/things";
 import { cutStrip, paintOut, pasteIn, relight, thinksNow, trickIs, trickProblems, type TrickProps } from "../src/core/making/tricks";
@@ -961,6 +962,46 @@ describe("lives that go round", () => {
     expect(read("snip", { gone: "carpel", count: "seeds" })).toBe(0);
     expect(read("pollen", { flower: "grass", by: "wind" })).toBeGreaterThan(read("pollen", { flower: "grass", by: "bee" }));
     for (const animal of ["elephant", "blackbird", "butterfly", "frog"]) expect(read("brood", { animal, count: "grown" })).toBeLessThanOrEqual(read("brood", { animal, count: "born" }));
+  });
+});
+
+describe("rocks, fossils and families", () => {
+  const now = (scene: SceneName, did: string) => stepsNow({ scene }, { did: did.split(" ") });
+  const ROCKS = ["melted", "igneous", "bits", "sedimentary", "metamorphic"];
+
+  it("a rock is only ever one kind at a time, whatever is done to it", () => {
+    const acts = Object.keys(SCENES.rock.acts);
+    for (const a of acts) for (const b of acts) for (const c of acts) for (const d of acts) expect(ROCKS.filter((x) => now("rock", `${a} ${b} ${c} ${d}`).so.has(x))).toHaveLength(1);
+    expect(now("rock", "cool layers").note).toBe("It's solid rock. You need loose bits to make layers.");
+    expect(now("rock", "cool crumble layers bake").so).toContain("metamorphic");
+  });
+
+  it("only what is covered in time becomes a fossil", () => {
+    expect(now("fossil", "sink mud ages wear").so).toContain("found");
+    expect(now("fossil", "sink ages").so).toContain("gone");
+    expect(now("fossil", "sink week mud").note).toBe("There's nothing left to cover.");
+    expect(now("fossil", "sink mud week ages").so).toContain("stone");
+    expect(now("footprint", "step sun wave cover ages wear").so).toContain("found");
+    expect(now("footprint", "step wave").so).toContain("gone");
+    expect(now("footprint", "step cover").stuck).toBe(true);
+  });
+
+  it("ice breaks a mountain only when there's water in the crack", () => {
+    expect(now("mountain", "freeze freeze freeze").worked).toEqual([]);
+    expect(now("mountain", "rain freeze freeze").stuck).toBe(true);
+    expect(now("mountain", "rain freeze rain freeze river slow").so).toContain("dropped");
+    expect(now("soil", "crumble plant").note).toContain("needs richer soil");
+    expect(now("soil", "crumble leaves rot plant").so).toContain("plant");
+  });
+
+  it("parents pass on what is in their instructions, and nothing else", () => {
+    const read = (rig: keyof typeof PAST_TESTS, set: Record<string, string>) => (PAST_TESTS[rig] as Rig).read(set)[0].value;
+    const cross = (one: string, two: string) => read("cross", { one, two });
+    expect([cross("red", "white"), cross("hidden", "hidden"), cross("hidden", "white"), cross("white", "white")]).toEqual([0, 1, 2, 4]);
+    for (const a of ["red", "hidden", "white"]) for (const b of ["red", "hidden", "white"]) expect(cross(a, b)).toBe(cross(b, a));
+    expect(["coat", "legs", "whistle", "nick"].map((what) => read("passed", { what }))).toEqual([4, 4, 0, 0]);
+    const ages = ["A", "B", "C", "D"].map((dig) => read("strata", { dig }));
+    expect(ages).toEqual([...ages].sort((a, b) => a - b));
   });
 });
 
