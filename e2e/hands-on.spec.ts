@@ -1400,9 +1400,9 @@ test("Pip looks where the child says, then the child hides the cat", async ({ pa
   await expect(note).toHaveText("Yes! In front of the box.");
   await button(page, "Next ▶").click();
   for (const words of ["in front of the box", "inside the box", "behind the box"]) {
-    await expect(page.locator(".hs-clue")).toContainText(`Put Mittens ${words}`);
+    await expect(page.locator(".clue-sign")).toContainText(`Put Mittens ${words}`);
     await page.locator(".hs-stage").getByRole("button", { name: words, exact: true }).click();
   }
-  await expect(page.locator(".hs-clue")).toHaveText("All done!");
+  await expect(page.locator(".clue-sign")).toHaveText("All done!");
   await expect(bubble(page)).toContainText("good hiding places");
 });

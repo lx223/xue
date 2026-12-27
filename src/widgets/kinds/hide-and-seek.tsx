@@ -5,6 +5,7 @@ import { type HideWork, hideNow, type PlaceName, spotsOf } from "../../core/maki
 import { speak } from "../../ui/speech";
 import { iconUrl } from "../../visuals/more";
 import { VisualView } from "../../visuals/views";
+import { ClueSign } from "../parts";
 import { defineWidget } from "../types";
 
 const INK = { stroke: "#1e293b", strokeWidth: 3, strokeLinejoin: "round" } as const;
@@ -108,11 +109,7 @@ export const widget = defineWidget("hide-and-seek", ({ spec, onAnswer, onWork })
   return (
     <div className="widget-choice hs" data-place={place}>
       {spec.show && <VisualView visual={spec.show} />}
-      {by === "put" && (
-        <p className="hs-clue" data-done={all || undefined}>
-          {all ? "All done!" : `Put ${who.name} ${clue}.`}
-        </p>
-      )}
+      {by === "put" && <ClueSign say={`Put ${who.name} ${clue}.`} many={clues.length > 1} done={all} />}
       <div className="hs-stage">
         <svg viewBox="0 0 320 230" role="img" aria-label={by === "tell" || !here ? `${who.name} and the ${place}` : `${who.name} is ${spotsOf(place)[here].words[0]}`}>
           {hidden && pic}

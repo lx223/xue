@@ -440,3 +440,20 @@ export function Stepper({
     </div>
   );
 }
+
+/**
+ * A sign that says what to do next, for a game with several turns. The first one is read out after Pip's question; the game
+ * itself reads the others. A tap reads it again.
+ */
+export function ClueSign({ say, many, done }: { say: string; many: boolean; done: boolean }) {
+  useEffect(() => {
+    if (many && !done) return readInTurn([say], () => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only the first
+  }, []);
+  if (done) return <p className="clue-sign" data-done>All done!</p>;
+  return (
+    <button type="button" className="clue-sign" onClick={() => void speak(say)}>
+      <span aria-hidden>🔊</span> {say}
+    </button>
+  );
+}
