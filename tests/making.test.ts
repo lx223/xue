@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { homesAre, homesProblems, type HomesProps, putHome } from "../src/core/making/homes";
 import { fairTests, RIG_NAMES, RIGS, type RigName, rigOf, runTest, type Settings, testIs, testProblems, type TestWork, turnDial } from "../src/core/making/experiment";
 import { addShape, copyShape, type DrawnShape, drawingIs, type DrawWork, groupUp, moveShapes, toBack, toFront, withGroup } from "../src/core/making/drawing";
 import { filmIs, type FilmWork, jumps, moveToy, shoot, takeOut } from "../src/core/making/film";
@@ -1261,6 +1262,31 @@ describe("the stage", () => {
   });
 });
 
+describe("homes for words", () => {
+  const ladder: HomesProps = { look: "ladder", ends: ["a little", "a lot"], words: [{ text: "soaked", at: [1] }, { text: "damp", at: [0] }] };
+  const boxes: HomesProps = { look: "boxes", homes: [{ name: "fruit" }, { name: "tools" }], words: [{ text: "pear", at: [0] }, { text: "plum", at: [0] }, { text: "sock", at: [] }] };
+  it("has room for one word on a rung, and for many in a box", () => {
+    expect(putHome(ladder, { in: [0, -1] }, 1, 0)).toEqual({ in: [-1, 0] });
+    expect(putHome(ladder, { in: [0, 1] }, 0, 1)).toEqual({ in: [1, 0] });
+    expect(putHome(ladder, { in: [0, 1] }, 0, -1)).toEqual({ in: [-1, 1] });
+    expect(putHome(boxes, { in: [0, -1, -1] }, 1, 0)).toEqual({ in: [0, 0, -1] });
+  });
+  it("knows when every word is home, and one that belongs nowhere stays out", () => {
+    expect(homesAre({ in: [1, 0] }, {}, ladder)).toBe(true);
+    expect(homesAre({ in: [0, 1] }, {}, ladder)).toBe(false);
+    expect(homesAre({ in: [0, 0, -1] }, {}, boxes)).toBe(true);
+    expect(homesAre({ in: [0, 0, 1] }, {}, boxes)).toBe(false);
+    expect(homesAre({ in: [0, -1, 1] }, { words: [0] }, boxes)).toBe(true);
+  });
+  it("finds mistakes in a lesson", () => {
+    expect(homesProblems({ ...ladder, start: { in: [-1, -1] }, goals: [{}] }, { in: [1, 0] })).toEqual([]);
+    expect(homesProblems({ ...boxes, start: { in: [-1, -1, -1] }, goals: [{}] }, { in: [0, 0, -1] })).toEqual([]);
+    // no ends, two words on one rung, and no word 5
+    expect(homesProblems({ ...ladder, ends: undefined, start: { in: [-1, -1] }, goals: [{ words: [5] }] }, { in: [1, 1] })).toHaveLength(3);
+    // no home 2, the start is a word short
+    expect(homesProblems({ ...boxes, words: [...boxes.words.slice(0, 2), { text: "saw", at: [2] }], start: { in: [-1, -1] }, goals: [{}] }, { in: [0, 0, 1] })).toHaveLength(2);
+  });
+});
 describe("a conversation", () => {
   const spec: TalkProps = {
     people: [{ picture: "boy", name: "Ravi" }],

@@ -18,109 +18,282 @@
     "title": "Say it another way",
     "beats": [
       {
-        "scene": "Caption",
-        "props": {
-          "text": "The boy was exhausted. = The boy was worn out."
-        },
-        "say": "Different words. Same meaning."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Check every part."
-        },
-        "say": "Who? What? When? How? They all have to match."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "\"Few people came.\" I said that means \"A few people had fun.\" Which one means the same?",
+        "say": "\"Few people came.\" I told everyone that a few people had fun! Which sentences still mean the same?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
               {
-                "label": "Not many people came.",
-                "value": "Not many people came."
+                "name": "It means the same"
               },
               {
-                "label": "Lots of people came.",
-                "value": "Lots of people came."
-              },
-              {
-                "label": "Nobody came.",
-                "value": "Nobody came."
+                "name": "It changes the meaning"
               }
+            ],
+            "words": [
+              {
+                "text": "Hardly anyone came.",
+                "at": [
+                  0
+                ],
+                "says": "Hardly anyone means nearly nobody.",
+                "no": "Hardly anyone is a very small number."
+              },
+              {
+                "text": "A few people had fun.",
+                "at": [
+                  1
+                ],
+                "says": "It didn't say anything about fun!",
+                "no": "Did it say that they had fun?"
+              },
+              {
+                "text": "Not many people came.",
+                "at": [
+                  0
+                ],
+                "says": "Few means not many.",
+                "no": "Few means not many. Isn't that the same?"
+              },
+              {
+                "text": "Nobody came.",
+                "at": [
+                  1
+                ],
+                "says": "Few isn't none.",
+                "no": "Few is more than nobody!"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
             ]
           },
-          "answer": "Not many people came.",
-          "diagnose": [
-            {
-              "response": "Lots of people came.",
-              "key": "opposite_mixup"
-            },
-            {
-              "response": "Nobody came.",
-              "key": "strength_order"
-            }
-          ],
+          "answer": {
+            "in": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
           "react": {
-            "correct": "Yes! Few means not many.",
-            "other": "Few means not many. But it doesn't mean nobody.",
-            "opposite_mixup": "That's the opposite.",
-            "strength_order": "Which one is strongest? It goes: {answer}."
+            "correct": "Different words can say the same thing. But don't add any fun!",
+            "other": "Who? What? How many? They all have to match."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "Mei can't stand sprouts."
-          }
-        },
-        "say": "Which one means the same?",
+        "say": "Now you say it another way. Keep the meaning!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "marked",
-              "text": "Mei can't stand sprouts."
+            "type": "word-swap",
+            "parts": [
+              "Mei can't stand sprouts. So Mei ",
+              [
+                "sits on",
+                "hates",
+                "likes"
+              ],
+              " ",
+              [
+                "peas",
+                "sprouts"
+              ],
+              "."
+            ],
+            "start": {
+              "picked": [
+                "sits on",
+                "peas"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "Mei hates sprouts.",
-                "value": "Mei hates sprouts."
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "hates"
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "sprouts"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "means": [
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "sits on"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "chair",
+                  "leafy-green"
+                ],
+                "says": "Squash! Poor sprouts."
               },
               {
-                "label": "Mei is sitting on sprouts.",
-                "value": "Mei is sitting on sprouts."
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "likes"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "leafy-green",
+                  "red-heart"
+                ],
+                "says": "More for Mei, then? No!"
               },
               {
-                "label": "Mei likes sprouts.",
-                "value": "Mei likes sprouts."
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "hates"
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "peas"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "pea-pod",
+                  "cross-mark"
+                ],
+                "says": "But it wasn't about peas!"
+              },
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "hates"
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "sprouts"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "leafy-green",
+                  "cross-mark"
+                ],
+                "says": "No sprouts for Mei, thank you!"
               }
             ]
           },
-          "answer": "Mei hates sprouts.",
-          "diagnose": [
-            {
-              "response": "Mei is sitting on sprouts.",
-              "key": "idiom_literal"
-            },
-            {
-              "response": "Mei likes sprouts.",
-              "key": "opposite_mixup"
-            }
-          ],
+          "answer": {
+            "picked": [
+              "hates",
+              "sprouts"
+            ]
+          },
           "react": {
-            "correct": "Yes!",
-            "other": "\"Can't stand\" is a way to say hate.",
-            "idiom_literal": "It's just a saying. It really means {answer}.",
-            "opposite_mixup": "Those two aren't opposites. The opposite is {answer}."
+            "correct": "\"Can't stand\" means hates. You kept the who, the what and the feeling!",
+            "other": "What does it mean if you can't stand something?"
+          }
+        }
+      },
+      {
+        "say": "Secret messages! Match each one to the plain way to say it.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-homes",
+            "look": "links",
+            "homes": [
+              {
+                "name": "He was out like a light.",
+                "picture": "light-bulb"
+              },
+              {
+                "name": "She was over the moon.",
+                "picture": "crescent-moon"
+              },
+              {
+                "name": "Time flew.",
+                "picture": "alarm-clock"
+              }
+            ],
+            "tie": "means",
+            "words": [
+              {
+                "text": "It went quickly.",
+                "at": [
+                  2
+                ],
+                "says": "Is it home time already?",
+                "no": "Do they say the same thing?"
+              },
+              {
+                "text": "He fell asleep fast.",
+                "picture": "sleeping-face",
+                "at": [
+                  0
+                ],
+                "says": "Zzz!",
+                "no": "Do they say the same thing?"
+              },
+              {
+                "text": "She was very happy.",
+                "picture": "grinning-face",
+                "at": [
+                  1
+                ],
+                "says": "Hooray!",
+                "no": "Do they say the same thing?"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "in": [
+              2,
+              0,
+              1
+            ]
+          },
+          "react": {
+            "correct": "Three plain sentences, and nothing got lost!",
+            "other": "What would you say, to be really clear?"
           }
         }
       }
@@ -413,6 +586,328 @@
               }
             ],
             "explain": "Not everyone means at least some didn't."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Same or different? The dog was asleep.",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "the same"
+                },
+                {
+                  "name": "different"
+                }
+              ],
+              "words": [
+                {
+                  "text": "The dog was sleeping.",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "The dog was barking.",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1
+              ]
+            },
+            "answerText": "the same: The dog was sleeping.; different: The dog was barking.",
+            "explain": "Asleep and sleeping mean the same."
+          },
+          {
+            "band": 1,
+            "prompt": "Say it another way: Ravi was late.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "Ravi ",
+                [
+                  "came early",
+                  "didn't come on time",
+                  "didn't come"
+                ],
+                "."
+              ],
+              "start": {
+                "picked": [
+                  "came early"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "didn't come on time"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "didn't come on time"
+              ]
+            },
+            "answerText": "Ravi didn't come on time.",
+            "explain": "If you're late, you're not on time."
+          },
+          {
+            "band": 2,
+            "prompt": "Same or different? Most of us like maths.",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "the same"
+                },
+                {
+                  "name": "different"
+                }
+              ],
+              "words": [
+                {
+                  "text": "None of us like maths.",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "All of us like maths.",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "More than half of us like maths.",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                1,
+                0
+              ]
+            },
+            "answerText": "the same: More than half of us like maths.; different: All of us like maths., None of us like maths.",
+            "explain": "Most is more than half, but not all."
+          },
+          {
+            "band": 2,
+            "prompt": "Match the ones that mean the same.",
+            "widget": {
+              "type": "word-homes",
+              "look": "links",
+              "homes": [
+                {
+                  "name": "I nearly fell."
+                },
+                {
+                  "name": "I fell again."
+                }
+              ],
+              "tie": "means",
+              "words": [
+                {
+                  "text": "I almost fell over.",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "I fell over first.",
+                  "at": []
+                },
+                {
+                  "text": "I fell over once more.",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                -1,
+                1
+              ]
+            },
+            "answerText": "I nearly fell., I almost fell over.; I fell again., I fell over once more.",
+            "explain": "Nearly means almost. Again means once more."
+          },
+          {
+            "band": 3,
+            "prompt": "Say it another way: Only Sam can swim.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                [
+                  "Sam",
+                  "Everyone except Sam"
+                ],
+                " ",
+                [
+                  "can",
+                  "can't"
+                ],
+                " swim."
+              ],
+              "start": {
+                "picked": [
+                  "Sam",
+                  "can"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "Everyone except Sam"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "can't"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "Everyone except Sam",
+                "can't"
+              ]
+            },
+            "answerText": "Everyone except Sam can't swim.",
+            "explain": "If only Sam can, then the others can't."
+          },
+          {
+            "band": 3,
+            "prompt": "Same or different? The cat chased the mouse.",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "the same"
+                },
+                {
+                  "name": "different"
+                }
+              ],
+              "words": [
+                {
+                  "text": "The mouse was chased by the cat.",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "The cat ran after the mouse.",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "The mouse chased the cat.",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "The cat ate the mouse.",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            "answerText": "the same: The mouse was chased by the cat., The cat ran after the mouse.; different: The mouse chased the cat., The cat ate the mouse.",
+            "explain": "It doesn't say that the cat ate it!"
           }
         ]
       }

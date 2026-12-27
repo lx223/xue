@@ -1198,6 +1198,31 @@ export const GALLERY: GalleryDemo[] = [
     },
   },
   {
+    type: "word-homes",
+    title: "Homes for words",
+    unit: "EN.Y3.RC.7.k2",
+    params: {
+      vars: { i: { int: [0, 1] } },
+      rep: "text-passage",
+      prompt: "Put the words in order, from {at(['a little', 'least'], i)} wet to very wet.",
+      widget: {
+        type: "word-homes",
+        look: "ladder",
+        ends: ["a little wet", "very wet"],
+        words: [
+          { text: "drenched", at: [2], says: "Drenched! I fell in the pond.", pictures: ["water-wave", "droplet", "droplet"] },
+          { text: "damp", at: [0], says: "Damp. I sat on wet grass.", pictures: ["droplet"] },
+          { text: "wet", at: [1], says: "Wet. It rained on me.", pictures: ["cloud-with-rain", "droplet"] },
+        ],
+        start: { in: [-1, -1, -1] },
+        goals: [{}],
+      },
+      answer: "{in: [2, 0, 1]}",
+      answerText: "damp, wet, drenched",
+      explain: "Damp is a little wet. Drenched is as wet as can be.",
+    },
+  },
+  {
     type: "on-stage",
     title: "The stage",
     unit: "EN.Y3.RC.6.k1",

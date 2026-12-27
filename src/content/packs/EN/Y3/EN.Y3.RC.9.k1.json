@@ -18,122 +18,253 @@
     "title": "Which meaning is it here?",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "[spring]: a season / [spring]: a coil / [spring]: to jump"
-          }
-        },
-        "say": "One word, three jobs."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "The cat was ready to spring."
-        },
-        "say": "Cats jump. So here it means to jump."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "ship",
-            "alt": "ship"
-          }
-        },
-        "say": "\"The captain gave the ship's bow a lick of paint.\" I thought someone had tied a ribbon on it! What is the bow?",
+        "say": "\"The captain painted the ship's bow.\" I tied a ribbon on it! One word, three jobs. Sort them.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "ship",
-              "alt": "ship"
-            },
-            "options": [
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
               {
-                "label": "the front of the ship",
-                "value": "the front of the ship"
+                "name": "the front of a ship",
+                "picture": "ship"
               },
               {
-                "label": "a ribbon",
-                "value": "a ribbon"
+                "name": "a ribbon, tied"
               },
               {
-                "label": "a weapon",
-                "value": "a weapon"
+                "name": "it shoots arrows",
+                "picture": "bow-and-arrow"
               }
+            ],
+            "words": [
+              {
+                "text": "Her bow had come undone.",
+                "at": [
+                  1
+                ],
+                "says": "Tie it up again!",
+                "no": "What can come undone?"
+              },
+              {
+                "text": "He pulled back the bow and fired.",
+                "at": [
+                  2
+                ],
+                "says": "Twang!",
+                "no": "Would you fire a ribbon?"
+              },
+              {
+                "text": "We stood on the bow, looking out to sea.",
+                "at": [
+                  0
+                ],
+                "says": "What a view!",
+                "no": "Can you stand on that?"
+              },
+              {
+                "text": "Waves hit the bow.",
+                "at": [
+                  0
+                ],
+                "says": "Splash!",
+                "no": "What do waves hit at sea?"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
             ]
           },
-          "answer": "the front of the ship",
-          "diagnose": [
-            {
-              "response": "a ribbon",
-              "key": "other_meaning"
-            },
-            {
-              "response": "a weapon",
-              "key": "other_meaning"
-            }
-          ],
+          "answer": {
+            "in": [
+              1,
+              2,
+              0,
+              0
+            ]
+          },
           "react": {
-            "correct": "Yes!",
-            "other": "It's part of the ship, so it's the front end.",
-            "other_meaning": "That is one meaning of the word, but not here. It's {answer}."
+            "correct": "Waves, undone, fired. The clue was near the word each time.",
+            "other": "Which words near bow give it away?"
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "closed-book",
-            "alt": "book"
-          }
-        },
-        "say": "\"Can you book a table for two?\" What does book mean here?",
+        "say": "Test it! Swap in each meaning until the sentence works.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "closed-book",
-              "alt": "book"
+            "type": "word-swap",
+            "parts": [
+              "Can you ",
+              [
+                "book",
+                "read a story to",
+                "save"
+              ],
+              " a table for two?"
+            ],
+            "start": {
+              "picked": [
+                "book"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "save a place",
-                "value": "save a place"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "save"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "means": [
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "book"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "open-book",
+                  "fork-and-knife"
+                ],
+                "says": "A table made of books?"
               },
               {
-                "label": "a thing you read",
-                "value": "a thing you read"
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "read a story to"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "open-book",
+                  "chair"
+                ],
+                "says": "Once upon a time, there was a table..."
               },
               {
-                "label": "a kind of table",
-                "value": "a kind of table"
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "save"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "fork-and-knife",
+                  "check-mark-button"
+                ],
+                "says": "Your table will be ready at six!"
               }
             ]
           },
-          "answer": "save a place",
-          "diagnose": [
-            {
-              "response": "a thing you read",
-              "key": "other_meaning"
-            },
-            {
-              "response": "a kind of table",
-              "key": "guessed_meaning"
-            }
-          ],
+          "answer": {
+            "picked": [
+              "save"
+            ]
+          },
           "react": {
-            "correct": "Yes! Here it's a verb.",
-            "other": "It's something you do: book a table means save it for you.",
-            "other_meaning": "That is one meaning of the word, but not here. It's {answer}.",
-            "guessed_meaning": "Read or hear the whole sentence again. It means: {answer}."
+            "correct": "Swap in the meaning, and read it back. That's the test!",
+            "other": "Which one would you ask a waiter?"
+          }
+        }
+      },
+      {
+        "say": "Spring! It's a season, a bouncy bit of metal, and a jump. Find each sentence its home.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
+              {
+                "name": "a season",
+                "picture": "blossom"
+              },
+              {
+                "name": "curly metal"
+              },
+              {
+                "name": "to jump",
+                "picture": "frog"
+              }
+            ],
+            "words": [
+              {
+                "text": "Lambs are born in spring.",
+                "at": [
+                  0
+                ],
+                "says": "Baa!",
+                "no": "When are lambs born?"
+              },
+              {
+                "text": "Cats spring onto walls.",
+                "at": [
+                  2
+                ],
+                "says": "Boing!",
+                "no": "What do the cats DO?"
+              },
+              {
+                "text": "My pen has a tiny spring in it.",
+                "at": [
+                  1
+                ],
+                "says": "Click, click!",
+                "no": "What's inside a clicky pen?"
+              },
+              {
+                "text": "Spring comes after winter.",
+                "at": [
+                  0
+                ],
+                "says": "Here come the flowers!",
+                "no": "What comes after winter?"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "in": [
+              0,
+              2,
+              1,
+              0
+            ]
+          },
+          "react": {
+            "correct": "Is it a when, a thing, or something you do? That helps, too!",
+            "other": "Is it something you do? Is it a time of year?"
           }
         }
       }
@@ -406,6 +537,326 @@
             ],
             "answer": "pack",
             "explain": "A pack of cards. Pack my bag."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Which match is it?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "a game",
+                  "picture": "soccer-ball"
+                },
+                {
+                  "name": "to light a fire",
+                  "picture": "fire"
+                }
+              ],
+              "words": [
+                {
+                  "text": "We won the match.",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "The grown-up struck a match.",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1
+              ]
+            },
+            "answerText": "a game: We won the match.; to light a fire: The grown-up struck a match.",
+            "explain": "You strike a match to light a fire."
+          },
+          {
+            "band": 1,
+            "prompt": "Swap in the meaning that fits.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "Please ",
+                [
+                  "post",
+                  "send",
+                  "wooden pole"
+                ],
+                " this letter."
+              ],
+              "start": {
+                "picked": [
+                  "post"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "send"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "send"
+              ]
+            },
+            "answerText": "Please send this letter.",
+            "explain": "To post a letter is to send it."
+          },
+          {
+            "band": 2,
+            "prompt": "Which fair is it?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "rides and games",
+                  "picture": "roller-coaster"
+                },
+                {
+                  "name": "treating people equally"
+                },
+                {
+                  "name": "pale, for hair"
+                }
+              ],
+              "words": [
+                {
+                  "text": "That's not fair! He had two.",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "We went on a big wheel at the fair.",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "She has fair hair.",
+                  "at": [
+                    2
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                0,
+                2
+              ]
+            },
+            "answerText": "rides and games: We went on a big wheel at the fair.; treating people equally: That's not fair! He had two.; pale, for hair: She has fair hair.",
+            "explain": "Not fair means that it wasn't equal."
+          },
+          {
+            "band": 2,
+            "prompt": "Swap in the meaning that fits.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The ",
+                [
+                  "seal",
+                  "sea animal",
+                  "lid's tight edge"
+                ],
+                " on the jar was broken."
+              ],
+              "start": {
+                "picked": [
+                  "seal"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "lid's tight edge"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "lid's tight edge"
+              ]
+            },
+            "answerText": "The lid's tight edge on the jar was broken.",
+            "explain": "This seal keeps the air out of the jar."
+          },
+          {
+            "band": 3,
+            "prompt": "Which point is it?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "a sharp end",
+                  "picture": "pencil"
+                },
+                {
+                  "name": "a score"
+                },
+                {
+                  "name": "to show with your finger",
+                  "picture": "index-pointing-up"
+                }
+              ],
+              "words": [
+                {
+                  "text": "The pencil has no point.",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "Mind the point of that pin!",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "Point to the door.",
+                  "at": [
+                    2
+                  ]
+                },
+                {
+                  "text": "We lost by one point.",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                0,
+                2,
+                1
+              ]
+            },
+            "answerText": "a sharp end: The pencil has no point., Mind the point of that pin!; a score: We lost by one point.; to show with your finger: Point to the door.",
+            "explain": "A pin has a sharp end, so mind the point."
+          },
+          {
+            "band": 3,
+            "prompt": "Swap in both meanings.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "Our ",
+                [
+                  "coach",
+                  "trainer",
+                  "bus"
+                ],
+                " told us to ",
+                [
+                  "kick",
+                  "start"
+                ],
+                " off at ten."
+              ],
+              "start": {
+                "picked": [
+                  "coach",
+                  "kick"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "trainer"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "start"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "trainer",
+                "start"
+              ]
+            },
+            "answerText": "Our trainer told us to start off at ten.",
+            "explain": "This coach trains a team. To kick off is to start."
           }
         ]
       }
