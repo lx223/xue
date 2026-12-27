@@ -1159,6 +1159,45 @@ export const GALLERY: GalleryDemo[] = [
     },
   },
   {
+    type: "conversation",
+    title: "A conversation",
+    unit: "EN.Y3.SPK.6.k1",
+    params: {
+      vars: { i: { int: [0, 1] } },
+      rep: "text-passage",
+      prompt: "Keep the talk going.",
+      widget: {
+        type: "conversation",
+        place: "school",
+        people: [{ picture: "boy", name: "Ravi" }],
+        board: ["What we know"],
+        rally: true,
+        turns: [
+          {
+            heard: [{ who: 0, text: "I saw a {at(['fox', 'owl'], i)} last night!", picture: "{at(['fox', 'owl'], i)}" }],
+            replies: [
+              { text: "Where was it?", back: "On our shed! It looked right at me.", pin: { on: 0, text: "on the shed", picture: "hut" } },
+              { text: "I had toast.", back: "Oh. Right." },
+            ],
+            fits: ["Where was it?"],
+          },
+          {
+            replies: [
+              { text: "Were you scared?", back: "A bit! Then it ran off.", face: "astonished-face", pin: { on: 0, text: "it ran off", picture: "footprints" } },
+              { text: "OK.", back: "...", face: "yawning-face" },
+            ],
+            fits: ["Were you scared?"],
+          },
+        ],
+        start: { said: [[], []] },
+        goals: [{ turns: [0] }, { turns: [1] }],
+      },
+      answer: "{said: [['Where was it?'], ['Were you scared?']]}",
+      answerText: "two questions about it",
+      explain: "Asking more about it keeps the talk going.",
+    },
+  },
+  {
     type: "on-stage",
     title: "The stage",
     unit: "EN.Y3.RC.6.k1",

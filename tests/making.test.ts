@@ -12,6 +12,7 @@ import { act, balanceIs, balanceProblems, type BalanceProps, putOn, SIDES, sideS
 import { type NetProps, netIs, netProblems, packetsOf, toggleLink, wayFrom } from "../src/core/making/network";
 import { canCrawl, type FindProps, findIs, findProblems, indexOf, results } from "../src/core/making/searching";
 import { canSay, reactionTo, stageIs, type StageProps, stageProblems } from "../src/core/making/acting";
+import { fitsNow, pickIn, talkIs, talkProblems, type TalkProps } from "../src/core/making/talking";
 import { type HuntProps, huntIs, huntPieces, huntProblems, isRight, markWith } from "../src/core/making/hunting";
 import { dishNow, labIs, type LabProps, labProblems } from "../src/core/making/materials";
 import { belongs, canSort, hoopOf, sortIs, sortNow, sortProblems, type SortProps } from "../src/core/making/sorting";
@@ -1257,5 +1258,41 @@ describe("the stage", () => {
     const bad = { ...lesson, goals: [{ right: [4] }], moments: [{ ...shh, want: { mood: ["proud"] } }, { ...run, no: {} }] };
     // "proud" isn't a choice, nor is "loud"; nothing is said about the cheese; there is no line 4; an answer is missing
     expect(stageProblems(bad, { said: [{}] })).toHaveLength(5);
+  });
+});
+
+describe("a conversation", () => {
+  const spec: TalkProps = {
+    people: [{ picture: "boy", name: "Ravi" }],
+    board: ["Clues"],
+    turns: [
+      { heard: [{ who: 0, text: "I saw a fox!" }], replies: [{ text: "Where?", pin: { on: 0, text: "the shed" } }, { text: "When?" }, { text: "I like jam.", back: "Oh." }], fits: ["Where?", "When?"], need: 2 },
+      { heard: [{ who: 0, text: "Sit, then wave." }], replies: [{ text: "Wave", back: "Not yet!" }, { text: "Sit" }], fits: ["Sit", "Wave"], order: true, does: true },
+    ],
+  };
+  const [ask, act] = spec.turns;
+  it("takes replies that fit in any order, and things to do only in order", () => {
+    expect(fitsNow(ask, ["When?"], "Where?")).toBe(true);
+    expect(fitsNow(ask, [], "I like jam.")).toBe(false);
+    expect(fitsNow(act, [], "Wave")).toBe(false);
+    expect(fitsNow(act, ["Sit"], "Wave")).toBe(true);
+    expect(talkIs({ said: [["When?", "Where?"], ["Sit", "Wave"]] }, {}, spec)).toBe(true);
+    expect(talkIs({ said: [["When?", "Where?"], ["Wave", "Sit"]] }, {}, spec)).toBe(false);
+    expect(talkIs({ said: [["When?", "Where?"], []] }, { turns: [0] }, spec)).toBe(true);
+    expect(talkIs({ said: [["When?"], []] }, { turns: [0] }, spec)).toBe(false);
+  });
+  it("lets a choice be changed in a question", () => {
+    expect(pickIn(ask, ["When?"], "When?")).toEqual([]);
+    expect(pickIn(ask, ["When?", "Where?"], "I like jam.")).toEqual(["When?", "Where?"]);
+    expect(pickIn(act, ["Wave", "Sit"], "Wave")).toEqual([]);
+    expect(pickIn({ ...ask, need: undefined }, ["When?"], "Where?")).toEqual(["Where?"]);
+  });
+  it("finds mistakes in a lesson", () => {
+    const lesson = { ...spec, start: { said: [[], []] }, goals: [{}] };
+    const answer = { said: [["Where?", "When?"], ["Sit", "Wave"]] };
+    expect(talkProblems(lesson, answer)).toEqual([]);
+    const bad = { ...lesson, board: undefined, goals: [{ turns: [3] }], turns: [{ ...ask, replies: ask.replies.map(({ back: _, ...r }) => ({ ...r, by: 2 })) }, { ...act, fits: ["Sit", "Jump"] }] };
+    // nobody answers the jam; there is no third person (three times), no board, no jumping and no turn 3; an answer is missing
+    expect(talkProblems(bad, { said: [[]] })).toHaveLength(8);
   });
 });
