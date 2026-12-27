@@ -80,9 +80,9 @@ export const PAST_TESTS = {
   },
   pups: {
     dials: {
-      coat: { name: "Its coat", options: { mum: "mum's curls", dad: "dad's smooth coat" } },
-      ears: { name: "Its ears", options: { mum: "mum's pointed ears", dad: "dad's floppy ears" } },
-      tail: { name: "Its tail", options: { mum: "mum's short tail", dad: "dad's long tail" } },
+      coat: { name: "Its coat", options: { mum: "curly", dad: "smooth" } },
+      ears: { name: "Its ears", options: { mum: "pointed", dad: "floppy" } },
+      tail: { name: "Its tail", options: { mum: "short", dad: "long" } },
     },
     measures: "Things it got from mum, out of 3",
     most: 3,
