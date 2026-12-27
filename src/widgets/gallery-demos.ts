@@ -1128,6 +1128,37 @@ export const GALLERY: GalleryDemo[] = [
     },
   },
   {
+    type: "clue-hunt",
+    title: "Reading detective",
+    unit: "EN.Y3.RC.11.k1",
+    params: {
+      vars: { i: { int: [0, 1] } },
+      rep: "text-passage",
+      prompt: "How does Leo feel? Find two clues, then choose.",
+      widget: {
+        type: "clue-hunt",
+        text: "Leo stood by the wall. The ball was {at(['red', 'blue'], i)}. Leo looked down at two old shoes. Nobody had said hello yet.",
+        pens: [{ name: "a clue" }],
+        clues: [
+          { mark: "Leo stood by the wall.", says: "All alone, not joining in.", picture: "brick" },
+          { mark: "Leo looked down at two old shoes.", says: "Not looking at anyone.", picture: "running-shoe" },
+          { mark: "Nobody had said hello yet.", says: "Still waiting for a friend.", picture: "waving-hand" },
+        ],
+        traps: [{ mark: "The ball was {at(['red', 'blue'], i)}.", says: "That tells us about the ball." }],
+        ideas: [
+          { name: "left out", picture: "crying-face" },
+          { name: "very proud", picture: "crown", no: "Proud people don't often look at their shoes." },
+        ],
+        need: 2,
+        start: { marks: {} },
+        goals: [{ found: 2 }, { idea: "left out" }],
+      },
+      answer: "{marks: {'Leo stood by the wall.': 'a clue', 'Nobody had said hello yet.': 'a clue'}, idea: 'left out'}",
+      answerText: "left out",
+      explain: "Standing alone and looking down are clues.",
+    },
+  },
+  {
     type: "word-squash",
     title: "Word squasher",
     unit: "EN.Y1.WR.7.k1",

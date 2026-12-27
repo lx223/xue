@@ -11,6 +11,7 @@ import { makeRng } from "../src/core/util/rng";
 import { act, balanceIs, balanceProblems, type BalanceProps, putOn, SIDES, sideSays, signOf, takeOff, tips } from "../src/core/making/balance";
 import { type NetProps, netIs, netProblems, packetsOf, toggleLink, wayFrom } from "../src/core/making/network";
 import { canCrawl, type FindProps, findIs, findProblems, indexOf, results } from "../src/core/making/searching";
+import { type HuntProps, huntIs, huntPieces, huntProblems, isRight, markWith } from "../src/core/making/hunting";
 import { dishNow, labIs, type LabProps, labProblems } from "../src/core/making/materials";
 import { belongs, canSort, hoopOf, sortIs, sortNow, sortProblems, type SortProps } from "../src/core/making/sorting";
 import { canLive, KINDS, liveIs, liveNow, liveProblems, type LiveProps } from "../src/core/making/evolving";
@@ -1159,6 +1160,47 @@ describe("a sentence train", () => {
     expect(trainProblems(lesson, { trucks: ["fox", "is"] })).toEqual([]);
     expect(trainProblems({ ...lesson, goals: [{ has: ["was"] }] }, { trucks: ["fox", "fox", "cat"] })).toHaveLength(3);
     expect(trainProblems({ ...lesson, trucks: spec.trucks.map((x) => ({ ...x, stuck: x.id === "fox" })) }, { trucks: ["is"] })).toHaveLength(1);
+  });
+});
+
+describe("the reading detective", () => {
+  const spec: HuntProps = {
+    text: '"Hello!" said Sam. Sam ran {to the door} and back.\nIt was dark.',
+    pens: [{ name: "a clue" }, { name: "a place" }],
+    clues: [{ mark: "Sam ran" }, { mark: "to the door", pen: "a place" }],
+    traps: [{ mark: "It was dark.", says: "That's the weather." }],
+    ideas: [{ name: "happy" }, { name: "sad", no: "No tears!" }],
+    need: 1,
+  };
+  const marks = { "Sam ran": "a clue", "to the door": "a place" };
+  it("cuts a text into sentences, and into the words in brackets", () => {
+    const { pieces, units } = huntPieces(spec.text);
+    expect(units).toEqual(['"Hello!"', "said Sam.", "Sam ran", "to the door", "and back.", "It was dark."]);
+    expect(pieces.map((p) => p.text).join("")).toBe(spec.text.replace(/[{}]/g, ""));
+  });
+  it("leaves the comma after marked words out", () => {
+    expect(huntPieces("{First}, find a pen. {Next}, draw.").units).toEqual(["First", "find a pen.", "Next", "draw."]);
+  });
+  it("marks a piece, changes its pen, and rubs it out", () => {
+    const one = markWith({ marks: {} }, "Sam ran", "a place");
+    expect(isRight(spec, one, "Sam ran")).toBe(false);
+    const two = markWith(one, "Sam ran", "a clue");
+    expect(isRight(spec, two, "Sam ran")).toBe(true);
+    expect(markWith(two, "Sam ran", "a clue")).toEqual({ marks: {} });
+  });
+  it("counts right marks, and minds wrong ones only when asked", () => {
+    const messy = { marks: { ...marks, "It was dark.": "a clue" }, idea: "happy" };
+    expect(huntIs(messy, { found: 2, idea: "happy", marks: ["to the door"] }, spec)).toBe(true);
+    expect(huntIs(messy, { clean: true }, spec)).toBe(false);
+    expect(huntIs({ marks }, { clean: true }, spec)).toBe(true);
+    expect(huntIs({ marks }, { found: 2, pen: "a place" }, spec)).toBe(false);
+    expect(huntIs({ marks }, { idea: "happy" }, spec)).toBe(false);
+  });
+  it("finds mistakes in a lesson", () => {
+    const lesson = { ...spec, start: { marks: {} }, goals: [{ found: 1, idea: "happy" }] };
+    expect(huntProblems(lesson, { marks, idea: "happy" })).toEqual([]);
+    expect(huntProblems(lesson, { marks: {}, idea: "happy" })).toHaveLength(1);
+    expect(huntProblems({ ...lesson, need: 3, goals: [{ idea: "sad" }] }, { marks: { Sam: "a pen" } })).toHaveLength(5);
   });
 });
 

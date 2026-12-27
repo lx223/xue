@@ -2,7 +2,7 @@
 // another go at the same work. A widget that reports its work as it changes (`onWork`) lets Pip react the moment the step
 // is right, without Check.
 import { Button } from "@ui-sdk/react/button";
-import { type ReactNode, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { fill } from "../core/buddy/lines";
 import { defaultCheck, takesStart } from "../core/content/schemas";
 import type { Answer, AnswerCheck, WidgetSpec, YourTurn } from "../core/content/types";
@@ -45,6 +45,10 @@ export function Together({ yourTurn, line, vars, from, progress, onDone }: Toget
   const [done, setDone] = useState(false);
   const work = useRef(from);
   const firstMiss = useRef<string>(undefined);
+
+  useEffect(() => {
+    window.scrollTo(0, 0); // the last step may have ended far down the page
+  }, []);
 
   const widget = (start === undefined ? yourTurn.widget : { ...yourTurn.widget, start }) as WidgetSpec;
   const check = yourTurn.check ?? defaultCheck(widget);
