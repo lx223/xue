@@ -274,7 +274,8 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
       return check.click();
     case "drag-order":
       for (const [i, v] of (answer as string[]).entries()) {
-        const { label = v } = widget.items.find((c) => c.value === v)!;
+        const one = widget.items.find((c) => c.value === v)!;
+        const label = one.label ?? one.alt ?? v;
         const at = (n: number) => root.getByRole("button", { name: new RegExp(`, position ${n}$`) });
         const card = root.getByRole("button", { name: `${label}, position ` });
         if (((await card.getAttribute("aria-label")) ?? "").endsWith(` ${i + 1}`)) continue;

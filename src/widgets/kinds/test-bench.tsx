@@ -1,7 +1,7 @@
 // A test bench: turn the dials, press Go and watch. The results draw a bar chart by themselves.
 import { Button } from "@ui-sdk/react/button";
 import { useEffect, useRef, useState } from "react";
-import { type Reading, rigOf, type RigName, runTest, type Settings, type TestWork, turnDial } from "../../core/making/experiment";
+import { type Reading, rigOf, type RigName, runTest, type Settings, type TestWork, timesBefore, turnDial } from "../../core/making/experiment";
 import { still } from "../../solids/Turn3D";
 import { VisualView } from "../../visuals/views";
 import { RIG_VIEWS, watchFor } from "../rigs";
@@ -24,7 +24,8 @@ export const widget = defineWidget("test-bench", ({ spec, onAnswer, onWork }) =>
     setWork(next);
     onWork?.(next);
   };
-  const ms = watchFor(spec.rig, set);
+  const before = phase === "done" ? timesBefore(tests, tests.length - 1) : timesBefore([...tests, set], tests.length);
+  const ms = watchFor(spec.rig, set, before);
   const go = () => {
     setPhase("going");
     sound(spec.rig, set);
@@ -39,17 +40,20 @@ export const widget = defineWidget("test-bench", ({ spec, onAnswer, onWork }) =>
   const Rig = RIG_VIEWS[spec.rig];
   const busy = phase === "going";
   const moving = Object.entries(dials).filter(([id]) => !spec.stuck?.includes(id));
-  const bars = tests.flatMap((t, i) => read(t).map((r) => ({ ...r, i, name: r.of ?? (moving.map(([id, d]) => d.options[t[id]]).join(", ") || `test ${i + 1}`) })));
+  // a bar is named after the dials that were turned, or after all of them if none was
+  const turned = moving.filter(([id]) => tests.some((t) => t[id] !== tests[0][id]));
+  const named = (t: Settings) => (turned.length ? turned : moving).map(([id, d]) => labelOf(d.name, d.options[t[id]])).join(", ");
+  const bars = tests.flatMap((t, i) => read(t, timesBefore(tests, i)).map((r) => ({ ...r, i, name: r.of ?? (named(t) || `test ${i + 1}`) })));
 
   return (
     <div className="widget-choice tb">
       {spec.show && <VisualView visual={spec.show} />}
       <div className="tb-rig">
         <svg viewBox="0 0 300 130" role="img" aria-label={Object.entries(dials).map(([id, d]) => `${d.name}: ${d.options[set[id]]}`).join("; ")}>
-          <Rig key={phase === "ready" ? `ready ${JSON.stringify(set)}` : tests.length + (busy ? 1 : 0)} set={set} on={phase !== "ready"} ms={ms} />
+          <Rig key={phase === "ready" ? `ready ${JSON.stringify(set)}` : tests.length + (busy ? 1 : 0)} set={set} on={phase !== "ready"} ms={ms} before={before} />
         </svg>
         <p className="tb-says" aria-live="polite">
-          {phase === "done" ? says(set) : ""}
+          {phase === "done" ? says(set, before) : ""}
         </p>
       </div>
       <div className="tb-dials">
@@ -99,6 +103,8 @@ export const widget = defineWidget("test-bench", ({ spec, onAnswer, onWork }) =>
   );
 });
 
+/** "3" on a dial called "Blocks" is "3 blocks". */
+const labelOf = (dial: string, option: string) => (/^\d+$/.test(option) ? `${option} ${option === "1" ? dial.toLowerCase().replace(/s$/, "") : dial.toLowerCase()}` : option);
 const reading = ({ value, unit }: Reading) => `${value} ${unit}`.trim();
 
 function sound(rig: RigName, set: Settings) {
