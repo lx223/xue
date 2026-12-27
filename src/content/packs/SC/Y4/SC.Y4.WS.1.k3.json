@@ -18,194 +18,120 @@
   "title": "Engineers to the rescue",
   "beats": [
    {
-    "scene": "Show",
-    "props": {
-     "visual": {
-      "kind": "row",
-      "items": [
-       {
-        "kind": "icon",
-        "icon": "house"
-       },
-       {
-        "kind": "icon",
-        "icon": "drum"
-       }
-      ]
-     }
-    },
-    "seconds": 8,
-    "say": "My neighbour is learning the drums. It's so loud! I need to sleep. What do I know about sound?"
-   },
-   {
-    "scene": "Show",
-    "props": {
-     "visual": {
-      "kind": "row",
-      "items": [
-       {
-        "kind": "icon",
-        "icon": "socks"
-       },
-       {
-        "kind": "icon",
-        "icon": "ear"
-       }
-      ]
-     }
-    },
-    "seconds": 8,
-    "say": "Soft, thick materials soak up sound. So I could hang thick curtains, or put a rug under the drums."
-   },
-   {
-    "scene": "Show",
-    "props": {
-     "visual": {
-      "kind": "bar_chart",
-      "categories": [
-       "nothing",
-       "paper",
-       "blanket"
-      ],
-      "values": [
-       80,
-       74,
-       52
-      ],
-      "yLabel": "sound level"
-     }
-    },
-    "seconds": 7,
-    "say": "I tested three walls with a sound meter. The blanket let the least sound through."
-   },
-   {
-    "scene": "Show",
-    "props": {
-     "visual": {
-      "kind": "bar_chart",
-      "categories": [
-       "nothing",
-       "paper",
-       "blanket"
-      ],
-      "values": [
-       80,
-       74,
-       52
-      ],
-      "yLabel": "sound level"
-     }
-    },
-    "seconds": 6,
-    "say": "I'll choose paper, because it's thin and pretty! Which one solves my problem best?",
+    "say": "My neighbour is learning the drums. So loud! I'll move my bed one metre away. I'm testing it with a bell. Try 1 metre, and then 100 metres.",
     "yourTurn": {
+     "together": true,
      "widget": {
-      "type": "single-choice",
-      "options": [
-       {
-        "label": "the paper",
-        "value": "the paper"
-       },
-       {
-        "label": "nothing at all",
-        "value": "nothing at all"
-       },
-       {
-        "label": "the blanket",
-        "value": "the blanket"
-       }
+      "type": "test-bench",
+      "rig": "walk",
+      "stuck": [
+       "hit"
       ],
-      "show": {
-       "kind": "bar_chart",
-       "categories": [
-        "nothing",
-        "paper",
-        "blanket"
-       ],
-       "values": [
-        80,
-        74,
-        52
-       ],
-       "yLabel": "sound level"
-      }
+      "start": {
+       "set": {
+        "far": "1",
+        "hit": "hard"
+       },
+       "tests": []
+      },
+      "goals": [
+       {
+        "tested": [
+         {
+          "far": "1"
+         },
+         {
+          "far": "100"
+         }
+        ]
+       }
+      ]
      },
-     "answer": "the blanket",
-     "diagnose": [
-      {
-       "response": "nothing at all",
-       "key": "furthest_nearest_swapped"
-      }
-     ],
+     "answer": {
+      "set": {
+       "far": "100",
+       "hit": "hard"
+      },
+      "tests": [
+       {
+        "far": "1",
+        "hit": "hard"
+       },
+       {
+        "far": "100",
+        "hit": "hard"
+       }
+      ]
+     },
      "react": {
-      "correct": "Yes! The lowest bar lets through the least sound.",
-      "other": "Which has the shortest bar? That's the quietest.",
-      "furthest_nearest_swapped": "That bar is the tallest, so it is the loudest!"
+      "correct": "Sound gets fainter as it spreads out. But I can't sleep 100 metres away! I need another idea.",
+      "other": "Try the furthest place, too."
      }
     }
    },
    {
-    "scene": "Show",
-    "props": {
-     "visual": {
-      "kind": "row",
-      "items": [
+    "say": "Which wall lets the least sound through? I'll choose the thin paper, because it's pretty! Paper let through 70, wood let through 50, and a thick blanket let through 20. Draw it.",
+    "yourTurn": {
+     "together": true,
+     "widget": {
+      "type": "chart-build",
+      "chart": "bar",
+      "categories": [
+       "paper",
+       "wood",
+       "blanket"
+      ],
+      "max": 100,
+      "step": 10,
+      "yLabel": "sound let through"
+     },
+     "answer": [
+      70,
+      50,
+      20
+     ],
+     "react": {
+      "correct": "The blanket wins! Soft, thick things soak up sound. So a rug and thick curtains will help me.",
+      "other": "Paper 70, wood 50, blanket 20."
+     }
+    }
+   },
+   {
+    "say": "Problem number two! I dropped my steel paper clips into the salt. I'll pick them out one by one, all night. Or...?",
+    "yourTurn": {
+     "together": true,
+     "widget": {
+      "type": "material-lab",
+      "pot": [
+       "salt",
+       "clips"
+      ],
+      "tools": [
+       "stir",
+       "magnet"
+      ],
+      "start": {
+       "did": []
+      },
+      "goals": [
        {
-        "kind": "icon",
-        "icon": "paperclip"
-       },
-       {
-        "kind": "icon",
-        "icon": "salt"
-       },
-       {
-        "kind": "icon",
-        "icon": "droplet"
+        "tray": [
+         "clips"
+        ],
+        "pot": [
+         "salt"
+        ]
        }
       ]
-     }
-    },
-    "seconds": 8,
-    "say": "Your turn. I dropped steel paperclips in a bag of salt. How can I get them out cleanly?",
-    "yourTurn": {
-     "widget": {
-      "type": "single-choice",
-      "options": [
-       {
-        "label": "use a spoon with holes for salt to stay in",
-        "value": "use a spoon with holes for salt to stay in"
-       },
-       {
-        "label": "use a magnet",
-        "value": "use a magnet"
-       },
-       {
-        "label": "blow on them",
-        "value": "blow on them"
-       }
-      ],
-      "show": {
-       "kind": "row",
-       "items": [
-        {
-         "kind": "icon",
-         "icon": "paperclip"
-        },
-        {
-         "kind": "icon",
-         "icon": "salt"
-        },
-        {
-         "kind": "icon",
-         "icon": "droplet"
-        }
-       ]
-      }
      },
-     "answer": "use a magnet",
+     "answer": {
+      "did": [
+       "magnet"
+      ]
+     },
      "react": {
-      "correct": "Yes! Steel sticks. Salt doesn't.",
-      "other": "One of these is steel. What pulls steel?"
+      "correct": "One swipe with a magnet! When you know some science, you can solve things quickly.",
+      "other": "What do you know about steel?"
      }
     }
    }
@@ -824,6 +750,322 @@
       ],
       "answer": "test each one again",
       "explain": "Repeating checks the results."
+     }
+    ]
+   }
+  },
+  {
+   "generator": "question-bank",
+   "params": {
+    "rep": "picture",
+    "questions": [
+     {
+      "band": 1,
+      "prompt": "Get the clips out of the flour.",
+      "widget": {
+       "type": "material-lab",
+       "pot": [
+        "flour",
+        "clips"
+       ],
+       "tools": [
+        "magnet",
+        "stir"
+       ],
+       "start": {
+        "did": []
+       },
+       "goals": [
+        {
+         "tray": [
+          "clips"
+         ],
+         "pot": [
+          "flour"
+         ]
+        }
+       ]
+      },
+      "answer": {
+       "did": [
+        "magnet"
+       ]
+      },
+      "answerText": "use a magnet",
+      "explain": "Steel is magnetic."
+     },
+     {
+      "band": 1,
+      "prompt": "Which idea solves the problem?",
+      "widget": {
+       "type": "word-homes",
+       "look": "links",
+       "homes": [
+        {
+         "name": "The hall echoes."
+        },
+        {
+         "name": "My soup gets cold.",
+         "picture": "steaming-bowl"
+        }
+       ],
+       "tie": "try",
+       "words": [
+        {
+         "text": "a lid",
+         "at": [
+          1
+         ]
+        },
+        {
+         "text": "thick curtains",
+         "at": [
+          0
+         ]
+        }
+       ],
+       "start": {
+        "in": [
+         -1,
+         -1
+        ]
+       },
+       "goals": [
+        {}
+       ],
+       "quiet": true
+      },
+      "answer": {
+       "in": [
+        1,
+        0
+       ]
+      },
+      "answerText": "The hall echoes., thick curtains; My soup gets cold., a lid",
+      "explain": "Soft things soak up sound."
+     },
+     {
+      "band": 2,
+      "prompt": "Solve it like an engineer. Put the steps in order.",
+      "widget": {
+       "type": "cut-stick",
+       "look": "page",
+       "strips": [
+        {
+         "text": "Make it better.",
+         "after": [
+          2
+         ]
+        },
+        {
+         "text": "What is the problem?"
+        },
+        {
+         "text": "Make a plan, and test it.",
+         "after": [
+          3
+         ]
+        },
+        {
+         "text": "What science do I know?",
+         "after": [
+          1
+         ]
+        }
+       ],
+       "start": {
+        "on": [
+         []
+        ]
+       },
+       "goals": [
+        {}
+       ],
+       "quiet": true
+      },
+      "answer": {
+       "on": [
+        [
+         1,
+         3,
+         2,
+         0
+        ]
+       ]
+      },
+      "answerText": "What is / What science / Make a / Make it",
+      "explain": "Engineers often go round more than once."
+     },
+     {
+      "band": 2,
+      "prompt": "Which would help to keep out the noise?",
+      "widget": {
+       "type": "word-homes",
+       "look": "boxes",
+       "homes": [
+        {
+         "name": "helps a lot"
+        },
+        {
+         "name": "hardly helps"
+        }
+       ],
+       "words": [
+        {
+         "text": "a thin net curtain",
+         "at": [
+          1
+         ]
+        },
+        {
+         "text": "a rug under the drums",
+         "at": [
+          0
+         ]
+        },
+        {
+         "text": "a paper poster on the wall",
+         "at": [
+          1
+         ]
+        },
+        {
+         "text": "thick curtains",
+         "at": [
+          0
+         ]
+        }
+       ],
+       "start": {
+        "in": [
+         -1,
+         -1,
+         -1,
+         -1
+        ]
+       },
+       "goals": [
+        {}
+       ],
+       "quiet": true
+      },
+      "answer": {
+       "in": [
+        1,
+        0,
+        1,
+        0
+       ]
+      },
+      "answerText": "helps a lot: thick curtains, a rug under the drums; hardly helps: a paper poster on the wall, a thin net curtain",
+      "explain": "Thick and soft is best."
+     },
+     {
+      "band": 3,
+      "prompt": "My salt has sand in it. Get clean salt back.",
+      "widget": {
+       "type": "material-lab",
+       "pot": [
+        "water",
+        "salt",
+        "sand"
+       ],
+       "tools": [
+        "filter",
+        "sieve",
+        "wait"
+       ],
+       "start": {
+        "did": [
+         "stir"
+        ]
+       },
+       "goals": [
+        {
+         "tray": [
+          "sand"
+         ],
+         "pot": [
+          "salt"
+         ]
+        }
+       ]
+      },
+      "answer": {
+       "did": [
+        "stir",
+        "filter",
+        "wait",
+        "wait"
+       ]
+      },
+      "answerText": "filter it, then wait 2 days",
+      "explain": "The salt dissolves, and the sand doesn't."
+     },
+     {
+      "band": 3,
+      "prompt": "Finish it.",
+      "widget": {
+       "type": "word-swap",
+       "parts": [
+        "My ice lolly melts too fast. ",
+        [
+         "A magnet",
+         "Wool"
+        ],
+        " slows down heat, so I ",
+        [
+         "shake it",
+         "wrap it up"
+        ],
+        ", and I test how long it ",
+        [
+         "looks",
+         "lasts"
+        ],
+        "."
+       ],
+       "start": {
+        "picked": [
+         "A magnet",
+         "shake it",
+         "looks"
+        ]
+       },
+       "goals": [
+        {
+         "are": [
+          {
+           "place": 0,
+           "words": [
+            "Wool"
+           ]
+          },
+          {
+           "place": 1,
+           "words": [
+            "wrap it up"
+           ]
+          },
+          {
+           "place": 2,
+           "words": [
+            "lasts"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "answer": {
+       "picked": [
+        "Wool",
+        "wrap it up",
+        "lasts"
+       ]
+      },
+      "answerText": "My ice lolly melts too fast. Wool slows down heat, so I wrap it up, and I test how long it lasts.",
+      "explain": "Use what you know, and then test it."
      }
     ]
    }

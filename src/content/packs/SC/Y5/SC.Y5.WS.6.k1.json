@@ -18,188 +18,181 @@
   "title": "For or against?",
   "beats": [
    {
-    "scene": "Show",
-    "props": {
-     "visual": {
-      "kind": "row",
-      "items": [
-       {
-        "kind": "icon",
-        "icon": "balance-scale"
-       }
-      ]
-     }
-    },
-    "seconds": 8,
-    "say": "Here's an idea: heavy things always fall faster than light things. Do observations support it, or go against it?"
-   },
-   {
-    "scene": "Show",
-    "props": {
-     "visual": {
-      "kind": "row",
-      "items": [
-       {
-        "kind": "icon",
-        "icon": "bowling"
-       },
-       {
-        "kind": "icon",
-        "icon": "soccer-ball"
-       }
-      ]
-     }
-    },
-    "seconds": 10,
-    "say": "I dropped a heavy ball and a light ball of the same size from my table. They landed together! That goes against the idea."
-   },
-   {
-    "scene": "Show",
-    "props": {
-     "visual": {
-      "kind": "diagram",
-      "w": 420,
-      "h": 118,
-      "elements": [
-       {
-        "el": "text",
-        "x": 210,
-        "y": 46,
-        "text": "supports = fits the idea",
-        "size": 28
-       },
-       {
-        "el": "text",
-        "x": 210,
-        "y": 90,
-        "text": "refutes = goes against it",
-        "size": 28
-       }
-      ],
-      "label": "supports = fits the idea refutes = goes against it"
-     }
-    },
-    "seconds": 10,
-    "say": "When evidence goes against an idea, we say it refutes it. One clear result can be enough to show an idea needs changing."
-   },
-   {
-    "scene": "Show",
-    "props": {
-     "visual": {
-      "kind": "row",
-      "items": [
-       {
-        "kind": "icon",
-        "icon": "duck"
-       },
-       {
-        "kind": "icon",
-        "icon": "feather"
-       }
-      ]
-     }
-    },
-    "seconds": 11,
-    "say": "My idea is: all birds can fly. I saw a pigeon fly, a gull fly, and a robin fly. Which evidence would go against it?",
+    "say": "Heavy things always fall faster. Everybody knows that! Well, let's see. Drop a bowling ball and an apple.",
     "yourTurn": {
+     "together": true,
      "widget": {
-      "type": "single-choice",
-      "options": [
-       {
-        "label": "a duck that flies",
-        "value": "a duck that flies"
+      "type": "test-bench",
+      "rig": "fall",
+      "start": {
+       "set": {
+        "left": "ball",
+        "right": "apple",
+        "air": "air"
        },
+       "tests": []
+      },
+      "goals": [
        {
-        "label": "a bat that flies",
-        "value": "a bat that flies"
-       },
-       {
-        "label": "a penguin that cannot fly",
-        "value": "a penguin that cannot fly"
+        "tested": [
+         {
+          "left": "ball",
+          "right": "apple",
+          "air": "air"
+         }
+        ]
        }
-      ],
-      "show": {
-       "kind": "row",
-       "items": [
-        {
-         "kind": "icon",
-         "icon": "duck"
-        },
-        {
-         "kind": "icon",
-         "icon": "feather"
-        }
-       ]
-      }
+      ]
      },
-     "answer": "a penguin that cannot fly",
+     "answer": {
+      "set": {
+       "left": "ball",
+       "right": "apple",
+       "air": "air"
+      },
+      "tests": [
+       {
+        "left": "ball",
+        "right": "apple",
+        "air": "air"
+       }
+      ]
+     },
      "react": {
-      "correct": "Yes! One is enough.",
-      "other": "Look for a bird that breaks the rule."
+      "correct": "They landed together! That evidence goes against my idea. It refutes it. One clear result can show that an idea needs changing.",
+      "other": "Press Go, and watch them land."
      }
     }
    },
    {
-    "scene": "Show",
-    "props": {
-     "visual": {
-      "kind": "row",
-      "items": [
-       {
-        "kind": "icon",
-        "icon": "magnet"
+    "say": "But a feather falls slowly, and it's light! So was I right after all? Drop it next to an apple, with air. Then take the air away.",
+    "yourTurn": {
+     "together": true,
+     "widget": {
+      "type": "test-bench",
+      "rig": "fall",
+      "stuck": [
+       "left",
+       "right"
+      ],
+      "start": {
+       "set": {
+        "left": "apple",
+        "right": "feather",
+        "air": "air"
        },
+       "tests": []
+      },
+      "goals": [
        {
-        "kind": "icon",
-        "icon": "key"
+        "fair": {
+         "dial": "air",
+         "tests": 2
+        }
        }
       ]
+     },
+     "answer": {
+      "set": {
+       "left": "apple",
+       "right": "feather",
+       "air": "none"
+      },
+      "tests": [
+       {
+        "left": "apple",
+        "right": "feather",
+        "air": "air"
+       },
+       {
+        "left": "apple",
+        "right": "feather",
+        "air": "none"
+       }
+      ]
+     },
+     "react": {
+      "correct": "With no air, they land together! It wasn't the weight. The air was holding up the feather. New evidence, better idea!",
+      "other": "Test it with air first. Then test it with no air."
      }
-    },
-    "seconds": 10,
-    "say": "Your turn. Idea: all metals are magnetic. A steel key sticks, but a copper coin doesn't. What does the coin do to the idea?",
+    }
+   },
+   {
+    "say": "New idea: all birds can fly! I saw a pigeon fly, and a gull, and a robin. Which evidence supports it, and which goes against it?",
     "yourTurn": {
+     "together": true,
      "widget": {
-      "type": "single-choice",
-      "options": [
+      "type": "word-homes",
+      "look": "boxes",
+      "homes": [
        {
-        "label": "goes against it",
-        "value": "goes against it"
+        "name": "supports my idea"
        },
        {
-        "label": "supports it",
-        "value": "supports it"
-       },
-       {
-        "label": "nothing",
-        "value": "nothing"
+        "name": "goes against my idea"
        }
       ],
-      "show": {
-       "kind": "row",
-       "items": [
-        {
-         "kind": "icon",
-         "icon": "magnet"
-        },
-        {
-         "kind": "icon",
-         "icon": "key"
-        }
+      "words": [
+       {
+        "text": "an eagle soared over a hill",
+        "picture": "eagle",
+        "at": [
+         0
+        ],
+        "says": "Whoosh!",
+        "no": "Did it fly?"
+       },
+       {
+        "text": "a penguin only swam",
+        "picture": "penguin",
+        "at": [
+         1
+        ],
+        "says": "A bird that can't fly!",
+        "no": "Is it a bird? Did it fly?"
+       },
+       {
+        "text": "an ostrich ran, but never flew",
+        "picture": "feather",
+        "at": [
+         1
+        ],
+        "says": "Super fast legs, but no take-off!",
+        "no": "Is it a bird? Did it fly?"
+       },
+       {
+        "text": "a duck flew off a pond",
+        "picture": "duck",
+        "at": [
+         0
+        ],
+        "says": "Quack!",
+        "no": "Did it fly?"
+       }
+      ],
+      "start": {
+       "in": [
+        -1,
+        -1,
+        -1,
+        -1
        ]
-      }
+      },
+      "goals": [
+       {}
+      ]
      },
-     "answer": "goes against it",
-     "diagnose": [
-      {
-       "response": "supports it",
-       "key": "all_metal_magnetic"
-      }
-     ],
+     "answer": {
+      "in": [
+       0,
+       1,
+       1,
+       0
+      ]
+     },
      "react": {
-      "correct": "Yes! Copper is a metal, and it isn't magnetic.",
-      "other": "If all metals were magnetic, what would the copper do?",
-      "all_metal_magnetic": "The key supports it. But look at the copper."
+      "correct": "A hundred flying birds can't prove it. But one penguin can refute it! So the better idea is: most birds can fly.",
+      "other": "Is it a bird that flew, or a bird that didn't?"
      }
     }
    }
@@ -971,6 +964,307 @@
       ],
       "answer": "Yes, they are 29 or 30 days apart",
       "explain": "The gaps between full moons are nearly the same."
+     }
+    ]
+   }
+  },
+  {
+   "generator": "question-bank",
+   "params": {
+    "rep": "picture",
+    "questions": [
+     {
+      "band": 1,
+      "prompt": "Supports it, or goes against it? Idea: all metals are magnetic.",
+      "widget": {
+       "type": "word-homes",
+       "look": "boxes",
+       "homes": [
+        {
+         "name": "supports it"
+        },
+        {
+         "name": "goes against it"
+        }
+       ],
+       "words": [
+        {
+         "text": "a steel key sticks",
+         "picture": "key",
+         "at": [
+          0
+         ]
+        },
+        {
+         "text": "a copper coin doesn't stick",
+         "picture": "coin",
+         "at": [
+          1
+         ]
+        }
+       ],
+       "start": {
+        "in": [
+         -1,
+         -1
+        ]
+       },
+       "goals": [
+        {}
+       ],
+       "quiet": true
+      },
+      "answer": {
+       "in": [
+        0,
+        1
+       ]
+      },
+      "answerText": "supports it: a steel key sticks; goes against it: a copper coin doesn't stick",
+      "explain": "One copper coin is enough to refute it."
+     },
+     {
+      "band": 1,
+      "prompt": "Finish it.",
+      "widget": {
+       "type": "word-swap",
+       "parts": [
+        "Evidence that goes against an idea ",
+        [
+         "supports",
+         "refutes"
+        ],
+        " it."
+       ],
+       "start": {
+        "picked": [
+         "supports"
+        ]
+       },
+       "goals": [
+        {
+         "are": [
+          {
+           "place": 0,
+           "words": [
+            "refutes"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "answer": {
+       "picked": [
+        "refutes"
+       ]
+      },
+      "answerText": "Evidence that goes against an idea refutes it.",
+      "explain": "Then the idea needs changing."
+     },
+     {
+      "band": 2,
+      "prompt": "Idea: all metals stick to a magnet. Find out which things refute it.",
+      "widget": {
+       "type": "magnet-lab",
+       "things": [
+        "steel spoon",
+        "copper coin",
+        "gold ring",
+        "steel key"
+       ],
+       "goals": [
+        {
+         "tried": [
+          "steel spoon",
+          "copper coin",
+          "gold ring",
+          "steel key"
+         ]
+        }
+       ]
+      },
+      "answer": {
+       "tried": [
+        "steel spoon",
+        "copper coin",
+        "gold ring",
+        "steel key"
+       ],
+       "stuck": [
+        "steel spoon",
+        "steel key"
+       ]
+      },
+      "answerText": "It sticks: steel spoon, steel key.",
+      "explain": "Copper and gold are metals, but they don't stick."
+     },
+     {
+      "band": 2,
+      "prompt": "Is a flat sheet of paper slower because it's lighter? Test it against the same paper, screwed up.",
+      "widget": {
+       "type": "test-bench",
+       "rig": "fall",
+       "start": {
+        "set": {
+         "left": "sheet",
+         "right": "screwed",
+         "air": "air"
+        },
+        "tests": []
+       },
+       "goals": [
+        {
+         "tested": [
+          {
+           "left": "sheet",
+           "right": "screwed",
+           "air": "air"
+          }
+         ]
+        }
+       ]
+      },
+      "answer": {
+       "set": {
+        "left": "sheet",
+        "right": "screwed",
+        "air": "air"
+       },
+       "tests": [
+        {
+         "left": "sheet",
+         "right": "screwed",
+         "air": "air"
+        }
+       ]
+      },
+      "answerText": "Test this: just press Go.",
+      "explain": "They weigh the same! It's the shape, and the air."
+     },
+     {
+      "band": 3,
+      "prompt": "What should each result do to the idea?",
+      "widget": {
+       "type": "word-homes",
+       "look": "links",
+       "homes": [
+        {
+         "name": "every test agrees with it"
+        },
+        {
+         "name": "one clear result goes against it"
+        },
+        {
+         "name": "the results are a muddle"
+        }
+       ],
+       "tie": "means that we should",
+       "words": [
+        {
+         "text": "keep it, and go on testing",
+         "at": [
+          0
+         ]
+        },
+        {
+         "text": "repeat the test",
+         "at": [
+          2
+         ]
+        },
+        {
+         "text": "change the idea",
+         "at": [
+          1
+         ]
+        }
+       ],
+       "start": {
+        "in": [
+         -1,
+         -1,
+         -1
+        ]
+       },
+       "goals": [
+        {}
+       ],
+       "quiet": true
+      },
+      "answer": {
+       "in": [
+        0,
+        2,
+        1
+       ]
+      },
+      "answerText": "every test agrees with it, keep it, and go on testing; one clear result goes against it, change the idea; the results are a muddle, repeat the test",
+      "explain": "Good scientists change their minds."
+     },
+     {
+      "band": 3,
+      "prompt": "Idea: plants need light. Test it, and see if you can refute it.",
+      "widget": {
+       "type": "test-bench",
+       "rig": "plant",
+       "stuck": [
+        "kind",
+        "water",
+        "pot",
+        "soil",
+        "when"
+       ],
+       "start": {
+        "set": {
+         "kind": "bean",
+         "light": "sun",
+         "water": "lots",
+         "pot": "one",
+         "soil": "soil",
+         "when": "weeks"
+        },
+        "tests": []
+       },
+       "goals": [
+        {
+         "fair": {
+          "dial": "light",
+          "tests": 2
+         }
+        }
+       ]
+      },
+      "answer": {
+       "set": {
+        "kind": "bean",
+        "light": "dark",
+        "water": "lots",
+        "pot": "one",
+        "soil": "soil",
+        "when": "weeks"
+       },
+       "tests": [
+        {
+         "kind": "bean",
+         "light": "sun",
+         "water": "lots",
+         "pot": "one",
+         "soil": "soil",
+         "when": "weeks"
+        },
+        {
+         "kind": "bean",
+         "light": "dark",
+         "water": "lots",
+         "pot": "one",
+         "soil": "soil",
+         "when": "weeks"
+        }
+       ]
+      },
+      "answerText": "Test this: just press Go. Then: It stands: in the dark.",
+      "explain": "The plant in the dark did badly, so this supports the idea."
      }
     ]
    }

@@ -2,10 +2,10 @@
 // A widget type listed in WIDGET_SPECS is "built": it has a schema here and a component in src/widgets/kinds/.
 // tests/widgets.test.ts checks the two sides match.
 import { check, s, type Schema } from "../schema";
-import type { AnswerCheck, WidgetSpec } from "./types";
+import type { AnswerCheck, Respond, WidgetSpec } from "./types";
 import { lineObject } from "./line-values";
 import { VISUAL_SCHEMA } from "./visual-schema";
-import { MORE_WIDGET_SPECS, option } from "./widget-specs";
+import { MORE_WIDGET_SPECS, option, respondProblems } from "./widget-specs";
 
 export { VISUAL_SCHEMA } from "./visual-schema";
 const card = s.custom("card {label?, value, visual?, say?, alt?}", (v, path) => {
@@ -64,7 +64,7 @@ const BASE_WIDGET_SPECS: Record<Exclude<WidgetSpec["type"], keyof typeof MORE_WI
       unit: s.opt(s.str()),
     }),
     check: "number",
-    answerProblems: (_spec, a) => (typeof a === "number" ? [] : [`answer should be a number, got ${JSON.stringify(a)}`]),
+    answerProblems: (spec: Pick<Respond, "allowDecimal" | "allowNegative">, a) => respondProblems(spec, a), // the pad has a "." only if the pack asks for one
   },
   "single-choice": {
     schema: s.obj({ type: s.lit("single-choice"), show, options: s.arr(option, 2), readOptions }),

@@ -3,7 +3,7 @@
 import type { Page } from "@playwright/test";
 import type { Circuit } from "../src/core/circuit/circuit";
 import type { WidgetSpec } from "../src/core/content/types";
-import { buildCircuit, expect, expectFits, history, make, openAs, type PipWindow, play, SAM, skipDressUp, test } from "./pip";
+import { buildCircuit, enterAnswer, expect, expectFits, history, make, openAs, type PipWindow, play, SAM, skipDressUp, test } from "./pip";
 
 async function openPosterLesson(page: Page) {
   await openAs(page, SAM, []);
@@ -1308,4 +1308,22 @@ test("a thermometer's small steps are worth two", async ({ page }) => {
   await button(page, "Show me").click();
   await expect(bubble(page)).toContainText("Like this! 36!"); // the number pad can't be filled in for the child, so Pip says it
   await expect(button(page, "Next ▶")).toBeVisible();
+});
+
+test("a line graph is drawn point by point, and Pip shows how after two misses", async ({ page }) => {
+  await openScienceStory(page, /^Materials/, "Draw the line", "Y5");
+  const points = page.locator(".w-grid-input polyline");
+  const step = await page.evaluate(() => (window as PipWindow).__beat!.yourTurn!);
+  const [first, ...rest] = step.answer as { x: number; y: number }[];
+  for (let i = 0; i < 2; i++) {
+    await enterAnswer(page, step.widget, [{ ...first, y: first.y - 10 }, ...rest]);
+    await expect(bubble(page)).toContainText("Go along to the minutes first.");
+    for (let n = 0; n < 4; n++) await button(page, "Undo").click();
+    await expect(points).toHaveCount(0);
+  }
+  await button(page, "Show me").click();
+  await expect(points).toHaveCount(1);
+  await expect(button(page, "Check ✓")).toBeHidden();
+  await button(page, "Next ▶").click();
+  await expect(bubble(page)).toContainText("My bean next!");
 });

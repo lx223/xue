@@ -397,6 +397,7 @@ export const MORE_WIDGET_SPECS: Record<T, SpecDef> = {
       count: s.opt(s.int(2, 20)),
       snap: s.opt(s.num({ min: 0 })),
       join: s.opt(s.bool()),
+      start: s.opt(s.arr(s.obj({ x: s.num(), y: s.num() }))),
     }),
     check: (spec) => ({ kind: (spec.mode ?? "line") === "line" ? "line" : "points" }),
     answerProblems: (spec, a) => {

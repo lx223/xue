@@ -18,90 +18,12 @@
   "title": "Between the lines",
   "beats": [
    {
-    "scene": "Show",
-    "props": {
-     "visual": {
-      "kind": "thermometer",
-      "min": 0,
-      "max": 50,
-      "major": 10,
-      "minor": 2,
-      "value": 34,
-      "unit": "°C"
-     }
-    },
-    "seconds": 10,
-    "say": "The numbers go up in tens. But what are the small lines? Five steps from 30 to 40. So each step is 2."
-   },
-   {
-    "scene": "Show",
-    "props": {
-     "visual": {
-      "kind": "thermometer",
-      "min": 0,
-      "max": 50,
-      "major": 10,
-      "minor": 2,
-      "value": 34,
-      "unit": "°C"
-     }
-    },
-    "seconds": 5,
-    "say": "Count on from 30. Thirty-two, thirty-four. The thermometer shows 34 degrees."
-   },
-   {
-    "scene": "Show",
-    "props": {
-     "visual": {
-      "kind": "row",
-      "items": [
-       {
-        "kind": "icon",
-        "icon": "eye"
-       },
-       {
-        "kind": "icon",
-        "icon": "straight-ruler"
-       }
-      ]
-     }
-    },
-    "seconds": 8,
-    "say": "Get your eye level with the line. If you look from above or below, the reading seems to change."
-   },
-   {
-    "scene": "Show",
-    "props": {
-     "visual": {
-      "kind": "thermometer",
-      "min": 0,
-      "max": 50,
-      "major": 10,
-      "minor": 2,
-      "value": 26,
-      "unit": "°C"
-     }
-    },
-    "seconds": 6,
-    "say": "Three little steps above 20. So it's 23! What does it really show?",
+    "say": "How hot is my tea? The line is three little steps above 20. So it's 23! What does it really say?",
     "yourTurn": {
+     "together": true,
      "widget": {
-      "type": "single-choice",
-      "options": [
-       {
-        "label": "22 °C",
-        "value": "22 °C"
-       },
-       {
-        "label": "26 °C",
-        "value": "26 °C"
-       },
-       {
-        "label": "23 °C",
-        "value": "23 °C"
-       }
-      ],
-      "show": {
+      "type": "measure-read",
+      "instrument": {
        "kind": "thermometer",
        "min": 0,
        "max": 50,
@@ -109,46 +31,97 @@
        "minor": 2,
        "value": 26,
        "unit": "°C"
-      }
+      },
+      "unit": "°C"
      },
-     "answer": "26 °C",
-     "diagnose": [
-      {
-       "response": "23 °C",
-       "key": "thermometer_scale_misread"
-      }
-     ],
+     "answer": 26,
      "react": {
-      "correct": "Yes! Each step is worth 2.",
-      "other": "Between 20 and 30 there are five steps. What is each one worth?",
-      "thermometer_scale_misread": "That's what I got! But I counted each step as 1."
+      "correct": "It's 26! There are five little steps from 20 to 30, so each step is worth 2, not 1.",
+      "other": "20 to 30 has five little steps. So what is each one worth?"
      }
     }
    },
    {
-    "scene": "Show",
-    "props": {
-     "visual": {
-      "kind": "thermometer",
-      "min": 0,
-      "max": 50,
-      "major": 10,
-      "minor": 2,
-      "value": 18,
-      "unit": "°C"
-     }
-    },
-    "seconds": 4,
-    "say": "Your turn. What temperature does this show?",
+    "say": "Now two more. I looked down on them from the top of my ladder. Silly me! Look straight at them, and fill in my table.",
     "yourTurn": {
+     "together": true,
      "widget": {
-      "type": "number-entry",
-      "unit": "°C"
+      "type": "table-fill",
+      "header": [
+       "Thermometer",
+       "Temperature (°C)"
+      ],
+      "rows": [
+       [
+        "first",
+        null
+       ],
+       [
+        "second",
+        null
+       ],
+       [
+        "difference",
+        null
+       ]
+      ],
+      "input": "number",
+      "show": {
+       "kind": "row",
+       "items": [
+        {
+         "kind": "thermometer",
+         "min": 0,
+         "max": 50,
+         "major": 10,
+         "minor": 2,
+         "value": 14,
+         "unit": "°C"
+        },
+        {
+         "kind": "thermometer",
+         "min": 0,
+         "max": 50,
+         "major": 10,
+         "minor": 2,
+         "value": 38,
+         "unit": "°C"
+        }
+       ]
+      }
      },
-     "answer": 18,
+     "answer": [
+      14,
+      38,
+      24
+     ],
      "react": {
-      "correct": "Yes! Four steps of 2 after 10.",
-      "other": "Find the labelled number below. Then count on in twos."
+      "correct": "Always get your eyes level with the line. From above or below, the reading seems to change.",
+      "other": "Each small step is 2. Count on from the last big number."
+     }
+    }
+   },
+   {
+    "say": "New tool, new scale! One little step on this one is worth something else. I'll say 42, because I love that number. How heavy are my marbles?",
+    "yourTurn": {
+     "together": true,
+     "widget": {
+      "type": "measure-read",
+      "instrument": {
+       "kind": "scale",
+       "min": 0,
+       "max": 100,
+       "major": 20,
+       "minor": 5,
+       "value": 45,
+       "unit": "g"
+      },
+      "unit": "g"
+     },
+     "answer": 45,
+     "react": {
+      "correct": "45 grams! From 40 to 60 there are four steps, so each one is worth 5. Always work out one step first.",
+      "other": "40 to 60 has four little steps. What is each one worth?"
      }
     }
    }
@@ -373,6 +346,7 @@
       "prompt": "A scale has five steps from 0 to 1 newton. What is each step worth, in newtons?",
       "widget": {
        "type": "number-entry",
+       "allowDecimal": true,
        "unit": "N"
       },
       "answer": 0.2,
@@ -409,6 +383,256 @@
       ],
       "answer": "a 5 ml syringe marked every 0.5 ml",
       "explain": "Small steps give a more precise reading."
+     }
+    ]
+   }
+  },
+  {
+   "generator": "question-bank",
+   "params": {
+    "rep": "picture",
+    "questions": [
+     {
+      "band": 1,
+      "prompt": "What temperature does this show?",
+      "widget": {
+       "type": "measure-read",
+       "instrument": {
+        "kind": "thermometer",
+        "min": 0,
+        "max": 50,
+        "major": 10,
+        "minor": 2,
+        "value": 32,
+        "unit": "°C"
+       },
+       "unit": "°C"
+      },
+      "answer": 32,
+      "answerText": "32 °C",
+      "explain": "Each small step is worth 2."
+     },
+     {
+      "band": 1,
+      "prompt": "What does one small step show?",
+      "widget": {
+       "type": "table-fill",
+       "header": [
+        "From",
+        "To",
+        "Steps",
+        "One step"
+       ],
+       "rows": [
+        [
+         "0",
+         "10",
+         "5",
+         null
+        ],
+        [
+         "0",
+         "10",
+         "2",
+         null
+        ],
+        [
+         "0",
+         "100",
+         "10",
+         null
+        ]
+       ],
+       "input": "number"
+      },
+      "answer": [
+       2,
+       5,
+       10
+      ],
+      "answerText": "2, 5, 10",
+      "explain": "Share the gap between the steps."
+     },
+     {
+      "band": 2,
+      "prompt": "Read it carefully.",
+      "widget": {
+       "type": "measure-read",
+       "instrument": {
+        "kind": "scale",
+        "min": 0,
+        "max": 200,
+        "major": 50,
+        "minor": 10,
+        "value": 130,
+        "unit": "g"
+       },
+       "unit": "g"
+      },
+      "answer": 130,
+      "answerText": "130 g",
+      "explain": "Each small step is worth 10."
+     },
+     {
+      "band": 2,
+      "prompt": "Which are good ways to read a scale?",
+      "widget": {
+       "type": "word-homes",
+       "look": "boxes",
+       "homes": [
+        {
+         "name": "good"
+        },
+        {
+         "name": "not so good"
+        }
+       ],
+       "words": [
+        {
+         "text": "read it while it's still moving",
+         "at": [
+          1
+         ]
+        },
+        {
+         "text": "work out what one step is worth",
+         "at": [
+          0
+         ]
+        },
+        {
+         "text": "read it from above",
+         "picture": "ladder",
+         "at": [
+          1
+         ]
+        },
+        {
+         "text": "eyes level with the line",
+         "picture": "eyes",
+         "at": [
+          0
+         ]
+        }
+       ],
+       "start": {
+        "in": [
+         -1,
+         -1,
+         -1,
+         -1
+        ]
+       },
+       "goals": [
+        {}
+       ],
+       "quiet": true
+      },
+      "answer": {
+       "in": [
+        1,
+        0,
+        1,
+        0
+       ]
+      },
+      "answerText": "good: eyes level with the line, work out what one step is worth; not so good: read it from above, read it while it's still moving",
+      "explain": "Wait, get level, and count the steps."
+     },
+     {
+      "band": 3,
+      "prompt": "How much warmer is the second one?",
+      "widget": {
+       "type": "table-fill",
+       "header": [
+        "Thermometer",
+        "Temperature (°C)"
+       ],
+       "rows": [
+        [
+         "first",
+         null
+        ],
+        [
+         "second",
+         null
+        ],
+        [
+         "difference",
+         null
+        ]
+       ],
+       "input": "number",
+       "show": {
+        "kind": "row",
+        "items": [
+         {
+          "kind": "thermometer",
+          "min": 0,
+          "max": 50,
+          "major": 10,
+          "minor": 2,
+          "value": 8,
+          "unit": "°C"
+         },
+         {
+          "kind": "thermometer",
+          "min": 0,
+          "max": 50,
+          "major": 10,
+          "minor": 2,
+          "value": 42,
+          "unit": "°C"
+         }
+        ]
+       }
+      },
+      "answer": [
+       8,
+       42,
+       34
+      ],
+      "answerText": "8, 42, 34",
+      "explain": "Read each one. Then take away."
+     },
+     {
+      "band": 3,
+      "prompt": "The line stops halfway between two small steps. Finish it.",
+      "widget": {
+       "type": "word-swap",
+       "parts": [
+        "Each step is 2. The line is halfway between 24 and 26, so I write ",
+        [
+         "24.26",
+         "25"
+        ],
+        "."
+       ],
+       "start": {
+        "picked": [
+         "24.26"
+        ]
+       },
+       "goals": [
+        {
+         "are": [
+          {
+           "place": 0,
+           "words": [
+            "25"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "answer": {
+       "picked": [
+        "25"
+       ]
+      },
+      "answerText": "Each step is 2. The line is halfway between 24 and 26, so I write 25.",
+      "explain": "You can read between the lines."
      }
     ]
    }
