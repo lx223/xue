@@ -1,0 +1,133 @@
+// Pictures of the things in the sorting games: an icon, or a drawing where no icon will do.
+import { THINGS } from "../core/making/things";
+import { iconUrl } from "../visuals/more";
+
+const EDGE = "#334155";
+const ROUND = "M8 62 Q12 22 50 16 Q92 22 92 60 Q70 84 8 62Z";
+const JAGGED = "M8 66 L20 34 L38 40 L52 12 L74 30 L92 60 L70 82 L30 78Z";
+const PAINT: Record<string, string> = { grey: "#94a3b8", brown: "#b08052", white: "#f8fafc" };
+/** Dots, always the same ones. */
+const DOTS = Array.from({ length: 34 }, (_, i) => ({ x: 16 + ((i * 37) % 70), y: 26 + ((i * 23) % 46) }));
+
+function Rock({ paint, pattern, shape }: { paint: string; pattern: string; shape: string }) {
+  const clip = `rock-${shape}`;
+  const ink = paint === PAINT.white ? "#94a3b8" : "#1e293b";
+  const path = shape === "jagged" ? JAGGED : ROUND;
+  return (
+    <>
+      <clipPath id={clip}>
+        <path d={path} />
+      </clipPath>
+      <path d={path} fill={paint} />
+      <g clipPath={`url(#${clip})`}>
+        {pattern === "stripy" && [18, 34, 50, 66].map((y) => <path key={y} d={`M0 ${y + 8} Q50 ${y - 8} 100 ${y + 6}`} fill="none" stroke={ink} strokeWidth="6" />)}
+        {pattern === "spotty" && [30, 52, 74, 40, 64, 24, 84].map((x, i) => <circle key={x} cx={x} cy={[36, 28, 40, 56, 62, 60, 60][i]} r="5.5" fill={ink} />)}
+      </g>
+      <path d={path} fill="none" stroke={EDGE} strokeWidth="3" strokeLinejoin="round" />
+    </>
+  );
+}
+
+const DRAWN: Record<string, React.ReactNode> = {
+  granite: (
+    <>
+      <path d={JAGGED} fill="#e7d3cf" stroke={EDGE} strokeWidth="3" strokeLinejoin="round" />
+      {DOTS.slice(0, 26).map((d, i) => (
+        <path key={i} d={`M${d.x} ${d.y + 6} l5 -6 l5 4 l-3 6Z`} fill={["#475569", "#fca5a5", "#ffffff"][i % 3]} clipPath="url(#granite)" />
+      ))}
+      <clipPath id="granite">
+        <path d={JAGGED} />
+      </clipPath>
+    </>
+  ),
+  sandstone: (
+    <>
+      <path d={ROUND} fill="#e3b077" stroke={EDGE} strokeWidth="3" />
+      <path d="M12 52 Q50 34 90 48 M20 38 Q50 22 82 34 M22 65 Q55 50 88 62" fill="none" stroke="#b7793f" strokeWidth="3" />
+      {DOTS.map((d, i) => (
+        <circle key={i} cx={d.x + 4} cy={d.y + 2} r="1.3" fill="#8a5a2b" />
+      ))}
+    </>
+  ),
+  slate: (
+    <>
+      {[62, 50, 38, 26].map((y, i) => (
+        <path key={y} d={`M${8 + i * 4} ${y + 12} L${26 + i * 3} ${y - 2} L${94 - i * 3} ${y + 2} L${78 - i * 2} ${y + 17}Z`} fill={i % 2 ? "#64748b" : "#526176"} stroke="#1e293b" strokeWidth="2.5" strokeLinejoin="round" />
+      ))}
+    </>
+  ),
+  chalk: <path d={JAGGED} fill="#ffffff" stroke="#94a3b8" strokeWidth="3" strokeLinejoin="round" />,
+  marble: (
+    <>
+      <path d={ROUND} fill="#f8fafc" stroke={EDGE} strokeWidth="3" />
+      <path d="M16 44 Q34 40 42 54 T72 48 T88 58 M40 20 Q46 34 62 32 T84 36" fill="none" stroke="#94a3b8" strokeWidth="3.5" strokeLinecap="round" />
+    </>
+  ),
+  basalt: (
+    <>
+      <path d={JAGGED} fill="#374151" stroke="#0f172a" strokeWidth="3" strokeLinejoin="round" />
+      {DOTS.slice(0, 10).map((d, i) => (
+        <circle key={i} cx={d.x + 4} cy={d.y + 6} r="1.6" fill="#0f172a" />
+      ))}
+    </>
+  ),
+  fern: (
+    <>
+      <path d="M50 94 Q46 50 62 8" fill="none" stroke="#166534" strokeWidth="4" strokeLinecap="round" />
+      {[84, 72, 60, 48, 36, 24].map((y, i) => {
+        const x = 49 + i * 2;
+        const w = 38 - i * 5;
+        return <path key={y} d={`M${x} ${y} q${-w / 2} -16 ${-w} -8 q${w / 2} 12 ${w} 8 q${w / 2} -18 ${w} -12 q${-w / 2} 14 ${-w} 12Z`} fill="#22a04b" stroke="#166534" strokeWidth="1.5" />;
+      })}
+    </>
+  ),
+  moss: (
+    <>
+      <path d="M4 88 Q8 60 28 64 Q40 46 58 60 Q80 50 96 88Z" fill="#65a30d" stroke="#3f6212" strokeWidth="3" />
+      {[18, 30, 42, 54, 66, 78].map((x, i) => (
+        <g key={x}>
+          <path d={`M${x} 70 V${38 - (i % 2) * 8}`} stroke="#3f6212" strokeWidth="2.5" />
+          <ellipse cx={x} cy={34 - (i % 2) * 8} rx="3.5" ry="6" fill="#b45309" />
+        </g>
+      ))}
+    </>
+  ),
+  "holly-bush": (
+    <>
+      <path d="M8 88 Q2 60 20 52 Q22 26 48 26 Q76 20 82 50 Q100 60 92 88Z" fill="#15803d" stroke="#14532d" strokeWidth="3" />
+      {DOTS.slice(0, 9).map((d, i) => (
+        <circle key={i} cx={d.x + 4} cy={d.y + 14} r="4" fill="#dc2626" />
+      ))}
+    </>
+  ),
+  "apple-tree": (
+    <>
+      <path d="M44 60 H56 L60 94 H40Z" fill="#92400e" />
+      <circle cx="50" cy="38" r="32" fill="#4ade80" stroke="#166534" strokeWidth="3" />
+      {[34, 52, 66, 44, 62].map((x, i) => (
+        <circle key={x} cx={x} cy={[32, 22, 40, 50, 56][i]} r="5" fill="#dc2626" />
+      ))}
+    </>
+  ),
+  "shopping-bag": <path d="M18 34 H82 L88 92 H12Z M34 34 Q36 8 50 8 Q64 8 66 34" fill="#bae6fd" stroke="#0369a1" strokeWidth="4" />,
+};
+
+export function ThingPic({ id }: { id: string }) {
+  const { icon, facts } = THINGS[id];
+  if (icon) return <img src={iconUrl(icon)} alt="" draggable={false} />;
+  return (
+    <svg viewBox="0 0 100 100" aria-hidden>
+      {DRAWN[id] ??
+        (facts.pattern ? (
+          <Rock paint={PAINT[facts.colour]} pattern={facts.pattern} shape={facts.shape} />
+        ) : (
+          <>
+            <path d="M8 24 H40 L48 34 H92 V86 H8Z" fill="#fde68a" stroke="#a16207" strokeWidth="4" strokeLinejoin="round" />
+            <text x="50" y="76" textAnchor="middle" fontSize="42" fontWeight="800" fill="#713f12">
+              ?
+            </text>
+          </>
+        ))}
+    </svg>
+  );
+}

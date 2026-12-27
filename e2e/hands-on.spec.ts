@@ -824,7 +824,7 @@ test("cropping a photo changes what people think", async ({ page }) => {
 });
 
 /** Open a science lesson that is inside one of its topic's stories, and go to its first step. */
-async function openScienceStory(page: Page, topic: RegExp, title: string, year: "Y3" | "Y5" = "Y5") {
+async function openScienceStory(page: Page, topic: RegExp, title: string, year: "Y3" | "Y4" | "Y5" = "Y5") {
   await openAs(page, { ...SAM, year }, []);
   await page.getByRole("button", { name: "Choose what to learn" }).click();
   await page.getByRole("button", { name: /^Science/ }).click();
@@ -889,4 +889,30 @@ test("a cactus rots with lots of water, and a fern likes the shade", async ({ pa
   await button(page, "in the shade").click();
   await button(page, "▶ Go").click();
   await expect(bubble(page)).toContainText("So they like the shade!");
+});
+
+test("a whale has lungs, so it goes with the mammals", async ({ page }) => {
+  await openScienceStory(page, /^Living things/, "Five families with backbones", "Y4");
+  const box = (name: string) => page.locator(".so-place").filter({ hasText: name });
+  await expect(box("Fish").getByRole("button", { name: "whale", exact: true })).toBeVisible();
+  await button(page, "See how it breathes").click();
+  await expect(page.getByText("It comes up for air. It has lungs!")).toBeVisible();
+  await button(page, "put the whale here: Mammals").click();
+  await expect(box("Mammals").getByRole("button", { name: "whale", exact: true })).toBeVisible();
+  // the next one is picked up by itself
+  await button(page, "put the trout here: Fish").click();
+  await button(page, "Undo").click();
+  await expect(box("Fish").getByRole("button")).toHaveCount(1);
+  await button(page, "put the trout here: Fish").click();
+  await box("Fish").getByRole("button", { name: "trout", exact: true }).click(); // a tap on what is there already will do too
+  await expect(bubble(page)).toContainText("A whale is a mammal!");
+});
+
+test("a key is made by asking questions, and a question that all say yes to is no use", async ({ page }) => {
+  await openScienceStory(page, /^Living things/, "Build your own key", "Y4");
+  await button(page, "Is it alive?").click();
+  await expect(page.getByText("They all say yes! So that doesn't sort them.")).toBeVisible();
+  await button(page, "Has it got wings?").click();
+  await expect(page.locator('[data-group="y"]')).toHaveText(/duck.*bee/);
+  await expect(bubble(page)).toContainText("Wings splits them two and two.");
 });
