@@ -18,121 +18,250 @@
     "title": "Sentence surgery",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "fragment: Because of the fog. / run-on: It was foggy we stayed in. / sentence: It was foggy, so we stayed in."
-          }
-        },
-        "say": "Half, crash, whole."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "\"The man who sold us the map.\""
-        },
-        "say": "It's long, and it's still a fragment! What did he DO?"
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "bird",
-            "alt": "bird"
-          }
-        },
-        "say": "\"The bird that lives in our chimney.\" Look how long it is! Why isn't it a sentence?",
+        "say": "\"The bird that lives in our chimney.\" Look how long it is! It must be a sentence. Operate on it, doctor.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "bird",
-              "alt": "bird"
+            "type": "sentence-train",
+            "trucks": [
+              {
+                "id": "t0",
+                "text": "the bird that lives in our chimney",
+                "job": "who",
+                "pictures": [
+                  "bird"
+                ]
+              },
+              {
+                "id": "t1",
+                "text": "sings all night",
+                "job": "does",
+                "pictures": [
+                  "musical-notes"
+                ]
+              },
+              {
+                "id": "t2",
+                "text": "which is black",
+                "job": "who"
+              },
+              {
+                "id": "t3",
+                "text": "in the dark",
+                "job": "where"
+              }
+            ],
+            "signs": {
+              "who": "subject",
+              "does": "main verb"
             },
-            "options": [
+            "start": {
+              "trucks": [
+                "t0"
+              ]
+            },
+            "goals": [
               {
-                "label": "It never says what the bird does.",
-                "value": "It never says what the bird does."
-              },
-              {
-                "label": "It's got no bird.",
-                "value": "It's got no bird."
-              },
-              {
-                "label": "It's too long.",
-                "value": "It's too long."
+                "says": [
+                  "The bird that lives in our chimney sings all night.",
+                  "In the dark, the bird that lives in our chimney sings all night.",
+                  "The bird that lives in our chimney sings all night in the dark."
+                ]
               }
             ]
           },
-          "answer": "It never says what the bird does.",
-          "diagnose": [
-            {
-              "response": "It's got no bird.",
-              "key": "mix_up"
-            },
-            {
-              "response": "It's too long.",
-              "key": "weak_evidence"
-            }
-          ],
+          "answer": {
+            "trucks": [
+              "t0",
+              "t1"
+            ]
+          },
           "react": {
-            "correct": "Yes! It needs a main verb.",
-            "other": "\"That lives in our chimney\" only tells us which bird. What does it do? We never find out.",
-            "mix_up": "I'm looking right at it.",
-            "weak_evidence": "That doesn't back it up. The strongest one is: {answer}."
+            "correct": "Long isn't the same as whole. It needed its main verb!",
+            "other": "Which bird? OK. But what does it DO?"
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "The bell rang everyone ran out."
-          }
-        },
-        "say": "What is this?",
+        "say": "Next patient: a crash. \"It snowed, we stayed in.\" Try every cure, and feel the difference!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "marked",
-              "text": "The bell rang everyone ran out."
+            "type": "word-swap",
+            "parts": [
+              "It snowed",
+              [
+                ",",
+                ", so",
+                ";",
+                ". That's why"
+              ],
+              " we stayed in."
+            ],
+            "start": {
+              "picked": [
+                ","
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "a run-on",
-                "value": "a run-on"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      ", so",
+                      ";",
+                      ". That's why"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "means": [
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      ","
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "warning"
+                ],
+                "says": "Ouch! That comma has snapped."
               },
               {
-                "label": "a fragment",
-                "value": "a fragment"
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      ", so"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "link",
+                  "snowflake"
+                ],
+                "says": "So gives the reason. Neat."
               },
               {
-                "label": "a sentence",
-                "value": "a sentence"
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      ";"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "handshake",
+                  "snowflake"
+                ],
+                "says": "A semi-colon: two equals, side by side."
+              },
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      ". That's why"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "snowflake",
+                  "house"
+                ],
+                "says": "Two sentences. Slow and clear."
               }
             ]
           },
-          "answer": "a run-on",
-          "diagnose": [
-            {
-              "response": "a fragment",
-              "key": "term_mixup"
-            },
-            {
-              "response": "a sentence",
-              "key": "clause_count_mixup"
-            }
-          ],
+          "answer": {
+            "picked": [
+              ", so"
+            ]
+          },
           "react": {
-            "correct": "Yes! Two sentences have crashed.",
-            "other": "The bell rang. Everyone ran out. There's nothing between them.",
-            "term_mixup": "Letters make words. Words make sentences. It's {answer}.",
-            "clause_count_mixup": "Count the verbs that have someone doing them. It's {answer}."
+            "correct": "Three cures, three different feelings. You're the surgeon!",
+            "other": "A comma alone can't hold two sentences."
+          }
+        }
+      },
+      {
+        "say": "Some writers break the rules on purpose! Which fragments are mistakes, and which are style?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
+              {
+                "name": "on purpose, for effect"
+              },
+              {
+                "name": "a slip to mend"
+              }
+            ],
+            "words": [
+              {
+                "text": "Gone. All of it. Gone.",
+                "at": [
+                  0
+                ],
+                "says": "You can feel the shock.",
+                "no": "Does it make you feel something?"
+              },
+              {
+                "text": "My report is about owls. Which hunt at night.",
+                "at": [
+                  1
+                ],
+                "says": "Which hunt... hmm. That should join on.",
+                "no": "Would it be better joined to the first one?"
+              },
+              {
+                "text": "We visited Leeds. Because my aunt lives there.",
+                "at": [
+                  1
+                ],
+                "says": "Because is left hanging.",
+                "no": "Would it be better joined to the first one?"
+              },
+              {
+                "text": "Silence. Then footsteps.",
+                "at": [
+                  0
+                ],
+                "says": "Ooh. Short and scary!",
+                "no": "Is it a story building tension?"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "in": [
+              0,
+              1,
+              1,
+              0
+            ]
+          },
+          "react": {
+            "correct": "Once you know the rule, you can break it on purpose!",
+            "other": "Does the break give you a feeling, or just a bump?"
           }
         }
       }
@@ -390,6 +519,298 @@
             ],
             "answer": "3",
             "explain": "The tide came in. We ran for the steps. One shoe was lost."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Sort them.",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "sentence"
+                },
+                {
+                  "name": "fragment"
+                }
+              ],
+              "words": [
+                {
+                  "text": "The key opens the red door.",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "The key that opens the red door.",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1
+              ]
+            },
+            "answerText": "sentence: The key opens the red door.; fragment: The key that opens the red door.",
+            "explain": "\"That\" turns it into a longer name for the key."
+          },
+          {
+            "band": 1,
+            "prompt": "Mend the run-on.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The alarm rang",
+                [
+                  ", nobody",
+                  ", but nobody"
+                ],
+                " moved."
+              ],
+              "start": {
+                "picked": [
+                  ", nobody"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        ", but nobody"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                ", but nobody"
+              ]
+            },
+            "answerText": "The alarm rang, but nobody moved.",
+            "explain": "But joins them, and shows the surprise."
+          },
+          {
+            "band": 2,
+            "prompt": "Give this subject a main verb.",
+            "widget": {
+              "type": "sentence-train",
+              "trucks": [
+                {
+                  "id": "t0",
+                  "text": "the man who sold us the map",
+                  "job": "who"
+                },
+                {
+                  "id": "t1",
+                  "text": "has vanished",
+                  "job": "does"
+                },
+                {
+                  "id": "t2",
+                  "text": "that was old"
+                },
+                {
+                  "id": "t3",
+                  "text": "with a torn"
+                }
+              ],
+              "start": {
+                "trucks": [
+                  "t0"
+                ]
+              },
+              "goals": [
+                {
+                  "says": [
+                    "The man who sold us the map has vanished."
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "trucks": [
+                "t0",
+                "t1"
+              ]
+            },
+            "answerText": "The man who sold us the map has vanished.",
+            "explain": "What did the man do? He has vanished."
+          },
+          {
+            "band": 2,
+            "prompt": "Join the stray fragment to its sentence.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "We left early",
+                [
+                  ". Because",
+                  " because"
+                ],
+                " the ice was melting."
+              ],
+              "start": {
+                "picked": [
+                  ". Because"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        " because"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                " because"
+              ]
+            },
+            "answerText": "We left early because the ice was melting.",
+            "explain": "Because the ice was melting can't stand alone."
+          },
+          {
+            "band": 3,
+            "prompt": "Sort them.",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "sentence"
+                },
+                {
+                  "name": "fragment"
+                },
+                {
+                  "name": "run-on"
+                }
+              ],
+              "words": [
+                {
+                  "text": "Having packed the tent and put out the fire.",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "Having packed the tent, we left.",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "We packed the tent, we left.",
+                  "at": [
+                    2
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                0,
+                2
+              ]
+            },
+            "answerText": "sentence: Having packed the tent, we left.; fragment: Having packed the tent and put out the fire.; run-on: We packed the tent, we left.",
+            "explain": "Having packed needs somebody to lean on."
+          },
+          {
+            "band": 3,
+            "prompt": "Mend both. Keep the short, sharp last line!",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The lift stopped",
+                [
+                  ", the",
+                  ", and the"
+                ],
+                " lights went out. We waited",
+                [
+                  ". For",
+                  " for"
+                ],
+                " an hour. Nothing."
+              ],
+              "start": {
+                "picked": [
+                  ", the",
+                  ". For"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        ", and the"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        " for"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                ", and the",
+                " for"
+              ]
+            },
+            "answerText": "The lift stopped, and the lights went out. We waited for an hour. Nothing.",
+            "explain": "Nothing. is a fragment on purpose."
           }
         ]
       }

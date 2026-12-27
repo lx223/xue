@@ -18,115 +18,235 @@
     "title": "Read it back",
     "beats": [
       {
-        "scene": "Caption",
-        "props": {
-          "text": "I went to park."
-        },
-        "say": "I wrote this. I think I'm done..."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "I went to [the] park."
-          }
-        },
-        "say": "Wait! I read it back and a word was missing: the."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "My cat is asleep on my hed."
-          }
-        },
-        "say": "I wrote, \"My cat is a sleep on my hed.\" What went wrong?",
+        "say": "I wrote this and ran off to play. Oops! Read it back, and mend it.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "marked",
-              "text": "My cat is asleep on my hed."
+            "type": "word-swap",
+            "parts": [
+              "I fed the duck some ",
+              [
+                "bed",
+                "bread",
+                "red"
+              ],
+              "."
+            ],
+            "start": {
+              "picked": [
+                "bed"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "hed should be bed",
-                "value": "hed should be bed"
-              },
-              {
-                "label": "cat should be cot",
-                "value": "cat should be cot"
-              },
-              {
-                "label": "nothing",
-                "value": "nothing"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "bread"
+                    ]
+                  }
+                ]
               }
             ],
-            "readOptions": true
+            "means": [
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "bed"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "duck",
+                  "bed"
+                ],
+                "says": "Quack? It ate my BED?"
+              },
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "bread"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "duck",
+                  "bread"
+                ],
+                "says": "Yum! That's what it ate."
+              },
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "red"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "duck"
+                ],
+                "says": "Some red? Some red what?"
+              }
+            ]
           },
-          "answer": "hed should be bed",
-          "diagnose": [
-            {
-              "response": "cat should be cot",
-              "key": "nonsense_accepted"
-            },
-            {
-              "response": "nothing",
-              "key": "nonsense_accepted"
-            }
-          ],
+          "answer": {
+            "picked": [
+              "bread"
+            ]
+          },
           "react": {
-            "correct": "Yes! Reading it back helped.",
-            "other": "On my hed? Read the last word. It should be bed.",
-            "nonsense_accepted": "That doesn't make sense there. It should be: {answer}."
+            "correct": "Reading it back found the slip!",
+            "other": "What do ducks like to eat?"
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "The boy a kite."
-          }
-        },
-        "say": "Which word is missing?",
+        "say": "This one has a word missing. Read it, then put a word in.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "marked",
-              "text": "The boy a kite."
-            },
-            "options": [
+            "type": "sentence-train",
+            "trucks": [
               {
-                "label": "has",
-                "value": "has"
+                "id": "t0",
+                "text": "I went",
+                "job": "who",
+                "pictures": [
+                  "boy"
+                ]
               },
               {
-                "label": "the",
-                "value": "the"
+                "id": "t1",
+                "text": "the park",
+                "job": "where",
+                "pictures": [
+                  "playground-slide"
+                ]
               },
               {
-                "label": "red",
-                "value": "red"
+                "id": "t2",
+                "text": "to"
+              },
+              {
+                "id": "t3",
+                "text": "is"
+              },
+              {
+                "id": "t4",
+                "text": "cat"
               }
             ],
-            "readOptions": true
+            "start": {
+              "trucks": [
+                "t0",
+                "t1"
+              ]
+            },
+            "goals": [
+              {
+                "says": [
+                  "I went to the park."
+                ]
+              }
+            ]
           },
-          "answer": "has",
-          "diagnose": [
-            {
-              "response": "the",
-              "key": "nonsense_accepted"
-            }
-          ],
+          "answer": {
+            "trucks": [
+              "t0",
+              "t2",
+              "t1"
+            ]
+          },
           "react": {
-            "correct": "Yes! The boy has a kite.",
-            "other": "Say it aloud. The boy... has a kite.",
-            "nonsense_accepted": "That doesn't make sense there. It should be: {answer}."
+            "correct": "I went TO the park. One tiny word!",
+            "other": "Read it out loud. Where do you trip up?"
+          }
+        }
+      },
+      {
+        "say": "Two slips this time! Read it back, one word at a time.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-swap",
+            "parts": [
+              "My ",
+              [
+                "hat",
+                "cat"
+              ],
+              " is asleep on my ",
+              [
+                "bed",
+                "bread",
+                "bad"
+              ],
+              "."
+            ],
+            "start": {
+              "picked": [
+                "hat",
+                "bed"
+              ]
+            },
+            "goals": [
+              {
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "cat"
+                    ]
+                  }
+                ],
+                "key": "p0"
+              },
+              {
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "bed"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "means": [
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "hat"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "top-hat",
+                  "zzz"
+                ],
+                "says": "Shh! My hat is snoring?"
+              }
+            ]
+          },
+          "answer": {
+            "picked": [
+              "cat",
+              "bed"
+            ]
+          },
+          "react": {
+            "correct": "My cat, on my bed. Good reading back!",
+            "other": "Stop at each word. Does it make sense?",
+            "p0": "What can go to sleep? Not a hat!"
           }
         }
       }
@@ -355,6 +475,300 @@
             ],
             "answer": "when you finish each sentence",
             "explain": "If you check each sentence, slips are easy to fix."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Read it back. Mend the slip.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The sun is ",
+                [
+                  "hat",
+                  "hot"
+                ],
+                "."
+              ],
+              "start": {
+                "picked": [
+                  "hat"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "hot"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "hot"
+              ]
+            },
+            "answerText": "The sun is hot.",
+            "explain": "The sun is hot makes sense."
+          },
+          {
+            "band": 1,
+            "prompt": "Read it back. Mend the slip.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "I put on my ",
+                [
+                  "sock and shop",
+                  "socks and shoes"
+                ],
+                "."
+              ],
+              "start": {
+                "picked": [
+                  "sock and shop"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "socks and shoes"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "socks and shoes"
+              ]
+            },
+            "answerText": "I put on my socks and shoes.",
+            "explain": "You put on socks and shoes."
+          },
+          {
+            "band": 2,
+            "prompt": "A word is missing. Put it in.",
+            "widget": {
+              "type": "sentence-train",
+              "trucks": [
+                {
+                  "id": "t0",
+                  "text": "we had"
+                },
+                {
+                  "id": "t1",
+                  "text": "for tea",
+                  "pictures": [
+                    "fork-and-knife"
+                  ]
+                },
+                {
+                  "id": "t2",
+                  "text": "fish",
+                  "pictures": [
+                    "fish"
+                  ]
+                },
+                {
+                  "id": "t3",
+                  "text": "swam"
+                }
+              ],
+              "start": {
+                "trucks": [
+                  "t0",
+                  "t1"
+                ]
+              },
+              "goals": [
+                {
+                  "says": [
+                    "We had fish for tea."
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "trucks": [
+                "t0",
+                "t2",
+                "t1"
+              ]
+            },
+            "answerText": "We had fish for tea.",
+            "explain": "We had what? Fish!"
+          },
+          {
+            "band": 2,
+            "prompt": "Read it back. Mend the slip.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The ",
+                [
+                  "bog",
+                  "dog"
+                ],
+                " ran after the ball."
+              ],
+              "start": {
+                "picked": [
+                  "bog"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "dog"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "dog"
+              ]
+            },
+            "answerText": "The dog ran after the ball.",
+            "explain": "A dog can run. A bog can't."
+          },
+          {
+            "band": 3,
+            "prompt": "Mend two slips.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "I ",
+                [
+                  "want",
+                  "went"
+                ],
+                " to the ",
+                [
+                  "ship",
+                  "shop"
+                ],
+                " for milk."
+              ],
+              "start": {
+                "picked": [
+                  "want",
+                  "ship"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "went"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "shop"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "went",
+                "shop"
+              ]
+            },
+            "answerText": "I went to the shop for milk.",
+            "explain": "I went to the shop makes sense."
+          },
+          {
+            "band": 3,
+            "prompt": "Two words are missing. Put them in.",
+            "widget": {
+              "type": "sentence-train",
+              "trucks": [
+                {
+                  "id": "t0",
+                  "text": "the bird",
+                  "pictures": [
+                    "bird"
+                  ]
+                },
+                {
+                  "id": "t1",
+                  "text": "in"
+                },
+                {
+                  "id": "t2",
+                  "text": "tree",
+                  "pictures": [
+                    "deciduous-tree"
+                  ]
+                },
+                {
+                  "id": "t3",
+                  "text": "sat"
+                },
+                {
+                  "id": "t4",
+                  "text": "the"
+                },
+                {
+                  "id": "t5",
+                  "text": "ate"
+                }
+              ],
+              "start": {
+                "trucks": [
+                  "t0",
+                  "t1",
+                  "t2"
+                ]
+              },
+              "goals": [
+                {
+                  "says": [
+                    "The bird sat in the tree."
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "trucks": [
+                "t0",
+                "t3",
+                "t1",
+                "t4",
+                "t2"
+              ]
+            },
+            "answerText": "The bird sat in the tree.",
+            "explain": "The bird sat, and in the tree."
           }
         ]
       }

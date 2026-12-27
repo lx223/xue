@@ -18,121 +18,265 @@
     "title": "Whole, half or crash?",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "sentence: The bell rang. / fragment: When the bell rang. / run-on: The bell rang we ran."
-          }
-        },
-        "say": "Whole, half, crash!"
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Fix a crash with: a full stop, or a joining word."
-        },
-        "say": "A comma alone won't hold it."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "pie",
-            "alt": "pie"
-          }
-        },
-        "say": "\"I was hungry, I ate a pie.\" A little comma can join them, surely? What is this?",
+        "say": "\"I was hungry, I ate a pie.\" CRASH! Two sentences ran into each other. There's more than one way to mend it.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "pie",
-              "alt": "pie"
+            "type": "word-swap",
+            "parts": [
+              "I was hungry",
+              [
+                ",",
+                ", so",
+                ".",
+                ";"
+              ],
+              " ",
+              [
+                "i",
+                "I"
+              ],
+              " ate a pie."
+            ],
+            "start": {
+              "picked": [
+                ",",
+                "i"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "a run-on: a comma isn't strong enough",
-                "value": "a run-on: a comma isn't strong enough"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      ", so",
+                      ".",
+                      ";"
+                    ]
+                  }
+                ],
+                "key": "p0"
               },
               {
-                "label": "a fragment",
-                "value": "a fragment"
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "I"
+                    ]
+                  }
+                ],
+                "key": "p1"
+              }
+            ],
+            "means": [
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      ","
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "warning",
+                  "automobile",
+                  "automobile"
+                ],
+                "says": "CRASH! Two sentences, one tiny comma."
               },
               {
-                "label": "a perfect sentence",
-                "value": "a perfect sentence"
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      ", so"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "link",
+                  "pie"
+                ],
+                "says": "So links them. No crash!"
+              },
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "."
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "horizontal-traffic-light",
+                  "pie"
+                ],
+                "says": "A full stop. They wait their turn."
+              },
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      ";"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "handshake",
+                  "pie"
+                ],
+                "says": "Ooh, a semi-colon! Close friends."
               }
             ]
           },
-          "answer": "a run-on: a comma isn't strong enough",
-          "diagnose": [
-            {
-              "response": "a fragment",
-              "key": "fragment_as_sentence"
-            },
-            {
-              "response": "a perfect sentence",
-              "key": "end_mark_missing"
-            }
-          ],
+          "answer": {
+            "picked": [
+              ", so",
+              "I"
+            ]
+          },
           "react": {
-            "correct": "Yes! \"I was hungry, so I ate a pie.\"",
-            "other": "There are two whole sentences. Use a full stop, or a joining word like \"so\".",
-            "fragment_as_sentence": "There's plenty there. Too much, in fact!",
-            "end_mark_missing": "It needs a mark at the end: {answer}."
+            "correct": "No crash! A joining word, a full stop or a semi-colon can all do it. Try the others!",
+            "other": "What could go where the crash was?",
+            "p0": "A comma alone won't hold it. Try something stronger.",
+            "p1": "I is always a capital."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "Because the lift was broken."
-          }
-        },
-        "say": "Is this a sentence, a fragment or a run-on?",
+        "say": "Half a sentence! \"When the lift broke.\" What happened then? Add the other half.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "marked",
-              "text": "Because the lift was broken."
+            "type": "sentence-train",
+            "trucks": [
+              {
+                "id": "t0",
+                "text": "when the lift broke",
+                "job": "when"
+              },
+              {
+                "id": "t1",
+                "text": "we climbed 90 stairs",
+                "job": "who"
+              },
+              {
+                "id": "t2",
+                "text": "very tired",
+                "job": "how"
+              },
+              {
+                "id": "t3",
+                "text": "the lift",
+                "job": "who"
+              }
+            ],
+            "start": {
+              "trucks": [
+                "t0"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "a fragment",
-                "value": "a fragment"
-              },
-              {
-                "label": "a sentence",
-                "value": "a sentence"
-              },
-              {
-                "label": "a run-on",
-                "value": "a run-on"
+                "says": [
+                  "When the lift broke, we climbed 90 stairs.",
+                  "We climbed 90 stairs when the lift broke."
+                ]
               }
             ]
           },
-          "answer": "a fragment",
-          "diagnose": [
-            {
-              "response": "a sentence",
-              "key": "fragment_as_sentence"
-            },
-            {
-              "response": "a run-on",
-              "key": "end_mark_missing"
-            }
-          ],
+          "answer": {
+            "trucks": [
+              "t0",
+              "t1"
+            ]
+          },
           "react": {
-            "correct": "Yes! What happened because of it?",
-            "other": "Because leaves us waiting. What happened? It's only half.",
-            "fragment_as_sentence": "Something is missing. A whole one is: {answer}.",
-            "end_mark_missing": "It needs a mark at the end: {answer}."
+            "correct": "Now I know when, and what they did. Whole again!",
+            "other": "When leaves us waiting. Who did something?"
+          }
+        }
+      },
+      {
+        "say": "You're the traffic police. Whole, half or crash?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
+              {
+                "name": "whole"
+              },
+              {
+                "name": "half: a fragment"
+              },
+              {
+                "name": "crash: a run-on"
+              }
+            ],
+            "words": [
+              {
+                "text": "The bus left, we walked.",
+                "at": [
+                  2
+                ],
+                "says": "Crunch!",
+                "no": "How many whole sentences are there?"
+              },
+              {
+                "text": "As the bus left, we sighed.",
+                "at": [
+                  0
+                ],
+                "says": "Smooth driving!",
+                "no": "Is one part leaning on the other?"
+              },
+              {
+                "text": "Running for the last bus of the night.",
+                "at": [
+                  1
+                ],
+                "says": "Who was?",
+                "no": "Is there a who, and a did what?"
+              },
+              {
+                "text": "Wait!",
+                "at": [
+                  0
+                ],
+                "says": "One word, and legal. It's a command.",
+                "no": "Can you obey it?"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "in": [
+              2,
+              0,
+              1,
+              0
+            ]
+          },
+          "react": {
+            "correct": "As, when and because let one half lean on the other. No crash!",
+            "other": "Count the whole sentences inside it."
           }
         }
       }
@@ -408,6 +552,295 @@
               }
             ],
             "explain": "While joins the first part to the second."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Whole or half?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "whole"
+                },
+                {
+                  "name": "half"
+                }
+              ],
+              "words": [
+                {
+                  "text": "The man in the green van.",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "He drove off.",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                0
+              ]
+            },
+            "answerText": "whole: He drove off.; half: The man in the green van.",
+            "explain": "What did the man do? We don't know."
+          },
+          {
+            "band": 1,
+            "prompt": "Mend the crash.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "It was dark",
+                [
+                  ", we",
+                  ", so we"
+                ],
+                " lit a lamp."
+              ],
+              "start": {
+                "picked": [
+                  ", we"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        ", so we"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                ", so we"
+              ]
+            },
+            "answerText": "It was dark, so we lit a lamp.",
+            "explain": "So holds them together."
+          },
+          {
+            "band": 2,
+            "prompt": "Give the half its other half.",
+            "widget": {
+              "type": "sentence-train",
+              "trucks": [
+                {
+                  "id": "t0",
+                  "text": "when the music stopped",
+                  "job": "when"
+                },
+                {
+                  "id": "t1",
+                  "text": "everybody froze",
+                  "job": "who"
+                },
+                {
+                  "id": "t2",
+                  "text": "the loud"
+                }
+              ],
+              "start": {
+                "trucks": [
+                  "t0"
+                ]
+              },
+              "goals": [
+                {
+                  "says": [
+                    "When the music stopped, everybody froze.",
+                    "Everybody froze when the music stopped."
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "trucks": [
+                "t0",
+                "t1"
+              ]
+            },
+            "answerText": "When the music stopped, everybody froze.",
+            "explain": "When tells us the time. Then we need what happened."
+          },
+          {
+            "band": 2,
+            "prompt": "Mend the crash with a full stop and a capital.",
+            "widget": {
+              "type": "punctuate",
+              "start": {
+                "text": "The tide turned, our boat began to drift."
+              },
+              "goals": [
+                {
+                  "text": [
+                    "The tide turned. Our boat began to drift."
+                  ]
+                }
+              ],
+              "pens": [
+                ".",
+                ",",
+                "capital"
+              ]
+            },
+            "answer": {
+              "text": "The tide turned. Our boat began to drift."
+            },
+            "answerText": "The tide turned. Our boat began to drift.",
+            "explain": "Two whole sentences."
+          },
+          {
+            "band": 3,
+            "prompt": "Sort them.",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "whole"
+                },
+                {
+                  "name": "half"
+                },
+                {
+                  "name": "crash"
+                }
+              ],
+              "words": [
+                {
+                  "text": "He knew the way, he got lost.",
+                  "at": [
+                    2
+                  ]
+                },
+                {
+                  "text": "Although he knew the way, he got lost.",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "Although he knew the way.",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                2,
+                0,
+                1
+              ]
+            },
+            "answerText": "whole: Although he knew the way, he got lost.; half: Although he knew the way.; crash: He knew the way, he got lost.",
+            "explain": "Although needs a second part to lean on."
+          },
+          {
+            "band": 3,
+            "prompt": "Mend two crashes and a half.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The race began",
+                [
+                  ", I",
+                  ". I"
+                ],
+                " ran hard",
+                [
+                  ", I",
+                  ", but I"
+                ],
+                " came last. ",
+                [
+                  "Being too tired.",
+                  "I was too tired."
+                ]
+              ],
+              "start": {
+                "picked": [
+                  ", I",
+                  ", I",
+                  "Being too tired."
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        ". I"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        ", but I"
+                      ]
+                    },
+                    {
+                      "place": 2,
+                      "words": [
+                        "I was too tired."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                ". I",
+                ", but I",
+                "I was too tired."
+              ]
+            },
+            "answerText": "The race began. I ran hard, but I came last. I was too tired.",
+            "explain": "Now every sentence is whole."
           }
         ]
       }

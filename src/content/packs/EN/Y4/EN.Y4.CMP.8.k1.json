@@ -18,109 +18,254 @@
     "title": "Sentence, fragment or run-on?",
     "beats": [
       {
-        "scene": "Caption",
-        "props": {
-          "text": "subject + verb = sentence"
-        },
-        "say": "Who or what? Did what? If one's missing, it's a fragment."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "sentence + sentence + nothing = run-on"
-        },
-        "say": "A comma alone isn't strong enough to hold them."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "I wrote, \"We won, we cheered.\" A comma! Surely that joins them?",
+        "say": "\"We won, we cheered.\" I used a comma to hold them. Snap! It wasn't strong enough. Find something that is.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "word-swap",
+            "parts": [
+              "We won",
+              [
+                ",",
+                ", so",
+                "."
+              ],
+              " ",
+              [
+                "we",
+                "We"
+              ],
+              " cheered."
+            ],
+            "start": {
+              "picked": [
+                ",",
+                "we"
+              ]
+            },
+            "goals": [
               {
-                "label": "No, it needs \"and\" or a full stop.",
-                "value": "No, it needs \"and\" or a full stop."
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      ", so",
+                      "."
+                    ]
+                  }
+                ],
+                "key": "p0"
               },
               {
-                "label": "Yes, a comma is fine.",
-                "value": "Yes, a comma is fine."
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "we"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "means": [
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      ","
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "we"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "trophy",
+                  "warning"
+                ],
+                "says": "Creak... snap! Two sentences, and one weak comma."
               },
               {
-                "label": "No, take the comma out.",
-                "value": "No, take the comma out."
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      ", so"
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "we"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "trophy",
+                  "clapping-hands",
+                  "link"
+                ],
+                "says": "So holds them together. Hooray!"
               }
             ]
           },
-          "answer": "No, it needs \"and\" or a full stop.",
-          "diagnose": [
-            {
-              "response": "Yes, a comma is fine.",
-              "key": "comma_before_and"
-            },
-            {
-              "response": "No, take the comma out.",
-              "key": "and_joins_wrong"
-            }
-          ],
+          "answer": {
+            "picked": [
+              ", so",
+              "we"
+            ]
+          },
           "react": {
-            "correct": "Yes! We won, and we cheered.",
-            "other": "A comma can't join two sentences by itself. Add \"and\", or use a full stop.",
-            "comma_before_and": "Commas aren't that strong.",
-            "and_joins_wrong": "And joins two things that go together: {answer}."
+            "correct": "Comma AND a joining word. Now it holds!",
+            "other": "Try a comma with a joining word.",
+            "p0": "A comma on its own can't join two sentences. Give it a helper."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "After the last train had gone."
-          }
-        },
-        "say": "What is this?",
+        "say": "This one's a fragment. It has no idea what happened! Finish it.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "marked",
-              "text": "After the last train had gone."
+            "type": "sentence-train",
+            "trucks": [
+              {
+                "id": "t0",
+                "text": "the girl with the red boots",
+                "job": "who",
+                "pictures": [
+                  "girl"
+                ]
+              },
+              {
+                "id": "t1",
+                "text": "jumped the stream",
+                "job": "does",
+                "pictures": [
+                  "water-wave"
+                ]
+              },
+              {
+                "id": "t2",
+                "text": "behind the",
+                "job": "where"
+              },
+              {
+                "id": "t3",
+                "text": "very muddy"
+              }
+            ],
+            "signs": {
+              "who": "who or what",
+              "does": "did what"
             },
-            "options": [
+            "start": {
+              "trucks": [
+                "t0"
+              ]
+            },
+            "goals": [
               {
-                "label": "a fragment",
-                "value": "a fragment"
-              },
-              {
-                "label": "a sentence",
-                "value": "a sentence"
-              },
-              {
-                "label": "a run-on",
-                "value": "a run-on"
+                "jobs": [
+                  [
+                    "who",
+                    "does"
+                  ]
+                ]
               }
             ]
           },
-          "answer": "a fragment",
-          "diagnose": [
-            {
-              "response": "a sentence",
-              "key": "fragment_as_sentence"
-            },
-            {
-              "response": "a run-on",
-              "key": "term_mixup"
-            }
-          ],
+          "answer": {
+            "trucks": [
+              "t0",
+              "t1"
+            ]
+          },
           "react": {
-            "correct": "Yes! We're still waiting.",
-            "other": "\"After\" makes us wait for more. \"After the last train had gone, we walked.\"",
-            "fragment_as_sentence": "It's got a verb! But what happened after?",
-            "term_mixup": "Letters make words. Words make sentences. It's {answer}."
+            "correct": "She jumped the stream! Who AND what they did. It's whole.",
+            "other": "We know who. What did she do?"
+          }
+        }
+      },
+      {
+        "say": "Be the sentence doctor. What's wrong with each patient?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
+              {
+                "name": "fragment: a bit is missing"
+              },
+              {
+                "name": "run-on: two stuck together"
+              },
+              {
+                "name": "healthy!"
+              }
+            ],
+            "words": [
+              {
+                "text": "Running down the hill.",
+                "at": [
+                  0
+                ],
+                "says": "Who was?",
+                "no": "Do we know who?"
+              },
+              {
+                "text": "It rained, we got soaked.",
+                "at": [
+                  1
+                ],
+                "says": "Snap! That comma can't cope.",
+                "no": "How many whole sentences are there?"
+              },
+              {
+                "text": "Because the dog ate it.",
+                "at": [
+                  0
+                ],
+                "says": "And then...? Because leaves us hanging.",
+                "no": "Read it alone. Does it feel finished?"
+              },
+              {
+                "text": "It rained, so we got soaked.",
+                "at": [
+                  2
+                ],
+                "says": "Perfectly well!",
+                "no": "Does so join them properly?"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "in": [
+              0,
+              1,
+              0,
+              2
+            ]
+          },
+          "react": {
+            "correct": "Doctor, you've cured my grammar!",
+            "other": "Who? Did what? And how many times?"
           }
         }
       }
@@ -414,6 +559,283 @@
             "bucket": "run-on",
             "band": 3,
             "label": "He sat down the chair broke he yelled."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Sort them.",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "fragment"
+                },
+                {
+                  "name": "sentence"
+                }
+              ],
+              "words": [
+                {
+                  "text": "A man waved.",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "A tall, thin man in a hat.",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                0
+              ]
+            },
+            "answerText": "fragment: A tall, thin man in a hat.; sentence: A man waved.",
+            "explain": "What did the tall man do? We don't know."
+          },
+          {
+            "band": 1,
+            "prompt": "Finish the fragment.",
+            "widget": {
+              "type": "sentence-train",
+              "trucks": [
+                {
+                  "id": "t0",
+                  "text": "the owl in the barn",
+                  "pictures": [
+                    "owl"
+                  ]
+                },
+                {
+                  "id": "t1",
+                  "text": "hooted twice"
+                },
+                {
+                  "id": "t2",
+                  "text": "on top of"
+                }
+              ],
+              "start": {
+                "trucks": [
+                  "t0"
+                ]
+              },
+              "goals": [
+                {
+                  "says": [
+                    "The owl in the barn hooted twice."
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "trucks": [
+                "t0",
+                "t1"
+              ]
+            },
+            "answerText": "The owl in the barn hooted twice.",
+            "explain": "Now it says what the owl did."
+          },
+          {
+            "band": 2,
+            "prompt": "Mend the run-on.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "I was late",
+                [
+                  ", I",
+                  ", because I"
+                ],
+                " missed the bus."
+              ],
+              "start": {
+                "picked": [
+                  ", I"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        ", because I"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                ", because I"
+              ]
+            },
+            "answerText": "I was late, because I missed the bus.",
+            "explain": "Because joins them, and tells us why."
+          },
+          {
+            "band": 2,
+            "prompt": "Split the run-on in two.",
+            "widget": {
+              "type": "punctuate",
+              "start": {
+                "text": "The lights went out, we all screamed."
+              },
+              "goals": [
+                {
+                  "text": [
+                    "The lights went out. We all screamed."
+                  ]
+                }
+              ],
+              "pens": [
+                ",",
+                ".",
+                "capital"
+              ]
+            },
+            "answer": {
+              "text": "The lights went out. We all screamed."
+            },
+            "answerText": "The lights went out. We all screamed.",
+            "explain": "A comma alone can't join two sentences."
+          },
+          {
+            "band": 3,
+            "prompt": "Sort them.",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "fragment"
+                },
+                {
+                  "name": "run-on"
+                },
+                {
+                  "name": "sentence"
+                }
+              ],
+              "words": [
+                {
+                  "text": "It was late, we stayed.",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "Although it was late.",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "Although it was late, we stayed.",
+                  "at": [
+                    2
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                0,
+                2
+              ]
+            },
+            "answerText": "fragment: Although it was late.; run-on: It was late, we stayed.; sentence: Although it was late, we stayed.",
+            "explain": "Although needs a second part."
+          },
+          {
+            "band": 3,
+            "prompt": "Mend both run-ons.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The door creaked",
+                [
+                  ", it",
+                  ". It"
+                ],
+                " swung open. We looked in",
+                [
+                  ", nobody",
+                  ", but nobody"
+                ],
+                " was there."
+              ],
+              "start": {
+                "picked": [
+                  ", it",
+                  ", nobody"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        ". It"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        ", but nobody"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                ". It",
+                ", but nobody"
+              ]
+            },
+            "answerText": "The door creaked. It swung open. We looked in, but nobody was there.",
+            "explain": "A full stop, or a comma with but."
           }
         ]
       }

@@ -18,88 +18,268 @@
     "title": "Error hunt",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "1. Capitals / 2. Full stops / 3. Spellings"
-          }
-        },
-        "say": "Look for one thing at a time."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Read with your finger under each word."
-        },
-        "say": "My eyes skip mistakes. My finger doesn't."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "beach-with-umbrella",
-            "alt": "beach"
-          }
-        },
-        "say": "I checked my work and it was perfect! \"On monday we went to the beech.\" How many mistakes are there really?",
+        "say": "I checked my work with a quick look. Perfect! Now you check it, but hunt for the marks.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "beach-with-umbrella",
-              "alt": "beach"
+            "type": "punctuate",
+            "start": {
+              "text": "On monday we went to the beach. ravi lost his shoes"
             },
-            "options": [
+            "goals": [
               {
-                "label": "two",
-                "value": "two"
-              },
-              {
-                "label": "none",
-                "value": "none"
-              },
-              {
-                "label": "one",
-                "value": "one"
+                "text": [
+                  "On Monday we went to the beach. Ravi lost his shoes."
+                ]
               }
+            ],
+            "pens": [
+              "capital",
+              ".",
+              ","
             ]
           },
-          "answer": "two",
-          "diagnose": [
-            {
-              "response": "none",
-              "key": "missed_detail"
-            },
-            {
-              "response": "one",
-              "key": "missed_detail"
-            }
-          ],
+          "answer": {
+            "text": "On Monday we went to the beach. Ravi lost his shoes."
+          },
           "react": {
-            "correct": "Yes! Monday, and beach.",
-            "other": "Monday needs a capital. And a beech is a tree. We went to the beach!",
-            "missed_detail": "That isn't in what you heard or read. It's {answer}."
+            "correct": "Three slips! My eyes slid straight past them.",
+            "other": "Names and days need a capital. How does it end?"
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "Tap the word with a mistake.",
+        "say": "Next hunt: just the spelling. Say each word, and mend the ones I didn't mean.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "highlight-text",
-            "text": "The children were hopeing for snow."
+            "type": "word-swap",
+            "parts": [
+              "We ",
+              [
+                "went",
+                "whent"
+              ],
+              " to the ",
+              [
+                "beech",
+                "beach"
+              ],
+              ". The ",
+              [
+                "waves",
+                "wayves"
+              ],
+              " were as high as a ",
+              [
+                "hows",
+                "house"
+              ],
+              "!"
+            ],
+            "start": {
+              "picked": [
+                "went",
+                "beech",
+                "waves",
+                "hows"
+              ]
+            },
+            "goals": [
+              {
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "beach"
+                    ]
+                  }
+                ],
+                "key": "p1"
+              },
+              {
+                "are": [
+                  {
+                    "place": 3,
+                    "words": [
+                      "house"
+                    ]
+                  }
+                ],
+                "key": "p3"
+              },
+              {
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "went"
+                    ]
+                  },
+                  {
+                    "place": 2,
+                    "words": [
+                      "waves"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "means": [
+              {
+                "when": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "beech"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "deciduous-tree"
+                ],
+                "says": "A beech is a TREE. Swimming in a tree?"
+              },
+              {
+                "when": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "beach"
+                    ]
+                  },
+                  {
+                    "place": 3,
+                    "words": [
+                      "house"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "beach-with-umbrella",
+                  "water-wave"
+                ],
+                "says": "Now I can hear the sea!"
+              }
+            ]
           },
-          "answer": "3",
+          "answer": {
+            "picked": [
+              "went",
+              "beach",
+              "waves",
+              "house"
+            ]
+          },
           "react": {
-            "correct": "Yes! It should be hoping.",
-            "other": "Hope drops its e before ing: hoping."
+            "correct": "Marks first, then spelling. One hunt at a time!",
+            "other": "Cover the rest, and look at one word.",
+            "p1": "One is a tree, and one is by the sea.",
+            "p3": "Which one looks right for where you live?"
+          }
+        }
+      },
+      {
+        "say": "Last hunt: read it out loud. Does it make sense? I've left out words, and put some in twice!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-swap",
+            "parts": [
+              "I found a crab ",
+              [
+                "in",
+                "in a"
+              ],
+              " rock pool. It ",
+              [
+                "it waved",
+                "waved"
+              ],
+              " its claws ",
+              [
+                "at me",
+                "at at me"
+              ],
+              "."
+            ],
+            "start": {
+              "picked": [
+                "in",
+                "it waved",
+                "at me"
+              ]
+            },
+            "goals": [
+              {
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "in a"
+                    ]
+                  }
+                ],
+                "key": "p0"
+              },
+              {
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "waved"
+                    ]
+                  }
+                ],
+                "key": "p1"
+              },
+              {
+                "are": [
+                  {
+                    "place": 2,
+                    "words": [
+                      "at me"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "means": [
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "in a"
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "waved"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "crab",
+                  "waving-hand"
+                ],
+                "says": "Hello, crab!"
+              }
+            ]
+          },
+          "answer": {
+            "picked": [
+              "in a",
+              "waved",
+              "at me"
+            ]
+          },
+          "react": {
+            "correct": "Your ears caught what your eyes had missed!",
+            "other": "Point to each word as you say it.",
+            "p0": "In... rock pool? A little word is missing.",
+            "p1": "It it waved? Take one out."
           }
         }
       }
@@ -269,6 +449,276 @@
               }
             ],
             "explain": "Where is, and Gran owns the shed."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Mend the marks.",
+            "widget": {
+              "type": "punctuate",
+              "start": {
+                "text": "we saw gran in leeds."
+              },
+              "goals": [
+                {
+                  "text": [
+                    "We saw Gran in Leeds."
+                  ]
+                }
+              ],
+              "pens": [
+                "capital",
+                "."
+              ]
+            },
+            "answer": {
+              "text": "We saw Gran in Leeds."
+            },
+            "answerText": "We saw Gran in Leeds.",
+            "explain": "We starts it. Gran and Leeds are names."
+          },
+          {
+            "band": 1,
+            "prompt": "Mend the spelling.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "My ",
+                [
+                  "freind",
+                  "friend"
+                ],
+                " has a ",
+                [
+                  "knew",
+                  "new"
+                ],
+                " bike."
+              ],
+              "start": {
+                "picked": [
+                  "freind",
+                  "knew"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "friend"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "new"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "friend",
+                "new"
+              ]
+            },
+            "answerText": "My friend has a new bike.",
+            "explain": "I before e in friend."
+          },
+          {
+            "band": 2,
+            "prompt": "Which word was meant? Mend them.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "I can ",
+                [
+                  "here",
+                  "hear"
+                ],
+                " the ",
+                [
+                  "see",
+                  "sea"
+                ],
+                " from ",
+                [
+                  "hour",
+                  "our"
+                ],
+                " tent."
+              ],
+              "start": {
+                "picked": [
+                  "here",
+                  "see",
+                  "hour"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "hear"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "sea"
+                      ]
+                    },
+                    {
+                      "place": 2,
+                      "words": [
+                        "our"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "hear",
+                "sea",
+                "our"
+              ]
+            },
+            "answerText": "I can hear the sea from our tent.",
+            "explain": "Hear has an ear in it."
+          },
+          {
+            "band": 2,
+            "prompt": "Mend three slips.",
+            "widget": {
+              "type": "punctuate",
+              "start": {
+                "text": "did you see amir at lunch."
+              },
+              "goals": [
+                {
+                  "text": [
+                    "Did you see Amir at lunch?"
+                  ]
+                }
+              ],
+              "pens": [
+                "capital",
+                "?",
+                "."
+              ]
+            },
+            "answer": {
+              "text": "Did you see Amir at lunch?"
+            },
+            "answerText": "Did you see Amir at lunch?",
+            "explain": "Did, Amir and a question mark."
+          },
+          {
+            "band": 3,
+            "prompt": "Mend the little words.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "We ",
+                [
+                  "was",
+                  "were"
+                ],
+                " so tired that ",
+                [
+                  "that we",
+                  "we"
+                ],
+                " fell asleep ",
+                [
+                  "on",
+                  "on the"
+                ],
+                " bus."
+              ],
+              "start": {
+                "picked": [
+                  "was",
+                  "that we",
+                  "on"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "were"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "we"
+                      ]
+                    },
+                    {
+                      "place": 2,
+                      "words": [
+                        "on the"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "were",
+                "we",
+                "on the"
+              ]
+            },
+            "answerText": "We were so tired that we fell asleep on the bus.",
+            "explain": "We were, one that is enough, and on the bus."
+          },
+          {
+            "band": 3,
+            "prompt": "Mend all the marks.",
+            "widget": {
+              "type": "punctuate",
+              "start": {
+                "text": "its raining. we cant go to sams house."
+              },
+              "goals": [
+                {
+                  "text": [
+                    "It's raining. We can't go to Sam's house."
+                  ]
+                }
+              ],
+              "pens": [
+                "'",
+                "capital",
+                "."
+              ]
+            },
+            "answer": {
+              "text": "It's raining. We can't go to Sam's house."
+            },
+            "answerText": "It's raining. We can't go to Sam's house.",
+            "explain": "It's and can't are short for two words. The house is Sam's."
           }
         ]
       }

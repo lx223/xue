@@ -18,112 +18,198 @@
     "title": "Say it, then write it",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "speech-balloon",
-            "alt": "speech balloon"
-          }
-        },
-        "say": "\"The frog jumped in the pond.\" I say it first."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "The frog jumped in the pond.",
-          "sub": "6 words"
-        },
-        "say": "Then I count: six words. Now I know what to write."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "frog",
-            "alt": "frog"
-          }
-        },
-        "say": "I said, \"Frog pond jumped.\" My friend said, \"What?\" Which one is a whole sentence?",
+        "say": "\"Frog pond jumped.\" That's what I wrote. It sounds all wrong! Say it, then mend it.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "frog",
-              "alt": "frog"
-            },
-            "options": [
+            "type": "sentence-train",
+            "trucks": [
               {
-                "label": "The frog jumped in the pond.",
-                "value": "The frog jumped in the pond."
+                "id": "t0",
+                "text": "jumped"
               },
               {
-                "label": "Frog pond jumped.",
-                "value": "Frog pond jumped."
+                "id": "t1",
+                "text": "in the pond",
+                "pictures": [
+                  "droplet"
+                ]
               },
               {
-                "label": "In the pond.",
-                "value": "In the pond."
+                "id": "t2",
+                "text": "the frog",
+                "pictures": [
+                  "frog"
+                ]
               }
             ],
-            "readOptions": true
-          },
-          "answer": "The frog jumped in the pond.",
-          "diagnose": [
-            {
-              "response": "Frog pond jumped.",
-              "key": "fragment_as_sentence"
+            "means": [
+              {
+                "when": {
+                  "says": [
+                    "The frog in the pond jumped."
+                  ]
+                },
+                "pictures": [
+                  "frog"
+                ],
+                "says": "Up he goes!"
+              },
+              {
+                "when": {
+                  "says": [
+                    "The frog jumped in the pond."
+                  ]
+                },
+                "pictures": [
+                  "frog",
+                  "sweat-droplets"
+                ],
+                "says": "Splash!"
+              }
+            ],
+            "start": {
+              "trucks": [
+                "t0",
+                "t1",
+                "t2"
+              ]
             },
-            {
-              "response": "In the pond.",
-              "key": "fragment_as_sentence"
-            }
-          ],
+            "goals": [
+              {
+                "says": [
+                  "The frog jumped in the pond.",
+                  "The frog in the pond jumped."
+                ]
+              }
+            ]
+          },
+          "answer": {
+            "trucks": [
+              "t2",
+              "t0",
+              "t1"
+            ]
+          },
           "react": {
-            "correct": "Yes! It says who, and what it did.",
-            "other": "Who? The frog. What did it do? It jumped in the pond.",
-            "fragment_as_sentence": "Something is missing. A whole one is: {answer}."
+            "correct": "Splash! Say it first, and your ears will help.",
+            "other": "Say it out loud. The frog did what?"
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "dog",
-            "alt": "dog"
-          }
-        },
-        "say": "Say this sentence, then build it.",
+        "say": "Say one of your own. Then build it! It can be silly.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "show": {
-              "kind": "icon",
-              "icon": "dog",
-              "alt": "dog"
+            "type": "sentence-train",
+            "trucks": [
+              {
+                "id": "t0",
+                "text": "my gran",
+                "job": "who",
+                "pictures": [
+                  "old-woman"
+                ]
+              },
+              {
+                "id": "t1",
+                "text": "a duck",
+                "job": "who",
+                "pictures": [
+                  "duck"
+                ]
+              },
+              {
+                "id": "t2",
+                "text": "the king",
+                "job": "who",
+                "pictures": [
+                  "crown"
+                ]
+              },
+              {
+                "id": "t3",
+                "text": "sat",
+                "job": "does"
+              },
+              {
+                "id": "t4",
+                "text": "danced",
+                "job": "does"
+              },
+              {
+                "id": "t5",
+                "text": "on a cake",
+                "job": "where",
+                "pictures": [
+                  "birthday-cake"
+                ]
+              },
+              {
+                "id": "t6",
+                "text": "in a tree",
+                "job": "where",
+                "pictures": [
+                  "deciduous-tree"
+                ]
+              }
+            ],
+            "start": {
+              "trucks": []
             },
-            "type": "sentence-build",
-            "cards": [
-              "The",
-              "has",
-              "a",
-              "bone.",
-              "dog"
+            "goals": [
+              {
+                "jobs": [
+                  [
+                    "who",
+                    "does",
+                    "where"
+                  ]
+                ]
+              }
             ]
           },
-          "answer": [
-            "The",
-            "dog",
-            "has",
-            "a",
-            "bone."
-          ],
+          "answer": {
+            "trucks": [
+              "t0",
+              "t4",
+              "t5"
+            ]
+          },
           "react": {
-            "correct": "Yes! Five words, all in order.",
-            "other": "Start with \"The dog\". Then say what he has."
+            "correct": "Ha! You said it, then you built it.",
+            "other": "Start with who. What did they do? Where?"
+          }
+        }
+      },
+      {
+        "say": "I said, \"My dog is big.\" But look what I wrote! Mend it.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "punctuate",
+            "start": {
+              "text": "My dogis big"
+            },
+            "goals": [
+              {
+                "text": [
+                  "My dog is big."
+                ]
+              }
+            ],
+            "pens": [
+              "gap",
+              "."
+            ]
+          },
+          "answer": {
+            "text": "My dog is big."
+          },
+          "react": {
+            "correct": "Now it's just what I said!",
+            "other": "Say it and count the words. There are four."
           }
         }
       }
@@ -522,6 +608,276 @@
               }
             ],
             "explain": "Saying it again puts it back in your head."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Say it. Then put it in order.",
+            "widget": {
+              "type": "sentence-train",
+              "trucks": [
+                {
+                  "id": "t0",
+                  "text": "on the mat"
+                },
+                {
+                  "id": "t1",
+                  "text": "sat"
+                },
+                {
+                  "id": "t2",
+                  "text": "the cat",
+                  "pictures": [
+                    "cat"
+                  ]
+                }
+              ],
+              "start": {
+                "trucks": [
+                  "t0",
+                  "t1",
+                  "t2"
+                ]
+              },
+              "goals": [
+                {
+                  "says": [
+                    "The cat sat on the mat."
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "trucks": [
+                "t2",
+                "t1",
+                "t0"
+              ]
+            },
+            "answerText": "The cat sat on the mat.",
+            "explain": "The cat sat on the mat sounds right."
+          },
+          {
+            "band": 1,
+            "prompt": "Say it. Then put it in order.",
+            "widget": {
+              "type": "sentence-train",
+              "trucks": [
+                {
+                  "id": "t0",
+                  "text": "a fish",
+                  "pictures": [
+                    "fish"
+                  ]
+                },
+                {
+                  "id": "t1",
+                  "text": "saw"
+                },
+                {
+                  "id": "t2",
+                  "text": "we"
+                }
+              ],
+              "start": {
+                "trucks": [
+                  "t0",
+                  "t1",
+                  "t2"
+                ]
+              },
+              "goals": [
+                {
+                  "says": [
+                    "We saw a fish."
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "trucks": [
+                "t2",
+                "t1",
+                "t0"
+              ]
+            },
+            "answerText": "We saw a fish.",
+            "explain": "We saw a fish sounds right."
+          },
+          {
+            "band": 2,
+            "prompt": "Say it. Then put it in order.",
+            "widget": {
+              "type": "sentence-train",
+              "trucks": [
+                {
+                  "id": "t0",
+                  "text": "to the shop"
+                },
+                {
+                  "id": "t1",
+                  "text": "ran"
+                },
+                {
+                  "id": "t2",
+                  "text": "Mum",
+                  "pictures": [
+                    "woman"
+                  ]
+                }
+              ],
+              "start": {
+                "trucks": [
+                  "t0",
+                  "t1",
+                  "t2"
+                ]
+              },
+              "goals": [
+                {
+                  "says": [
+                    "Mum ran to the shop."
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "trucks": [
+                "t2",
+                "t1",
+                "t0"
+              ]
+            },
+            "answerText": "Mum ran to the shop.",
+            "explain": "Mum ran to the shop sounds right."
+          },
+          {
+            "band": 2,
+            "prompt": "One word does not fit. Leave it out.",
+            "widget": {
+              "type": "sentence-train",
+              "trucks": [
+                {
+                  "id": "t0",
+                  "text": "the pig",
+                  "pictures": [
+                    "pig"
+                  ]
+                },
+                {
+                  "id": "t1",
+                  "text": "is"
+                },
+                {
+                  "id": "t2",
+                  "text": "pink"
+                },
+                {
+                  "id": "t3",
+                  "text": "jumped"
+                }
+              ],
+              "start": {
+                "trucks": []
+              },
+              "goals": [
+                {
+                  "says": [
+                    "The pig is pink."
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "trucks": [
+                "t0",
+                "t1",
+                "t2"
+              ]
+            },
+            "answerText": "The pig is pink.",
+            "explain": "The pig is pink sounds right."
+          },
+          {
+            "band": 3,
+            "prompt": "Build the whole sentence.",
+            "widget": {
+              "type": "sentence-train",
+              "trucks": [
+                {
+                  "id": "t0",
+                  "text": "in the box"
+                },
+                {
+                  "id": "t1",
+                  "text": "is"
+                },
+                {
+                  "id": "t2",
+                  "text": "a red hat",
+                  "pictures": [
+                    "top-hat"
+                  ]
+                },
+                {
+                  "id": "t3",
+                  "text": "there"
+                }
+              ],
+              "start": {
+                "trucks": []
+              },
+              "goals": [
+                {
+                  "says": [
+                    "There is a red hat in the box."
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "trucks": [
+                "t3",
+                "t1",
+                "t2",
+                "t0"
+              ]
+            },
+            "answerText": "There is a red hat in the box.",
+            "explain": "Say it first: there is a red hat in the box."
+          },
+          {
+            "band": 3,
+            "prompt": "Mend it. There are five words.",
+            "widget": {
+              "type": "punctuate",
+              "start": {
+                "text": "Wewent tothe zoo."
+              },
+              "goals": [
+                {
+                  "text": [
+                    "We went to the zoo."
+                  ]
+                }
+              ],
+              "pens": [
+                "gap",
+                "close"
+              ]
+            },
+            "answer": {
+              "text": "We went to the zoo."
+            },
+            "answerText": "We went to the zoo.",
+            "explain": "We, went, to, the, zoo."
           }
         ]
       }
