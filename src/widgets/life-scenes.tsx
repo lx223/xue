@@ -84,9 +84,9 @@ const HenEgg = ({ so }: { so: Set<string> }) => (
   </>
 );
 
-type Stage = [flag: string, name: string, draw: Draw];
+export type Stage = [flag: string, name: string, draw: Draw];
 /** The stages in a ring. A stage that hasn't come along yet is a question mark. */
-const ring = (stages: Stage[], sky: string): SceneView => ({
+export const ring = (stages: Stage[], sky: string): SceneView => ({
   high: 264,
   places: {},
   chips: [["gills", "gills"], ["lungs", "lungs"], ["round", "✓ all the way round", "good"]],

@@ -1013,3 +1013,29 @@ test("a flower without its carpel still has pollen, and without its stamens it h
   await button(page, "▶ Go").click();
   await expect(bubble(page)).toContainText("The stamens make the pollen!");
 });
+
+test("a fish that nothing covers is eaten, and one in the mud turns to stone", async ({ page }) => {
+  await openScienceStory(page, /^Rocks and fossils/, "Turned to stone", "Y3");
+  await button(page, "🐟 It dies and sinks").click();
+  await button(page, "📅 Wait a week").click();
+  await expect(page.getByText("Crabs eat it, and the waves scatter its bones.")).toBeVisible();
+  await button(page, "Next ▶").click();
+  await button(page, "🟤 Cover it in mud").click();
+  await button(page, "Next ▶").click();
+  await button(page, "🌧️ Wear the rock away").click();
+  await expect(page.getByText("There's no rock here to wear away.")).toBeVisible();
+  await button(page, "⌛ Millions of years").click();
+  await button(page, "🌧️ Wear the rock away").click();
+  await expect(bubble(page)).toContainText("slowly they turned to stone");
+});
+
+test("two red flowers can have a white one, if both had a white parent", async ({ page }) => {
+  await openScienceStory(page, /^Evolution/, "Family tree detective", "Y6");
+  await page.getByRole("group", { name: "The other" }).getByRole("button", { name: "red, with an all-red family" }).click();
+  await button(page, "▶ Go").click();
+  await expect(page.getByText("All red! There's no white in this family.")).toBeVisible();
+  await button(page, "Next ▶").click();
+  for (const parent of ["One parent", "The other"]) await page.getByRole("group", { name: parent }).getByRole("button", { name: "red, with one white parent" }).click();
+  await button(page, "▶ Go").click();
+  await expect(bubble(page)).toContainText("There's Hal!");
+});

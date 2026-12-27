@@ -2,6 +2,7 @@
 import type { ReactNode } from "react";
 import type { SceneName } from "../core/making/living";
 import { iconUrl } from "../visuals/more";
+import { EARTH_VIEWS } from "./earth-views";
 import { CYCLE_VIEWS } from "./life-scenes";
 
 export interface SceneView {
@@ -69,4 +70,5 @@ export const SCENE_VIEWS: Record<SceneName, SceneView> = {
     chips: [["oxygen", "oxygen", "good"], ["sugar", "sugar", "good"], ["co2", "carbon dioxide", "bad"], ["waste", "waste", "bad"]],
   },
   ...CYCLE_VIEWS,
+  ...EARTH_VIEWS,
 };
