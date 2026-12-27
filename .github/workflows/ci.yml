@@ -107,8 +107,9 @@ jobs:
       - id: version
         run: echo "tag=v$(jq -er '.packages["node_modules/@playwright/test"].version' package-lock.json)-noble" >> "$GITHUB_OUTPUT"
 
+  # Safari's engine is the slowest here, so its tests are shared between two runners.
   e2e:
-    name: E2E (${{ matrix.project }})
+    name: E2E (${{ matrix.name }})
     needs: playwright-image
     runs-on: ubuntu-latest
     container:
@@ -118,7 +119,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [chrome, android-phone, safari, iphone, ipad, firefox]
+        include:
+          - { name: chrome, project: chrome, shard: 1/1, part: 1 }
+          - { name: android-phone, project: android-phone, shard: 1/1, part: 1 }
+          - { name: firefox, project: firefox, shard: 1/1, part: 1 }
+          - { name: "safari, 1 of 2", project: safari, shard: 1/2, part: 1 }
+          - { name: "safari, 2 of 2", project: safari, shard: 2/2, part: 2 }
+          - { name: "iphone, 1 of 2", project: iphone, shard: 1/2, part: 1 }
+          - { name: "iphone, 2 of 2", project: iphone, shard: 2/2, part: 2 }
+          - { name: "ipad, 1 of 2", project: ipad, shard: 1/2, part: 1 }
+          - { name: "ipad, 2 of 2", project: ipad, shard: 2/2, part: 2 }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -126,11 +136,11 @@ jobs:
           node-version: 26
           cache: npm
       - run: npm ci
-      - run: npm run test:e2e -- --project=${{ matrix.project }}
+      - run: npm run test:e2e -- --project=${{ matrix.project }} --shard=${{ matrix.shard }}
       - if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: playwright-report-${{ matrix.project }}
+          name: playwright-report-${{ matrix.project }}-${{ matrix.part }}
           path: playwright-report
 
   # The same tests on a Mac and on Windows. Safari's engine is closest to the real thing on a Mac, above all for sound.
