@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { firstTrouble, missing, sheetOf, stick, stripsAre, stripsProblems, type StripsProps, whyFirst } from "../src/core/making/strips";
 import { homesAre, homesProblems, type HomesProps, putHome } from "../src/core/making/homes";
 import { fairTests, RIG_NAMES, RIGS, type RigName, rigOf, runTest, type Settings, testIs, testProblems, type TestWork, turnDial } from "../src/core/making/experiment";
 import { addShape, copyShape, type DrawnShape, drawingIs, type DrawWork, groupUp, moveShapes, toBack, toFront, withGroup } from "../src/core/making/drawing";
@@ -1285,6 +1286,39 @@ describe("homes for words", () => {
     expect(homesProblems({ ...ladder, ends: undefined, start: { in: [-1, -1] }, goals: [{ words: [5] }] }, { in: [1, 1] })).toHaveLength(3);
     // no home 2, the start is a word short
     expect(homesProblems({ ...boxes, words: [...boxes.words.slice(0, 2), { text: "saw", at: [2] }], start: { in: [-1, -1] }, goals: [{}] }, { in: [0, 0, 1] })).toHaveLength(2);
+  });
+});
+describe("cut and stick", () => {
+  const story: StripsProps = { look: "page", strips: [{ text: "It grew.", after: [1], why: "What grew?" }, { text: "Sam planted a seed." }, { text: "The sun shone." }, { text: "Buy soap.", on: -1, no: "That's a shopping list!" }] };
+  const shelf: StripsProps = { look: "shelf", strips: [{ text: "ship" }, { text: "shape" }, { text: "shop" }] };
+  const pages: StripsProps = { look: "shelf", sheets: [{ name: "hand to hero", guides: ["hand", "hero"] }, { name: "hide to hut", guides: ["hide", "hut"] }], strips: [{ text: "heat" }, { text: "hill" }, { text: "jam", on: -1 }] };
+  it("takes any order that makes sense, and says what doesn't", () => {
+    expect(stripsAre({ on: [[1, 0, 2]] }, {}, story)).toBe(true);
+    expect(stripsAre({ on: [[2, 1, 0]] }, {}, story)).toBe(true);
+    expect(stripsAre({ on: [[0, 1, 2]] }, {}, story)).toBe(false);
+    expect(stripsAre({ on: [[1, 0]] }, {}, story)).toBe(false);
+    expect(stripsAre({ on: [[1, 0]] }, { strips: [0, 1] }, story)).toBe(true);
+    expect(missing(story, { on: [[1, 0]] })).toEqual([2]);
+    expect(firstTrouble(story, { on: [[2, 0, 1]] })).toEqual({ strip: 0, says: "What grew?" });
+    expect(firstTrouble(story, { on: [[1, 3, 0]] })).toEqual({ strip: 3, says: "That's a shopping list!" });
+  });
+  it("sticks a strip at a place, moves it and takes it off", () => {
+    expect(stick({ on: [[0, 1]] }, 2, 0, 1)).toEqual({ on: [[0, 2, 1]] });
+    expect(stick({ on: [[0, 1], []] }, 0, 1)).toEqual({ on: [[1], [0]] });
+    expect(stick({ on: [[0, 1]] }, 0, -1)).toEqual({ on: [[1]] });
+  });
+  it("knows the alphabet, and a dictionary's guide words", () => {
+    expect(stripsAre({ on: [[1, 0, 2]] }, {}, shelf)).toBe(true);
+    expect(firstTrouble(shelf, { on: [[0, 1, 2]] })).toEqual({ strip: 1, says: 'Both start with S, H. Then A comes before I, so "shape" goes first.' });
+    expect(whyFirst("sea", "seal")).toBe('They match until "sea" stops. The shorter one goes first.');
+    expect([0, 1, 2].map((i) => sheetOf(pages, i))).toEqual([0, 1, -1]);
+    expect(firstTrouble(pages, { on: [[1], []] })?.says).toBe('"hill" comes after "hero", the last word on this page. Turn on!');
+    expect(stripsAre({ on: [[0], [1]] }, {}, pages)).toBe(true);
+  });
+  it("finds mistakes in a lesson", () => {
+    expect(stripsProblems({ ...story, start: { on: [[]] }, goals: [{}] }, { on: [[1, 0, 2]] })).toEqual([]);
+    // no why, no strip 7, and a strip that is stuck on twice
+    expect(stripsProblems({ look: "page", strips: [{ text: "a" }, { text: "b", after: [0] }], start: { on: [[]] }, goals: [{ strips: [7] }] }, { on: [[0, 0]] })).toHaveLength(3);
   });
 });
 describe("a conversation", () => {

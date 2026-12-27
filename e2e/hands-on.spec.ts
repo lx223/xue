@@ -1195,3 +1195,35 @@ test("a word put next to the wrong partner says why, and comes back", async ({ p
   await page.getByRole("button", { name: "next to happy" }).click();
   await expect(bubble(page)).toContainText("Opposites are as different as can be!");
 });
+
+test("a cut-up story is read out, and stops where it makes no sense", async ({ page }) => {
+  await openChosenLesson(page, "Y1", "Tell a story in order", /^Writing/);
+  const note = page.locator(".sk-note");
+  await button(page, "It grew and grew.").click();
+  await button(page, "Sam planted a seed.").click();
+  await button(page, "Then it had a big yellow flower.").click();
+  await expect(note).toContainText("What grew? I don't know yet!");
+  await button(page, "Sam planted a seed.").click();
+  await expectFits(page, "a cut-up story");
+  await button(page, "move it up").click();
+  await expect(bubble(page)).toContainText("Now it's a story!");
+  await expect(page.locator(".sk-strip")).toHaveText(["Sam planted a seed.", "It grew and grew.", "Then it had a big yellow flower."]);
+});
+
+test("a word on the wrong dictionary page is sent back with the reason", async ({ page }) => {
+  await openChosenLesson(page, "Y3", "Is it on this page?", /^Spelling/);
+  const put = async (word: string, sheet: string) => {
+    await button(page, word).click();
+    await button(page, `stick on: ${sheet}`).click();
+  };
+  await put("hill", "hand ... hero");
+  await expect(page.locator(".sk-note")).toHaveAttribute("data-bad", "true");
+  await expect(page.locator(".sk-note")).toContainText("hill");
+  await expect(page.locator(".sk-table")).toContainText("hill");
+  await expectFits(page, "dictionary pages");
+  await put("hill", "hide ... hut");
+  await put("hop", "hide ... hut");
+  await put("hat", "hand ... hero");
+  await put("heat", "hand ... hero");
+  await expect(bubble(page)).toContainText("Hill and hop come later!");
+});

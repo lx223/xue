@@ -18,119 +18,306 @@
     "title": "Links that guide",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "furthermore + / nevertheless ↔ / consequently → / for instance (e.g.)"
-          }
-        },
-        "say": "Add. Turn. Result. Example."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "In the first place... Moreover... Above all..."
-        },
-        "say": "A ladder of reasons, up to the best one."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "sandwich",
-            "alt": "sandwich"
-          }
-        },
-        "say": "\"I was starving. Nevertheless, I ate a sandwich.\" Does that surprise you? What link should I have used?",
+        "say": "\"I was starving. Nevertheless, I ate a sandwich.\" Is that a surprise? Mend my links.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "sandwich",
-              "alt": "sandwich"
+            "type": "word-swap",
+            "parts": [
+              "I was starving. ",
+              [
+                "Nevertheless",
+                "Consequently",
+                "In contrast"
+              ],
+              ", I ate a sandwich. ",
+              [
+                "Nevertheless",
+                "Therefore",
+                "Likewise"
+              ],
+              ", I was still hungry!"
+            ],
+            "start": {
+              "picked": [
+                "Nevertheless",
+                "Nevertheless"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "Therefore",
-                "value": "Therefore"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "Consequently"
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "Nevertheless"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "means": [
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "Nevertheless"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "sandwich",
+                  "red-question-mark"
+                ],
+                "says": "In spite of being hungry, you ate? How strange!"
               },
               {
-                "label": "Nevertheless",
-                "value": "Nevertheless"
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "In contrast"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "sandwich"
+                ],
+                "says": "In contrast to what?"
               },
               {
-                "label": "For instance",
-                "value": "For instance"
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "Consequently"
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "Therefore"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "sandwich",
+                  "red-question-mark"
+                ],
+                "says": "A sandwich made you hungry?"
+              },
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "Consequently"
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "Nevertheless"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "sandwich",
+                  "pizza"
+                ],
+                "says": "Quick, have another!"
               }
             ]
           },
-          "answer": "Therefore",
-          "diagnose": [
-            {
-              "response": "Nevertheless",
-              "key": "conjunction_mixup"
-            },
-            {
-              "response": "For instance",
-              "key": "conjunction_mixup"
-            }
-          ],
+          "answer": {
+            "picked": [
+              "Consequently",
+              "Nevertheless"
+            ]
+          },
           "react": {
-            "correct": "Yes! Hungry, therefore: eat!",
-            "other": "Nevertheless means \"in spite of that\". But eating's just what you'd expect! So: therefore.",
-            "conjunction_mixup": "That word joins them in a different way. We need {answer}."
+            "correct": "Consequently: a result. Nevertheless: in spite of that. They aren't just posh words!",
+            "other": "Is it what you'd expect, or a surprise?"
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "The film was long. ___, nobody left early."
-          }
-        },
-        "say": "Which link fits?",
+        "say": "Use the links to build a ladder of reasons, up to the best one.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "marked",
-              "text": "The film was long. ___, nobody left early."
-            },
-            "options": [
+            "type": "cut-stick",
+            "look": "page",
+            "strips": [
               {
-                "label": "Nevertheless",
-                "value": "Nevertheless"
+                "text": "To begin with, the nearest one is an hour away.",
+                "pictures": [
+                  "bus"
+                ],
+                "after": [
+                  3
+                ],
+                "why": "The nearest what?"
               },
               {
-                "label": "Consequently",
-                "value": "Consequently"
+                "text": "Above all, a river runs through our town.",
+                "pictures": [
+                  "water-wave",
+                  "warning"
+                ],
+                "after": [
+                  4
+                ],
+                "why": "Above all what? Give me the others first!"
               },
               {
-                "label": "For instance",
-                "value": "For instance"
+                "text": "In conclusion, a pool could save lives.",
+                "pictures": [
+                  "red-heart"
+                ],
+                "after": [
+                  0,
+                  1,
+                  3,
+                  4
+                ],
+                "why": "A conclusion already?"
+              },
+              {
+                "text": "Our town needs a swimming pool.",
+                "pictures": [
+                  "person-swimming"
+                ]
+              },
+              {
+                "text": "Moreover, many children here can't swim.",
+                "pictures": [
+                  "child"
+                ],
+                "after": [
+                  0
+                ],
+                "why": "Moreover? What's the first reason?"
               }
+            ],
+            "start": {
+              "on": [
+                []
+              ]
+            },
+            "goals": [
+              {}
             ]
           },
-          "answer": "Nevertheless",
-          "diagnose": [
-            {
-              "response": "Consequently",
-              "key": "conjunction_mixup"
-            },
-            {
-              "response": "For instance",
-              "key": "conjunction_mixup"
-            }
-          ],
+          "answer": {
+            "on": [
+              [
+                3,
+                0,
+                4,
+                1,
+                2
+              ]
+            ]
+          },
           "react": {
-            "correct": "Yes! It's a surprise.",
-            "other": "You'd expect people to leave a long film. They didn't! So: nevertheless.",
-            "conjunction_mixup": "That word joins them in a different way. We need {answer}."
+            "correct": "You saved the strongest until last. \"Above all\" told us so!",
+            "other": "To begin with, moreover, above all, in conclusion."
+          }
+        }
+      },
+      {
+        "say": "These links look alike, but they do different jobs. Sort them.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
+              {
+                "name": "goes on in the same way"
+              },
+              {
+                "name": "turns the other way"
+              },
+              {
+                "name": "shows what happened because of it"
+              }
+            ],
+            "words": [
+              {
+                "text": "likewise",
+                "at": [
+                  0
+                ],
+                "says": "Likewise: in the same way.",
+                "no": "\"Cats sleep a lot. Likewise, lions...\""
+              },
+              {
+                "text": "despite this",
+                "at": [
+                  1
+                ],
+                "says": "Despite this: even so.",
+                "no": "\"It was cold. Despite this, ...\""
+              },
+              {
+                "text": "furthermore",
+                "at": [
+                  0
+                ],
+                "says": "Furthermore: and there's more!",
+                "no": "It adds another point."
+              },
+              {
+                "text": "hence",
+                "at": [
+                  2
+                ],
+                "says": "Hence: that's why.",
+                "no": "\"It's Saturday, hence the noise.\""
+              },
+              {
+                "text": "whereas",
+                "at": [
+                  1
+                ],
+                "says": "Whereas: but this one is different.",
+                "no": "\"Cats purr, whereas lions...\""
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "in": [
+              0,
+              1,
+              0,
+              2,
+              1
+            ]
+          },
+          "react": {
+            "correct": "Same way, other way, or because of it. Every link points somewhere!",
+            "other": "Make up a sentence with it. Does it agree, turn or explain?"
           }
         }
       }
@@ -401,6 +588,310 @@
               }
             ],
             "explain": "\"...into the dark. That darkness lasted...\" An echo's a link."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Swap in the link that fits.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The road was closed. ",
+                [
+                  "Furthermore",
+                  "Consequently"
+                ],
+                ", we arrived late."
+              ],
+              "start": {
+                "picked": [
+                  "Furthermore"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "Consequently"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "Consequently"
+              ]
+            },
+            "answerText": "The road was closed. Consequently, we arrived late.",
+            "explain": "We were late because of it."
+          },
+          {
+            "band": 1,
+            "prompt": "Which way does each link point?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "the same way"
+                },
+                {
+                  "name": "the other way"
+                }
+              ],
+              "words": [
+                {
+                  "text": "moreover",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "whereas",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1
+              ]
+            },
+            "answerText": "the same way: moreover; the other way: whereas",
+            "explain": "Whereas shows a difference."
+          },
+          {
+            "band": 2,
+            "prompt": "Swap in the link that fits.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "Foxes hunt alone, ",
+                [
+                  "hence",
+                  "whereas",
+                  "moreover"
+                ],
+                " wolves hunt in packs."
+              ],
+              "start": {
+                "picked": [
+                  "hence"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "whereas"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "whereas"
+              ]
+            },
+            "answerText": "Foxes hunt alone, whereas wolves hunt in packs.",
+            "explain": "Foxes and wolves are different here."
+          },
+          {
+            "band": 2,
+            "prompt": "Put these in order.",
+            "widget": {
+              "type": "cut-stick",
+              "look": "page",
+              "strips": [
+                {
+                  "text": "For instance, many of them need careful planning.",
+                  "after": [
+                    1
+                  ]
+                },
+                {
+                  "text": "On the contrary, they can teach us a lot.",
+                  "after": [
+                    2
+                  ]
+                },
+                {
+                  "text": "Some say that computer games are a waste of time."
+                }
+              ],
+              "start": {
+                "on": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "on": [
+                [
+                  2,
+                  1,
+                  0
+                ]
+              ]
+            },
+            "answerText": "Some say / On the / For instance,",
+            "explain": "\"On the contrary\" replies to the first claim."
+          },
+          {
+            "band": 3,
+            "prompt": "Swap in all three links.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The bridge is old. ",
+                [
+                  "In addition",
+                  "Nevertheless"
+                ],
+                ", it is safe. Engineers test it often; ",
+                [
+                  "whereas",
+                  "for instance"
+                ],
+                ", they checked it in May. ",
+                [
+                  "Whereas",
+                  "Hence"
+                ],
+                " there is no need to close it."
+              ],
+              "start": {
+                "picked": [
+                  "In addition",
+                  "whereas",
+                  "Whereas"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "Nevertheless"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "for instance"
+                      ]
+                    },
+                    {
+                      "place": 2,
+                      "words": [
+                        "Hence"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "Nevertheless",
+                "for instance",
+                "Hence"
+              ]
+            },
+            "answerText": "Nevertheless, for instance",
+            "explain": "A turn, an example, a result."
+          },
+          {
+            "band": 3,
+            "prompt": "Put these in order.",
+            "widget": {
+              "type": "cut-stick",
+              "look": "page",
+              "strips": [
+                {
+                  "text": "Admittedly, some parents start work early.",
+                  "after": [
+                    2
+                  ]
+                },
+                {
+                  "text": "School should start later."
+                },
+                {
+                  "text": "What is more, dark mornings are dangerous.",
+                  "after": [
+                    4
+                  ]
+                },
+                {
+                  "text": "Even so, breakfast clubs could solve that.",
+                  "after": [
+                    0
+                  ]
+                },
+                {
+                  "text": "Firstly, tired children learn less.",
+                  "after": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "on": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "on": [
+                [
+                  1,
+                  4,
+                  2,
+                  0,
+                  3
+                ]
+              ]
+            },
+            "answerText": "School should / Firstly, tired / What is / Admittedly, some / Even so,",
+            "explain": "\"Admittedly\" gives the other side, and \"even so\" answers it."
           }
         ]
       }

@@ -18,110 +18,280 @@
     "title": "Set out a letter",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "Dear Mr Osei → Yours sincerely / Dear Sir or Madam → Yours faithfully"
-          }
-        },
-        "say": "Know the name? Sincerely. No name? Faithfully."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "address → date → greeting → message → sign-off → name"
-        },
-        "say": "Top to bottom, in that order."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "I started with \"Dear Mrs Bell\" and ended with \"Yours faithfully\". A letter expert fainted. Which sign-off goes with a name?",
+        "say": "My letter to the zoo is upside down! Put it right, or they'll read my name first.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "cut-stick",
+            "look": "letter",
+            "strips": [
               {
-                "label": "Yours sincerely,",
-                "value": "Yours sincerely,"
+                "text": "Yours sincerely,",
+                "after": [
+                  4
+                ],
+                "why": "Wait, you haven't finished!"
               },
               {
-                "label": "Yours faithfully,",
-                "value": "Yours faithfully,"
+                "text": "8 Park Road, 2nd March",
+                "right": true
               },
               {
-                "label": "Love,",
-                "value": "Love,"
+                "text": "Dear Mrs Bell,",
+                "after": [
+                  1
+                ],
+                "why": "Where's the address? They won't know where to write back!"
+              },
+              {
+                "text": "I would like to adopt a penguin.",
+                "after": [
+                  2
+                ],
+                "why": "Who are you asking?"
+              },
+              {
+                "text": "I have a bath, and plenty of fish.",
+                "after": [
+                  3
+                ],
+                "why": "Lovely, but why are you telling me?"
+              },
+              {
+                "text": "Pip",
+                "after": [
+                  0
+                ],
+                "why": "Say goodbye before you sign it."
               }
+            ],
+            "start": {
+              "on": [
+                [
+                  5,
+                  0
+                ]
+              ]
+            },
+            "goals": [
+              {}
             ]
           },
-          "answer": "Yours sincerely,",
-          "diagnose": [
-            {
-              "response": "Yours faithfully,",
-              "key": "wrong_register"
-            },
-            {
-              "response": "Love,",
-              "key": "wrong_register"
-            }
-          ],
+          "answer": {
+            "on": [
+              [
+                1,
+                2,
+                3,
+                4,
+                0,
+                5
+              ]
+            ]
+          },
           "react": {
-            "correct": "Yes! Know the name, sincerely.",
-            "other": "If you've used their name, end with Yours sincerely.",
-            "wrong_register": "That fits a different person. Here it's better to say: {answer}."
+            "correct": "Address and date, greeting, why, details, sign-off, name. Perfect!",
+            "other": "Start at the top right, with where you live."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "Dear Gran, / I had a lovely time. / Ruby"
-          }
-        },
-        "say": "Which part is missing?",
+        "say": "I wrote \"Dear Mrs Bell\", then \"Yours faithfully\". A letter expert fainted! Match them up.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "marked",
-              "text": "Dear Gran, / I had a lovely time. / Ruby"
+            "type": "word-swap",
+            "parts": [
+              "Dear Mrs Bell, ... ",
+              [
+                "Yours faithfully",
+                "Yours sincerely"
+              ],
+              ". Dear Sir or Madam, ... ",
+              [
+                "Yours faithfully",
+                "Yours sincerely"
+              ],
+              "."
+            ],
+            "start": {
+              "picked": [
+                "Yours faithfully",
+                "Yours faithfully"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "the sign-off, like \"Love from\"",
-                "value": "the sign-off, like \"Love from\""
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "Yours sincerely"
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "Yours faithfully"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "means": [
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "Yours faithfully"
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "Yours sincerely"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "astonished-face"
+                ],
+                "says": "THUD! Both the wrong way round."
               },
               {
-                "label": "the greeting",
-                "value": "the greeting"
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "Yours faithfully"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "astonished-face"
+                ],
+                "says": "THUD! You know her name!"
               },
               {
-                "label": "the name",
-                "value": "the name"
+                "when": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "Yours sincerely"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "astonished-face"
+                ],
+                "says": "Wobble! You don't know who that is."
+              },
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "Yours sincerely"
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "Yours faithfully"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "grinning-face",
+                  "envelope"
+                ],
+                "says": "The expert is back on her feet!"
               }
             ]
           },
-          "answer": "the sign-off, like \"Love from\"",
-          "diagnose": [
-            {
-              "response": "the greeting",
-              "key": "missed_detail"
-            },
-            {
-              "response": "the name",
-              "key": "missed_detail"
-            }
-          ],
+          "answer": {
+            "picked": [
+              "Yours sincerely",
+              "Yours faithfully"
+            ]
+          },
           "react": {
-            "correct": "Yes!",
-            "other": "There's a greeting, a message and a name. But no goodbye.",
-            "missed_detail": "That isn't in what you heard or read. It's {answer}."
+            "correct": "Know the name? Sincerely. No name? Faithfully!",
+            "other": "Which letter uses a name?"
+          }
+        }
+      },
+      {
+        "say": "Here are bits of two letters. One's to my friend Zak, and one's to the council. Sort them out!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "cut-stick",
+            "look": "page",
+            "sheets": [
+              {
+                "name": "To my friend Zak",
+                "picture": "boy"
+              },
+              {
+                "name": "To the council",
+                "picture": "office-building"
+              }
+            ],
+            "strips": [
+              {
+                "text": "Guess what? The swings are bust!",
+                "on": 0,
+                "no": "The council might not like \"bust\"."
+              },
+              {
+                "text": "I look forward to your reply.",
+                "on": 1,
+                "no": "That's quite formal, isn't it?"
+              },
+              {
+                "text": "Hi Zak!",
+                "on": 0,
+                "no": "That's Zak's name!"
+              },
+              {
+                "text": "I am writing about the broken swings.",
+                "on": 1,
+                "no": "Would you say \"I am writing about\" to Zak?"
+              },
+              {
+                "text": "Catch you later!",
+                "on": 0,
+                "no": "Would you catch the council?"
+              }
+            ],
+            "start": {
+              "on": [
+                [],
+                []
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "on": [
+              [
+                2,
+                0,
+                4
+              ],
+              [
+                3,
+                1
+              ]
+            ]
+          },
+          "react": {
+            "correct": "Same swings, two letters! You choose the words to suit the reader.",
+            "other": "Would you say it out loud to a friend?"
           }
         }
       }
@@ -388,6 +558,372 @@
               }
             ],
             "explain": "Dear Ms Ali, and Yours sincerely."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "word-card",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Which sign-off goes with which?",
+            "widget": {
+              "type": "word-homes",
+              "look": "links",
+              "homes": [
+                {
+                  "name": "Dear Mr Patel,"
+                },
+                {
+                  "name": "Dear Sir or Madam,"
+                }
+              ],
+              "tie": "goes with",
+              "words": [
+                {
+                  "text": "Yours sincerely,",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "Yours faithfully,",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1
+              ]
+            },
+            "answerText": "Dear Mr Patel,, Yours sincerely,; Dear Sir or Madam,, Yours faithfully,",
+            "explain": "A name goes with sincerely."
+          },
+          {
+            "band": 1,
+            "prompt": "Put the letter in order.",
+            "widget": {
+              "type": "cut-stick",
+              "look": "letter",
+              "strips": [
+                {
+                  "text": "Yours sincerely,",
+                  "after": [
+                    3
+                  ]
+                },
+                {
+                  "text": "Dear Mr Ross,"
+                },
+                {
+                  "text": "Amy Webb",
+                  "after": [
+                    0
+                  ]
+                },
+                {
+                  "text": "Thank you for mending our roof.",
+                  "after": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "on": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "on": [
+                [
+                  1,
+                  3,
+                  0,
+                  2
+                ]
+              ]
+            },
+            "answerText": "Dear Mr Ross, Thank you for mending our roof. Yours sincerely, Amy Webb",
+            "explain": "Greeting, message, sign-off, name."
+          },
+          {
+            "band": 2,
+            "prompt": "Put the letter in order.",
+            "widget": {
+              "type": "cut-stick",
+              "look": "letter",
+              "strips": [
+                {
+                  "text": "14th July",
+                  "right": true,
+                  "after": [
+                    3
+                  ]
+                },
+                {
+                  "text": "Dear Sir or Madam,",
+                  "after": [
+                    0,
+                    3
+                  ]
+                },
+                {
+                  "text": "Yours faithfully,",
+                  "after": [
+                    4
+                  ]
+                },
+                {
+                  "text": "21 Oak Way",
+                  "right": true
+                },
+                {
+                  "text": "Please could you send me another?",
+                  "after": [
+                    5
+                  ]
+                },
+                {
+                  "text": "My new watch has stopped.",
+                  "after": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "on": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "on": [
+                [
+                  3,
+                  0,
+                  1,
+                  5,
+                  4,
+                  2
+                ]
+              ]
+            },
+            "answerText": "21 Oak / 14th July / Dear Sir / My new / Please could / Yours faithfully",
+            "explain": "Say what's wrong, then what you'd like."
+          },
+          {
+            "band": 2,
+            "prompt": "Swap in the sign-off that fits.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "Dear Dr Khan, Thank you for helping our cat. ",
+                [
+                  "Yours faithfully,",
+                  "Yours sincerely,",
+                  "Laters,"
+                ],
+                " Beth"
+              ],
+              "start": {
+                "picked": [
+                  "Yours faithfully,"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "Yours sincerely,"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "Yours sincerely,"
+              ]
+            },
+            "answerText": "Dear Dr Khan, Thank you for helping our cat. Yours sincerely, Beth",
+            "explain": "You know Dr Khan's name."
+          },
+          {
+            "band": 3,
+            "prompt": "Put the letter in order. Leave one out.",
+            "widget": {
+              "type": "cut-stick",
+              "look": "letter",
+              "strips": [
+                {
+                  "text": "Yours sincerely,",
+                  "after": [
+                    4
+                  ]
+                },
+                {
+                  "text": "I'm writing to ask for a job on your boat.",
+                  "after": [
+                    5
+                  ]
+                },
+                {
+                  "text": "5 Dock Street",
+                  "right": true
+                },
+                {
+                  "text": "I can swim, row and make soup.",
+                  "after": [
+                    1
+                  ]
+                },
+                {
+                  "text": "I look forward to hearing from you.",
+                  "after": [
+                    3
+                  ]
+                },
+                {
+                  "text": "Dear Miss Hale,",
+                  "after": [
+                    2
+                  ]
+                },
+                {
+                  "text": "You smell of fish.",
+                  "on": -1
+                }
+              ],
+              "start": {
+                "on": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "on": [
+                [
+                  2,
+                  5,
+                  1,
+                  3,
+                  4,
+                  0
+                ]
+              ]
+            },
+            "answerText": "5 Dock / Dear Miss / I'm writing / I can / I look / Yours sincerely",
+            "explain": "That wouldn't help her to get the job!"
+          },
+          {
+            "band": 3,
+            "prompt": "Make the whole letter formal.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                [
+                  "Hey,",
+                  "Dear Sir or Madam,"
+                ],
+                " ",
+                [
+                  "I'm dead cross",
+                  "I would like to complain"
+                ],
+                " about my pie. It was ",
+                [
+                  "well freezing",
+                  "rather cold"
+                ],
+                ". ",
+                [
+                  "Bye!",
+                  "Yours faithfully,"
+                ],
+                " G. Gray"
+              ],
+              "start": {
+                "picked": [
+                  "Hey,",
+                  "I'm dead cross",
+                  "well freezing",
+                  "Bye!"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "Dear Sir or Madam,"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "I would like to complain"
+                      ]
+                    },
+                    {
+                      "place": 2,
+                      "words": [
+                        "rather cold"
+                      ]
+                    },
+                    {
+                      "place": 3,
+                      "words": [
+                        "Yours faithfully,"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "Dear Sir or Madam,",
+                "I would like to complain",
+                "rather cold",
+                "Yours faithfully,"
+              ]
+            },
+            "answerText": "Dear Sir or Madam,, Yours faithfully,",
+            "explain": "Every part has to match."
           }
         ]
       }
