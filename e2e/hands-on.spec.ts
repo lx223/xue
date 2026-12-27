@@ -1457,3 +1457,46 @@ test("two purses can be compared once every coin is counted", async ({ page }) =
   await expect(page.locator(".sb-purse p span")).toHaveText(["20p", "11p"]);
   await expect(bubble(page)).toContainText("2 coins can beat 5 coins!");
 });
+
+test("the wrong sign lands in the wrong place, and hopping again with the right one mends the sum", async ({ page }) => {
+  await openStory(page, /^Algebra/, "Missing signs, true or false", "Y6", /^Maths/);
+  const sum = page.getByRole("group", { name: "6 ? 4 + 2" });
+  const signs = page.getByRole("group", { name: "the missing sign" });
+  await expect(sum).toContainText("Choose a sign");
+  await signs.getByRole("button", { name: "plus" }).click();
+  for (const hop of ["6", "+ 4", "+ 2"]) await button(page, `hop ${hop}`).click();
+  await expect(sum).toContainText("= 12");
+  await signs.getByRole("button", { name: "times" }).click(); // back to the start
+  for (const hop of ["6 × 4", "+ 2", "26"]) await button(page, `hop ${hop}`).click();
+  await expect(sum).toContainText("= 26");
+  await expect(bubble(page)).toContainText("Multiply first, then add!");
+});
+
+test("7 always has one left over, so it is prime", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await openStory(page, /^Multiplying/, "Prime or composite?", "Y5", /^Maths/);
+  const says = page.locator(".pk-show p");
+  await button(page, "Pack it!").click();
+  await expect(says).toHaveText("3 rows of 2, and 1 left over.");
+  await expectFits(page, "packing");
+  await button(page, "one more in a row").click();
+  await button(page, "Pack it!").click();
+  await expect(says).toHaveText("2 rows of 3, and 1 left over.");
+  await button(page, "prime").click();
+  await expect(bubble(page)).toContainText("It won't split!");
+});
+
+test("without its zero, 408 is only 48", async ({ page }) => {
+  await openStory(page, /^Number/, "Why our numbers need zero", "Y4", /^Maths/);
+  const made = page.locator(".nm-note");
+  const make = async (n: string) => {
+    for (const d of n) await page.locator(".nm-pad").getByRole("button", { name: d, exact: true }).click();
+    await button(page, "Make it!").click();
+  };
+  await make("48"); // Pip asked for 408
+  await expect(made).toContainText("48");
+  await expect(page.locator(".nm-cols > div")).toHaveCount(2);
+  await make("408");
+  await expect(page.locator(".nm-cols > div")).toHaveCount(3);
+  await expect(bubble(page)).toContainText("The 0 keeps the tens place empty!");
+});

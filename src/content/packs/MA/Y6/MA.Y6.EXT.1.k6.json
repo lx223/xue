@@ -18,133 +18,151 @@
     "title": "What do you want to see?",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "rows": [
-              [
-                "Visitors",
-                "5",
-                "20",
-                "35",
-                "15"
-              ]
-            ],
-            "header": [
-              "Hour",
-              "0",
-              "1",
-              "2",
-              "3"
-            ]
-          }
-        },
-        "say": "The boss of {setting} wants a graph for the wall. The number of visitors changes over the day. A line graph shows that rise and fall best.",
-        "seconds": 12
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "pie_chart",
-            "categories": [
-              "food",
-              "rent",
-              "fun"
-            ],
-            "values": [
-              50,
-              30,
-              20
-            ],
-            "percent": true
-          }
-        },
-        "say": "A pie chart is best for shares of one whole. The slices must make 100%.",
-        "seconds": 7
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "bar_chart",
-                "categories": [
-                  "oak",
-                  "ash",
-                  "elm"
-                ],
-                "values": [
-                  8,
-                  5,
-                  9
-                ],
-                "step": 1,
-                "max": 10
-              },
-              {
-                "kind": "stem_leaf",
-                "values": [
-                  12,
-                  15,
-                  21,
-                  24,
-                  28
-                ]
-              }
-            ]
-          }
-        },
-        "say": "A bar chart compares separate groups. A stem-and-leaf plot keeps every number, in order.",
-        "seconds": 7
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "rows": [
-              [
-                "Children",
-                "12",
-                "9",
-                "15"
-              ]
-            ],
-            "header": [
-              "Club",
-              "Art",
-              "Chess",
-              "Drama"
-            ]
-          }
-        },
-        "say": "I'll join these up with a line! Which graph is really best?",
-        "seconds": 6,
+        "say": "How many hedgehogs were seen each hour? It changes all night. Draw the line, so the reader sees the rise and fall.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
+            "type": "graph-draw",
             "show": {
               "kind": "table",
+              "header": [
+                "Hour",
+                "Hedgehogs"
+              ],
               "rows": [
                 [
-                  "Children",
-                  "12",
-                  "9",
-                  "15"
+                  0,
+                  5
+                ],
+                [
+                  1,
+                  20
+                ],
+                [
+                  2,
+                  35
+                ],
+                [
+                  3,
+                  15
                 ]
-              ],
-              "header": [
-                "Club",
-                "Art",
-                "Chess",
-                "Drama"
               ]
             },
-            "options": [
+            "grid": {
+              "x": [
+                0,
+                3
+              ],
+              "y": [
+                0,
+                40
+              ],
+              "step": 1,
+              "labelEvery": 1,
+              "yStep": 5,
+              "yLabelEvery": 5,
+              "xLabel": "hours after dark",
+              "yLabel": "hedgehogs",
+              "fit": true
+            },
+            "mode": "points",
+            "count": 4,
+            "snap": 1,
+            "join": true
+          },
+          "answer": [
+            {
+              "x": 0,
+              "y": 5
+            },
+            {
+              "x": 1,
+              "y": 20
+            },
+            {
+              "x": 2,
+              "y": 35
+            },
+            {
+              "x": 3,
+              "y": 15
+            }
+          ],
+          "react": {
+            "correct": "Hour 2 is the busiest! A line shows change best.",
+            "other": "Read the table. Put a point for each hour."
+          }
+        }
+      },
+      {
+        "say": "Now the counts for three gardens. I'll join them up with a line! But a garden doesn't turn into the next one. Build bars.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "chart-build",
+            "chart": "bar",
+            "categories": [
+              "Oak Lane",
+              "Mill Road",
+              "Bay Street"
+            ],
+            "max": 18,
+            "step": 3,
+            "yLabel": "hedgehogs",
+            "show": {
+              "kind": "table",
+              "header": [
+                "",
+                "hedgehogs"
+              ],
+              "rows": [
+                [
+                  "Oak Lane",
+                  "12"
+                ],
+                [
+                  "Mill Road",
+                  "9"
+                ],
+                [
+                  "Bay Street",
+                  "15"
+                ]
+              ]
+            }
+          },
+          "answer": [
+            12,
+            9,
+            15
+          ],
+          "react": {
+            "correct": "Separate groups need separate bars. Bay Street wins!",
+            "other": "Each line is 3."
+          }
+        }
+      },
+      {
+        "say": "The newspaper wants the right picture for each story.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "drag-sort",
+            "items": [
+              {
+                "label": "Hedgehogs seen in each month of the year",
+                "value": "Hedgehogs seen in each month of the year"
+              },
+              {
+                "label": "What share of their food is beetles",
+                "value": "What share of their food is beetles"
+              },
+              {
+                "label": "Counts in five different parks",
+                "value": "Counts in five different parks"
+              }
+            ],
+            "buckets": [
               {
                 "label": "line graph",
                 "value": "line graph"
@@ -152,66 +170,30 @@
               {
                 "label": "bar chart",
                 "value": "bar chart"
-              }
-            ]
-          },
-          "answer": "bar chart",
-          "diagnose": [
-            {
-              "response": "line graph",
-              "key": "line_for_groups"
-            }
-          ],
-          "react": {
-            "correct": "Yes! Clubs are separate groups, so use bars.",
-            "line_for_groups": "There's nothing halfway between Art and Chess! Use separate bars.",
-            "other": "There's nothing between Art and Chess, so a line means nothing. Use bars."
-          }
-        }
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "text",
-            "text": "the exact scores of 28 players, in order"
-          }
-        },
-        "say": "Your turn. Which graph is best for this?",
-        "seconds": 5,
-        "yourTurn": {
-          "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "text",
-              "text": "the exact scores of 28 players, in order"
-            },
-            "options": [
+              },
               {
                 "label": "pie chart",
                 "value": "pie chart"
-              },
-              {
-                "label": "stem-and-leaf plot",
-                "value": "stem-and-leaf plot"
-              },
-              {
-                "label": "line graph",
-                "value": "line graph"
               }
             ]
           },
-          "answer": "stem-and-leaf plot",
-          "diagnose": [
-            {
-              "response": "pie chart",
-              "key": "pie_for_everything"
-            }
+          "answer": [
+            [
+              "Hedgehogs seen in each month of the year",
+              "line graph"
+            ],
+            [
+              "What share of their food is beetles",
+              "pie chart"
+            ],
+            [
+              "Counts in five different parks",
+              "bar chart"
+            ]
           ],
           "react": {
-            "correct": "Yes! It keeps every score and puts them in order.",
-            "pie_for_everything": "A pie would lose the exact scores. A stem-and-leaf plot keeps them.",
-            "other": "Only a stem-and-leaf plot keeps every number, in order."
+            "correct": "Change, share, compare. The great count is ready to print!",
+            "other": "Does it change over time? Is it a share of one whole?"
           }
         }
       }
@@ -535,6 +517,343 @@
             "id": "pie_for_everything",
             "when": "response == ('yes, parts of one whole') && (k % 2 == 1) && (abs(num('yes, parts of one whole') - num(answer)) != 1) && response != answer",
             "example": "!(k % 2 == 1) || !(abs(num('yes, parts of one whole') - num(answer)) != 1) ? answer : ('yes, parts of one whole')"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Which picture fits best?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "temperature through one day",
+                  "value": "temperature through one day"
+                },
+                {
+                  "label": "votes for 4 club names",
+                  "value": "votes for 4 club names"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "line graph",
+                  "value": "line graph"
+                },
+                {
+                  "label": "bar chart",
+                  "value": "bar chart"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "temperature through one day",
+                "line graph"
+              ],
+              [
+                "votes for 4 club names",
+                "bar chart"
+              ]
+            ],
+            "answerText": "line graph: temperature through one day; bar chart: votes for 4 club names",
+            "explain": "Temperature changes over time."
+          },
+          {
+            "band": 1,
+            "prompt": "Build the bar chart.",
+            "widget": {
+              "type": "chart-build",
+              "chart": "bar",
+              "categories": [
+                "Art",
+                "Chess",
+                "Drama"
+              ],
+              "max": 18,
+              "step": 3,
+              "yLabel": "children",
+              "show": {
+                "kind": "table",
+                "header": [
+                  "",
+                  "children"
+                ],
+                "rows": [
+                  [
+                    "Art",
+                    "12"
+                  ],
+                  [
+                    "Chess",
+                    "9"
+                  ],
+                  [
+                    "Drama",
+                    "15"
+                  ]
+                ]
+              }
+            },
+            "answer": [
+              12,
+              9,
+              15
+            ],
+            "answerText": "Art 12, Chess 9, Drama 15",
+            "explain": "Each line is 3."
+          },
+          {
+            "band": 2,
+            "prompt": "Which picture fits best?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "how £50 was shared out",
+                  "value": "how £50 was shared out"
+                },
+                {
+                  "label": "height of a sunflower each week",
+                  "value": "height of a sunflower each week"
+                },
+                {
+                  "label": "books read by 6 classes",
+                  "value": "books read by 6 classes"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "line graph",
+                  "value": "line graph"
+                },
+                {
+                  "label": "bar chart",
+                  "value": "bar chart"
+                },
+                {
+                  "label": "pie chart",
+                  "value": "pie chart"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "how £50 was shared out",
+                "pie chart"
+              ],
+              [
+                "height of a sunflower each week",
+                "line graph"
+              ],
+              [
+                "books read by 6 classes",
+                "bar chart"
+              ]
+            ],
+            "answerText": "line graph: height of a sunflower each week; bar chart: books read by 6 classes; pie chart: how £50 was shared out",
+            "explain": "£50 is one whole, split into parts."
+          },
+          {
+            "band": 2,
+            "prompt": "Draw the line graph.",
+            "widget": {
+              "type": "graph-draw",
+              "show": {
+                "kind": "table",
+                "header": [
+                  "Minutes",
+                  "°C"
+                ],
+                "rows": [
+                  [
+                    0,
+                    40
+                  ],
+                  [
+                    5,
+                    30
+                  ],
+                  [
+                    10,
+                    25
+                  ],
+                  [
+                    15,
+                    20
+                  ]
+                ]
+              },
+              "grid": {
+                "x": [
+                  0,
+                  15
+                ],
+                "y": [
+                  0,
+                  40
+                ],
+                "step": 5,
+                "labelEvery": 5,
+                "yStep": 5,
+                "yLabelEvery": 5,
+                "xLabel": "minutes",
+                "yLabel": "temperature (°C)",
+                "fit": true
+              },
+              "mode": "points",
+              "count": 4,
+              "snap": 5,
+              "join": true
+            },
+            "answer": [
+              {
+                "x": 0,
+                "y": 40
+              },
+              {
+                "x": 5,
+                "y": 30
+              },
+              {
+                "x": 10,
+                "y": 25
+              },
+              {
+                "x": 15,
+                "y": 20
+              }
+            ],
+            "answerText": "(0, 40), (5, 30), (10, 25), (15, 20)",
+            "explain": "It cools down quickly at first, then more slowly."
+          },
+          {
+            "band": 3,
+            "prompt": "Which picture fits best?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "the parts of a 24 hour day",
+                  "value": "the parts of a 24 hour day"
+                },
+                {
+                  "label": "petrol left during a drive",
+                  "value": "petrol left during a drive"
+                },
+                {
+                  "label": "medals won by 5 countries",
+                  "value": "medals won by 5 countries"
+                },
+                {
+                  "label": "a puppy’s weight each month",
+                  "value": "a puppy’s weight each month"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "line graph",
+                  "value": "line graph"
+                },
+                {
+                  "label": "bar chart",
+                  "value": "bar chart"
+                },
+                {
+                  "label": "pie chart",
+                  "value": "pie chart"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "the parts of a 24 hour day",
+                "pie chart"
+              ],
+              [
+                "petrol left during a drive",
+                "line graph"
+              ],
+              [
+                "medals won by 5 countries",
+                "bar chart"
+              ],
+              [
+                "a puppy’s weight each month",
+                "line graph"
+              ]
+            ],
+            "answerText": "line graph: petrol left during a drive, a puppy’s weight each month; bar chart: medals won by 5 countries; pie chart: the parts of a 24 hour day",
+            "explain": "What does the reader want to know?"
+          },
+          {
+            "band": 3,
+            "prompt": "Match each picture to its job.",
+            "widget": {
+              "type": "match-pairs",
+              "left": [
+                {
+                  "label": "line graph",
+                  "value": "line graph"
+                },
+                {
+                  "label": "pie chart",
+                  "value": "pie chart"
+                },
+                {
+                  "label": "bar chart",
+                  "value": "bar chart"
+                },
+                {
+                  "label": "stem-and-leaf",
+                  "value": "stem-and-leaf"
+                }
+              ],
+              "right": [
+                {
+                  "label": "compares groups",
+                  "value": "compares groups"
+                },
+                {
+                  "label": "keeps every number",
+                  "value": "keeps every number"
+                },
+                {
+                  "label": "shows a change",
+                  "value": "shows a change"
+                },
+                {
+                  "label": "shows shares of a whole",
+                  "value": "shows shares of a whole"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "line graph",
+                "shows a change"
+              ],
+              [
+                "pie chart",
+                "shows shares of a whole"
+              ],
+              [
+                "bar chart",
+                "compares groups"
+              ],
+              [
+                "stem-and-leaf",
+                "keeps every number"
+              ]
+            ],
+            "answerText": "line graph: shows a change, pie chart: shows shares of a whole, bar chart: compares groups, stem-and-leaf: keeps every number",
+            "explain": "Choose the picture that answers the question."
           }
         ]
       }

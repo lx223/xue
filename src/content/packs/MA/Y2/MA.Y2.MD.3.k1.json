@@ -19,126 +19,123 @@
     "title": "Turn the array",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "array",
-            "rows": 3,
-            "cols": 4
-          },
-          "caption": "3 rows of 4"
-        },
-        "seconds": 6,
-        "say": "At {setting}, we lay out {items} in 3 rows of 4. That's 3 × 4 = 12."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "array",
-            "rows": 4,
-            "cols": 3
-          },
-          "caption": "4 rows of 3"
-        },
-        "seconds": 6,
-        "say": "Now turn the tray round. 4 rows of 3. Nothing was added or taken away, so it's still 12. 4 × 3 = 12."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "3 × 4 = 4 × 3",
-          "sub": "times works in any order"
-        },
-        "seconds": 5,
-        "say": "We can multiply in any order. 3 × 4 and 4 × 3 both make 12."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "12 ÷ 3 = 4",
-          "sub": "12 shared into 3 rows"
-        },
-        "seconds": 5,
-        "say": "Dividing is different. Share 12 into 3 equal rows and each row gets 4. So 12 ÷ 3 = 4."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "3 ÷ 12 = 4 ?"
-        },
-        "seconds": 6,
-        "say": "Order doesn't matter, so 3 ÷ 12 is 4 too! Am I right, {name}? True or false?",
+        "say": "12 seeds! Plant them in rows of 4. Then dig them up, and plant them in rows of 3.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "true-false",
-            "statement": "3 ÷ 12 = 4"
+            "type": "pack-it",
+            "numbers": [
+              12
+            ],
+            "rows": [
+              3,
+              4,
+              5
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "tried": [
+                  4,
+                  3
+                ]
+              }
+            ]
           },
-          "answer": "false",
-          "diagnose": [
-            {
-              "response": "true",
-              "key": "commutes_division"
-            }
-          ],
+          "answer": {
+            "did": [
+              {
+                "n": 12,
+                "by": 4
+              },
+              {
+                "n": 12,
+                "by": 3
+              }
+            ]
+          },
           "react": {
-            "correct": "Yes, it's false! 3 ÷ 12 means sharing just 3 things into 12 groups. Nobody gets 4. Only 12 ÷ 3 = 4.",
-            "commutes_division": "That's what I said! But 3 ÷ 12 shares 3 things into 12 groups. Nobody gets 4. Division has one order.",
-            "other": "3 ÷ 12 shares 3 things into 12 groups, so each group can't get 4. It's false."
+            "correct": "3 rows of 4, or 4 rows of 3. Still 12 seeds!",
+            "other": "Press 4, then press 3."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "array",
-            "rows": 2,
-            "cols": 5
-          },
-          "caption": "2 × 5 = 10"
-        },
-        "seconds": 4,
-        "say": "Your turn. This array shows 2 × 5 = 10. Which other sentence does it show?",
+        "say": "So does 3 × 4 land in the same place as 4 × 3? Hop and see.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "array",
-              "rows": 2,
-              "cols": 5
+            "type": "side-by-side",
+            "look": {
+              "kind": "hops",
+              "sums": [
+                "3 × 4",
+                "4 × 3"
+              ]
             },
-            "options": [
+            "start": {},
+            "goals": [
               {
-                "label": "5 × 2 = 10",
-                "value": "turn"
+                "fair": true,
+                "key": "fair"
               },
               {
-                "label": "5 × 2 = 12",
-                "value": "change"
-              },
-              {
-                "label": "2 ÷ 10 = 5",
-                "value": "div"
+                "pick": true
               }
             ]
           },
-          "answer": "turn",
-          "diagnose": [
-            {
-              "response": "change",
-              "key": "order_changes_total"
-            },
-            {
-              "response": "div",
-              "key": "commutes_division"
-            }
-          ],
+          "answer": {
+            "hops": [
+              1,
+              1
+            ],
+            "pick": "same"
+          },
           "react": {
-            "correct": "Yes! Turn it round: 5 rows of 2. Still 10, so 5 × 2 = 10.",
-            "order_changes_total": "Turning the array round doesn't add any dots. It's still 10: 5 × 2 = 10.",
-            "commutes_division": "2 ÷ 10 isn't 5: that shares 2 into 10 groups. The array also shows 5 × 2 = 10.",
-            "other": "Look at it from the side: 5 rows of 2. That's 5 × 2 = 10."
+            "correct": "Both land on 12. You can times in any order!",
+            "other": "Press Hop for both. Then choose the sign.",
+            "fair": "Hop both of them first. Then look where they land."
+          }
+        }
+      },
+      {
+        "say": "Order doesn't matter, so 12 ÷ 3 and 3 ÷ 12 must be the same too! Try it.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "side-by-side",
+            "look": {
+              "kind": "hops",
+              "sums": [
+                "12 ÷ 3",
+                "3 ÷ 12"
+              ],
+              "hide": true
+            },
+            "start": {},
+            "goals": [
+              {
+                "fair": true,
+                "key": "fair"
+              },
+              {
+                "pick": true
+              }
+            ]
+          },
+          "answer": {
+            "hops": [
+              2,
+              2
+            ],
+            "pick": "a"
+          },
+          "react": {
+            "correct": "Not the same at all! 12 shared by 3 is 4 each. 3 shared by 12 is only a crumb.",
+            "other": "Hop both of them. Did they land in the same place?",
+            "fair": "Hop both of them first. Then look where they land."
           }
         }
       }
@@ -458,6 +455,230 @@
             "id": "commutes_division",
             "when": "(kind == 'div' || kind == 'divw') && response == 'true'",
             "example": "kind == 'div' || kind == 'divw' ? 'true' : answer"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Plant 10 seeds in rows of 5. Then in rows of 2.",
+            "widget": {
+              "type": "pack-it",
+              "numbers": [
+                10
+              ],
+              "rows": [
+                2,
+                3,
+                5
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "tried": [
+                    5,
+                    2
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                {
+                  "n": 10,
+                  "by": 5
+                },
+                {
+                  "n": 10,
+                  "by": 2
+                }
+              ]
+            },
+            "answerText": "rows of 5 and 2",
+            "explain": "2 rows of 5, or 5 rows of 2."
+          },
+          {
+            "band": 1,
+            "prompt": "Which sign is true?",
+            "widget": {
+              "type": "side-by-side",
+              "look": {
+                "kind": "hops",
+                "sums": [
+                  "2 × 5",
+                  "5 × 2"
+                ]
+              },
+              "start": {},
+              "goals": [
+                {
+                  "fair": true
+                },
+                {
+                  "pick": true
+                }
+              ]
+            },
+            "answer": {
+              "hops": [
+                1,
+                1
+              ],
+              "pick": "same"
+            },
+            "answerText": "2 × 5 = 5 × 2",
+            "explain": "You can times in any order."
+          },
+          {
+            "band": 2,
+            "prompt": "Which sign is true?",
+            "widget": {
+              "type": "side-by-side",
+              "look": {
+                "kind": "hops",
+                "sums": [
+                  "10 ÷ 2",
+                  "2 ÷ 10"
+                ],
+                "hide": true
+              },
+              "start": {},
+              "goals": [
+                {
+                  "fair": true
+                },
+                {
+                  "pick": true
+                }
+              ]
+            },
+            "answer": {
+              "hops": [
+                2,
+                2
+              ],
+              "pick": "a"
+            },
+            "answerText": "10 ÷ 2 > 2 ÷ 10",
+            "explain": "Dividing is different. The order matters."
+          },
+          {
+            "band": 2,
+            "prompt": "Which sign is true?",
+            "widget": {
+              "type": "side-by-side",
+              "look": {
+                "kind": "hops",
+                "sums": [
+                  "4 × 5",
+                  "5 × 4"
+                ]
+              },
+              "start": {},
+              "goals": [
+                {
+                  "fair": true
+                },
+                {
+                  "pick": true
+                }
+              ]
+            },
+            "answer": {
+              "hops": [
+                1,
+                1
+              ],
+              "pick": "same"
+            },
+            "answerText": "4 × 5 = 5 × 4",
+            "explain": "Both land on 20."
+          },
+          {
+            "band": 3,
+            "prompt": "Plant 15 seeds in every way with equal rows.",
+            "widget": {
+              "type": "pack-it",
+              "numbers": [
+                15
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "found": true
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                {
+                  "n": 15,
+                  "by": 1
+                },
+                {
+                  "n": 15,
+                  "by": 3
+                }
+              ]
+            },
+            "answerText": "1 × 15, 3 × 5",
+            "explain": "1 row of 15, or 3 rows of 5. Turn them round, and it's the same."
+          },
+          {
+            "band": 3,
+            "prompt": "Which is true every time?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "4 × 2 and 2 × 4",
+                  "value": "4 × 2 and 2 × 4"
+                },
+                {
+                  "label": "8 ÷ 2 and 2 ÷ 8",
+                  "value": "8 ÷ 2 and 2 ÷ 8"
+                },
+                {
+                  "label": "5 × 10 and 10 × 5",
+                  "value": "5 × 10 and 10 × 5"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "the same",
+                  "value": "the same"
+                },
+                {
+                  "label": "not the same",
+                  "value": "not the same"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "4 × 2 and 2 × 4",
+                "the same"
+              ],
+              [
+                "8 ÷ 2 and 2 ÷ 8",
+                "not the same"
+              ],
+              [
+                "5 × 10 and 10 × 5",
+                "the same"
+              ]
+            ],
+            "answerText": "the same: 4 × 2 and 2 × 4, 5 × 10 and 10 × 5; not the same: 8 ÷ 2 and 2 ÷ 8",
+            "explain": "You can turn a times round, but not a divide."
           }
         ]
       }

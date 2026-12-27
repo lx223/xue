@@ -1,13 +1,15 @@
 // Side by side: make two things fair to compare, then say which is more. Slide ribbons and towers until they start together,
 // tap to join two rows one to one, pour a full jug into the other, cut and colour bars, or move numbers until their places
-// line up and look for the first place where they differ, or tap coins to count two purses.
+// line up and look for the first place where they differ, tap coins to count two purses, or hop two sums along a line.
 import { Button } from "@ui-sdk/react/button";
 import { type PointerEvent, type ReactNode, useRef, useState } from "react";
 import { type Bar, barIs, barsFor, columnsOf, type CompareProps, type CompareWork, countedSoFar, digitAt, fits, isFair, levels, type Look, namesOf, onSpot, type Pair, type Pick, readFraction, sizes, SPACE } from "../../core/making/comparing";
+import { type Hop, hopsOf, SIGNS } from "../../core/making/hops";
 import { speak } from "../../ui/speech";
 import { MoneySVG, moneyLabel } from "../../visuals/coins";
 import { iconUrl } from "../../visuals/more";
 import { VisualView } from "../../visuals/views";
+import { playNote } from "../studio-sounds";
 import { defineWidget } from "../types";
 
 type Of<K extends Look["kind"]> = Look & { kind: K };
@@ -42,6 +44,7 @@ export const widget = defineWidget("side-by-side", ({ spec, onAnswer, onWork }) 
       {look.kind === "jugs" && <Jugs look={look} {...props} />}
       {look.kind === "bars" && <Bars look={look} {...props} />}
       {look.kind === "places" && <Places look={look} {...props} />}
+      {look.kind === "hops" && <Hops look={look} {...props} />}
       {look.kind === "coins" && <Coins look={look} {...props} />}
       {spec.goals.some((g) => g.pick) && <Picks spec={spec} names={names} pick={work.pick} onPick={(pick) => change({ pick })} />}
       <div className="w-check">
@@ -391,5 +394,101 @@ function Coins({ look, names, work, fair, change }: Part<"coins">) {
       })}
       {!fair && <p className="sb-tip">Tap the coins to count them. Biggest first is easiest!</p>}
     </div>
+  );
+}
+
+/** Two sums on one number line, one above it and one below. Each press is one hop. */
+function Hops({ look, work, change }: Part<"hops">) {
+  const { sums, signs, hide, from = 0 } = look;
+  const { sign } = work;
+  const done: Pair<number> = work.hops ?? [0, 0];
+  const hops = sums.map((t) => hopsOf(t, sign));
+  const reach = (sign || !signs ? [sign] : signs).flatMap((x) => sums.flatMap((t) => hopsOf(t, x)?.map((h) => h.to) ?? []));
+  const to = look.to ?? Math.max(...reach);
+  const [W, L, MID] = [440, 32, 88];
+  const x = (n: number) => L + (Math.max(0, Math.min(1, (n - from) / (to - from || 1)))) * (W - 2 * L);
+  const step = tickStep(to - from);
+  const ticks = Array.from({ length: Math.floor(to / step + 1e-9) - Math.ceil(from / step - 1e-9) + 1 }, (_, k) => (Math.ceil(from / step - 1e-9) + k) * step);
+  const big = (n: number) => n.toLocaleString("en-GB", { maximumFractionDigits: 3 });
+  const go = (i: 0 | 1) => {
+    playNote(i ? 330 : 392, 0.25, 0.5);
+    change({ hops: swap(done, i, done[i] + 1) });
+  };
+  const at = (i: 0 | 1) => (done[i] ? (hops[i]?.[done[i] - 1]?.to ?? 0) : 0);
+  return (
+    <div className="sb-hops">
+      {signs && (
+        <div className="sb-signs" role="group" aria-label="the missing sign">
+          {SIGNS.filter((t) => signs.includes(t)).map((t) => (
+            <Button key={t} className="btn btn-soft" aria-label={SIGN_NAMES[t]} aria-pressed={sign === t} onClick={() => change({ sign: t, hops: sums.map((q, i) => (q.includes("?") ? 0 : done[i])) as Pair<number> })}>{t}</Button>
+          ))}
+        </div>
+      )}
+      <svg viewBox={`0 0 ${W} ${hide ? 186 : 204}`} role="img" aria-label={BOTH.map((i) => (done[i] && !hide ? `${sums[i]} is at ${big(at(i))}` : `${sums[i]}: ${done[i]} hops`)).join(", ")}>
+        <path d={`M8 ${MID} H${W - 8}`} stroke="#334155" strokeWidth={4} strokeLinecap="round" />
+        {!hide && ticks.map((n) => (
+          <g key={n}>
+            <path d={`M${x(n)} ${MID - 7} V${MID + 7}`} stroke="#334155" strokeWidth={3} />
+            <text x={x(n)} y={MID + 23} textAnchor="middle" fontSize={15} fontWeight={800} fill="#475569">{big(n)}</text>
+          </g>
+        ))}
+        {BOTH.map((i) => {
+          const base = i ? MID + (hide ? 24 : 42) : MID - 5;
+          const up = i ? 1 : -1;
+          const seen = (hops[i] ?? []).slice(0, done[i]);
+          const mid = apart(seen.map((h) => ({ x: (x(h.from) + x(h.to)) / 2, wide: h.label.length * 10 + 6 })), W);
+          return (
+            <g key={i}>
+              {seen.map((h, k) => <Arcs key={`${k} ${h.label}`} hop={h} x={x} mid={mid[k]} base={base} up={up} tone={TONE[i]} />)}
+              <circle cx={x(at(i))} cy={base} r={8} fill={PALE[i]} stroke={TONE[i]} strokeWidth={3} />
+            </g>
+          );
+        })}
+      </svg>
+      {BOTH.map((i) => {
+        const next = hops[i]?.[done[i]];
+        return (
+          <div key={i} className="sb-sum" role="group" aria-label={sums[i]} style={{ borderColor: TONE[i] }}>
+            <b>{sums[i].replace("?", sign ?? "▢")}</b>
+            {next ? <Button className="btn btn-soft" aria-label={`hop ${next.label}`} onClick={() => go(i)}>{`Hop ${next.label}`}</Button> : <span aria-live="polite">{!hops[i] ? "Choose a sign" : hide ? "✓" : `= ${big(at(i))}`}</span>}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+const SIGN_NAMES = { "+": "plus", "−": "minus", "×": "times", "÷": "divided by" };
+/** A round number that leaves at most 6 numbers on the line. */
+function tickStep(span: number): number {
+  const ten = 10 ** Math.floor(Math.log10(Math.max(span, 1e-6) / 5));
+  return [1, 2, 5, 10].map((k) => k * ten).find((k) => span / k <= 5.001)!;
+}
+/** Where to write the hops' labels, so that two hops over the same bit of line don't write on top of each other. */
+function apart(labels: { x: number; wide: number }[], width: number): number[] {
+  const at = labels.map((t) => t.x);
+  const order = at.map((_, i) => i).sort((a, b) => at[a] - at[b]);
+  let from = 0;
+  for (const i of order) {
+    at[i] = Math.max(at[i], from + labels[i].wide / 2);
+    from = at[i] + labels[i].wide / 2;
+  }
+  let to = width;
+  for (const i of [...order].reverse()) {
+    at[i] = Math.min(at[i], to - labels[i].wide / 2);
+    to = at[i] - labels[i].wide / 2;
+  }
+  return at;
+}
+function Arcs({ hop, x, mid, base, up, tone }: { hop: Hop; x: (n: number) => number; mid: number; base: number; up: number; tone: string }) {
+  const one = (hop.to - hop.from) / hop.arcs;
+  const high = Math.min(58, 16 + Math.abs(x(hop.from + one) - x(hop.from)) * 0.5);
+  return (
+    <g className="sb-arc">
+      {Array.from({ length: hop.arcs }, (_, k) => {
+        const [a, b] = [x(hop.from + k * one), x(hop.from + (k + 1) * one)];
+        return <path key={k} d={`M${a} ${base} Q${(a + b) / 2} ${base + up * high * 1.6} ${b} ${base}`} fill="none" stroke={tone} strokeWidth={3} />;
+      })}
+      <text x={mid} y={base + up * high * 0.8 + (up > 0 ? 17 : -5)} textAnchor="middle" fontSize={16} fontWeight={900} fill={tone} stroke="#fff" strokeWidth={4} paintOrder="stroke">{hop.label}</text>
+    </g>
   );
 }

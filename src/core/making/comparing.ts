@@ -1,6 +1,8 @@
 // Side by side: two things that can only be compared fairly after something is done to them. Ribbons are lined up, towers come
 // down from their boxes, rows are matched one to one, a full jug is poured into the other, bars are cut into equal parts,
-// numbers are moved until their places line up, and money is counted. Then the child says which is more.
+// numbers are moved until their places line up, money is counted,
+// and sums are hopped along a line. Then the child says which is more.
+import { type Hop, hopsOf, type Sign, SIGNS, worthOf } from "./hops";
 import { ICON_NAMES, type IconName } from "../content/icon-names";
 import { s, type Schema } from "../schema";
 
@@ -23,7 +25,12 @@ export type Look =
   /** Numbers in a place value chart, such as "0.48". */
   | { kind: "places"; numbers: Pair<string> }
   /** Two purses of coins and notes to count, in pence. A number instead of coins is a price. */
-  | { kind: "coins"; piles: Pair<number[] | number> };
+  | { kind: "coins"; piles: Pair<number[] | number> }
+  /**
+   * Two sums to hop along one number line. One of them may have a "?" in place of a sign, to choose from `signs`.
+   * `hide`: only where they land is shown, and no numbers. `from`, `to`: the part of the line that is drawn.
+   */
+  | { kind: "hops"; sums: Pair<string>; signs?: Sign[]; hide?: boolean; from?: number; to?: number };
 export interface CompareProps {
   look: Look;
   names?: Pair<string>;
@@ -40,6 +47,7 @@ export function namesOf({ look, names }: CompareProps): Pair<string> {
   if (names) return names;
   if (look.kind === "bars") return look.make;
   if (look.kind === "places") return look.numbers;
+  if (look.kind === "hops") return look.sums;
   return look.kind === "line" ? [String(look.numbers[0]), String(look.numbers[1])] : ["A", "B"];
 }
 export type Pick = "a" | "b" | "same";
@@ -57,6 +65,9 @@ export interface CompareWork {
   bars?: Pair<Bar>;
   /** coins: which have been counted from each purse, by their place in it. */
   counted?: Pair<number[]>;
+  /** hops: how many hops each one has made, and the sign chosen for the "?". */
+  hops?: Pair<number>;
+  sign?: Sign;
   /** places: the column being looked at, counted from the ones: tens is 1, tenths is −1. */
   col?: number;
   pick?: Pick;
@@ -64,6 +75,8 @@ export interface CompareWork {
 export interface CompareGoal {
   /** They can be compared fairly now. */
   fair?: true;
+  /** hops: both land on the same place, so the sign is right. */
+  level?: true;
   /** What is said is true. */
   pick?: true;
   key?: string;
@@ -104,13 +117,14 @@ export const firstDifference = (numbers: Pair<string>) => columnsOf(numbers).fin
 export const total = (coins: number[]) => coins.reduce((sum, c) => sum + c, 0);
 /** What has been counted so far, in pence. */
 export const countedSoFar = (pile: number[], counted: number[] = []) => total(counted.map((n) => pile[n]));
-export function sizes(look: Look): Pair<number> {
+export function sizes(look: Look, sign?: Sign): Pair<number> {
   const both = <T>(p: Pair<T>, f: (x: T) => number): Pair<number> => [f(p[0]), f(p[1])];
   if (look.kind === "lengths") return look.long;
   if (look.kind === "rows") return look.count;
   if (look.kind === "line") return look.numbers;
   if (look.kind === "jugs") return both(look.size, ([w, h]) => w * h);
   if (look.kind === "places") return both(look.numbers, Number);
+  if (look.kind === "hops") return both(look.sums, (t) => worthOf(t, sign));
   if (look.kind === "coins") return both(look.piles, (p) => (typeof p === "number" ? p : total(p)));
   return both(look.make, (t) => {
     const { whole, n, d } = readFraction(t)!;
@@ -129,6 +143,7 @@ export function isFair({ look }: CompareProps, work: CompareWork): boolean {
   if (look.kind === "line") return look.numbers.every((_, i) => onSpot(look, work, i as 0 | 1));
   if (look.kind === "rows") return work.pairs === Math.min(...look.count);
   if (look.kind === "jugs") return !!work.poured;
+  if (look.kind === "hops") return look.sums.every((t, i) => work.hops?.[i] === hopsOf(t, work.sign)?.length);
   if (look.kind === "coins") return look.piles.every((p, i) => typeof p === "number" || new Set(work.counted?.[i]).size === p.length);
   if (look.kind === "bars") return look.make.every((_, i) => barIs(look, work, i as 0 | 1));
   return !work.at?.some(Boolean) && work.col === firstDifference(look.numbers);
@@ -141,7 +156,12 @@ export function barIs(look: Look & { kind: "bars" }, work: CompareWork, i: 0 | 1
   const bar = work.bars?.[i];
   return !!bar && bar.cut === d && bar.on === whole * d + n;
 }
-export const comparedIs = (work: CompareWork, g: CompareGoal, spec: CompareProps) => (!g.fair || isFair(spec, work)) && (!g.pick || work.pick === truth(spec));
+export const comparedIs = (work: CompareWork, g: CompareGoal, spec: CompareProps) => (!g.fair || isFair(spec, work)) && (!g.level || isLevel(spec, work)) && (!g.pick || work.pick === truth(spec));
+
+function isLevel({ look }: CompareProps, work: CompareWork): boolean {
+  const [a, b] = sizes(look, work.sign);
+  return Math.abs(a - b) < 1e-9;
+}
 
 /** What a jug has in it after pouring a full one into the other, as parts of what each can hold. */
 export function levels({ look }: { look: Look & { kind: "jugs" } }, poured?: "a" | "b"): Pair<number> {
@@ -152,7 +172,7 @@ export function levels({ look }: { look: Look & { kind: "jugs" } }, poured?: "a"
 
 export function compareProblems(spec: CompareProps & { start: CompareWork; goals: CompareGoal[] }, answer: CompareWork): string[] {
   const out: string[] = [];
-  const { look, words, less } = spec;
+  const { look, words, less, goals } = spec;
   const [one, other] = namesOf(spec);
   if (one === other) out.push(`both are called "${one}": give them \`names\``);
   if (look.kind === "lengths") {
@@ -180,6 +200,16 @@ export function compareProblems(spec: CompareProps & { start: CompareWork; goals
     else if (columnsOf(look.numbers).length > 8) out.push("too many places to fit on a phone");
     else if (look.numbers.some((_, i) => !fits(look.numbers, i as 0 | 1, spec.start.at?.[i] ?? 0))) out.push("a number starts off the side of the chart");
   }
+  if (look.kind === "hops") {
+    const { sums, signs } = look;
+    const asked = sums.filter((t) => t.includes("?")).length;
+    const all = (signs ?? [undefined]).map((sign) => sums.map((t) => hopsOf(t, sign)));
+    if (all.some((pair) => pair.some((h) => !h))) out.push('a sum is written "500 − 199", with a space on each side of the sign');
+    else if (all.flat().some((h: Hop[] | undefined) => h!.some((x) => x.to < 0))) out.push("a hop goes below zero");
+    if (asked !== (signs ? 1 : 0)) out.push('`signs` needs one "?", and a "?" needs `signs`');
+    if (signs && signs.filter((sign) => isLevel(spec, { sign })).length !== 1) out.push("exactly one sign must make both sides the same");
+    if (!!signs !== goals.some((g) => g.level) || (signs && goals.some((g) => g.pick))) out.push("a missing sign goes with the goal `level`, and nothing else does");
+  }
   if (look.kind === "coins") {
     const counted = [spec.start, answer].flatMap((w) => w.counted?.map((c, i) => [c, look.piles[i]] as const) ?? []);
     if (look.piles.every((p) => typeof p === "number")) out.push("one side needs coins to count");
@@ -189,7 +219,7 @@ export function compareProblems(spec: CompareProps & { start: CompareWork; goals
   }
   if (less && !words) out.push("signs always say which is greater, so `less` needs words");
   if (words && words.length < 3 && truth(spec) === "same") out.push("they are the same, but that can't be said");
-  if (!spec.goals.some((g) => g.fair)) out.push("a goal needs `fair`, or it can be guessed by looking");
+  if (!goals.some((g) => g.fair)) out.push("a goal needs `fair`, or it can be guessed by looking");
   if (answer.pick && answer.pick !== truth(spec)) out.push(`the answer says ${answer.pick}, but it is ${truth(spec)}`);
   if (spec.start.pick) out.push("the start can't have the answer picked");
   return out;
@@ -204,10 +234,12 @@ export const COMPARE_WORK = s.obj({
   poured: s.opt(s.str(["a", "b"])),
   bars: s.opt(pair(BAR)),
   counted: s.opt(pair(s.arr(s.int(0, 9), 0, 10))),
+  hops: s.opt(pair(s.int(0, 9))),
+  sign: s.opt(s.str([...SIGNS])),
   col: s.opt(s.int(-3, 7)),
   pick: s.opt(s.str(["a", "b", "same"])),
 });
-export const COMPARE_GOAL = s.obj({ fair: s.opt(s.bool()), pick: s.opt(s.bool()), key: s.opt(s.text()) });
+export const COMPARE_GOAL = s.obj({ fair: s.opt(s.bool()), level: s.opt(s.bool()), pick: s.opt(s.bool()), key: s.opt(s.text()) });
 const FRACTION = s.custom('a fraction such as "3/4" or "1 3/4"', (v, path) => (typeof v === "string" && readFraction(v)?.d ? [] : [`${path}: expected a fraction such as "3/4", got ${JSON.stringify(v)}`]));
 export const COMPARE_PROPS = {
   look: s.tagged("kind", {
@@ -217,6 +249,7 @@ export const COMPARE_PROPS = {
     jugs: s.obj({ kind: s.lit("jugs"), size: pair(pair(s.num({ min: 1, max: 10 }))) }),
     bars: s.obj({ kind: s.lit("bars"), make: pair(FRACTION), cuts: s.arr(s.int(1, 12), 1, 6) }),
     places: s.obj({ kind: s.lit("places"), numbers: pair(s.text()) }),
+    hops: s.obj({ kind: s.lit("hops"), sums: pair(s.text()), signs: s.opt(s.arr(s.str([...SIGNS]), 2, 4)), hide: s.opt(s.bool()), from: s.opt(s.num({ min: 0 })), to: s.opt(s.num()) }),
     coins: s.obj({ kind: s.lit("coins"), piles: pair(s.union(s.int(1, 10_000), s.arr(s.int(1, 5000), 1, 10))) }),
   }),
   names: s.opt(pair(s.text())),

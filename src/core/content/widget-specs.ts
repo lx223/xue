@@ -843,6 +843,8 @@ export const MORE_WIDGET_SPECS: Record<T, SpecDef> = {
   "pattern-maker": maker("pattern-maker"),
   "time-machine": maker("time-machine"),
   "true-size": maker("true-size"),
+  "number-machine": maker("number-machine"),
+  "pack-it": maker("pack-it"),
   "pretend-screen": maker("pretend-screen"),
   "network-build": maker("network-build"),
   "search-engine": maker("search-engine"),
