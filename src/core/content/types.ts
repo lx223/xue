@@ -381,7 +381,7 @@ export type MoreWidgetSpec =
   | { type: "tally"; show?: Visual; rows: { label: string; start?: number }[] }
   | { type: "chart-build"; show?: Visual; chart: "bar" | "pictogram" | "block" | "dot"; categories: string[]; max: number; step?: number; key?: number; start?: number[]; title?: string; yLabel?: string }
   | { type: "plot-point"; show?: Visual; grid: GridSpec; count?: number; labels?: string[]; snap?: number; readout?: boolean }
-  | { type: "graph-draw"; show?: Visual; grid: GridSpec; mode?: "line" | "points"; count?: number; snap?: number; join?: boolean; start?: { x: number; y: number }[] }
+  | { type: "graph-draw"; show?: Visual; grid: GridSpec; mode?: "line" | "points"; count?: number; snap?: number; snapY?: number; join?: boolean; start?: { x: number; y: number }[] }
   | { type: "equation-entry"; show?: Visual; keys?: string[]; vars?: string[]; placeholder?: string; angle?: "deg" | "rad" }
   | {
       type: "algebra-entry";

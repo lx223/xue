@@ -1171,6 +1171,7 @@ const MOVE_NAMES: Record<Move, RegExp> = {
 /** Put points on a grid with the arrow keys and Enter. */
 async function placePoints(page: Page, widget: Extract<WidgetSpec, { type: "shape-draw" | "plot-point" | "graph-draw" }>, points: Pt[]): Promise<void> {
   const { grid, snap = 1 } = widget;
+  const snapY = (widget.type === "graph-draw" && widget.snapY) || snap;
   const near0 = ([lo, hi]: [number, number]) => Math.min(Math.max(0, lo), hi);
   const at = { x: near0(grid.x), y: near0(grid.y) };
   await page.locator(".w-grid-input").focus();
@@ -1178,8 +1179,8 @@ async function placePoints(page: Page, widget: Extract<WidgetSpec, { type: "shap
   for (const p of points) {
     for (; at.x < p.x; at.x += snap) await page.keyboard.press("ArrowRight");
     for (; at.x > p.x; at.x -= snap) await page.keyboard.press("ArrowLeft");
-    for (; at.y < p.y; at.y += snap) await page.keyboard.press("ArrowUp");
-    for (; at.y > p.y; at.y -= snap) await page.keyboard.press("ArrowDown");
+    for (; at.y < p.y; at.y += snapY) await page.keyboard.press("ArrowUp");
+    for (; at.y > p.y; at.y -= snapY) await page.keyboard.press("ArrowDown");
     await page.keyboard.press("Enter");
   }
 }
