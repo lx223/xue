@@ -18,166 +18,74 @@
     "title": "Smaller steps tell you more",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "ruler",
-                "max": 8,
-                "major": 1,
-                "unit": "cm",
-                "value": 6.4
-              },
-              {
-                "kind": "ruler",
-                "max": 8,
-                "major": 1,
-                "unit": "cm",
-                "minor": 0.1,
-                "value": 6.4
-              }
-            ]
-          }
-        },
-        "say": "One pencil at {setting}, two rulers. The first only has centimetres. The second shows millimetres too.",
-        "seconds": 8
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "rows": [
-              [
-                "cm marks",
-                "about 6 cm"
-              ],
-              [
-                "mm marks",
-                "6.4 cm"
-              ]
-            ],
-            "header": [
-              "Ruler",
-              "We can say"
-            ]
-          },
-          "caption": "precise"
-        },
-        "say": "The smaller marks tell us more. So the second ruler is more precise.",
-        "seconds": 6
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "rows": [
-              [
-                "3 m",
-                "metre"
-              ],
-              [
-                "3.2 m",
-                "tenth of a metre, 10 cm"
-              ],
-              [
-                "3.24 m",
-                "hundredth of a metre, 1 cm"
-              ]
-            ],
-            "header": [
-              "Measurement",
-              "To the nearest"
-            ]
-          }
-        },
-        "say": "More decimal places means a smaller step. So 3.24 m is the most precise.",
-        "seconds": 7
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "text",
-            "text": "250 cm   or   2468 mm"
-          }
-        },
-        "say": "cm are bigger than mm, so 250 cm is more precise! Which is really more precise?",
-        "seconds": 8,
+        "say": "The judge's spoon is 6.4 cm long. My ruler only has centimetre marks! Put the pointer on the nearest mark.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
-              {
-                "label": "250 cm",
-                "value": "250 cm"
-              },
-              {
-                "label": "2468 mm",
-                "value": "2468 mm"
-              }
-            ]
+            "type": "number-line-place",
+            "min": 0,
+            "max": 10,
+            "step": 1
           },
-          "answer": "2468 mm",
-          "diagnose": [
-            {
-              "response": "250 cm",
-              "key": "bigger_unit_precise"
-            }
-          ],
+          "answer": 6,
           "react": {
-            "correct": "Yes! Millimetres are smaller steps.",
-            "bigger_unit_precise": "Bigger steps tell you less! A millimetre is smaller, so 2468 mm.",
-            "other": "The smaller the unit, the more exact it can be. mm are smaller, so 2468 mm."
+            "correct": "6 cm is the best my ruler can do. It's a bit out!",
+            "other": "Is 6.4 closer to 6 or to 7?"
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "text",
-            "text": "weighing an egg"
-          }
-        },
-        "say": "Your turn. Which scales would be most precise?",
-        "seconds": 5,
+        "say": "Here's the posh ruler, with a mark for every millimetre. Now show 6.4 cm.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "text",
-              "text": "weighing an egg"
-            },
-            "options": [
+            "type": "number-line-place",
+            "min": 6,
+            "max": 7,
+            "step": 0.1,
+            "labelEvery": 0.5
+          },
+          "answer": 6.4,
+          "react": {
+            "correct": "6.4 cm, spot on! Smaller steps give a more exact answer.",
+            "other": "Each little step is 0.1 cm. Take 4 of them after 6."
+          }
+        }
+      },
+      {
+        "say": "Four people measured the same table. Put them in order, from the roughest to the most exact.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "drag-order",
+            "items": [
               {
-                "label": "marks every 1 g",
-                "value": "marks every 1 g"
+                "label": "3.2 m",
+                "value": "3.2 m"
               },
               {
-                "label": "marks every 10 g",
-                "value": "marks every 10 g"
+                "label": "3.238 m",
+                "value": "3.238 m"
               },
               {
-                "label": "marks every 100 g",
-                "value": "marks every 100 g"
+                "label": "3 m",
+                "value": "3 m"
+              },
+              {
+                "label": "3.24 m",
+                "value": "3.24 m"
               }
             ]
           },
-          "answer": "marks every 1 g",
-          "diagnose": [
-            {
-              "response": "marks every 100 g",
-              "key": "bigger_step_precise"
-            }
+          "answer": [
+            "3 m",
+            "3.2 m",
+            "3.24 m",
+            "3.238 m"
           ],
           "react": {
-            "correct": "Yes! An egg is about 60 g, so 1 g marks tell you most.",
-            "bigger_step_precise": "An egg is only about 60 g. 100 g steps can't show that. Choose 1 g.",
-            "other": "Look for the smallest steps. Marks every 1 g are the most precise."
+            "correct": "More decimal places, smaller steps. The judge is impressed!",
+            "other": "3 m only counts whole metres. 3.2 m counts tenths of a metre."
           }
         }
       }
@@ -426,6 +334,166 @@
             "id": "bigger_unit_precise",
             "when": "response == (A) && (abs(num(A) - num(answer)) != 1) && response != answer",
             "example": "!(abs(num(A) - num(answer)) != 1) ? answer : (A)"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "A pen is 4.7 cm long. Show the nearest whole centimetre.",
+            "widget": {
+              "type": "number-line-place",
+              "min": 0,
+              "max": 10,
+              "step": 1
+            },
+            "answer": 5,
+            "answerText": "5",
+            "explain": "4.7 is closer to 5 than to 4."
+          },
+          {
+            "band": 1,
+            "prompt": "Show 8.3 cm on the ruler with millimetre marks.",
+            "widget": {
+              "type": "number-line-place",
+              "min": 8,
+              "max": 9,
+              "step": 0.1,
+              "labelEvery": 0.5
+            },
+            "answer": 8.3,
+            "answerText": "8.3",
+            "explain": "8.3 is 3 small steps after 8."
+          },
+          {
+            "band": 2,
+            "prompt": "Put these in order, from the roughest to the most exact.",
+            "widget": {
+              "type": "drag-order",
+              "items": [
+                {
+                  "label": "5.28 kg",
+                  "value": "5.28 kg"
+                },
+                {
+                  "label": "5 kg",
+                  "value": "5 kg"
+                },
+                {
+                  "label": "5.3 kg",
+                  "value": "5.3 kg"
+                }
+              ]
+            },
+            "answer": [
+              "5 kg",
+              "5.3 kg",
+              "5.28 kg"
+            ],
+            "answerText": "5 kg, 5.3 kg, 5.28 kg",
+            "explain": "Two decimal places are more exact than one."
+          },
+          {
+            "band": 2,
+            "prompt": "Which lengths can a ruler with only centimetre marks show?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "7 cm",
+                  "value": "7 cm"
+                },
+                {
+                  "label": "4.5 cm",
+                  "value": "4.5 cm"
+                },
+                {
+                  "label": "12 cm",
+                  "value": "12 cm"
+                },
+                {
+                  "label": "9.2 cm",
+                  "value": "9.2 cm"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "it can",
+                  "value": "it can"
+                },
+                {
+                  "label": "it needs mm marks",
+                  "value": "it needs mm marks"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "7 cm",
+                "it can"
+              ],
+              [
+                "4.5 cm",
+                "it needs mm marks"
+              ],
+              [
+                "12 cm",
+                "it can"
+              ],
+              [
+                "9.2 cm",
+                "it needs mm marks"
+              ]
+            ],
+            "answerText": "it can: 7 cm, 12 cm; it needs mm marks: 4.5 cm, 9.2 cm",
+            "explain": "4.5 cm and 9.2 cm fall between two centimetre marks."
+          },
+          {
+            "band": 3,
+            "prompt": "One table, three measurements. Put them in order, from the roughest to the most exact.",
+            "widget": {
+              "type": "drag-order",
+              "items": [
+                {
+                  "label": "2138 mm",
+                  "value": "2138 mm"
+                },
+                {
+                  "label": "2 m",
+                  "value": "2 m"
+                },
+                {
+                  "label": "214 cm",
+                  "value": "214 cm"
+                }
+              ]
+            },
+            "answer": [
+              "2 m",
+              "214 cm",
+              "2138 mm"
+            ],
+            "answerText": "2 m, 214 cm, 2138 mm",
+            "explain": "Metres are the biggest steps. Millimetres are the smallest."
+          },
+          {
+            "band": 3,
+            "prompt": "Show 3.24 m on this tape.",
+            "widget": {
+              "type": "number-line-place",
+              "min": 3.2,
+              "max": 3.3,
+              "step": 0.01,
+              "labelEvery": 0.05
+            },
+            "answer": 3.24,
+            "answerText": "3.24",
+            "explain": "Each step is 0.01 m, which is 1 cm."
           }
         ]
       }

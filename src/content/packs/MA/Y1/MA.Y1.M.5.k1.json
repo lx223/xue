@@ -18,162 +18,124 @@
     "title": "Yesterday, today, tomorrow",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "words",
-            "text": "Thursday"
-          },
-          "caption": "today is Thursday"
-        },
-        "seconds": 6,
-        "say": "My {items} club is on Saturday. Today is Thursday. Is the club tomorrow?"
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "rows": [
-              [
-                "Monday",
-                "Tuesday",
-                "Wednesday",
-                "Thursday",
-                "Friday",
-                "Saturday",
-                "Sunday"
-              ]
-            ],
-            "header": [
-              "Mon",
-              "Tue",
-              "Wed",
-              "Thu",
-              "Fri",
-              "Sat",
-              "Sun"
-            ]
-          },
-          "caption": "7 days in a week"
-        },
-        "seconds": 9,
-        "say": "There are 7 days in a week. Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "rows": [
-              [
-                "Wednesday",
-                "Thursday",
-                "Friday"
-              ]
-            ],
-            "header": [
-              "yesterday",
-              "today",
-              "tomorrow"
-            ]
-          },
-          "caption": "tomorrow is Friday"
-        },
-        "seconds": 8,
-        "say": "Today is Thursday. Yesterday was Wednesday. Tomorrow is Friday. So the club is not tomorrow!"
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Today is Tuesday",
-          "sub": "what day was yesterday?"
-        },
-        "seconds": 6,
-        "say": "Today is Tuesday. Yesterday is the day after, so Wednesday! What day was yesterday, {name}?",
+        "say": "Bruno the bear forgot the days! Take him along the week.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "passage",
-              "text": "Today is Tuesday. What day was yesterday?"
+            "type": "time-machine",
+            "trip": "week",
+            "stops": [
+              {
+                "say": "Bruno swims on Wednesday. Go there.",
+                "at": 2
+              },
+              {
+                "say": "The club is on Saturday. Go there.",
+                "at": 5
+              }
+            ],
+            "start": {
+              "at": 0,
+              "did": []
             },
-            "options": [
+            "goals": [
               {
-                "label": "Wednesday",
-                "value": "Wednesday",
-                "say": "Wednesday"
-              },
-              {
-                "label": "Monday",
-                "value": "Monday",
-                "say": "Monday"
-              },
-              {
-                "label": "Thursday",
-                "value": "Thursday",
-                "say": "Thursday"
+                "done": true
               }
             ]
           },
-          "answer": "Monday",
-          "diagnose": [
-            {
-              "response": "Wednesday",
-              "key": "before_after_confused"
-            }
-          ],
+          "answer": {
+            "at": 5,
+            "did": [
+              2,
+              5
+            ]
+          },
           "react": {
-            "correct": "Yes! Yesterday is the day before. The day before Tuesday is Monday.",
-            "before_after_confused": "That's what I said! But Wednesday is tomorrow. Yesterday is the day before: Monday.",
-            "other": "Yesterday is the day before today. Monday comes just before Tuesday."
+            "correct": "Monday, Tuesday, Wednesday, Thursday, Friday, Saturday. Then Sunday!",
+            "other": "Press On, and say each day."
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Today is Sunday",
-          "sub": "what day is tomorrow?"
-        },
-        "seconds": 5,
-        "say": "Your turn. Today is Sunday. What day is tomorrow?",
+        "say": "Today is Thursday. Go to tomorrow. Then come back, and go to yesterday!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "passage",
-              "text": "Today is Sunday. What day is tomorrow?"
+            "type": "time-machine",
+            "trip": "week",
+            "foggy": true,
+            "stops": [
+              {
+                "say": "Go to tomorrow.",
+                "at": 4
+              },
+              {
+                "say": "Go back to Thursday.",
+                "at": 3
+              },
+              {
+                "say": "Now go to yesterday.",
+                "at": 2
+              }
+            ],
+            "start": {
+              "at": 3,
+              "did": []
             },
-            "options": [
+            "goals": [
               {
-                "label": "Saturday",
-                "value": "Saturday",
-                "say": "Saturday"
-              },
-              {
-                "label": "Monday",
-                "value": "Monday",
-                "say": "Monday"
-              },
-              {
-                "label": "Tuesday",
-                "value": "Tuesday",
-                "say": "Tuesday"
+                "done": true
               }
             ]
           },
-          "answer": "Monday",
-          "diagnose": [
-            {
-              "response": "Saturday",
-              "key": "before_after_confused"
-            }
-          ],
+          "answer": {
+            "at": 2,
+            "did": [
+              4,
+              3,
+              2
+            ]
+          },
           "react": {
-            "correct": "Yes! After Sunday, the week starts again. Tomorrow is Monday.",
-            "before_after_confused": "Saturday was yesterday. After Sunday, the week starts again: Monday.",
-            "other": "The days go round. After Sunday comes Monday again."
+            "correct": "Tomorrow is the next day. Yesterday is the day before!",
+            "other": "Tomorrow is one day on. Yesterday is one day back."
+          }
+        }
+      },
+      {
+        "say": "Today is Tuesday. I say yesterday was Wednesday! Go there, and see.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "time-machine",
+            "trip": "week",
+            "foggy": true,
+            "stops": [
+              {
+                "say": "Go to yesterday.",
+                "at": 0
+              }
+            ],
+            "start": {
+              "at": 1,
+              "did": []
+            },
+            "goals": [
+              {
+                "done": true
+              }
+            ]
+          },
+          "answer": {
+            "at": 0,
+            "did": [
+              0
+            ]
+          },
+          "react": {
+            "correct": "Monday! Yesterday is one day back, not one day on.",
+            "other": "Yesterday has already gone. Go back."
           }
         }
       }
@@ -605,6 +567,216 @@
         "answer": "mi",
         "explain": "In order: {join(o, ', ')}. The missing day is {mi}.",
         "band3Trap": "the row goes past Sunday and starts again at Monday, near the gap"
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Today is Monday. Go to tomorrow.",
+            "widget": {
+              "type": "time-machine",
+              "trip": "week",
+              "foggy": true,
+              "stops": [
+                {
+                  "say": "Go to tomorrow.",
+                  "at": 1
+                }
+              ],
+              "start": {
+                "at": 0,
+                "did": []
+              },
+              "goals": [
+                {
+                  "done": true
+                }
+              ]
+            },
+            "answer": {
+              "at": 1,
+              "did": [
+                1
+              ]
+            },
+            "answerText": "Tuesday",
+            "explain": "Tuesday comes after Monday."
+          },
+          {
+            "band": 1,
+            "prompt": "Today is Friday. Go to yesterday.",
+            "widget": {
+              "type": "time-machine",
+              "trip": "week",
+              "foggy": true,
+              "stops": [
+                {
+                  "say": "Go to yesterday.",
+                  "at": 3
+                }
+              ],
+              "start": {
+                "at": 4,
+                "did": []
+              },
+              "goals": [
+                {
+                  "done": true
+                }
+              ]
+            },
+            "answer": {
+              "at": 3,
+              "did": [
+                3
+              ]
+            },
+            "answerText": "Thursday",
+            "explain": "Thursday comes before Friday."
+          },
+          {
+            "band": 2,
+            "prompt": "Today is Sunday. Go to tomorrow.",
+            "widget": {
+              "type": "time-machine",
+              "trip": "week",
+              "foggy": true,
+              "stops": [
+                {
+                  "say": "Go to tomorrow.",
+                  "at": 0
+                }
+              ],
+              "start": {
+                "at": 6,
+                "did": []
+              },
+              "goals": [
+                {
+                  "done": true
+                }
+              ]
+            },
+            "answer": {
+              "at": 0,
+              "did": [
+                0
+              ]
+            },
+            "answerText": "Monday",
+            "explain": "After Sunday, a new week starts."
+          },
+          {
+            "band": 2,
+            "prompt": "Put the days in order. Start with Tuesday.",
+            "widget": {
+              "type": "drag-order",
+              "items": [
+                {
+                  "label": "Thursday",
+                  "value": "Thursday",
+                  "say": "Thursday"
+                },
+                {
+                  "label": "Tuesday",
+                  "value": "Tuesday",
+                  "say": "Tuesday"
+                },
+                {
+                  "label": "Friday",
+                  "value": "Friday",
+                  "say": "Friday"
+                },
+                {
+                  "label": "Wednesday",
+                  "value": "Wednesday",
+                  "say": "Wednesday"
+                }
+              ]
+            },
+            "answer": [
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "answerText": "Tuesday, Wednesday, Thursday, Friday",
+            "explain": "Tuesday, Wednesday, Thursday, Friday."
+          },
+          {
+            "band": 3,
+            "prompt": "Today is Monday. Go to yesterday.",
+            "widget": {
+              "type": "time-machine",
+              "trip": "week",
+              "foggy": true,
+              "stops": [
+                {
+                  "say": "Go to yesterday.",
+                  "at": 6
+                }
+              ],
+              "start": {
+                "at": 0,
+                "did": []
+              },
+              "goals": [
+                {
+                  "done": true
+                }
+              ]
+            },
+            "answer": {
+              "at": 6,
+              "did": [
+                6
+              ]
+            },
+            "answerText": "Sunday",
+            "explain": "Sunday comes just before Monday."
+          },
+          {
+            "band": 3,
+            "prompt": "Yesterday was Wednesday. Go to today, then to tomorrow.",
+            "widget": {
+              "type": "time-machine",
+              "trip": "week",
+              "foggy": true,
+              "stops": [
+                {
+                  "say": "Go to today.",
+                  "at": 3
+                },
+                {
+                  "say": "Go to tomorrow.",
+                  "at": 4
+                }
+              ],
+              "start": {
+                "at": 2,
+                "did": []
+              },
+              "goals": [
+                {
+                  "done": true
+                }
+              ]
+            },
+            "answer": {
+              "at": 4,
+              "did": [
+                3,
+                4
+              ]
+            },
+            "answerText": "Thursday, then Friday",
+            "explain": "Wednesday, Thursday, Friday."
+          }
+        ]
       }
     }
   ],

@@ -1406,3 +1406,54 @@ test("Pip looks where the child says, then the child hides the cat", async ({ pa
   await expect(page.locator(".clue-sign")).toHaveText("All done!");
   await expect(bubble(page)).toContainText("good hiding places");
 });
+
+test("the time machine goes back to an earlier time, by button and by lever", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await openStory(page, /^Measuring/, "Earlier time, later time", "Y1", /^Maths/);
+  const [note, stop] = [page.locator(".tm-note"), button(page, "Stop here!")];
+  await expectFits(page, "time machine");
+  await stop.click(); // still at midday
+  await expect(note).toHaveText("Oh! It's 12 o'clock. It's lunch time.");
+  for (let n = 0; n < 3; n++) await button(page, "1 hour on").click();
+  await stop.click();
+  await expect(page.locator(".clue-sign")).toContainText("Go to the later time: 5 o'clock.");
+  await page.getByRole("slider", { name: "the lever" }).fill(String(17 * 60));
+  await stop.click();
+  await expect(note).toHaveText("Yes! It's 5 o'clock. That's later than 3 o'clock.");
+  await expect(bubble(page)).toContainText("The later time comes after");
+});
+
+test("a stamp that doesn't fit says why, and the smallest one that fits is the pattern", async ({ page }) => {
+  await openStory(page, /^Position/, "Find the repeating bit", "Y4", /^Maths/);
+  await expect(page.locator(".pm-print [data-gap]")).toHaveCount(9);
+  await button(page, "one more").click();
+  await button(page, "Stamp it!").click();
+  await expect(page.locator(".pm-note")).toHaveText("It doesn't fit! The stamp says circle, but there's a square.");
+  await expect(page.locator(".pm-print [data-wrong]").first()).toBeVisible();
+  await button(page, "one more").click();
+  await button(page, "Stamp it!").click();
+  await expect(bubble(page)).toContainText("the repeating unit");
+});
+
+test("a ladybird of 7 metres is as long as 2 cars, until its size is mended", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await openStory(page, /^Measuring/, "Pick a unit for length", "Y3", /^Maths/);
+  const note = page.locator(".ts-note");
+  await expect(note).toHaveText("7 m: as long as 2 cars.");
+  await expectFits(page, "true size");
+  await button(page, "Check ✓").click(); // 7 m is not right
+  await button(page, "7 centimetres").click();
+  await expect(note).toHaveText("7 cm: as long as 7 finger ends.");
+  await button(page, "7 millimetres").click();
+  await expect(note).toHaveText("7 mm: as long as 7 grains of sand.");
+  await expect(bubble(page)).toContainText("Phew!");
+});
+
+test("two purses can be compared once every coin is counted", async ({ page }) => {
+  await openStory(page, /^Measuring/, "Which is worth more?", "Y1", /^Maths/);
+  await page.locator(".sb-picks").getByRole("button", { name: "Purse A" }).click(); // a guess isn't enough
+  await expect(page.locator(".together[data-done]")).toHaveCount(0);
+  for (const i of [0, 1]) for (const coin of await page.locator(".sb-purse").nth(i).locator(".sb-money button").all()) await coin.click();
+  await expect(page.locator(".sb-purse p span")).toHaveText(["20p", "11p"]);
+  await expect(bubble(page)).toContainText("2 coins can beat 5 coins!");
+});

@@ -18,137 +18,132 @@
     "title": "Twice round the clock",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "clock",
-            "h": 8,
-            "m": 0
-          },
-          "caption": "8 o'clock"
-        },
-        "seconds": 5,
-        "say": "It's 8 o'clock. Is it time to play with {items}, or time for bed? It could be both!"
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "clock",
-                "h": 8,
-                "m": 0
-              },
-              {
-                "kind": "clock",
-                "h": 8,
-                "m": 0
-              }
-            ]
-          },
-          "caption": "8 a.m. and 8 p.m."
-        },
-        "seconds": 6,
-        "say": "The hands go round twice each day. 8 in the morning is 8 a.m. 8 in the evening is 8 p.m."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "a.m. or p.m.",
-          "sub": "a.m. before midday, p.m. after"
-        },
-        "seconds": 5,
-        "say": "We say a.m. from midnight to midday. We say p.m. from midday to midnight."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "clock",
-            "h": 1,
-            "m": 0
-          },
-          "caption": "Lunch time"
-        },
-        "seconds": 5,
-        "say": "We have lunch at 1 o'clock. 1 is a small number, so it must be 1 a.m. Right, {name}?",
+        "say": "Is 8 o'clock time for school, or time for bed? It's both! Go and find them.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "clock",
-              "h": 1,
-              "m": 0
-            },
-            "options": [
+            "type": "time-machine",
+            "trip": "day",
+            "step": 60,
+            "clocks": [
+              "face",
+              "ampm"
+            ],
+            "stops": [
               {
-                "label": "1 a.m.",
-                "value": "am"
+                "say": "Go to 8 a.m.",
+                "at": 480
               },
               {
-                "label": "1 p.m.",
-                "value": "pm"
+                "say": "Go to 8 p.m.",
+                "at": 1200
+              }
+            ],
+            "start": {
+              "at": 720,
+              "did": []
+            },
+            "goals": [
+              {
+                "done": true
               }
             ]
           },
-          "answer": "pm",
-          "diagnose": [
-            {
-              "response": "am",
-              "key": "am_pm_swap"
-            }
-          ],
+          "answer": {
+            "at": 1200,
+            "did": [
+              480,
+              1200
+            ]
+          },
           "react": {
-            "correct": "Yes! Lunch is after midday, so it's 1 p.m. 1 a.m. is in the middle of the night!",
-            "am_pm_swap": "That's what I said! But 1 a.m. is in the middle of the night. Lunch is after midday: 1 p.m.",
-            "other": "Lunch is after midday, so it's p.m. 1 p.m."
+            "correct": "a.m. is the morning half. p.m. is the other half!",
+            "other": "Look out of the window. Is it morning?"
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "clock",
-            "h": 9,
-            "m": 0
-          },
-          "caption": "School starts"
-        },
-        "seconds": 4,
-        "say": "Your turn. School starts at 9 o'clock. Is that a.m. or p.m.?",
+        "say": "Lunch is at 1 o'clock. 1 is small, so I went to 1 a.m. It was so dark! Find lunch.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "clock",
-              "h": 9,
-              "m": 0
+            "type": "time-machine",
+            "trip": "day",
+            "step": 60,
+            "clocks": [
+              "face",
+              "ampm"
+            ],
+            "stops": [
+              {
+                "say": "Go to lunch, at 1 o'clock.",
+                "at": 780
+              }
+            ],
+            "start": {
+              "at": 60,
+              "did": []
             },
-            "options": [
+            "goals": [
               {
-                "label": "9 a.m.",
-                "value": "am"
-              },
-              {
-                "label": "9 p.m.",
-                "value": "pm"
+                "done": true
               }
             ]
           },
-          "answer": "am",
-          "diagnose": [
-            {
-              "response": "pm",
-              "key": "am_pm_swap"
-            }
-          ],
+          "answer": {
+            "at": 780,
+            "did": [
+              780
+            ]
+          },
           "react": {
-            "correct": "Yes! School starts in the morning, before midday. 9 a.m.",
-            "am_pm_swap": "9 p.m. is in the evening, near bedtime. School starts in the morning: 9 a.m.",
-            "other": "School starts in the morning, before midday. That's a.m."
+            "correct": "1 p.m.! After 12 in the day, we say p.m.",
+            "other": "Go on, all the way past the morning."
+          }
+        }
+      },
+      {
+        "say": "When does a.m. turn into p.m.? Watch for it!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "time-machine",
+            "trip": "day",
+            "step": 60,
+            "clocks": [
+              "face",
+              "ampm"
+            ],
+            "stops": [
+              {
+                "say": "Stop at the last a.m. hour.",
+                "at": 660
+              },
+              {
+                "say": "Stop at the first p.m. hour.",
+                "at": 720
+              }
+            ],
+            "start": {
+              "at": 600,
+              "did": []
+            },
+            "goals": [
+              {
+                "done": true
+              }
+            ]
+          },
+          "answer": {
+            "at": 720,
+            "did": [
+              660,
+              720
+            ]
+          },
+          "react": {
+            "correct": "At midday! 12 p.m. is the middle of the day.",
+            "other": "Press On, and watch the letters."
           }
         }
       }
@@ -321,6 +316,254 @@
           }
         },
         "band3Trap": "small-number p.m. times (3:15 home time, 5:30 tea) and big-number or night-time a.m. times (10:30, 2:00)"
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Go to 9 a.m.",
+            "widget": {
+              "type": "time-machine",
+              "trip": "day",
+              "step": 60,
+              "clocks": [
+                "ampm"
+              ],
+              "stops": [
+                {
+                  "say": "Go to 9 a.m.",
+                  "at": 540
+                }
+              ],
+              "start": {
+                "at": 720,
+                "did": []
+              },
+              "goals": [
+                {
+                  "done": true
+                }
+              ]
+            },
+            "answer": {
+              "at": 540,
+              "did": [
+                540
+              ]
+            },
+            "answerText": "9:00 a.m.",
+            "explain": "a.m. is before midday."
+          },
+          {
+            "band": 1,
+            "prompt": "Go to 4 p.m.",
+            "widget": {
+              "type": "time-machine",
+              "trip": "day",
+              "step": 60,
+              "clocks": [
+                "ampm"
+              ],
+              "stops": [
+                {
+                  "say": "Go to 4 p.m.",
+                  "at": 960
+                }
+              ],
+              "start": {
+                "at": 720,
+                "did": []
+              },
+              "goals": [
+                {
+                  "done": true
+                }
+              ]
+            },
+            "answer": {
+              "at": 960,
+              "did": [
+                960
+              ]
+            },
+            "answerText": "4:00 p.m.",
+            "explain": "p.m. is after midday."
+          },
+          {
+            "band": 2,
+            "prompt": "a.m. or p.m.?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "breakfast at 7",
+                  "value": "breakfast at 7"
+                },
+                {
+                  "label": "home from school at 4",
+                  "value": "home from school at 4"
+                },
+                {
+                  "label": "bed at 8",
+                  "value": "bed at 8"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "a.m.",
+                  "value": "a.m."
+                },
+                {
+                  "label": "p.m.",
+                  "value": "p.m."
+                }
+              ]
+            },
+            "answer": [
+              [
+                "breakfast at 7",
+                "a.m."
+              ],
+              [
+                "home from school at 4",
+                "p.m."
+              ],
+              [
+                "bed at 8",
+                "p.m."
+              ]
+            ],
+            "answerText": "a.m.: breakfast at 7; p.m.: home from school at 4, bed at 8",
+            "explain": "Morning is a.m. After midday is p.m."
+          },
+          {
+            "band": 2,
+            "prompt": "School starts at 9 o'clock. Go there.",
+            "widget": {
+              "type": "time-machine",
+              "trip": "day",
+              "step": 60,
+              "clocks": [
+                "ampm"
+              ],
+              "stops": [
+                {
+                  "say": "Go to the start of school.",
+                  "at": 540
+                }
+              ],
+              "start": {
+                "at": 900,
+                "did": []
+              },
+              "goals": [
+                {
+                  "done": true
+                }
+              ]
+            },
+            "answer": {
+              "at": 540,
+              "did": [
+                540
+              ]
+            },
+            "answerText": "9:00 a.m.",
+            "explain": "School starts in the morning, so it's 9 a.m."
+          },
+          {
+            "band": 3,
+            "prompt": "a.m. or p.m.?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "lunch at 1",
+                  "value": "lunch at 1"
+                },
+                {
+                  "label": "fast asleep at 2",
+                  "value": "fast asleep at 2"
+                },
+                {
+                  "label": "tea at 5",
+                  "value": "tea at 5"
+                },
+                {
+                  "label": "wake up at 7",
+                  "value": "wake up at 7"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "a.m.",
+                  "value": "a.m."
+                },
+                {
+                  "label": "p.m.",
+                  "value": "p.m."
+                }
+              ]
+            },
+            "answer": [
+              [
+                "lunch at 1",
+                "p.m."
+              ],
+              [
+                "fast asleep at 2",
+                "a.m."
+              ],
+              [
+                "tea at 5",
+                "p.m."
+              ],
+              [
+                "wake up at 7",
+                "a.m."
+              ]
+            ],
+            "answerText": "a.m.: fast asleep at 2, wake up at 7; p.m.: lunch at 1, tea at 5",
+            "explain": "After midnight, it's a.m. again."
+          },
+          {
+            "band": 3,
+            "prompt": "Put a whole day in order. Start with the earliest.",
+            "widget": {
+              "type": "drag-order",
+              "items": [
+                {
+                  "label": "1 p.m.",
+                  "value": "1 p.m."
+                },
+                {
+                  "label": "7 a.m.",
+                  "value": "7 a.m."
+                },
+                {
+                  "label": "6 p.m.",
+                  "value": "6 p.m."
+                },
+                {
+                  "label": "11 a.m.",
+                  "value": "11 a.m."
+                }
+              ]
+            },
+            "answer": [
+              "7 a.m.",
+              "11 a.m.",
+              "1 p.m.",
+              "6 p.m."
+            ],
+            "answerText": "7 a.m., 11 a.m., 1 p.m., 6 p.m.",
+            "explain": "All the a.m. times come before the p.m. times."
+          }
+        ]
       }
     }
   ],

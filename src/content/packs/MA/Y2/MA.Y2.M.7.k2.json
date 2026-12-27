@@ -19,160 +19,119 @@
     "title": "Four places for the minute hand",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "clock",
-            "h": 4,
-            "m": 0
-          },
-          "caption": "4 o'clock"
-        },
-        "seconds": 5,
-        "say": "We can go to {setting} at 4 o'clock. When the minute hand points to 12, we say o'clock."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "clock",
-            "h": 4,
-            "m": 30
-          },
-          "caption": "half past 4"
-        },
-        "seconds": 5,
-        "say": "The minute hand goes half way round, to the 6. That's half past 4."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "clock",
-                "h": 4,
-                "m": 0
-              },
-              {
-                "kind": "clock",
-                "h": 4,
-                "m": 15
-              },
-              {
-                "kind": "clock",
-                "h": 4,
-                "m": 30
-              },
-              {
-                "kind": "clock",
-                "h": 4,
-                "m": 45
-              }
-            ]
-          },
-          "caption": "o'clock, quarter past, half past, quarter to"
-        },
-        "seconds": 8,
-        "say": "Four special places. On 12: o'clock. On 3: quarter past. On 6: half past. On 9: quarter to the next hour."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "clock",
-            "h": 7,
-            "m": 30
-          }
-        },
-        "seconds": 5,
-        "say": "The minute hand is on the 6. That's quarter past 7! Am I right, {name}?",
+        "say": "The clock tower has stopped! Move it on, and stop at each special time.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "clock",
-              "h": 7,
-              "m": 30
+            "type": "time-machine",
+            "trip": "day",
+            "step": 15,
+            "clocks": [
+              "face",
+              "digital"
+            ],
+            "stops": [
+              {
+                "say": "Go to quarter past 3.",
+                "at": 915
+              },
+              {
+                "say": "Go to half past 3.",
+                "at": 930
+              },
+              {
+                "say": "Go to quarter to 4.",
+                "at": 945
+              },
+              {
+                "say": "Go to 4 o'clock.",
+                "at": 960
+              }
+            ],
+            "start": {
+              "at": 900,
+              "did": []
             },
-            "options": [
+            "goals": [
               {
-                "label": "7 o'clock",
-                "value": "7 o'clock"
-              },
-              {
-                "label": "quarter past 7",
-                "value": "quarter past 7"
-              },
-              {
-                "label": "half past 7",
-                "value": "half past 7"
-              },
-              {
-                "label": "quarter to 8",
-                "value": "quarter to 8"
+                "done": true
               }
             ]
           },
-          "answer": "half past 7",
-          "diagnose": [
-            {
-              "response": "quarter past 7",
-              "key": "half_quarter_confused"
-            }
-          ],
+          "answer": {
+            "at": 960,
+            "did": [
+              915,
+              930,
+              945,
+              960
+            ]
+          },
           "react": {
-            "correct": "Yes! The minute hand on the 6 has gone half way round. Half past 7.",
-            "half_quarter_confused": "That's what I said! But quarter past is on the 3. The 6 is half way round: half past 7.",
-            "other": "The minute hand is on the 6, half way round the clock. That's half past 7."
+            "correct": "The minute hand stopped at 3, 6, 9 and 12. 15, 30, 45, then a new hour!",
+            "other": "Press 15 min, and watch the minute hand."
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "quarter to 6"
-        },
-        "seconds": 4,
-        "say": "Your turn. Tea is at quarter to 6. Which digital time is that?",
+        "say": "The minute hand is on the 6, so I called it quarter past 7. Set the real quarter past 7!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "words",
-              "text": "quarter to 6"
+            "type": "clock-set",
+            "step": 15,
+            "start": {
+              "h": 7,
+              "m": 30
+            }
+          },
+          "answer": {
+            "h": 7,
+            "m": 15
+          },
+          "react": {
+            "correct": "At quarter past, the minute hand is on the 3. It has gone a quarter of the way round!",
+            "other": "A quarter of the way round is the 3."
+          }
+        }
+      },
+      {
+        "say": "Tea is at quarter to 6. I went to 6:45, and I missed it! Can you find it?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "time-machine",
+            "trip": "day",
+            "step": 15,
+            "clocks": [
+              "face",
+              "digital"
+            ],
+            "stops": [
+              {
+                "say": "Go to quarter to 6.",
+                "at": 1065
+              }
+            ],
+            "start": {
+              "at": 1125,
+              "did": []
             },
-            "options": [
+            "goals": [
               {
-                "label": "5:45",
-                "value": "5:45"
-              },
-              {
-                "label": "6:45",
-                "value": "6:45"
-              },
-              {
-                "label": "6:15",
-                "value": "6:15"
-              },
-              {
-                "label": "5:15",
-                "value": "5:15"
+                "done": true
               }
             ]
           },
-          "answer": "5:45",
-          "diagnose": [
-            {
-              "response": "6:45",
-              "key": "quarter_to_hour"
-            }
-          ],
+          "answer": {
+            "at": 1065,
+            "did": [
+              1065
+            ]
+          },
           "react": {
-            "correct": "Yes! Quarter to 6 is before 6 o'clock, so the clock still says 5. It's 5:45.",
-            "quarter_to_hour": "6:45 is after 6 o'clock. Quarter to 6 comes before 6, so it's 5:45.",
-            "other": "Quarter to 6 is 15 minutes before 6 o'clock. That's 5:45."
+            "correct": "5:45! Quarter to 6 comes before 6 o'clock.",
+            "other": "Go to 6 o'clock. Then go back a quarter."
           }
         }
       }
@@ -439,6 +398,156 @@
         "explain": "Look at the minutes: 00 is o'clock, 15 is quarter past, 30 is half past, 45 is quarter to the next hour."
       },
       "band": 2
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Set the clock to half past 8.",
+            "widget": {
+              "type": "clock-set",
+              "step": 15,
+              "start": {
+                "h": 8,
+                "m": 0
+              }
+            },
+            "answer": {
+              "h": 8,
+              "m": 30
+            },
+            "answerText": "8:30",
+            "explain": "The minute hand is on the 6."
+          },
+          {
+            "band": 1,
+            "prompt": "Set the clock to quarter past 2.",
+            "widget": {
+              "type": "clock-set",
+              "step": 15,
+              "start": {
+                "h": 2,
+                "m": 0
+              }
+            },
+            "answer": {
+              "h": 2,
+              "m": 15
+            },
+            "answerText": "2:15",
+            "explain": "The minute hand is on the 3."
+          },
+          {
+            "band": 2,
+            "prompt": "Set the clock to quarter to 5.",
+            "widget": {
+              "type": "clock-set",
+              "step": 15,
+              "start": {
+                "h": 4,
+                "m": 0
+              }
+            },
+            "answer": {
+              "h": 4,
+              "m": 45
+            },
+            "answerText": "4:45",
+            "explain": "The minute hand is on the 9. The hour hand is nearly on the 5."
+          },
+          {
+            "band": 2,
+            "prompt": "Go to quarter to 11.",
+            "widget": {
+              "type": "time-machine",
+              "trip": "day",
+              "step": 15,
+              "clocks": [
+                "digital"
+              ],
+              "stops": [
+                {
+                  "say": "Go to quarter to 11.",
+                  "at": 645
+                }
+              ],
+              "start": {
+                "at": 540,
+                "did": []
+              },
+              "goals": [
+                {
+                  "done": true
+                }
+              ]
+            },
+            "answer": {
+              "at": 645,
+              "did": [
+                645
+              ]
+            },
+            "answerText": "10:45",
+            "explain": "Quarter to 11 is 10:45."
+          },
+          {
+            "band": 3,
+            "prompt": "Go to quarter to 1.",
+            "widget": {
+              "type": "time-machine",
+              "trip": "day",
+              "step": 15,
+              "clocks": [
+                "digital"
+              ],
+              "stops": [
+                {
+                  "say": "Go to quarter to 1.",
+                  "at": 765
+                }
+              ],
+              "start": {
+                "at": 690,
+                "did": []
+              },
+              "goals": [
+                {
+                  "done": true
+                }
+              ]
+            },
+            "answer": {
+              "at": 765,
+              "did": [
+                765
+              ]
+            },
+            "answerText": "12:45",
+            "explain": "Quarter to 1 is 12:45. It's still in the 12 o'clock hour."
+          },
+          {
+            "band": 3,
+            "prompt": "Set the clock to quarter to 12.",
+            "widget": {
+              "type": "clock-set",
+              "step": 15,
+              "start": {
+                "h": 12,
+                "m": 0
+              }
+            },
+            "answer": {
+              "h": 11,
+              "m": 45
+            },
+            "answerText": "11:45",
+            "explain": "The minute hand is on the 9. The hour hand is nearly on the 12."
+          }
+        ]
+      }
     }
   ],
   "misconceptions": [

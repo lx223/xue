@@ -18,141 +18,113 @@
     "title": "30 means half past",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "clock",
-            "h": 3,
-            "m": 30,
-            "style": "digital"
-          },
-          "caption": "3:30"
-        },
-        "seconds": 6,
-        "say": "We go to {setting} at 3:30. That's on a digital clock."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "3:30",
-          "sub": "half past three"
-        },
-        "seconds": 7,
-        "say": "3 is the hour. :30 means half past. 3:30 is half past 3."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "clock",
-                "h": 3,
-                "m": 30
-              },
-              {
-                "kind": "clock",
-                "h": 3,
-                "m": 30,
-                "style": "digital"
-              }
-            ]
-          },
-          "caption": "half past three"
-        },
-        "seconds": 8,
-        "say": "Look at the clock face. The long hand, the minute hand, is on 6. The short hand is half way past 3."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "clock",
-            "h": 4,
-            "m": 30,
-            "style": "digital"
-          }
-        },
-        "seconds": 7,
-        "say": "4:30. This clock's short hand is right by the 4. So it shows 4:30! Which clock shows 4:30?",
+        "say": "This cuckoo clock has numbers too. Go to half past 3, and watch both clocks!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "clock",
-              "h": 4,
-              "m": 30,
-              "style": "digital"
-            },
-            "options": [
+            "type": "time-machine",
+            "trip": "day",
+            "step": 30,
+            "clocks": [
+              "face",
+              "digital"
+            ],
+            "stops": [
               {
-                "value": "a",
-                "alt": "the first clock",
-                "visual": {
-                  "kind": "clock",
-                  "h": 3,
-                  "m": 30
-                }
+                "say": "Go to half past 3.",
+                "at": 930
               },
               {
-                "value": "b",
-                "alt": "the second clock",
-                "visual": {
-                  "kind": "clock",
-                  "h": 4,
-                  "m": 30
-                }
+                "say": "Go to half past 5.",
+                "at": 1050
+              }
+            ],
+            "start": {
+              "at": 840,
+              "did": []
+            },
+            "goals": [
+              {
+                "done": true
               }
             ]
           },
-          "answer": "b",
-          "diagnose": [
-            {
-              "response": "a",
-              "key": "hour_hand_ignores_minutes"
-            }
-          ],
+          "answer": {
+            "at": 1050,
+            "did": [
+              930,
+              1050
+            ]
+          },
           "react": {
-            "correct": "Yes! At 4:30 the short hand, the hour hand, has gone past 4. The other clock shows half past 3.",
-            "hour_hand_ignores_minutes": "That's what I said! But that short hand hasn't reached 4. It shows half past 3.",
-            "other": "4:30 is half past 4. Find the clock whose short hand has gone past 4."
+            "correct": "3:30 and 5:30. The 30 means half past!",
+            "other": "The long hand points to 6 at half past."
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "half past nine"
-        },
-        "seconds": 5,
-        "say": "Your turn. Which digital time is half past 9?",
+        "say": "Now only the numbers. Find these times!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "words",
-              "text": "half past nine"
+            "type": "time-machine",
+            "trip": "day",
+            "step": 30,
+            "clocks": [
+              "digital"
+            ],
+            "stops": [
+              {
+                "say": "Go to half past 9.",
+                "at": 570
+              },
+              {
+                "say": "Go to half past 11.",
+                "at": 690
+              }
+            ],
+            "start": {
+              "at": 480,
+              "did": []
             },
-            "options": [
+            "goals": [
               {
-                "label": "9:00",
-                "value": "9:00"
-              },
-              {
-                "label": "9:30",
-                "value": "9:30"
-              },
-              {
-                "label": "10:30",
-                "value": "10:30"
+                "done": true
               }
             ]
           },
-          "answer": "9:30",
+          "answer": {
+            "at": 690,
+            "did": [
+              570,
+              690
+            ]
+          },
           "react": {
-            "correct": "Yes! Half past 9: the hour is 9, and 30 minutes have gone. 9:30.",
-            "other": "Half past 9 has 9 before the dots and 30 after. 9:30."
+            "correct": "9:30 and 11:30. The hour comes first, then the 30!",
+            "other": "Look for the hour, then 30."
+          }
+        }
+      },
+      {
+        "say": "I was told 4:30, so I set the clock to 4 o'clock. Mend it!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "clock-set",
+            "step": 30,
+            "start": {
+              "h": 4,
+              "m": 0
+            }
+          },
+          "answer": {
+            "h": 4,
+            "m": 30
+          },
+          "react": {
+            "correct": "At 4:30, the short hand is half way past the 4!",
+            "other": "Half past means the long hand is on the 6."
           }
         }
       }
@@ -422,6 +394,195 @@
         "answerText": "Each digital time matches its words",
         "explain": "The hour comes first. :00 means o'clock and :30 means half past.",
         "band3Trap": "the two half past times are one hour apart"
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Go to half past 2.",
+            "widget": {
+              "type": "time-machine",
+              "trip": "day",
+              "step": 30,
+              "clocks": [
+                "digital"
+              ],
+              "stops": [
+                {
+                  "say": "Go to half past 2.",
+                  "at": 870
+                }
+              ],
+              "start": {
+                "at": 780,
+                "did": []
+              },
+              "goals": [
+                {
+                  "done": true
+                }
+              ]
+            },
+            "answer": {
+              "at": 870,
+              "did": [
+                870
+              ]
+            },
+            "answerText": "2:30",
+            "explain": "Half past 2 is 2:30."
+          },
+          {
+            "band": 1,
+            "prompt": "Go to half past 10.",
+            "widget": {
+              "type": "time-machine",
+              "trip": "day",
+              "step": 30,
+              "clocks": [
+                "digital"
+              ],
+              "stops": [
+                {
+                  "say": "Go to half past 10.",
+                  "at": 630
+                }
+              ],
+              "start": {
+                "at": 540,
+                "did": []
+              },
+              "goals": [
+                {
+                  "done": true
+                }
+              ]
+            },
+            "answer": {
+              "at": 630,
+              "did": [
+                630
+              ]
+            },
+            "answerText": "10:30",
+            "explain": "Half past 10 is 10:30."
+          },
+          {
+            "band": 2,
+            "prompt": "Set the clock to 7:30.",
+            "widget": {
+              "type": "clock-set",
+              "step": 30,
+              "start": {
+                "h": 7,
+                "m": 0
+              }
+            },
+            "answer": {
+              "h": 7,
+              "m": 30
+            },
+            "answerText": "7:30",
+            "explain": "The long hand is on the 6. The short hand is half way past the 7."
+          },
+          {
+            "band": 2,
+            "prompt": "Go to half past 12.",
+            "widget": {
+              "type": "time-machine",
+              "trip": "day",
+              "step": 30,
+              "clocks": [
+                "digital"
+              ],
+              "stops": [
+                {
+                  "say": "Go to half past 12.",
+                  "at": 750
+                }
+              ],
+              "start": {
+                "at": 660,
+                "did": []
+              },
+              "goals": [
+                {
+                  "done": true
+                }
+              ]
+            },
+            "answer": {
+              "at": 750,
+              "did": [
+                750
+              ]
+            },
+            "answerText": "12:30",
+            "explain": "Half past 12 is 12:30."
+          },
+          {
+            "band": 3,
+            "prompt": "Set the clock to 11:30.",
+            "widget": {
+              "type": "clock-set",
+              "step": 30,
+              "start": {
+                "h": 12,
+                "m": 0
+              }
+            },
+            "answer": {
+              "h": 11,
+              "m": 30
+            },
+            "answerText": "11:30",
+            "explain": "The short hand is half way from 11 to 12."
+          },
+          {
+            "band": 3,
+            "prompt": "Go to 6 o'clock, then half past 6.",
+            "widget": {
+              "type": "time-machine",
+              "trip": "day",
+              "step": 30,
+              "clocks": [
+                "digital"
+              ],
+              "stops": [
+                {
+                  "say": "Go to 6 o'clock.",
+                  "at": 1080
+                },
+                {
+                  "say": "Go to half past 6.",
+                  "at": 1110
+                }
+              ],
+              "start": {
+                "at": 990,
+                "did": []
+              },
+              "goals": [
+                {
+                  "done": true
+                }
+              ]
+            },
+            "answer": {
+              "at": 1110,
+              "did": [
+                1080,
+                1110
+              ]
+            },
+            "answerText": "6:00, then 6:30",
+            "explain": "6:00, then 6:30."
+          }
+        ]
       }
     }
   ],

@@ -18,130 +18,127 @@
     "title": "Two halves of the day",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "number_line",
-            "min": 0,
-            "max": 24,
-            "step": 1,
-            "labelEvery": 6,
-            "marks": [
-              12
-            ]
-          }
-        },
-        "say": "A day has 24 hours. The clock goes round twice: once before midday and once after.",
-        "seconds": 8
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "rows": [
-              [
-                "midnight to midday",
-                "midday to midnight"
-              ],
-              [
-                "breakfast, 7:30 a.m.",
-                "bedtime, 8:00 p.m."
-              ]
-            ],
-            "header": [
-              "a.m.",
-              "p.m."
-            ]
-          }
-        },
-        "say": "a.m. is before midday. p.m. is after midday.",
-        "seconds": 5
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "12:00 p.m. = midday"
-        },
-        "say": "Careful with 12! Midday is 12 p.m. and midnight is 12 a.m.",
-        "seconds": 6
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Lunch, 12:30"
-        },
-        "say": "Lunch is at 12:30. It's still nearly morning, so a.m.! Is 12:30 at lunch a.m. or p.m.?",
-        "seconds": 8,
+        "say": "Control tower calling! Clear these planes to land. Watch out for a.m. and p.m.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "time-machine",
+            "trip": "day",
+            "step": 15,
+            "clocks": [
+              "face",
+              "ampm"
+            ],
+            "stops": [
               {
-                "label": "a.m.",
-                "value": "a.m."
+                "say": "Plane 1 lands at 6:15 a.m.",
+                "at": 375
               },
               {
-                "label": "p.m.",
-                "value": "p.m."
+                "say": "Plane 2 lands at 6:15 p.m.",
+                "at": 1095
+              }
+            ],
+            "start": {
+              "at": 720,
+              "did": []
+            },
+            "goals": [
+              {
+                "done": true
               }
             ]
           },
-          "answer": "p.m.",
-          "diagnose": [
-            {
-              "response": "a.m.",
-              "key": "noon_midnight_confused"
-            }
-          ],
+          "answer": {
+            "at": 1095,
+            "did": [
+              375,
+              1095
+            ]
+          },
           "react": {
-            "correct": "Yes! Midday has passed, so it is p.m.",
-            "noon_midnight_confused": "That's what I said! But 12:30 a.m. is just after midnight. Lunch is p.m.",
-            "other": "12:30 at lunch is after midday, so it is p.m."
+            "correct": "The same hands, but 12 hours apart!",
+            "other": "a.m. is before midday. p.m. is after it."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "clock",
-            "h": 4,
-            "m": 15
-          }
-        },
-        "say": "Your turn. School has finished and it's time to play. Is it a.m. or p.m.?",
-        "seconds": 7,
+        "say": "Lunch is at 12:30. It's nearly morning, so I wrote a.m. Land there, and see!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "clock",
-              "h": 4,
-              "m": 15
+            "type": "time-machine",
+            "trip": "day",
+            "step": 30,
+            "clocks": [
+              "face",
+              "ampm"
+            ],
+            "stops": [
+              {
+                "say": "Land at lunch, at 12:30.",
+                "at": 750
+              }
+            ],
+            "start": {
+              "at": 30,
+              "did": []
             },
-            "options": [
+            "goals": [
               {
-                "label": "a.m.",
-                "value": "a.m."
-              },
-              {
-                "label": "p.m.",
-                "value": "p.m."
+                "done": true
               }
             ]
           },
-          "answer": "p.m.",
-          "diagnose": [
-            {
-              "response": "a.m.",
-              "key": "am_pm_swap"
-            }
-          ],
+          "answer": {
+            "at": 750,
+            "did": [
+              750
+            ]
+          },
           "react": {
-            "correct": "Yes! It is in the afternoon, so p.m.",
-            "am_pm_swap": "At 4:15 a.m. you'd be asleep! After school is p.m.",
-            "other": "After school is in the afternoon, so p.m."
+            "correct": "12:30 p.m.! From midday on, it's p.m.",
+            "other": "12:30 a.m. is in the middle of the night. Go on to lunch."
+          }
+        }
+      },
+      {
+        "say": "The night plane lands 1 hour after 11:30 p.m. What will the clock say?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "time-machine",
+            "trip": "day",
+            "step": 30,
+            "clocks": [
+              "face",
+              "ampm"
+            ],
+            "stops": [
+              {
+                "say": "Land 1 hour later.",
+                "at": 30
+              }
+            ],
+            "start": {
+              "at": 1410,
+              "did": []
+            },
+            "goals": [
+              {
+                "done": true
+              }
+            ]
+          },
+          "answer": {
+            "at": 30,
+            "did": [
+              30
+            ]
+          },
+          "react": {
+            "correct": "12:30 a.m. A new day started at midnight!",
+            "other": "Press 1 hour on. Then look at the letters."
           }
         }
       }
@@ -360,6 +357,234 @@
           "reason": "the count passes midnight, so p.m. turns to a.m.",
           "when": "pm == 1"
         }
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Land at 9:45 p.m.",
+            "widget": {
+              "type": "time-machine",
+              "trip": "day",
+              "step": 15,
+              "clocks": [
+                "ampm"
+              ],
+              "stops": [
+                {
+                  "say": "Land at 9:45 p.m.",
+                  "at": 1305
+                }
+              ],
+              "start": {
+                "at": 1080,
+                "did": []
+              },
+              "goals": [
+                {
+                  "done": true
+                }
+              ]
+            },
+            "answer": {
+              "at": 1305,
+              "did": [
+                1305
+              ]
+            },
+            "answerText": "9:45 p.m.",
+            "explain": "p.m. is after midday."
+          },
+          {
+            "band": 1,
+            "prompt": "a.m. or p.m.?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "sunrise at 6:20",
+                  "value": "sunrise at 6:20"
+                },
+                {
+                  "label": "home from school at 3:40",
+                  "value": "home from school at 3:40"
+                },
+                {
+                  "label": "morning break at 10:45",
+                  "value": "morning break at 10:45"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "a.m.",
+                  "value": "a.m."
+                },
+                {
+                  "label": "p.m.",
+                  "value": "p.m."
+                }
+              ]
+            },
+            "answer": [
+              [
+                "sunrise at 6:20",
+                "a.m."
+              ],
+              [
+                "home from school at 3:40",
+                "p.m."
+              ],
+              [
+                "morning break at 10:45",
+                "a.m."
+              ]
+            ],
+            "answerText": "a.m.: sunrise at 6:20, morning break at 10:45; p.m.: home from school at 3:40",
+            "explain": "Morning is a.m."
+          },
+          {
+            "band": 2,
+            "prompt": "Land 2 hours after 11 a.m.",
+            "widget": {
+              "type": "time-machine",
+              "trip": "day",
+              "step": 60,
+              "clocks": [
+                "ampm"
+              ],
+              "stops": [
+                {
+                  "say": "Land 2 hours later.",
+                  "at": 780
+                }
+              ],
+              "start": {
+                "at": 660,
+                "did": []
+              },
+              "goals": [
+                {
+                  "done": true
+                }
+              ]
+            },
+            "answer": {
+              "at": 780,
+              "did": [
+                780
+              ]
+            },
+            "answerText": "1:00 p.m.",
+            "explain": "11 a.m., 12 p.m., 1 p.m."
+          },
+          {
+            "band": 2,
+            "prompt": "Land 1 hour before 12:15 p.m.",
+            "widget": {
+              "type": "time-machine",
+              "trip": "day",
+              "step": 15,
+              "clocks": [
+                "ampm"
+              ],
+              "stops": [
+                {
+                  "say": "Land 1 hour earlier.",
+                  "at": 675
+                }
+              ],
+              "start": {
+                "at": 735,
+                "did": []
+              },
+              "goals": [
+                {
+                  "done": true
+                }
+              ]
+            },
+            "answer": {
+              "at": 675,
+              "did": [
+                675
+              ]
+            },
+            "answerText": "11:15 a.m.",
+            "explain": "Before midday, it's a.m."
+          },
+          {
+            "band": 3,
+            "prompt": "Put the landings in order. Start just after midnight.",
+            "widget": {
+              "type": "drag-order",
+              "items": [
+                {
+                  "label": "12:05 p.m.",
+                  "value": "12:05 p.m."
+                },
+                {
+                  "label": "1:30 p.m.",
+                  "value": "1:30 p.m."
+                },
+                {
+                  "label": "12:20 a.m.",
+                  "value": "12:20 a.m."
+                },
+                {
+                  "label": "9:05 a.m.",
+                  "value": "9:05 a.m."
+                }
+              ]
+            },
+            "answer": [
+              "12:20 a.m.",
+              "9:05 a.m.",
+              "12:05 p.m.",
+              "1:30 p.m."
+            ],
+            "answerText": "12:20 a.m., 9:05 a.m., 12:05 p.m., 1:30 p.m.",
+            "explain": "12:20 a.m. is just after midnight."
+          },
+          {
+            "band": 3,
+            "prompt": "Land 12 hours after 7:30 a.m.",
+            "widget": {
+              "type": "time-machine",
+              "trip": "day",
+              "step": 30,
+              "clocks": [
+                "ampm"
+              ],
+              "stops": [
+                {
+                  "say": "Land 12 hours later.",
+                  "at": 1170
+                }
+              ],
+              "start": {
+                "at": 450,
+                "did": []
+              },
+              "goals": [
+                {
+                  "done": true
+                }
+              ]
+            },
+            "answer": {
+              "at": 1170,
+              "did": [
+                1170
+              ]
+            },
+            "answerText": "7:30 p.m.",
+            "explain": "12 hours later, the hands look the same. But it's p.m."
+          }
+        ]
       }
     }
   ],

@@ -18,222 +18,132 @@
     "title": "Two halves of a day",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "clock",
-            "h": 7,
-            "m": 0
-          },
-          "caption": "7 o'clock"
-        },
-        "seconds": 7,
-        "say": "At 7 o'clock I eat breakfast. At 7 o'clock I also get ready for bed! Which 7 o'clock is which?"
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "diagram",
-            "w": 480,
-            "h": 150,
-            "label": "a day from midnight to noon to midnight: a.m. in the first half, p.m. in the second",
-            "elements": [
-              {
-                "el": "rect",
-                "x": 20,
-                "y": 55,
-                "w": 220,
-                "h": 40,
-                "fill": "#fef3c7",
-                "stroke": "#64748b"
-              },
-              {
-                "el": "rect",
-                "x": 240,
-                "y": 55,
-                "w": 220,
-                "h": 40,
-                "fill": "#e0e7ff",
-                "stroke": "#64748b"
-              },
-              {
-                "el": "text",
-                "x": 130,
-                "y": 40,
-                "text": "a.m.",
-                "size": 22,
-                "anchor": "middle"
-              },
-              {
-                "el": "text",
-                "x": 350,
-                "y": 40,
-                "text": "p.m.",
-                "size": 22,
-                "anchor": "middle"
-              },
-              {
-                "el": "text",
-                "x": 130,
-                "y": 81,
-                "text": "morning",
-                "size": 16,
-                "anchor": "middle"
-              },
-              {
-                "el": "text",
-                "x": 350,
-                "y": 81,
-                "text": "afternoon, evening",
-                "size": 16,
-                "anchor": "middle"
-              },
-              {
-                "el": "line",
-                "x1": 20,
-                "y1": 95,
-                "x2": 20,
-                "y2": 108,
-                "stroke": "#334155"
-              },
-              {
-                "el": "line",
-                "x1": 240,
-                "y1": 95,
-                "x2": 240,
-                "y2": 108,
-                "stroke": "#334155"
-              },
-              {
-                "el": "line",
-                "x1": 460,
-                "y1": 95,
-                "x2": 460,
-                "y2": 108,
-                "stroke": "#334155"
-              },
-              {
-                "el": "text",
-                "x": 28,
-                "y": 130,
-                "text": "midnight",
-                "size": 16,
-                "anchor": "start"
-              },
-              {
-                "el": "text",
-                "x": 240,
-                "y": 130,
-                "text": "noon",
-                "size": 16,
-                "anchor": "middle"
-              },
-              {
-                "el": "text",
-                "x": 452,
-                "y": 130,
-                "text": "midnight",
-                "size": 16,
-                "anchor": "end"
-              }
-            ]
-          },
-          "caption": "a.m. before noon, p.m. after noon"
-        },
-        "seconds": 10,
-        "say": "A day starts at midnight. From midnight to noon, times are a.m. From noon to midnight, they are p.m."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "noon: 12 midday",
-          "sub": "midnight: 12 at night"
-        },
-        "seconds": 7,
-        "say": "Noon is 12 o'clock in the middle of the day. Midnight is 12 o'clock in the middle of the night."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "words",
-            "text": "lunch at 1 o'clock"
-          }
-        },
-        "seconds": 6,
-        "say": "We have lunch at 1 o'clock. 1 is a small number, so it's 1 a.m.! Is lunch really a.m. or p.m., {name}?",
+        "say": "The time machine is wobbling! It must land at breakfast, then at bed time. Read a.m. and p.m.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "words",
-              "text": "lunch at 1 o'clock"
-            },
-            "options": [
+            "type": "time-machine",
+            "trip": "day",
+            "step": 30,
+            "clocks": [
+              "face",
+              "ampm"
+            ],
+            "stops": [
               {
-                "label": "a.m.",
-                "value": "am"
+                "say": "Land at 7 a.m.",
+                "at": 420
               },
               {
-                "label": "p.m.",
-                "value": "pm"
+                "say": "Land at 8 p.m.",
+                "at": 1200
+              }
+            ],
+            "start": {
+              "at": 720,
+              "did": []
+            },
+            "goals": [
+              {
+                "done": true
               }
             ]
           },
-          "answer": "pm",
-          "diagnose": [
-            {
-              "response": "am",
-              "key": "am_pm_swap"
-            }
-          ],
+          "answer": {
+            "at": 1200,
+            "did": [
+              420,
+              1200
+            ]
+          },
           "react": {
-            "correct": "Yes! Lunch is after noon, in the middle of the day. So it's 1 p.m. At 1 a.m. we're asleep!",
-            "am_pm_swap": "That's what I did! But 1 a.m. is in the night, just after midnight. Lunch comes after noon: 1 p.m.",
-            "other": "Lunch is after noon, so it's p.m.: 1 p.m."
+            "correct": "a.m. runs from midnight to noon. p.m. runs from noon to midnight!",
+            "other": "a.m. is before noon. p.m. is after noon."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "words",
-            "text": "12:10 p.m."
-          }
-        },
-        "seconds": 5,
-        "say": "Your turn. Is 12:10 p.m. just after noon, or just after midnight?",
+        "say": "1 is a small number, so I set lunch for 1 a.m. Look where we landed! Mend it.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "words",
-              "text": "12:10 p.m."
+            "type": "time-machine",
+            "trip": "day",
+            "step": 30,
+            "clocks": [
+              "face",
+              "ampm"
+            ],
+            "stops": [
+              {
+                "say": "Land at lunch, at 1 o'clock.",
+                "at": 780
+              }
+            ],
+            "start": {
+              "at": 60,
+              "did": []
             },
-            "options": [
+            "goals": [
               {
-                "label": "just after noon",
-                "value": "noon"
-              },
-              {
-                "label": "just after midnight",
-                "value": "midnight"
+                "done": true
               }
             ]
           },
-          "answer": "noon",
-          "diagnose": [
-            {
-              "response": "midnight",
-              "key": "noon_midnight_confused"
-            }
-          ],
+          "answer": {
+            "at": 780,
+            "did": [
+              780
+            ]
+          },
           "react": {
-            "correct": "Yes! The p.m. times start at noon, so 12:10 p.m. is 10 minutes after noon.",
-            "noon_midnight_confused": "The p.m. times start at noon, not midnight. So 12:10 p.m. is 10 minutes after noon, in the middle of the day.",
-            "other": "The letters p.m. mean after noon. 12:10 p.m. is 10 minutes after noon."
+            "correct": "1 p.m.! The small numbers come round again after noon.",
+            "other": "Lunch is in the middle of the day. Go on past noon."
+          }
+        }
+      },
+      {
+        "say": "Now a hard one. Is 12:30 p.m. at noon, or at midnight? Land there, and look!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "time-machine",
+            "trip": "day",
+            "step": 30,
+            "clocks": [
+              "face",
+              "ampm"
+            ],
+            "stops": [
+              {
+                "say": "Land at 12:30 p.m.",
+                "at": 750
+              },
+              {
+                "say": "Now land at 12:30 a.m.",
+                "at": 30
+              }
+            ],
+            "start": {
+              "at": 540,
+              "did": []
+            },
+            "goals": [
+              {
+                "done": true
+              }
+            ]
+          },
+          "answer": {
+            "at": 30,
+            "did": [
+              750,
+              30
+            ]
+          },
+          "react": {
+            "correct": "12:30 p.m. is just after noon. 12:30 a.m. is just after midnight!",
+            "other": "p.m. starts at noon."
           }
         }
       }
@@ -613,6 +523,234 @@
             "noon_midnight_confused"
           ]
         }
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Land at 10:30 a.m.",
+            "widget": {
+              "type": "time-machine",
+              "trip": "day",
+              "step": 30,
+              "clocks": [
+                "ampm"
+              ],
+              "stops": [
+                {
+                  "say": "Land at 10:30 a.m.",
+                  "at": 630
+                }
+              ],
+              "start": {
+                "at": 720,
+                "did": []
+              },
+              "goals": [
+                {
+                  "done": true
+                }
+              ]
+            },
+            "answer": {
+              "at": 630,
+              "did": [
+                630
+              ]
+            },
+            "answerText": "10:30 a.m.",
+            "explain": "a.m. is before noon."
+          },
+          {
+            "band": 1,
+            "prompt": "Land at 3:30 p.m.",
+            "widget": {
+              "type": "time-machine",
+              "trip": "day",
+              "step": 30,
+              "clocks": [
+                "ampm"
+              ],
+              "stops": [
+                {
+                  "say": "Land at 3:30 p.m.",
+                  "at": 930
+                }
+              ],
+              "start": {
+                "at": 720,
+                "did": []
+              },
+              "goals": [
+                {
+                  "done": true
+                }
+              ]
+            },
+            "answer": {
+              "at": 930,
+              "did": [
+                930
+              ]
+            },
+            "answerText": "3:30 p.m.",
+            "explain": "p.m. is after noon."
+          },
+          {
+            "band": 2,
+            "prompt": "a.m. or p.m.?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "eat lunch at 12:15",
+                  "value": "eat lunch at 12:15"
+                },
+                {
+                  "label": "walk to school at 8:30",
+                  "value": "walk to school at 8:30"
+                },
+                {
+                  "label": "sunset at 7:45",
+                  "value": "sunset at 7:45"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "a.m.",
+                  "value": "a.m."
+                },
+                {
+                  "label": "p.m.",
+                  "value": "p.m."
+                }
+              ]
+            },
+            "answer": [
+              [
+                "eat lunch at 12:15",
+                "p.m."
+              ],
+              [
+                "walk to school at 8:30",
+                "a.m."
+              ],
+              [
+                "sunset at 7:45",
+                "p.m."
+              ]
+            ],
+            "answerText": "a.m.: walk to school at 8:30; p.m.: eat lunch at 12:15, sunset at 7:45",
+            "explain": "12:15 at lunch is just after noon."
+          },
+          {
+            "band": 2,
+            "prompt": "Land at 12 noon.",
+            "widget": {
+              "type": "time-machine",
+              "trip": "day",
+              "step": 30,
+              "clocks": [
+                "ampm"
+              ],
+              "stops": [
+                {
+                  "say": "Land at 12 noon.",
+                  "at": 720
+                }
+              ],
+              "start": {
+                "at": 570,
+                "did": []
+              },
+              "goals": [
+                {
+                  "done": true
+                }
+              ]
+            },
+            "answer": {
+              "at": 720,
+              "did": [
+                720
+              ]
+            },
+            "answerText": "12:00 p.m.",
+            "explain": "Noon is 12 p.m., in the middle of the day."
+          },
+          {
+            "band": 3,
+            "prompt": "Put the times in order. Start just after midnight.",
+            "widget": {
+              "type": "drag-order",
+              "items": [
+                {
+                  "label": "6:40 p.m.",
+                  "value": "6:40 p.m."
+                },
+                {
+                  "label": "12:10 p.m.",
+                  "value": "12:10 p.m."
+                },
+                {
+                  "label": "12:10 a.m.",
+                  "value": "12:10 a.m."
+                },
+                {
+                  "label": "6:40 a.m.",
+                  "value": "6:40 a.m."
+                }
+              ]
+            },
+            "answer": [
+              "12:10 a.m.",
+              "6:40 a.m.",
+              "12:10 p.m.",
+              "6:40 p.m."
+            ],
+            "answerText": "12:10 a.m., 6:40 a.m., 12:10 p.m., 6:40 p.m.",
+            "explain": "12:10 a.m. is just after midnight. 12:10 p.m. is just after noon."
+          },
+          {
+            "band": 3,
+            "prompt": "Land at 12 midnight.",
+            "widget": {
+              "type": "time-machine",
+              "trip": "day",
+              "step": 60,
+              "clocks": [
+                "ampm"
+              ],
+              "stops": [
+                {
+                  "say": "Land at 12 midnight.",
+                  "at": 0
+                }
+              ],
+              "start": {
+                "at": 1260,
+                "did": []
+              },
+              "goals": [
+                {
+                  "done": true
+                }
+              ]
+            },
+            "answer": {
+              "at": 0,
+              "did": [
+                0
+              ]
+            },
+            "answerText": "12:00 a.m.",
+            "explain": "A new day starts at midnight, at 12 a.m."
+          }
+        ]
       }
     }
   ],
