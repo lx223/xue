@@ -14,6 +14,9 @@ import { canCrawl, type FindProps, findIs, findProblems, indexOf, results } from
 import { dishNow, labIs, type LabProps, labProblems } from "../src/core/making/materials";
 import { belongs, canSort, hoopOf, sortIs, sortNow, sortProblems, type SortProps } from "../src/core/making/sorting";
 import { canLive, KINDS, liveIs, liveNow, liveProblems, type LiveProps } from "../src/core/making/evolving";
+import { BODY_TESTS } from "../src/core/making/body-tests";
+import type { Rig } from "../src/core/making/experiment";
+import { type SceneProps, stepProblems, stepsAre, stepsNow } from "../src/core/making/living";
 import { canFeed, chainNow, feedIs, feedProblems, type FeedProps, LIVES, webNow } from "../src/core/making/feeding";
 import { answers, ASKS, finds, LOOKS, THINGS } from "../src/core/making/things";
 import { cutStrip, paintOut, pasteIn, relight, thinksNow, trickIs, trickProblems, type TrickProps } from "../src/core/making/tricks";
@@ -843,6 +846,64 @@ describe("who survives", () => {
     const start = { did: [] };
     expect(liveProblems({ ...wood, first: 5, start, goals: [{ most: "red" }] }, { did: ["young"] })).toEqual(['there are no "red" beetles', "an odd number can't have young in pairs", '"young" can\'t be done']);
     expect(liveProblems({ ...wood, place: "ice", start, goals: [] }, start)).toEqual(['beetles don\'t live in "ice"']);
+  });
+});
+
+describe("inside a body", () => {
+  const WAY = ["mouth", "chew", "tube", "stomach", "churn", "small", "soak", "large", "dry", "out"];
+  const food: SceneProps = { scene: "sandwich" };
+  const blood: SceneProps = { scene: "blood" };
+
+  it("lets food through only when each stop has done its job", () => {
+    expect(stepsNow(food, { did: WAY })).toMatchObject({ worked: WAY, stuck: false, note: "Plop! That's the end of the journey." });
+    for (let i = 1; i < WAY.length - 1; i++) {
+      const now = stepsNow(food, { did: WAY.filter((_, k) => k !== i) });
+      expect(now.worked, WAY[i]).toEqual(WAY.slice(0, i));
+      expect(now.stuck, WAY[i]).toBe(true);
+    }
+    expect(stepsNow(food, { did: ["mouth", "stomach"] }).note).toBe("Not so fast! There's a tube between the mouth and the stomach.");
+    expect(stepsNow(food, { did: ["mouth", "chew", "tube", "mouth"] }).note).toBe("Food only goes one way. It can't go back!");
+  });
+
+  it("sends blood through the heart, and for oxygen before each delivery", () => {
+    expect(stepsNow(blood, { did: ["muscles"] })).toMatchObject({ worked: [], stuck: true });
+    expect(stepsNow(blood, { did: ["lungs", "muscles"] }).note).toContain("back to the heart first");
+    const trip = ["lungs", "heart", "gut", "heart", "lungs", "heart", "muscles"];
+    const now = stepsNow(blood, { did: trip });
+    expect(now.worked).toEqual(trip);
+    expect(now.was).toContain("fuelled");
+    expect([...now.so].sort()).toEqual(["aired", "at:muscles", "co2", "fuelled", "run", "waste"]);
+    expect(stepsNow(blood, { did: [...trip, "heart", "lungs", "heart", "kidneys"] }).so).not.toContain("waste");
+  });
+
+  it("checks what is so, what was so, what was tried and how many steps it took", () => {
+    const did = ["lungs", "muscles", "heart", "brain"];
+    expect(stepsAre({ did }, { so: ["at:brain"], was: ["oxygen"], tried: ["muscles"], within: 3 }, blood)).toBe(true);
+    expect(stepsAre({ did }, { so: ["oxygen"] }, blood)).toBe(false);
+    expect(stepsAre({ did }, { was: ["run"] }, blood)).toBe(false);
+    expect(stepsAre({ did }, { within: 2 }, blood)).toBe(false);
+  });
+
+  it("finds mistakes in a lesson", () => {
+    const at = { ...blood, start: { did: [] } };
+    expect(stepProblems({ ...at, goals: [{ so: ["soup"] }] }, { did: [] })).toEqual(['nothing in "blood" makes "soup" so']);
+    expect(stepProblems({ ...at, goals: [{ so: ["oxygen"] }] }, { did: ["liver"] })).toEqual(['"blood" has no step "liver"']);
+    expect(stepProblems({ ...at, only: ["heart"], goals: [{ so: ["oxygen"] }] }, { did: ["lungs"] })).toEqual(['there is no button for "lungs"']);
+  });
+
+  it("has experiments about bodies that turn out as they do in life", () => {
+    const read = (rig: keyof typeof BODY_TESTS, set: Record<string, string>) => (BODY_TESTS[rig] as Rig).read(set)[0].value;
+    expect(read("arm", { biceps: "pull", triceps: "relax" })).toBe(100);
+    expect(read("arm", { biceps: "relax", triceps: "pull" })).toBe(0);
+    const pulse = (move: string, wait: string, heart: string) => read("pulse", { move, wait, heart });
+    expect(pulse("rest", "0", "usual")).toBeLessThan(pulse("walk", "0", "usual"));
+    expect(pulse("walk", "0", "usual")).toBeLessThan(pulse("run", "0", "usual"));
+    expect(pulse("run", "5", "usual")).toBeLessThan(pulse("run", "1", "usual"));
+    expect(pulse("rest", "0", "fit")).toBeLessThan(pulse("rest", "0", "usual"));
+    for (const [tooth, food] of [["incisor", "slice"], ["canine", "tear"], ["molar", "grind"]])
+      for (const other of ["incisor", "canine", "molar"]) if (other !== tooth) expect(read("teeth", { tooth, food })).toBeGreaterThan(read("teeth", { tooth: other, food }));
+    expect(read("plate", { starch: "some", protein: "some", veg: "lots", milk: "some" })).toBe(4);
+    expect(read("plate", { starch: "lots", protein: "none", veg: "none", milk: "none" })).toBe(1);
   });
 });
 

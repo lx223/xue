@@ -953,3 +953,33 @@ test("a polar bear is too hot in the desert", async ({ page }) => {
   await expect(page.getByText("Phew! Its thick fur makes it much too hot.")).toBeVisible();
   await expect(bubble(page)).toContainText("He suits the icy Arctic!");
 });
+
+test("a sandwich can't go down until it's chewed, and comes out at the other end", async ({ page }) => {
+  await openScienceStory(page, /^Animals and us/, "The long journey of a sandwich", "Y4");
+  await button(page, "Mouth").click();
+  await button(page, "Stomach").click();
+  await expect(page.getByText("Not so fast! There's a tube between the mouth and the stomach.")).toBeVisible();
+  await expect(bubble(page)).toContainText("a tube called the oesophagus");
+  await button(page, "Next ▶").click();
+  for (const step of ["Mouth", "🦷 Chew it", "Oesophagus", "Stomach", "🌀 Churn it", "Small intestine", "🩸 Soak up goodness", "Large intestine", "💧 Take back water", "Toilet"]) await button(page, step).click();
+  await expect(bubble(page)).toContainText("That journey is called digestion.");
+});
+
+test("blood needs oxygen from the lungs before the heart sends it to the muscles", async ({ page }) => {
+  await openScienceStory(page, /^Animals and us/, "The circulation team", "Y6");
+  await button(page, "Leg muscles").click();
+  await expect(page.getByText("The blood needs oxygen first!")).toBeVisible();
+  await button(page, "Lungs").click();
+  await button(page, "Heart").click();
+  await expect(bubble(page)).toContainText("The heart is a pump!");
+  await button(page, "Next ▶").click();
+  await button(page, "Leg muscles").click();
+  await expect(bubble(page)).toContainText("the circulatory system");
+});
+
+test("a muscle can only pull, so an arm needs two of them", async ({ page }) => {
+  await openScienceStory(page, /^Animals and us/, "Muscles pull!", "Y3");
+  await page.getByRole("group", { name: /^The muscle on top/ }).getByRole("button", { name: "pulls" }).click();
+  await button(page, "▶ Go").click();
+  await expect(bubble(page)).toContainText("It pulled!");
+});

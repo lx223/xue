@@ -1069,6 +1069,25 @@ export const GALLERY: GalleryDemo[] = [
     },
   },
   {
+    type: "living-lab",
+    title: "Follow a sandwich",
+    unit: "SC.Y4.ANM.1.k1",
+    params: {
+      vars: { i: { int: [0, 1] } },
+      rep: "picture",
+      prompt: "{at(['Get the sandwich down to the stomach.', 'Take the sandwich all the way through the body.'], i)}",
+      widget: {
+        type: "living-lab",
+        scene: "sandwich",
+        start: { did: [] },
+        goals: [{ so: ["{at(['at:stomach', 'at:out'], i)}"] }],
+      },
+      answer: "{did: at([['mouth', 'chew', 'tube', 'stomach'], ['mouth', 'chew', 'tube', 'stomach', 'churn', 'small', 'soak', 'large', 'dry', 'out']], i)}",
+      answerText: "{at(['Mouth, oesophagus, stomach.', 'Mouth, oesophagus, stomach, small intestine, large intestine, toilet.'], i)}",
+      explain: "Each stop has a job to do before the food can go on.",
+    },
+  },
+  {
     type: "word-swap",
     title: "Be the editor",
     unit: "EN.Y3.CMP.3.k1",
