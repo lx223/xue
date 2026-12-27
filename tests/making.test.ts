@@ -37,6 +37,7 @@ import { couple, shunt, trainIs, trainProblems, type TrainProps, trainText, unco
 import { change, chanceIs, chanceProblems, likely, sum, tryIt } from "../src/core/making/chance";
 import { type Dot, type Move, moveIs, moveProblems, type MoveProps, type MoveWork, placeOf, tell } from "../src/core/making/moving";
 import { angleOf, area, describe as says, isShape, meeting, type Peg, pegIs, pegProblems, perimeter, shapeFacts } from "../src/core/making/pegboard";
+import { sceneOf, sceneProblems } from "../src/core/making/scenes";
 import { swapIs, swapProblems, swapText } from "../src/core/making/swapping";
 import { addRow, follow, giveCredit, linksFrom, reachable, removeRow, siteIs, type SiteWork } from "../src/core/making/website";
 
@@ -194,6 +195,21 @@ describe("a sentence to mend", () => {
     const w = on("In June, leo went to Wales");
     expect(sentenceIs(w, { capitals: ["june", "wales"], small: ["to"], on: [{ word: "June", mark: "," }], word: "leo", words: 6 })).toBe(true);
     for (const goal of [{ capitals: ["leo"] }, { small: ["wales"] }, { ends: "." }, { word: "Leo" }, { words: 7 }, { text: ["In June, Leo went to Wales."] }]) expect(sentenceIs(w, goal)).toBe(false);
+  });
+});
+
+describe("the little theatre", () => {
+  const scene = { base: { who: "cat", to: "bed", where: "on" }, does: [{ on: { where: "on" }, under: { where: "under", says: "Peep!" } }, { huge: { size: "huge" } }] } as const satisfies Parameters<typeof sceneProblems>[0];
+  it("plays the words that are in the sentence now", () => {
+    expect(sceneOf(scene, ["under", "tiny"])).toEqual({ who: "cat", to: "bed", where: "under", says: "Peep!" });
+    expect(sceneOf(scene, ["on", "huge"])).toEqual({ who: "cat", to: "bed", where: "on", size: "huge" });
+  });
+  it("finds a scene that can't be played", () => {
+    expect(sceneProblems(scene, [["on", "under"], ["tiny", "huge"]])).toEqual([]);
+    expect(sceneProblems(scene, [["on", "below"]])).toEqual(["the scene has 2 places, and the writing has 1", `the scene has "under" in place 0, which isn't a choice there`]);
+    expect(sceneProblems({ base: { where: "in", time: [] }, does: [] }, [])).toEqual(["the scene says where, but not where from: it needs a `to`"]);
+    expect(sceneProblems({ base: { time: [{ icon: "cat", at: 4, until: 2 }] }, does: [] }, [])).toEqual(["a moment ends before it begins"]);
+    expect(sceneProblems({ base: { sky: "night" }, does: [] }, [])).toEqual(["there is nobody on the stage"]);
   });
 });
 

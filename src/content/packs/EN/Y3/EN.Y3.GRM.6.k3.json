@@ -18,89 +18,225 @@
     "title": "Capital names",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "city → Leeds / girl → Priya / day → Friday"
-          }
-        },
-        "say": "The first is any old one. The second is THE one."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "common noun   proper noun"
-          }
-        },
-        "say": "Common for any. Proper for a special name, with a capital."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "My dog is called rex."
-          }
-        },
-        "say": "\"My dog is a Dog.\" I gave it a capital because dogs are special! Which word needs one?",
+        "say": "\"My dog is a Dog.\" He's special to me! But which word really needs a capital?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "marked",
-              "text": "My dog is called rex."
+            "type": "punctuate",
+            "start": {
+              "text": "My Dog is called rex."
             },
-            "options": [
+            "goals": [
               {
-                "label": "rex",
-                "value": "rex"
-              },
-              {
-                "label": "dog",
-                "value": "dog"
-              },
-              {
-                "label": "called",
-                "value": "called"
+                "text": [
+                  "My dog is called Rex."
+                ]
               }
+            ],
+            "pens": [
+              "capital"
             ]
           },
-          "answer": "rex",
-          "diagnose": [
-            {
-              "response": "dog",
-              "key": "capital_extra"
-            },
-            {
-              "response": "called",
-              "key": "capital_extra"
-            }
-          ],
+          "answer": {
+            "text": "My dog is called Rex."
+          },
           "react": {
-            "correct": "Yes! Rex is his name.",
-            "other": "Dog could be any dog. Rex is this one's own name, so it gets a capital.",
-            "capital_extra": "That word doesn't need a capital. It's {answer}."
+            "correct": "Dog is what he is. Rex is who he is!",
+            "other": "Make one small, and one big."
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "Tap the proper noun.",
+        "say": "For every common noun, there's a proper one! Match them.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "highlight-text",
-            "text": "We drove to Wales in a van."
+            "type": "word-homes",
+            "look": "links",
+            "homes": [
+              {
+                "name": "a planet",
+                "picture": "ringed-planet"
+              },
+              {
+                "name": "a country",
+                "picture": "world-map"
+              },
+              {
+                "name": "a day",
+                "picture": "spiral-calendar"
+              },
+              {
+                "name": "a girl",
+                "picture": "girl"
+              }
+            ],
+            "tie": "has a special one called",
+            "words": [
+              {
+                "text": "Wales",
+                "at": [
+                  1
+                ],
+                "no": "Which one is a country?"
+              },
+              {
+                "text": "Friday",
+                "at": [
+                  2
+                ],
+                "no": "Which one is a day?"
+              },
+              {
+                "text": "Saturn",
+                "at": [
+                  0
+                ],
+                "no": "Which one is in space?"
+              },
+              {
+                "text": "Asha",
+                "at": [
+                  3
+                ],
+                "no": "Which one is a girl's name?"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
+            ]
           },
-          "answer": "3",
+          "answer": {
+            "in": [
+              1,
+              2,
+              0,
+              3
+            ]
+          },
           "react": {
-            "correct": "Yes! There's only one Wales.",
-            "other": "Van is any van. Wales is the name of one place."
+            "correct": "A planet is common. Saturn is proper!",
+            "other": "Which name fits that kind of thing?"
+          }
+        }
+      },
+      {
+        "say": "Swap my common nouns for proper ones. Then we'll know exactly who, and where!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-swap",
+            "parts": [
+              [
+                "A girl",
+                "Asha"
+              ],
+              " went to ",
+              [
+                "a city",
+                "Paris"
+              ],
+              " on ",
+              [
+                "a day",
+                "Friday"
+              ],
+              "."
+            ],
+            "start": {
+              "picked": [
+                "A girl",
+                "a city",
+                "a day"
+              ]
+            },
+            "goals": [
+              {
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "Asha"
+                    ]
+                  }
+                ],
+                "key": "p0"
+              },
+              {
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "Paris"
+                    ]
+                  }
+                ],
+                "key": "p1"
+              },
+              {
+                "are": [
+                  {
+                    "place": 2,
+                    "words": [
+                      "Friday"
+                    ]
+                  }
+                ],
+                "key": "p2"
+              }
+            ],
+            "scene": {
+              "base": {
+                "who": "girl",
+                "to": "cityscape"
+              },
+              "does": [
+                {
+                  "A girl": {
+                    "with": [
+                      "red-question-mark"
+                    ],
+                    "says": "Which girl?"
+                  },
+                  "Asha": {
+                    "with": [
+                      "waving-hand"
+                    ],
+                    "says": "Hello, Asha!"
+                  }
+                },
+                {
+                  "a city": {},
+                  "Paris": {}
+                },
+                {
+                  "a day": {},
+                  "Friday": {}
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "Asha",
+              "Paris",
+              "Friday"
+            ]
+          },
+          "react": {
+            "correct": "Asha, Paris, Friday. Three proper nouns, three capitals!",
+            "other": "Pick the special names.",
+            "p0": "What's her name?",
+            "p1": "What's the city's name?",
+            "p2": "What's the day's name?"
           }
         }
       }
@@ -354,6 +490,283 @@
             "bucket": "proper",
             "band": 3,
             "label": "Easter"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Common or proper?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "common"
+                },
+                {
+                  "name": "proper"
+                }
+              ],
+              "words": [
+                {
+                  "text": "teacher",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "street",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "Mr Shah",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                0,
+                1
+              ]
+            },
+            "answerText": "common: teacher, street; proper: Mr Shah",
+            "explain": "Mr Shah is one special person."
+          },
+          {
+            "band": 1,
+            "prompt": "Swap in a proper noun.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "My friend is called ",
+                [
+                  "girl",
+                  "Lucy"
+                ],
+                "."
+              ],
+              "start": {
+                "picked": [
+                  "girl"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "Lucy"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "Lucy"
+              ]
+            },
+            "answerText": "My friend is called Lucy.",
+            "explain": "Lucy is her special name."
+          },
+          {
+            "band": 2,
+            "prompt": "Match them.",
+            "widget": {
+              "type": "word-homes",
+              "look": "links",
+              "homes": [
+                {
+                  "name": "a month"
+                },
+                {
+                  "name": "a river"
+                },
+                {
+                  "name": "a boy"
+                }
+              ],
+              "tie": "has a special one called",
+              "words": [
+                {
+                  "text": "the Thames",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "March",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "Oscar",
+                  "at": [
+                    2
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                0,
+                2
+              ]
+            },
+            "answerText": "a month, March; a river, the Thames; a boy, Oscar",
+            "explain": "March, the Thames and Oscar."
+          },
+          {
+            "band": 2,
+            "prompt": "Mend the capitals.",
+            "widget": {
+              "type": "punctuate",
+              "start": {
+                "text": "The Cat sat on lily."
+              },
+              "goals": [
+                {
+                  "text": [
+                    "The cat sat on Lily."
+                  ]
+                }
+              ],
+              "pens": [
+                "capital"
+              ]
+            },
+            "answer": {
+              "text": "The cat sat on Lily."
+            },
+            "answerText": "The cat sat on Lily.",
+            "explain": "Any cat, but one special Lily."
+          },
+          {
+            "band": 3,
+            "prompt": "Common or proper?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "common"
+                },
+                {
+                  "name": "proper"
+                }
+              ],
+              "words": [
+                {
+                  "text": "language",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "Ben Nevis",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "English",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "mountain",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1,
+                1,
+                0
+              ]
+            },
+            "answerText": "common: mountain, language; proper: Ben Nevis, English",
+            "explain": "Ben Nevis is one mountain. English is one language."
+          },
+          {
+            "band": 3,
+            "prompt": "Mend the capitals.",
+            "widget": {
+              "type": "punctuate",
+              "start": {
+                "text": "My Uncle lives in scotland with a Parrot called jaws."
+              },
+              "goals": [
+                {
+                  "text": [
+                    "My uncle lives in Scotland with a parrot called Jaws."
+                  ]
+                }
+              ],
+              "pens": [
+                "capital"
+              ]
+            },
+            "answer": {
+              "text": "My uncle lives in Scotland with a parrot called Jaws."
+            },
+            "answerText": "My uncle lives in Scotland with a parrot called Jaws.",
+            "explain": "Scotland and Jaws are special names."
           }
         ]
       }

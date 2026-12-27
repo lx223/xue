@@ -1,12 +1,17 @@
 // Being the editor: tap words in a piece of writing, then swap them for others or take them out. Pip reads it the way it is
-// now, and where the words change what happens, the pictures change too.
+// now, and where the words change what happens, the pictures change too, or a little theatre plays it.
 import { Button } from "@ui-sdk/react/button";
 import { Fragment, useState } from "react";
+import { sceneOf } from "../../core/making/scenes";
 import { countWords, fits, swapText, type SwapWork } from "../../core/making/swapping";
 import { speak } from "../../ui/speech";
 import { iconUrl } from "../../visuals/more";
 import { VisualView } from "../../visuals/views";
+import { LittleTheatre } from "../little-theatre";
 import { defineWidget } from "../types";
+
+/** The marks that come straight after a box. They stay on the same line as the box. */
+const marksOf = (part: string | string[] | undefined) => (typeof part === "string" ? /^[.,!?;:”"]*/.exec(part)![0] : "");
 
 export const widget = defineWidget("word-swap", ({ spec, onAnswer, onWork }) => {
   const [work, setWork] = useState<SwapWork>(spec.start);
@@ -25,7 +30,8 @@ export const widget = defineWidget("word-swap", ({ spec, onAnswer, onWork }) => 
   return (
     <div className="widget-choice sw">
       {spec.show && <VisualView visual={spec.show} />}
-      {spec.means && (
+      {spec.scene && <LittleTheatre scene={sceneOf(spec.scene, work.picked)} says={meaning?.says} />}
+      {spec.means && !spec.scene && (
         <div className="pu-means sw-means" data-size={meaning?.size} aria-live="polite">
           {meaning ? (
             <>
@@ -39,16 +45,20 @@ export const widget = defineWidget("word-swap", ({ spec, onAnswer, onWork }) => 
       )}
       <div className="sw-page" role="group" aria-label="the writing">
         {spec.parts.map((p, i) => {
-          if (typeof p === "string") return <span key={i}>{p}</span>;
+          if (typeof p === "string") return <span key={i}>{i ? p.slice(marksOf(p).length) : p}</span>;
           const n = place(i);
           const word = work.picked[n];
           return (
             <Fragment key={i}>
               {word.startsWith(" ") && " "}
-              <button type="button" aria-pressed={open === n} aria-label={word.trim() || "put words back here"} data-out={word ? undefined : true} onClick={() => setOpen(open === n ? undefined : n)}>
-                {word.trim() || "✂"}
-              </button>
-              {word.endsWith(" ") && " "}
+              <span className="sw-place">
+                <button type="button" aria-pressed={open === n} aria-label={word.trim() || "put words back here"} data-out={word ? undefined : true} onClick={() => setOpen(open === n ? undefined : n)}>
+                  {word.trim() || "✂"}
+                </button>
+                {!word.endsWith(" ") && marksOf(spec.parts[i + 1])}
+              </span>
+              <wbr />
+              {word.endsWith(" ") && ` ${marksOf(spec.parts[i + 1])}`}
             </Fragment>
           );
         })}

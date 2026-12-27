@@ -2,6 +2,7 @@
 // writing one word at a time, and hears and sees what that does to it.
 import { ICON_NAMES, type IconName } from "../content/icon-names";
 import { s } from "../schema";
+import { SCENE_PROPS, sceneProblems, type SceneProps } from "./scenes";
 
 /** Plain writing, or the words a child can choose from in that place. `""` takes the words out. */
 export type SwapPart = string | string[];
@@ -28,6 +29,8 @@ export interface SwapGoal {
 export interface SwapProps {
   parts: SwapPart[];
   means?: SwapMeaning[];
+  /** A stage above the writing that plays what it says. The pictures of `means` aren't shown then, only its words. */
+  scene?: SceneProps;
 }
 
 const PLACES = s.arr(s.obj({ place: s.int(0, 11), words: s.arr(s.str(), 1) }), 1);
@@ -55,7 +58,7 @@ export function swapIs(work: SwapWork, g: SwapGoal, spec: SwapProps & { start: S
 }
 
 /** What is wrong with the places a lesson names. */
-export function swapProblems({ parts, means, start, goals }: SwapProps & { start: SwapWork; goals: SwapGoal[] }, answer: SwapWork): string[] {
+export function swapProblems({ parts, means, scene, start, goals }: SwapProps & { start: SwapWork; goals: SwapGoal[] }, answer: SwapWork): string[] {
   const choices = choicesIn(parts);
   const out: string[] = [];
   for (const [i, words] of choices.entries()) if (new Set(words).size < Math.max(2, words.length)) out.push(`place ${i} needs two or more different choices`);
@@ -65,9 +68,11 @@ export function swapProblems({ parts, means, start, goals }: SwapProps & { start
   }
   for (const { place, words } of [...goals.map((g) => g.are ?? []), ...(means ?? []).map((m) => m.when)].flat())
     for (const w of words) if (!choices[place]?.includes(w)) out.push(`"${w}" isn't a choice in place ${place}`);
+  if (scene) out.push(...sceneProblems(scene, choices));
   return out;
 }
 export const SWAP_PROPS = {
   parts: s.arr(s.union(s.str(), s.arr(s.str(), 2, 5)), 1, 25),
   means: s.opt(s.arr(s.obj({ when: PLACES, pictures: s.arr(s.str(ICON_NAMES), 1, 5), size: s.opt(s.str(["small", "big"])), says: s.text() }), 1, 8)),
+  scene: s.opt(SCENE_PROPS),
 };

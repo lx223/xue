@@ -18,91 +18,228 @@
     "title": "Main verbs and their helpers",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "Tom is running. / Tom has run. / Tom will run."
-          }
-        },
-        "say": "Run is the action. Is, has and will are helpers."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "is am are was were / has have had / will can must"
-          }
-        },
-        "say": "Helpers come before the main verb."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "artist-palette",
-            "alt": "paint"
-          }
-        },
-        "say": "\"The girls are painting.\" I said the verb is \"girls\". What are the verbs?",
+        "say": "Every sentence has a main verb. Some have helpers too! Give this one some help.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "artist-palette",
-              "alt": "paint"
+            "type": "word-swap",
+            "parts": [
+              "The frog ",
+              [
+                "jumping",
+                "is jumping",
+                "will jump"
+              ],
+              "."
+            ],
+            "start": {
+              "picked": [
+                "jumping"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "are painting",
-                "value": "are painting"
-              },
-              {
-                "label": "girls",
-                "value": "girls"
-              },
-              {
-                "label": "the girls",
-                "value": "the girls"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "is jumping",
+                      "will jump"
+                    ]
+                  }
+                ]
               }
+            ],
+            "scene": {
+              "base": {
+                "who": "frog"
+              },
+              "does": [
+                {
+                  "jumping": {
+                    "act": "still",
+                    "says": "The frog jumping? It needs a helper!"
+                  },
+                  "is jumping": {
+                    "act": "jump",
+                    "when": "now",
+                    "says": "Is helps. It's now!"
+                  },
+                  "will jump": {
+                    "act": "jump",
+                    "when": "next",
+                    "says": "Will helps. It's still to come!"
+                  }
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "is jumping"
             ]
           },
-          "answer": "are painting",
-          "diagnose": [
-            {
-              "response": "girls",
-              "key": "noun_verb_mixup"
-            },
-            {
-              "response": "the girls",
-              "key": "noun_verb_mixup"
-            }
-          ],
           "react": {
-            "correct": "Yes! A helper and an action.",
-            "other": "What's going on? Painting. Its helper is are.",
-            "noun_verb_mixup": "One names a thing. The other says what it does. It's {answer}."
+            "correct": "Is and will are helpers. Jump is the main verb!",
+            "other": "It needs a little word before jumping."
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "Tap the helping verb.",
+        "say": "\"The girls are painting.\" I said the verb is girls! Sort out the words.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "highlight-text",
-            "text": "The baby is crying."
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
+              {
+                "name": "helper"
+              },
+              {
+                "name": "main verb"
+              },
+              {
+                "name": "not a verb"
+              }
+            ],
+            "title": "The girls are painting.",
+            "words": [
+              {
+                "text": "painting",
+                "picture": "artist-palette",
+                "at": [
+                  1
+                ],
+                "says": "That's what they do!",
+                "no": "What do they do?"
+              },
+              {
+                "text": "girls",
+                "picture": "girl",
+                "at": [
+                  2
+                ],
+                "says": "They're people, so it's a noun.",
+                "no": "It names people."
+              },
+              {
+                "text": "are",
+                "at": [
+                  0
+                ],
+                "says": "Are helps painting.",
+                "no": "It's a little word that helps."
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
+            ]
           },
-          "answer": "2",
+          "answer": {
+            "in": [
+              1,
+              2,
+              0
+            ]
+          },
           "react": {
-            "correct": "Yes! Is helps crying.",
-            "other": "The action is crying. The word that helps it is is."
+            "correct": "Are painting. The helper and the main verb work as a team!",
+            "other": "What are they doing? That's the main verb."
+          }
+        }
+      },
+      {
+        "say": "\"Dad has cooked tea.\" No, he's still at it! Change the helper AND the main verb.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-swap",
+            "parts": [
+              "Right now, Dad ",
+              [
+                "has",
+                "will",
+                "is"
+              ],
+              " ",
+              [
+                "cooked",
+                "cook",
+                "cooking"
+              ],
+              " tea."
+            ],
+            "start": {
+              "picked": [
+                "has",
+                "cooked"
+              ]
+            },
+            "goals": [
+              {
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "is"
+                    ]
+                  }
+                ],
+                "key": "p0"
+              },
+              {
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "cooking"
+                    ]
+                  }
+                ],
+                "key": "p1"
+              }
+            ],
+            "scene": {
+              "base": {
+                "who": "cook",
+                "to": "cooking",
+                "sky": "room"
+              },
+              "does": [
+                {
+                  "has": {
+                    "when": "past"
+                  },
+                  "will": {
+                    "when": "next"
+                  },
+                  "is": {
+                    "when": "now"
+                  }
+                },
+                {}
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "is",
+              "cooking"
+            ]
+          },
+          "react": {
+            "correct": "Is cooking! Each helper likes its own ending.",
+            "other": "Which ending sounds right after is?",
+            "p0": "It's happening now. Which helper says so?",
+            "p1": "Which ending sounds right after is?"
           }
         }
       }
@@ -341,6 +478,320 @@
               }
             ],
             "explain": "Here \"has\" means owns."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Pick a helper.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "We ",
+                [
+                  "the",
+                  "are",
+                  "fun"
+                ],
+                " swimming."
+              ],
+              "start": {
+                "picked": [
+                  "the"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "are"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "are"
+              ]
+            },
+            "answerText": "We are swimming.",
+            "explain": "Are helps swimming."
+          },
+          {
+            "band": 1,
+            "prompt": "Helper, or main verb?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "helper"
+                },
+                {
+                  "name": "main verb"
+                }
+              ],
+              "title": "The baby is sleeping.",
+              "words": [
+                {
+                  "text": "is",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "sleeping",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1
+              ]
+            },
+            "answerText": "helper: is; main verb: sleeping",
+            "explain": "Is helps. Sleeping is what the baby does."
+          },
+          {
+            "band": 2,
+            "prompt": "Helper, or main verb?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "helper"
+                },
+                {
+                  "name": "main verb"
+                }
+              ],
+              "title": "We will win. We have practised.",
+              "words": [
+                {
+                  "text": "win",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "will",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "practised",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "have",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                0,
+                1,
+                0
+              ]
+            },
+            "answerText": "helper: will, have; main verb: win, practised",
+            "explain": "Will and have are the helpers."
+          },
+          {
+            "band": 2,
+            "prompt": "Pick the helper that fits.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "I ",
+                [
+                  "am",
+                  "have",
+                  "will"
+                ],
+                " finished my tea."
+              ],
+              "start": {
+                "picked": [
+                  "am"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "have"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "have"
+              ]
+            },
+            "answerText": "I have finished my tea.",
+            "explain": "Have goes with finished."
+          },
+          {
+            "band": 3,
+            "prompt": "Pick the helpers that fit.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "She ",
+                [
+                  "has",
+                  "is"
+                ],
+                " singing now, and he ",
+                [
+                  "is",
+                  "will"
+                ],
+                " sing later."
+              ],
+              "start": {
+                "picked": [
+                  "has",
+                  "is"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "is"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "will"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "is",
+                "will"
+              ]
+            },
+            "answerText": "She is singing now, and he will sing later.",
+            "explain": "Is singing is now. Will sing is still to come."
+          },
+          {
+            "band": 3,
+            "prompt": "Helper, main verb, or not a verb?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "helper"
+                },
+                {
+                  "name": "main verb"
+                },
+                {
+                  "name": "not a verb"
+                }
+              ],
+              "title": "The rain had stopped.",
+              "words": [
+                {
+                  "text": "stopped",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "rain",
+                  "at": [
+                    2
+                  ]
+                },
+                {
+                  "text": "had",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                1,
+                2,
+                0
+              ]
+            },
+            "answerText": "helper: had; main verb: stopped; not a verb: rain",
+            "explain": "Had helps stopped. Rain is a noun."
           }
         ]
       }

@@ -18,107 +18,306 @@
     "title": "Am, is, are, was, were",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "now: I am   he is   we are"
-          }
-        },
-        "say": "Three words for now."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "before: I was   we were"
-          }
-        },
-        "say": "Two words for the past."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "robot",
-            "alt": "robot"
-          }
-        },
-        "say": "I wrote, \"I is a robot.\" What should it be?",
+        "say": "\"I is a robot.\" Beep! Error! Mend my robot's words.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "robot",
-              "alt": "robot"
+            "type": "word-swap",
+            "parts": [
+              "I ",
+              [
+                "is",
+                "are",
+                "am"
+              ],
+              " a robot. You ",
+              [
+                "is",
+                "are"
+              ],
+              " a girl. She ",
+              [
+                "are",
+                "is"
+              ],
+              " a cat."
+            ],
+            "start": {
+              "picked": [
+                "is",
+                "is",
+                "are"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "I am a robot.",
-                "value": "I am a robot."
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "am"
+                    ]
+                  }
+                ],
+                "key": "p0"
               },
               {
-                "label": "I is a robot.",
-                "value": "I is a robot."
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "are"
+                    ]
+                  }
+                ],
+                "key": "p1"
               },
               {
-                "label": "I are a robot.",
-                "value": "I are a robot."
+                "are": [
+                  {
+                    "place": 2,
+                    "words": [
+                      "is"
+                    ]
+                  }
+                ],
+                "key": "p2"
               }
+            ],
+            "scene": {
+              "base": {
+                "who": "robot",
+                "to": "girl",
+                "where": "beside"
+              },
+              "does": [
+                {
+                  "is": {
+                    "act": "shake",
+                    "with": [
+                      "cross-mark"
+                    ]
+                  },
+                  "are": {
+                    "act": "shake",
+                    "with": [
+                      "cross-mark"
+                    ]
+                  },
+                  "am": {
+                    "with": [
+                      "check-mark-button"
+                    ],
+                    "says": "Beep! That's better."
+                  }
+                },
+                {
+                  "is": {},
+                  "are": {}
+                },
+                {
+                  "are": {},
+                  "is": {}
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "am",
+              "are",
+              "is"
             ]
           },
-          "answer": "I am a robot.",
-          "diagnose": [
-            {
-              "response": "I is a robot.",
-              "key": "agreement_mixup"
-            },
-            {
-              "response": "I are a robot.",
-              "key": "agreement_mixup"
-            }
-          ],
           "react": {
-            "correct": "Yes! I am. Beep!",
-            "other": "I goes with am. I am a robot.",
-            "agreement_mixup": "In formal writing, the verb has to match who does it: {answer}."
+            "correct": "I am, you are, she is. All three are for now.",
+            "other": "Say it: I am, you are...",
+            "p0": "I...",
+            "p1": "You...",
+            "p2": "She..."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "sun",
-            "alt": "sun"
-          }
-        },
-        "say": "\"Last week, we ___ in Spain.\" Use was or were.",
+        "say": "Now send it back in time. Was, or were?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "show": {
-              "kind": "icon",
-              "icon": "sun",
-              "alt": "sun"
+            "type": "word-swap",
+            "parts": [
+              "Last week we ",
+              [
+                "are",
+                "was",
+                "were"
+              ],
+              " in Spain. It ",
+              [
+                "is",
+                "were",
+                "was"
+              ],
+              " hot."
+            ],
+            "start": {
+              "picked": [
+                "are",
+                "is"
+              ]
             },
-            "type": "fill-blanks",
-            "text": "{0}",
-            "blanks": [
+            "goals": [
               {
-                "input": "text"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "were"
+                    ]
+                  }
+                ],
+                "key": "p0"
+              },
+              {
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "was"
+                    ]
+                  }
+                ],
+                "key": "p1"
               }
+            ],
+            "scene": {
+              "base": {
+                "who": "airplane",
+                "to": "sun"
+              },
+              "does": [
+                {
+                  "are": {
+                    "when": "now",
+                    "says": "That's now!"
+                  },
+                  "was": {
+                    "when": "past",
+                    "says": "Lots of us say that. But not in a book!"
+                  },
+                  "were": {
+                    "when": "past",
+                    "says": "We were. Spot on!"
+                  }
+                },
+                {
+                  "is": {},
+                  "were": {},
+                  "was": {}
+                }
+              ]
+            }
+          },
+          "answer": {
+            "picked": [
+              "were",
+              "was"
             ]
           },
-          "answer": [
-            "were"
-          ],
           "react": {
-            "correct": "Yes! We were.",
-            "other": "We, in the past: were."
+            "correct": "We were, and it was!",
+            "other": "It's over. Is it one thing, or more?",
+            "p0": "We, in the past, in a book.",
+            "p1": "It, in the past."
+          }
+        }
+      },
+      {
+        "say": "Who goes with was, and who goes with were? Sort them!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
+              {
+                "name": "was"
+              },
+              {
+                "name": "were"
+              }
+            ],
+            "words": [
+              {
+                "text": "you",
+                "picture": "waving-hand",
+                "at": [
+                  1
+                ],
+                "says": "You were.",
+                "no": "Try it: you... late."
+              },
+              {
+                "text": "I",
+                "picture": "index-pointing-up",
+                "at": [
+                  0
+                ],
+                "says": "I was.",
+                "no": "Try it: I... late."
+              },
+              {
+                "text": "the bus",
+                "picture": "bus",
+                "at": [
+                  0
+                ],
+                "says": "The bus was.",
+                "no": "Just one bus."
+              },
+              {
+                "text": "they",
+                "picture": "girl",
+                "at": [
+                  1
+                ],
+                "says": "They were.",
+                "no": "Try it: they... late."
+              },
+              {
+                "text": "the dogs",
+                "picture": "dog",
+                "at": [
+                  1
+                ],
+                "says": "The dogs were.",
+                "no": "More than one dog."
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "in": [
+              1,
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          "react": {
+            "correct": "Was for one, were for more, and always were for you!",
+            "other": "Try each one with \"late\"."
           }
         }
       }
@@ -372,6 +571,313 @@
             },
             "answerText": "was",
             "explain": "Neither one was ready. Many people say \"were\" here too."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Pick the word for now.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "They ",
+                [
+                  "is",
+                  "are"
+                ],
+                " my friends."
+              ],
+              "start": {
+                "picked": [
+                  "is"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "are"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "are"
+              ]
+            },
+            "answerText": "They are my friends.",
+            "explain": "They are."
+          },
+          {
+            "band": 1,
+            "prompt": "Pick the word for the past.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "She ",
+                [
+                  "were",
+                  "is",
+                  "was"
+                ],
+                " asleep."
+              ],
+              "start": {
+                "picked": [
+                  "were"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "was"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "was"
+              ]
+            },
+            "answerText": "She was asleep.",
+            "explain": "She was."
+          },
+          {
+            "band": 2,
+            "prompt": "Was, or were?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "was"
+                },
+                {
+                  "name": "were"
+                }
+              ],
+              "words": [
+                {
+                  "text": "my nose",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "my socks",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "we",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "he",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1,
+                1,
+                0
+              ]
+            },
+            "answerText": "was: he, my nose; were: we, my socks",
+            "explain": "One nose was. Two socks were."
+          },
+          {
+            "band": 2,
+            "prompt": "Send it to the past.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "I ",
+                [
+                  "am",
+                  "was"
+                ],
+                " ill, so we ",
+                [
+                  "are",
+                  "were"
+                ],
+                " at home."
+              ],
+              "start": {
+                "picked": [
+                  "am",
+                  "are"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "was"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "were"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "was",
+                "were"
+              ]
+            },
+            "answerText": "I was ill, so we were at home.",
+            "explain": "I was, and we were."
+          },
+          {
+            "band": 3,
+            "prompt": "Pick the words that fit a book.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "You ",
+                [
+                  "was",
+                  "were"
+                ],
+                " right. The keys ",
+                [
+                  "was",
+                  "were"
+                ],
+                " in the door."
+              ],
+              "start": {
+                "picked": [
+                  "was",
+                  "was"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "were"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "were"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "were",
+                "were"
+              ]
+            },
+            "answerText": "You were right. The keys were in the door.",
+            "explain": "You were. More than one key, so were."
+          },
+          {
+            "band": 3,
+            "prompt": "Make it all about now.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "There ",
+                [
+                  "were",
+                  "are"
+                ],
+                " six eggs, but one ",
+                [
+                  "was",
+                  "is"
+                ],
+                " broken."
+              ],
+              "start": {
+                "picked": [
+                  "were",
+                  "was"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "are"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "is"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "are",
+                "is"
+              ]
+            },
+            "answerText": "There are six eggs, but one is broken.",
+            "explain": "Are for six. Is for one."
           }
         ]
       }
