@@ -99,9 +99,9 @@ const ring = (stages: Stage[], sky: string): SceneView => ({
       <>
         <rect width="360" height="264" fill={sky} />
         {stages.map((_, i) => {
-          const [x, y] = at(angle(i + 0.5), n > 5 && i % 3 === 1 ? 1.26 : 1); // clear of the names
+          const [x, y] = at(angle(i + 0.5), n > 5 && i % 3 === 1 ? 1.29 : 1); // clear of the names
           const turn = (Math.atan2(84 * Math.cos(angle(i + 0.5)), -132 * Math.sin(angle(i + 0.5))) * 180) / Math.PI;
-          return i < n - 1 || was.has("round") || n < 6 ? <path key={i} d="M-9 -9 L9 0 L-9 9Z" transform={`translate(${x} ${y}) rotate(${turn})`} fill={i === n - 1 && !was.has("round") ? "#cbd5e1" : "#475569"} /> : null;
+          return i < n - 1 || was.has("round") || n < 6 ? <path key={i} d="M-12 0 H11 M3 -8 L12 0 L3 8" transform={`translate(${x} ${y}) rotate(${turn})`} fill="none" stroke={i === n - 1 && !was.has("round") ? "#cbd5e1" : "#475569"} strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" /> : null;
         })}
         {stages.map(([flag, name, draw], i) => {
           const [x, y] = at(angle(i));
@@ -222,7 +222,7 @@ const Cone = ({ so }: { so: Set<string> }) => {
         );
       })}
       {pollen && !seeds && !gone && Array.from({ length: 22 }, (_, i) => <circle key={i} cx={130 + ((i * 47) % 150)} cy={56 + ((i * 29) % 90)} r="3.5" fill="#facc15" stroke="#a16207" strokeWidth="1" />)}
-      {gone && [[60, 150], [104, 118], [36, 196], [130, 190]].map(([x, y]) => <path key={x} d={`M${x} ${y} q18 -16 34 -4 q-12 14 -34 4Z M${x} ${y} l-7 4`} fill="#fde68a" stroke="#78350f" strokeWidth="2.5" />)}
+      {gone && [[60, 150], [112, 144], [36, 196], [130, 190]].map(([x, y]) => <path key={x} d={`M${x} ${y} q18 -16 34 -4 q-12 14 -34 4Z M${x} ${y} l-7 4`} fill="#fde68a" stroke="#78350f" strokeWidth="2.5" />)}
       <text x="82" y="116" textAnchor="middle" fontSize="16" fontWeight="800" fill={INK}>pollen cones</text>
       <text x="246" y="232" textAnchor="middle" fontSize="16" fontWeight="800" fill={INK}>seed cone</text>
     </>
