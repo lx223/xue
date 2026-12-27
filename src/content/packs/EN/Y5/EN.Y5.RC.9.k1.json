@@ -18,112 +18,272 @@
     "title": "One word, many jobs",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "[draft]: 1. a first try at writing / 2. a cold flow of air (also spelt draught)"
-          }
-        },
-        "say": "Same sound, two meanings."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Put the meaning into the sentence. Does it still make sense?"
-        },
-        "say": "That's how you test it."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "\"The judge passed a long sentence.\" I thought she'd forgotten her full stops! What does it mean here?",
+        "say": "The judge gave him a long sentence. I counted the words! Which sentence is which?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
               {
-                "label": "time in prison",
-                "value": "time in prison"
+                "name": "a group of words"
               },
               {
-                "label": "a group of words",
-                "value": "a group of words"
-              },
-              {
-                "label": "a long speech",
-                "value": "a long speech"
+                "name": "a punishment set by a court"
               }
+            ],
+            "words": [
+              {
+                "text": "That sentence has no verb.",
+                "at": [
+                  0
+                ],
+                "says": "Then it needs one!",
+                "no": "Where do you look for a verb?"
+              },
+              {
+                "text": "Her sentence was two years.",
+                "at": [
+                  1
+                ],
+                "says": "Two years in prison.",
+                "no": "Two years of writing?"
+              },
+              {
+                "text": "He got a light sentence.",
+                "at": [
+                  1
+                ],
+                "says": "It wasn't too bad.",
+                "no": "Who gives out a light one?"
+              },
+              {
+                "text": "Read the last sentence again.",
+                "at": [
+                  0
+                ],
+                "says": "It ends with a full stop.",
+                "no": "Can you read a prison?"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
             ]
           },
-          "answer": "time in prison",
-          "diagnose": [
-            {
-              "response": "a group of words",
-              "key": "other_meaning"
-            },
-            {
-              "response": "a long speech",
-              "key": "other_meaning"
-            }
-          ],
+          "answer": {
+            "in": [
+              0,
+              1,
+              1,
+              0
+            ]
+          },
           "react": {
-            "correct": "Yes! A judge gives sentences.",
-            "other": "Look at \"judge\". In court, a sentence is a punishment.",
-            "other_meaning": "That is one meaning of the word, but not here. It's {answer}."
+            "correct": "Judge, years, read, verb. Those clues made the meaning clear.",
+            "other": "What other words are in there? Where would you hear them?"
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "deciduous-tree",
-            "alt": "tree"
-          }
-        },
-        "say": "Which sentence uses \"bark\" to mean part of a tree?",
+        "say": "Words can be a noun one minute, and a verb the next. Test the meanings of bark until one works.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "deciduous-tree",
-              "alt": "tree"
+            "type": "word-swap",
+            "parts": [
+              "“Halt!” ",
+              [
+                "barked",
+                "covered with bark",
+                "snapped"
+              ],
+              " the captain. The dog hid behind the ",
+              [
+                "bark",
+                "tree's rough coat",
+                "loud woof"
+              ],
+              "."
+            ],
+            "start": {
+              "picked": [
+                "barked",
+                "bark"
+              ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "The bark was rough and grey.",
-                "value": "The bark was rough and grey."
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "snapped"
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "tree's rough coat"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "means": [
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "covered with bark"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "deciduous-tree",
+                  "speech-balloon"
+                ],
+                "says": "The captain put wood on it?"
               },
               {
-                "label": "I heard a bark.",
-                "value": "I heard a bark."
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "snapped"
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "loud woof"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "dog",
+                  "speech-balloon"
+                ],
+                "says": "He hid behind a noise? Clever dog!"
               },
               {
-                "label": "Don't bark at me!",
-                "value": "Don't bark at me!"
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "snapped"
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "tree's rough coat"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "dog",
+                  "deciduous-tree"
+                ],
+                "says": "That makes sense, both times!"
               }
             ]
           },
-          "answer": "The bark was rough and grey.",
-          "diagnose": [
-            {
-              "response": "I heard a bark.",
-              "key": "other_meaning"
-            },
-            {
-              "response": "Don't bark at me!",
-              "key": "other_meaning"
-            }
-          ],
+          "answer": {
+            "picked": [
+              "snapped",
+              "tree's rough coat"
+            ]
+          },
           "react": {
-            "correct": "Yes! Trees wear bark.",
-            "other": "Rough and grey: that's the skin of a tree.",
-            "other_meaning": "That is one meaning of the word, but not here. It's {answer}."
+            "correct": "Barked was how he spoke. Bark was part of a tree. You used the grammar AND the story!",
+            "other": "Is it something he did, or a thing to hide behind?"
+          }
+        }
+      },
+      {
+        "say": "Here are three meanings of fair. Which one does each sentence need?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-homes",
+            "look": "boxes",
+            "homes": [
+              {
+                "name": "just, treating people equally"
+              },
+              {
+                "name": "pale"
+              },
+              {
+                "name": "quite good, but not great"
+              }
+            ],
+            "words": [
+              {
+                "text": "Everyone had a fair share.",
+                "at": [
+                  0
+                ],
+                "says": "The same for all!",
+                "no": "Were the shares pale?"
+              },
+              {
+                "text": "Her spelling is fair, but it could be better.",
+                "at": [
+                  2
+                ],
+                "says": "Not bad!",
+                "no": "Look at what comes after the comma."
+              },
+              {
+                "text": "He burns easily, as his skin is so fair.",
+                "at": [
+                  1
+                ],
+                "says": "Hat and sun cream!",
+                "no": "What sort of skin burns?"
+              },
+              {
+                "text": "It's not fair to change the rules.",
+                "at": [
+                  0
+                ],
+                "says": "We agreed them!",
+                "no": "What's wrong with changing the rules?"
+              }
+            ],
+            "start": {
+              "in": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "in": [
+              0,
+              2,
+              1,
+              0
+            ]
+          },
+          "react": {
+            "correct": "You read on past the comma, and found the clue. That's what good readers do!",
+            "other": "Swap in just, pale or quite good."
           }
         }
       }
@@ -382,6 +542,325 @@
               }
             ],
             "explain": "That's a pun!"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Which current is it?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "happening now"
+                },
+                {
+                  "name": "moving water"
+                }
+              ],
+              "words": [
+                {
+                  "text": "Who is the current champion?",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "The current pulled the boat along.",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1
+              ]
+            },
+            "answerText": "happening now: Who is the current champion?; moving water: The current pulled the boat along.",
+            "explain": "The current champion is the champion now."
+          },
+          {
+            "band": 1,
+            "prompt": "Swap in the meaning that fits.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The ",
+                [
+                  "patient",
+                  "calm when waiting",
+                  "ill person"
+                ],
+                " was taken to a ward."
+              ],
+              "start": {
+                "picked": [
+                  "patient"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "ill person"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "ill person"
+              ]
+            },
+            "answerText": "The ill person was taken to a ward.",
+            "explain": "Someone who is treated in hospital is a patient."
+          },
+          {
+            "band": 2,
+            "prompt": "Which strike is it?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "to hit"
+                },
+                {
+                  "name": "to stop work as a protest"
+                },
+                {
+                  "name": "to come into your mind"
+                }
+              ],
+              "words": [
+                {
+                  "text": "Lightning can strike a tree.",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "It strikes me that we're lost.",
+                  "at": [
+                    2
+                  ]
+                },
+                {
+                  "text": "The drivers are on strike.",
+                  "at": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                2,
+                1
+              ]
+            },
+            "answerText": "to hit: Lightning can strike a tree.; to stop work as a protest: The drivers are on strike.; to come into your mind: It strikes me that we're lost.",
+            "explain": "Drivers on strike have stopped working."
+          },
+          {
+            "band": 2,
+            "prompt": "Swap in the meanings that fit.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "We ",
+                [
+                  "set",
+                  "put down",
+                  "got hard"
+                ],
+                " the tray on the table, while the jelly ",
+                [
+                  "set",
+                  "put down",
+                  "went firm"
+                ],
+                "."
+              ],
+              "start": {
+                "picked": [
+                  "set",
+                  "set"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "put down"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "went firm"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "put down",
+                "went firm"
+              ]
+            },
+            "answerText": "We put down the tray on the table, while the jelly went firm.",
+            "explain": "Jelly sets when it goes firm."
+          },
+          {
+            "band": 3,
+            "prompt": "Which grave is it?",
+            "widget": {
+              "type": "word-homes",
+              "look": "boxes",
+              "homes": [
+                {
+                  "name": "very serious"
+                },
+                {
+                  "name": "where someone is buried"
+                }
+              ],
+              "words": [
+                {
+                  "text": "She had grave news.",
+                  "at": [
+                    0
+                  ]
+                },
+                {
+                  "text": "They put flowers on the grave.",
+                  "at": [
+                    1
+                  ]
+                },
+                {
+                  "text": "You're in grave danger!",
+                  "at": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "in": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "in": [
+                0,
+                1,
+                0
+              ]
+            },
+            "answerText": "very serious: She had grave news., You're in grave danger!; where someone is buried: They put flowers on the grave.",
+            "explain": "Grave news is very serious news."
+          },
+          {
+            "band": 3,
+            "prompt": "Swap in the meanings that fit.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The ",
+                [
+                  "minute",
+                  "sixty seconds",
+                  "tiny"
+                ],
+                " spider was hard to spot in the ",
+                [
+                  "dim",
+                  "badly lit",
+                  "not clever"
+                ],
+                " cave."
+              ],
+              "start": {
+                "picked": [
+                  "minute",
+                  "dim"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "tiny"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "badly lit"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "tiny",
+                "badly lit"
+              ]
+            },
+            "answerText": "The tiny spider was hard to spot in the badly lit cave.",
+            "explain": "Said another way, minute means tiny."
           }
         ]
       }

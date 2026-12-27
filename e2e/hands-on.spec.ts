@@ -1160,3 +1160,38 @@ test("in a conversation, a reply that falls flat is answered too, and one that f
   await button(page, "It bit my bag! Did you see any?").click();
   await expect(bubble(page)).toContainText("Four in a row!");
 });
+
+test("words climb a ladder, and the bars show when the order is wrong", async ({ page }) => {
+  await openChosenLesson(page, "Y3", "Weak, strong, strongest", /^Stories and reading/);
+  const rung = (n: number) => page.locator(`.ho-slot[data-home="${n}"]`);
+  const put = async (word: string, n: number) => {
+    await button(page, word).click();
+    await rung(n).click();
+  };
+  await put("devastated", 0);
+  await put("upset", 1);
+  await put("miserable", 2);
+  await put("annoyed", 3);
+  await expect(page.locator(".ho-note")).toContainText("The bars go up and down!");
+  await expectFits(page, "a ladder");
+  await rung(3).click(); // annoyed, which changes places with devastated
+  await rung(0).click();
+  await expect(rung(3)).toContainText("devastated");
+  await expect(bubble(page)).toContainText("Devastated is right at the top.");
+});
+
+test("a word put next to the wrong partner says why, and comes back", async ({ page }) => {
+  await openChosenLesson(page, "Y1", "Same or opposite?", /^Stories and reading/);
+  await button(page, "cold").click();
+  await page.getByRole("button", { name: "next to big" }).click();
+  await expect(page.locator(".ho-note")).toContainText("Is that the opposite?");
+  await expect(page.locator(".ho-tray")).toContainText("cold");
+  await button(page, "cold").click();
+  await page.getByRole("button", { name: "next to hot" }).click();
+  await expect(page.locator(".ho-note")).toContainText("Cold is the opposite of hot.");
+  await button(page, "small").click();
+  await page.getByRole("button", { name: "next to big" }).click();
+  await button(page, "sad").click();
+  await page.getByRole("button", { name: "next to happy" }).click();
+  await expect(bubble(page)).toContainText("Opposites are as different as can be!");
+});
