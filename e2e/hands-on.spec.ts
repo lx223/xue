@@ -1142,3 +1142,21 @@ test("the listeners react to how a line is said, and a line that works opens the
   await choose("How loud?", "whisper");
   await expect(bubble(page)).toContainText("The joke needed him to go quiet.");
 });
+
+test("in a conversation, a reply that falls flat is answered too, and one that fits keeps it going", async ({ page }) => {
+  await openChosenLesson(page, "Y2", "Stay with the topic", /^Listening and talking/);
+  const log = page.getByRole("log");
+  await expect(log).toContainText("I fed a lamb at the farm!");
+  await button(page, "My shoes are new!").click();
+  await expect(log).toContainText("Oh. Bye, then.");
+  await expect(page.locator(".cv-ball")).toContainText("Oops!");
+  await button(page, "Was the lamb soft?").click();
+  await expect(log).not.toContainText("My shoes are new!");
+  await expect(log).toContainText("It drank a whole bottle!");
+  await expect(page.locator(".cv-ball")).toContainText("1 in a row");
+  await expectFits(page, "a conversation");
+  await button(page, "Did it pull hard?").click();
+  await button(page, "Yes, a goose chased me!").click();
+  await button(page, "It bit my bag! Did you see any?").click();
+  await expect(bubble(page)).toContainText("Four in a row!");
+});
