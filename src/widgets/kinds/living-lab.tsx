@@ -34,7 +34,7 @@ export const widget = defineWidget("living-lab", ({ spec, onAnswer, onWork }) =>
       {spec.show && <VisualView visual={spec.show} />}
       <div className="lv-scene" style={{ aspectRatio: `360 / ${high}` }}>
         <svg viewBox={`0 0 360 ${high}`} aria-hidden>
-          <Back so={now.so} />
+          <Back so={now.so} was={now.was} />
         </svg>
         {Object.entries(places).map(([id, [x, y]]) =>
           can.includes(id) ? (
@@ -43,7 +43,7 @@ export const widget = defineWidget("living-lab", ({ spec, onAnswer, onWork }) =>
             </button>
           ) : null,
         )}
-        {at && (
+        {at && token && (
           <span className="lv-token" style={spot(places[at][0] + (places[at][2] ?? 0), places[at][1] + (places[at][3] ?? 24))} aria-hidden>
             {token(now.so)}
           </span>

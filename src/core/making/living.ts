@@ -1,6 +1,7 @@
 // Inside a living thing: a place where the child does one step at a time, and sees what each one changes. Every step can be tried. One that
 // can't work yet says why, and changes nothing.
 import { s } from "../schema";
+import { CYCLES } from "./life-cycles";
 
 interface Act {
   /** On the button. */
@@ -10,7 +11,7 @@ interface Act {
   /** What becomes so, and (with `!`) what no longer is. The first that fits is what happens. */
   then: [when: string, change: string, says: string][];
 }
-interface Scene {
+export interface Scene {
   /** What is so at the start. */
   start: string;
   acts: Record<string, Act>;
@@ -59,6 +60,7 @@ export const SCENES = {
       kidneys: { label: "Kidneys", not: [["at:kidneys", "The blood is there already."], HOME, TIRED], then: [["waste", `${drop}at:kidneys !waste clean`, "The kidneys clean the waste out of the blood. It turns into wee!"], ["", `${drop}at:kidneys clean`, "The kidneys check the blood. There's hardly any waste in it."]] },
     },
   },
+  ...CYCLES,
 } satisfies Record<string, Scene>;
 export type SceneName = keyof typeof SCENES;
 export const sceneOf = (spec: { scene: SceneName }): Scene => SCENES[spec.scene];

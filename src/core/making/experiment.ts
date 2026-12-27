@@ -3,6 +3,7 @@
 import { s } from "../schema";
 import { FAIR_TESTS } from "./fair-tests";
 import { BODY_TESTS } from "./body-tests";
+import { CYCLE_TESTS } from "./cycle-tests";
 import { HABITAT_TESTS } from "./habitat-tests";
 
 export interface Reading {
@@ -65,6 +66,7 @@ export const RIGS = {
   ...FAIR_TESTS,
   ...HABITAT_TESTS,
   ...BODY_TESTS,
+  ...CYCLE_TESTS,
   force: {
     dials: { thing: { name: "The thing", options: { trolley: "a trolley", rolling: "a trolley rolling to me", sponge: "a sponge", wall: "a wall" } }, force: { name: "The force", options: { push: "push", pull: "pull" } } },
     measures: "What happened",
