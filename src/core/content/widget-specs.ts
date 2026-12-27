@@ -838,6 +838,8 @@ export const MORE_WIDGET_SPECS: Record<T, SpecDef> = {
   "cut-stick": maker("cut-stick"),
   "spell-shop": maker("spell-shop"),
   "side-by-side": maker("side-by-side"),
+  "fold-and-cut": maker("fold-and-cut"),
+  "hide-and-seek": maker("hide-and-seek"),
   "pretend-screen": maker("pretend-screen"),
   "network-build": maker("network-build"),
   "search-engine": maker("search-engine"),

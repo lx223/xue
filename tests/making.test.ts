@@ -27,6 +27,9 @@ import { CYCLE_TESTS } from "../src/core/making/cycle-tests";
 import { PAST_TESTS } from "../src/core/making/past-tests";
 import { type SceneName, SCENES, type SceneProps, stepProblems, stepsAre, stepsNow } from "../src/core/making/living";
 import { canFeed, chainNow, feedIs, feedProblems, type FeedProps, LIVES, webNow } from "../src/core/making/feeding";
+import { equal, type FoldGoal, foldIs, foldProblems, type FoldProps, type FoldWork, matches, type PaperName, parts } from "../src/core/making/folding";
+import { hideIs, hideNow, hideProblems, type HideProps } from "../src/core/making/hiding";
+import { factsOf, FLATS } from "../src/core/making/shapes";
 import { answers, ASKS, finds, LOOKS, THINGS } from "../src/core/making/things";
 import { cutStrip, paintOut, pasteIn, relight, thinksNow, trickIs, trickProblems, type TrickProps } from "../src/core/making/tricks";
 import { addClip, dropClip, lengthOf, moveClip, secondsOf, trimClip, videoIs, videoProblems, type VideoProps } from "../src/core/making/video";
@@ -1454,5 +1457,75 @@ describe("two things side by side", () => {
     expect(wrong({ ...ribbons, less: true }, { at: [0, 3] }, { at: [0, 0], pick: "b" })).toEqual(["signs always say which is greater, so `less` needs words"]);
     expect(wrong({ ...ribbons, names: ["Red", "Red"] }, { at: [0, 3] }, { at: [0, 0], pick: "a" })[0]).toContain('both are called "Red"');
     expect(wrong({ look: { kind: "bars", make: ["1/2", "1/5"], cuts: [2, 3] } }, {}, { pick: "a" })).toEqual(['"1/5" needs a bar cut into 5']);
+  });
+});
+
+describe("shapes to sort", () => {
+  it("knows a square on its corner, and a square that is only nearly joined up", () => {
+    expect(factsOf(FLATS["square-tilted"])).toMatchObject({ sides: "4", corners: "all", equal: "yes" });
+    expect(factsOf(FLATS.rhombus)).toMatchObject({ corners: "none", equal: "yes" });
+    expect(factsOf(FLATS["triangle-right"])).toMatchObject({ sides: "3", corners: "some" });
+    expect(factsOf(FLATS["open-square"]).joins).toBe("no");
+    for (const name of ["pentagon", "hexagon", "octagon"]) expect(factsOf(FLATS[name]).equal, name).toBe("yes"); // near enough: they are drawn with whole numbers
+    expect(answers("square-tilted", "square")).toBe(true);
+    expect(answers("rectangle-tilted", "oblong")).toBe(true);
+  });
+  it("gives a real thing what its solid does", () => {
+    expect(finds("party-hat", "print")).toBe("It prints a circle.");
+    expect(answers("tin", "stacks")).toBe(true);
+    expect(answers("dice", "prints-square")).toBe(true);
+    expect(finds("dice", "roll")).toBe("It tumbles, and stops."); // its own words
+  });
+});
+
+describe("folding and cutting", () => {
+  const up = { turn: 0, at: 0 };
+  it("knows every line of symmetry, and nothing else", () => {
+    const found = (name: PaperName) => [0, 1, 2, 3].filter((turn) => matches(name, { turn, at: 0 }));
+    expect(found("square")).toEqual([0, 1, 2, 3]);
+    expect(found("rectangle")).toEqual([0, 2]);
+    expect(found("slanted shape")).toEqual([]);
+    expect(found("arrow")).toEqual([2]);
+    for (const name of ["butterfly", "heart", "tree", "house", "leaf", "triangle"] as const) expect(found(name), name).toEqual([0]);
+    for (const name of ["house with one window", "flag", "cup", "mitten"] as const) for (const turn of [0, 1, 2, 3]) for (const at of [-2, -1, 0, 1, 2]) expect(matches(name, { turn, at }), name).toBe(false);
+  });
+  it("cuts equal parts, or parts that are not", () => {
+    expect(equal(parts("cake", [up]))).toBe(true);
+    expect(equal(parts("cake", [{ turn: 0, at: 1 }]))).toBe(false);
+    expect(parts("pizza", [up, { turn: 2, at: 0 }])).toHaveLength(4);
+    expect(equal(parts("rectangle", [-2, 0, 2].map((at) => ({ turn: 0, at }))))).toBe(true);
+    expect(equal(parts("slanted shape", [up]))).toBe(true); // equal, but it doesn't fold
+  });
+  it("wants different folds, and a fold that is still there", () => {
+    const spec: FoldProps = { paper: "square", by: "fold" };
+    expect(foldIs({ line: up, folds: [up, up] }, { found: 2 }, spec)).toBe(false);
+    expect(foldIs({ line: up, folds: [up, { turn: 2, at: 0 }] }, { found: 2 }, spec)).toBe(true);
+    expect(foldIs({ line: up, folds: [{ turn: 0, at: 1 }] }, { wonky: true }, spec)).toBe(false); // the line was moved, so it's flat again
+  });
+  it("finds what is wrong in a lesson", () => {
+    const wrong = (spec: FoldProps, answer: FoldWork, goal: FoldGoal) => foldProblems({ ...spec, start: { line: up }, goals: [goal] }, answer);
+    expect(wrong({ paper: "heart", by: "cut" }, { line: up, cuts: [up] }, { parts: 2 })).toEqual(["the heart can only be folded"]);
+    expect(wrong({ paper: "cake", by: "cut" }, { line: up, cuts: [up], on: [0] }, { on: 1 })).toEqual(["a goal has coloured parts, so it needs `colour`"]);
+    expect(wrong({ paper: "cake", by: "cut" }, { line: up }, { found: 1 })).toEqual(["a goal can't be reached by cutting"]);
+  });
+});
+
+describe("hide and seek", () => {
+  const who = { icon: "cat", name: "Mittens" } as const;
+  it("goes on to the next clue only when the spot is right", () => {
+    const spec: HideProps = { place: "box", who, by: "put", clues: ["behind the box", "outside the box"] };
+    expect(hideNow(spec, { did: ["front"] })).toMatchObject({ turn: 0, ok: false, note: "Oh! That's in front of the box." });
+    expect(hideNow(spec, { did: ["front", "behind"] })).toMatchObject({ turn: 1, ok: true });
+    expect(hideIs({ did: ["behind", "left"] }, { done: true }, spec)).toBe(true); // next to it is outside it too
+  });
+  it("looks where the child says", () => {
+    const spec: HideProps = { place: "shelves", who, by: "tell", clues: ["bottom"], words: ["at the top", "at the bottom"] };
+    expect(hideNow(spec, { did: ["at the top"] }).note).toBe("At the top? Nobody's there!");
+    expect(hideIs({ did: ["at the top", "at the bottom"] }, { done: true }, spec)).toBe(true);
+  });
+  it("finds what is wrong in a lesson", () => {
+    const start = { did: [] };
+    expect(hideProblems({ place: "table", who, by: "put", clues: ["inside the box"], start, goals: [{ done: true }] }, start)).toEqual(['there is no "inside the box" with the table']);
+    expect(hideProblems({ place: "row", who, by: "tell", clues: ["left"], words: ["in the middle", "on the right"], start, goals: [{ done: true }] }, start)).toEqual(['nothing in `words` is true of "left"']);
   });
 });

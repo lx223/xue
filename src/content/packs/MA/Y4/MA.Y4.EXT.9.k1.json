@@ -18,152 +18,168 @@
     "title": "Flat or solid?",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "shape",
-                "shape": "square"
-              },
-              {
-                "kind": "shape",
-                "shape": "cube"
-              }
-            ]
-          }
-        },
-        "say": "A square drawn on a sign is flat. A cube can hold {items}. It takes up space.",
-        "seconds": 8
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "volume"
-        },
-        "say": "Volume is how much space a solid thing takes up.",
-        "seconds": 5
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "shape",
-                "shape": "circle"
-              },
-              {
-                "kind": "shape",
-                "shape": "sphere"
-              }
-            ]
-          }
-        },
-        "say": "A circle has area but no volume. A ball has volume.",
-        "seconds": 6
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "shape",
-            "shape": "rectangle"
-          }
-        },
-        "say": "This rectangle is big, so it has a big volume! What does it really have?",
-        "seconds": 7,
+        "say": "What takes up space in the playground? Try to fill each thing with water.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "shape",
-              "shape": "rectangle"
+            "type": "sorting-game",
+            "game": "boxes",
+            "things": [
+              "cube",
+              "square",
+              "cylinder",
+              "circle"
+            ],
+            "asks": [
+              "solid",
+              "flat"
+            ],
+            "looks": [
+              "room"
+            ],
+            "start": {
+              "did": []
             },
-            "options": [
+            "goals": [
               {
-                "label": "area",
-                "value": "area"
+                "looked": [
+                  "cube",
+                  "square",
+                  "cylinder",
+                  "circle"
+                ],
+                "key": "look"
               },
               {
-                "label": "volume",
-                "value": "volume"
+                "placed": true
               }
             ]
           },
-          "answer": "area",
-          "diagnose": [
-            {
-              "response": "volume",
-              "key": "area_as_volume"
-            }
-          ],
+          "answer": {
+            "did": [
+              "cube?room",
+              "cube>solid",
+              "square?room",
+              "square>flat",
+              "cylinder?room",
+              "cylinder>solid",
+              "circle?room",
+              "circle>flat"
+            ]
+          },
           "react": {
-            "correct": "Yes! It is flat, so it covers space but doesn't fill it.",
-            "area_as_volume": "That's what I said! But it's flat. It only has area.",
-            "other": "It's flat. Flat shapes have area, not volume."
+            "correct": "Volume is how much space a solid thing takes up. Flat shapes don't have any!",
+            "other": "Tap a shape. Then try to fill it.",
+            "look": "Try to fill every one first."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "icon",
-                "icon": "red-apple"
-              },
-              {
-                "kind": "shape",
-                "shape": "triangle"
-              }
-            ]
-          }
-        },
-        "say": "Your turn. Which one has volume?",
-        "seconds": 5,
+        "say": "This rectangle is big, so I say it has a big volume! Try to fill it.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "row",
-              "items": [
-                {
-                  "kind": "icon",
-                  "icon": "red-apple"
-                },
-                {
-                  "kind": "shape",
-                  "shape": "triangle"
-                }
+            "type": "sorting-game",
+            "game": "boxes",
+            "things": [
+              "rectangle",
+              "cuboid",
+              "ball",
+              "dice"
+            ],
+            "asks": [
+              "solid",
+              "flat"
+            ],
+            "looks": [
+              "room"
+            ],
+            "start": {
+              "did": [
+                "rectangle>solid"
               ]
             },
-            "options": [
+            "goals": [
               {
-                "label": "the apple",
-                "value": "the apple"
+                "placed": [
+                  "rectangle"
+                ],
+                "looked": [
+                  "rectangle"
+                ],
+                "key": "fix"
               },
               {
-                "label": "the triangle",
-                "value": "the triangle"
+                "placed": true
               }
             ]
           },
-          "answer": "the apple",
-          "diagnose": [
-            {
-              "response": "the triangle",
-              "key": "area_as_volume"
-            }
-          ],
+          "answer": {
+            "did": [
+              "rectangle>solid",
+              "rectangle?room",
+              "rectangle>flat",
+              "cuboid>solid",
+              "ball>solid",
+              "dice>solid"
+            ]
+          },
           "react": {
-            "correct": "Yes! You can hold an apple, and it fills some space.",
-            "area_as_volume": "The triangle is flat, so it has no volume. The apple is solid.",
-            "other": "An apple is solid. The triangle is flat."
+            "correct": "It has a big area, but no volume. Even a tiny dice has more!",
+            "other": "Try to fill each one.",
+            "fix": "Tap the green rectangle. Then try to fill it."
+          }
+        }
+      },
+      {
+        "say": "Each solid has a flat shape that looks like it. Who's who? Send them down the path.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "sorting-game",
+            "game": "key",
+            "things": [
+              "sphere",
+              "circle",
+              "cube",
+              "square"
+            ],
+            "asks": [],
+            "key": {
+              "": "solid-thing",
+              "y": "round",
+              "n": "round"
+            },
+            "ends": {
+              "yy": "Round, with volume",
+              "yn": "Square, with volume",
+              "ny": "Round, only area",
+              "nn": "Square, only area"
+            },
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "placed": true
+              }
+            ]
+          },
+          "answer": {
+            "did": [
+              "sphere:y",
+              "sphere:y",
+              "circle:n",
+              "circle:y",
+              "cube:y",
+              "cube:n",
+              "square:n",
+              "square:n"
+            ]
+          },
+          "react": {
+            "correct": "A circle has area. A sphere has volume. Now you know the difference!",
+            "other": "Is it a solid? Think about it first."
           }
         }
       }
@@ -369,6 +385,231 @@
           "reason": "less familiar solids and flat shapes",
           "when": "i >= 3"
         }
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Which ones have volume?",
+            "widget": {
+              "type": "sorting-game",
+              "game": "boxes",
+              "things": [
+                "ball",
+                "triangle",
+                "tin"
+              ],
+              "asks": [
+                "solid",
+                "flat"
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "placed": true
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "ball>solid",
+                "triangle>flat",
+                "tin>solid"
+              ]
+            },
+            "answerText": "Has volume: ball, tin. Flat: only area: blue shape.",
+            "explain": "Solid things take up space."
+          },
+          {
+            "band": 1,
+            "prompt": "Which ones only have area?",
+            "widget": {
+              "type": "sorting-game",
+              "game": "boxes",
+              "things": [
+                "rectangle-tall",
+                "cone",
+                "oval"
+              ],
+              "asks": [
+                "solid",
+                "flat"
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "placed": true
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "rectangle-tall>flat",
+                "cone>solid",
+                "oval>flat"
+              ]
+            },
+            "answerText": "Has volume: cone. Flat: only area: orange shape, purple shape.",
+            "explain": "Flat shapes cover ground, but they don't take up space."
+          },
+          {
+            "band": 2,
+            "prompt": "What is the secret rule?",
+            "widget": {
+              "type": "sorting-game",
+              "game": "rule",
+              "things": [
+                "cube",
+                "square",
+                "cone",
+                "sphere",
+                "circle"
+              ],
+              "asks": [
+                "solid",
+                "cube",
+                "cone"
+              ],
+              "secret": "solid",
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "solved": 2,
+                  "fed": 3
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "cube",
+                "square",
+                "cone",
+                "=solid"
+              ]
+            },
+            "answerText": "The rule is: has volume.",
+            "explain": "Things with volume go in."
+          },
+          {
+            "band": 2,
+            "prompt": "Has it got volume, a curve, or both?",
+            "widget": {
+              "type": "sorting-game",
+              "game": "hoops",
+              "things": [
+                "sphere",
+                "cuboid",
+                "pyramid"
+              ],
+              "asks": [
+                "solid",
+                "curvy"
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "placed": true
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "sphere>ab",
+                "cuboid>a",
+                "pyramid>a"
+              ]
+            },
+            "answerText": "Has volume: cuboid, pyramid. Both: sphere.",
+            "explain": "They all have volume. Only the sphere is curved."
+          },
+          {
+            "band": 3,
+            "prompt": "The rectangle is in the wrong box. Sort them all.",
+            "widget": {
+              "type": "sorting-game",
+              "game": "boxes",
+              "things": [
+                "rectangle",
+                "soap",
+                "octagon",
+                "prism"
+              ],
+              "asks": [
+                "solid",
+                "flat"
+              ],
+              "start": {
+                "did": [
+                  "rectangle>solid"
+                ]
+              },
+              "goals": [
+                {
+                  "placed": true
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                "rectangle>solid",
+                "rectangle>flat",
+                "soap>solid",
+                "octagon>flat",
+                "prism>solid"
+              ]
+            },
+            "answerText": "Has volume: soap, prism. Flat: only area: green shape, purple shape.",
+            "explain": "However big it is, a flat shape has no volume."
+          },
+          {
+            "band": 3,
+            "prompt": "Find a question that makes two groups of the same size.",
+            "widget": {
+              "type": "sorting-game",
+              "game": "tree",
+              "things": [
+                "cube",
+                "square",
+                "sphere",
+                "circle",
+                "triangle-down",
+                "pyramid"
+              ],
+              "asks": [
+                "solid-thing",
+                "cube",
+                "sphere"
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "even": true
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                ":solid-thing"
+              ]
+            },
+            "answerText": "Ask: Is it a solid?",
+            "explain": "3 are solid, and 3 are flat."
+          }
+        ]
       }
     }
   ],
