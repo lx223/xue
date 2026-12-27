@@ -24,6 +24,9 @@ import { answers, ASKS, finds, LOOKS, THINGS } from "../src/core/making/things";
 import { cutStrip, paintOut, pasteIn, relight, thinksNow, trickIs, trickProblems, type TrickProps } from "../src/core/making/tricks";
 import { addClip, dropClip, lengthOf, moveClip, secondsOf, trimClip, videoIs, videoProblems, type VideoProps } from "../src/core/making/video";
 import { actsNow, doAct, goBack, markRow, pretendIs, pretendProblems, type PretendProps, rowsNow } from "../src/core/making/pretend";
+import {
+  cutIs, cutProblems, type CutProps, cutsOf, inWindow, machineIs, machineProblems, type MachineProps, pop, roll, snip, squashIs, squashProblems, squashText,
+} from "../src/core/making/words";
 import { couple, shunt, trainIs, trainProblems, type TrainProps, trainText, uncouple } from "../src/core/making/train";
 import { change, chanceIs, chanceProblems, likely, sum, tryIt } from "../src/core/making/chance";
 import { type Dot, type Move, moveIs, moveProblems, type MoveProps, type MoveWork, placeOf, tell } from "../src/core/making/moving";
@@ -1002,6 +1005,66 @@ describe("rocks, fossils and families", () => {
     expect(["coat", "legs", "whistle", "nick"].map((what) => read("passed", { what }))).toEqual([4, 4, 0, 0]);
     const ages = ["A", "B", "C", "D"].map((dig) => read("strata", { dig }));
     expect(ages).toEqual([...ages].sort((a, b) => a - b));
+  });
+});
+
+describe("a word machine", () => {
+  const spec: MachineProps & { start: { tiles: string[]; made: string[] } } = {
+    columns: [["c", "h"], ["a", "o"], ["t"], ["", "e"]],
+    words: { cat: { pictures: ["cat"] }, hat: {}, cot: {}, hot: {}, hate: { word: "hate" }, cote: { wrong: true, says: "It's spelt coat." } },
+    start: { tiles: ["c", "a", "t", ""], made: [] },
+  };
+  it("counts each new word once, and only words", () => {
+    let work = roll(spec, spec.start, 1, "o");
+    work = roll(spec, work, 3, "e"); // cote
+    expect(inWindow(spec, work)).toMatchObject({ word: "cote", known: true, wrong: true });
+    work = roll(spec, work, 0, "h"); // hote
+    expect(inWindow(spec, work).known).toBe(false);
+    work = roll(spec, roll(spec, work, 3, ""), 0, "c"); // hot, cot again
+    expect(work).toEqual({ tiles: ["c", "o", "t", ""], made: ["cot", "hot"] });
+    work = roll(spec, work, 1, "a"); // back to the start, which doesn't count
+    expect(machineIs(work, { made: 2, through: ["hot"], word: ["cat"] }, spec)).toBe(true);
+    expect(machineIs(work, { made: 3 }, spec)).toBe(false);
+    expect(machineIs(work, { through: ["hat"] }, spec)).toBe(false);
+  });
+  it("finds mistakes in a lesson", () => {
+    const answer = { tiles: ["h", "a", "t", ""], made: ["hat"] };
+    expect(machineProblems({ ...spec, goals: [{ word: ["hat"] }] }, answer)).toEqual([]);
+    expect(machineProblems({ ...spec, goals: [{ word: ["dog"] }] }, { ...answer, made: [] })).toHaveLength(2);
+    expect(machineProblems({ ...spec, words: { ...spec.words, dog: {}, cate: { wrong: true } }, line: "no gap", goals: [] }, { tiles: ["h"], made: ["cote"] })).toHaveLength(5);
+  });
+});
+
+describe("scissors for a word", () => {
+  const spec: CutProps = { word: "unkind", by: "parts" };
+  it("cuts between any two letters, and glues again", () => {
+    let work = snip(spec, { pieces: ["unkind"] }, 4);
+    work = snip(spec, work, 2);
+    expect(work).toEqual({ pieces: ["un", "ki", "nd"] });
+    expect(cutsOf(work)).toEqual([2, 4]);
+    expect(snip(spec, work, 4)).toEqual({ pieces: ["un", "kind"] });
+  });
+  it("marks the pieces, one piece, or how many", () => {
+    expect(cutIs({ pieces: ["un", "kind"] }, { pieces: [["un", "kind"]], has: ["un"], count: 2 })).toBe(true);
+    expect(cutIs({ pieces: ["unk", "ind"] }, { count: 2 })).toBe(true);
+    expect(cutIs({ pieces: ["unk", "ind"] }, { has: ["un"] })).toBe(false);
+    expect(cutProblems({ ...spec, start: { pieces: ["unkind"] }, goals: [{ pieces: [["un", "kin"]], has: ["re"] }] }, { pieces: ["un", "kind"] })).toHaveLength(2);
+  });
+});
+
+describe("a word squasher", () => {
+  const says = (words: string, ...out: number[]) => squashText({ words }, { out });
+  it("puts one apostrophe where the letters were", () => {
+    expect(says("do not")).toBe("do not");
+    expect(says("do not", 4)).toBe("don't");
+    expect(says("they will", 5, 6)).toBe("they'll");
+    expect(says("I would", 2, 3, 4, 5)).toBe("I'd");
+    expect(says("do not", 1, 4)).toBe("d'n't");
+  });
+  it("puts all the letters behind an apostrophe back", () => {
+    expect(pop({ out: [5, 6] }, [5, 6])).toEqual({ out: [] });
+    expect(squashIs(pop({ out: [] }, [4]), { says: ["don't"] }, { words: "do not" })).toBe(true);
+    expect(squashProblems({ words: "dont", start: { out: [] }, goals: [] }, { out: [9] })).toHaveLength(2);
   });
 });
 

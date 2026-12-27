@@ -1,4 +1,4 @@
-// The tools children make things with: a keyboard, a camera, a film, a recording, a drawing, a website, a piece of writing, a pegboard, a lucky dip, a shape to move, a balance scale, a sentence train, a pretend screen, a network, a search engine, a video, a photo that tricks people, a lab bench for materials, a bench for testing forces and sounds, games for sorting things out, food chains and food webs. Each has its own small engine beside this
+// The tools children make things with: a keyboard, a camera, a film, a recording, a drawing, a website, a piece of writing, a pegboard, a lucky dip, a shape to move, a balance scale, a sentence train, a pretend screen, a network, a search engine, a video, a photo that tricks people, a lab bench for materials, a bench for testing forces and sounds, games for sorting things out, food chains and food webs, and a machine, scissors and a squasher for words. Each has its own small engine beside this
 // file. All of them are marked the same way: by the first goal that the finished work doesn't meet.
 import { check, s, type Schema } from "../schema";
 import { BALANCE_GOAL, BALANCE_PROPS, BALANCE_WORK, type BalanceGoal, balanceIs, balanceProblems, type BalanceProps, type BalanceWork } from "./balance";
@@ -24,6 +24,11 @@ import { TRAIN_GOAL, TRAIN_PROPS, TRAIN_WORK, type TrainGoal, trainIs, trainProb
 import { TYPE_GOAL, TYPE_WORK, typed, type TypeGoal, type TypeWork } from "./typing";
 import { SITE_GOAL, SITE_PROPS, SITE_WORK, type SiteGoal, siteIs, siteProblems, type SiteWork, type WebPicture } from "./website";
 import { TRICK_GOAL, TRICK_PROPS, TRICK_WORK, type TrickGoal, trickIs, trickProblems, type TrickProps, type TrickWork } from "./tricks";
+import {
+  CUT_GOAL, CUT_PROPS, CUT_WORK, type CutGoal, cutIs, cutProblems, type CutProps, type CutWork,
+  MACHINE_GOAL, MACHINE_PROPS, MACHINE_WORK, type MachineGoal, machineIs, machineProblems, type MachineProps, type MachineWork,
+  SQUASH_GOAL, SQUASH_PROPS, SQUASH_WORK, type SquashGoal, squashIs, squashProblems, type SquashProps, type SquashWork,
+} from "./words";
 import { VIDEO_GOAL, VIDEO_PROPS, VIDEO_WORK, type VideoGoal, videoIs, videoProblems, type VideoProps, type VideoWork } from "./video";
 import { ICON_NAMES, type IconName } from "../content/icon-names";
 
@@ -50,6 +55,12 @@ export type MakerSpec =
   | ({ type: "word-swap"; start: SwapWork; goals: SwapGoal[] } & SwapProps)
   /** Couple parts of a sentence together like trucks, and move them about. */
   | ({ type: "sentence-train"; start: TrainWork; goals: TrainGoal[] } & TrainProps)
+  /** Swap the letters or parts of a word, and see which word that makes. */
+  | ({ type: "word-machine"; start: MachineWork; goals: MachineGoal[] } & MachineProps)
+  /** Cut a word into its sounds, beats or parts. */
+  | ({ type: "word-cut"; start: CutWork; goals: CutGoal[] } & CutProps)
+  /** Pop letters out of two words, so that an apostrophe takes their place, or put them back. */
+  | ({ type: "word-squash"; start: SquashWork; goals: SquashGoal[] } & SquashProps)
   /** Try out what to do in a chat, a game or on a web page, and see what happens. Nothing on it is real. */
   | ({ type: "pretend-screen"; start: PretendWork; goals: PretendGoal[] } & PretendProps)
   /** Join devices with cables, then send something and see which way it goes. */
@@ -82,7 +93,7 @@ export type MakerSpec =
   | ({ type: "balance-scale"; start: BalanceWork; goals: BalanceGoal[] } & BalanceProps)
   /** Visit a website, and add links (their words come from `words`) and pictures. */
   | { type: "website"; start: SiteWork; goals: SiteGoal[]; address: string; words?: string[]; pictures?: WebPicture[] };
-export type Made = TypeWork | PhotoWork | FilmWork | SoundWork | DrawWork | SiteWork | SentenceWork | SwapWork | PegWork | ChanceWork | MoveWork | BalanceWork | TrainWork | PretendWork | NetWork | FindWork | VideoWork | TrickWork | LabWork | TestWork | SortWork | FeedWork | LiveWork | StepWork;
+export type Made = TypeWork | PhotoWork | FilmWork | SoundWork | DrawWork | SiteWork | SentenceWork | SwapWork | PegWork | ChanceWork | MoveWork | BalanceWork | TrainWork | PretendWork | NetWork | FindWork | VideoWork | TrickWork | LabWork | TestWork | SortWork | FeedWork | LiveWork | StepWork | MachineWork | CutWork | SquashWork;
 export type MakerType = MakerSpec["type"];
 
 interface Maker {
@@ -101,6 +112,9 @@ export const MAKERS: Record<MakerType, Maker> = {
   punctuate: { work: SENTENCE_WORK, goal: SENTENCE_GOAL, props: { pens: s.arr(s.str(PEN), 1, 8), means: s.opt(s.arr(s.obj({ text: s.arr(s.text(), 1), pictures: s.arr(s.str(ICON_NAMES), 1, 5), says: s.text() }), 1, 4)) }, meets: sentenceIs },
   "word-swap": { work: SWAP_WORK, goal: SWAP_GOAL, props: SWAP_PROPS, meets: swapIs },
   "sentence-train": { work: TRAIN_WORK, goal: TRAIN_GOAL, props: TRAIN_PROPS, meets: trainIs },
+  "word-machine": { work: MACHINE_WORK, goal: MACHINE_GOAL, props: MACHINE_PROPS, meets: machineIs },
+  "word-cut": { work: CUT_WORK, goal: CUT_GOAL, props: CUT_PROPS, meets: cutIs },
+  "word-squash": { work: SQUASH_WORK, goal: SQUASH_GOAL, props: SQUASH_PROPS, meets: squashIs },
   "pretend-screen": { work: PRETEND_WORK, goal: PRETEND_GOAL, props: PRETEND_PROPS, meets: pretendIs },
   "network-build": { work: NET_WORK, goal: NET_GOAL, props: NET_PROPS, meets: netIs },
   "search-engine": { work: FIND_WORK, goal: FIND_GOAL, props: FIND_PROPS, meets: findIs },
@@ -146,6 +160,9 @@ export function madeProblems(spec: MakerSpec, answer: unknown): string[] {
   if (spec.type === "shape-moves") out.push(...moveProblems(spec, answer as MoveWork));
   if (spec.type === "balance-scale") out.push(...balanceProblems(spec, answer as BalanceWork));
   if (spec.type === "sentence-train") out.push(...trainProblems(spec, answer as TrainWork));
+  if (spec.type === "word-machine") out.push(...machineProblems(spec, answer as MachineWork));
+  if (spec.type === "word-cut") out.push(...cutProblems(spec, answer as CutWork));
+  if (spec.type === "word-squash") out.push(...squashProblems(spec, answer as SquashWork));
   if (spec.type === "pretend-screen") out.push(...pretendProblems(spec, answer as PretendWork));
   if (spec.type === "network-build") out.push(...netProblems(spec, answer as NetWork));
   if (spec.type === "search-engine") out.push(...findProblems(spec, answer as FindWork));

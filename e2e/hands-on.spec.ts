@@ -1039,3 +1039,49 @@ test("two red flowers can have a white one, if both had a white parent", async (
   await button(page, "▶ Go").click();
   await expect(bubble(page)).toContainText("There's Hal!");
 });
+
+test("letters roll into the word machine until it says something new", async ({ page }) => {
+  await openChosenLesson(page, "Y1", "All five vowels", /^Reading words/);
+  await page.getByRole("button", { name: "e", exact: true }).click();
+  await expect(page.locator(".wm-screen")).toHaveText("beg");
+  await button(page, "i").click();
+  await button(page, "o").click();
+  await expect(page.locator(".wm-made li")).toHaveText(["beg", "big", "bog"]);
+  await button(page, "t").click();
+  await expect(bubble(page)).toContainText("The middle letter matters a lot!");
+  await expectFits(page, "the word machine");
+});
+
+test("the scissors follow a finger to the gap it is nearest to", async ({ page }) => {
+  await openChosenLesson(page, "Y1", "Double letters at the end", /^Reading words/);
+  const word = page.getByRole("group", { name: "duck" });
+  const gap = async (n: number) => {
+    const box = (await word.locator(`[data-gap="${n}"]`).boundingBox())!;
+    return [box.x + box.width / 2, box.y + box.height / 2] as const;
+  };
+  const cut = async (from: number, to: number) => {
+    await page.mouse.move(...(await gap(from)));
+    await page.mouse.down();
+    await page.mouse.move(...(await gap(to)), { steps: 5 });
+    await expect(word.locator("[data-aim]")).toHaveAttribute("data-gap", String(to));
+    await page.mouse.up();
+  };
+  await cut(3, 3);
+  await expect(page.getByText("2 sounds.")).toBeVisible();
+  await cut(3, 3); // glued again
+  await cut(3, 1); // let go somewhere else
+  await cut(2, 2);
+  await expect(word.locator(".wc-piece")).toHaveText(["d", "u", "ck"]);
+  await expect(bubble(page)).toContainText("C and k work as a team");
+});
+
+test("letters pop out, and an apostrophe brings them back", async ({ page }) => {
+  await openChosenLesson(page, "Y1", "Squashed words", /^Reading words/);
+  const words = page.getByRole("group", { name: "the words" });
+  await words.getByRole("button", { name: "m", exact: true }).click();
+  await expect(words).toHaveText("Ia’");
+  await button(page, "put the letters back").click();
+  await words.getByRole("button", { name: "a", exact: true }).click();
+  await expect(words).toHaveText("I’m");
+  await expect(bubble(page)).toContainText("It sits where the a was.");
+});
