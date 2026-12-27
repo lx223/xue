@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fairTests, RIG_NAMES, type RigName, rigOf, runTest, type Settings, testIs, testProblems, type TestWork, turnDial } from "../src/core/making/experiment";
+import { fairTests, RIG_NAMES, RIGS, type RigName, rigOf, runTest, type Settings, testIs, testProblems, type TestWork, turnDial } from "../src/core/making/experiment";
 import { addShape, copyShape, type DrawnShape, drawingIs, type DrawWork, groupUp, moveShapes, toBack, toFront, withGroup } from "../src/core/making/drawing";
 import { filmIs, type FilmWork, jumps, moveToy, shoot, takeOut } from "../src/core/making/film";
 import { madeProblems, type MakerSpec, unmetGoal } from "../src/core/making/making";
@@ -13,6 +13,7 @@ import { type NetProps, netIs, netProblems, packetsOf, toggleLink, wayFrom } fro
 import { canCrawl, type FindProps, findIs, findProblems, indexOf, results } from "../src/core/making/searching";
 import { dishNow, labIs, type LabProps, labProblems } from "../src/core/making/materials";
 import { belongs, canSort, hoopOf, sortIs, sortNow, sortProblems, type SortProps } from "../src/core/making/sorting";
+import { canLive, KINDS, liveIs, liveNow, liveProblems, type LiveProps } from "../src/core/making/evolving";
 import { canFeed, chainNow, feedIs, feedProblems, type FeedProps, LIVES, webNow } from "../src/core/making/feeding";
 import { answers, ASKS, finds, LOOKS, THINGS } from "../src/core/making/things";
 import { cutStrip, paintOut, pasteIn, relight, thinksNow, trickIs, trickProblems, type TrickProps } from "../src/core/making/tricks";
@@ -790,6 +791,58 @@ describe("food chains and food webs", () => {
     expect(feedProblems({ ...chain, start, goals: [{ fed: ["owl"] }] }, { did: ["0:grass", "flip:0", "sun"] })).toEqual(['"owl" doesn\'t live here', '"flip:0" can\'t be done']);
     expect(feedProblems({ ...chain, places: 4, start, goals: [] }, start)).toEqual(["there are more places than living things"]);
     expect(feedProblems({ game: "web", lives: ["grass", "owl"], start, goals: [] }, { did: ["dry"] })).toEqual(['"owl" has nothing to eat here', '"dry" can\'t be done']);
+  });
+});
+
+describe("experiments on habitats", () => {
+  it("has just one best way to live in each place", () => {
+    const { dials, read } = RIGS.beast;
+    for (const place of ["arctic", "desert"]) {
+      const sets = Object.keys(dials.coat.options).flatMap((coat) => Object.keys(dials.feet.options).flatMap((feet) => Object.keys(dials.colour.options).map((colour) => ({ place, coat, feet, colour }))));
+      expect(sets.filter((set) => read(set)[0].value === 3)).toHaveLength(1);
+    }
+  });
+  it("has a home for every plant, and a food for every beak", () => {
+    for (const plant of Object.keys(RIGS.grower.dials.plant.options)) expect(Object.keys(RIGS.grower.dials.place.options).filter((place) => RIGS.grower.read({ plant, place })[0].value === 10), plant).toHaveLength(1);
+    for (const beak of Object.keys(RIGS.beak.dials.beak.options)) expect(Object.keys(RIGS.beak.dials.food.options).filter((food) => RIGS.beak.read({ beak, food })[0].value > 5), beak).toHaveLength(1);
+  });
+});
+
+describe("who survives", () => {
+  const wood: LiveProps = { kind: "beetles", place: "bark", also: "leaves", first: 8, calm: true };
+  const years = (n: number) => Array.from({ length: n }, () => ["hard", "young"]).flat();
+  it("lets those that are hard to see have more young", () => {
+    expect(liveNow(wood, { did: years(4) }).firsts).toEqual([8, 6, 2, 0, 0]);
+    expect(liveIs({ did: years(4) }, { born: 4, most: "brown", gone: "green" }, wood)).toBe(true);
+    expect(liveIs({ did: years(4).slice(0, -1) }, { most: "brown" }, wood)).toBe(false);
+    expect(liveNow({ ...wood, place: "leaves" }, { did: years(3) }).firsts.at(-1)).toBe(12);
+  });
+  it("can turn every group one way or the other, or leaves it as it is where nothing suits better", () => {
+    for (const [kind, { places, sorts }] of Object.entries(KINDS) as [LiveProps["kind"], { places: Record<string, { fits?: string }>; sorts: object }][])
+      for (const [place, { fits }] of Object.entries(places)) {
+        const { firsts } = liveNow({ kind, place, first: 6 }, { did: years(5) });
+        expect(firsts.at(-1), `${kind} ${place}`).toBe(fits === undefined ? 6 : fits === Object.keys(sorts)[0] ? 12 : 0);
+      }
+  });
+  it("changes nothing without the birds", () => {
+    expect(liveIs({ did: ["easy", "young", "easy", "young"] }, { same: true, born: 2 }, wood)).toBe(true);
+    expect(liveIs({ did: years(1) }, { same: true, born: 1 }, wood)).toBe(false);
+  });
+  it("lets the child catch six, and no more until they have had young", () => {
+    const caught = ["tap:0", "tap:1", "tap:2", "tap:3", "tap:4", "tap:5"];
+    expect(canLive(wood, { did: ["tap:0"] }, "tap:0")).toBe(false);
+    expect(canLive(wood, { did: ["tap:0"] }, "easy")).toBe(false);
+    expect(canLive(wood, { did: caught.slice(1) }, "young")).toBe(false);
+    expect(canLive(wood, { did: caught }, "tap:6")).toBe(false);
+    expect(canLive(wood, { did: caught }, "young")).toBe(true);
+    expect(liveIs({ did: [...caught, "young"] }, { caught: 6, born: 1 }, wood)).toBe(true);
+    expect(liveNow(wood, { did: ["tap:0", "tap:1", "hard"] }).spots.filter(Boolean)).toHaveLength(6);
+    expect(canLive({ ...wood, kind: "bears", place: "ice" }, { did: [] }, "tap:0")).toBe(false);
+  });
+  it("says what is wrong with one", () => {
+    const start = { did: [] };
+    expect(liveProblems({ ...wood, first: 5, start, goals: [{ most: "red" }] }, { did: ["young"] })).toEqual(['there are no "red" beetles', "an odd number can't have young in pairs", '"young" can\'t be done']);
+    expect(liveProblems({ ...wood, place: "ice", start, goals: [] }, start)).toEqual(['beetles don\'t live in "ice"']);
   });
 });
 

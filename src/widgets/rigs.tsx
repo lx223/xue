@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import type { IconName } from "../core/content/icon-names";
 import { needed, rigOf, type RigName, type Settings } from "../core/making/experiment";
 import { FAIR_VIEWS } from "./fair-rigs";
+import { HABITAT_VIEWS } from "./habitat-rigs";
 import { Glide, Icon, move, type RigView, value } from "./rig-parts";
 
 /** How long a test is watched for: a slow fall takes longer than a fast one. */
@@ -335,4 +336,4 @@ function Walk({ set, on }: RigView) {
   );
 }
 
-export const RIG_VIEWS: Record<RigName, (p: RigView) => ReactNode> = { ...FAIR_VIEWS, force: Force, string: GuitarString, roll: Roll, shoe: Shoe, fall: Fall, chute: Chute, swim: Swim, lever: Lever, tug: Tug, gears: Gears, pulley: Pulley, ruler: Ruler, drum: Drum, bell: Bell, walk: Walk };
+export const RIG_VIEWS: Record<RigName, (p: RigView) => ReactNode> = { ...FAIR_VIEWS, ...HABITAT_VIEWS, force: Force, string: GuitarString, roll: Roll, shoe: Shoe, fall: Fall, chute: Chute, swim: Swim, lever: Lever, tug: Tug, gears: Gears, pulley: Pulley, ruler: Ruler, drum: Drum, bell: Bell, walk: Walk };

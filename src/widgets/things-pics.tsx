@@ -134,6 +134,27 @@ const DRAWN: Record<string, React.ReactNode> = {
       ))}
     </>
   ),
+  woodlouse: (
+    <>
+      <path d="M22 66 l-4 12 M34 68 l-3 13 M46 69 l-1 13 M58 69 l1 13 M70 67 l3 12 M80 63 l6 10" stroke="#475569" strokeWidth="3" strokeLinecap="round" />
+      <path d="M12 66 Q14 34 50 32 Q86 32 90 62 Q50 74 12 66Z" fill="#94a3b8" stroke={EDGE} strokeWidth="3" strokeLinejoin="round" />
+      <path d="M26 42 Q22 54 26 68 M38 35 Q34 52 38 70 M50 32 Q48 52 50 71 M62 33 Q62 52 62 70 M74 38 Q76 52 74 68" fill="none" stroke={EDGE} strokeWidth="2.5" />
+      <path d="M14 58 Q4 50 6 40 M16 54 Q12 44 16 36" fill="none" stroke={EDGE} strokeWidth="2.5" strokeLinecap="round" />
+      <circle cx="19" cy="57" r="2.5" fill="#0f172a" />
+    </>
+  ),
+  dragonfly: (
+    <>
+      {[[-1, 24], [1, 24], [-1, 48], [1, 48]].map(([side, y]) => (
+        <ellipse key={`${side} ${y}`} cx={50 + side * 25} cy={y} rx="22" ry="8" fill="#bae6fd" stroke="#0369a1" strokeWidth="2.5" transform={`rotate(${side * (y > 30 ? 14 : -12)} 50 36)`} />
+      ))}
+      <path d="M50 30 V94" stroke="#0d9488" strokeWidth="8" strokeLinecap="round" />
+      <path d="M46 56 h8 M46 68 h8 M46 80 h8" stroke="#134e4a" strokeWidth="2" />
+      <ellipse cx="50" cy="34" rx="8" ry="13" fill="#0f766e" />
+      <circle cx="44" cy="16" r="7" fill="#dc2626" />
+      <circle cx="56" cy="16" r="7" fill="#dc2626" />
+    </>
+  ),
   seaweed: (
     <>
       {[22, 48, 74].map((x, i) => (

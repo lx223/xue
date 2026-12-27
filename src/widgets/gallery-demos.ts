@@ -1048,6 +1048,27 @@ export const GALLERY: GalleryDemo[] = [
     },
   },
   {
+    type: "who-survives",
+    title: "Be the hungry bird",
+    unit: "SC.Y6.EVO.3.k4",
+    params: {
+      vars: { i: { int: [0, 1] } },
+      rep: "picture",
+      prompt: "These beetles live on {at(['brown bark', 'green leaves'], i)}. Let the birds hunt, and see which colour wins.",
+      widget: {
+        type: "who-survives",
+        kind: "beetles",
+        place: "{at(['bark', 'leaves'], i)}",
+        first: 6,
+        start: { did: [] },
+        goals: [{ most: "{at(['brown', 'green'], i)}" }],
+      },
+      answer: "{did: ['hard', 'young', 'hard', 'young', 'hard', 'young']}",
+      answerText: "Let the birds hunt, then let the beetles have young. Do it three times.",
+      explain: "The birds miss the beetles that are hard to see, so more of those have young.",
+    },
+  },
+  {
     type: "word-swap",
     title: "Be the editor",
     unit: "EN.Y3.CMP.3.k1",

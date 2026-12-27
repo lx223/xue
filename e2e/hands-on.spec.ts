@@ -824,7 +824,7 @@ test("cropping a photo changes what people think", async ({ page }) => {
 });
 
 /** Open a science lesson that is inside one of its topic's stories, and go to its first step. */
-async function openScienceStory(page: Page, topic: RegExp, title: string, year: "Y3" | "Y4" | "Y5" = "Y5") {
+async function openScienceStory(page: Page, topic: RegExp, title: string, year: (typeof SAM)["year"] = "Y5") {
   await openAs(page, { ...SAM, year }, []);
   await page.getByRole("button", { name: "Choose what to learn" }).click();
   await page.getByRole("button", { name: /^Science/ }).click();
@@ -933,4 +933,23 @@ test("cutting down the trees sends the owls away, and then there are more mice",
   await button(page, "⏳ Let a year go by").click();
   await expect(page.locator('[data-herd="mouse"] [data-up]')).toBeVisible();
   await expect(bubble(page)).toContainText("the mice grew in number");
+});
+
+test("a bird eats the beetles that it can see, and the group changes colour", async ({ page }) => {
+  await openScienceStory(page, /^Evolution/, "Survival of the best suited", "Y6");
+  const beetles = page.locator(".ev-herd");
+  for (let i = 0; i < 6; i++) await beetles.getByRole("button", { name: "green, catch it" }).first().click();
+  await expect(page.getByText("That's enough! 6 got away: 2 green and 4 brown.")).toBeVisible();
+  await expect(button(page, "🐦 Let the birds hunt")).toBeDisabled();
+  await button(page, "🐣 Have young").click();
+  await expect(page.getByText("Now there are 4 green and 8 brown.")).toBeVisible();
+  await expect(bubble(page)).toContainText("young that look like them");
+});
+
+test("a polar bear is too hot in the desert", async ({ page }) => {
+  await openScienceStory(page, /^Living things/, "Animals and their habitats", "Y2");
+  await button(page, "a hot desert").click();
+  await button(page, "▶ Go").click();
+  await expect(page.getByText("Phew! Its thick fur makes it much too hot.")).toBeVisible();
+  await expect(bubble(page)).toContainText("He suits the icy Arctic!");
 });

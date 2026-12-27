@@ -5,6 +5,7 @@ import { BALANCE_GOAL, BALANCE_PROPS, BALANCE_WORK, type BalanceGoal, balanceIs,
 import { CHANCE_GOAL, CHANCE_PROPS, CHANCE_WORK, type ChanceGoal, chanceIs, chanceProblems, type ChanceProps, type ChanceWork } from "./chance";
 import { DRAW_GOAL, DRAW_TOOLS, DRAW_WORK, type DrawGoal, drawingIs, type DrawTool, type DrawWork } from "./drawing";
 import { TEST_GOAL, TEST_PROPS, TEST_WORK, type TestGoal, testIs, testProblems, type TestProps, type TestWork } from "./experiment";
+import { LIVE_GOAL, LIVE_PROPS, LIVE_WORK, type LiveGoal, liveIs, liveProblems, type LiveProps, type LiveWork } from "./evolving";
 import { FEED_GOAL, FEED_PROPS, FEED_WORK, type FeedGoal, feedIs, feedProblems, type FeedProps, type FeedWork } from "./feeding";
 import { FILM_GOAL, FILM_WORK, type FilmGoal, filmIs, type FilmWork } from "./film";
 import { LAB_GOAL, LAB_PROPS, LAB_WORK, type LabGoal, labIs, labProblems, type LabProps, type LabWork } from "./materials";
@@ -64,6 +65,8 @@ export type MakerSpec =
   | ({ type: "test-bench"; start: TestWork; goals: TestGoal[] } & TestProps)
   /** Build a food chain and let the sun shine on it, or change a food web and let years go by. */
   | ({ type: "food-web"; start: FeedWork; goals: FeedGoal[] } & FeedProps)
+  /** Hunt, or let a hard year come, and see how a group of living things changes from parents to young. */
+  | ({ type: "who-survives"; start: LiveWork; goals: LiveGoal[] } & LiveProps)
   /** Look closely at things and sort them: into boxes or hoops, with yes or no questions, or by finding out a secret rule. */
   | ({ type: "sorting-game"; start: SortWork; goals: SortGoal[] } & SortProps)
   /** Pull the corners of a shape, an angle or two lines from peg to peg. `says`: what the board says about it as it changes. */
@@ -76,7 +79,7 @@ export type MakerSpec =
   | ({ type: "balance-scale"; start: BalanceWork; goals: BalanceGoal[] } & BalanceProps)
   /** Visit a website, and add links (their words come from `words`) and pictures. */
   | { type: "website"; start: SiteWork; goals: SiteGoal[]; address: string; words?: string[]; pictures?: WebPicture[] };
-export type Made = TypeWork | PhotoWork | FilmWork | SoundWork | DrawWork | SiteWork | SentenceWork | SwapWork | PegWork | ChanceWork | MoveWork | BalanceWork | TrainWork | PretendWork | NetWork | FindWork | VideoWork | TrickWork | LabWork | TestWork | SortWork | FeedWork;
+export type Made = TypeWork | PhotoWork | FilmWork | SoundWork | DrawWork | SiteWork | SentenceWork | SwapWork | PegWork | ChanceWork | MoveWork | BalanceWork | TrainWork | PretendWork | NetWork | FindWork | VideoWork | TrickWork | LabWork | TestWork | SortWork | FeedWork | LiveWork;
 export type MakerType = MakerSpec["type"];
 
 interface Maker {
@@ -104,6 +107,7 @@ export const MAKERS: Record<MakerType, Maker> = {
   "test-bench": { work: TEST_WORK, goal: TEST_GOAL, props: TEST_PROPS, meets: testIs },
   "sorting-game": { work: SORT_WORK, goal: SORT_GOAL, props: SORT_PROPS, meets: sortIs },
   "food-web": { work: FEED_WORK, goal: FEED_GOAL, props: FEED_PROPS, meets: feedIs },
+  "who-survives": { work: LIVE_WORK, goal: LIVE_GOAL, props: LIVE_PROPS, meets: liveIs },
   pegboard: { work: PEG_WORK, goal: PEG_GOAL, props: PEG_PROPS, meets: pegIs },
   "lucky-dip": { work: CHANCE_WORK, goal: CHANCE_GOAL, props: CHANCE_PROPS, meets: chanceIs },
   "shape-moves": { work: MOVE_WORK, goal: MOVE_GOAL, props: MOVE_PROPS, meets: moveIs },
@@ -147,6 +151,7 @@ export function madeProblems(spec: MakerSpec, answer: unknown): string[] {
   if (spec.type === "test-bench") out.push(...testProblems(spec, answer as TestWork));
   if (spec.type === "sorting-game") out.push(...sortProblems(spec, answer as SortWork));
   if (spec.type === "food-web") out.push(...feedProblems(spec, answer as FeedWork));
+  if (spec.type === "who-survives") out.push(...liveProblems(spec, answer as LiveWork));
   if (spec.type === "word-swap") out.push(...swapProblems(spec, answer as SwapWork));
   if (spec.type === "punctuate") {
     const [from, to] = [spec.start.text, (answer as SentenceWork).text];
