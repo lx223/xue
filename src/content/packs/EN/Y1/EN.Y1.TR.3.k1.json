@@ -18,96 +18,203 @@
     "title": "Spell the days",
     "beats": [
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Mon day"
-        },
-        "say": "Every day ends with \"day\". Mon-day."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "We[dnes]day"
-          }
-        },
-        "say": "This one is a rascal. Say it like this to spell it: Wed-nes-day."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "[M]onday   [F]riday"
-          }
-        },
-        "say": "Days are names, so they start with a capital letter."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "I wrote \"wensday\". It sounds right! How do we spell it?",
+        "say": "I wrote \"monday\". The shop is shut! Days are names. What's wrong?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "spell-shop",
+            "orders": [
               {
-                "label": "Wednesday",
-                "value": "Wednesday"
-              },
-              {
-                "label": "Wensday",
-                "value": "Wensday"
-              },
-              {
-                "label": "Wendesday",
-                "value": "Wendesday"
+                "word": "Monday",
+                "clue": "We go back to school on __.",
+                "done": "Monday! It starts the school week."
               }
             ],
-            "readOptions": true
-          },
-          "answer": "Wednesday",
-          "diagnose": [
-            {
-              "response": "Wensday",
-              "key": "sound_spelling"
+            "keys": [
+              "day",
+              "M",
+              "m",
+              "n",
+              "o",
+              "u"
+            ],
+            "sent": {
+              "Munday": {
+                "says": "It sounds right! But it's o, not u."
+              },
+              "munday": {
+                "says": "It needs a capital, and an o."
+              }
             },
-            {
-              "response": "Wendesday",
-              "key": "wrong_letter_order"
-            }
-          ],
+            "start": {
+              "wrote": [
+                [
+                  "m",
+                  "o",
+                  "n",
+                  "day"
+                ]
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "wrote": [
+              [
+                "M",
+                "o",
+                "n",
+                "day"
+              ]
+            ]
+          },
           "react": {
-            "correct": "Yes! Wed-nes-day.",
-            "other": "Say it the silly way: Wed-nes-day.",
-            "sound_spelling": "That's how we say it. The d and the first e are hiding!",
-            "wrong_letter_order": "All the right letters! Now check the order: {answer}."
+            "correct": "A capital M! Every day of the week has a capital.",
+            "other": "Tap the small m. Then tap a big one."
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "Write the day after Sunday. It starts with M.",
+        "say": "This day is a rascal. Say Wed, nes, day. Look, cover, write!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "text-entry"
+            "type": "spell-shop",
+            "orders": [
+              {
+                "word": "Wednesday",
+                "clue": "__ is in the middle of the week.",
+                "tricky": "We[dnes]day",
+                "done": "Wed, nes, day. You caught it!"
+              }
+            ],
+            "keys": [
+              "d",
+              "day",
+              "e",
+              "n",
+              "s",
+              "W",
+              "w"
+            ],
+            "cover": true,
+            "sent": {
+              "Wensday": {
+                "says": "It sounds like that! But a d is hiding."
+              },
+              "wednesday": {
+                "says": "Every letter is right! Now, the capital."
+              }
+            },
+            "start": {
+              "wrote": [
+                []
+              ]
+            },
+            "goals": [
+              {}
+            ]
           },
-          "answer": "Monday",
-          "check": {
-            "kind": "text",
-            "caseSensitive": true,
-            "keepPunctuation": true,
-            "keepFinalPunctuation": true
+          "answer": {
+            "wrote": [
+              [
+                "W",
+                "e",
+                "d",
+                "n",
+                "e",
+                "s",
+                "day"
+              ]
+            ]
           },
           "react": {
-            "correct": "Yes! And it has a capital M.",
-            "other": "It's Monday, with a capital M."
+            "correct": "Say it the silly way when you write it. Wed, nes, day!",
+            "other": "Say Wed. Then nes. Then day."
+          }
+        }
+      },
+      {
+        "say": "My week got mixed up! Stick the days in order.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "cut-stick",
+            "look": "page",
+            "strips": [
+              {
+                "text": "Monday"
+              },
+              {
+                "text": "Friday",
+                "after": [
+                  3
+                ],
+                "why": "Not yet!"
+              },
+              {
+                "text": "Saturday",
+                "after": [
+                  1
+                ],
+                "why": "It isn't the weekend yet!"
+              },
+              {
+                "text": "Thursday",
+                "after": [
+                  6
+                ],
+                "why": "Too soon! What about Wednesday?"
+              },
+              {
+                "text": "Tuesday",
+                "after": [
+                  0
+                ],
+                "why": "What comes after Monday?"
+              },
+              {
+                "text": "Sunday",
+                "after": [
+                  2
+                ],
+                "why": "The last day comes last."
+              },
+              {
+                "text": "Wednesday",
+                "after": [
+                  4
+                ],
+                "why": "Tuesday comes first!"
+              }
+            ],
+            "start": {
+              "on": [
+                []
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "on": [
+              [
+                0,
+                4,
+                6,
+                3,
+                1,
+                2,
+                5
+              ]
+            ]
+          },
+          "react": {
+            "correct": "Seven days, seven capitals. What a week!",
+            "other": "Start with Monday."
           }
         }
       }
@@ -512,6 +619,268 @@
               }
             ],
             "explain": "Say it like this: Wed-nes-day."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "audio",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Write the day.",
+            "widget": {
+              "type": "spell-shop",
+              "orders": [
+                {
+                  "word": "Sunday",
+                  "clue": "After Saturday comes __."
+                }
+              ],
+              "keys": [
+                "day",
+                "n",
+                "o",
+                "S",
+                "s",
+                "u"
+              ],
+              "start": {
+                "wrote": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "wrote": [
+                [
+                  "S",
+                  "u",
+                  "n",
+                  "day"
+                ]
+              ]
+            },
+            "answerText": "Sunday",
+            "explain": "Sunday starts with S, u, n."
+          },
+          {
+            "band": 1,
+            "prompt": "Write the day.",
+            "widget": {
+              "type": "spell-shop",
+              "orders": [
+                {
+                  "word": "Friday",
+                  "clue": "After Thursday comes __."
+                }
+              ],
+              "keys": [
+                "day",
+                "F",
+                "f",
+                "i",
+                "r",
+                "y"
+              ],
+              "start": {
+                "wrote": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "wrote": [
+                [
+                  "F",
+                  "r",
+                  "i",
+                  "day"
+                ]
+              ]
+            },
+            "answerText": "Friday",
+            "explain": "Friday starts with F, r, i."
+          },
+          {
+            "band": 2,
+            "prompt": "Write the day.",
+            "widget": {
+              "type": "spell-shop",
+              "orders": [
+                {
+                  "word": "Monday",
+                  "clue": "After Sunday comes __."
+                }
+              ],
+              "keys": [
+                "day",
+                "M",
+                "m",
+                "n",
+                "o",
+                "u"
+              ],
+              "start": {
+                "wrote": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "wrote": [
+                [
+                  "M",
+                  "o",
+                  "n",
+                  "day"
+                ]
+              ]
+            },
+            "answerText": "Monday",
+            "explain": "Monday has an o in it."
+          },
+          {
+            "band": 2,
+            "prompt": "Write the day.",
+            "widget": {
+              "type": "spell-shop",
+              "orders": [
+                {
+                  "word": "Tuesday",
+                  "clue": "After Monday comes __."
+                }
+              ],
+              "keys": [
+                "day",
+                "oo",
+                "s",
+                "T",
+                "t",
+                "ue"
+              ],
+              "start": {
+                "wrote": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "wrote": [
+                [
+                  "T",
+                  "ue",
+                  "s",
+                  "day"
+                ]
+              ]
+            },
+            "answerText": "Tuesday",
+            "explain": "Tuesday starts with T, u, e, s."
+          },
+          {
+            "band": 3,
+            "prompt": "Write the day.",
+            "widget": {
+              "type": "spell-shop",
+              "orders": [
+                {
+                  "word": "Saturday",
+                  "clue": "After Friday comes __."
+                }
+              ],
+              "keys": [
+                "a",
+                "day",
+                "er",
+                "S",
+                "s",
+                "t",
+                "ur"
+              ],
+              "start": {
+                "wrote": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "wrote": [
+                [
+                  "S",
+                  "a",
+                  "t",
+                  "ur",
+                  "day"
+                ]
+              ]
+            },
+            "answerText": "Saturday",
+            "explain": "Sat, ur, day."
+          },
+          {
+            "band": 3,
+            "prompt": "Write the day.",
+            "widget": {
+              "type": "spell-shop",
+              "orders": [
+                {
+                  "word": "Thursday",
+                  "clue": "After Wednesday comes __."
+                }
+              ],
+              "keys": [
+                "day",
+                "er",
+                "s",
+                "Th",
+                "th",
+                "ur"
+              ],
+              "start": {
+                "wrote": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "wrote": [
+                [
+                  "Th",
+                  "ur",
+                  "s",
+                  "day"
+                ]
+              ]
+            },
+            "answerText": "Thursday",
+            "explain": "Thursday has u, r in it."
           }
         ]
       }

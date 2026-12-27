@@ -1227,3 +1227,41 @@ test("a word on the wrong dictionary page is sent back with the reason", async (
   await put("heat", "hand ... hero");
   await expect(bubble(page)).toContainText("Hill and hop come later!");
 });
+
+/** Writes a word with the letter tiles. */
+const spell = async (page: Page, ...tiles: string[]) => {
+  for (const tile of tiles) await page.locator(".sp-keys").getByRole("button", { name: tile, exact: true }).click();
+};
+
+test("the spelling shop sends exactly what was written", async ({ page }) => {
+  await openChosenLesson(page, "Y1", "Spell short words", /^Spelling/);
+  const note = page.locator(".sp-note");
+  await expect(page.locator(".sp-label")).toHaveAttribute("aria-label", "you wrote: cap");
+  await button(page, "Send it 🚚").click();
+  await expect(note).toContainText("That's a cap! I can't drink from that!");
+  await expect(note.locator("img")).toHaveCount(1);
+  await expectFits(page, "the spelling shop");
+  await button(page, "change a").click(); // only the middle has to change
+  await spell(page, "u");
+  await button(page, "Send it 🚚").click();
+  await expect(note).toContainText("A cup! Now I can have my tea.");
+  await expect(bubble(page)).toContainText("One letter in the middle");
+});
+
+test("look, cover, write, check: a word can't be written while it can be seen", async ({ page }) => {
+  await openChosenLesson(page, "Y3", "Rebel words", /^Spelling/);
+  const word = page.locator(".sp-word");
+  await expect(word).toHaveText("friend");
+  await expect(page.locator(".sp-keys button").first()).toBeDisabled();
+  await button(page, "🙈 Cover it").click();
+  await expect(word).toHaveCount(0);
+  await spell(page, "f", "r", "ei", "n", "d");
+  await button(page, "Send it 🚚").click();
+  await expect(page.locator(".sp-note")).toContainText("They're the wrong way round!");
+  await expect(word).toHaveText("friend"); // to look at again
+  await button(page, "🙈 Cover it").click();
+  await button(page, "change ei").click();
+  await spell(page, "ie");
+  await button(page, "Send it 🚚").click();
+  await expect(bubble(page)).toContainText("There's an end in friend!");
+});

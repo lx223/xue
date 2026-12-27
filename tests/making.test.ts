@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { canWrite, rub, send, sentenceFor, spellProblems, type SpellProps, spellingIs, write } from "../src/core/making/spelling";
 import { firstTrouble, missing, sheetOf, stick, stripsAre, stripsProblems, type StripsProps, whyFirst } from "../src/core/making/strips";
 import { homesAre, homesProblems, type HomesProps, putHome } from "../src/core/making/homes";
 import { fairTests, RIG_NAMES, RIGS, type RigName, rigOf, runTest, type Settings, testIs, testProblems, type TestWork, turnDial } from "../src/core/making/experiment";
@@ -1354,5 +1355,41 @@ describe("a conversation", () => {
     const bad = { ...lesson, board: undefined, goals: [{ turns: [3] }], turns: [{ ...ask, replies: ask.replies.map(({ back: _, ...r }) => ({ ...r, by: 2 })) }, { ...act, fits: ["Sit", "Jump"] }] };
     // nobody answers the jam; there is no third person (three times), no board, no jumping and no turn 3; an answer is missing
     expect(talkProblems(bad, { said: [[]] })).toHaveLength(8);
+  });
+});
+
+describe("the spelling shop", () => {
+  const spec: SpellProps = {
+    orders: [{ word: "pear", clue: "I ate a __." }, { word: "night", clue: "Owls wake at __." }],
+    keys: ["p", "ear", "air", "n", "igh", "ite", "t", "k"],
+    sent: { pair: { says: "Two socks!", pictures: ["socks"] } },
+  };
+  it("sends back what was written, and says how much of it was right", () => {
+    expect(send(spec, { wrote: [["p", "ear"], []] }, 0)).toMatchObject({ right: true, text: "pear" });
+    expect(send(spec, { wrote: [["p", "air"], []] }, 0)).toMatchObject({ right: false, text: "Two socks!", pictures: ["socks"], good: 1 });
+    expect(send(spec, { wrote: [[], ["n", "ite"]] }, 1)).toMatchObject({ right: false, good: 2, text: expect.stringContaining("first 2 letters are right") });
+    expect(send(spec, { wrote: [[], ["n", "igh"]] }, 1).text).toContain("missing at the end");
+    expect(send(spec, { wrote: [[], ["n", "igh", "t", "t"]] }, 1).text).toContain("something extra");
+    expect(send(spec, { wrote: [[], ["k", "n"]] }, 1).text).toContain("How does the word start?");
+  });
+  it("writes at the end or in the place of a tile, and rubs out", () => {
+    const w = write(write({ wrote: [[], []] }, 0, "p"), 0, "air");
+    expect(write(w, 0, "ear", 1).wrote[0]).toEqual(["p", "ear"]);
+    expect(rub(w, 0).wrote[0]).toEqual(["p"]);
+    expect(rub(w, 0, 0).wrote[0]).toEqual(["air"]);
+    expect(spellingIs({ wrote: [["p", "ear"], []] }, { orders: [0] }, spec)).toBe(true);
+    expect(spellingIs({ wrote: [["p", "ear"], []] }, {}, spec)).toBe(false);
+  });
+  it("reads out the sentence with the word in it", () => {
+    expect(sentenceFor(spec, 0)).toBe("I ate a pear.");
+    expect(sentenceFor({ ...spec, line: "A __ at __." }, 0)).toBe("A pear at night.");
+  });
+  it("finds words that can't be written, and hints that give the spelling away", () => {
+    expect(canWrite("night", spec.keys)).toBe(true);
+    const start = { wrote: [[], []] };
+    const answer = { wrote: [["p", "ear"], ["n", "igh", "t"]] };
+    expect(spellProblems({ ...spec, start, goals: [{}] }, answer)).toEqual([]);
+    const bad = { ...spec, orders: [{ word: "pears", clue: "No gap." }, { word: "night", tricky: "n[igh]t" }], start, goals: [{}] };
+    expect(spellProblems(bad, answer).join(" ")).toMatch(/can't be written.*needs one gap.*needs a clue or a picture.*give the spelling away/);
   });
 });

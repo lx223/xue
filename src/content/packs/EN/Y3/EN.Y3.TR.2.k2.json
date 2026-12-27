@@ -18,90 +18,329 @@
     "title": "Pick the right twin",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "Don't [break] it!   Pull the [brake]!"
-          }
-        },
-        "say": "One's for snapping. One's for stopping."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "[accept]: say yes to / [except]: but not"
-          }
-        },
-        "say": "Nearly the same sound. Very different jobs!"
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "I wrote, \"Everyone came accept Tom.\" Which word do I need?",
+        "say": "\"Stop! Use the break!\" I shouted, and my bike came with a snapped wheel. Swap my twin words!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "word-swap",
+            "parts": [
+              "I squeezed the ",
+              [
+                "break",
+                "brake"
+              ],
+              " on my bike. I didn't ",
+              [
+                "brake",
+                "break"
+              ],
+              " it!"
+            ],
+            "start": {
+              "picked": [
+                "break",
+                "brake"
+              ]
+            },
+            "goals": [
               {
-                "label": "except",
-                "value": "except"
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "brake"
+                    ]
+                  }
+                ],
+                "key": "p0"
               },
               {
-                "label": "accept",
-                "value": "accept"
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "break"
+                    ]
+                  }
+                ],
+                "key": "p1"
+              }
+            ],
+            "means": [
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "break"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "bicycle",
+                  "hammer"
+                ],
+                "says": "A break? Something snapped!"
               },
               {
-                "label": "exsept",
-                "value": "exsept"
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "brake"
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "brake"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "bicycle",
+                  "raised-hand"
+                ],
+                "says": "You stopped! But the last word is still odd."
+              },
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "brake"
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "break"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "bicycle",
+                  "check-mark-button"
+                ],
+                "says": "You stopped in time, and nothing snapped."
               }
             ]
           },
-          "answer": "except",
-          "diagnose": [
-            {
-              "response": "accept",
-              "key": "homophone_swap"
-            },
-            {
-              "response": "exsept",
-              "key": "sound_spelling"
-            }
-          ],
+          "answer": {
+            "picked": [
+              "brake",
+              "break"
+            ]
+          },
           "react": {
-            "correct": "Yes! Everyone, but not Tom.",
-            "other": "I mean \"but not Tom\". That's except.",
-            "homophone_swap": "Accept means say yes to.",
-            "sound_spelling": "That's how it sounds, but we write it {answer}."
+            "correct": "Brake stops you. Break snaps things!",
+            "other": "One's for stopping. One's for snapping.",
+            "p0": "Which one stops a bike?",
+            "p1": "Which one means snap?"
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "\"What a ___ idea!\" Is it grate or great?",
+        "say": "In my shop, you get exactly what you write. Careful with these!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "fill-blanks",
-            "text": "{0}",
-            "blanks": [
+            "type": "spell-shop",
+            "orders": [
               {
-                "input": "text"
+                "word": "meat",
+                "pictures": [
+                  "cut-of-meat"
+                ],
+                "clue": "My dog eats __.",
+                "done": "Woof, thank you!"
+              },
+              {
+                "word": "plain",
+                "clue": "This wall is very __.",
+                "done": "No pattern at all."
+              }
+            ],
+            "keys": [
+              "a",
+              "ai",
+              "e",
+              "ea",
+              "ee",
+              "m",
+              "n",
+              "pl",
+              "t"
+            ],
+            "sent": {
+              "meet": {
+                "says": "Hello! That's when we say hello to someone.",
+                "pictures": [
+                  "waving-hand"
+                ]
+              },
+              "plane": {
+                "says": "A plane? Whoosh! That won't fit on my wall!",
+                "pictures": [
+                  "airplane"
+                ]
+              }
+            },
+            "start": {
+              "wrote": [
+                [],
+                []
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "wrote": [
+              [
+                "m",
+                "ea",
+                "t"
+              ],
+              [
+                "pl",
+                "ai",
+                "n"
+              ]
+            ]
+          },
+          "react": {
+            "correct": "You eat meat. You meet a friend!",
+            "other": "Look for the word eat inside one of them."
+          }
+        }
+      },
+      {
+        "say": "My knight went out at knight. Something's odd! Put each twin where it belongs.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "word-swap",
+            "parts": [
+              "The brave ",
+              [
+                "night",
+                "knight"
+              ],
+              " rode out at ",
+              [
+                "knight",
+                "night"
+              ],
+              ". He ",
+              [
+                "new",
+                "knew"
+              ],
+              " the way."
+            ],
+            "start": {
+              "picked": [
+                "night",
+                "knight",
+                "new"
+              ]
+            },
+            "goals": [
+              {
+                "are": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "knight"
+                    ]
+                  }
+                ],
+                "key": "p0"
+              },
+              {
+                "are": [
+                  {
+                    "place": 1,
+                    "words": [
+                      "night"
+                    ]
+                  }
+                ],
+                "key": "p1"
+              },
+              {
+                "are": [
+                  {
+                    "place": 2,
+                    "words": [
+                      "knew"
+                    ]
+                  }
+                ],
+                "key": "p2"
+              }
+            ],
+            "means": [
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "night"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "crescent-moon",
+                  "horse"
+                ],
+                "says": "The night is riding a horse?"
+              },
+              {
+                "when": [
+                  {
+                    "place": 0,
+                    "words": [
+                      "knight"
+                    ]
+                  },
+                  {
+                    "place": 1,
+                    "words": [
+                      "night"
+                    ]
+                  },
+                  {
+                    "place": 2,
+                    "words": [
+                      "knew"
+                    ]
+                  }
+                ],
+                "pictures": [
+                  "crossed-swords",
+                  "horse",
+                  "crescent-moon"
+                ],
+                "says": "Clip, clop! He knew the way in the dark."
               }
             ]
           },
-          "answer": [
-            "great"
-          ],
+          "answer": {
+            "picked": [
+              "knight",
+              "night",
+              "knew"
+            ]
+          },
           "react": {
-            "correct": "Yes!",
-            "other": "A grate is for a fire, or it's what you do to cheese. A good idea is great."
+            "correct": "A silent k at the front of knight, and knew!",
+            "other": "Two of them start with a silent k.",
+            "p0": "Which one wears armour?",
+            "p1": "When is it dark?",
+            "p2": "Which one means that he had it in his head?"
           }
         }
       }
@@ -355,6 +594,290 @@
               }
             ],
             "explain": "An effect is a thing: a noun."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Write the one that fits.",
+            "widget": {
+              "type": "spell-shop",
+              "orders": [
+                {
+                  "word": "piece",
+                  "clue": "I'd like a __ of cake."
+                }
+              ],
+              "keys": [
+                "c",
+                "e",
+                "ea",
+                "ie",
+                "p"
+              ],
+              "start": {
+                "wrote": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "wrote": [
+                [
+                  "p",
+                  "ie",
+                  "c",
+                  "e"
+                ]
+              ]
+            },
+            "answerText": "piece",
+            "explain": "There's a pie in piece!"
+          },
+          {
+            "band": 1,
+            "prompt": "Swap in the right twins.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "I ",
+                [
+                  "here",
+                  "hear"
+                ],
+                " a bell. Is it ",
+                [
+                  "hear",
+                  "here"
+                ],
+                "?"
+              ],
+              "start": {
+                "picked": [
+                  "here",
+                  "hear"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "hear"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "here"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "hear",
+                "here"
+              ]
+            },
+            "answerText": "I hear a bell. Is it here?",
+            "explain": "There's an ear in hear."
+          },
+          {
+            "band": 2,
+            "prompt": "Write the one that fits.",
+            "widget": {
+              "type": "spell-shop",
+              "orders": [
+                {
+                  "word": "grate",
+                  "clue": "I'll __ some cheese."
+                }
+              ],
+              "keys": [
+                "a",
+                "e",
+                "ea",
+                "gr",
+                "t"
+              ],
+              "start": {
+                "wrote": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "wrote": [
+                [
+                  "gr",
+                  "a",
+                  "t",
+                  "e"
+                ]
+              ]
+            },
+            "answerText": "grate",
+            "explain": "Grate the cheese. Great means very good."
+          },
+          {
+            "band": 2,
+            "prompt": "Swap in the right twins.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The ",
+                [
+                  "mane",
+                  "main"
+                ],
+                " road was full of ",
+                [
+                  "missed",
+                  "mist"
+                ],
+                "."
+              ],
+              "start": {
+                "picked": [
+                  "mane",
+                  "missed"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "main"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "mist"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "main",
+                "mist"
+              ]
+            },
+            "answerText": "The main road was full of mist.",
+            "explain": "Main is the biggest. Mist is thin fog."
+          },
+          {
+            "band": 3,
+            "prompt": "Write the one that fits.",
+            "widget": {
+              "type": "spell-shop",
+              "orders": [
+                {
+                  "word": "except",
+                  "clue": "Everyone came __ Tom."
+                }
+              ],
+              "keys": [
+                "ac",
+                "cept",
+                "ed",
+                "ex"
+              ],
+              "start": {
+                "wrote": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "wrote": [
+                [
+                  "ex",
+                  "cept"
+                ]
+              ]
+            },
+            "answerText": "except",
+            "explain": "Except means but not him. Accept means say yes."
+          },
+          {
+            "band": 3,
+            "prompt": "Swap in the right words.",
+            "widget": {
+              "type": "word-swap",
+              "parts": [
+                "The ",
+                [
+                  "affect",
+                  "effect"
+                ],
+                " was amazing! It didn't ",
+                [
+                  "effect",
+                  "affect"
+                ],
+                " me, though."
+              ],
+              "start": {
+                "picked": [
+                  "affect",
+                  "effect"
+                ]
+              },
+              "goals": [
+                {
+                  "are": [
+                    {
+                      "place": 0,
+                      "words": [
+                        "effect"
+                      ]
+                    },
+                    {
+                      "place": 1,
+                      "words": [
+                        "affect"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "answer": {
+              "picked": [
+                "effect",
+                "affect"
+              ]
+            },
+            "answerText": "The effect was amazing! It didn't affect me, though.",
+            "explain": "An effect is a thing. To affect is to change something."
           }
         ]
       }
