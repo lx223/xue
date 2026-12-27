@@ -2,12 +2,12 @@
 import type { Page } from "@playwright/test";
 import { expect, expectFits, history, openAs, play, SAM, test } from "./pip";
 
-async function openLesson(page: Page, topic: RegExp, journey: RegExp, lesson: string) {
+async function openLesson(page: Page, topic: RegExp, journey: RegExp | undefined, lesson: string) {
   await openAs(page, { ...SAM, year: "Y5" }, [{ type: "placement_done", year: "Y5", subjects: ["MA"], probed: 0, gaps: [] }]);
   await page.getByRole("button", { name: "Choose what to learn" }).click();
   await page.getByRole("button", { name: /^Science/ }).click();
   await page.getByRole("button", { name: topic }).click({ timeout: 30_000 });
-  await page.getByRole("button", { name: journey }).click();
+  if (journey) await page.getByRole("button", { name: journey }).click();
   await page.getByRole("button", { name: lesson }).click();
   await expect(page.locator(".session")).toBeVisible();
   await play(page, { knows: () => false }, (s) => s.kind === "episode"); // knowing it all already would skip the teaching
@@ -18,7 +18,7 @@ const dial = (page: Page) => page.getByRole("slider");
 const says = (page: Page) => page.locator(".space-dial output");
 
 test("the child spins the Earth, and finds out why it gets dark", async ({ page }) => {
-  await openLesson(page, /^Earth and space/, /^Spaceship Earth/, "Spin into the night");
+  await openLesson(page, /^Earth and space/, undefined /* the first story is open already */, "Spin into the night");
   await expectFits(page, "the first step");
   await expect(says(page)).toHaveText("midday");
 
@@ -59,7 +59,7 @@ test("the child spins the Earth, and finds out why it gets dark", async ({ page 
 test("the child joins up Orion, then sees it from the side", async ({ page }) => {
   await openLesson(page, /^Earth and space/, /^The stargazers' club/, "Pictures in the sky");
   const star = (n: number) => page.locator(`[data-do="to:${n}"]`);
-  await star(3).click(); // out of turn: nothing is joined
+  await star(7).click(); // out of turn: nothing is joined
   await expect(page.locator(".space-spot[data-made]")).toHaveCount(0);
   for (let n = 1; n <= 7; n++) await star(n).click();
   await expect(bubble(page)).toContainText("That's Orion!");
