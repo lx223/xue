@@ -1198,6 +1198,30 @@ export const GALLERY: GalleryDemo[] = [
     },
   },
   {
+    type: "cut-stick",
+    title: "Cut and stick",
+    unit: "EN.Y1.CMP.3.k1",
+    params: {
+      vars: { i: { int: [0, 1] } },
+      rep: "text-passage",
+      prompt: "Stick the {at(['story', 'sentences'], i)} on the page in order.",
+      widget: {
+        type: "cut-stick",
+        look: "page",
+        strips: [
+          { text: "It grew and grew.", pictures: ["seedling", "sunflower"], after: [1], why: "What grew? I don't know yet!" },
+          { text: "Sam planted a seed.", pictures: ["boy", "seedling"] },
+          { text: "At last, it had a big yellow flower.", pictures: ["sunflower"], after: [0, 1], why: "A flower, already? It hasn't grown yet!" },
+        ],
+        start: { on: [[]] },
+        goals: [{}],
+      },
+      answer: "{on: [[1, 0, 2]]}",
+      answerText: "seed, grew, flower",
+      explain: "The seed comes first. Then it grows, and then it flowers.",
+    },
+  },
+  {
     type: "word-homes",
     title: "Homes for words",
     unit: "EN.Y3.RC.7.k2",

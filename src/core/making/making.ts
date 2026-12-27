@@ -1,6 +1,7 @@
 // The tools children make things with: a keyboard, a camera, a film, a recording, a drawing, a website, a piece of writing, a pegboard, a lucky dip, a shape to move, a balance scale, a sentence train, a pretend screen, a network, a search engine, a video, a photo that tricks people, a lab bench for materials, a bench for testing forces and sounds, games for sorting things out, food chains and food webs, a machine, scissors and a squasher for words, pens for hunting clues in a text, a stage for acting, and a conversation. Each has its own small engine beside this
 // file. All of them are marked the same way: by the first goal that the finished work doesn't meet.
 import { check, s, type Schema } from "../schema";
+import { STRIPS_GOAL, STRIPS_PROPS, STRIPS_WORK, stripsAre, type StripsGoal, stripsProblems, type StripsProps, type StripsWork } from "./strips";
 import { HOMES_GOAL, HOMES_PROPS, HOMES_WORK, homesAre, type HomesGoal, homesProblems, type HomesProps, type HomesWork } from "./homes";
 import { TALK_GOAL, TALK_PROPS, TALK_WORK, type TalkGoal, talkIs, talkProblems, type TalkProps, type TalkWork } from "./talking";
 import { STAGE_GOAL, STAGE_PROPS, STAGE_WORK, type StageGoal, stageIs, stageProblems, type StageProps, type StageWork } from "./acting";
@@ -73,6 +74,8 @@ export type MakerSpec =
   | ({ type: "conversation"; start: TalkWork; goals: TalkGoal[] } & TalkProps)
   /** Move words to where they belong: up a ladder from weak to strong, into boxes, or next to their partners. */
   | ({ type: "word-homes"; start: HomesWork; goals: HomesGoal[] } & HomesProps)
+  /** Stick strips of writing on a page, in an order that makes sense, or under the heading where they belong. */
+  | ({ type: "cut-stick"; start: StripsWork; goals: StripsGoal[] } & StripsProps)
   /** Try out what to do in a chat, a game or on a web page, and see what happens. Nothing on it is real. */
   | ({ type: "pretend-screen"; start: PretendWork; goals: PretendGoal[] } & PretendProps)
   /** Join devices with cables, then send something and see which way it goes. */
@@ -105,7 +108,7 @@ export type MakerSpec =
   | ({ type: "balance-scale"; start: BalanceWork; goals: BalanceGoal[] } & BalanceProps)
   /** Visit a website, and add links (their words come from `words`) and pictures. */
   | { type: "website"; start: SiteWork; goals: SiteGoal[]; address: string; words?: string[]; pictures?: WebPicture[] };
-export type Made = TypeWork | PhotoWork | FilmWork | SoundWork | DrawWork | SiteWork | SentenceWork | SwapWork | PegWork | ChanceWork | MoveWork | BalanceWork | TrainWork | PretendWork | NetWork | FindWork | VideoWork | TrickWork | LabWork | TestWork | SortWork | FeedWork | LiveWork | StepWork | MachineWork | CutWork | SquashWork | HuntWork | StageWork | TalkWork | HomesWork;
+export type Made = TypeWork | PhotoWork | FilmWork | SoundWork | DrawWork | SiteWork | SentenceWork | SwapWork | PegWork | ChanceWork | MoveWork | BalanceWork | TrainWork | PretendWork | NetWork | FindWork | VideoWork | TrickWork | LabWork | TestWork | SortWork | FeedWork | LiveWork | StepWork | MachineWork | CutWork | SquashWork | HuntWork | StageWork | TalkWork | HomesWork | StripsWork;
 export type MakerType = MakerSpec["type"];
 
 interface Maker {
@@ -131,6 +134,7 @@ export const MAKERS: Record<MakerType, Maker> = {
   "on-stage": { work: STAGE_WORK, goal: STAGE_GOAL, props: STAGE_PROPS, meets: stageIs },
   conversation: { work: TALK_WORK, goal: TALK_GOAL, props: TALK_PROPS, meets: talkIs },
   "word-homes": { work: HOMES_WORK, goal: HOMES_GOAL, props: HOMES_PROPS, meets: homesAre },
+  "cut-stick": { work: STRIPS_WORK, goal: STRIPS_GOAL, props: STRIPS_PROPS, meets: stripsAre },
   "pretend-screen": { work: PRETEND_WORK, goal: PRETEND_GOAL, props: PRETEND_PROPS, meets: pretendIs },
   "network-build": { work: NET_WORK, goal: NET_GOAL, props: NET_PROPS, meets: netIs },
   "search-engine": { work: FIND_WORK, goal: FIND_GOAL, props: FIND_PROPS, meets: findIs },
@@ -183,6 +187,7 @@ export function madeProblems(spec: MakerSpec, answer: unknown): string[] {
   if (spec.type === "on-stage") out.push(...stageProblems(spec, answer as StageWork));
   if (spec.type === "conversation") out.push(...talkProblems(spec, answer as TalkWork));
   if (spec.type === "word-homes") out.push(...homesProblems(spec, answer as HomesWork));
+  if (spec.type === "cut-stick") out.push(...stripsProblems(spec, answer as StripsWork));
   if (spec.type === "pretend-screen") out.push(...pretendProblems(spec, answer as PretendWork));
   if (spec.type === "network-build") out.push(...netProblems(spec, answer as NetWork));
   if (spec.type === "search-engine") out.push(...findProblems(spec, answer as FindWork));

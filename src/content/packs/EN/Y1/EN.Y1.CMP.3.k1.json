@@ -18,138 +18,204 @@
     "title": "Tell a story in order",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "marked",
-            "text": "first   next   last"
-          }
-        },
-        "say": "A story needs an order. First, next, last."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "icon",
-                "icon": "seedling",
-                "alt": "seedling"
-              },
-              {
-                "kind": "icon",
-                "icon": "potted-plant",
-                "alt": "potted plant"
-              },
-              {
-                "kind": "icon",
-                "icon": "sunflower",
-                "alt": "sunflower"
-              }
-            ]
-          }
-        },
-        "say": "\"Sam planted a seed. It grew and grew. It had a big yellow flower.\""
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "birthday-cake",
-            "alt": "cake"
-          }
-        },
-        "say": "\"Mum lit the candles. We ate the cake. We baked a cake.\" I'm confused! Which one comes first?",
+        "say": "I cut up a story, and it got mixed up! Stick it on the page. I'll read it to you.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "birthday-cake",
-              "alt": "cake"
-            },
-            "options": [
+            "type": "cut-stick",
+            "look": "page",
+            "strips": [
               {
-                "label": "We baked a cake.",
-                "value": "We baked a cake."
+                "text": "Then it had a big yellow flower.",
+                "pictures": [
+                  "sunflower"
+                ],
+                "after": [
+                  1,
+                  2
+                ],
+                "why": "A flower, already? It hasn't grown yet!"
               },
               {
-                "label": "We ate the cake.",
-                "value": "We ate the cake."
+                "text": "It grew and grew.",
+                "pictures": [
+                  "seedling",
+                  "herb"
+                ],
+                "after": [
+                  2
+                ],
+                "why": "What grew? I don't know yet!"
               },
               {
-                "label": "Mum lit the candles.",
-                "value": "Mum lit the candles."
+                "text": "Sam planted a seed.",
+                "pictures": [
+                  "boy",
+                  "seedling"
+                ]
               }
             ],
-            "readOptions": true
-          },
-          "answer": "We baked a cake.",
-          "diagnose": [
-            {
-              "response": "We ate the cake.",
-              "key": "story_order"
+            "start": {
+              "on": [
+                []
+              ]
             },
-            {
-              "response": "Mum lit the candles.",
-              "key": "story_order"
-            }
-          ],
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "on": [
+              [
+                2,
+                1,
+                0
+              ]
+            ]
+          },
           "react": {
-            "correct": "Yes! Bake, light, eat.",
-            "other": "You have to bake it first.",
-            "story_order": "Think about what must happen first. It's {answer}."
+            "correct": "First, next, last. Now it's a story!",
+            "other": "What did Sam do first?"
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "sailboat",
-            "alt": "boat"
-          }
-        },
-        "say": "Put the story in order.",
+        "say": "Uh-oh! We ate the cake before we made it! Mend my story.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "drag-order",
-            "show": {
-              "kind": "icon",
-              "icon": "sailboat",
-              "alt": "boat"
-            },
-            "items": [
+            "type": "cut-stick",
+            "look": "page",
+            "strips": [
               {
-                "label": "We got in the boat.",
-                "value": "We got in the boat."
+                "text": "Mum lit the candles.",
+                "pictures": [
+                  "candle"
+                ],
+                "after": [
+                  1
+                ],
+                "why": "What are the candles on? There's no cake yet!"
               },
               {
-                "label": "We swam to the beach.",
-                "value": "We swam to the beach."
+                "text": "We made a cake.",
+                "pictures": [
+                  "cooking",
+                  "birthday-cake"
+                ]
               },
               {
-                "label": "It began to leak.",
-                "value": "It began to leak."
+                "text": "We ate the cake.",
+                "pictures": [
+                  "fork-and-knife",
+                  "birthday-cake"
+                ],
+                "after": [
+                  0,
+                  1
+                ],
+                "why": "Munch! But now there's no cake left to light!"
               }
             ],
-            "ends": [
-              "first",
-              "last"
+            "start": {
+              "on": [
+                [
+                  2,
+                  0,
+                  1
+                ]
+              ]
+            },
+            "goals": [
+              {}
             ]
           },
-          "answer": [
-            "We got in the boat.",
-            "It began to leak.",
-            "We swam to the beach."
-          ],
+          "answer": {
+            "on": [
+              [
+                1,
+                0,
+                2
+              ]
+            ]
+          },
           "react": {
-            "correct": "Yes! In, leak, swim.",
-            "other": "Get in, then it leaks, then you swim."
+            "correct": "Make it, light it, eat it. Yum!",
+            "other": "Tap a strip, then press Up or Down."
+          }
+        }
+      },
+      {
+        "say": "Now a longer one. How does it start, and how does it end?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "cut-stick",
+            "look": "page",
+            "strips": [
+              {
+                "text": "A cat went up a tree.",
+                "pictures": [
+                  "cat",
+                  "deciduous-tree"
+                ]
+              },
+              {
+                "text": "Dad got a ladder.",
+                "pictures": [
+                  "man",
+                  "ladder"
+                ],
+                "after": [
+                  3
+                ],
+                "why": "Why? Is someone stuck?"
+              },
+              {
+                "text": "The cat was safe.",
+                "pictures": [
+                  "cat",
+                  "red-heart"
+                ],
+                "after": [
+                  1
+                ],
+                "why": "How did it get down?"
+              },
+              {
+                "text": "It got stuck!",
+                "pictures": [
+                  "cat",
+                  "fearful-face"
+                ],
+                "after": [
+                  0
+                ],
+                "why": "What got stuck?"
+              }
+            ],
+            "start": {
+              "on": [
+                []
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "on": [
+              [
+                0,
+                3,
+                1,
+                2
+              ]
+            ]
+          },
+          "react": {
+            "correct": "A start, a problem and a happy end!",
+            "other": "Who is the story about? Start with that."
           }
         }
       }
@@ -422,6 +488,295 @@
             ],
             "answer": "We put on our swimsuits.",
             "explain": "You put on a swimsuit before the swim."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Put it in order.",
+            "widget": {
+              "type": "cut-stick",
+              "look": "page",
+              "strips": [
+                {
+                  "text": "I got in the bath."
+                },
+                {
+                  "text": "I got dry.",
+                  "after": [
+                    2
+                  ]
+                },
+                {
+                  "text": "I got wet.",
+                  "after": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "on": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "on": [
+                [
+                  0,
+                  2,
+                  1
+                ]
+              ]
+            },
+            "answerText": "I got in the bath. I got wet. I got dry.",
+            "explain": "You get wet, and then you get dry."
+          },
+          {
+            "band": 1,
+            "prompt": "Put it in order.",
+            "widget": {
+              "type": "cut-stick",
+              "look": "page",
+              "strips": [
+                {
+                  "text": "A chick popped out.",
+                  "after": [
+                    2
+                  ]
+                },
+                {
+                  "text": "It said, \"Cheep!\"",
+                  "after": [
+                    0
+                  ]
+                },
+                {
+                  "text": "The egg went crack."
+                }
+              ],
+              "start": {
+                "on": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "on": [
+                [
+                  2,
+                  0,
+                  1
+                ]
+              ]
+            },
+            "answerText": "The egg went crack. A chick popped out. It said, \"Cheep!\"",
+            "explain": "The egg cracks first."
+          },
+          {
+            "band": 2,
+            "prompt": "Put it in order.",
+            "widget": {
+              "type": "cut-stick",
+              "look": "page",
+              "strips": [
+                {
+                  "text": "We got our coats.",
+                  "after": [
+                    1
+                  ]
+                },
+                {
+                  "text": "It began to rain."
+                },
+                {
+                  "text": "We went out to splash.",
+                  "after": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "on": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "on": [
+                [
+                  1,
+                  0,
+                  2
+                ]
+              ]
+            },
+            "answerText": "It began to rain. We got our coats. We went out to splash.",
+            "explain": "The rain comes first. Coats on, then out!"
+          },
+          {
+            "band": 2,
+            "prompt": "Put it in order.",
+            "widget": {
+              "type": "cut-stick",
+              "look": "page",
+              "strips": [
+                {
+                  "text": "He looked for it.",
+                  "after": [
+                    1
+                  ]
+                },
+                {
+                  "text": "Ben lost his hat."
+                },
+                {
+                  "text": "It was on the dog!",
+                  "after": [
+                    0
+                  ]
+                }
+              ],
+              "start": {
+                "on": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "on": [
+                [
+                  1,
+                  0,
+                  2
+                ]
+              ]
+            },
+            "answerText": "Ben lost his hat. He looked for it. It was on the dog!",
+            "explain": "He lost it, so he looked for it."
+          },
+          {
+            "band": 3,
+            "prompt": "Put it in order.",
+            "widget": {
+              "type": "cut-stick",
+              "look": "page",
+              "strips": [
+                {
+                  "text": "It got stuck in a tree.",
+                  "after": [
+                    1
+                  ]
+                },
+                {
+                  "text": "Up it went!",
+                  "after": [
+                    3
+                  ]
+                },
+                {
+                  "text": "Mia made a kite."
+                },
+                {
+                  "text": "She took it to the hill.",
+                  "after": [
+                    2
+                  ]
+                }
+              ],
+              "start": {
+                "on": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "on": [
+                [
+                  2,
+                  3,
+                  1,
+                  0
+                ]
+              ]
+            },
+            "answerText": "Mia made a kite. She took it to the hill. Up it went! It got stuck in a tree.",
+            "explain": "She made it before she flew it."
+          },
+          {
+            "band": 3,
+            "prompt": "One strip is from another story! Leave it out.",
+            "widget": {
+              "type": "cut-stick",
+              "look": "page",
+              "strips": [
+                {
+                  "text": "The bus was late.",
+                  "on": -1
+                },
+                {
+                  "text": "A frog sat on a log."
+                },
+                {
+                  "text": "Snap! He ate it.",
+                  "after": [
+                    3
+                  ]
+                },
+                {
+                  "text": "He saw a fly.",
+                  "after": [
+                    1
+                  ]
+                }
+              ],
+              "start": {
+                "on": [
+                  []
+                ]
+              },
+              "goals": [
+                {}
+              ],
+              "quiet": true
+            },
+            "answer": {
+              "on": [
+                [
+                  1,
+                  3,
+                  2
+                ]
+              ]
+            },
+            "answerText": "A frog sat on a log. He saw a fly. Snap! He ate it.",
+            "explain": "There's no bus in the story of the frog."
           }
         ]
       }
