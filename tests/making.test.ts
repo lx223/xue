@@ -16,7 +16,8 @@ import { belongs, canSort, hoopOf, sortIs, sortNow, sortProblems, type SortProps
 import { canLive, KINDS, liveIs, liveNow, liveProblems, type LiveProps } from "../src/core/making/evolving";
 import { BODY_TESTS } from "../src/core/making/body-tests";
 import type { Rig } from "../src/core/making/experiment";
-import { type SceneProps, stepProblems, stepsAre, stepsNow } from "../src/core/making/living";
+import { CYCLE_TESTS } from "../src/core/making/cycle-tests";
+import { type SceneName, type SceneProps, stepProblems, stepsAre, stepsNow } from "../src/core/making/living";
 import { canFeed, chainNow, feedIs, feedProblems, type FeedProps, LIVES, webNow } from "../src/core/making/feeding";
 import { answers, ASKS, finds, LOOKS, THINGS } from "../src/core/making/things";
 import { cutStrip, paintOut, pasteIn, relight, thinksNow, trickIs, trickProblems, type TrickProps } from "../src/core/making/tricks";
@@ -904,6 +905,62 @@ describe("inside a body", () => {
       for (const other of ["incisor", "canine", "molar"]) if (other !== tooth) expect(read("teeth", { tooth, food })).toBeGreaterThan(read("teeth", { tooth: other, food }));
     expect(read("plate", { starch: "some", protein: "some", veg: "lots", milk: "some" })).toBe(4);
     expect(read("plate", { starch: "lots", protein: "none", veg: "none", milk: "none" })).toBe(1);
+  });
+});
+
+describe("lives that go round", () => {
+  const ROUND: Partial<Record<SceneName, string>> = {
+    butterfly: "hatch eat chrysalis wings lay",
+    frog: "hatch legs lungs tail hop lay",
+    grasshopper: "hatch shed wings lay",
+    hen: "join lay warm hatch grow lay",
+    flower: "sprout grow bloom bee bee join fruit spread",
+  };
+  const now = (scene: SceneName, did: string) => stepsNow({ scene }, { did: did.split(" ") });
+
+  it("go all the way round, twice, and no step can be left out", () => {
+    for (const [scene, way] of Object.entries(ROUND) as [SceneName, string][]) {
+      const steps = way.split(" ");
+      expect(now(scene, way)).toMatchObject({ worked: steps, stuck: false });
+      expect(now(scene, way).so, scene).toContain("round");
+      const again = scene === "hen" ? steps.slice(2) : steps; // the new egg was joined already
+      expect(now(scene, [...steps, ...again].join(" ")).worked, scene).toEqual([...steps, ...again]);
+      if (scene === "hen") continue; // an egg that never joined can be laid
+      for (let i = 0; i < steps.length - 1; i++) expect(now(scene, steps.filter((_, k) => k !== i).join(" ")).so, `${scene} without ${steps[i]}`).not.toContain("round");
+    }
+  });
+
+  it("say why a step can't work yet", () => {
+    expect(now("butterfly", "hatch wings").note).toContain("No wings!");
+    expect(now("grasshopper", "hatch chrysalis")).toMatchObject({ stuck: true, worked: ["hatch"] });
+    expect(now("frog", "hop").note).toContain("no legs and no lungs");
+    expect(now("person", "years younger").note).toContain("Time only goes one way");
+    expect(now("person", "years years drive").stuck).toBe(true);
+    expect(now("person", "years years years years drive").so).toContain("drives");
+  });
+
+  it("need both cells for a chick, and a bee for an apple", () => {
+    expect(now("hen", "lay warm hatch").note).toBe("Nothing hatches. This egg cell never joined with a sperm cell.");
+    expect(now("hen", "join lay warm hatch").so).toContain("chick");
+    expect(now("flower", "sprout grow bloom frost bee fruit").worked).toEqual(["sprout", "grow", "bloom", "frost"]);
+    expect(now("flower", "sprout grow bloom bee fruit").note).toBe("Nothing swells. This flower has had no pollen!");
+  });
+
+  it("open a pine cone on a dry day, and let the wind do the rest", () => {
+    expect(now("cone", "bee").stuck).toBe(true);
+    expect(now("cone", "wind wait wind").note).toContain("shut tight");
+    expect(now("cone", "wind wait dry wet wind").so).not.toContain("gone");
+    expect(now("cone", "wind wait dry wind").so).toContain("gone");
+  });
+
+  it("have experiments that turn out as they do in life", () => {
+    const read = (rig: keyof typeof CYCLE_TESTS, set: Record<string, string>) => (CYCLE_TESTS[rig] as Rig).read(set)[0].value;
+    for (const near of ["none", "other"]) expect(read("copies", { from: "runner", near, wait: "10" })).toBe(3);
+    expect(read("snip", { gone: "stamens", count: "dust" })).toBe(0);
+    expect(read("snip", { gone: "carpel", count: "dust" })).toBe(read("snip", { gone: "none", count: "dust" }));
+    expect(read("snip", { gone: "carpel", count: "seeds" })).toBe(0);
+    expect(read("pollen", { flower: "grass", by: "wind" })).toBeGreaterThan(read("pollen", { flower: "grass", by: "bee" }));
+    for (const animal of ["elephant", "blackbird", "butterfly", "frog"]) expect(read("brood", { animal, count: "grown" })).toBeLessThanOrEqual(read("brood", { animal, count: "born" }));
   });
 });
 

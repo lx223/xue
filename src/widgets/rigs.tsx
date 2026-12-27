@@ -4,6 +4,7 @@ import type { IconName } from "../core/content/icon-names";
 import { needed, rigOf, type RigName, type Settings } from "../core/making/experiment";
 import { FAIR_VIEWS } from "./fair-rigs";
 import { BODY_VIEWS } from "./body-rigs";
+import { CYCLE_RIG_VIEWS } from "./cycle-rigs";
 import { HABITAT_VIEWS } from "./habitat-rigs";
 import { Glide, Icon, move, type RigView, value } from "./rig-parts";
 
@@ -337,4 +338,4 @@ function Walk({ set, on }: RigView) {
   );
 }
 
-export const RIG_VIEWS: Record<RigName, (p: RigView) => ReactNode> = { ...FAIR_VIEWS, ...HABITAT_VIEWS, ...BODY_VIEWS, force: Force, string: GuitarString, roll: Roll, shoe: Shoe, fall: Fall, chute: Chute, swim: Swim, lever: Lever, tug: Tug, gears: Gears, pulley: Pulley, ruler: Ruler, drum: Drum, bell: Bell, walk: Walk };
+export const RIG_VIEWS: Record<RigName, (p: RigView) => ReactNode> = { ...FAIR_VIEWS, ...HABITAT_VIEWS, ...BODY_VIEWS, ...CYCLE_RIG_VIEWS, force: Force, string: GuitarString, roll: Roll, shoe: Shoe, fall: Fall, chute: Chute, swim: Swim, lever: Lever, tug: Tug, gears: Gears, pulley: Pulley, ruler: Ruler, drum: Drum, bell: Bell, walk: Walk };

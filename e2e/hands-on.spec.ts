@@ -983,3 +983,33 @@ test("a muscle can only pull, so an arm needs two of them", async ({ page }) => 
   await button(page, "▶ Go").click();
   await expect(bubble(page)).toContainText("It pulled!");
 });
+
+test("a caterpillar can't just grow wings: it makes a chrysalis first", async ({ page }) => {
+  await openScienceStory(page, /^Animals and us/, "Life cycles", "Y2");
+  await button(page, "🐣 Hatch").click();
+  await button(page, "🪽 Grow wings").click();
+  await expect(page.getByText("It tries and tries. No wings!")).toBeVisible();
+  await button(page, "Next ▶").click();
+  for (const step of ["🍃 Eat leaves", "🌿 Make a chrysalis", "🪽 Grow wings"]) await button(page, step).click();
+  await expect(page.locator("[data-stage][data-seen]")).toHaveCount(4);
+  await expect(bubble(page)).toContainText("Egg, caterpillar, chrysalis, butterfly!");
+});
+
+test("a frost keeps the bees away, so there are no apples", async ({ page }) => {
+  await openScienceStory(page, /^Plants/, "From flower to fruit", "Y3");
+  await button(page, "❄️ Send a frost").click();
+  await button(page, "🐝 Fly to a flower").click();
+  await expect(page.getByText("The bee flies past. No petals, and no nectar!")).toBeVisible();
+  await button(page, "🍎 Swell into a fruit").click();
+  await expect(bubble(page)).toContainText("No pollen, so no apples!");
+});
+
+test("a flower without its carpel still has pollen, and without its stamens it has none", async ({ page }) => {
+  await openScienceStory(page, /^Plants/, "Inside a flower", "Y5");
+  await button(page, "the carpel").click();
+  await button(page, "▶ Go").click();
+  await expect(page.getByText("There's still lots of pollen!")).toBeVisible();
+  await button(page, "the stamens").click();
+  await button(page, "▶ Go").click();
+  await expect(bubble(page)).toContainText("The stamens make the pollen!");
+});

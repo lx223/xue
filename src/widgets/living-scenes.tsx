@@ -2,13 +2,16 @@
 import type { ReactNode } from "react";
 import type { SceneName } from "../core/making/living";
 import { iconUrl } from "../visuals/more";
+import { CYCLE_VIEWS } from "./life-scenes";
 
 export interface SceneView {
   /** Where each place's button is, and (from there) where to put what is moving. */
   places: Record<string, [x: number, y: number, dx?: number, dy?: number]>;
   high: number;
-  Back: (p: { so: Set<string> }) => ReactNode;
-  token: (so: Set<string>) => ReactNode;
+  /** `was`: what was ever so. */
+  Back: (p: { so: Set<string>; was: Set<string> }) => ReactNode;
+  /** What moves from place to place. */
+  token?: (so: Set<string>) => ReactNode;
   /** What to show below the picture while it is so. */
   chips: [flag: string, text: string, tone?: "good" | "bad"][];
 }
@@ -65,4 +68,5 @@ export const SCENE_VIEWS: Record<SceneName, SceneView> = {
     token: (so) => <i className="lv-blood" data-oxygen={so.has("oxygen") || undefined} />,
     chips: [["oxygen", "oxygen", "good"], ["sugar", "sugar", "good"], ["co2", "carbon dioxide", "bad"], ["waste", "waste", "bad"]],
   },
+  ...CYCLE_VIEWS,
 };
