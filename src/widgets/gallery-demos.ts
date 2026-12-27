@@ -1088,6 +1088,26 @@ export const GALLERY: GalleryDemo[] = [
     },
   },
   {
+    type: "space-lab",
+    title: "Spin the Earth",
+    unit: "SC.Y5.ESP.4.k1",
+    params: {
+      vars: { i: { int: [0, 1] } },
+      rep: "picture",
+      prompt: "{at(['Turn the Earth until it is midnight in the UK.', 'Turn the Earth until the Sun rises in the UK.'], i)}",
+      widget: {
+        type: "space-lab",
+        lab: "day",
+        use: ["to"],
+        start: { did: [] },
+        goals: [{ so: ["{at(['uk:midnight', 'sunrise'], i)}"] }],
+      },
+      answer: "{did: at([['to:24'], ['to:30']], i)}",
+      answerText: "{at(['The UK faces away from the Sun.', 'The UK is just turning into the light.'], i)}",
+      explain: "The Sun stays where it is. The Earth spins.",
+    },
+  },
+  {
     type: "word-machine",
     title: "Word machine",
     unit: "EN.Y1.WR.1.k9",

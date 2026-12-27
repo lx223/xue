@@ -4,13 +4,13 @@
 // The middle of the Earth is (0, 0, 0) and its radius is 1. North is up (+y) and the Sun is far away along −x.
 // Sizes and distances are not to scale: the real Moon would be 60 Earth radii away.
 import {
-  BufferGeometry, Color, CylinderGeometry, DirectionalLight, Float32BufferAttribute, Group, HemisphereLight, type Intersection, Matrix4, Mesh, type MeshStandardMaterial, PerspectiveCamera, Plane, Points,
-  PointsMaterial, Quaternion, Raycaster, Scene, TorusGeometry, Vector2, Vector3, type WebGLRenderer,
+  Color, CylinderGeometry, DirectionalLight, Group, HemisphereLight, type Intersection, Matrix4, Mesh, type MeshStandardMaterial, PerspectiveCamera, Plane,
+  Quaternion, Raycaster, Scene, TorusGeometry, Vector2, Vector3, type WebGLRenderer,
 } from "three";
 import type { Look } from "../core/pip/decorations";
 import { buildPip } from "../pip3d/body";
 import { between, wrap } from "../core/space/phases";
-import { buildEarth, buildMoon, buildSun, dot, flat, glow } from "./planets";
+import { buildEarth, buildMoon, buildSun, flat, glow, starField } from "./planets";
 
 const { PI, atan2, cos, exp, max, min, sin, tan } = Math;
 const RAD = PI / 180;
@@ -118,7 +118,7 @@ export class MoonScene {
     light.layers.enableAll();
     const dim = new HemisphereLight("#7f8cff", "#4a4f9c", 0.32);
     dim.layers.enableAll();
-    this.space.add(earth, clouds, this.moon, light, dim, stars());
+    this.space.add(earth, clouds, this.moon, light, dim, starField());
     this.space.add(air, this.ring, this.halo, this.shade, this.sun);
     this.sun.add(ball, flare);
     for (const extra of [ball, flare, air, this.ring, this.halo, this.shade]) extra.layers.set(EXTRAS);
@@ -270,22 +270,4 @@ export class MoonScene {
     gl.render(this.space, cam);
     if (withPip) gl.render(this.front, cam);
   }
-}
-
-function stars(): Points {
-  const at: number[] = [];
-  const tint: number[] = [];
-  // Even over the whole sky, in a fixed pattern.
-  for (let i = 0; i < 1500; i++) {
-    const y = 1 - (2 * (i + 0.5)) / 1500;
-    const turn = i * 2.39996 + sin(i * 12.9898) * 2;
-    const r = Math.sqrt(1 - y * y);
-    at.push(cos(turn) * r * 80, y * 80, sin(turn) * r * 80);
-    const bright = 0.25 + 0.75 * Math.abs(sin(i * 78.233)) ** 4;
-    tint.push(bright, bright, bright * (i % 5 ? 1 : 0.8));
-  }
-  const g = new BufferGeometry();
-  g.setAttribute("position", new Float32BufferAttribute(at, 3));
-  g.setAttribute("color", new Float32BufferAttribute(tint, 3));
-  return new Points(g, new PointsMaterial({ size: 4.5, sizeAttenuation: false, map: dot(), vertexColors: true, transparent: true, depthWrite: false }));
 }
