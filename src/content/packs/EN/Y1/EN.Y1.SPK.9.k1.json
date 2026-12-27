@@ -18,113 +18,239 @@
     "title": "Pretend to be someone",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "bear",
-            "alt": "bear"
-          }
-        },
-        "say": "If I'm a big bear, I use a deep, slow voice."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "mouse",
-            "alt": "mouse"
-          }
-        },
-        "say": "If I'm a tiny mouse, I use a small, squeaky voice."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "wolf",
-            "alt": "wolf"
-          }
-        },
-        "say": "I'm playing the wolf at the pigs' door. I say, \"Hello, I'm Pip and I like jam.\" What should the wolf say?",
+        "say": "I'm a wolf! Hello, I'm Pip and I like jam. Hmm. You be the wolf.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "wolf",
-              "alt": "wolf"
-            },
-            "options": [
+            "type": "on-stage",
+            "place": "outside",
+            "listeners": [
+              "boy",
+              "girl",
+              "dog"
+            ],
+            "moments": [
               {
-                "label": "Little pig, let me come in!",
-                "value": "Little pig, let me come in!"
+                "who": "wolf",
+                "name": "Wolf",
+                "words": [
+                  "Little pig, let me come in!",
+                  "Hello, I'm Pip."
+                ],
+                "want": {
+                  "words": [
+                    "Little pig, let me come in!"
+                  ],
+                  "volume": [
+                    "loud"
+                  ]
+                },
+                "yes": "The pig jumps!",
+                "feel": "fearful-face",
+                "no": {
+                  "Hello, I'm Pip.": "Pip isn't in this play!"
+                }
               },
               {
-                "label": "Hello, I'm Pip.",
-                "value": "Hello, I'm Pip."
-              },
-              {
-                "label": "Moo!",
-                "value": "Moo!"
+                "who": "pig",
+                "name": "Pig",
+                "words": [
+                  "No, no, no!",
+                  "Yes, come in."
+                ],
+                "want": {
+                  "words": [
+                    "No, no, no!"
+                  ],
+                  "volume": [
+                    "loud"
+                  ]
+                },
+                "yes": "Well done, pig!",
+                "no": {
+                  "whisper": "Is that a yes?",
+                  "Yes, come in.": "Oh no! He'll eat you!"
+                }
               }
             ],
-            "readOptions": true
+            "start": {
+              "said": [
+                {},
+                {}
+              ]
+            },
+            "goals": [
+              {}
+            ]
           },
-          "answer": "Little pig, let me come in!",
-          "diagnose": [
-            {
-              "response": "Hello, I'm Pip.",
-              "key": "out_of_role"
-            }
-          ],
+          "answer": {
+            "said": [
+              {
+                "words": "Little pig, let me come in!",
+                "volume": "loud"
+              },
+              {
+                "words": "No, no, no!",
+                "volume": "loud"
+              }
+            ]
+          },
           "react": {
-            "correct": "Yes! That sounds just like the wolf.",
-            "other": "The wolf wants to get in the house. He'd say, \"Let me come in!\"",
-            "out_of_role": "I forgot I was the wolf!"
+            "correct": "You were a wolf AND a pig! That's acting.",
+            "other": "What would a wolf say?"
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "rabbit",
-            "alt": "rabbit"
-          }
-        },
-        "say": "You're playing a scared rabbit. How would you speak?",
+        "say": "A big bear and a tiny mouse. I used one voice for both!",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "show": {
-              "kind": "icon",
-              "icon": "rabbit",
-              "alt": "rabbit"
-            },
-            "options": [
+            "type": "on-stage",
+            "place": "home",
+            "listeners": [
+              "boy",
+              "girl",
+              "dog"
+            ],
+            "moments": [
               {
-                "label": "in a small, shaky voice",
-                "value": "in a small, shaky voice"
+                "who": "bear",
+                "name": "Bear",
+                "line": "Who is in my bed?",
+                "want": {
+                  "volume": [
+                    "loud"
+                  ],
+                  "pace": [
+                    "slowly"
+                  ]
+                },
+                "yes": "What a big voice!"
               },
               {
-                "label": "in a big, booming voice",
-                "value": "in a big, booming voice"
-              },
-              {
-                "label": "in a sleepy voice",
-                "value": "in a sleepy voice"
+                "who": "mouse",
+                "name": "Mouse",
+                "line": "Only me!",
+                "want": {
+                  "volume": [
+                    "whisper"
+                  ],
+                  "pace": [
+                    "quickly"
+                  ]
+                },
+                "yes": "What a tiny voice!"
               }
             ],
-            "readOptions": true
+            "start": {
+              "said": [
+                {
+                  "volume": "whisper",
+                  "pace": "quickly"
+                },
+                {
+                  "volume": "whisper"
+                }
+              ]
+            },
+            "goals": [
+              {}
+            ]
           },
-          "answer": "in a small, shaky voice",
+          "answer": {
+            "said": [
+              {
+                "volume": "loud",
+                "pace": "slowly"
+              },
+              {
+                "volume": "whisper",
+                "pace": "quickly"
+              }
+            ]
+          },
           "react": {
-            "correct": "Yes! That sounds scared.",
-            "other": "Think how you sound when you're scared. Small and shaky."
+            "correct": "Big and slow, then small and quick. We knew who was who!",
+            "other": "A bear is big. A mouse is tiny."
+          }
+        }
+      },
+      {
+        "say": "Now a rabbit. A fox is near! Then the fox goes.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "on-stage",
+            "place": "forest",
+            "listeners": [
+              "hedgehog",
+              "bird"
+            ],
+            "moods": [
+              "scared",
+              "happy",
+              "cross"
+            ],
+            "moments": [
+              {
+                "who": "rabbit",
+                "name": "Rabbit",
+                "line": "Is he still there?",
+                "cue": "The fox sniffs.",
+                "want": {
+                  "volume": [
+                    "whisper"
+                  ],
+                  "mood": [
+                    "scared"
+                  ]
+                },
+                "yes": "They hide, too!",
+                "feel": "fearful-face"
+              },
+              {
+                "who": "rabbit",
+                "name": "Rabbit",
+                "line": "He's gone! Let's play!",
+                "cue": "The fox trots off.",
+                "want": {
+                  "volume": [
+                    "loud",
+                    "normal"
+                  ],
+                  "mood": [
+                    "happy"
+                  ]
+                },
+                "yes": "Hop, hop, hop!"
+              }
+            ],
+            "start": {
+              "said": [
+                {},
+                {}
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "said": [
+              {
+                "volume": "whisper",
+                "mood": "scared"
+              },
+              {
+                "volume": "loud",
+                "mood": "happy"
+              }
+            ]
+          },
+          "react": {
+            "correct": "You felt just like the rabbit. That's how you get into a part!",
+            "other": "How would you feel?"
           }
         }
       }
@@ -466,6 +592,275 @@
               }
             ],
             "explain": "Grumpy goes with a frown."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "You are a lion. What do you say?",
+            "widget": {
+              "type": "on-stage",
+              "moments": [
+                {
+                  "who": "lion",
+                  "name": "Lion",
+                  "words": [
+                    "ROAR! I am the king!",
+                    "Tweet, tweet!"
+                  ],
+                  "want": {
+                    "words": [
+                      "ROAR! I am the king!"
+                    ]
+                  }
+                }
+              ],
+              "quiet": true,
+              "start": {
+                "said": [
+                  {}
+                ]
+              },
+              "goals": [
+                {}
+              ]
+            },
+            "answer": {
+              "said": [
+                {
+                  "words": "ROAR! I am the king!"
+                }
+              ]
+            },
+            "answerText": "ROAR! I am the king!",
+            "explain": "Lions roar."
+          },
+          {
+            "band": 1,
+            "prompt": "You are a tiny bug. How should you say it?",
+            "widget": {
+              "type": "on-stage",
+              "moments": [
+                {
+                  "who": "beetle",
+                  "name": "Bug",
+                  "line": "Mind your feet!",
+                  "want": {
+                    "volume": [
+                      "whisper"
+                    ]
+                  }
+                }
+              ],
+              "quiet": true,
+              "start": {
+                "said": [
+                  {}
+                ]
+              },
+              "goals": [
+                {}
+              ]
+            },
+            "answer": {
+              "said": [
+                {
+                  "volume": "whisper"
+                }
+              ]
+            },
+            "answerText": "whisper",
+            "explain": "A tiny bug has a tiny voice."
+          },
+          {
+            "band": 2,
+            "prompt": "You are a cross old troll. How should you say it?",
+            "widget": {
+              "type": "on-stage",
+              "moods": [
+                "happy",
+                "cross"
+              ],
+              "moments": [
+                {
+                  "who": "troll",
+                  "name": "Troll",
+                  "line": "Get off my bridge!",
+                  "want": {
+                    "volume": [
+                      "loud"
+                    ],
+                    "mood": [
+                      "cross"
+                    ]
+                  }
+                }
+              ],
+              "quiet": true,
+              "start": {
+                "said": [
+                  {}
+                ]
+              },
+              "goals": [
+                {}
+              ]
+            },
+            "answer": {
+              "said": [
+                {
+                  "volume": "loud",
+                  "mood": "cross"
+                }
+              ]
+            },
+            "answerText": "loud, cross",
+            "explain": "He is big and cross."
+          },
+          {
+            "band": 2,
+            "prompt": "You are a shopkeeper. What should you say?",
+            "widget": {
+              "type": "on-stage",
+              "moments": [
+                {
+                  "who": "person",
+                  "name": "Shopkeeper",
+                  "words": [
+                    "I am a fish.",
+                    "Here are your apples."
+                  ],
+                  "asks": {
+                    "who": "girl",
+                    "text": "Can I have some apples, please?"
+                  },
+                  "want": {
+                    "words": [
+                      "Here are your apples."
+                    ]
+                  }
+                }
+              ],
+              "quiet": true,
+              "start": {
+                "said": [
+                  {}
+                ]
+              },
+              "goals": [
+                {}
+              ]
+            },
+            "answer": {
+              "said": [
+                {
+                  "words": "Here are your apples."
+                }
+              ]
+            },
+            "answerText": "Here are your apples.",
+            "explain": "That's what a shopkeeper would say."
+          },
+          {
+            "band": 3,
+            "prompt": "You play two parts.",
+            "widget": {
+              "type": "on-stage",
+              "moments": [
+                {
+                  "who": "elephant",
+                  "name": "Elephant",
+                  "line": "I am SO big!",
+                  "want": {
+                    "volume": [
+                      "loud"
+                    ]
+                  }
+                },
+                {
+                  "who": "ant",
+                  "name": "Ant",
+                  "line": "I am so small.",
+                  "want": {
+                    "volume": [
+                      "whisper"
+                    ]
+                  }
+                }
+              ],
+              "quiet": true,
+              "start": {
+                "said": [
+                  {},
+                  {}
+                ]
+              },
+              "goals": [
+                {}
+              ]
+            },
+            "answer": {
+              "said": [
+                {
+                  "volume": "loud"
+                },
+                {
+                  "volume": "whisper"
+                }
+              ]
+            },
+            "answerText": "loud; whisper",
+            "explain": "A big voice, then a small one."
+          },
+          {
+            "band": 3,
+            "prompt": "You are a queen. How should you say it?",
+            "widget": {
+              "type": "on-stage",
+              "moments": [
+                {
+                  "who": "princess",
+                  "name": "Queen",
+                  "words": [
+                    "Oi, gimme that!",
+                    "Bring me my crown."
+                  ],
+                  "want": {
+                    "words": [
+                      "Bring me my crown."
+                    ],
+                    "pace": [
+                      "slowly"
+                    ]
+                  }
+                }
+              ],
+              "quiet": true,
+              "start": {
+                "said": [
+                  {}
+                ]
+              },
+              "goals": [
+                {}
+              ]
+            },
+            "answer": {
+              "said": [
+                {
+                  "words": "Bring me my crown.",
+                  "pace": "slowly"
+                }
+              ]
+            },
+            "answerText": "Bring me my crown., slowly",
+            "explain": "A queen is grand. She does not rush."
           }
         ]
       }

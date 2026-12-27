@@ -1159,6 +1159,31 @@ export const GALLERY: GalleryDemo[] = [
     },
   },
   {
+    type: "on-stage",
+    title: "The stage",
+    unit: "EN.Y3.RC.6.k1",
+    params: {
+      vars: { i: { int: [0, 1] } },
+      rep: "text-passage",
+      prompt: "Act it out, so that the listeners feel it.",
+      widget: {
+        type: "on-stage",
+        place: "night",
+        listeners: ["boy", "owl", "girl"],
+        moods: ["scared", "cross", "happy"],
+        moments: [
+          { who: "mouse", name: "Mouse", cue: "Mouse is hiding from the {at(['cat', 'fox'], i)}.", line: "Shh! It's right behind us.", want: { volume: ["whisper"], mood: ["scared"] }, yes: "They're holding their breath!", feel: "fearful-face", no: { loud: "Now the {at(['cat', 'fox'], i)} knows where you are!" } },
+          { who: "mouse", name: "Mouse", asks: { who: "frog", text: "Has it gone?" }, words: ["I like cheese.", "Yes. Run!"], want: { words: ["Yes. Run!"], pace: ["quickly"] }, yes: "Off they go!", no: { "I like cheese.": "That isn't what Frog asked." }, prop: "footprints" },
+        ],
+        start: { said: [{}, {}] },
+        goals: [{ right: [0] }, { right: [1] }],
+      },
+      answer: "{said: [{volume: 'whisper', mood: 'scared'}, {words: 'Yes. Run!', pace: 'quickly'}]}",
+      answerText: "a scared whisper, then a quick answer",
+      explain: "Hiding is quiet and scary. Running away is quick.",
+    },
+  },
+  {
     type: "word-squash",
     title: "Word squasher",
     unit: "EN.Y1.WR.7.k1",

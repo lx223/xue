@@ -18,115 +18,256 @@
     "title": "Get into role",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "icon",
-                "icon": "crown",
-                "alt": "king"
-              },
-              {
-                "kind": "icon",
-                "icon": "person-mage",
-                "alt": "wizard"
-              },
-              {
-                "kind": "icon",
-                "icon": "pirate-flag",
-                "alt": "pirate"
-              }
-            ]
-          }
-        },
-        "say": "When you play a part, you talk and move like that person."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "\"Bring me my crown!\""
-        },
-        "say": "A king might stand tall and speak in a grand voice."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "I'm playing the giant. I tiptoed and squeaked, \"Hello!\" What would a giant do?",
+        "say": "I'm the giant! I tiptoed in and squeaked, \"Hello!\" Nobody ran away. You try.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "on-stage",
+            "listeners": [
+              "boy",
+              "girl",
+              "dog"
+            ],
+            "moods": [
+              "cross",
+              "scared",
+              "sleepy"
+            ],
+            "moments": [
               {
-                "label": "Stomp and speak in a deep voice.",
-                "value": "Stomp and speak in a deep voice."
+                "who": "troll",
+                "name": "Giant",
+                "line": "WHO STOLE MY HARP?",
+                "want": {
+                  "volume": [
+                    "loud"
+                  ],
+                  "mood": [
+                    "cross"
+                  ]
+                },
+                "yes": "The whole castle shakes!",
+                "feel": "fearful-face",
+                "no": {
+                  "whisper": "What a sweet little giant!"
+                }
               },
               {
-                "label": "Tiptoe and squeak.",
-                "value": "Tiptoe and squeak."
+                "who": "boy",
+                "name": "Jack",
+                "line": "I must get out of here!",
+                "cue": "Jack is under the table.",
+                "want": {
+                  "volume": [
+                    "whisper"
+                  ],
+                  "mood": [
+                    "scared"
+                  ]
+                },
+                "yes": "Quick, Jack!",
+                "no": {
+                  "loud": "Shh! The giant heard you!"
+                }
+              }
+            ],
+            "start": {
+              "said": [
+                {
+                  "volume": "whisper"
+                },
+                {}
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "said": [
+              {
+                "volume": "loud",
+                "mood": "cross"
               },
               {
-                "label": "Read a book about giants.",
-                "value": "Read a book about giants."
+                "volume": "whisper",
+                "mood": "scared"
               }
             ]
           },
-          "answer": "Stomp and speak in a deep voice.",
-          "diagnose": [
-            {
-              "response": "Tiptoe and squeak.",
-              "key": "out_of_role"
-            }
-          ],
           "react": {
-            "correct": "Yes! Fee, fi, fo, fum!",
-            "other": "A giant is huge. So stomp, and use a deep voice.",
-            "out_of_role": "That was more like a mouse!"
+            "correct": "A huge giant and a frightened boy. You got into role twice!",
+            "other": "How does a cross giant talk?"
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "Your turn"
-        },
-        "say": "You're playing a lost child. What might you say?",
+        "say": "You're a lost child in a busy shop. What would they really say?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "on-stage",
+            "listeners": [
+              "woman",
+              "man"
+            ],
+            "moods": [
+              "happy",
+              "scared",
+              "worried",
+              "proud"
+            ],
+            "moments": [
               {
-                "label": "\"Please help me find my mum.\"",
-                "value": "\"Please help me find my mum.\""
+                "who": "child",
+                "name": "Child",
+                "words": [
+                  "I'm a very good actor.",
+                  "What a nice hat.",
+                  "Please help me find my mum."
+                ],
+                "asks": {
+                  "who": "woman",
+                  "text": "Are you all right?"
+                },
+                "want": {
+                  "words": [
+                    "Please help me find my mum."
+                  ],
+                  "mood": [
+                    "worried",
+                    "scared"
+                  ]
+                },
+                "yes": "The shop lady kneels down.",
+                "feel": "red-heart",
+                "no": {
+                  "I'm a very good actor.": "Stay in role!",
+                  "What a nice hat.": "Aren't you lost?"
+                }
               },
               {
-                "label": "\"I know just where I am.\"",
-                "value": "\"I know just where I am.\""
+                "who": "child",
+                "name": "Child",
+                "line": "There she is! Mum!",
+                "cue": "Mum runs up.",
+                "want": {
+                  "volume": [
+                    "loud"
+                  ],
+                  "mood": [
+                    "happy"
+                  ]
+                },
+                "yes": "What a big hug!"
+              }
+            ],
+            "start": {
+              "said": [
+                {},
+                {}
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "said": [
+              {
+                "words": "Please help me find my mum.",
+                "mood": "worried"
               },
               {
-                "label": "\"I am in Year 2.\"",
-                "value": "\"I am in Year 2.\""
+                "volume": "loud",
+                "mood": "happy"
               }
             ]
           },
-          "answer": "\"Please help me find my mum.\"",
-          "diagnose": [
-            {
-              "response": "\"I know just where I am.\"",
-              "key": "out_of_role"
-            },
-            {
-              "response": "\"I am in Year 2.\"",
-              "key": "out_of_role"
-            }
-          ],
           "react": {
-            "correct": "Yes! That's what a lost child would say.",
-            "other": "Think how they feel. A lost child needs help.",
-            "out_of_role": "The character wouldn't say that. They'd say: {answer}."
+            "correct": "First worried, then happy. You felt what they felt!",
+            "other": "What do they need?"
+          }
+        }
+      },
+      {
+        "say": "Now a king who thinks he's grand. Then a mouse runs up his leg!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "on-stage",
+            "listeners": [
+              "boy",
+              "girl",
+              "dog"
+            ],
+            "moods": [
+              "amazed",
+              "sleepy",
+              "scared",
+              "proud"
+            ],
+            "moments": [
+              {
+                "who": "prince",
+                "name": "King",
+                "line": "I am the king of all the land.",
+                "want": {
+                  "pace": [
+                    "slowly"
+                  ],
+                  "mood": [
+                    "proud"
+                  ]
+                },
+                "yes": "How grand!",
+                "no": {
+                  "quickly": "Kings never rush!"
+                }
+              },
+              {
+                "who": "prince",
+                "name": "King",
+                "line": "EEK! Get it off!",
+                "want": {
+                  "volume": [
+                    "loud"
+                  ],
+                  "mood": [
+                    "amazed",
+                    "scared"
+                  ]
+                },
+                "yes": "They laugh and laugh!",
+                "feel": "grinning-face",
+                "prop": "mouse"
+              }
+            ],
+            "start": {
+              "said": [
+                {},
+                {}
+              ]
+            },
+            "goals": [
+              {}
+            ]
+          },
+          "answer": {
+            "said": [
+              {
+                "pace": "slowly",
+                "mood": "proud"
+              },
+              {
+                "volume": "loud",
+                "mood": "amazed"
+              }
+            ]
+          },
+          "react": {
+            "correct": "Grand, then EEK! One part can have lots of voices.",
+            "other": "A king is grand... until a mouse comes."
           }
         }
       }
@@ -475,6 +616,291 @@
               }
             ],
             "explain": "They need to see your face and hear your voice."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "sentence",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "You are a pirate. What should you say?",
+            "widget": {
+              "type": "on-stage",
+              "moments": [
+                {
+                  "who": "pirate-flag",
+                  "name": "Pirate",
+                  "words": [
+                    "Open your books, please.",
+                    "Where's me treasure?"
+                  ],
+                  "want": {
+                    "words": [
+                      "Where's me treasure?"
+                    ]
+                  }
+                }
+              ],
+              "quiet": true,
+              "start": {
+                "said": [
+                  {}
+                ]
+              },
+              "goals": [
+                {}
+              ]
+            },
+            "answer": {
+              "said": [
+                {
+                  "words": "Where's me treasure?"
+                }
+              ]
+            },
+            "answerText": "Where's me treasure?",
+            "explain": "That's what a pirate might say."
+          },
+          {
+            "band": 1,
+            "prompt": "You are a sleepy owl. How should you say it?",
+            "widget": {
+              "type": "on-stage",
+              "moods": [
+                "cross",
+                "proud",
+                "sleepy"
+              ],
+              "moments": [
+                {
+                  "who": "owl",
+                  "name": "Owl",
+                  "line": "It's daytime. I need my bed.",
+                  "want": {
+                    "mood": [
+                      "sleepy"
+                    ]
+                  }
+                }
+              ],
+              "quiet": true,
+              "start": {
+                "said": [
+                  {}
+                ]
+              },
+              "goals": [
+                {}
+              ]
+            },
+            "answer": {
+              "said": [
+                {
+                  "mood": "sleepy"
+                }
+              ]
+            },
+            "answerText": "sleepy",
+            "explain": "Owls sleep in the day."
+          },
+          {
+            "band": 2,
+            "prompt": "You are a spy. How should you say it?",
+            "widget": {
+              "type": "on-stage",
+              "moments": [
+                {
+                  "who": "detective",
+                  "name": "Spy",
+                  "line": "The map is in the clock.",
+                  "want": {
+                    "volume": [
+                      "whisper"
+                    ]
+                  }
+                }
+              ],
+              "quiet": true,
+              "start": {
+                "said": [
+                  {}
+                ]
+              },
+              "goals": [
+                {}
+              ]
+            },
+            "answer": {
+              "said": [
+                {
+                  "volume": "whisper"
+                }
+              ]
+            },
+            "answerText": "whisper",
+            "explain": "Spies don't want to be heard."
+          },
+          {
+            "band": 2,
+            "prompt": "You are a firefighter. What should you say?",
+            "widget": {
+              "type": "on-stage",
+              "moments": [
+                {
+                  "who": "firefighter",
+                  "name": "Firefighter",
+                  "words": [
+                    "Stand back, please!",
+                    "I'm scared of ladders."
+                  ],
+                  "want": {
+                    "words": [
+                      "Stand back, please!"
+                    ],
+                    "volume": [
+                      "loud"
+                    ]
+                  }
+                }
+              ],
+              "quiet": true,
+              "start": {
+                "said": [
+                  {}
+                ]
+              },
+              "goals": [
+                {}
+              ]
+            },
+            "answer": {
+              "said": [
+                {
+                  "words": "Stand back, please!",
+                  "volume": "loud"
+                }
+              ]
+            },
+            "answerText": "Stand back, please!, loud",
+            "explain": "They need everyone to hear and be safe."
+          },
+          {
+            "band": 3,
+            "prompt": "Play both parts.",
+            "widget": {
+              "type": "on-stage",
+              "moods": [
+                "bored",
+                "worried",
+                "scared",
+                "amazed"
+              ],
+              "moments": [
+                {
+                  "who": "wolf",
+                  "name": "Wolf",
+                  "words": [
+                    "Hello, dear. It's only Gran.",
+                    "I am a wolf!"
+                  ],
+                  "cue": "He wants to trick her.",
+                  "want": {
+                    "words": [
+                      "Hello, dear. It's only Gran."
+                    ]
+                  }
+                },
+                {
+                  "who": "girl",
+                  "name": "Red",
+                  "line": "What big teeth you have!",
+                  "want": {
+                    "mood": [
+                      "scared",
+                      "amazed",
+                      "worried"
+                    ]
+                  }
+                }
+              ],
+              "quiet": true,
+              "start": {
+                "said": [
+                  {},
+                  {}
+                ]
+              },
+              "goals": [
+                {}
+              ]
+            },
+            "answer": {
+              "said": [
+                {
+                  "words": "Hello, dear. It's only Gran."
+                },
+                {
+                  "mood": "scared"
+                }
+              ]
+            },
+            "answerText": "Hello, dear. It's only Gran.; scared",
+            "explain": "The wolf pretends, and Red starts to see."
+          },
+          {
+            "band": 3,
+            "prompt": "You are a robot, and then your battery runs out.",
+            "widget": {
+              "type": "on-stage",
+              "moments": [
+                {
+                  "who": "robot",
+                  "name": "Robot",
+                  "line": "I am Robot Five.",
+                  "want": {
+                    "pace": [
+                      "steadily"
+                    ]
+                  }
+                },
+                {
+                  "who": "robot",
+                  "name": "Robot",
+                  "line": "I... am... Ro... bot...",
+                  "want": {
+                    "pace": [
+                      "slowly"
+                    ]
+                  }
+                }
+              ],
+              "quiet": true,
+              "start": {
+                "said": [
+                  {},
+                  {}
+                ]
+              },
+              "goals": [
+                {}
+              ]
+            },
+            "answer": {
+              "said": [
+                {
+                  "pace": "steadily"
+                },
+                {
+                  "pace": "slowly"
+                }
+              ]
+            },
+            "answerText": "steadily; slowly",
+            "explain": "It gets slower as it stops."
           }
         ]
       }
