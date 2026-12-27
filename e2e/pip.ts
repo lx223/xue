@@ -33,6 +33,7 @@ import { type ChanceWork, type Colour, sum } from "../src/core/making/chance";
 import type { Move, MoveWork } from "../src/core/making/moving";
 import { COLS, type Peg, type PegWork } from "../src/core/making/pegboard";
 import { mark, type Pen, PEN_NAMES, putInside, type SentenceWork, takeApostrophe, wordsOf } from "../src/core/making/punctuation";
+import { columnsOf, type CompareWork, namesOf } from "../src/core/making/comparing";
 import type { SpellWork } from "../src/core/making/spelling";
 import { stick, type StripsWork } from "../src/core/making/strips";
 import { type HomesWork, putHome } from "../src/core/making/homes";
@@ -411,6 +412,7 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
     case "word-homes":
     case "cut-stick":
     case "spell-shop":
+    case "side-by-side":
     case "shape-moves":
       if (answer !== widget.start) await make(page, widget, answer as Made);
       return check.click();
@@ -650,7 +652,7 @@ async function solve(root: Locator, widget: BalanceProps & { start: BalanceWork 
 
 /** Make with the tool what the answer made, one tap at a time. Leaves the step unmarked. */
 export async function make(page: Page, widget: Extract<WidgetSpec, { type: MakerSpec["type"] }>, answer: Made) {
-  const root = page.locator(".sp-shop, .sk, .ho, .cv, .os, .hu, .wm, .wc, .wq, .lv, .ev, .fw, .so, .tb, .mt, .ve, .pt, .nb, .fe, .ps, .tr, .bs, .ty, .ph, .sm, .se, .sd, .ws, .pu, .sw, .pg, .ld, .st");
+  const root = page.locator(".sb, .sp-shop, .sk, .ho, .cv, .os, .hu, .wm, .wc, .wq, .lv, .ev, .fw, .so, .tb, .mt, .ve, .pt, .nb, .fe, .ps, .tr, .bs, .ty, .ph, .sm, .se, .sd, .ws, .pu, .sw, .pg, .ld, .st");
   const press = (name: string | RegExp) => root.getByRole("button", { name, exact: true }).click();
   if (widget.type === "typing") {
     let now = widget.start.text;
@@ -984,6 +986,24 @@ export async function make(page: Page, widget: Extract<WidgetSpec, { type: Maker
         }
     }
     await expect(root.locator("[data-now]")).toHaveCount(0); // the page has been read out
+  } else if (widget.type === "side-by-side") {
+    const want = answer as CompareWork;
+    const { look } = widget;
+    const names = namesOf(widget);
+    for (const i of [0, 1]) {
+      const by = Math.round(((want.at?.[i] ?? 0) - (widget.start.at?.[i] ?? 0)) / (look.kind === "line" ? look.snap : 1));
+      const way = look.kind === "lengths" && look.up ? ["up", "down"] : ["right", "left"];
+      for (let n = 0; n < Math.abs(by); n++) await press(`${names[i]} ${way[by > 0 ? 0 : 1]}`);
+      const bar = want.bars?.[i];
+      if (bar) {
+        await press(`cut ${names[i]} into ${bar.cut}`);
+        await root.locator(".sb-bar").nth(i).getByRole("button", { name: `part ${bar.on}`, exact: true }).click();
+      }
+    }
+    for (let n = 0; n < (want.pairs ?? 0); n++) await root.locator(".sb-row").first().locator("button:enabled").first().click();
+    if (want.poured) await root.locator(".sb-pours button").nth(want.poured === "a" ? 0 : 1).click();
+    if (want.col !== undefined && look.kind === "places") await root.locator(".sb-place").nth(columnsOf(look.numbers).indexOf(want.col)).click();
+    if (want.pick) await root.locator(".sb-picks button").nth((widget.words ? ["a", "b", "same"] : ["a", "same", "b"]).indexOf(want.pick)).click();
   } else if (widget.type === "spell-shop") {
     for (const [i, want] of (answer as SpellWork).wrote.entries()) {
       const had = widget.start.wrote[i];
@@ -1190,7 +1210,7 @@ export function wrongAnswer(a: Answer, widget: WidgetSpec): Answer {
   if (widget.type === "equation-entry") return "1 = 2";
   if (widget.type === "single-choice" || widget.type === "audio-choice") return widget.options!.find((o) => o.value !== a)!.value;
   if (widget.type === "word-build" || widget.type === "sentence-build") return [...(a as string[])].reverse();
-  if (["text-editor", "circuit-build", "spreadsheet", "file-desk", "typing", "photo-editor", "stop-motion", "sound-editor", "shape-drawing", "website", "punctuate", "word-swap", "pegboard", "lucky-dip", "shape-moves", "balance-scale", "sentence-train", "pretend-screen", "network-build", "search-engine", "video-editor", "photo-tricks", "material-lab", "test-bench", "sorting-game", "food-web", "who-survives", "living-lab", "word-machine", "word-cut", "word-squash", "clue-hunt", "on-stage", "conversation", "word-homes", "cut-stick", "spell-shop"].includes(widget.type)) return (widget as Extract<WidgetSpec, { type: "text-editor" }>).start; // handed in as it was
+  if (["text-editor", "circuit-build", "spreadsheet", "file-desk", "typing", "photo-editor", "stop-motion", "sound-editor", "shape-drawing", "website", "punctuate", "word-swap", "pegboard", "lucky-dip", "shape-moves", "balance-scale", "sentence-train", "pretend-screen", "network-build", "search-engine", "video-editor", "photo-tricks", "material-lab", "test-bench", "sorting-game", "food-web", "who-survives", "living-lab", "word-machine", "word-cut", "word-squash", "clue-hunt", "on-stage", "conversation", "word-homes", "cut-stick", "spell-shop", "side-by-side"].includes(widget.type)) return (widget as Extract<WidgetSpec, { type: "text-editor" }>).start; // handed in as it was
   if (widget.type === "database") return (widget.start ??= {});
   if (widget.type === "magnet-lab") return widget.start ?? { tried: [] };
   if (widget.type === "light-lab") return (widget.start ??= startOf(widget)); // handed in as it was

@@ -1198,6 +1198,28 @@ export const GALLERY: GalleryDemo[] = [
     },
   },
   {
+    type: "side-by-side",
+    title: "Side by side",
+    unit: "MA.Y1.M.1a.k1",
+    params: {
+      vars: { a: { int: [5, 8] }, b: { int: [4, 7] }, x: { int: [2, 4] } },
+      where: ["a != b"],
+      rep: "picture",
+      prompt: "Slide them to the line. Which is longer?",
+      widget: {
+        type: "side-by-side",
+        look: { kind: "lengths", long: ["{a}", "{b}"] },
+        names: ["Red", "Blue"],
+        words: ["Red is longer", "Blue is longer"],
+        start: { at: [0, "{x}"] },
+        goals: [{ fair: true }, { pick: true }],
+      },
+      answer: "{at: [0, 0], pick: a > b ? 'a' : 'b'}",
+      answerText: "{a > b ? 'Red' : 'Blue'}",
+      explain: "Start them together. Then look at the other ends.",
+    },
+  },
+  {
     type: "spell-shop",
     title: "Spelling shop",
     unit: "EN.Y2.TR.2.k2",
