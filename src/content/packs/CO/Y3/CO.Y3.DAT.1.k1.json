@@ -15,177 +15,126 @@
     "title": "Sort with yes and no questions",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "icon",
-                "icon": "dog"
-              },
-              {
-                "kind": "icon",
-                "icon": "fish"
-              },
-              {
-                "kind": "icon",
-                "icon": "owl"
-              },
-              {
-                "kind": "icon",
-                "icon": "snake"
-              }
-            ]
-          }
-        },
-        "seconds": 6,
-        "say": "I'm thinking of one of these. Ask me yes or no questions!"
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "header": [
-              "Does it have fur?",
-              ""
-            ],
-            "rows": [
-              [
-                "yes",
-                "dog"
-              ],
-              [
-                "no",
-                "fish, owl, snake"
-              ]
-            ]
-          }
-        },
-        "seconds": 5,
-        "say": "Does it have fur? Yes: dog. No: three are left."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "header": [
-              "Can it fly?",
-              ""
-            ],
-            "rows": [
-              [
-                "yes",
-                "owl"
-              ],
-              [
-                "no",
-                "fish, snake"
-              ]
-            ]
-          }
-        },
-        "seconds": 6,
-        "say": "Can it fly? Yes: owl. Questions like this make a branching database."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "icon",
-                "icon": "fish"
-              },
-              {
-                "kind": "icon",
-                "icon": "snake"
-              }
-            ]
-          }
-        },
-        "seconds": 10,
-        "say": "I asked: what colour is it? That didn't work with yes and no! Which question splits the fish and the snake?",
+        "say": "I'm thinking of an animal! Ask yes or no questions to split them up, until each one is by itself.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "sorting-game",
+            "game": "tree",
+            "things": [
+              "dog",
+              "goldfish",
+              "owl",
+              "snake"
+            ],
+            "asks": [
+              "fur",
+              "flies",
+              "water"
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
               {
-                "label": "What colour is it?",
-                "value": "What colour is it?"
-              },
-              {
-                "label": "Does it live in water all the time?",
-                "value": "Does it live in water all the time?"
+                "alone": true
               }
             ]
           },
-          "answer": "Does it live in water all the time?",
-          "diagnose": [
-            {
-              "response": "What colour is it?",
-              "key": "question_not_yes_no"
-            }
-          ],
+          "answer": {
+            "did": [
+              ":fur",
+              "n:flies",
+              "nn:water"
+            ]
+          },
           "react": {
-            "correct": "Yes! Fish: yes. This snake: no.",
-            "other": "It needs a yes or no answer, and a different one for each.",
-            "question_not_yes_no": "That's what I asked! You can't answer it with yes or no."
+            "correct": "Three questions, and every animal is by itself. That's a branching database!",
+            "other": "Ask one. Then tap a group that still has more than one, and ask again."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "icon",
-                "icon": "cat"
-              },
-              {
-                "kind": "icon",
-                "icon": "owl"
-              },
-              {
-                "kind": "icon",
-                "icon": "duck"
-              },
-              {
-                "kind": "icon",
-                "icon": "dog"
-              }
-            ]
-          }
-        },
-        "seconds": 5,
-        "say": "Your turn. Which question splits these into two groups?",
+        "say": "I asked: is it an animal? They all said yes! That doesn't split them. Find questions that do.",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "sorting-game",
+            "game": "tree",
+            "things": [
+              "robin",
+              "cat",
+              "trout"
+            ],
+            "asks": [
+              "animal",
+              "wings",
+              "fur"
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
               {
-                "label": "Does it have feathers?",
-                "value": "Does it have feathers?"
+                "asked": [
+                  "animal"
+                ],
+                "key": "asked"
               },
               {
-                "label": "Is it an animal?",
-                "value": "Is it an animal?"
-              },
-              {
-                "label": "How big is it?",
-                "value": "How big is it?"
+                "alone": true
               }
             ]
           },
-          "answer": "Does it have feathers?",
+          "answer": {
+            "did": [
+              ":animal",
+              ":wings",
+              "n:fur"
+            ]
+          },
           "react": {
-            "correct": "Yes! Owl and duck: yes. Cat and dog: no.",
-            "other": "Feathers splits them: owl and duck, then cat and dog."
+            "correct": "A good question gives you two groups!",
+            "other": "Try my question first, to see. Then ask about wings.",
+            "asked": "Try my question first: is it an animal?"
+          }
+        }
+      },
+      {
+        "say": "Now four animals! The best first question makes two groups the same size.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "sorting-game",
+            "game": "tree",
+            "things": [
+              "duck",
+              "horse",
+              "robin",
+              "rabbit"
+            ],
+            "asks": [
+              "wings",
+              "water",
+              "moves"
+            ],
+            "start": {
+              "did": []
+            },
+            "goals": [
+              {
+                "even": true
+              }
+            ]
+          },
+          "answer": {
+            "did": [
+              ":wings"
+            ]
+          },
+          "react": {
+            "correct": "Two have wings, and two don't. You split them in half!",
+            "other": "Which question is true for just two of them?"
           }
         }
       }
@@ -559,6 +508,224 @@
           4,
           4,
           5
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Split these two.",
+            "widget": {
+              "type": "sorting-game",
+              "game": "tree",
+              "things": [
+                "dog",
+                "owl"
+              ],
+              "asks": [
+                "fur",
+                "moves"
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "alone": true
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                ":fur"
+              ]
+            },
+            "answerText": "Ask: Has it got fur or hair?",
+            "explain": "A dog has fur. An owl has feathers."
+          },
+          {
+            "band": 1,
+            "prompt": "Which questions work in a branching database?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "Can it fly?",
+                  "value": "Can it fly?"
+                },
+                {
+                  "label": "What colour is it?",
+                  "value": "What colour is it?"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "yes or no",
+                  "value": "yes or no"
+                },
+                {
+                  "label": "lots of answers",
+                  "value": "lots of answers"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "Can it fly?",
+                "yes or no"
+              ],
+              [
+                "What colour is it?",
+                "lots of answers"
+              ]
+            ],
+            "answerText": "yes or no: Can it fly?; lots of answers: What colour is it?",
+            "explain": "Each branch needs a yes or a no."
+          },
+          {
+            "band": 2,
+            "prompt": "Put each animal by itself.",
+            "widget": {
+              "type": "sorting-game",
+              "game": "tree",
+              "things": [
+                "snake",
+                "cat",
+                "robin"
+              ],
+              "asks": [
+                "fur",
+                "flies",
+                "moves"
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "alone": true
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                ":fur",
+                "n:flies"
+              ]
+            },
+            "answerText": "Ask: Has it got fur or hair? Can it fly?",
+            "explain": "First fur. Then ask who can fly."
+          },
+          {
+            "band": 2,
+            "prompt": "Find a question that makes two groups the same size.",
+            "widget": {
+              "type": "sorting-game",
+              "game": "tree",
+              "things": [
+                "owl",
+                "dog",
+                "robin",
+                "cat"
+              ],
+              "asks": [
+                "flies",
+                "moves",
+                "water"
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "even": true
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                ":flies"
+              ]
+            },
+            "answerText": "Ask: Can it fly?",
+            "explain": "Two can fly, and two can't."
+          },
+          {
+            "band": 3,
+            "prompt": "Put each animal by itself.",
+            "widget": {
+              "type": "sorting-game",
+              "game": "tree",
+              "things": [
+                "frog",
+                "trout",
+                "duck",
+                "bee"
+              ],
+              "asks": [
+                "flies",
+                "insect",
+                "four"
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "alone": true
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                ":flies",
+                "y:insect",
+                "n:four"
+              ]
+            },
+            "answerText": "Ask: Can it fly? Is it an insect? Has it got four legs?",
+            "explain": "The duck and the bee fly, and the bee is an insect. The frog has four legs."
+          },
+          {
+            "band": 3,
+            "prompt": "Put each animal by itself.",
+            "widget": {
+              "type": "sorting-game",
+              "game": "tree",
+              "things": [
+                "horse",
+                "robin",
+                "spider",
+                "goldfish"
+              ],
+              "asks": [
+                "wings",
+                "eight",
+                "water"
+              ],
+              "start": {
+                "did": []
+              },
+              "goals": [
+                {
+                  "alone": true
+                }
+              ]
+            },
+            "answer": {
+              "did": [
+                ":wings",
+                "n:eight",
+                "nn:water"
+              ]
+            },
+            "answerText": "Ask: Has it got wings? Has it got eight legs? Does it live in water?",
+            "explain": "Three questions are enough for four animals."
+          }
         ]
       }
     }

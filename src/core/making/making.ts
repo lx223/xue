@@ -4,6 +4,8 @@ import { check, s, type Schema } from "../schema";
 import { FOLD_GOAL, FOLD_PROPS, FOLD_WORK, foldIs, type FoldGoal, foldProblems, type FoldProps, type FoldWork } from "./folding";
 import { PATTERN_GOAL, PATTERN_PROPS, PATTERN_WORK, type PatternGoal, patternIs, patternProblems, type PatternProps, type PatternWork } from "./patterns";
 import { NUMBER_GOAL, NUMBER_PROPS, NUMBER_WORK, type NumberGoal, numberIs, numberProblems, type NumberProps, type NumberWork } from "./number-machine";
+import { DEVICE_GOAL, DEVICE_PROPS, DEVICE_WORK, type DeviceGoal, deviceProblems, type DeviceProps, devicesAre, type DeviceWork } from "./devices";
+import { GUESS_GOAL, GUESS_PROPS, GUESS_WORK, type GuessGoal, guessIs, guessProblems, type GuessProps, type GuessWork } from "./guessing";
 import { PACK_GOAL, PACK_PROPS, PACK_WORK, type PackGoal, packIs, packProblems, type PackProps, type PackWork } from "./packing";
 import { SIZE_GOAL, SIZE_PROPS, SIZE_WORK, type SizeGoal, sizeIs, sizeProblems, type SizeProps, type SizeWork } from "./true-size";
 import { TIME_GOAL, TIME_PROPS, TIME_WORK, type TimeGoal, timeIs, timeProblems, type TimeProps, type TimeWork } from "./time-travel";
@@ -102,6 +104,10 @@ export type MakerSpec =
   | ({ type: "number-machine"; start: NumberWork; goals: NumberGoal[] } & NumberProps)
   /** Put things in equal rows, and see if any are left over. */
   | ({ type: "pack-it"; start: PackWork; goals: PackGoal[] } & PackProps)
+  /** Give a device something, and see what comes out. */
+  | ({ type: "try-device"; start: DeviceWork; goals: DeviceGoal[] } & DeviceProps)
+  /** Guess a number: too big, or too small. */
+  | ({ type: "guess-number"; start: GuessWork; goals: GuessGoal[] } & GuessProps)
   /** Put somebody in, behind or above something, or say where they are hiding. */
   | ({ type: "hide-and-seek"; start: HideWork; goals: HideGoal[] } & HideProps)
   /** Try out what to do in a chat, a game or on a web page, and see what happens. Nothing on it is real. */
@@ -138,7 +144,7 @@ export type MakerSpec =
   | ({ type: "balance-scale"; start: BalanceWork; goals: BalanceGoal[] } & BalanceProps)
   /** Visit a website, and add links (their words come from `words`) and pictures. */
   | { type: "website"; start: SiteWork; goals: SiteGoal[]; address: string; words?: string[]; pictures?: WebPicture[] };
-export type Made = FoldWork | HideWork | PatternWork | TimeWork | SizeWork | NumberWork | PackWork | TypeWork | PhotoWork | FilmWork | SoundWork | DrawWork | SiteWork | SentenceWork | SwapWork | PegWork | ChanceWork | MoveWork | BalanceWork | TrainWork | PretendWork | NetWork | FindWork | VideoWork | TrickWork | LabWork | TestWork | SortWork | FeedWork | LiveWork | StepWork | MachineWork | CutWork | SquashWork | HuntWork | StageWork | TalkWork | HomesWork | StripsWork | SpellWork | CompareWork | SpaceWork;
+export type Made = FoldWork | HideWork | PatternWork | TimeWork | SizeWork | NumberWork | PackWork | DeviceWork | GuessWork | TypeWork | PhotoWork | FilmWork | SoundWork | DrawWork | SiteWork | SentenceWork | SwapWork | PegWork | ChanceWork | MoveWork | BalanceWork | TrainWork | PretendWork | NetWork | FindWork | VideoWork | TrickWork | LabWork | TestWork | SortWork | FeedWork | LiveWork | StepWork | MachineWork | CutWork | SquashWork | HuntWork | StageWork | TalkWork | HomesWork | StripsWork | SpellWork | CompareWork | SpaceWork;
 export type MakerType = MakerSpec["type"];
 
 interface Maker {
@@ -171,6 +177,8 @@ export const MAKERS: Record<MakerType, Maker> = {
   "time-machine": { work: TIME_WORK, goal: TIME_GOAL, props: TIME_PROPS, meets: timeIs },
   "number-machine": { work: NUMBER_WORK, goal: NUMBER_GOAL, props: NUMBER_PROPS, meets: numberIs },
   "pack-it": { work: PACK_WORK, goal: PACK_GOAL, props: PACK_PROPS, meets: packIs },
+  "try-device": { work: DEVICE_WORK, goal: DEVICE_GOAL, props: DEVICE_PROPS, meets: devicesAre },
+  "guess-number": { work: GUESS_WORK, goal: GUESS_GOAL, props: GUESS_PROPS, meets: guessIs },
   "true-size": { work: SIZE_WORK, goal: SIZE_GOAL, props: SIZE_PROPS, meets: sizeIs },
   "hide-and-seek": { work: HIDE_WORK, goal: HIDE_GOAL, props: HIDE_PROPS, meets: hideIs },
   "side-by-side": { work: COMPARE_WORK, goal: COMPARE_GOAL, props: COMPARE_PROPS, meets: comparedIs },
@@ -234,6 +242,8 @@ export function madeProblems(spec: MakerSpec, answer: unknown): string[] {
   if (spec.type === "time-machine") out.push(...timeProblems(spec, answer as TimeWork));
   if (spec.type === "number-machine") out.push(...numberProblems(spec, answer as NumberWork));
   if (spec.type === "pack-it") out.push(...packProblems(spec, answer as PackWork));
+  if (spec.type === "try-device") out.push(...deviceProblems(spec, answer as DeviceWork));
+  if (spec.type === "guess-number") out.push(...guessProblems(spec, answer as GuessWork));
   if (spec.type === "true-size") out.push(...sizeProblems(spec, answer as SizeWork));
   if (spec.type === "hide-and-seek") out.push(...hideProblems(spec, answer as HideWork));
   if (spec.type === "side-by-side") out.push(...compareProblems(spec, answer as CompareWork));

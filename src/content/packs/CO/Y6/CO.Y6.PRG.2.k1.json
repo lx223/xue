@@ -15,132 +15,189 @@
     "title": "Design a program in parts",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "glowing-star"
-          }
-        },
-        "seconds": 8,
-        "say": "I want to make a game: catch the falling stars. Before I touch a block, I plan."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "header": [
-              "Part",
-              "What it does"
-            ],
-            "rows": [
-              [
-                "basket",
-                "moves left and right"
-              ],
-              [
-                "star",
-                "falls, then starts again"
-              ],
-              [
-                "score",
-                "goes up with each catch"
-              ],
-              [
-                "end",
-                "after 30 seconds"
-              ]
-            ]
-          }
-        },
-        "seconds": 5,
-        "say": "What must it do? Then split it into parts."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "header": [
-              "Variable",
-              "Starts at"
-            ],
-            "rows": [
-              [
-                "score",
-                "0"
-              ],
-              [
-                "time left",
-                "30"
-              ]
-            ]
-          }
-        },
-        "seconds": 7,
-        "say": "Next: which variables do I need? Score and time left. What do they start at?"
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "thinking-face"
-          }
-        },
-        "seconds": 9,
-        "say": "I built it all, then pressed Run. Nothing worked, and I couldn't tell why! What's a better way?",
+        "say": "A new game: catch the falling stars! Before I touch a block, I plan. What does each part do?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "match-pairs",
+            "left": [
               {
-                "label": "build and test one part at a time",
-                "value": "build and test one part at a time"
+                "label": "basket",
+                "value": "basket"
               },
               {
-                "label": "build it faster",
-                "value": "build it faster"
+                "label": "star",
+                "value": "star"
+              },
+              {
+                "label": "score",
+                "value": "score"
+              },
+              {
+                "label": "timer",
+                "value": "timer"
+              }
+            ],
+            "right": [
+              {
+                "label": "goes up by 1 for a catch",
+                "value": "goes up by 1 for a catch"
+              },
+              {
+                "label": "falls from the top",
+                "value": "falls from the top"
+              },
+              {
+                "label": "counts down from 30",
+                "value": "counts down from 30"
+              },
+              {
+                "label": "moves left and right",
+                "value": "moves left and right"
               }
             ]
           },
-          "answer": "build and test one part at a time",
+          "answer": [
+            [
+              "basket",
+              "moves left and right"
+            ],
+            [
+              "star",
+              "falls from the top"
+            ],
+            [
+              "score",
+              "goes up by 1 for a catch"
+            ],
+            [
+              "timer",
+              "counts down from 30"
+            ]
+          ],
           "react": {
-            "correct": "Yes! Then you know which part broke.",
-            "other": "Test each part as you go. Then bugs have nowhere to hide."
+            "correct": "Four small parts. That's a design!",
+            "other": "Which part counts? Which part falls?"
           }
         }
       },
       {
-        "scene": "Caption",
-        "props": {
-          "text": "the score part"
-        },
-        "seconds": 4,
-        "say": "Your turn. Which test checks the score part?",
+        "say": "I built it all, then pressed Run. Nothing worked, and I couldn't tell why! What's a better way?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "drag-order",
+            "items": [
               {
-                "label": "catch one star: score goes from 0 to 1",
-                "value": "catch one star: score goes from 0 to 1"
+                "label": "build the next part",
+                "value": "build the next part"
               },
               {
-                "label": "press left: the basket moves",
-                "value": "press left: the basket moves"
+                "label": "test that part",
+                "value": "test that part"
               },
               {
-                "label": "wait 30 seconds: it ends",
-                "value": "wait 30 seconds: it ends"
+                "label": "plan the parts",
+                "value": "plan the parts"
+              },
+              {
+                "label": "build one part",
+                "value": "build one part"
               }
             ]
           },
-          "answer": "catch one star: score goes from 0 to 1",
+          "answer": [
+            "plan the parts",
+            "build one part",
+            "test that part",
+            "build the next part"
+          ],
           "react": {
-            "correct": "Yes! That tests just the score.",
-            "other": "Catch one star and see if score becomes 1."
+            "correct": "Now if it breaks, you know which part it is!",
+            "other": "Plan first. And test before you go on."
+          }
+        }
+      },
+      {
+        "say": "Test the score part. Catch 2 stars, and it should say 2. It says 3! Find the bug.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "code-build",
+            "palette": [
+              {
+                "do": "set",
+                "var": "score",
+                "to": 0
+              },
+              {
+                "do": "set",
+                "var": "score",
+                "to": 1
+              },
+              {
+                "do": "repeat",
+                "times": 2,
+                "body": []
+              },
+              {
+                "do": "change",
+                "var": "score",
+                "by": 1
+              },
+              {
+                "do": "say",
+                "text": "{score}"
+              }
+            ],
+            "start": [
+              {
+                "do": "set",
+                "var": "score",
+                "to": 1
+              },
+              {
+                "do": "repeat",
+                "times": 2,
+                "body": [
+                  {
+                    "do": "change",
+                    "var": "score",
+                    "by": 1
+                  }
+                ]
+              },
+              {
+                "do": "say",
+                "text": "{score}"
+              }
+            ]
+          },
+          "answer": [
+            {
+              "do": "set",
+              "var": "score",
+              "to": 0
+            },
+            {
+              "do": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "do": "change",
+                  "var": "score",
+                  "by": 1
+                }
+              ]
+            },
+            {
+              "do": "say",
+              "text": "{score}"
+            }
+          ],
+          "react": {
+            "correct": "The score has to start at 0. You found it because you tested one part!",
+            "other": "Where should a score start? Take out the first block, and put in the right one."
           }
         }
       }
@@ -334,6 +391,304 @@
           3,
           3,
           4
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "What should each variable start at?",
+            "widget": {
+              "type": "match-pairs",
+              "left": [
+                {
+                  "label": "score",
+                  "value": "score"
+                },
+                {
+                  "label": "time left",
+                  "value": "time left"
+                },
+                {
+                  "label": "lives",
+                  "value": "lives"
+                }
+              ],
+              "right": [
+                {
+                  "label": "30",
+                  "value": "30"
+                },
+                {
+                  "label": "3",
+                  "value": "3"
+                },
+                {
+                  "label": "0",
+                  "value": "0"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "score",
+                "0"
+              ],
+              [
+                "time left",
+                "30"
+              ],
+              [
+                "lives",
+                "3"
+              ]
+            ],
+            "answerText": "score: 0, time left: 30, lives: 3",
+            "explain": "The score starts at 0. The time counts down from 30."
+          },
+          {
+            "band": 1,
+            "prompt": "Build the score part: start at 0, catch 1 star, and say the score.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "set",
+                  "var": "score",
+                  "to": 0
+                },
+                {
+                  "do": "change",
+                  "var": "score",
+                  "by": 1
+                },
+                {
+                  "do": "say",
+                  "text": "{score}"
+                }
+              ]
+            },
+            "answer": [
+              {
+                "do": "set",
+                "var": "score",
+                "to": 0
+              },
+              {
+                "do": "change",
+                "var": "score",
+                "by": 1
+              },
+              {
+                "do": "say",
+                "text": "{score}"
+              }
+            ],
+            "answerText": "set score to 0; change score by 1; say {score}",
+            "explain": "Set, change, then say."
+          },
+          {
+            "band": 2,
+            "prompt": "Match each test to the part it checks.",
+            "widget": {
+              "type": "match-pairs",
+              "left": [
+                {
+                  "label": "catch one star",
+                  "value": "catch one star"
+                },
+                {
+                  "label": "press the left key",
+                  "value": "press the left key"
+                },
+                {
+                  "label": "wait 30 seconds",
+                  "value": "wait 30 seconds"
+                }
+              ],
+              "right": [
+                {
+                  "label": "basket",
+                  "value": "basket"
+                },
+                {
+                  "label": "timer",
+                  "value": "timer"
+                },
+                {
+                  "label": "score",
+                  "value": "score"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "catch one star",
+                "score"
+              ],
+              [
+                "press the left key",
+                "basket"
+              ],
+              [
+                "wait 30 seconds",
+                "timer"
+              ]
+            ],
+            "answerText": "catch one star: score, press the left key: basket, wait 30 seconds: timer",
+            "explain": "A good test checks one part."
+          },
+          {
+            "band": 2,
+            "prompt": "Put the steps in order.",
+            "widget": {
+              "type": "drag-order",
+              "items": [
+                {
+                  "label": "play the whole game",
+                  "value": "play the whole game"
+                },
+                {
+                  "label": "split it into parts",
+                  "value": "split it into parts"
+                },
+                {
+                  "label": "decide what the game must do",
+                  "value": "decide what the game must do"
+                },
+                {
+                  "label": "build and test each part",
+                  "value": "build and test each part"
+                }
+              ]
+            },
+            "answer": [
+              "decide what the game must do",
+              "split it into parts",
+              "build and test each part",
+              "play the whole game"
+            ],
+            "answerText": "decide what the game must do, split it into parts, build and test each part, play the whole game",
+            "explain": "Think first, build next, and play at the end."
+          },
+          {
+            "band": 3,
+            "prompt": "The timer should count 3 times, and then say Stop. Build it.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "repeat",
+                  "times": 3,
+                  "body": []
+                },
+                {
+                  "do": "act",
+                  "text": "tick"
+                },
+                {
+                  "do": "say",
+                  "text": "Stop"
+                }
+              ]
+            },
+            "answer": [
+              {
+                "do": "repeat",
+                "times": 3,
+                "body": [
+                  {
+                    "do": "act",
+                    "text": "tick"
+                  }
+                ]
+              },
+              {
+                "do": "say",
+                "text": "Stop"
+              }
+            ],
+            "answerText": "repeat 3 times: tick; say Stop",
+            "explain": "Stop is after the loop, not inside it."
+          },
+          {
+            "band": 3,
+            "prompt": "Find the bug. Each star should give 5 points. After 2 stars it should say 10.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "set",
+                  "var": "score",
+                  "to": 0
+                },
+                {
+                  "do": "change",
+                  "var": "score",
+                  "by": 5
+                },
+                {
+                  "do": "change",
+                  "var": "score",
+                  "by": 1
+                },
+                {
+                  "do": "say",
+                  "text": "{score}"
+                }
+              ],
+              "start": [
+                {
+                  "do": "set",
+                  "var": "score",
+                  "to": 0
+                },
+                {
+                  "do": "repeat",
+                  "times": 2,
+                  "body": [
+                    {
+                      "do": "change",
+                      "var": "score",
+                      "by": 1
+                    }
+                  ]
+                },
+                {
+                  "do": "say",
+                  "text": "{score}"
+                }
+              ]
+            },
+            "answer": [
+              {
+                "do": "set",
+                "var": "score",
+                "to": 0
+              },
+              {
+                "do": "repeat",
+                "times": 2,
+                "body": [
+                  {
+                    "do": "change",
+                    "var": "score",
+                    "by": 5
+                  }
+                ]
+              },
+              {
+                "do": "say",
+                "text": "{score}"
+              }
+            ],
+            "answerText": "set score to 0; repeat 2 times: change score by 5; say {score}",
+            "explain": "The change was only 1."
+          }
         ]
       }
     }

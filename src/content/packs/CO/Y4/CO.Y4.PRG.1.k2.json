@@ -15,72 +15,68 @@
     "title": "Choose the right loop",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "header": [
-              "Loop",
-              "Use it when"
-            ],
-            "rows": [
-              [
-                "repeat 5 times",
-                "you know the number"
-              ],
-              [
-                "repeat until",
-                "you wait for something"
-              ],
-              [
-                "for ever",
-                "it should never stop"
-              ]
-            ]
-          }
-        },
-        "seconds": 5,
-        "say": "Three kinds of loop. When do I use each one?"
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "code",
-            "code": [
+        "say": "5 star jumps! I know the number, so use a loop that counts. Put the jump inside it.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "code-build",
+            "palette": [
               {
                 "do": "repeat",
                 "times": 5,
-                "body": [
-                  {
-                    "do": "act",
-                    "text": "star jump"
-                  }
-                ]
+                "body": []
+              },
+              {
+                "do": "act",
+                "text": "star jump"
               }
-            ]
+            ],
+            "uses": [
+              "repeat"
+            ],
+            "maxBlocks": 2
+          },
+          "answer": [
+            {
+              "do": "repeat",
+              "times": 5,
+              "body": [
+                {
+                  "do": "act",
+                  "text": "star jump"
+                }
+              ]
+            }
+          ],
+          "react": {
+            "correct": "5 jumps from 2 blocks! Use repeat when you know the number.",
+            "other": "Tap repeat first. Then tap star jump, and it goes inside."
           }
-        },
-        "seconds": 6,
-        "say": "5 star jumps: I know the number, so repeat 5 times."
+        }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "alarm-clock"
-          }
-        },
-        "seconds": 7,
-        "say": "A clock ticks for ever. A game checks for key presses for ever, too."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "code",
-            "code": [
+        "say": "I told my robot: repeat 3 times. But the flag moves every game! Use a loop that stops at the flag.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "code-build",
+            "palette": [
+              {
+                "do": "repeat",
+                "times": 3,
+                "body": []
+              },
+              {
+                "do": "until",
+                "cond": "at_goal",
+                "body": []
+              },
+              {
+                "do": "move",
+                "steps": 1
+              }
+            ],
+            "start": [
               {
                 "do": "repeat",
                 "times": 3,
@@ -105,46 +101,53 @@
                 0
               ]
             },
-            "ran": true
-          }
-        },
-        "seconds": 10,
-        "say": "I told my robot: repeat 3 times, move 1. The flag was 5 squares away! The flag moves every game. Which loop is better?",
-        "yourTurn": {
-          "widget": {
-            "type": "single-choice",
-            "options": [
-              {
-                "label": "repeat 4 times",
-                "value": "repeat 4 times"
-              },
-              {
-                "label": "repeat until at goal",
-                "value": "repeat until at goal"
-              }
+            "uses": [
+              "until"
             ]
           },
-          "answer": "repeat until at goal",
+          "answer": [
+            {
+              "do": "until",
+              "cond": "at_goal",
+              "body": [
+                {
+                  "do": "move",
+                  "steps": 1
+                }
+              ]
+            }
+          ],
           "react": {
-            "correct": "Yes! It works wherever the flag is.",
-            "other": "The flag moves, so a number won't always work. Repeat until at goal always does."
+            "correct": "It works wherever the flag is! Repeat until waits for something to happen.",
+            "other": "Take out the repeat with ✕. Then use repeat until, with move 1 inside."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "door"
-          }
-        },
-        "seconds": 6,
-        "say": "Your turn. Which loop fits: knock on the door 3 times?",
+        "say": "Three kinds of loop! Which one fits each job?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "drag-sort",
+            "items": [
+              {
+                "label": "knock 3 times",
+                "value": "knock 3 times"
+              },
+              {
+                "label": "walk until you reach the wall",
+                "value": "walk until you reach the wall"
+              },
+              {
+                "label": "a clock ticks",
+                "value": "a clock ticks"
+              },
+              {
+                "label": "fill the bath until it is full",
+                "value": "fill the bath until it is full"
+              }
+            ],
+            "buckets": [
               {
                 "label": "repeat 3 times",
                 "value": "repeat 3 times"
@@ -159,10 +162,27 @@
               }
             ]
           },
-          "answer": "repeat 3 times",
+          "answer": [
+            [
+              "knock 3 times",
+              "repeat 3 times"
+            ],
+            [
+              "walk until you reach the wall",
+              "repeat until"
+            ],
+            [
+              "a clock ticks",
+              "for ever"
+            ],
+            [
+              "fill the bath until it is full",
+              "repeat until"
+            ]
+          ],
           "react": {
-            "correct": "Yes! We know the number.",
-            "other": "It says 3 times, so use a loop with a number."
+            "correct": "Know the number? Count. Waiting for something? Until. Never stop? For ever!",
+            "other": "Do you know how many times? Does it ever stop?"
           }
         }
       }
@@ -481,6 +501,312 @@
             ],
             "answer": "it stops checking after 100",
             "explain": "Safety checks need a loop that runs for ever."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Clap 4 times. Use a loop.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "repeat",
+                  "times": 4,
+                  "body": []
+                },
+                {
+                  "do": "act",
+                  "text": "clap"
+                }
+              ],
+              "uses": [
+                "repeat"
+              ],
+              "maxBlocks": 2
+            },
+            "answer": [
+              {
+                "do": "repeat",
+                "times": 4,
+                "body": [
+                  {
+                    "do": "act",
+                    "text": "clap"
+                  }
+                ]
+              }
+            ],
+            "answerText": "repeat 4 times: clap",
+            "explain": "You know the number, so repeat 4 times."
+          },
+          {
+            "band": 1,
+            "prompt": "Which loop fits?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "hop 10 times",
+                  "value": "hop 10 times"
+                },
+                {
+                  "label": "stir until it is mixed",
+                  "value": "stir until it is mixed"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "repeat 10 times",
+                  "value": "repeat 10 times"
+                },
+                {
+                  "label": "repeat until",
+                  "value": "repeat until"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "hop 10 times",
+                "repeat 10 times"
+              ],
+              [
+                "stir until it is mixed",
+                "repeat until"
+              ]
+            ],
+            "answerText": "repeat 10 times: hop 10 times; repeat until: stir until it is mixed",
+            "explain": "Nobody knows how many stirs it takes."
+          },
+          {
+            "band": 2,
+            "prompt": "The flag could be anywhere. Get there with repeat until.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "repeat",
+                  "times": 2,
+                  "body": []
+                },
+                {
+                  "do": "until",
+                  "cond": "at_goal",
+                  "body": []
+                },
+                {
+                  "do": "move",
+                  "steps": 1
+                }
+              ],
+              "world": {
+                "cols": 5,
+                "rows": 1,
+                "start": [
+                  0,
+                  0
+                ],
+                "dir": "right",
+                "goal": [
+                  4,
+                  0
+                ]
+              },
+              "uses": [
+                "until"
+              ]
+            },
+            "answer": [
+              {
+                "do": "until",
+                "cond": "at_goal",
+                "body": [
+                  {
+                    "do": "move",
+                    "steps": 1
+                  }
+                ]
+              }
+            ],
+            "answerText": "repeat until at goal: move 1",
+            "explain": "It moves and checks, moves and checks."
+          },
+          {
+            "band": 2,
+            "prompt": "Which loop fits?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "blow out 8 candles",
+                  "value": "blow out 8 candles"
+                },
+                {
+                  "label": "a game checks for key presses",
+                  "value": "a game checks for key presses"
+                },
+                {
+                  "label": "row until you reach land",
+                  "value": "row until you reach land"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "repeat 8 times",
+                  "value": "repeat 8 times"
+                },
+                {
+                  "label": "repeat until",
+                  "value": "repeat until"
+                },
+                {
+                  "label": "for ever",
+                  "value": "for ever"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "blow out 8 candles",
+                "repeat 8 times"
+              ],
+              [
+                "a game checks for key presses",
+                "for ever"
+              ],
+              [
+                "row until you reach land",
+                "repeat until"
+              ]
+            ],
+            "answerText": "repeat 8 times: blow out 8 candles; repeat until: row until you reach land; for ever: a game checks for key presses",
+            "explain": "A game never stops checking."
+          },
+          {
+            "band": 3,
+            "prompt": "Go up the stairs to the flag. Put 2 blocks inside repeat until.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "until",
+                  "cond": "at_goal",
+                  "body": []
+                },
+                {
+                  "do": "go",
+                  "dir": "right",
+                  "steps": 1
+                },
+                {
+                  "do": "go",
+                  "dir": "up",
+                  "steps": 1
+                }
+              ],
+              "world": {
+                "cols": 4,
+                "rows": 4,
+                "start": [
+                  0,
+                  3
+                ],
+                "dir": "right",
+                "goal": [
+                  3,
+                  0
+                ]
+              },
+              "uses": [
+                "until"
+              ]
+            },
+            "answer": [
+              {
+                "do": "until",
+                "cond": "at_goal",
+                "body": [
+                  {
+                    "do": "go",
+                    "dir": "right",
+                    "steps": 1
+                  },
+                  {
+                    "do": "go",
+                    "dir": "up",
+                    "steps": 1
+                  }
+                ]
+              }
+            ],
+            "answerText": "repeat until at goal: go right 1, go up 1",
+            "explain": "Along, up, and check. Again and again."
+          },
+          {
+            "band": 3,
+            "prompt": "Which loop fits?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "deal 7 cards",
+                  "value": "deal 7 cards"
+                },
+                {
+                  "label": "keep a shop door watching for people",
+                  "value": "keep a shop door watching for people"
+                },
+                {
+                  "label": "guess until you are right",
+                  "value": "guess until you are right"
+                },
+                {
+                  "label": "print 7 posters",
+                  "value": "print 7 posters"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "repeat 7 times",
+                  "value": "repeat 7 times"
+                },
+                {
+                  "label": "repeat until",
+                  "value": "repeat until"
+                },
+                {
+                  "label": "for ever",
+                  "value": "for ever"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "deal 7 cards",
+                "repeat 7 times"
+              ],
+              [
+                "keep a shop door watching for people",
+                "for ever"
+              ],
+              [
+                "guess until you are right",
+                "repeat until"
+              ],
+              [
+                "print 7 posters",
+                "repeat 7 times"
+              ]
+            ],
+            "answerText": "repeat 7 times: deal 7 cards, print 7 posters; repeat until: guess until you are right; for ever: keep a shop door watching for people",
+            "explain": "Ask: do I know the number? Does it ever stop?"
           }
         ]
       }

@@ -15,169 +15,190 @@
     "title": "Control things with sensors",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "row",
-            "items": [
+        "say": "My plants get too hot! Make the window open by itself. Test it on a hot day and a cool day.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "code-build",
+            "palette": [
               {
-                "kind": "icon",
-                "icon": "potted-plant",
-                "label": "plant",
-                "alt": "plant"
+                "do": "if",
+                "cond": "temperature > 25",
+                "then": []
               },
               {
-                "kind": "icon",
-                "icon": "window",
-                "label": "window",
-                "alt": "window"
+                "do": "if",
+                "cond": "temperature < 25",
+                "then": []
+              },
+              {
+                "do": "act",
+                "text": "open the window"
+              }
+            ],
+            "cases": [
+              {
+                "inputs": {
+                  "temperature": 31
+                }
+              },
+              {
+                "inputs": {
+                  "temperature": 18
+                }
               }
             ]
-          }
-        },
-        "seconds": 6,
-        "say": "My plants get too hot. I want the window to open by itself."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "header": [
-              "Sense",
-              "Decide",
-              "Act"
-            ],
-            "rows": [
-              [
-                "heat",
-                "over 25?",
-                "open"
+          },
+          "answer": [
+            {
+              "do": "if",
+              "cond": "temperature > 25",
+              "then": [
+                {
+                  "do": "act",
+                  "text": "open the window"
+                }
               ]
-            ]
+            }
+          ],
+          "react": {
+            "correct": "The sensor senses, the program decides, and the motor acts. That's a control system!",
+            "other": "Too hot means more than 25."
           }
-        },
-        "seconds": 8,
-        "say": "Sense, decide, act. A sensor reads the heat. The program decides. A motor opens the window."
+        }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "code",
-            "code": [
+        "say": "It checked once, at breakfast. By lunch, my plants were cooked! Put the if in a loop, so it checks 3 times.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "code-build",
+            "palette": [
               {
                 "do": "repeat",
-                "times": 24,
-                "body": [
-                  {
-                    "do": "if",
-                    "cond": "temperature > 25",
-                    "then": [
-                      {
-                        "do": "act",
-                        "text": "open window"
-                      }
-                    ],
-                    "else": [
-                      {
-                        "do": "act",
-                        "text": "close window"
-                      }
-                    ]
-                  },
-                  {
-                    "do": "act",
-                    "text": "wait 1 hour"
-                  }
-                ]
+                "times": 3,
+                "body": []
+              },
+              {
+                "do": "if",
+                "cond": "temperature > 25",
+                "then": []
+              },
+              {
+                "do": "if",
+                "cond": "temperature < 25",
+                "then": []
+              },
+              {
+                "do": "act",
+                "text": "open the window"
               }
-            ]
-          }
-        },
-        "seconds": 6,
-        "say": "It must keep checking, so the if goes in a loop."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "code",
-            "code": [
+            ],
+            "start": [
               {
                 "do": "if",
                 "cond": "temperature > 25",
                 "then": [
                   {
                     "do": "act",
-                    "text": "open window"
-                  }
-                ],
-                "else": [
-                  {
-                    "do": "act",
-                    "text": "close window"
+                    "text": "open the window"
                   }
                 ]
               }
-            ]
-          }
-        },
-        "seconds": 8,
-        "say": "I checked the temperature once, at breakfast. By lunch my plants were cooked! What did I need?",
-        "yourTurn": {
-          "widget": {
-            "type": "single-choice",
-            "options": [
+            ],
+            "cases": [
               {
-                "label": "a loop, to keep checking",
-                "value": "a loop, to keep checking"
+                "inputs": {
+                  "temperature": 31
+                }
               },
               {
-                "label": "a bigger window",
-                "value": "a bigger window"
+                "inputs": {
+                  "temperature": 18
+                }
               }
+            ],
+            "uses": [
+              "repeat",
+              "if"
             ]
           },
-          "answer": "a loop, to keep checking",
+          "answer": [
+            {
+              "do": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "do": "if",
+                  "cond": "temperature > 25",
+                  "then": [
+                    {
+                      "do": "act",
+                      "text": "open the window"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "react": {
-            "correct": "Yes! Control systems check again and again.",
-            "other": "It must check all day. Put the if in a loop."
+            "correct": "Now it keeps checking. Happy plants!",
+            "other": "Take out the if with ✕. Start with repeat, then put the if inside."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "icon",
-            "icon": "wastebasket"
-          }
-        },
-        "seconds": 8,
-        "say": "Your turn. A bin lid opens when a hand is near. What is the sensor's job?",
+        "say": "A bin that opens by itself! What is each part for?",
         "yourTurn": {
+          "together": true,
           "widget": {
-            "type": "single-choice",
-            "options": [
+            "type": "drag-sort",
+            "items": [
               {
-                "label": "noticing the hand",
-                "value": "noticing the hand"
+                "label": "it notices a hand",
+                "value": "it notices a hand"
               },
               {
-                "label": "lifting the lid",
-                "value": "lifting the lid"
+                "label": "is a hand near?",
+                "value": "is a hand near?"
               },
               {
-                "label": "holding the rubbish",
-                "value": "holding the rubbish"
+                "label": "a motor lifts the lid",
+                "value": "a motor lifts the lid"
+              }
+            ],
+            "buckets": [
+              {
+                "label": "sense",
+                "value": "sense"
+              },
+              {
+                "label": "decide",
+                "value": "decide"
+              },
+              {
+                "label": "act",
+                "value": "act"
               }
             ]
           },
-          "answer": "noticing the hand",
+          "answer": [
+            [
+              "it notices a hand",
+              "sense"
+            ],
+            [
+              "is a hand near?",
+              "decide"
+            ],
+            [
+              "a motor lifts the lid",
+              "act"
+            ]
+          ],
           "react": {
-            "correct": "Yes! The motor does the lifting.",
-            "other": "The sensor notices the hand. Then a motor lifts the lid."
+            "correct": "Sense, decide, act. Now you can invent your own!",
+            "other": "First it has to notice something."
           }
         }
       }
@@ -665,6 +686,322 @@
           3,
           4,
           5
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Water the plant when the soil is dry. Dry means wet below 30.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "if",
+                  "cond": "wet < 30",
+                  "then": []
+                },
+                {
+                  "do": "if",
+                  "cond": "wet > 30",
+                  "then": []
+                },
+                {
+                  "do": "act",
+                  "text": "water on"
+                }
+              ],
+              "cases": [
+                {
+                  "inputs": {
+                    "wet": 10
+                  }
+                },
+                {
+                  "inputs": {
+                    "wet": 70
+                  }
+                }
+              ]
+            },
+            "answer": [
+              {
+                "do": "if",
+                "cond": "wet < 30",
+                "then": [
+                  {
+                    "do": "act",
+                    "text": "water on"
+                  }
+                ]
+              }
+            ],
+            "answerText": "if wet < 30: water on",
+            "explain": "10 is below 30, so the water goes on."
+          },
+          {
+            "band": 1,
+            "prompt": "Put the steps in order.",
+            "widget": {
+              "type": "drag-order",
+              "items": [
+                {
+                  "label": "act",
+                  "value": "act"
+                },
+                {
+                  "label": "sense",
+                  "value": "sense"
+                },
+                {
+                  "label": "decide",
+                  "value": "decide"
+                }
+              ]
+            },
+            "answer": [
+              "sense",
+              "decide",
+              "act"
+            ],
+            "answerText": "sense, decide, act",
+            "explain": "It can't decide before it has sensed something."
+          },
+          {
+            "band": 2,
+            "prompt": "A street light. What is each part for?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "it measures the light",
+                  "value": "it measures the light"
+                },
+                {
+                  "label": "is it dark?",
+                  "value": "is it dark?"
+                },
+                {
+                  "label": "the lamp comes on",
+                  "value": "the lamp comes on"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "sense",
+                  "value": "sense"
+                },
+                {
+                  "label": "decide",
+                  "value": "decide"
+                },
+                {
+                  "label": "act",
+                  "value": "act"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "it measures the light",
+                "sense"
+              ],
+              [
+                "is it dark?",
+                "decide"
+              ],
+              [
+                "the lamp comes on",
+                "act"
+              ]
+            ],
+            "answerText": "sense: it measures the light; decide: is it dark?; act: the lamp comes on",
+            "explain": "The sensor only measures. The program decides."
+          },
+          {
+            "band": 2,
+            "prompt": "Check 5 times. If somebody is near, open the door.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "repeat",
+                  "times": 5,
+                  "body": []
+                },
+                {
+                  "do": "if",
+                  "cond": "near == 1",
+                  "then": []
+                },
+                {
+                  "do": "act",
+                  "text": "open the door"
+                }
+              ],
+              "cases": [
+                {
+                  "inputs": {
+                    "near": 1
+                  }
+                },
+                {
+                  "inputs": {
+                    "near": 0
+                  }
+                }
+              ],
+              "uses": [
+                "repeat",
+                "if"
+              ]
+            },
+            "answer": [
+              {
+                "do": "repeat",
+                "times": 5,
+                "body": [
+                  {
+                    "do": "if",
+                    "cond": "near == 1",
+                    "then": [
+                      {
+                        "do": "act",
+                        "text": "open the door"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "answerText": "repeat 5 times: if near = 1: open the door",
+            "explain": "The if goes inside the loop."
+          },
+          {
+            "band": 3,
+            "prompt": "Match each system to its sensor.",
+            "widget": {
+              "type": "match-pairs",
+              "left": [
+                {
+                  "label": "a greenhouse window",
+                  "value": "a greenhouse window"
+                },
+                {
+                  "label": "a street light",
+                  "value": "a street light"
+                },
+                {
+                  "label": "a clap lamp",
+                  "value": "a clap lamp"
+                }
+              ],
+              "right": [
+                {
+                  "label": "a sound sensor",
+                  "value": "a sound sensor"
+                },
+                {
+                  "label": "a heat sensor",
+                  "value": "a heat sensor"
+                },
+                {
+                  "label": "a light sensor",
+                  "value": "a light sensor"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "a greenhouse window",
+                "a heat sensor"
+              ],
+              [
+                "a street light",
+                "a light sensor"
+              ],
+              [
+                "a clap lamp",
+                "a sound sensor"
+              ]
+            ],
+            "answerText": "a greenhouse window: a heat sensor, a street light: a light sensor, a clap lamp: a sound sensor",
+            "explain": "What does each one need to know?"
+          },
+          {
+            "band": 3,
+            "prompt": "Check 3 times. If it's below 18, heater on. If not, heater off.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "repeat",
+                  "times": 3,
+                  "body": []
+                },
+                {
+                  "do": "if",
+                  "cond": "temperature < 18",
+                  "then": [],
+                  "else": []
+                },
+                {
+                  "do": "act",
+                  "text": "heater on"
+                },
+                {
+                  "do": "act",
+                  "text": "heater off"
+                }
+              ],
+              "cases": [
+                {
+                  "inputs": {
+                    "temperature": 12
+                  }
+                },
+                {
+                  "inputs": {
+                    "temperature": 22
+                  }
+                }
+              ],
+              "uses": [
+                "repeat",
+                "if"
+              ]
+            },
+            "answer": [
+              {
+                "do": "repeat",
+                "times": 3,
+                "body": [
+                  {
+                    "do": "if",
+                    "cond": "temperature < 18",
+                    "then": [
+                      {
+                        "do": "act",
+                        "text": "heater on"
+                      }
+                    ],
+                    "else": [
+                      {
+                        "do": "act",
+                        "text": "heater off"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "answerText": "repeat 3 times: if temperature < 18: heater on; else: heater off",
+            "explain": "A real heating system works like this, and never stops checking."
+          }
         ]
       }
     }

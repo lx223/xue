@@ -15,58 +15,41 @@
     "title": "Make decisions with if",
     "beats": [
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "code",
-            "code": [
+        "say": "If it's cold, the heater goes on. Build it! Press Run twice, to test a cold day and a warm day.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "code-build",
+            "palette": [
               {
                 "do": "if",
                 "cond": "temperature < 18",
-                "then": [
-                  {
-                    "do": "act",
-                    "text": "heater on"
-                  }
-                ]
+                "then": []
+              },
+              {
+                "do": "if",
+                "cond": "temperature > 18",
+                "then": []
+              },
+              {
+                "do": "act",
+                "text": "heater on"
+              }
+            ],
+            "cases": [
+              {
+                "inputs": {
+                  "temperature": 12
+                }
+              },
+              {
+                "inputs": {
+                  "temperature": 25
+                }
               }
             ]
-          }
-        },
-        "seconds": 6,
-        "say": "If it's cold, put the heater on. My program needs to decide."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "header": [
-              "Temperature",
-              "Is it below 18?",
-              "Heater"
-            ],
-            "rows": [
-              [
-                "12",
-                "true",
-                "on"
-              ],
-              [
-                "25",
-                "false",
-                "stays off"
-              ]
-            ]
-          }
-        },
-        "seconds": 6,
-        "say": "Temperature < 18 is a condition. It's either true or false."
-      },
-      {
-        "scene": "CodeRun",
-        "props": {
-          "code": [
+          },
+          "answer": [
             {
               "do": "if",
               "cond": "temperature < 18",
@@ -76,84 +59,99 @@
                   "text": "heater on"
                 }
               ]
-            },
-            {
-              "do": "say",
-              "text": "Checked"
-            }
-          ],
-          "inputs": {
-            "temperature": 12
-          }
-        },
-        "seconds": 6,
-        "say": "It's 12 degrees. The condition is true, so the inside block runs."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "code",
-            "code": [
-              {
-                "do": "if",
-                "cond": "temperature < 18",
-                "then": [
-                  {
-                    "do": "act",
-                    "text": "heater on"
-                  }
-                ]
-              },
-              {
-                "do": "say",
-                "text": "Checked"
-              }
-            ],
-            "inputs": {
-              "temperature": 25
-            }
-          }
-        },
-        "seconds": 9,
-        "say": "Now it's 25 degrees. I thought the heater still comes on, because the block is there! What really happens?",
-        "yourTurn": {
-          "widget": {
-            "type": "single-choice",
-            "options": [
-              {
-                "label": "it says Checked, and the heater stays off",
-                "value": "it says Checked, and the heater stays off"
-              },
-              {
-                "label": "the heater comes on",
-                "value": "the heater comes on"
-              }
-            ]
-          },
-          "answer": "it says Checked, and the heater stays off",
-          "diagnose": [
-            {
-              "response": "the heater comes on",
-              "key": "if_always_runs"
             }
           ],
           "react": {
-            "correct": "Yes! False means skip the inside, then carry on.",
-            "other": "25 is not below 18, so it skips the heater. Then it says Checked.",
-            "if_always_runs": "I thought so too! But the condition is false."
+            "correct": "On when it's 12, off when it's 25. Your program can decide!",
+            "other": "Cold means below 18. Put heater on inside the if."
           }
         }
       },
       {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "code",
-            "code": [
+        "say": "It's 25 degrees. I say the heater comes on, because the block is there! What happens each time?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "drag-sort",
+            "items": [
+              {
+                "label": "12 degrees",
+                "value": "12 degrees"
+              },
+              {
+                "label": "25 degrees",
+                "value": "25 degrees"
+              },
+              {
+                "label": "17 degrees",
+                "value": "17 degrees"
+              },
+              {
+                "label": "18 degrees",
+                "value": "18 degrees"
+              }
+            ],
+            "buckets": [
+              {
+                "label": "heater on",
+                "value": "heater on"
+              },
+              {
+                "label": "heater stays off",
+                "value": "heater stays off"
+              }
+            ]
+          },
+          "answer": [
+            [
+              "12 degrees",
+              "heater on"
+            ],
+            [
+              "25 degrees",
+              "heater stays off"
+            ],
+            [
+              "17 degrees",
+              "heater on"
+            ],
+            [
+              "18 degrees",
+              "heater stays off"
+            ]
+          ],
+          "react": {
+            "correct": "The inside block only runs when the condition is true. 18 is not below 18!",
+            "other": "Is the number less than 18?"
+          }
+        }
+      },
+      {
+        "say": "A game! If the score is more than 10, say Bonus! I used the wrong sign. Test it, and mend it.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "code-build",
+            "palette": [
               {
                 "do": "if",
                 "cond": "score > 10",
+                "then": []
+              },
+              {
+                "do": "if",
+                "cond": "score < 10",
+                "then": []
+              },
+              {
+                "do": "say",
+                "text": "Bonus!"
+              }
+            ],
+            "start": [
+              {
+                "do": "if",
+                "cond": "score < 10",
                 "then": [
                   {
                     "do": "say",
@@ -162,38 +160,39 @@
                 ]
               }
             ],
-            "inputs": {
-              "score": 10
-            }
-          }
-        },
-        "seconds": 7,
-        "say": "Your turn. If score > 10, say Bonus! Your score is 10. What happens?",
-        "yourTurn": {
-          "widget": {
-            "type": "single-choice",
-            "options": [
+            "cases": [
               {
-                "label": "nothing",
-                "value": "nothing"
+                "inputs": {
+                  "score": 15
+                }
               },
               {
-                "label": "it says Bonus!",
-                "value": "it says Bonus!"
+                "inputs": {
+                  "score": 10
+                }
+              },
+              {
+                "inputs": {
+                  "score": 4
+                }
               }
             ]
           },
-          "answer": "nothing",
-          "diagnose": [
+          "answer": [
             {
-              "response": "it says Bonus!",
-              "key": "boundary_included"
+              "do": "if",
+              "cond": "score > 10",
+              "then": [
+                {
+                  "do": "say",
+                  "text": "Bonus!"
+                }
+              ]
             }
           ],
           "react": {
-            "correct": "Yes! 10 isn't more than 10.",
-            "other": "10 is equal to 10, not more than it. So nothing happens.",
-            "boundary_included": "So close! It must be more than 10, not equal."
+            "correct": "15 gets a bonus. 10 and 4 don't. Always test on both sides!",
+            "other": "Take out the if with ✕. Then put in the other one."
           }
         }
       }
@@ -518,6 +517,305 @@
                 "id": "if_stops_program"
               }
             ]
+          }
+        ]
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "If it's below 0, say Ice! Build it.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "if",
+                  "cond": "temperature < 0",
+                  "then": []
+                },
+                {
+                  "do": "if",
+                  "cond": "temperature > 0",
+                  "then": []
+                },
+                {
+                  "do": "say",
+                  "text": "Ice!"
+                }
+              ],
+              "cases": [
+                {
+                  "inputs": {
+                    "temperature": -3
+                  }
+                },
+                {
+                  "inputs": {
+                    "temperature": 6
+                  }
+                }
+              ]
+            },
+            "answer": [
+              {
+                "do": "if",
+                "cond": "temperature < 0",
+                "then": [
+                  {
+                    "do": "say",
+                    "text": "Ice!"
+                  }
+                ]
+              }
+            ],
+            "answerText": "if temperature < 0: say Ice!",
+            "explain": "Below 0 means less than 0."
+          },
+          {
+            "band": 1,
+            "prompt": "The rule is: if age > 7. Sort them: true or false.",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "age 9",
+                  "value": "age 9"
+                },
+                {
+                  "label": "age 6",
+                  "value": "age 6"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "true",
+                  "value": "true"
+                },
+                {
+                  "label": "false",
+                  "value": "false"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "age 9",
+                "true"
+              ],
+              [
+                "age 6",
+                "false"
+              ]
+            ],
+            "answerText": "true: age 9; false: age 6",
+            "explain": "9 is more than 7."
+          },
+          {
+            "band": 2,
+            "prompt": "The rule is: if score > 10. Sort them: true or false.",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "score 10",
+                  "value": "score 10"
+                },
+                {
+                  "label": "score 11",
+                  "value": "score 11"
+                },
+                {
+                  "label": "score 3",
+                  "value": "score 3"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "true",
+                  "value": "true"
+                },
+                {
+                  "label": "false",
+                  "value": "false"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "score 10",
+                "false"
+              ],
+              [
+                "score 11",
+                "true"
+              ],
+              [
+                "score 3",
+                "false"
+              ]
+            ],
+            "answerText": "true: score 11; false: score 10, score 3",
+            "explain": "10 is not more than 10."
+          },
+          {
+            "band": 2,
+            "prompt": "If it's dark, the light goes on. Dark means light below 20.",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "if",
+                  "cond": "light < 20",
+                  "then": []
+                },
+                {
+                  "do": "if",
+                  "cond": "light > 20",
+                  "then": []
+                },
+                {
+                  "do": "act",
+                  "text": "light on"
+                }
+              ],
+              "cases": [
+                {
+                  "inputs": {
+                    "light": 5
+                  }
+                },
+                {
+                  "inputs": {
+                    "light": 60
+                  }
+                }
+              ]
+            },
+            "answer": [
+              {
+                "do": "if",
+                "cond": "light < 20",
+                "then": [
+                  {
+                    "do": "act",
+                    "text": "light on"
+                  }
+                ]
+              }
+            ],
+            "answerText": "if light < 20: light on",
+            "explain": "5 is below 20, so the light goes on."
+          },
+          {
+            "band": 3,
+            "prompt": "If there are more than 3 lives, say Easy. Then always say Go!",
+            "widget": {
+              "type": "code-build",
+              "palette": [
+                {
+                  "do": "if",
+                  "cond": "lives > 3",
+                  "then": []
+                },
+                {
+                  "do": "say",
+                  "text": "Easy"
+                },
+                {
+                  "do": "say",
+                  "text": "Go!"
+                }
+              ],
+              "cases": [
+                {
+                  "inputs": {
+                    "lives": 5
+                  }
+                },
+                {
+                  "inputs": {
+                    "lives": 2
+                  }
+                }
+              ]
+            },
+            "answer": [
+              {
+                "do": "if",
+                "cond": "lives > 3",
+                "then": [
+                  {
+                    "do": "say",
+                    "text": "Easy"
+                  }
+                ]
+              },
+              {
+                "do": "say",
+                "text": "Go!"
+              }
+            ],
+            "answerText": "if lives > 3: say Easy; say Go!",
+            "explain": "Go! is after the if, so it always runs."
+          },
+          {
+            "band": 3,
+            "prompt": "The rule is: if speed > 30, say Slow down. What happens?",
+            "widget": {
+              "type": "drag-sort",
+              "items": [
+                {
+                  "label": "speed 31",
+                  "value": "speed 31"
+                },
+                {
+                  "label": "speed 30",
+                  "value": "speed 30"
+                },
+                {
+                  "label": "speed 45",
+                  "value": "speed 45"
+                },
+                {
+                  "label": "speed 12",
+                  "value": "speed 12"
+                }
+              ],
+              "buckets": [
+                {
+                  "label": "it says Slow down",
+                  "value": "it says Slow down"
+                },
+                {
+                  "label": "nothing",
+                  "value": "nothing"
+                }
+              ]
+            },
+            "answer": [
+              [
+                "speed 31",
+                "it says Slow down"
+              ],
+              [
+                "speed 30",
+                "nothing"
+              ],
+              [
+                "speed 45",
+                "it says Slow down"
+              ],
+              [
+                "speed 12",
+                "nothing"
+              ]
+            ],
+            "answerText": "it says Slow down: speed 31, speed 45; nothing: speed 30, speed 12",
+            "explain": "30 is not more than 30."
           }
         ]
       }
