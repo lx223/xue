@@ -636,6 +636,21 @@ describe("a test bench", () => {
     expect(testIs(w, { tested: [{ surface: "carpet" }, { surface: "ice" }], last: { surface: "ice" }, reads: { least: 3, most: 4 } }, { rig: "roll" })).toBe(true);
     expect(testIs(w, { last: { surface: "carpet" } }, { rig: "roll" })).toBe(false);
     expect(testIs({ set, tests: [] }, {}, { rig: "roll" })).toBe(false);
+    expect(testIs(roll({}, {}), { same: { times: 2 } }, { rig: "roll" })).toBe(true);
+    expect(testIs(w, { same: { times: 2 } }, { rig: "roll" })).toBe(false);
+    expect(testIs(roll({}, {}, { surface: "ice" }), { same: { times: 2, of: { surface: "ice" } } }, { rig: "roll" })).toBe(false);
+  });
+  it("gives one odd result when a spinner is dropped again and again", () => {
+    const drops = [0, 1, 2, 3, 4].map((before) => rigOf({ rig: "spinner" }).read({ wings: "short" }, before)[0].value);
+    expect(drops).toEqual([2, 2.1, 3.6, 2.1, 1.9]);
+    const last = { set: { wings: "short" }, tests: [{ wings: "short" }, { wings: "long" }, { wings: "short" }, { wings: "short" }] };
+    expect(testIs(last, { reads: { least: 3.6 } }, { rig: "spinner" })).toBe(true);
+  });
+  it("grows each plant best in its own kind of place", () => {
+    const grown = (change: Settings) => read("plant", { kind: "bean", light: "sun", water: "lots", pot: "one", soil: "soil", when: "weeks", ...change })[0];
+    expect([grown({}), grown({ light: "dark" }), grown({ water: "none" }), grown({ when: "day" })]).toEqual([10, 2, 0, 5]);
+    expect([grown({ kind: "cactus" }), grown({ kind: "cactus", water: "little" })]).toEqual([1, 10]);
+    expect([grown({ kind: "fern" }), grown({ kind: "fern", light: "shade" })]).toEqual([3, 10]);
   });
   it("finds mistakes in a lesson", () => {
     const lesson = { rig: "roll" as const, stuck: ["push"], start: { set, tests: [] }, goals: [{ last: { surface: "ice" } }] };

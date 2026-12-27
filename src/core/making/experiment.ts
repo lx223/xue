@@ -1,6 +1,7 @@
 // A test bench: choose how to set it up, press Go, and read what happened. Each result is kept, so that tests can be compared.
 // The results are worked out here, the same every time.
 import { s } from "../schema";
+import { FAIR_TESTS } from "./fair-tests";
 
 export interface Reading {
   value: number;
@@ -12,15 +13,16 @@ interface Dial {
   name: string;
   options: Record<string, string>;
 }
-interface Rig {
+export interface Rig {
   dials: Record<string, Dial>;
   /** What is measured. */
   measures: string;
   /** The most that can be read, for the length of the bars. */
   most: number;
-  read: (set: Settings) => Reading[];
+  /** `before`: how many times this same test was done before. Most tests read the same each time. */
+  read: (set: Settings, before?: number) => Reading[];
   /** What was seen. */
-  says: (set: Settings) => string;
+  says: (set: Settings, before?: number) => string;
 }
 /** Which option each dial is on. */
 export type Settings = Record<string, string>;
@@ -58,6 +60,7 @@ const round = (n: number) => Math.round(n * 10) / 10;
 export const needed = (pivot: string) => (LOAD * ARMS[pivot][0]) / ARMS[pivot][1];
 
 export const RIGS = {
+  ...FAIR_TESTS,
   force: {
     dials: { thing: { name: "The thing", options: { trolley: "a trolley", rolling: "a trolley rolling to me", sponge: "a sponge", wall: "a wall" } }, force: { name: "The force", options: { push: "push", pull: "pull" } } },
     measures: "What happened",
@@ -191,6 +194,8 @@ export interface TestWork {
 export const turnDial = (w: TestWork, dial: string, to: string): TestWork => ({ ...w, set: { ...w.set, [dial]: to } });
 export const runTest = (w: TestWork): TestWork => ({ ...w, tests: [...w.tests, w.set] });
 
+/** How many times a test had been done before: the nth one, counted from 0. */
+export const timesBefore = (tests: Settings[], n: number) => tests.slice(0, n).filter((t) => fits(t, tests[n])).length;
 const fits = (set: Settings, some: Settings) => Object.entries(some).every(([dial, x]) => set[dial] === x);
 /** The most tests that change this one dial and nothing else. */
 export function fairTests(tests: Settings[], dial: string): number {
@@ -200,13 +205,14 @@ export function fairTests(tests: Settings[], dial: string): number {
 
 /**
  * One thing that must be done. `tested`: a test with each of these. `fair`: this many tests that change only this dial. `reads`: the last test
- * read at least and at most this (its first reading). `last`: how the last test was set up.
+ * read at least and at most this (its first reading). `same`: one test (with these settings) was done this many times. `last`: how the last test was set up.
  */
 export interface TestGoal {
   tested?: Settings[];
   fair?: { dial: string; tests: number };
   reads?: { least?: number; most?: number };
   last?: Settings;
+  same?: { times: number; of?: Settings };
   key?: string;
 }
 export function testIs(w: TestWork, g: TestGoal, spec: TestProps): boolean {
@@ -214,9 +220,10 @@ export function testIs(w: TestWork, g: TestGoal, spec: TestProps): boolean {
   if (g.fair && fairTests(w.tests, g.fair.dial) < g.fair.tests) return false;
   const last = w.tests.at(-1);
   if (!last) return false;
+  if (g.same && !w.tests.some((t, n) => fits(t, g.same!.of ?? {}) && timesBefore(w.tests, n) + 1 >= g.same!.times)) return false;
   if (g.last && !fits(last, g.last)) return false;
   if (!g.reads) return true;
-  const value = rigOf(spec).read(last)[0]?.value ?? 0;
+  const value = rigOf(spec).read(last, timesBefore(w.tests, w.tests.length - 1))[0]?.value ?? 0;
   return value >= (g.reads.least ?? -Infinity) && value <= (g.reads.most ?? Infinity);
 }
 
@@ -229,7 +236,7 @@ export function testProblems(spec: TestProps & { start: TestWork; goals: TestGoa
     if (all) for (const d of Object.keys(dials)) if (!set[d]) out.push(`"${d}" isn't set`);
   };
   for (const w of [spec.start, answer]) [w.set, ...w.tests].forEach((x) => known(x, true));
-  for (const g of spec.goals) [...(g.tested ?? []), g.last ?? {}].forEach((x) => known(x));
+  for (const g of spec.goals) [...(g.tested ?? []), g.last ?? {}, g.same?.of ?? {}].forEach((x) => known(x));
   for (const d of [...(spec.stuck ?? []), ...spec.goals.flatMap((g) => g.fair?.dial ?? [])]) if (!dials[d]) out.push(`"${spec.rig}" has no "${d}"`);
   for (const t of [answer.set, ...answer.tests]) for (const d of spec.stuck ?? []) if (t[d] !== spec.start.set[d]) out.push(`the answer changes "${d}", which is stuck`);
   return out;
@@ -237,5 +244,5 @@ export function testProblems(spec: TestProps & { start: TestWork; goals: TestGoa
 
 const SET = s.record(s.text());
 export const TEST_WORK = s.obj({ set: SET, tests: s.arr(SET, 0, 12) });
-export const TEST_GOAL = s.obj({ tested: s.opt(s.arr(SET, 1, 4)), fair: s.opt(s.obj({ dial: s.text(), tests: s.int(2, 4) })), reads: s.opt(s.obj({ least: s.opt(s.num()), most: s.opt(s.num()) })), last: s.opt(SET), key: s.opt(s.text()) });
-export const TEST_PROPS = { rig: s.str(RIG_NAMES), stuck: s.opt(s.arr(s.text(), 1, 3)) };
+export const TEST_GOAL = s.obj({ tested: s.opt(s.arr(SET, 1, 4)), fair: s.opt(s.obj({ dial: s.text(), tests: s.int(2, 4) })), reads: s.opt(s.obj({ least: s.opt(s.num()), most: s.opt(s.num()) })), last: s.opt(SET), same: s.opt(s.obj({ times: s.int(2, 6), of: s.opt(SET) })), key: s.opt(s.text()) });
+export const TEST_PROPS = { rig: s.str(RIG_NAMES), stuck: s.opt(s.arr(s.text(), 1, 6)) };

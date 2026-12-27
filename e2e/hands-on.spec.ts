@@ -823,9 +823,9 @@ test("cropping a photo changes what people think", async ({ page }) => {
   await expect(bubble(page)).toContainText("The ants are still there.");
 });
 
-/** Open a Year 5 science lesson that is inside one of its topic's stories, and go to its first step. */
-async function openScienceStory(page: Page, topic: RegExp, title: string) {
-  await openAs(page, { ...SAM, year: "Y5" }, []);
+/** Open a science lesson that is inside one of its topic's stories, and go to its first step. */
+async function openScienceStory(page: Page, topic: RegExp, title: string, year: "Y3" | "Y5" = "Y5") {
+  await openAs(page, { ...SAM, year }, []);
   await page.getByRole("button", { name: "Choose what to learn" }).click();
   await page.getByRole("button", { name: /^Science/ }).click();
   await page.getByRole("button", { name: topic }).click({ timeout: 30_000 });
@@ -871,4 +871,22 @@ test("a feather falls as fast as a bowling ball when there is no air", async ({ 
   await button(page, "▶ Go").click();
   await expect(results.getByRole("listitem").filter({ hasText: "a feather, no air" })).toContainText("1 s");
   await expect(bubble(page)).toContainText("With no air, they land together!");
+});
+
+test("a cactus rots with lots of water, and a fern likes the shade", async ({ page }) => {
+  await openScienceStory(page, /^Plants/, "Not all plants want the same", "Y3");
+  const health = page.getByRole("list", { name: "How healthy it is, out of 10" }).getByRole("listitem");
+  await button(page, "▶ Go").click();
+  await expect(page.getByText("Its roots have gone rotten!")).toBeVisible();
+  await expect(health.filter({ hasText: "lots" })).toContainText("1");
+  await button(page, "a little").click();
+  await button(page, "▶ Go").click();
+  await expect(health.filter({ hasText: "a little" })).toContainText("10");
+  await expect(bubble(page)).toContainText("A cactus comes from dry places.");
+  await button(page, "Next ▶").click();
+  await button(page, "▶ Go").click();
+  await expect(page.getByText("Its leaves are brown and dry.")).toBeVisible();
+  await button(page, "in the shade").click();
+  await button(page, "▶ Go").click();
+  await expect(bubble(page)).toContainText("So they like the shade!");
 });

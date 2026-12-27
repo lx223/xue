@@ -2,34 +2,20 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { IconName } from "../core/content/icon-names";
 import { needed, rigOf, type RigName, type Settings } from "../core/making/experiment";
-import { iconUrl } from "../visuals/more";
-
-interface RigView {
-  set: Settings;
-  on: boolean;
-  /** How long the test takes to watch. */
-  ms: number;
-}
-const value = (rig: RigName, set: Settings, i = 0) => rigOf({ rig }).read(set)[i].value;
+import { FAIR_VIEWS } from "./fair-rigs";
+import { Glide, Icon, move, type RigView, value } from "./rig-parts";
 
 /** How long a test is watched for: a slow fall takes longer than a fast one. */
-export function watchFor(rig: RigName, set: Settings): number {
+export function watchFor(rig: RigName, set: Settings, before: number): number {
   if (rig === "fall") return Math.max(value(rig, set), value(rig, set, 1)) * 650;
   if (rig === "chute") return value(rig, set) * 800;
   if (rig === "swim") return value(rig, set) * 250;
+  if (rig === "ice" || rig === "cloth") return 500 + value(rig, set) * 20;
+  if (rig === "spinner") return value(rig, set, 0, before) * 700;
+  if (rig === "plant" || rig === "seed" || rig === "celery" || rig === "ramp") return 1800;
   return rig === "roll" || rig === "gears" ? 1500 : 1000;
 }
 
-const Icon = ({ name, x, y, size, flip }: { name: IconName; x: number; y: number; size: number; flip?: boolean }) => <image href={iconUrl(name)} x={flip ? -x - size : x} y={y} width={size} height={size} transform={flip ? "scale(-1 1)" : undefined} />;
-/** How something moves while a test is watched: it ends with this transform, and starts from `from`. */
-const move = (on: boolean, ms: number, to: string, { from = "none", at, ease = "ease-out" }: { from?: string; at?: [number, number]; ease?: string } = {}) =>
-  ({ transform: on ? to : from, transformOrigin: at && `${at[0]}px ${at[1]}px`, animation: on ? `rig-go ${ms}ms ${ease} both` : undefined, "--from": from }) as CSSProperties;
-/** Something that glides across by `x` and down by `y` when the test is on. */
-const Glide = ({ on, ms, x = 0, y = 0, turn, at, ease, children }: { on: boolean; ms: number; x?: number; y?: number; turn?: number; at?: [number, number]; ease?: string; children: ReactNode }) => (
-  <g className="rig-move" style={move(on, ms, turn === undefined ? `translate(${x}px, ${y}px)` : `rotate(${turn}deg)`, { at, ease, from: turn === undefined ? undefined : "rotate(0deg)" })}>
-    {children}
-  </g>
-);
 const Arrow = ({ x, y, to, colour, label }: { x: number; y: number; to: number; colour: string; label: string }) => {
   const d = Math.sign(to);
   return (
@@ -349,4 +335,4 @@ function Walk({ set, on }: RigView) {
   );
 }
 
-export const RIG_VIEWS: Record<RigName, (p: RigView) => ReactNode> = { force: Force, string: GuitarString, roll: Roll, shoe: Shoe, fall: Fall, chute: Chute, swim: Swim, lever: Lever, tug: Tug, gears: Gears, pulley: Pulley, ruler: Ruler, drum: Drum, bell: Bell, walk: Walk };
+export const RIG_VIEWS: Record<RigName, (p: RigView) => ReactNode> = { ...FAIR_VIEWS, force: Force, string: GuitarString, roll: Roll, shoe: Shoe, fall: Fall, chute: Chute, swim: Swim, lever: Lever, tug: Tug, gears: Gears, pulley: Pulley, ruler: Ruler, drum: Drum, bell: Bell, walk: Walk };
