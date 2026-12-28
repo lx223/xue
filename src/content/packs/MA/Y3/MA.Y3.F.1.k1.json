@@ -1,21 +1,22 @@
 {
   "unit": "MA.Y3.F.1.k1",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "reviewed": false,
-  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b07",
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b07; joined with MA.Y3.F.1.k2, 2026-12-28",
   "sources": [
     "NC Y3 maths statutory text (OGL): count up and down in tenths; recognise that tenths arise from dividing an object into 10 equal parts and in dividing one-digit numbers or quantities by 10",
-    "KP description MA.Y3.F.1.k1"
+    "KP description MA.Y3.F.1.k1",
+    "KP description MA.Y3.F.1.k2"
   ],
   "meta": {
-    "title": "Tenths"
+    "title": "Tenths: name and count them"
   },
-  "intro": "Today: we cut a whole into 10 equal parts and name tenths.",
-  "win": "You can shade and name tenths, {name}: ten equal parts, and count the shaded ones!",
-  "parentTip": "lay out 10 spoons or pegs in a row as one whole. Turn some over and say the fraction: 4 turned is 4/10.",
+  "intro": "Today: we cut a whole into 10 equal parts, name tenths and count in them.",
+  "win": "Ten equal parts make tenths. You can name them and count up and down in them, {name}!",
+  "parentTip": "break a chocolate bar or draw a strip with 10 equal parts. Count the tenths together, up to ten tenths, then back down again.",
   "episode": {
     "id": "f1-k1-main",
-    "title": "Ten equal parts",
+    "title": "Tenths: name and count them",
     "beats": [
       {
         "scene": "Show",
@@ -118,48 +119,57 @@
         }
       },
       {
-        "scene": "Show",
+        "scene": "NumberLineJump",
         "props": {
-          "visual": {
-            "kind": "fraction",
-            "shape": "bar",
-            "parts": 10,
-            "shaded": 0
-          }
+          "min": 0,
+          "max": 1,
+          "start": 0,
+          "jumps": [
+            "1/10",
+            "1/10",
+            "1/10"
+          ],
+          "denominator": 10,
+          "caption": "land"
         },
-        "say": "Your turn. Shade 6/10 of the strip.",
-        "seconds": 5,
+        "say": "Now count in tenths. Each jump is one tenth: 1/10, 2/10, 3/10.",
+        "seconds": 8
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "10/10 = 1",
+          "sub": "ten tenths make one whole"
+        },
+        "say": "Ten jumps of one tenth reach 1. So 10/10 is the same as 1 whole.",
+        "seconds": 6
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "8/10, 7/10, 6/10, ?"
+        },
+        "say": "Your turn. Count back in tenths: eight tenths, seven tenths, six tenths. What comes next?",
+        "seconds": 6,
         "yourTurn": {
           "widget": {
-            "type": "shade-fraction",
-            "shape": "bar",
-            "parts": 10
-          },
-          "answer": {
-            "n": 6,
-            "d": 10
-          },
-          "diagnose": [
-            {
-              "response": {
-                "n": 4,
-                "d": 10
-              },
-              "key": "other_part"
+            "type": "fill-blanks",
+            "show": {
+              "kind": "none"
             },
-            {
-              "response": {
-                "n": 10,
-                "d": 10
-              },
-              "key": "shaded_the_denominator"
-            }
+            "text": "8/10, 7/10, 6/10, {0}/10",
+            "blanks": [
+              {
+                "input": "number"
+              }
+            ]
+          },
+          "answer": [
+            5
           ],
           "react": {
-            "correct": "Yes! 6 of the 10 equal parts: six tenths.",
-            "other_part": "That's 4 shaded, so 6 are white. Shade 6 of the 10 parts instead.",
-            "shaded_the_denominator": "That's all 10 parts. The 10 is how many parts; shade just 6.",
-            "other": "The strip has 10 equal parts. The top number 6 says how many to shade."
+            "correct": "Yes! One tenth less than six tenths is five tenths: 5/10.",
+            "other": "Each step goes back one tenth: 8, 7, 6, then 5. So 5/10."
           }
         }
       }
@@ -192,20 +202,29 @@
         "scene": "Show",
         "props": {
           "visual": {
-            "kind": "fraction_wall",
-            "rows": [
-              1,
-              10
-            ],
-            "shaded": [
-              0,
-              4
-            ]
+            "kind": "fraction",
+            "shape": "bar",
+            "parts": 10,
+            "shaded": 3
           },
-          "caption": "4/10"
+          "caption": "3/10"
         },
-        "say": "Shade 4 of the tenth bricks and you have 4/10 of the whole: four tenths.",
-        "seconds": 7
+        "say": "A strip in 10 equal parts. 3 parts are shaded: 3/10.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "fraction",
+            "shape": "bar",
+            "parts": 10,
+            "shaded": 4
+          },
+          "caption": "4/10: one more tenth"
+        },
+        "say": "Shade one more part and it's 4/10. Each step adds one tenth.",
+        "seconds": 6
       }
     ]
   },
@@ -285,55 +304,6 @@
             "other_part"
           ]
         }
-      }
-    },
-    {
-      "generator": "template",
-      "params": {
-        "vars": {
-          "m": {
-            "int": [
-              1,
-              9
-            ],
-            "not": [
-              5
-            ]
-          },
-          "neg": "band == 3 ? 1 : 0",
-          "n": "neg == 1 ? 10 - m : m",
-          "fw": "words(n) + ' ' + (10 == 2 ? (n == 1 ? 'half' : 'halves') : at(['', '', 'half', 'third', 'quarter', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'], 10) + (n == 1 ? '' : 's'))"
-        },
-        "rep": "symbols",
-        "prompt": "{m} of 10 equal parts are {neg == 1 ? 'not shaded' : 'shaded'}. What fraction is shaded?",
-        "say": "A shape has 10 equal parts. {m} of them {m == 1 ? 'is' : 'are'} {neg == 1 ? 'not shaded' : 'shaded'}. What fraction of the shape is shaded?",
-        "widget": {
-          "type": "single-choice",
-          "show": {
-            "kind": "none"
-          },
-          "options": "{[n + '/10', (10 - n) + '/10', 10 - n > 1 ? n + '/' + (10 - n) : (n - 1) + '/10', n == 1 ? '2/10' : '10/' + n]}"
-        },
-        "answer": "n + '/10'",
-        "answerText": "{fw}",
-        "explain": "{neg == 1 ? m + ' of the 10 parts are not shaded, so ' + n + ' are shaded. ' : ''}{n} shaded out of 10 equal parts is {n}/10.",
-        "misconceptions": [
-          {
-            "id": "other_part",
-            "when": "response == (10 - n) + '/10'",
-            "example": "(10 - n) + '/10'"
-          },
-          {
-            "id": "shaded_over_unshaded",
-            "when": "10 - n > 1 && response == n + '/' + (10 - n)",
-            "example": "10 - n > 1 ? n + '/' + (10 - n) : answer"
-          },
-          {
-            "id": "fraction_upside_down",
-            "when": "n > 1 && response == '10/' + n",
-            "example": "n > 1 ? '10/' + n : answer"
-          }
-        ]
       }
     },
     {
@@ -426,6 +396,119 @@
           ]
         }
       }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "fw": "words(n) + ' ' + (10 == 2 ? (n == 1 ? 'half' : 'halves') : at(['', '', 'half', 'third', 'quarter', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'], 10) + (n == 1 ? '' : 's'))"
+        },
+        "bands": {
+          "1": {
+            "n": {
+              "int": [
+                1,
+                4
+              ]
+            }
+          },
+          "3": {
+            "n": {
+              "int": [
+                6,
+                9
+              ]
+            }
+          }
+        },
+        "rep": "number-line",
+        "prompt": "What fraction is the arrow at?",
+        "say": "The line from 0 to 1 is split into tenths. What fraction is the arrow at?",
+        "widget": {
+          "type": "number-line-read",
+          "line": {
+            "min": 0,
+            "max": 1,
+            "denominator": 10,
+            "labelEvery": 1,
+            "arrow": "{n + '/10'}"
+          },
+          "options": "{unique([n + '/10', (10 - n) + '/10', (n + 1) + '/10', n >= 2 ? (n - 1) + '/10' : (n + 2) + '/10'])}"
+        },
+        "answer": "n + '/10'",
+        "answerText": "{fw}",
+        "explain": "The line has 10 equal jumps. The arrow is {plural(n, 'jump')} from 0, so it is at {n}/10.",
+        "misconceptions": [
+          {
+            "id": "reversed",
+            "when": "n != 5 && response == (10 - n) + '/10'",
+            "example": "n != 5 ? (10 - n) + '/10' : answer"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the arrow is 6 to 9 jumps along, nearer the 1 end",
+          "when": "n >= 6",
+          "rules": [
+            "reversed"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "up": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "s": {
+            "int": [
+              1,
+              7
+            ]
+          },
+          "dir": "band == 1 ? 1 : (band == 3 ? 0 : up)",
+          "a": "dir == 1 ? s : s + 3",
+          "b": "dir == 1 ? s + 1 : s + 2",
+          "c": "dir == 1 ? s + 2 : s + 1",
+          "x": "dir == 1 ? s + 3 : s",
+          "fa": "words(a) + ' ' + (10 == 2 ? (a == 1 ? 'half' : 'halves') : at(['', '', 'half', 'third', 'quarter', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'], 10) + (a == 1 ? '' : 's'))",
+          "fb": "words(b) + ' ' + (10 == 2 ? (b == 1 ? 'half' : 'halves') : at(['', '', 'half', 'third', 'quarter', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'], 10) + (b == 1 ? '' : 's'))",
+          "fc": "words(c) + ' ' + (10 == 2 ? (c == 1 ? 'half' : 'halves') : at(['', '', 'half', 'third', 'quarter', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'], 10) + (c == 1 ? '' : 's'))",
+          "fx": "words(x) + ' ' + (10 == 2 ? (x == 1 ? 'half' : 'halves') : at(['', '', 'half', 'third', 'quarter', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'], 10) + (x == 1 ? '' : 's'))"
+        },
+        "rep": "symbols",
+        "prompt": "Count in tenths. What comes next?",
+        "say": "Count {dir == 1 ? 'on' : 'back'} in tenths: {fa}, {fb}, {fc}. What comes next?",
+        "widget": {
+          "type": "fill-blanks",
+          "show": {
+            "kind": "none"
+          },
+          "text": "{a}/10, {b}/10, {c}/10, {{0}}/10",
+          "blanks": [
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[x]",
+        "answerText": "{fx}{x == 10 ? ', which is one whole' : ''}",
+        "explain": "Each step goes {dir == 1 ? 'on' : 'back'} one tenth: {a}, {b}, {c}, then {x}. So it is {x}/10{x == 10 ? ', the same as 1 whole' : ''}.",
+        "band3Trap": {
+          "reason": "counting back in tenths",
+          "when": "dir == 0"
+        }
+      }
     }
   ],
   "misconceptions": [
@@ -452,6 +535,12 @@
       "description": "Shades as many parts as the bottom number (shades all 10 parts for 6/10)",
       "reaction": "The 10 is how many parts there are. The top number says how many to shade. It's {answer}.",
       "hint": "Which number tells you how many parts to shade?"
+    },
+    {
+      "id": "reversed",
+      "description": "Counts the tenths from the 1 end instead of from 0 (reads an arrow at 7/10 as 3/10)",
+      "reaction": "That counts from the 1 end. Start at 0 and count the jumps: {answer}.",
+      "hint": "Where does the line start? Count the jumps from there."
     }
   ]
 }

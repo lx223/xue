@@ -218,7 +218,7 @@ export const GALLERY: GalleryDemo[] = [
   {
     type: "money-entry",
     title: "Money entry",
-    unit: "MA.Y3.M.5.k1",
+    unit: "MA.Y3.M.4.k1",
     params: {
       vars: {},
       rep: "coins",
@@ -232,7 +232,7 @@ export const GALLERY: GalleryDemo[] = [
   {
     type: "shade-fraction",
     title: "Shade a fraction",
-    unit: "MA.Y3.F.3.k3",
+    unit: "MA.Y3.F.3.k2",
     params: {
       vars: { d: { choose: [3, 4, 5, 6, 8] }, n: { int: [1, 2] } },
       rep: "fraction-shape",
@@ -246,7 +246,7 @@ export const GALLERY: GalleryDemo[] = [
   {
     type: "number-line-read",
     title: "Read a number line",
-    unit: "MA.Y3.NPV.2.k1",
+    unit: "MA.Y3.NPV.4.k4",
     params: {
       vars: { a: { int: [1, 19] } },
       rep: "number-line",
@@ -774,7 +774,7 @@ export const GALLERY: GalleryDemo[] = [
   {
     type: "lucky-dip",
     title: "Lucky dip",
-    unit: "MA.Y3.EXT.5.k2",
+    unit: "MA.Y3.EXT.5.k1",
     params: {
       vars: { i: { int: [0, 1] } },
       rep: "picture",
@@ -2115,7 +2115,7 @@ const KS2_DEMOS: FeatureDemo[] = [
     section: "ks2",
     type: "number-line-place",
     title: "Fraction number line: place a fraction",
-    unit: "MA.Y3.F.3.k5",
+    unit: "MA.Y3.F.3.k4",
     params: {
       vars: { d: { choose: [4, 5, 6, 8] }, n: { int: [1, 7] } },
       where: ["n < d"],

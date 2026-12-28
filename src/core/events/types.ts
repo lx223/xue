@@ -47,6 +47,7 @@ export type TutorEventBody =
       total?: number;
       reps?: number;
       stepBackTo?: UnitId[]; // check → step_back: the prerequisites sent back for review
+      was?: string; // the lesson's id then, if it has since been renamed or joined with another
     }
   | { type: "item_skipped"; unit: UnitId; stage: AskStage; itemKind: string; widget: string }
   /** Placement quick check: one probe per unit. "gap" = below-year unit the child needs to learn. */

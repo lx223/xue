@@ -1,11 +1,12 @@
 {
   "unit": "MA.Y3.AS.2.k3",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "reviewed": false,
-  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b03",
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b03; joined with MA.Y3.AS.2.k1, 2026-12-28",
   "sources": [
     "NC Y3 maths statutory text (OGL): add and subtract numbers with up to three digits, using formal written methods of columnar addition and subtraction",
-    "KP description MA.Y3.AS.2.k3"
+    "KP description MA.Y3.AS.2.k3",
+    "KP description MA.Y3.AS.2.k1"
   ],
   "meta": {
     "title": "Add two-digit numbers in columns"
@@ -583,6 +584,113 @@
         "answerText": "{a + b}",
         "explain": "Ones: {ones(a)} and {ones(b)} make {ones(a) + ones(b)}.{c == 1 ? ' Write ' + ones(a + b) + ' and exchange ten ones for a ten.' : ''} Tens: {c == 1 ? tens(a) + ', ' + tens(b) + ' and the new ten' : tens(a) + ' and ' + tens(b)} make {tens(a + b)}. So {a} add {b} is {a + b}."
       }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": {
+            "choose": [
+              "none",
+              "cross",
+              "cross",
+              "zero"
+            ]
+          },
+          "ta": {
+            "int": [
+              1,
+              8
+            ]
+          },
+          "o": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "r": {
+            "int": [
+              0,
+              2519
+            ]
+          },
+          "r2": {
+            "int": [
+              0,
+              2519
+            ]
+          },
+          "on": "r % 9",
+          "oa": "kind == 'none' ? on : o",
+          "b": "kind == 'none' ? 1 + r2 % (9 - on) : (kind == 'zero' ? 10 - o : 11 - o + r2 % (o - 1))",
+          "a": "ta * 10 + oa"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "none",
+                "none",
+                "cross"
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "cross",
+                "zero"
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "{a} + {b} = ?",
+        "say": "Add in columns. What is {a} add {b}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "table",
+            "header": [
+              "",
+              "T",
+              "O"
+            ],
+            "rows": [
+              [
+                "",
+                "{tens(a)}",
+                "{ones(a)}"
+              ],
+              [
+                "+",
+                "",
+                "{b}"
+              ],
+              [
+                "=",
+                null,
+                null
+              ]
+            ]
+          }
+        },
+        "answer": "a + b",
+        "explain": "Ones: {ones(a)} and {b} make {ones(a) + b}. {ones(a) + b >= 10 ? 'Write ' + ones(a + b) + ' and exchange ten ones for a new ten. Tens: ' + plural(tens(a), 'ten') + ' and the new ten make ' + plural(tens(a) + 1, 'ten') + '.' : 'The tens stay the same.'} So {a} add {b} is {a + b}.",
+        "misconceptions": [
+          {
+            "id": "no_regroup",
+            "when": "((ones(a) + b >= 10) && (a + b - 10) != null && (a + b - 10) >= 0 && !has([a, b, tens(a), ones(a)], a + b - 10) && abs((a + b - 10) - (answer)) > 1) && (response == (a + b - 10) || response == (tens(a) * 100 + ones(a) + b))",
+            "example": "((ones(a) + b >= 10) && (a + b - 10) != null && (a + b - 10) >= 0 && !has([a, b, tens(a), ones(a)], a + b - 10) && abs((a + b - 10) - (answer)) > 1) ? (a + b - 10) : answer"
+          },
+          {
+            "id": "added_ones_to_tens",
+            "when": "((tens(a) + b <= 9) && (a + 10 * b) != null && (a + 10 * b) >= 0 && !has([a, b, tens(a), ones(a)], a + 10 * b) && abs((a + 10 * b) - (answer)) > 1 && (a + 10 * b) != (a + b - 10)) && (response == (a + 10 * b))",
+            "example": "((tens(a) + b <= 9) && (a + 10 * b) != null && (a + 10 * b) >= 0 && !has([a, b, tens(a), ones(a)], a + 10 * b) && abs((a + 10 * b) - (answer)) > 1 && (a + 10 * b) != (a + b - 10)) ? (a + 10 * b) : answer"
+          }
+        ]
+      }
     }
   ],
   "misconceptions": [
@@ -597,6 +705,12 @@
       "description": "Treats the tens digits as ones and adds every digit (47 + 36 → 20)",
       "reaction": "Some of those digits are tens, not ones. Add ones with ones and tens with tens. It's {answer}.",
       "hint": "Which digits are tens? Which digits are ones?"
+    },
+    {
+      "id": "added_ones_to_tens",
+      "description": "Writes the one-digit number under the tens and adds it there (38 + 5 → 88)",
+      "reaction": "That number is ones, so it goes under the ones. It's {answer}.",
+      "hint": "Which column is the ones column? Line the ones up first."
     }
   ]
 }

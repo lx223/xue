@@ -1,42 +1,56 @@
 {
   "unit": "MA.Y3.F.2.k2",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "reviewed": false,
-  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b06",
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b06; joined with MA.Y3.F.2.k1, 2026-12-28",
   "sources": [
     "NC Y3 maths statutory text (OGL): recognise, find and write fractions of a discrete set of objects: unit fractions and non-unit fractions with small denominators",
-    "KP description MA.Y3.F.2.k2"
+    "KP description MA.Y3.F.2.k2",
+    "KP description MA.Y3.F.2.k1"
   ],
   "meta": {
-    "title": "Divide, then times"
+    "title": "Find a fraction of a number"
   },
-  "intro": "Today: we find a fraction of a number. Divide by the bottom, times by the top.",
-  "win": "You can find a fraction of a number by dividing, then multiplying, {name}!",
-  "parentTip": "ask: what is three quarters of 20? Share 20 coins into 4 piles of 5, then count 3 of the piles: 15.",
+  "intro": "Today: we find a fraction of a group. Divide by the bottom, times by the top.",
+  "win": "Divide by the bottom number, times by the top. You can find a fraction of any amount, {name}!",
+  "parentTip": "count out 12 pieces of pasta. Ask for two thirds of them: share them into 3 equal groups, then take 2. Try other fractions.",
   "episode": {
     "id": "f2-k2-main",
-    "title": "Three quarters of 20",
+    "title": "Find a fraction of a number",
     "beats": [
       {
         "scene": "Show",
         "props": {
           "visual": {
             "kind": "objects",
-            "count": 20
+            "count": 12
           },
-          "caption": "3/4 of 20"
+          "caption": "12 to share"
         },
         "seconds": 5,
-        "say": "I have 20 {items}. I want three quarters of them. How many is that?"
+        "say": "Here are 12 {items}. What is two thirds of them?"
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 12,
+            "groups": 3
+          },
+          "caption": "1/3 of 12 = 4"
+        },
+        "seconds": 7,
+        "say": "The bottom number, the denominator, says 3 equal groups. 12 shared into 3 groups is 4 in each. One third is 4."
       },
       {
         "scene": "Caption",
         "props": {
-          "text": "3/4",
-          "sub": "3 is the numerator · 4 is the denominator"
+          "text": "2/3 of 12 = 8",
+          "sub": "2 groups of 4"
         },
         "seconds": 8,
-        "say": "The bottom number, the denominator, says how many equal parts: 4. The top number, the numerator, says how many parts we want: 3."
+        "say": "The top number, the numerator, says take 2 of those groups. 4 + 4 = 8. So two thirds of 12 is 8."
       },
       {
         "scene": "Show",
@@ -65,8 +79,8 @@
           },
           "caption": "20 ÷ 4 = 5"
         },
-        "seconds": 6,
-        "say": "Cut 20 into 4 equal parts: 20 ÷ 4 = 5. Each part is one quarter, so one quarter is 5."
+        "seconds": 8,
+        "say": "You can do it with numbers too. For three quarters of 20, cut 20 into 4 equal parts. 20 ÷ 4 = 5, so one quarter is 5."
       },
       {
         "scene": "Caption",
@@ -430,26 +444,242 @@
           }
         ]
       }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "d": {
+            "choose": [
+              2,
+              3,
+              4,
+              5,
+              8,
+              10
+            ]
+          },
+          "k": {
+            "int": [
+              2,
+              5
+            ]
+          },
+          "nn": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "n": "1 + nn % (d - 1)",
+          "N": "d * k",
+          "ans": "n * k",
+          "fw": "(n == 1 ? 'one ' + at(['', '', 'half', 'third', 'quarter', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'], d) : words(n) + ' ' + (d == 2 ? 'halves' : at(['', '', 'half', 'third', 'quarter', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'], d) + 's'))"
+        },
+        "bands": {
+          "1": {
+            "d": {
+              "choose": [
+                2,
+                3,
+                4
+              ]
+            },
+            "k": {
+              "int": [
+                2,
+                4
+              ]
+            }
+          },
+          "3": {
+            "d": {
+              "choose": [
+                3,
+                4,
+                5,
+                8
+              ]
+            },
+            "nn": {
+              "int": [
+                1,
+                7
+              ]
+            }
+          }
+        },
+        "where": [
+          "band != 3 || n > 1"
+        ],
+        "rep": "objects",
+        "prompt": "What is {n}/{d} of {N}?",
+        "say": "{N} shared into {d} equal groups. What is {fw} of {N}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "objects",
+                "count": "{N}",
+                "groups": "{d}"
+              },
+              {
+                "kind": "equation",
+                "parts": [
+                  "{n}/{d}",
+                  "of",
+                  "{N}",
+                  "=",
+                  null
+                ]
+              }
+            ]
+          }
+        },
+        "answer": "ans",
+        "answerText": "{fw} of {N} is {ans}",
+        "explain": "{N} in {d} equal groups is {k} in each group. {n == 1 ? 'One group is ' + k : n + ' groups make ' + n + ' × ' + k + ' = ' + ans}. So {n}/{d} of {N} = {ans}.",
+        "misconceptions": [
+          {
+            "id": "one_part_only",
+            "when": "n > 1 && k != n && k != d && k != N && response == k",
+            "example": "n > 1 && k != n && k != d && k != N ? k : answer"
+          },
+          {
+            "id": "denominator_as_count",
+            "when": "d != k && abs(d - ans) > 1 && d != n && response == d",
+            "example": "d != k && abs(d - ans) > 1 && d != n ? d : answer",
+            "overlapOk": "Giving the shown denominator back as the answer is the misconception itself."
+          },
+          {
+            "id": "other_part",
+            "when": "N - ans != ans && abs(N - ans - ans) > 1 && N - ans != k && N - ans != d && N - ans != n && N - ans != N && response == N - ans",
+            "example": "N - ans != ans && abs(N - ans - ans) > 1 && N - ans != k && N - ans != d && N - ans != n ? N - ans : answer"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "N": {
+            "int": [
+              5,
+              10
+            ]
+          },
+          "s": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "k": "1 + s % (N - 1)",
+          "u": "N - k",
+          "fw": "(k == 1 ? 'one ' + at(['', '', 'half', 'third', 'quarter', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth'], N) : words(k) + ' ' + at(['', '', 'halves', 'thirds', 'quarters', 'fifths', 'sixths', 'sevenths', 'eighths', 'ninths', 'tenths', 'elevenths', 'twelfths'], N))"
+        },
+        "bands": {
+          "1": {
+            "N": {
+              "int": [
+                4,
+                6
+              ]
+            }
+          },
+          "3": {
+            "N": {
+              "int": [
+                8,
+                12
+              ]
+            }
+          }
+        },
+        "where": [
+          "k != u"
+        ],
+        "rep": "objects",
+        "prompt": "What fraction of the dots are shaded?",
+        "say": "Some of the dots are shaded. What fraction of the dots are shaded?",
+        "widget": {
+          "type": "single-choice",
+          "show": "{{kind: 'diagram', w: 50 * N + 20, h: 70, label: N + ' dots, ' + k + ' shaded', elements: map(range(0, N - 1), {el: 'circle', x: 35 + 50 * it, y: 35, r: 20, fill: it < k ? '#e8a33d' : 'none', stroke: '#7a4a10'})}}",
+          "options": [
+            {
+              "label": "{k}/{N}",
+              "value": "right"
+            },
+            {
+              "label": "{u}/{N}",
+              "value": "other"
+            },
+            {
+              "label": "{k}/{u}",
+              "value": "ratio"
+            },
+            {
+              "label": "{N}/{k}",
+              "value": "flip"
+            }
+          ]
+        },
+        "answer": "'right'",
+        "answerText": "{fw}. {k} out of {N} dots are shaded",
+        "explain": "{k} of the dots are shaded and there are {N} dots altogether. So {k}/{N} are shaded.",
+        "misconceptions": [
+          {
+            "id": "other_part",
+            "when": "response == 'other'",
+            "example": "'other'"
+          },
+          {
+            "id": "shaded_over_unshaded",
+            "when": "response == 'ratio'",
+            "example": "'ratio'"
+          },
+          {
+            "id": "fraction_upside_down",
+            "when": "response == 'flip'",
+            "example": "'flip'"
+          }
+        ]
+      }
     }
   ],
   "misconceptions": [
     {
       "id": "one_part_only",
-      "description": "Divides by the bottom number but stops at one part (2/5 of 30 → 6 instead of 12)",
-      "reaction": "That's one part. Now times by the top number to get all the parts we need: {answer}.",
-      "hint": "You found one part. How many parts does the top number ask for?"
+      "description": "Finds one equal part but not the number of parts asked (3/4 of 8 → 2, the size of one quarter)",
+      "reaction": "That's one part. The top number says how many parts we need: {answer}.",
+      "hint": "Look at the top number of the fraction. How many groups do you need?"
     },
     {
       "id": "other_part",
-      "description": "Finds the parts not asked for (2/5 of 30 → 18, the other three fifths)",
-      "reaction": "That's the rest of the parts. The top number says how many parts we want: {answer}.",
-      "hint": "How many parts does the top number ask for?"
+      "description": "Gives the part that is left instead of the fraction asked (1/4 of 12 → 9; or calls 3 shaded of 8 dots 5/8)",
+      "reaction": "That's the other part, the ones not asked about. It's {answer}.",
+      "hint": "Which part does the question ask about?"
     },
     {
       "id": "denominator_as_count",
       "description": "Gives the bottom number as the answer instead of dividing by it (3/8 of 24 → 8)",
       "reaction": "The bottom number tells us how many equal parts to make. Divide by it first: {answer}.",
       "hint": "Divide the whole number by the bottom number. What is one part?"
+    },
+    {
+      "id": "shaded_over_unshaded",
+      "description": "Writes shaded over unshaded instead of shaded over all (3 shaded of 8 dots → 3/5)",
+      "reaction": "The bottom number counts all the dots, not just the unshaded ones. It's {answer}.",
+      "hint": "How many dots are there altogether?"
+    },
+    {
+      "id": "fraction_upside_down",
+      "description": "Swaps the top and bottom numbers (3 shaded of 8 dots → 8/3)",
+      "reaction": "The number shaded goes on top, and all the dots go on the bottom: {answer}.",
+      "hint": "Which number goes on top: the shaded dots or all the dots?"
     }
   ]
 }

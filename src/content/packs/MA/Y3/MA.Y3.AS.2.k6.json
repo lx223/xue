@@ -1,11 +1,12 @@
 {
   "unit": "MA.Y3.AS.2.k6",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "reviewed": false,
-  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b03",
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b03; joined with MA.Y3.AS.2.k5, 2026-12-28",
   "sources": [
     "NC Y3 maths statutory text (OGL): add and subtract numbers with up to three digits, using formal written methods of columnar addition and subtraction",
-    "KP description MA.Y3.AS.2.k6"
+    "KP description MA.Y3.AS.2.k6",
+    "KP description MA.Y3.AS.2.k5"
   ],
   "meta": {
     "title": "Column addition to 1000"
@@ -25,22 +26,75 @@
             "items": [
               {
                 "kind": "blocks",
-                "hundreds": 3,
-                "tens": 6,
-                "ones": 5
+                "hundreds": 2,
+                "tens": 4,
+                "ones": 7
               },
               {
                 "kind": "blocks",
-                "hundreds": 2,
-                "tens": 4,
-                "ones": 8
+                "hundreds": 1,
+                "tens": 6,
+                "ones": 5
               }
             ]
           },
-          "caption": "365 and 248"
+          "caption": "247 and 165"
         },
         "seconds": 5,
-        "say": "365 {items} and 248 more. Let's add them in columns."
+        "say": "247 {items} in one crate and 165 in another. Let's put them together."
+      },
+      {
+        "scene": "Regroup",
+        "props": {
+          "hundreds": 2,
+          "tens": 4,
+          "ones": 7,
+          "steps": [
+            {
+              "do": "add",
+              "hundreds": 1,
+              "tens": 6,
+              "ones": 5
+            },
+            {
+              "do": "make-ten"
+            },
+            {
+              "do": "make-hundred"
+            }
+          ],
+          "caption": "blocks"
+        },
+        "seconds": 11,
+        "say": "Ones: 7 and 5 make 12, so make a new ten. Tens: 4, 6 and 1 make 11, so make a new hundred. 412!"
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "blocks",
+            "hundreds": 2,
+            "tens": 3,
+            "ones": 8
+          },
+          "caption": "238 + 145"
+        },
+        "seconds": 5,
+        "say": "Your turn. Here is 238. Add 145 with the blocks, and exchange if you can.",
+        "yourTurn": {
+          "widget": {
+            "type": "base-10-build",
+            "start": 238,
+            "only": "add",
+            "target": 383,
+            "answer": "blocks"
+          },
+          "answer": 383,
+          "react": {
+            "correct": "Yes! 8 and 5 make 13 ones, so you made a new ten. 3, 4 and 1 make 8 tens. 3 hundreds. 383.",
+            "other": "Ones: 8 and 5 make 13, so exchange ten ones for a ten. Tens: 3, 4 and 1 make 8. Hundreds: 2 and 1 make 3. 383."
+          }
+        }
       },
       {
         "scene": "Written",
@@ -50,32 +104,7 @@
           "b": 248
         },
         "seconds": 16,
-        "say": "Line up the columns. Ones: 5 and 8 make 13. Write 3 and exchange ten ones for a ten. Tens: 6, 4 and the new ten make 11. Write 1 and exchange ten tens for a hundred. Hundreds: 3, 2 and 1 make 6."
-      },
-      {
-        "scene": "Regroup",
-        "props": {
-          "hundreds": 3,
-          "tens": 6,
-          "ones": 5,
-          "steps": [
-            {
-              "do": "add",
-              "hundreds": 2,
-              "tens": 4,
-              "ones": 8
-            },
-            {
-              "do": "make-ten"
-            },
-            {
-              "do": "make-hundred"
-            }
-          ],
-          "caption": "total"
-        },
-        "seconds": 10,
-        "say": "The blocks make the same two exchanges. The small 1s under the line show them. 365 add 248 is 613."
+        "say": "Columns do the same thing. 365 add 248. Ones: 13. Write 3 and exchange ten ones for a ten. Tens: 11. Write 1 and exchange ten tens for a hundred. Hundreds: 3, 2 and 1 make 6."
       },
       {
         "scene": "Show",
@@ -575,6 +604,99 @@
             "example": "((c1 == 1) && (a + b - 10) != null && (a + b - 10) >= 0 && !has([a, b, ha, ta, oa, hb, tb, ob], a + b - 10) && abs((a + b - 10) - (answer)) > 1 && (a + b - 10) != (a + b - 100)) ? (a + b - 10) : answer"
           }
         ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": {
+            "choose": [
+              "none",
+              "ones",
+              "tens",
+              "both"
+            ]
+          },
+          "p1": {
+            "int": [
+              0,
+              2519
+            ]
+          },
+          "r1": {
+            "int": [
+              0,
+              2519
+            ]
+          },
+          "p2": {
+            "int": [
+              0,
+              2519
+            ]
+          },
+          "r2": {
+            "int": [
+              0,
+              2519
+            ]
+          },
+          "r3": {
+            "int": [
+              0,
+              2519
+            ]
+          },
+          "ha": {
+            "int": [
+              1,
+              7
+            ]
+          },
+          "c1": "kind == 'ones' || kind == 'both' || kind == 'zero' ? 1 : 0",
+          "c2": "kind == 'tens' || kind == 'both' || kind == 'zero' ? 1 : 0",
+          "oa": "c1 == 1 ? 1 + p1 % 9 : p1 % 10",
+          "ob": "c1 == 1 ? 10 - oa + r1 % oa : r1 % (10 - oa)",
+          "ta": "c2 == 1 ? 1 + p2 % 9 : p2 % (10 - c1)",
+          "tb": "kind == 'zero' ? 9 - ta : (c2 == 1 ? 10 - c1 - ta + r2 % (ta + c1) : r2 % (10 - c1 - ta))",
+          "hb": "1 + r3 % (9 - ha - c2)",
+          "a": "ha * 100 + ta * 10 + oa",
+          "b": "hb * 100 + tb * 10 + ob"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "none",
+                "ones"
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "both",
+                "both",
+                "zero",
+                "tens"
+              ]
+            }
+          }
+        },
+        "rep": "base-10",
+        "prompt": "Add {b} to {a}. Show the answer with blocks.",
+        "say": "Here is {a}. Add {b}. Exchange ten ones for a ten, and ten tens for a hundred.",
+        "widget": {
+          "type": "base-10-build",
+          "start": "{a}",
+          "only": "add",
+          "target": "{a + b}",
+          "answer": "blocks"
+        },
+        "answer": "{hundreds: hundreds(a + b), tens: tens(a + b), ones: ones(a + b)}",
+        "answerText": "{a + b}",
+        "explain": "Ones: {oa} and {ob} make {oa + ob}{c1 == 1 ? '. Write ' + ones(a + b) + ' and exchange ten ones for a ten' : ''}. Tens: {c1 == 1 ? ta + ', ' + tb + ' and the new ten' : ta + ' and ' + tb} make {ta + tb + c1}{c2 == 1 ? '. Write ' + tens(a + b) + ' and exchange ten tens for a hundred' : ''}. Hundreds: {hb == 0 ? (c2 == 1 ? ha + ' and the new hundred make ' + hundreds(a + b) : 'still ' + ha) : (c2 == 1 ? ha + ', ' + hb + ' and the new hundred' : ha + ' and ' + hb) + ' make ' + hundreds(a + b)}. So {a} add {b} is {a + b}."
       }
     }
   ],

@@ -1,21 +1,22 @@
 {
   "unit": "MA.Y3.M.3.k2",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "reviewed": false,
-  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b10",
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b10; joined with MA.Y3.M.3.k7, 2026-12-28",
   "sources": [
     "NC Y3 maths statutory text (OGL): Add and subtract amounts of money to give change, using both £ and p in practical contexts",
-    "KP description MA.Y3.M.3.k2"
+    "KP description MA.Y3.M.3.k2",
+    "KP description MA.Y3.M.3.k7"
   ],
   "meta": {
     "title": "Same money, different coins"
   },
-  "intro": "Today: different coins can make the same amount of money.",
-  "win": "You can swap coins for others worth the same, {name}!",
-  "parentTip": "put a £1 coin on the table and make 100p beside it in as many different ways as you can with smaller coins.",
+  "intro": "Today: we make the same money in different ways, then with as few coins as we can.",
+  "win": "Biggest coin first! You can make the same money in lots of ways, {name}, and with the fewest coins.",
+  "parentTip": "ask for 40p from a pile of coins. Can you make it another way? What is the smallest number of coins you can use?",
   "episode": {
     "id": "m3-k2-main",
-    "title": "Swap for the same amount",
+    "title": "Same money, different coins",
     "beats": [
       {
         "scene": "Show",
@@ -56,24 +57,6 @@
         },
         "seconds": 6,
         "say": "£1 is the same as 100 pence. Two 50p coins make 100p, so they are worth the same."
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "coins",
-            "coins": [
-              20,
-              20,
-              20,
-              20,
-              20
-            ]
-          },
-          "caption": "five 20p coins = £1"
-        },
-        "seconds": 6,
-        "say": "Five 20p coins make 100p too. Different coins, the same amount."
       },
       {
         "scene": "Show",
@@ -183,6 +166,84 @@
             "other": "Count on to 50p. Two 20p coins make 40p, and a 10p makes 50p."
           }
         }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "coins",
+            "coins": [
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              5,
+              2,
+              1
+            ]
+          },
+          "caption": "78p in ten coins"
+        },
+        "seconds": 6,
+        "say": "I need to pay 78p for {items}. That's ten coins in my hand. Can I use fewer?"
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "coins",
+            "coins": [
+              50,
+              20,
+              5,
+              2,
+              1
+            ]
+          },
+          "caption": "78p in five coins"
+        },
+        "seconds": 7,
+        "say": "Biggest coin that fits first: 50p. Then 20p makes 70p. Then 5p, 2p and 1p. Only five coins."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "words",
+            "text": "Make £2 and 35p"
+          }
+        },
+        "seconds": 5,
+        "say": "Your turn. Make £2 and 35p with the fewest coins.",
+        "yourTurn": {
+          "widget": {
+            "type": "coin-select",
+            "show": {
+              "kind": "words",
+              "text": "Make £2 and 35p with the fewest coins."
+            },
+            "coins": [
+              200,
+              100,
+              50,
+              20,
+              10,
+              5,
+              2,
+              1
+            ],
+            "unlimited": true,
+            "fewest": true
+          },
+          "answer": 235,
+          "react": {
+            "correct": "Yes! £2, 20p, 10p and 5p. Just four coins.",
+            "other": "Biggest that fits: £2. Then 35p is left: 20p, 10p, 5p. Four coins."
+          }
+        }
       }
     ]
   },
@@ -234,13 +295,45 @@
         "say": "The top bar is £1, which is 100p. 50p, 20p, 20p and 10p fill the same length."
       },
       {
-        "scene": "Caption",
+        "scene": "NumberLineJump",
         "props": {
-          "text": "same length, same money",
-          "sub": "£1 = 100p"
+          "min": 0,
+          "max": 80,
+          "start": 0,
+          "jumps": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            5,
+            2,
+            1
+          ],
+          "labelEvery": 10
         },
-        "seconds": 5,
-        "say": "When the bars are the same length, the money is the same, even with different coins."
+        "seconds": 7,
+        "say": "Ten small jumps get to 78. That's ten coins."
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 80,
+          "start": 0,
+          "jumps": [
+            50,
+            20,
+            5,
+            2,
+            1
+          ],
+          "labelEvery": 10
+        },
+        "seconds": 7,
+        "say": "Or a big jump of 50, then 20, then 5, 2 and 1. Five jumps, five coins. Bigger jumps first means fewer coins."
       }
     ]
   },
@@ -409,68 +502,169 @@
       "generator": "template",
       "params": {
         "vars": {
-          "i": {
+          "t": {
             "int": [
-              0,
-              10
+              11,
+              299
             ]
           },
-          "TT": "[20, 20, 20, 50, 50, 100, 100, 100, 200, 200, 500]",
-          "CC": "[10, 5, 2, 10, 5, 50, 20, 10, 50, 100, 100]",
-          "t": "at(TT, i)",
-          "c": "at(CC, i)",
-          "n": "t / c",
-          "d": "t < 100 ? tens(t) : t / 100",
-          "T": "t < 100 ? t + 'p' : '£' + t / 100",
-          "C": "c < 100 ? c + 'p' : '£' + c / 100"
+          "T": "t < 100 ? t + 'p' : (t % 100 == 0 ? '£' + t / 100 : '£' + floor(t / 100) + ' and ' + t % 100 + 'p')",
+          "n200": "floor(t / 200)",
+          "r0": "t % 200",
+          "n100": "floor(r0 / 100)",
+          "r1": "r0 % 100",
+          "n50": "floor(r1 / 50)",
+          "r2": "r1 % 50",
+          "n20": "floor(r2 / 20)",
+          "r3": "r2 % 20",
+          "n10": "floor(r3 / 10)",
+          "r4": "r3 % 10",
+          "n5": "floor(r4 / 5)",
+          "r5": "r4 % 5",
+          "n2": "floor(r5 / 2)",
+          "r6": "r5 % 2",
+          "n1": "r6",
+          "fc": "concat(repeat(200, n200), repeat(100, n100), repeat(50, n50), repeat(20, n20), repeat(10, n10), repeat(5, n5), repeat(2, n2), repeat(1, n1))",
+          "k": "len(fc)",
+          "lab": "join(map(fc, it < 100 ? it + 'p' : '£' + it / 100), ', ')"
         },
         "bands": {
           "1": {
-            "i": {
+            "t": {
               "choose": [
-                0,
-                1,
-                3,
-                5,
-                6
+                15,
+                25,
+                30,
+                40,
+                60,
+                70,
+                80,
+                120,
+                150,
+                300
               ]
             }
           },
           "3": {
-            "i": {
+            "t": {
               "choose": [
-                1,
-                2,
-                4,
-                6,
-                7,
-                8,
-                10
+                188,
+                299,
+                346,
+                277,
+                389,
+                148,
+                199,
+                437,
+                96,
+                79
+              ]
+            }
+          }
+        },
+        "rep": "coins",
+        "prompt": "Make {T} with the fewest coins.",
+        "widget": {
+          "type": "coin-select",
+          "show": {
+            "kind": "words",
+            "text": "{T}"
+          },
+          "coins": [
+            200,
+            100,
+            50,
+            20,
+            10,
+            5,
+            2,
+            1
+          ],
+          "unlimited": true,
+          "fewest": true
+        },
+        "answer": "t",
+        "answerText": "{lab}",
+        "explain": "Biggest coin that fits, again and again: {lab}. That's {plural(k, 'coin')}."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": {
+            "int": [
+              11,
+              299
+            ]
+          },
+          "T": "t < 100 ? t + 'p' : (t % 100 == 0 ? '£' + t / 100 : '£' + floor(t / 100) + ' and ' + t % 100 + 'p')",
+          "n200": "floor(t / 200)",
+          "r0": "t % 200",
+          "n100": "floor(r0 / 100)",
+          "r1": "r0 % 100",
+          "n50": "floor(r1 / 50)",
+          "r2": "r1 % 50",
+          "n20": "floor(r2 / 20)",
+          "r3": "r2 % 20",
+          "n10": "floor(r3 / 10)",
+          "r4": "r3 % 10",
+          "n5": "floor(r4 / 5)",
+          "r5": "r4 % 5",
+          "n2": "floor(r5 / 2)",
+          "r6": "r5 % 2",
+          "n1": "r6",
+          "fc": "concat(repeat(200, n200), repeat(100, n100), repeat(50, n50), repeat(20, n20), repeat(10, n10), repeat(5, n5), repeat(2, n2), repeat(1, n1))",
+          "k": "len(fc)",
+          "lab": "join(map(fc, it < 100 ? it + 'p' : '£' + it / 100), ', ')"
+        },
+        "bands": {
+          "1": {
+            "t": {
+              "choose": [
+                30,
+                40,
+                60,
+                35,
+                65,
+                80,
+                17,
+                85,
+                110
+              ]
+            }
+          },
+          "3": {
+            "t": {
+              "choose": [
+                188,
+                299,
+                346,
+                277,
+                389,
+                148,
+                199,
+                437,
+                96,
+                79
               ]
             }
           }
         },
         "rep": "symbols",
-        "prompt": "How many {C} coins make {T}?",
+        "prompt": "What is the smallest number of coins for {T}?",
+        "say": "What is the smallest number of coins that makes {T}?",
         "widget": {
           "type": "number-entry",
           "show": {
             "kind": "words",
-            "text": "{T} = ? coins of {C}"
+            "text": "{T}"
           },
           "unit": "coins"
         },
-        "answer": "n",
-        "answerText": "{plural(n, 'coin')} of {C}",
-        "explain": "Count in {C} up to {T}: that takes {n} coins.",
-        "misconceptions": [
-          {
-            "id": "digit_as_coins",
-            "when": "c == d && n != d && response == d",
-            "example": "c == d && n != d ? d : n",
-            "overlapOk": "digit_as_coins fires only when the coin is the amount's own digit (50p = ? coins of 5p → 5): picking the shown digit is the misconception"
-          }
-        ]
+        "answer": "k",
+        "answerText": "{plural(k, 'coin')}",
+        "explain": "Biggest coin first: {lab}. That's {plural(k, 'coin')}."
       }
     }
   ],

@@ -15,7 +15,8 @@ export function migrateEvents(events: TutorEvent[], aliases: Record<string, stri
     let next: TutorEvent = e;
     if ("unit" in e && typeof e.unit === "string") {
       const unit = resolveAlias(aliases, e.unit);
-      if (unit !== e.unit) next = { ...next, unit } as TutorEvent;
+      // A result keeps its old id, so that two learnt lessons still count as two after they are joined (`lessonsEarned`).
+      if (unit !== e.unit) next = { ...next, unit, ...(e.type === "stage_result" && { was: e.was ?? e.unit }) } as TutorEvent;
     }
     if (next.type === "item_answered" && LEGACY_REPS[next.rep] && LEGACY_REPS[next.rep] !== next.rep) {
       next = { ...next, rep: LEGACY_REPS[next.rep] };

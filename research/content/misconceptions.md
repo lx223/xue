@@ -202,26 +202,26 @@ Ids added by the Year 3 fan-out (2026-12-15). Proposed by batch authors, merged 
 | id | meaning | first used in |
 |---|---|---|
 | `forgot_to_double` | Uses the fact from the half-size table and forgets to double it (7 × 4 → 14, the answer to 7 × 2; 6 × 8 → 24, the answer to 6 × 4) | MA.Y3.MD.1.k3 |
-| `first_digit_as_tens` | Takes the first digit of a three-digit number as the tens digit, as in two-digit numbers (says the tens digit of 746 is 7) | MA.Y3.NPV.2.k2 |
-| `last_digit_as_tens` | Takes the last digit of a three-digit number as the tens digit, naming places from the wrong end (says the tens digit of 408 is 8) | MA.Y3.NPV.2.k2 |
+| `first_digit_as_tens` | Takes the first digit of a three-digit number as the tens digit, as in two-digit numbers (says the tens digit of 746 is 7) | MA.Y3.NPV.2.k3 |
+| `last_digit_as_tens` | Takes the last digit of a three-digit number as the tens digit, naming places from the wrong end (says the tens digit of 408 is 8) | MA.Y3.NPV.2.k3 |
 | `zero_place_skipped` | Skips a zero digit when naming places, so the hundreds digit is read one place too low (says the 5 in 503 is worth 50) | MA.Y3.NPV.2.k3 |
 | `rounded_down_hundreds_digit` | Keeps the hundreds digit and drops the tens and ones, even when the next hundred is nearer (in an estimate, rounds 279 to 200, so 412 + 279 is "about 600") | MA.Y3.AS.3.k1 |
 | `added_all_numbers` | Adds every number in a balance sentence, ignoring where the = is (for 8 + 7 = ? + 9 writes 24) | MA.Y3.AS.4.k5 |
 | `rule_from_column` | Gives the step between the inputs as the rule, reading down the table instead of across from in to out (in 4, 9, 14 and out 14, 19, 24: says the rule is + 5, not + 10) | MA.Y3.AS.4.k6 |
 | `bigger_subtrahend_bigger` | Thinks taking away a bigger number leaves more, so points the sign the wrong way (says 500 − 210 > 500 − 199 because 210 > 199) | MA.Y3.AS.4.k11 |
 | `added_to_hundreds` | Adds the ones or tens to the hundreds digit instead of their own column (345 + 3 → 645; 345 + 30 → 645) | MA.Y3.AS.1a.k1 |
-| `no_new_hundred` | Doesn't turn ten tens into a new hundred, so the hundreds digit stays the same (395 + 10 → 305; 356 + 271 → 527) | MA.Y3.AS.1b.k2 |
-| `ten_not_taken` | Exchanges a ten for ten ones but leaves the tens digit as it was (461 − 5 → 466; 63 − 28 → 45) | MA.Y3.AS.1a.k2 |
-| `hundred_not_taken` | Exchanges a hundred for ten tens but leaves the hundreds digit as it was (412 − 30 → 482; 405 − 10 → 495) | MA.Y3.AS.1b.k4 |
+| `no_new_hundred` | Doesn't turn ten tens into a new hundred, so the hundreds digit stays the same (395 + 10 → 305; 356 + 271 → 527) | MA.Y3.NPV.1.k5 |
+| `ten_not_taken` | Exchanges a ten for ten ones but leaves the tens digit as it was (461 − 5 → 466; 63 − 28 → 45) | MA.Y3.AS.1a.k1 |
+| `hundred_not_taken` | Exchanges a hundred for ten tens but leaves the hundreds digit as it was (412 − 30 → 482; 405 − 10 → 495) | MA.Y3.AS.1b.k3 |
 | `hundreds_face_value` | Uses the one-digit fact but forgets the numbers are hundreds (900 − 600 answered 3; 200 + 500 answered 7) | MA.Y3.AS.1c.k2 |
 | `hundreds_added_to_tens` | Adds the hundreds to the tens digit instead of the hundreds digit (352 + 400 → 392) | MA.Y3.AS.1c.k2 |
 | `hundreds_from_tens` | Takes the hundreds away from the tens digit instead of the hundreds digit (645 − 200 → 625) | MA.Y3.AS.1c.k2 |
 | `swap_hundreds_tens` | Swaps the hundreds and tens digits of a number (puts 750 at 570 on a 0 to 1000 line) | MA.Y3.NPV.4.k2 |
 | `times_ten_for_nine` | Uses the 10 times fact for a 9 times fact and doesn't take one lot away (6 × 9 → 60) | MA.Y3.EXT.1.k1 |
 | `multiplied_ones_only` | Multiplies only the ones of a two-digit number and leaves the tens as they were (12 × 3 → 16, from 10 + 2 × 3) | MA.Y3.MD.3.k2 |
-| `ten_swapped_for_one` | When exchanging, swaps a ten for just one one instead of ten ones (says 56 is 4 tens and 7 ones) | MA.Y3.NPV.4.k5 |
+| `ten_swapped_for_one` | When exchanging, swaps a ten for just one one instead of ten ones (says 56 is 4 tens and 7 ones) | MA.Y3.NPV.4.k6 |
 | `gave_tens_digit` | Gives the tens digit when asked how many tens make the whole number, forgetting the tens inside the hundreds (says 450 is 5 tens, not 45) | MA.Y3.NPV.4.k6 |
-| `half_rounded_down` | Takes a number ending in 5 down to the ten below instead of up (says 85 is nearest to 80, not 90) | MA.Y3.NPV.4.k8 |
+| `half_rounded_down` | Takes a number ending in 5 down to the ten below instead of up (says 85 is nearest to 80, not 90) | MA.Y3.NPV.4.k9 |
 | `looked_at_ones` | Rounds to the nearest hundred by looking at the ones digit instead of the tens (says 349 rounds to 400 because of the 9) | MA.Y3.NPV.4.k9 |
 | `rounded_to_ten` | Rounds to the nearest ten when asked for the nearest hundred (gives 360 for 362 to the nearest hundred) | MA.Y3.NPV.4.k9 |
 | `zero_wrong_place` | Writes a zero placeholder but in the wrong place (three hundred and fifty → 305; four hundred and six → 460) | MA.Y3.NPV.5.k2 |
@@ -236,12 +236,12 @@ Ids added by the Year 3 fan-out (2026-12-15). Proposed by batch authors, merged 
 | `leftover_ten_dropped` | Shares the tens, then drops the spare ten instead of exchanging it for ones (74 ÷ 2 → 32: 7 tens ÷ 2 = 3 tens, 4 ones ÷ 2 = 2) | MA.Y3.MD.2.k14 |
 | `hundreds_not_first` | Compares the tens (or ones) before the hundreds, so picks the number with more tens (thinks 798 > 806 because 9 tens is more than 0 tens) | MA.Y3.NPV.3.k3 |
 | `zero_in_front` | Puts the 0 first when making the smallest number from digit cards, leaving only a 2-digit number (4, 0 and 7 → 47 instead of 407) | MA.Y3.NPV.6.k2 |
-| `digits_not_lined_up` | Compares first digits without lining up the places, so treats a 2-digit number as big (thinks 87 is more than 245 because 8 > 2) | MA.Y3.NPV.6.k3 |
+| `digits_not_lined_up` | Compares first digits without lining up the places, so treats a 2-digit number as big (thinks 87 is more than 245 because 8 > 2) | MA.Y3.NPV.3.k4 |
 | `wrong_conversion_factor` | Uses the wrong number of small units in one big unit when converting: 10 instead of 100, or 100 instead of 1000 (4 m → 40 cm; 3 cm → 300 mm; 2 kg → 200 g) | MA.Y3.M.1.k4 |
 | `ignored_measure_unit` | Works with the numbers and ignores the units, comparing or adding them as if the units were the same (thinks 900 g is heavier than 2 kg because 900 > 2; 2 m + 50 cm → 52 cm) | MA.Y3.M.1.k7 |
-| `ignored_scale_numbers` | Judges which is more by how high the water or how far round the needle looks, without reading the numbers on two different scales (picks a 500 ml jug filled to 300 ml over a 1000 ml jug filled to 400 ml) | MA.Y3.M.1.k1 |
-| `mass_capacity_confused` | Mixes up mass and capacity: picks a capacity unit or tool for how heavy something is, or a mass one for how much liquid (says a dog's mass is 20 litres; picks a weighing scale to find how much juice is in a bottle) | MA.Y3.M.1.k6 |
-| `how_long_means_length` | Reads "how long" as a length even when it asks about time, so picks a ruler to find how long a film lasts | MA.Y3.M.1.k12 |
+| `ignored_scale_numbers` | Judges which is more by how high the water or how far round the needle looks, without reading the numbers on two different scales (picks a 500 ml jug filled to 300 ml over a 1000 ml jug filled to 400 ml) | MA.Y3.M.1.k2 |
+| `mass_capacity_confused` | Mixes up mass and capacity: picks a capacity unit or tool for how heavy something is, or a mass one for how much liquid (says a dog's mass is 20 litres; picks a weighing scale to find how much juice is in a bottle) | MA.Y3.M.1.k3 |
+| `how_long_means_length` | Reads "how long" as a length even when it asks about time, so picks a ruler to find how long a film lasts | MA.Y3.M.1.k3 |
 | `area_for_perimeter` | Finds the area instead of the perimeter: counts the squares inside or multiplies the sides (a 3 by 2 rectangle → 6 instead of 10) | MA.Y3.M.2.k1 |
 | `counted_edge_squares` | Counts the squares along the inside of the border instead of the unit edges, so each corner square counts once instead of twice (a 4 by 3 rectangle → 10 instead of 14) | MA.Y3.M.2.k1 |
 | `two_sides_only` | Adds only the labelled sides and leaves out the equal sides that have no label (a 5 cm by 3 cm rectangle → 8 cm instead of 16 cm; a square with 7 m sides → 14 m) | MA.Y3.M.2.k3 |
@@ -255,12 +255,12 @@ Ids added by the Year 3 fan-out (2026-12-15). Proposed by batch authors, merged 
 | `roman_order_ignored` | Ignores which side of the V or X an I is on, so treats IV and VI (or IX and XI) as the same (reads IV as 6, or picks XI for 9) | MA.Y3.M.4.k3 |
 | `only_regular_counts` | Thinks only the neat, regular version of a polygon has that name (says a wonky 5-sided shape is not a pentagon because it doesn't look like the regular one) | MA.Y3.GS.1.k1 |
 | `noon_midnight_confused` | Mixes up noon and midnight, often thinking 12 a.m. is noon (says 12:10 p.m. is just after midnight) | MA.Y3.M.5.k2 |
-| `bigger_numerator_smaller` | Orders or compares same-denominator fractions back to front, applying the unit-fraction rule to the top numbers (thinks 5/6 is smaller than 1/6 because "bigger numbers make smaller fractions") | MA.Y3.F.6.k4 |
+| `bigger_numerator_smaller` | Orders or compares same-denominator fractions back to front, applying the unit-fraction rule to the top numbers (thinks 5/6 is smaller than 1/6 because "bigger numbers make smaller fractions") | MA.Y3.F.6.k2 |
 | `hour_not_changed` | Moves the minutes past an o'clock but leaves the hour as it was (after 3:50 going up in tens writes 3:00; 10 minutes before 7:05 sets 7:55) | MA.Y3.M.5.k4 |
 | `pounds_to_ten` | Finding change from £10, makes the pounds add to 10 and the pence add to 100, so the change is £1 too much (price £7 and 20p, says the change is £3 and 80p) | MA.Y3.M.3.k9 |
 | `height_for_change` | Picks the part of a line graph that ends at the highest point when asked where it rose the most, instead of the steepest part (picks Week 4 to 5 because Week 5 is highest, though the plant grew most from Week 2 to 3) | MA.Y3.EXT.4.k2 |
 | `two_outcomes_equal` | Thinks two possible outcomes must be equally likely just because there are two of them (says a triangle and a circle are equally likely from a bag of 2 triangles and 6 circles) | MA.Y3.EXT.5.k1 |
-| `unlikely_as_impossible` | Calls an outcome that could happen but probably won't 'impossible' (says picking the only triangle from a bag of 1 triangle and 5 circles is impossible) | MA.Y3.EXT.5.k2 |
+| `unlikely_as_impossible` | Calls an outcome that could happen but probably won't 'impossible' (says picking the only triangle from a bag of 1 triangle and 5 circles is impossible) | MA.Y3.EXT.5.k1 |
 | `months_alternate` | Thinks the months simply take turns between 31 and 30 days, so goes wrong where two 31-day months sit together (says August has 30 days because July has 31) | MA.Y3.M.6.k3 |
 | `half_mark_rounded` | Reads a bar or pointer that stops halfway between two labelled marks as the mark above or below (reads a bar halfway between 20 and 30 on a scale of 10s as 20 or 30, not 25) | MA.Y3.S.2.k3 |
 | `upright_only_perpendicular` | Thinks perpendicular lines must be one horizontal and one vertical, so says "neither" for two slanted lines that cross at a square corner | MA.Y3.GS.4.k1 |
@@ -268,10 +268,10 @@ Ids added by the Year 3 fan-out (2026-12-15). Proposed by batch authors, merged 
 | `horizontal_vertical_swapped` | Mixes up the words horizontal and vertical (calls a side that goes straight up and down horizontal) | MA.Y3.GS.4.k1 |
 | `slanted_not_parallel` | Thinks slanted sides can't be parallel (says a rhombus, or a rectangle tilted on dotty paper, has no parallel sides) | MA.Y3.GS.4.k2 |
 | `pairs_counted_as_sides` | Counts the parallel sides instead of the pairs (says a rectangle has 4 pairs of parallel sides, not 2) | MA.Y3.GS.4.k2 |
-| `diagonals_counted` | Counts a rectangle's corner-to-corner lines as lines of symmetry (says a rectangle has 4 lines of symmetry, not 2) | MA.Y3.EXT.3.k3 |
-| `only_upright_lines` | Counts only the up-and-down and across fold lines and misses the slanted ones (says a square has 2 lines of symmetry, not 4) | MA.Y3.EXT.3.k3 |
+| `diagonals_counted` | Counts a rectangle's corner-to-corner lines as lines of symmetry (says a rectangle has 4 lines of symmetry, not 2) | MA.Y3.EXT.3.k2 |
+| `only_upright_lines` | Counts only the up-and-down and across fold lines and misses the slanted ones (says a square has 2 lines of symmetry, not 4) | MA.Y3.EXT.3.k2 |
 | `end_time_as_length` | Judges how long an activity lasts by when it ends, not by counting from its start to its end (thinks Music, 11:40 to 12:10, lasts longer than Swimming, 9:15 to 9:50, because it ends later) | MA.Y3.M.7.k2 |
-| `arm_length_as_size` | Judges the size of an angle by how long its lines are, not by how far it opens (says a narrow angle drawn with long lines is greater than a right angle) | MA.Y3.GS.3.k2 |
+| `arm_length_as_size` | Judges the size of an angle by how long its lines are, not by how far it opens (says a narrow angle drawn with long lines is greater than a right angle) | MA.Y3.GS.3.k3 |
 | `acute_obtuse_swapped` | Mixes up the names acute and obtuse (calls a narrow 40° angle obtuse, or a wide 130° angle acute) | MA.Y3.GS.3.k3 |
 | `columns_misaligned` | Lines the shorter number up on the left in a written method, so its tens go under the hundreds (345 + 21 → 555; 345 − 21 → 135) | MA.Y3.AS.2.k6 |
 

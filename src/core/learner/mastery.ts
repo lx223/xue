@@ -27,6 +27,25 @@ const SPACING_DAYS = [7, 21, 60];
 
 export const isSecureOrBetter = (m?: Mastery) => m?.state === "secure" || m?.state === "learnt";
 
+/**
+ * The lessons learnt so far, counted as they were at the time: ids to the lesson each one is part of now.
+ * A child who learnt two lessons that were later joined into one still has two.
+ */
+export function lessonsEarned(events: TutorEvent[]): Map<string, UnitId> {
+  const out = new Map<string, UnitId>();
+  for (const e of events) {
+    // The same two results that make a lesson "secure" in computeMastery.
+    if (e.type === "stage_result" && ((e.stage === "quiz" && e.outcome === "pass") || (e.stage === "check" && e.outcome === "known"))) out.set(e.was ?? e.unit, e.unit);
+  }
+  return out;
+}
+
+/** How many lessons the child knows now, for the grown-up's reward. Counted as `lessonsEarned` does, so joining lessons doesn't move the child away from it. */
+export function knownNow(events: TutorEvent[], curriculum: Curriculum): number {
+  const mastery = computeMastery(events, curriculum);
+  return [...lessonsEarned(events).values()].filter((u) => isSecureOrBetter(mastery.get(findUnit(curriculum, u)?.id ?? u))).length;
+}
+
 /** Fold the event log into a mastery state per unit. Pure: same events in → same mastery out. */
 export function computeMastery(events: TutorEvent[], curriculum: Curriculum): Map<UnitId, Mastery> {
   const out = new Map<UnitId, Mastery>();

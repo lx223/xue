@@ -2,6 +2,7 @@
 // Worked out from the event log, and only ever goes up: forgetting a lesson later never takes anything away.
 // Nothing here is random, timed or lost by staying away. Keep it so: the children are as young as four.
 import type { TutorEvent } from "../events/types";
+import { lessonsEarned } from "../learner/mastery";
 import { computeFacts } from "../tables/memory";
 import { type Decoration, type DecorationId, DECORATIONS, findDecoration, type Look, SLOTS } from "./decorations";
 
@@ -18,18 +19,15 @@ export interface Wardrobe {
 
 /** Pure: same events in, same wardrobe out. */
 export function wardrobe(events: TutorEvent[]): Wardrobe {
-  const lessons = new Set<string>();
   const owned = new Set<DecorationId>();
   for (const e of events) {
-    // The same two results that make a lesson "secure" (src/core/learner/mastery.ts), counted once each.
-    if (e.type === "stage_result" && ((e.stage === "quiz" && e.outcome === "pass") || (e.stage === "check" && e.outcome === "known"))) lessons.add(e.unit);
     if (e.type === "decoration_chosen") {
       const d = findDecoration(e.decoration);
       if (d) owned.add(d.id);
     }
   }
   const facts = [...computeFacts(events).values()].filter((m) => m.learntAt !== undefined).length;
-  const earned = WELCOME_CHOICES + lessons.size + Math.floor(facts / FACTS_PER_CHOICE);
+  const earned = WELCOME_CHOICES + lessonsEarned(events).size + Math.floor(facts / FACTS_PER_CHOICE);
   const left = DECORATIONS.length - owned.size;
   return { owned, choices: Math.max(0, Math.min(earned - owned.size, left)) };
 }

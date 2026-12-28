@@ -1,11 +1,13 @@
 {
   "unit": "MA.Y3.NPV.1.k5",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "reviewed": false,
-  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b02",
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b02; joined with MA.Y3.AS.1b.k2, 2026-12-28",
   "sources": [
     "NC Y3 maths statutory text (OGL): count from 0 in multiples of 4, 8, 50 and 100; find 10 or 100 more or less than a given number",
-    "KP description MA.Y3.NPV.1.k5"
+    "KP description MA.Y3.NPV.1.k5",
+    "NC Y3 maths statutory text (OGL): add and subtract numbers mentally, including: a three-digit number and tens",
+    "KP description MA.Y3.AS.1b.k2"
   ],
   "meta": {
     "title": "Ten more, ten less"
@@ -474,6 +476,86 @@
           "reason": "two rows cross a hundred, and one input must be found by working backwards",
           "when": "trap == 1 && rev == 1"
         }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "dir": {
+            "choose": [
+              "less"
+            ]
+          },
+          "kind": {
+            "choose": [
+              "any",
+              "any",
+              "cross"
+            ]
+          },
+          "h": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "t": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "o": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "tt": "kind == 'cross' ? (dir == 'more' ? 9 : 0) : (kind == 'zero' ? (dir == 'more' ? 0 : 1) : t)",
+          "n": "h * 100 + tt * 10 + o"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "any"
+              ]
+            },
+            "t": {
+              "int": [
+                1,
+                8
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "cross",
+                "cross",
+                "zero"
+              ]
+            }
+          }
+        },
+        "rep": "base-10",
+        "band3Trap": {
+          "reason": "crossing a hundred (395 + 10, 503 − 10), or a zero tens digit before or after (305 + 10, 315 − 10)",
+          "when": "dir == 'more' ? tens(n) == 9 || tens(n) == 0 : tens(n) <= 1"
+        },
+        "prompt": "Take 10 from {n}. Show what is left.",
+        "say": "Here is {n}. Take away one ten. If there are no tens, exchange a hundred first.",
+        "widget": {
+          "type": "base-10-build",
+          "start": "{n}",
+          "only": "remove",
+          "target": "{n - 10}",
+          "answer": "blocks"
+        },
+        "answer": "{hundreds: hundreds(n - 10), tens: tens(n - 10), ones: ones(n - 10)}",
+        "answerText": "{n - 10}",
+        "explain": "{dir == 'more' ? (tens(n) == 9 ? 'There are 9 tens. One more ten makes 10 tens: a new hundred and no tens.' : (tens(n) == 0 ? 'There are no tens, so one more ten makes 1 ten.' : plural(tens(n), 'ten') + ' and one more make ' + plural(tens(n) + 1, 'ten') + '.')) : (tens(n) == 0 ? 'There are no tens, so exchange a hundred for ten tens. Take one: 9 tens are left.' : plural(tens(n), 'ten') + ' take away one leaves ' + (tens(n) == 1 ? 'no tens' : plural(tens(n) - 1, 'ten')) + '.')} So 10 {dir} than {n} is {dir == 'more' ? n + 10 : n - 10}."
       }
     }
   ],

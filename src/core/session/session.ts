@@ -10,7 +10,7 @@ import type { TutorEventBody } from "../events/types";
 import { finalesDue, placeOf, startedJourneys, viewJourney } from "../journeys/journeys";
 import { isStoryline, nextChapter, storylineOn } from "../journeys/storylines";
 import type { Storyline, Tale } from "../journeys/types";
-import { computeMastery, isSecureOrBetter } from "../learner/mastery";
+import { computeMastery, isSecureOrBetter, knownNow } from "../learner/mastery";
 import { chosenCandidate, eligible, type FlowName, takeTurns } from "../planner/planner";
 import type { Picker } from "../planner/picker";
 import { validatePlan } from "../planner/picker";
@@ -162,9 +162,8 @@ export function* runSession(d: SessionDeps): Generator<Step, SessionSummary, Ste
   }
 
   if (d.reward) {
-    const after = computeMastery(d.log.all(), d.curriculum);
-    const done = [...after.values()].filter((m) => m.state === "secure" || m.state === "learnt").length;
-    const doneBefore = [...before.values()].filter((m) => m.state === "secure" || m.state === "learnt").length;
+    const done = knownNow(d.log.all(), d.curriculum);
+    const doneBefore = knownNow(priorEvents, d.curriculum);
     const vars = { done, goal: d.reward.goal, reward: d.reward.text, name };
     if (done >= d.reward.goal && doneBefore < d.reward.goal) {
       yield { kind: "celebrate", stars: 3, line: line(d.lines, "reward_reached", d.rng, vars) };

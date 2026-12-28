@@ -1,11 +1,12 @@
 {
   "unit": "MA.Y3.AS.2.k4",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "reviewed": false,
-  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b03",
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b03; joined with MA.Y3.AS.2.k2, 2026-12-28",
   "sources": [
     "NC Y3 maths statutory text (OGL): add and subtract numbers with up to three digits, using formal written methods of columnar addition and subtraction",
-    "KP description MA.Y3.AS.2.k4"
+    "KP description MA.Y3.AS.2.k4",
+    "KP description MA.Y3.AS.2.k2"
   ],
   "meta": {
     "title": "Take away two-digit numbers in columns"
@@ -591,6 +592,128 @@
         "answerText": "{a - b}",
         "explain": "{ones(a) >= ones(b) ? 'Ones: ' + ones(a) + ' take away ' + ones(b) + ' is ' + (ones(a) - ones(b)) + '.' : 'Ones: too few ones, so exchange a ten for ten ones. ' + (ones(a) + 10) + ' take away ' + ones(b) + ' is ' + (ones(a) + 10 - ones(b)) + '.'} Tens: {ones(a) < ones(b) ? (tens(a) - 1) : tens(a)} take away {tens(b)} is {tens(a - b)}. So {a} take away {b} is {a - b}."
       }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": {
+            "choose": [
+              "none",
+              "cross",
+              "cross",
+              "zero"
+            ]
+          },
+          "ta": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "o1": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "r": {
+            "int": [
+              0,
+              2519
+            ]
+          },
+          "r2": {
+            "int": [
+              0,
+              2519
+            ]
+          },
+          "oa": "kind == 'none' ? o1 : (kind == 'zero' ? 0 : r % 9)",
+          "b": "kind == 'none' ? 1 + r2 % o1 : oa + 1 + r2 % (9 - oa)",
+          "a": "ta * 10 + oa"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "none",
+                "none",
+                "cross"
+              ]
+            },
+            "ta": {
+              "int": [
+                2,
+                9
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "cross",
+                "zero"
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "{a} − {b} = ?",
+        "say": "Take away in columns. What is {a} take away {b}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "table",
+            "header": [
+              "",
+              "T",
+              "O"
+            ],
+            "rows": [
+              [
+                "",
+                "{tens(a)}",
+                "{ones(a)}"
+              ],
+              [
+                "−",
+                "",
+                "{b}"
+              ],
+              [
+                "=",
+                null,
+                null
+              ]
+            ]
+          }
+        },
+        "answer": "a - b",
+        "explain": "{ones(a) >= b ? 'Ones: ' + ones(a) + ' take away ' + b + ' is ' + (ones(a) - b) + '. The tens stay the same.' : 'Ones: too few ones, so exchange a ten for ten ones. ' + (ones(a) + 10) + ' take away ' + b + ' is ' + (ones(a) + 10 - b) + '. Tens: ' + (tens(a) == 1 ? 'no tens are left.' : plural(tens(a) - 1, 'ten') + (tens(a) == 2 ? ' is left.' : ' are left.'))} So {a} take away {b} is {a - b}.",
+        "misconceptions": [
+          {
+            "id": "smaller_from_larger",
+            "when": "((ones(a) < b) && (a - ones(a) + b - ones(a)) != null && (a - ones(a) + b - ones(a)) >= 0 && !has([a, b, tens(a), ones(a)], a - ones(a) + b - ones(a)) && abs((a - ones(a) + b - ones(a)) - (answer)) > 1) && (response == (a - ones(a) + b - ones(a)))",
+            "example": "((ones(a) < b) && (a - ones(a) + b - ones(a)) != null && (a - ones(a) + b - ones(a)) >= 0 && !has([a, b, tens(a), ones(a)], a - ones(a) + b - ones(a)) && abs((a - ones(a) + b - ones(a)) - (answer)) > 1) ? (a - ones(a) + b - ones(a)) : answer"
+          },
+          {
+            "id": "ten_not_taken",
+            "when": "((ones(a) < b) && (a - b + 10) != null && (a - b + 10) >= 0 && !has([a, b, tens(a), ones(a)], a - b + 10) && abs((a - b + 10) - (answer)) > 1 && (a - b + 10) != (a - ones(a) + b - ones(a))) && (response == (a - b + 10))",
+            "example": "((ones(a) < b) && (a - b + 10) != null && (a - b + 10) >= 0 && !has([a, b, tens(a), ones(a)], a - b + 10) && abs((a - b + 10) - (answer)) > 1 && (a - b + 10) != (a - ones(a) + b - ones(a))) ? (a - b + 10) : answer"
+          },
+          {
+            "id": "took_ones_from_tens",
+            "when": "((tens(a) >= b) && (a - 10 * b) != null && (a - 10 * b) >= 0 && !has([a, b, tens(a), ones(a)], a - 10 * b) && abs((a - 10 * b) - (answer)) > 1 && (a - 10 * b) != (a - ones(a) + b - ones(a)) && (a - 10 * b) != (a - b + 10)) && (response == (a - 10 * b))",
+            "example": "((tens(a) >= b) && (a - 10 * b) != null && (a - 10 * b) >= 0 && !has([a, b, tens(a), ones(a)], a - 10 * b) && abs((a - 10 * b) - (answer)) > 1 && (a - 10 * b) != (a - ones(a) + b - ones(a)) && (a - 10 * b) != (a - b + 10)) ? (a - 10 * b) : answer"
+          },
+          {
+            "id": "added",
+            "when": "((true) && (a + b) != null && (a + b) >= 0 && !has([a, b, tens(a), ones(a)], a + b) && abs((a + b) - (answer)) > 1 && (a + b) != (a - ones(a) + b - ones(a)) && (a + b) != (a - b + 10) && (a + b) != (a - 10 * b)) && (response == (a + b))",
+            "example": "((true) && (a + b) != null && (a + b) >= 0 && !has([a, b, tens(a), ones(a)], a + b) && abs((a + b) - (answer)) > 1 && (a + b) != (a - ones(a) + b - ones(a)) && (a + b) != (a - b + 10) && (a + b) != (a - 10 * b)) ? (a + b) : answer"
+          }
+        ]
+      }
     }
   ],
   "misconceptions": [
@@ -611,6 +734,12 @@
       "description": "Adds when the question is take away (72 − 36 → 108)",
       "reaction": "This one takes away, so the answer is smaller than the first number. It's {answer}.",
       "hint": "Look at the sign. Is it add or take away?"
+    },
+    {
+      "id": "took_ones_from_tens",
+      "description": "Writes the one-digit number under the tens and takes it from there (67 − 4 → 27)",
+      "reaction": "That number is ones, so it goes under the ones. It's {answer}.",
+      "hint": "Which column is the ones column? Line the ones up first."
     }
   ]
 }

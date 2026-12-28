@@ -53,7 +53,7 @@ function VisualInScene({ v, t }: { v: Visual; t: number }) {
     case "ten_frame":
       return frame(<TenFrameSVG filled={Math.round(v.filled * Math.min(1, t * 1.5))} frames={v.frames ?? Math.max(1, Math.ceil(v.filled / 10))} />);
     case "objects":
-      return frame(<ObjectsSVG count={Math.round(v.count * Math.min(1, t * 1.5))} shape={v.shape} groups={v.groups} />);
+      return frame(<ObjectsSVG count={v.count} shown={Math.round(v.count * Math.min(1, t * 1.5))} shape={v.shape} groups={v.groups} />);
     case "array":
       return frame(<ArraySVG rows={v.rows} cols={v.cols} />);
     default:

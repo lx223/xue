@@ -602,7 +602,7 @@ test("an angle is opened with the arrow keys, and undone", async ({ page }) => {
 });
 
 test("a bag is dipped into until the unlikely ball comes out", async ({ page }) => {
-  await openMathsLesson(page, "Y3", "Certain, likely, unlikely, impossible", /^Charts and tables/, "The weather watchers");
+  await openMathsLesson(page, "Y3", "How likely is it?", /^Charts and tables/, "The weather watchers");
   const line = page.locator(".ld-line");
   await expect(line).toHaveAttribute("aria-label", "blue is an even chance");
   await button(page, "take out a red").click();
@@ -1437,7 +1437,7 @@ test("a stamp that doesn't fit says why, and the smallest one that fits is the p
 
 test("a ladybird of 7 metres is as long as 2 cars, until its size is mended", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 640 });
-  await openStory(page, /^Measuring/, "Pick a unit for length", "Y3", /^Maths/);
+  await openStory(page, /^Measuring/, "Pick the unit and the tool", "Y3", /^Maths/);
   const note = page.locator(".ts-note");
   await expect(note).toHaveText("7 m: as long as 2 cars.");
   await expectFits(page, "true size");

@@ -1,21 +1,22 @@
 {
   "unit": "MA.Y3.M.1.k5",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "reviewed": false,
-  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b09",
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b09; joined with MA.Y3.M.1.k10, 2026-12-28",
   "sources": [
     "NC Y3 maths statutory text (OGL): measure, compare, add and subtract: lengths (m/cm/mm); mass (kg/g); volume/capacity (l/ml)",
-    "KP description MA.Y3.M.1.k5"
+    "KP description MA.Y3.M.1.k5",
+    "KP description MA.Y3.M.1.k10"
   ],
   "meta": {
-    "title": "Length stories"
+    "title": "Length, mass and liquid stories"
   },
-  "intro": "Today: we solve stories about lengths, and change units when we need to.",
-  "win": "You can solve length stories in metres and centimetres, {name}!",
-  "parentTip": "measure a door and a table in centimetres. How much taller is the door? Then make up an adding story with a ball of string.",
+  "intro": "Today: we solve stories about lengths, masses and liquids, and change units when we need to.",
+  "win": "Same units first, then add or take away. You can solve measuring stories, {name}!",
+  "parentTip": "make up a story at the table: a jug holds 1 litre and we pour out 300 millilitres. How much is left? Change the units first.",
   "episode": {
     "id": "m1-k5-main",
-    "title": "Same units, then add",
+    "title": "Length, mass and liquid stories",
     "beats": [
       {
         "scene": "Caption",
@@ -98,6 +99,39 @@
         "props": {
           "visual": {
             "kind": "passage",
+            "text": "A bag holds 1 kg of flour and Ana uses 300 g. How much flour is left?"
+          }
+        },
+        "seconds": 7,
+        "say": "1 kilogram, take away 300 grams. 300 take away 1 is 299 grams! How much flour is left really, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "passage",
+              "text": "A bag holds 1 kg of flour and Ana uses 300 g. How much flour is left?"
+            },
+            "unit": "g"
+          },
+          "answer": 700,
+          "diagnose": [
+            {
+              "response": 299,
+              "key": "ignored_measure_unit"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 1 kilogram is 1000 grams. 1000 take away 300 is 700 grams.",
+            "ignored_measure_unit": "That's what I did! But the 1 is a kilogram: 1000 grams. 1000 take away 300 is 700 grams.",
+            "other": "Change 1 kilogram to 1000 grams first. 1000 take away 300 is 700 grams."
+          }
+        }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "passage",
             "text": "A plank is 3 m long and Kofi saws off 120 cm. How much is left?"
           }
         },
@@ -125,6 +159,39 @@
             "other": "3 metres is 300 centimetres. Take away the 120: 180 centimetres is left."
           }
         }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "passage",
+            "text": "A teapot holds 800 ml and a cup holds 250 ml. How much more does the teapot hold?"
+          }
+        },
+        "seconds": 6,
+        "say": "Your turn. How much more does the teapot hold than the cup?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "passage",
+              "text": "A teapot holds 800 ml and a cup holds 250 ml. How much more does the teapot hold?"
+            },
+            "unit": "ml"
+          },
+          "answer": 550,
+          "diagnose": [
+            {
+              "response": 1050,
+              "key": "added"
+            }
+          ],
+          "react": {
+            "correct": "Yes! How much more means the difference. 800 take away 250 is 550 millilitres.",
+            "added": "How much more means the difference, so subtract. 800 take away 250 is 550 millilitres.",
+            "other": "Find the difference: 800 take away 250 is 550 millilitres."
+          }
+        }
       }
     ]
   },
@@ -149,13 +216,30 @@
         "say": "The plank is 300 centimetres. Jump back 100, then back 20 more. We land on 180."
       },
       {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 1000,
+          "start": 1000,
+          "jumps": [
+            -100,
+            -100,
+            -100
+          ],
+          "step": 100,
+          "labelEvery": 100
+        },
+        "seconds": 7,
+        "say": "1 kilogram is 1000 grams. Jump back 300 grams, 100 at a time: 900, 800, 700."
+      },
+      {
         "scene": "Caption",
         "props": {
-          "text": "300 − 120 = 180",
-          "sub": "180 cm left"
+          "text": "1000 − 300 = 700",
+          "sub": "700 g left"
         },
         "seconds": 5,
-        "say": "So 180 centimetres is left. Same units first, then add or take away."
+        "say": "So 700 grams is left. Same units first, then add or take away."
       }
     ]
   },
@@ -269,115 +353,6 @@
       "generator": "template",
       "params": {
         "vars": {
-          "who": {
-            "int": [
-              0,
-              23
-            ]
-          },
-          "N": "at(['Amara', 'Kwame', 'Mei', 'Jun', 'Oliwia', 'Tomasz', 'Siobhan', 'Ciaran', 'Priya', 'Arjun', 'Zainab', 'Yusuf', 'Chloe', 'Harry', 'Ruby', 'Alfie', 'Isla', 'Noah', 'Grace', 'Kofi', 'Ana', 'Mateo', 'Ffion', 'Rhys'], who)",
-          "P": "who % 2 == 0 ? 'She' : 'He'",
-          "p": "who % 2 == 0 ? 'she' : 'he'",
-          "k": {
-            "int": [
-              0,
-              2
-            ]
-          },
-          "mix": 0,
-          "x": {
-            "int": [
-              2,
-              6
-            ]
-          },
-          "a0": {
-            "int": [
-              200,
-              950
-            ]
-          },
-          "b0": {
-            "int": [
-              110,
-              480
-            ]
-          },
-          "r": {
-            "int": [
-              0,
-              99
-            ]
-          },
-          "a": "mix == 1 ? 100 * x : a0",
-          "b": "mix == 1 ? 100 * (x - 1) - 10 * (1 + r % 8) - (1 + r % 9) : b0",
-          "A": "mix == 1 ? x + ' m' : a + ' cm'",
-          "AW": "mix == 1 ? plural(x, 'metre') : a + ' centimetres'",
-          "sfl": "abs(hundreds(a) - hundreds(b)) * 100 + abs(tens(a) - tens(b)) * 10 + abs(ones(a) - ones(b))"
-        },
-        "band3Trap": {
-          "reason": "the first length is in metres, so it must be changed to centimetres, and the take-away crosses zeros (500 − 342)",
-          "when": "mix == 1",
-          "rules": [
-            "added"
-          ]
-        },
-        "bands": {
-          "1": {
-            "a0": {
-              "int": [
-                150,
-                400
-              ]
-            },
-            "b0": {
-              "int": [
-                11,
-                99
-              ]
-            }
-          },
-          "3": {
-            "mix": 1
-          }
-        },
-        "where": [
-          "a - b >= 15",
-          "b >= 11",
-          "ones(b) != 0"
-        ],
-        "rep": "text-passage",
-        "prompt": "{at(['How much is left?', 'How much taller is the sunflower?', 'How much tape is left?'], k)} Give your answer in cm.",
-        "say": "{at(['A plank is ' + AW + ' long and ' + N + ' saws off ' + b + ' centimetres.', N + '\\'s sunflower is ' + AW + ' tall and ' + p + ' has a bean plant ' + b + ' centimetres tall.', N + ' has a roll of tape ' + AW + ' long and uses ' + b + ' centimetres.'], k)} {at(['How much is left?', 'How much taller is the sunflower?', 'How much tape is left?'], k)} Give your answer in centimetres.",
-        "widget": {
-          "type": "number-entry",
-          "show": {
-            "kind": "passage",
-            "text": "{at(['A plank is ' + A + ' long and ' + N + ' saws off ' + b + ' cm.', N + '\\'s sunflower is ' + A + ' tall and ' + p + ' has a bean plant ' + b + ' cm tall.', N + ' has a roll of tape ' + A + ' long and uses ' + b + ' cm.'], k)}"
-          },
-          "unit": "cm"
-        },
-        "answer": "a - b",
-        "answerText": "{a - b} centimetres",
-        "explain": "{mix == 1 ? plural(x, 'metre') + ' is ' + a + ' centimetres. ' : ''}{k == 1 ? 'We want the difference' : 'Some is gone'}, so subtract: {a} take away {b} is {a - b} centimetres.",
-        "misconceptions": [
-          {
-            "id": "added",
-            "when": "response == a + b",
-            "example": "a + b"
-          },
-          {
-            "id": "smaller_from_larger",
-            "when": "sfl != a - b && sfl != a + b && abs(sfl - (a - b)) > 1 && sfl != a && sfl != b && response == sfl",
-            "example": "sfl != a - b && sfl != a + b && abs(sfl - (a - b)) > 1 && sfl != a && sfl != b ? sfl : a - b"
-          }
-        ]
-      }
-    },
-    {
-      "generator": "template",
-      "params": {
-        "vars": {
           "x": {
             "int": [
               2,
@@ -457,14 +432,235 @@
           }
         ]
       }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "who": {
+            "int": [
+              0,
+              23
+            ]
+          },
+          "N": "at(['Amara', 'Kwame', 'Mei', 'Jun', 'Oliwia', 'Tomasz', 'Siobhan', 'Ciaran', 'Priya', 'Arjun', 'Zainab', 'Yusuf', 'Chloe', 'Harry', 'Ruby', 'Alfie', 'Isla', 'Noah', 'Grace', 'Kofi', 'Ana', 'Mateo', 'Ffion', 'Rhys'], who)",
+          "P": "who % 2 == 0 ? 'She' : 'He'",
+          "p": "who % 2 == 0 ? 'she' : 'he'",
+          "k": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "mix": 0,
+          "x": {
+            "int": [
+              1,
+              2
+            ]
+          },
+          "a0": {
+            "int": [
+              110,
+              600
+            ]
+          },
+          "b": {
+            "int": [
+              25,
+              390
+            ]
+          },
+          "a": "mix == 1 ? 1000 * x : a0",
+          "BIG": "at(['kg', 'l', 'kg'], k)",
+          "BIGW": "at(['kilogram', 'litre', 'kilogram'], k)",
+          "A": "mix == 1 ? x + ' ' + BIG : a + ' ' + at(['g', 'ml', 'g'], k)",
+          "AW": "mix == 1 ? plural(x, BIGW) : a + ' ' + at(['grams', 'millilitres', 'grams'], k)"
+        },
+        "bands": {
+          "1": {
+            "a0": {
+              "int": [
+                110,
+                300
+              ]
+            },
+            "b": {
+              "int": [
+                11,
+                60
+              ]
+            }
+          },
+          "3": {
+            "mix": {
+              "choose": [
+                1,
+                1,
+                0
+              ]
+            }
+          }
+        },
+        "band3Trap": {
+          "reason": "mostly one amount is in kilograms or litres, so it must be changed to grams or millilitres before adding",
+          "when": "mix == 1",
+          "rules": [
+            "subtracted",
+            "no_regroup"
+          ]
+        },
+        "where": [
+          "a + b <= 2999",
+          "mix == 1 || a + b <= 999",
+          "b % 10 != 0"
+        ],
+        "rep": "text-passage",
+        "prompt": "{at(['How much flour is in the bowl now?', 'How much water is in the jug now?', 'What is the mass of the parcel now?'], k)}",
+        "say": "{at([N + ' puts ' + AW + ' of flour in a bowl and adds ' + b + ' grams more.', 'A jug has ' + AW + ' of water and ' + N + ' pours in ' + b + ' millilitres more.', N + '\\'s parcel has a mass of ' + AW + ' and ' + p + ' adds ' + b + ' grams of sweets.'], k)} {at(['How much flour is in the bowl now?', 'How much water is in the jug now?', 'What is the mass of the parcel now?'], k)} Answer in {at(['grams', 'millilitres', 'grams'], k)}.",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "passage",
+            "text": "{at([N + ' puts ' + A + ' of flour in a bowl and adds ' + b + ' g more.', 'A jug has ' + A + ' of water and ' + N + ' pours in ' + b + ' ml more.', N + '\\'s parcel has a mass of ' + A + ' and ' + p + ' adds ' + b + ' g of sweets.'], k)}"
+          },
+          "unit": "{at(['g', 'ml', 'g'], k)}"
+        },
+        "answer": "a + b",
+        "answerText": "{a + b} {at(['grams', 'millilitres', 'grams'], k)}",
+        "explain": "{mix == 1 ? plural(x, BIGW) + ' is ' + a + ' ' + at(['grams', 'millilitres', 'grams'], k) + '. ' : ''}It gets more, so add: {a} add {b} is {a + b} {at(['grams', 'millilitres', 'grams'], k)}.",
+        "misconceptions": [
+          {
+            "id": "subtracted",
+            "when": "a > b && response == a - b",
+            "example": "a > b ? a - b : a + b"
+          },
+          {
+            "id": "no_regroup",
+            "when": "ones(a) + ones(b) >= 10 && response == a + b - 10",
+            "example": "ones(a) + ones(b) >= 10 ? a + b - 10 : a + b"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "who": {
+            "int": [
+              0,
+              23
+            ]
+          },
+          "N": "at(['Amara', 'Kwame', 'Mei', 'Jun', 'Oliwia', 'Tomasz', 'Siobhan', 'Ciaran', 'Priya', 'Arjun', 'Zainab', 'Yusuf', 'Chloe', 'Harry', 'Ruby', 'Alfie', 'Isla', 'Noah', 'Grace', 'Kofi', 'Ana', 'Mateo', 'Ffion', 'Rhys'], who)",
+          "P": "who % 2 == 0 ? 'She' : 'He'",
+          "p": "who % 2 == 0 ? 'she' : 'he'",
+          "k": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "mix": 0,
+          "a0": {
+            "int": [
+              300,
+              950
+            ]
+          },
+          "b0": {
+            "int": [
+              110,
+              480
+            ]
+          },
+          "r": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "a": "mix == 1 ? 1000 : a0",
+          "b": "mix == 1 ? 100 * (1 + r % 8) + 10 * (r % 9) + 1 + r % 9 : b0",
+          "BIG": "at(['kg', 'l', 'l'], k)",
+          "BIGW": "at(['kilogram', 'litre', 'litre'], k)",
+          "A": "mix == 1 ? '1 ' + BIG : a + ' ' + at(['g', 'ml', 'ml'], k)",
+          "AW": "mix == 1 ? '1 ' + BIGW : a + ' ' + at(['grams', 'millilitres', 'millilitres'], k)",
+          "sfl": "abs(hundreds(a) - hundreds(b)) * 100 + abs(tens(a) - tens(b)) * 10 + abs(ones(a) - ones(b))"
+        },
+        "bands": {
+          "1": {
+            "a0": {
+              "int": [
+                150,
+                400
+              ]
+            },
+            "b0": {
+              "int": [
+                11,
+                99
+              ]
+            }
+          },
+          "3": {
+            "mix": {
+              "choose": [
+                1,
+                1,
+                0
+              ]
+            }
+          }
+        },
+        "band3Trap": {
+          "reason": "mostly the first amount is 1 kg or 1 l, so it must be changed to 1000 and the take-away crosses zeros (1000 − 375)",
+          "when": "mix == 1",
+          "rules": [
+            "added",
+            "smaller_from_larger"
+          ]
+        },
+        "where": [
+          "a - b >= 15",
+          "ones(b) != 0"
+        ],
+        "rep": "text-passage",
+        "prompt": "{at(['How much rice is left?', 'How much juice is left?', 'How much more does the teapot hold?'], k)}",
+        "say": "{at(['A bag has ' + AW + ' of rice and ' + N + ' uses ' + b + ' grams.', 'A bottle holds ' + AW + ' of juice and ' + N + ' drinks ' + b + ' millilitres.', 'A teapot holds ' + AW + ' and ' + (b < 100 ? 'a ladle' : 'a cup') + ' holds ' + b + ' millilitres.'], k)} {at(['How much rice is left?', 'How much juice is left?', 'How much more does the teapot hold?'], k)} Answer in {at(['grams', 'millilitres', 'millilitres'], k)}.",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "passage",
+            "text": "{at(['A bag has ' + A + ' of rice and ' + N + ' uses ' + b + ' g.', 'A bottle holds ' + A + ' of juice and ' + N + ' drinks ' + b + ' ml.', 'A teapot holds ' + A + ' and ' + (b < 100 ? 'a ladle' : 'a cup') + ' holds ' + b + ' ml.'], k)}"
+          },
+          "unit": "{at(['g', 'ml', 'ml'], k)}"
+        },
+        "answer": "a - b",
+        "answerText": "{a - b} {at(['grams', 'millilitres', 'millilitres'], k)}",
+        "explain": "{mix == 1 ? '1 ' + BIGW + ' is 1000 ' + at(['grams', 'millilitres', 'millilitres'], k) + '. ' : ''}{k == 2 ? 'We want the difference' : 'Some is used'}, so subtract: {a} take away {b} is {a - b} {at(['grams', 'millilitres', 'millilitres'], k)}.",
+        "misconceptions": [
+          {
+            "id": "added",
+            "when": "response == a + b",
+            "example": "a + b"
+          },
+          {
+            "id": "smaller_from_larger",
+            "when": "sfl != a - b && sfl != a + b && abs(sfl - (a - b)) > 1 && sfl != a && sfl != b && response == sfl",
+            "example": "sfl != a - b && sfl != a + b && abs(sfl - (a - b)) > 1 && sfl != a && sfl != b ? sfl : a - b"
+          }
+        ]
+      }
     }
   ],
   "misconceptions": [
     {
       "id": "ignored_measure_unit",
       "description": "Adds the numbers and ignores the units (a 2 m ribbon with 50 cm more → 52 cm instead of 250 cm)",
-      "reaction": "One length is in metres, so change it to centimetres first. It's {answer}.",
-      "hint": "How many centimetres is the part in metres?"
+      "reaction": "Those units are different, so change one of them first. It's {answer}.",
+      "hint": "Are both amounts in the same unit? Which one can you change?"
     },
     {
       "id": "wrong_conversion_factor",
@@ -474,21 +670,27 @@
     },
     {
       "id": "subtracted",
-      "description": "Takes away when the story joins two lengths (a 230 cm rope with 45 cm more → 185 cm)",
-      "reaction": "The length gets bigger in this story, so we add. It's {answer}.",
-      "hint": "Does it get longer or shorter?"
+      "description": "Takes away when the story adds more (450 g of flour and 120 g more → 330 g)",
+      "reaction": "The amount gets bigger in this story, so we add. It's {answer}.",
+      "hint": "Does the amount get bigger or smaller?"
     },
     {
       "id": "added",
-      "description": "Adds when the story takes some away or asks how much taller (3 m plank, 120 cm sawn off → 420 cm)",
-      "reaction": "This story takes some away, or finds a difference, so we subtract. It's {answer}.",
-      "hint": "Does it get longer or shorter? Or are we finding how much more?"
+      "description": "Adds when the story uses some up or asks how much more (800 ml and 250 ml, how much more → 1050 ml)",
+      "reaction": "This story uses some up, or finds a difference, so we subtract. It's {answer}.",
+      "hint": "Does the amount get bigger or smaller? Or are we finding how much more?"
     },
     {
       "id": "smaller_from_larger",
       "description": "Takes the smaller digit from the larger in each column, whichever number it belongs to (452 − 128 → 336)",
       "reaction": "There weren't enough in that column to take away, so we exchange first. It's {answer}.",
       "hint": "Look at the ones. Are there enough to take away? If not, exchange."
+    },
+    {
+      "id": "no_regroup",
+      "description": "Forgets the new ten when the ones add up to 10 or more (246 g + 37 g → 273 g)",
+      "reaction": "The ones made 10 or more, so there's a new ten. It's {answer}.",
+      "hint": "Add the ones first. Do they make a new ten?"
     }
   ]
 }

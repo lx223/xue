@@ -1,21 +1,23 @@
 {
   "unit": "MA.Y3.NPV.1.k2",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "reviewed": false,
-  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b02",
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b02; joined with MA.Y3.NPV.1.k3 and MA.Y3.NPV.1.k1, 2026-12-28",
   "sources": [
     "NC Y3 maths statutory text (OGL): count from 0 in multiples of 4, 8, 50 and 100; find 10 or 100 more or less than a given number",
-    "KP description MA.Y3.NPV.1.k2"
+    "KP description MA.Y3.NPV.1.k2",
+    "KP description MA.Y3.NPV.1.k3",
+    "KP description MA.Y3.NPV.1.k1"
   ],
   "meta": {
-    "title": "Counting in 4s"
+    "title": "Counting in 4s and 8s"
   },
-  "intro": "Today: count in 4s. Each jump of 4 is two jumps of 2.",
-  "win": "You can count in 4s, {name}: two 2s every time!",
-  "parentTip": "count the legs on chairs in 4s: 4, 8, 12… Then count them in 2s. Which numbers do you say both times?",
+  "intro": "Today: count in 4s and in 8s, by doubling the steps you know.",
+  "win": "Double the 2s to count in 4s, and double the 4s to count in 8s. You can do both, {name}!",
+  "parentTip": "count the legs on chairs in 4s, then the legs on toy spiders in 8s. Which numbers do you say both times?",
   "episode": {
     "id": "npv1-k2-main",
-    "title": "Two 2s make a 4",
+    "title": "Counting in 4s and 8s",
     "beats": [
       {
         "scene": "Show",
@@ -105,28 +107,68 @@
         }
       },
       {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 48,
+          "start": 0,
+          "jumps": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "step": 4,
+          "labelEvery": 8
+        },
+        "seconds": 11,
+        "say": "Here are the 4s again: 4, 8, 12, 16, 20, 24. What if we double each jump?"
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 48,
+          "start": 0,
+          "jumps": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "step": 4,
+          "labelEvery": 8
+        },
+        "seconds": 7,
+        "say": "Now jump in 8s. Each jump of 8 is two jumps of 4: 8, 16, 24, 32, 40, 48."
+      },
+      {
         "scene": "Caption",
         "props": {
-          "text": "44, 48, ?, ?, 60"
+          "text": "64, 72, ?, ?, 96"
         },
         "seconds": 4,
-        "say": "Your turn. Count in 4s and fill in the gaps.",
+        "say": "Your turn. Count in 8s and fill in the gaps.",
         "yourTurn": {
           "widget": {
             "type": "fill-blanks",
             "show": {
               "kind": "number_line",
-              "min": 40,
-              "max": 60,
-              "step": 2,
-              "labelEvery": 10,
+              "min": 60,
+              "max": 100,
+              "step": 4,
+              "labelEvery": 20,
               "marks": [
-                44,
-                48,
-                60
+                64,
+                72,
+                96
               ]
             },
-            "text": "44, 48, {0}, {1}, 60",
+            "text": "64, 72, {0}, {1}, 96",
             "blanks": [
               {
                 "input": "number"
@@ -137,22 +179,22 @@
             ]
           },
           "answer": [
-            52,
-            56
+            80,
+            88
           ],
           "diagnose": [
             {
               "response": [
-                50,
-                52
+                76,
+                80
               ],
               "key": "wrong_step"
             }
           ],
           "react": {
-            "correct": "Yes! 4 more each time: 52, 56, then 60.",
-            "wrong_step": "Those are jumps of 2. Jump 4 from 48: 52, then 56.",
-            "other": "Count in 4s from 48: 52, 56, 60."
+            "correct": "Yes! 8 more each time: 80, 88, then 96.",
+            "wrong_step": "Those are jumps of 4. Jump 8 from 72: 80, then 88.",
+            "other": "Count in 8s from 72: 80, 88, 96."
           }
         }
       }
@@ -176,13 +218,17 @@
         "say": "Each row has 4. Count the rows in 4s: 4, 8, 12, 16, 20."
       },
       {
-        "scene": "Caption",
+        "scene": "Show",
         "props": {
-          "text": "2, 4, 6, 8, 10, 12",
-          "sub": "say every other number for 4s"
+          "visual": {
+            "kind": "array",
+            "rows": 4,
+            "cols": 8
+          },
+          "caption": "8, 16, 24, 32"
         },
-        "seconds": 5,
-        "say": "In the 2s count, say every other number: 4, 8, 12. That's the 4s count."
+        "seconds": 6,
+        "say": "Each row has 8. Count the rows in 8s: 8, 16, 24, 32."
       }
     ]
   },
@@ -272,93 +318,6 @@
       "generator": "template",
       "params": {
         "vars": {
-          "q": 4,
-          "s": {
-            "choose": [
-              1,
-              -1
-            ]
-          },
-          "r": {
-            "int": [
-              0,
-              999
-            ]
-          },
-          "c": {
-            "int": [
-              1,
-              3
-            ]
-          },
-          "cross": 0,
-          "L": 25,
-          "k0": "cross == 1 ? (s > 0 ? 100 / q - 4 + c : 100 / q + c) : (s > 0 ? r % (L - 3) : 4 + r % (L - 3))",
-          "a": "q * k0",
-          "t1": "a + s * q",
-          "t2": "a + 2 * s * q",
-          "t3": "a + 3 * s * q",
-          "t4": "a + 4 * s * q"
-        },
-        "bands": {
-          "1": {
-            "s": {
-              "choose": [
-                1
-              ]
-            },
-            "r": {
-              "int": [
-                0,
-                6
-              ]
-            }
-          },
-          "3": {
-            "s": {
-              "choose": [
-                -1,
-                -1,
-                -1,
-                1
-              ]
-            },
-            "cross": 1
-          }
-        },
-        "rep": "number-line",
-        "prompt": "Count {s > 0 ? 'on' : 'back'} in {q}s. What comes next?",
-        "say": "{a}, {t1}, {t2}. Counting {s > 0 ? 'on' : 'back'} in {q}s, what comes next?",
-        "widget": {
-          "type": "number-entry",
-          "show": {
-            "kind": "number_line",
-            "min": 0,
-            "max": 120,
-            "step": 4,
-            "labelEvery": 20,
-            "marks": [
-              "{a}",
-              "{t1}",
-              "{t2}"
-            ]
-          }
-        },
-        "answer": "t3",
-        "explain": "A jump of {q} is two jumps of 2. {q} {s > 0 ? 'more' : 'less'} than {t2} is {t3}.",
-        "misconceptions": [
-          {
-            "id": "wrong_step",
-            "when": "response == t2 + 2 * s",
-            "example": "t2 + 2 * s"
-          }
-        ]
-      }
-    },
-    {
-      "generator": "template",
-      "params": {
-        "vars": {
           "m": {
             "int": [
               1,
@@ -421,14 +380,173 @@
         "answerText": "{band == 3 ? 4 * (m + 1) + ', ' + 4 * (m + 2) + ', then ' + 2 * (m + 3) + ' and ' + 4 * (m + 3) : 4 * (m + 1) + ', ' + 4 * (m + 2) + ' and ' + 4 * (m + 3)}",
         "explain": "Each 4s number is double the 2s number: {m + 1} jumps of 4 is {4 * (m + 1)}, double {2 * (m + 1)}. Then {4 * (m + 2)} and {4 * (m + 3)}."
       }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "q": 8,
+          "s": {
+            "choose": [
+              1,
+              -1
+            ]
+          },
+          "r": {
+            "int": [
+              0,
+              999
+            ]
+          },
+          "c": {
+            "int": [
+              1,
+              3
+            ]
+          },
+          "cross": 0,
+          "L": 12,
+          "k0": "cross == 1 ? (s > 0 ? 100 / q - 4 + c : 100 / q + c) : (s > 0 ? r % (L - 3) : 4 + r % (L - 3))",
+          "a": "q * k0",
+          "t1": "a + s * q",
+          "t2": "a + 2 * s * q",
+          "t3": "a + 3 * s * q",
+          "t4": "a + 4 * s * q"
+        },
+        "bands": {
+          "1": {
+            "s": {
+              "choose": [
+                1
+              ]
+            },
+            "r": {
+              "int": [
+                0,
+                3
+              ]
+            }
+          },
+          "3": {
+            "s": {
+              "choose": [
+                -1,
+                -1,
+                -1,
+                1
+              ]
+            },
+            "r": {
+              "int": [
+                4,
+                8
+              ]
+            }
+          }
+        },
+        "rep": "number-line",
+        "prompt": "Count {s > 0 ? 'on' : 'back'} in {q}s. What comes next?",
+        "say": "{a}, {t1}, {t2}. Counting {s > 0 ? 'on' : 'back'} in {q}s, what comes next?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 100,
+            "step": 4,
+            "labelEvery": 20,
+            "marks": [
+              "{a}",
+              "{t1}",
+              "{t2}"
+            ]
+          }
+        },
+        "answer": "t3",
+        "explain": "A jump of {q} is two jumps of 4. {q} {s > 0 ? 'more' : 'less'} than {t2} is {t3}.",
+        "misconceptions": [
+          {
+            "id": "wrong_step",
+            "when": "response == t2 + 4 * s",
+            "example": "t2 + 4 * s"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "m": {
+            "int": [
+              1,
+              7
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "m": {
+              "int": [
+                1,
+                3
+              ]
+            }
+          },
+          "3": {
+            "m": {
+              "int": [
+                6,
+                9
+              ]
+            }
+          }
+        },
+        "rep": "table",
+        "prompt": "Fill in the table. Double the 4s to get the 8s.",
+        "say": "Count in 4s and in 8s. Fill in the gaps. Each 8s number is double the 4s number.",
+        "widget": {
+          "type": "table-fill",
+          "header": [
+            "jumps",
+            "4s",
+            "8s"
+          ],
+          "rows": [
+            [
+              "{m}",
+              "{4 * m}",
+              "{8 * m}"
+            ],
+            [
+              "{m + 1}",
+              "{4 * (m + 1)}",
+              null
+            ],
+            [
+              "{m + 2}",
+              "{4 * (m + 2)}",
+              null
+            ],
+            [
+              "{m + 3}",
+              "{band == 3 ? null : 4 * (m + 3)}",
+              null
+            ]
+          ]
+        },
+        "answer": "band == 3 ? [8 * (m + 1), 8 * (m + 2), 4 * (m + 3), 8 * (m + 3)] : [8 * (m + 1), 8 * (m + 2), 8 * (m + 3)]",
+        "answerText": "{band == 3 ? 8 * (m + 1) + ', ' + 8 * (m + 2) + ', then ' + 4 * (m + 3) + ' and ' + 8 * (m + 3) : 8 * (m + 1) + ', ' + 8 * (m + 2) + ' and ' + 8 * (m + 3)}",
+        "explain": "Each 8s number is double the 4s number: {m + 1} jumps of 8 is {8 * (m + 1)}, double {4 * (m + 1)}. Then {8 * (m + 2)} and {8 * (m + 3)}."
+      }
     }
   ],
   "misconceptions": [
     {
       "id": "wrong_step",
       "description": "Counts in 2s instead of 4s, so each jump is half the size (36, then 38 instead of 40)",
-      "reaction": "A jump of 4 is two jumps of 2, not one. It's {answer}.",
-      "hint": "Is your jump 4, or only 2?"
+      "reaction": "That jump is the wrong size. Every jump must be the whole step. It's {answer}.",
+      "hint": "What size is each jump? Check two numbers next to each other."
     }
   ]
 }

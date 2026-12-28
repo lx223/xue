@@ -1,21 +1,23 @@
 {
   "unit": "MA.Y3.NPV.3.k4",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "reviewed": false,
-  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b02",
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b02; joined with MA.Y3.NPV.6.k3, 2026-12-28",
   "sources": [
     "NC Y3 maths statutory text (OGL): compare and order numbers up to 1000",
-    "KP description MA.Y3.NPV.3.k4"
+    "KP description MA.Y3.NPV.3.k4",
+    "NC Y3 maths statutory text (OGL): solve number problems and practical problems involving these ideas",
+    "KP description MA.Y3.NPV.6.k3"
   ],
   "meta": {
     "title": "Put big numbers in order"
   },
-  "intro": "Today: put 3-digit numbers in order, smallest or largest first.",
-  "win": "Hundreds, then tens, then ones. You can order numbers to 1000, {name}!",
-  "parentTip": "write 3-digit numbers on sticky notes, like 456, 465 and 546. Take turns to put them in order along a table.",
+  "intro": "Today: put 3-digit numbers in order, and find the most and the least in a story.",
+  "win": "Hundreds, then tens, then ones. You can order big numbers and find the most and the least, {name}!",
+  "parentTip": "write 3-digit numbers on sticky notes, like 456, 465 and 546. Take turns to put them in order. Which is the most? Which is the least?",
   "episode": {
     "id": "npv3-k4-main",
-    "title": "In order",
+    "title": "Put big numbers in order",
     "beats": [
       {
         "scene": "Show",
@@ -217,6 +219,36 @@
             "reversed": "That's smallest first. Start with the largest: 870.",
             "digits_not_lined_up": "87 has only 8 tens and no hundreds. It goes last: 870, 780, 708, 87.",
             "other": "Hundreds first. 87 has no hundreds, so it is the smallest: 870, 780, 708, 87."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "450, 405, 540",
+          "sub": "How many beads in the fullest jar?"
+        },
+        "seconds": 5,
+        "say": "Your turn. Jars hold 450, 405 and 540 beads. How many beads are in the fullest jar?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "passage",
+              "text": "Three jars hold 450, 405 and 540 beads. How many beads are in the fullest jar?"
+            }
+          },
+          "answer": 540,
+          "diagnose": [
+            {
+              "response": 450,
+              "key": "hundreds_not_first"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 540 has 5 hundreds, more than the others. The fullest jar has 540.",
+            "hundreds_not_first": "450 has 5 tens, but 540 has 5 hundreds. Hundreds first: 540.",
+            "other": "Hundreds first: 540 has 5 hundreds. It's the fullest."
           }
         }
       }
@@ -526,6 +558,307 @@
           ]
         }
       }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": {
+            "choose": [
+              "tidy",
+              "close",
+              "swap",
+              "two"
+            ]
+          },
+          "ask": {
+            "choose": [
+              "most",
+              "least"
+            ]
+          },
+          "a1": {
+            "int": [
+              1,
+              3
+            ]
+          },
+          "g1": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "g2": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "a2": "a1 + 1 + g1 % 2",
+          "a3": "a2 + 1 + g2 % (9 - a2)",
+          "tA": {
+            "int": [
+              0,
+              6
+            ]
+          },
+          "tB": "tA + 1 + g1 % 2",
+          "tC": "tB + 1 + g2 % (9 - tB)",
+          "oA": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "oB": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "oC": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "v0": "kind == 'tidy' ? 100 * a1 + 10 * tA + oA : (kind == 'close' ? 100 * a2 + 10 * tA + oA : (kind == 'swap' ? 100 * a2 + 10 * tA + tC : 100 * a1 + 10 * tA + oA))",
+          "v1": "kind == 'tidy' ? 100 * a2 + 10 * tB + oB : (kind == 'close' ? 100 * a2 + 10 * tB + oB : (kind == 'swap' ? 100 * a2 + 10 * tC + tA : 100 * a2 + 10 * tB + oB))",
+          "v2": "kind == 'tidy' ? 100 * a3 + 10 * tC + oC : (kind == 'close' ? 100 * a2 + 10 * tC + oC : (kind == 'swap' ? 100 * a3 + 10 * tA + tC : 10 * a3 + oC))",
+          "P": "[[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]",
+          "pi": {
+            "int": [
+              0,
+              5
+            ]
+          },
+          "said": "map(at(P, pi), at([v0, v1, v2], it))",
+          "ans": "ask == 'least' ? (kind == 'two' ? v2 : v0) : (kind == 'two' ? v1 : v2)"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "tidy"
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "close",
+                "swap",
+                "two",
+                "two"
+              ]
+            },
+            "ask": {
+              "choose": [
+                "least",
+                "least",
+                "most"
+              ]
+            }
+          }
+        },
+        "rep": "text-passage",
+        "prompt": "How many beads are in the jar with the {ask}?",
+        "say": "Three jars hold {at(said, 0)}, {at(said, 1)} and {at(said, 2)} beads. How many beads are in the jar with the {ask}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "passage",
+            "text": "Three jars hold {at(said, 0)}, {at(said, 1)} and {at(said, 2)} beads. How many beads are in the jar with the {ask}?"
+          }
+        },
+        "answer": "ans",
+        "explain": "{kind == 'two' ? (ask == 'least' ? v2 + ' has no hundreds, so it is the least' : 'Hundreds first: ' + v1 + ' has the most hundreds') : (kind == 'close' ? 'They all have ' + plural(a2, 'hundred') + ', so look at the tens' : (kind == 'swap' && ask == 'least' ? 'Two jars have ' + plural(a2, 'hundred') + ', so look at the tens' : 'Hundreds first'))}. The jar with the {ask} holds {ans} beads.",
+        "misconceptions": [
+          {
+            "id": "digits_not_lined_up",
+            "when": "kind == 'two' && response == (ask == 'most' ? v2 : v0)",
+            "example": "kind == 'two' ? (ask == 'most' ? v2 : v0) : answer",
+            "overlapOk": "the wrong answer is one of the jar numbers in the story: picking the 2-digit number with the big first digit is the misconception"
+          }
+        ],
+        "band3Trap": {
+          "reason": "a 2-digit number with a big first digit (87 beside 245), or the same hundreds with tens and ones swapped",
+          "when": "kind != 'tidy'",
+          "rules": [
+            "digits_not_lined_up"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": {
+            "choose": [
+              "tidy",
+              "close"
+            ]
+          },
+          "ask": {
+            "choose": [
+              "most",
+              "least"
+            ]
+          },
+          "a1": {
+            "int": [
+              1,
+              3
+            ]
+          },
+          "g1": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "g2": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "g3": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "a2": "a1 + 1 + g1 % 2",
+          "a3": "a2 + 1 + g2 % 2",
+          "a4": "a3 + 1 + g3 % (9 - a3)",
+          "tA": {
+            "int": [
+              0,
+              4
+            ]
+          },
+          "tB": "tA + 1 + g1 % 4",
+          "tC": {
+            "int": [
+              0,
+              4
+            ]
+          },
+          "tD": "tC + 1 + g2 % 4",
+          "oA": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "oB": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "oC": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "oD": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "w0": "kind == 'tidy' ? 100 * a1 + 10 * tA + oA : 100 * a1 + 10 * tB + oA",
+          "w1": "kind == 'tidy' ? 100 * a2 + 10 * tB + oB : 100 * a1 + 10 * tA + oB",
+          "w2": "kind == 'tidy' ? 100 * a3 + 10 * tC + oC : 100 * a4 + 10 * tC + oC",
+          "w3": "kind == 'tidy' ? 100 * a4 + 10 * tD + oD : 100 * a4 + 10 * tD + oD",
+          "W": "[w0, w1, w2, w3]",
+          "rot": {
+            "int": [
+              0,
+              3
+            ]
+          },
+          "HN": "map(range(0, 3), at(['Oak', 'Ash', 'Elm', 'Yew'], (it + rot) % 4))",
+          "lo": "min(W)",
+          "hi": "max(W)",
+          "ans": "at(HN, indexOf(W, ask == 'most' ? hi : lo))",
+          "P": "[[0, 2, 1, 3], [1, 3, 0, 2], [2, 0, 3, 1], [3, 1, 2, 0], [1, 0, 3, 2], [2, 3, 0, 1], [0, 3, 1, 2], [3, 0, 2, 1], [1, 2, 3, 0], [2, 1, 0, 3]]",
+          "pi": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "ord": "at(P, pi)"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "tidy"
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "close"
+              ]
+            },
+            "ask": {
+              "choose": [
+                "least",
+                "least",
+                "most"
+              ]
+            }
+          }
+        },
+        "rep": "table",
+        "prompt": "Which house has the {ask} points?",
+        "say": "The table shows house points. Which house has the {ask} points?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "table",
+            "header": [
+              "House",
+              "Points"
+            ],
+            "rows": [
+              [
+                "{at(HN, at(ord, 0))}",
+                "{at(W, at(ord, 0))}"
+              ],
+              [
+                "{at(HN, at(ord, 1))}",
+                "{at(W, at(ord, 1))}"
+              ],
+              [
+                "{at(HN, at(ord, 2))}",
+                "{at(W, at(ord, 2))}"
+              ],
+              [
+                "{at(HN, at(ord, 3))}",
+                "{at(W, at(ord, 3))}"
+              ]
+            ]
+          },
+          "options": "{HN}"
+        },
+        "answer": "ans",
+        "answerText": "{ans}, with {ask == 'most' ? hi : lo}",
+        "explain": "{kind == 'tidy' ? 'Hundreds first' : 'Two houses share the hundreds digit, so the tens decide'}. {ans} has the {ask} points: {ask == 'most' ? hi : lo}.",
+        "band3Trap": {
+          "reason": "the two biggest and the two smallest share their hundreds, so the tens decide",
+          "when": "kind == 'close'"
+        }
+      }
     }
   ],
   "misconceptions": [
@@ -534,6 +867,12 @@
       "description": "Orders from the wrong end (puts 870, 780, 708 smallest first, or the smallest first when asked for largest first)",
       "reaction": "Check which end comes first: {answer}.",
       "hint": "Which number should go first: the smallest or the largest?"
+    },
+    {
+      "id": "digits_not_lined_up",
+      "description": "Compares the first digits without lining up the places, so treats a 2-digit number as big (thinks 87 is more than 245 because 8 > 2)",
+      "reaction": "Line up the places: a 2-digit number has no hundreds. {answer}.",
+      "hint": "How many hundreds does each number have?"
     }
   ]
 }
