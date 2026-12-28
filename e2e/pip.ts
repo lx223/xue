@@ -112,9 +112,9 @@ export const test = base.extend<{ page: Page }>({
   },
 });
 
-/** Open Pip silently, with the same questions every run. */
-export async function openPip(page: Page, seed = 1) {
-  await page.goto(`./?mute=1&seed=${seed}`);
+/** Open Pip silently, with the same questions every run. `until`: a page isn't "load"ed while a test holds back one of its files. */
+export async function openPip(page: Page, seed = 1, until: "load" | "domcontentloaded" = "load") {
+  await page.goto(`./?mute=1&seed=${seed}`, { waitUntil: until });
 }
 
 /** The first page: keep Pip as Pip, and go on to the grown-up's form. */
@@ -124,7 +124,7 @@ export async function chooseYourPip(page: Page) {
 }
 
 /** Open Pip as a child who is already set up, with this history. The quick check counts as done unless `events` is given. */
-export async function openAs(page: Page, profile: Profile, events?: TutorEventBody[], seed = 1) {
+export async function openAs(page: Page, profile: Profile, events?: TutorEventBody[], seed = 1, until?: "load" | "domcontentloaded") {
   const history = events ?? [{ type: "placement_done", year: profile.year!, subjects: ["MA"], probed: 0, gaps: [] }];
   const log = history.map((e, i) => ({ ...e, id: `seed-${i}`, at: Date.now() - 60_000 + i }));
   await page.addInitScript(
@@ -135,7 +135,7 @@ export async function openAs(page: Page, profile: Profile, events?: TutorEventBo
     },
     [JSON.stringify(profile), JSON.stringify(log)],
   );
-  await openPip(page, seed);
+  await openPip(page, seed, until);
   await expect(page.getByRole("heading", { name: `Hi ${profile.name}!` })).toBeVisible();
 }
 
