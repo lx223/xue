@@ -1,16 +1,16 @@
 // The app's content catalog: curriculum (knowledge-point map, loaded per subject) + validated packs + a load report.
 // Engine code takes these as plain data; this is the one place that wires the discovered registries together.
 import { CURRICULUM_FILES, loadCurriculum } from "./curriculum";
-import { loadJourneyFiles, loadPackFiles } from "./content";
+import { loadJourneyFiles, loadPackFiles, loadStorylineFiles } from "./content";
 import { findUnit, validateCurriculum } from "./core/curriculum/graph";
 import { parseId } from "./core/curriculum/ids";
 import type { Curriculum, UnitId } from "./core/curriculum/types";
 import type { ContentPack } from "./core/content/types";
 import { normalisePack, validatePack, type PackReport } from "./core/content/validate";
 import { GENERATOR_DEFS } from "./core/items/registry";
-import { withJourneys } from "./core/journeys/journeys";
-import type { Journey } from "./core/journeys/types";
-import { journeyProblems, orderProblems } from "./core/journeys/validate";
+import { subjectOf, withJourneys } from "./core/journeys/journeys";
+import type { Journey, Storyline } from "./core/journeys/types";
+import { journeyProblems, orderProblems, storylineProblems } from "./core/journeys/validate";
 import { SCENE_DEFS } from "./scenes/registry";
 
 export interface LoadReport {
@@ -28,7 +28,7 @@ export interface LoadReport {
   taught: UnitId[];
   /** How many loaded knowledge points have no pack yet. */
   untaughtCount: number;
-  /** Journeys dropped because of problems: their lessons are taught without one. */
+  /** Journeys and storylines dropped because of problems: their lessons are taught without one. */
   rejectedJourneys: { journey: string; problems: string[] }[];
 }
 
@@ -105,6 +105,21 @@ export function addJourneys(files: Record<string, Journey[]>, base: Curriculum, 
   return { curriculum: good.length ? withJourneys(base, good) : base, rejected };
 }
 
+/** Put the storylines without problems on the curriculum. `files`: by school year. One with a subject that isn't loaded is left out. */
+export function addStorylines(files: Record<string, Storyline[]>, base: Curriculum, packs: Record<UnitId, ContentPack>, subjects: string[], samples = 0) {
+  const rejected: LoadReport["rejectedJourneys"] = [];
+  const storylines: Storyline[] = [];
+  const ctx = { curriculum: base, packs, generators: GENERATOR_DEFS, samples };
+  for (const [year, stories] of Object.entries(files))
+    for (const story of stories) {
+      if (story?.lessons?.some((l) => !subjects.includes(subjectOf(l.unit)))) continue;
+      const problems = storylineProblems(story, year, ctx);
+      if (problems.length) rejected.push({ journey: story?.id ?? year, problems });
+      else storylines.push(story);
+    }
+  return { curriculum: { ...base, storylines }, rejected };
+}
+
 const cache = new Map<string, Promise<Catalog>>();
 
 /**
@@ -119,13 +134,15 @@ export function loadCatalog(subjects: string[] = ["MA"], samples = 0, check: Che
   let p = cache.get(key);
   if (!p) {
     p = (async () => {
-      const [load, packFiles, journeyFiles] = await Promise.all([
+      const [load, packFiles, journeyFiles, storylineFiles] = await Promise.all([
         loadCurriculum(subjects, check.upToYear),
         loadPackFiles(subjects, check.upToYear),
         loadJourneyFiles(subjects, check.upToYear),
+        loadStorylineFiles(check.upToYear),
       ]);
       const built = buildCatalog(packFiles, load.curriculum, samples, subjects, check);
-      const { curriculum, rejected: rejectedJourneys } = addJourneys(journeyFiles, built.curriculum, built.packs, samples);
+      const journeys = addJourneys(journeyFiles, built.curriculum, built.packs, samples);
+      const { curriculum, rejected } = addStorylines(storylineFiles, journeys.curriculum, built.packs, subjects, samples);
       const report: LoadReport = {
         subjects,
         curriculumFiles: load.files,
@@ -137,7 +154,7 @@ export function loadCatalog(subjects: string[] = ["MA"], samples = 0, check: Che
         skipped: built.skipped,
         taught: Object.keys(built.packs),
         untaughtCount: curriculum.units.filter((u) => !built.packs[u.id]).length,
-        rejectedJourneys,
+        rejectedJourneys: [...journeys.rejected, ...rejected],
       };
       if (import.meta.env?.DEV && typeof window !== "undefined") {
         for (const r of report.rejected) console.warn(`[content] pack ${r.file} rejected:`, r.problems);

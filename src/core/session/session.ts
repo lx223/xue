@@ -1,12 +1,15 @@
 // A session: greet → mixed review of what is due → one lesson, or the finale of a journey whose lessons are all learnt →
-// celebrate → goodbye. A lesson starts and ends with the child's place on its journey.
-// When the child chose the lesson themselves, there's no placement and no small talk around it.
+// celebrate → goodbye. A lesson starts and ends with the child's place on its journey. A storyline the child has started
+// comes before what the planner picks: its next chapter, or its finale.
+// When the child chose the lesson or storyline themselves, there's no placement and no small talk around it.
 import type { Curriculum, UnitId } from "../curriculum/types";
 import { effectivePrereqs, getUnit } from "../curriculum/graph";
 import type { ContentPack } from "../content/types";
 import type { EventLog } from "../events/store";
 import type { TutorEventBody } from "../events/types";
 import { finalesDue, placeOf, startedJourneys, viewJourney } from "../journeys/journeys";
+import { isStoryline, nextChapter, storylineOn } from "../journeys/storylines";
+import type { Storyline, Tale } from "../journeys/types";
 import { computeMastery, isSecureOrBetter } from "../learner/mastery";
 import { chosenCandidate, eligible, type FlowName, takeTurns } from "../planner/planner";
 import type { Picker } from "../planner/picker";
@@ -41,8 +44,10 @@ export interface SessionDeps {
   canRender?: (widgetType: string) => boolean;
   /** Child's school year and enabled subjects. With it: placement quick check once, year-qualified planning. */
   scope?: LearnerScope;
-  /** The lesson the child chose. Without it, Pip picks. */
+  /** The lesson the child chose. Without it or a storyline, Pip picks. */
   chosen?: UnitId;
+  /** The storyline the child chose: this session is its next chapter, or its finale. */
+  storyline?: Storyline;
 }
 
 /** What the app should do once a session has ended. */
@@ -63,7 +68,8 @@ export function* runSession(d: SessionDeps): Generator<Step, SessionSummary, Ste
   const log = (e: TutorEventBody) => d.log.append(e, d.clock.now());
   const priorEvents = d.log.all();
   const firstTime = !priorEvents.some((e) => e.type === "session_started");
-  log({ type: "session_started", ...(d.chosen ? { chosen: true } : {}) });
+  const chose = d.chosen !== undefined || d.storyline !== undefined;
+  log({ type: "session_started", ...(chose ? { chosen: true } : {}) });
 
   const teachable = (u: UnitId) => d.packs[u] !== undefined;
   const before = computeMastery(d.log.all(), d.curriculum);
@@ -72,7 +78,7 @@ export function* runSession(d: SessionDeps): Generator<Step, SessionSummary, Ste
     .sort((a, b) => (b.securedAt ?? 0) - (a.securedAt ?? 0))[0];
   const name = d.child.name;
   const greet = firstTime || !lastWin ? "greet_first" : "greet_back";
-  if (firstTime || !d.chosen) {
+  if (firstTime || !chose) {
     yield {
       kind: "say",
       mood: "wave",
@@ -87,7 +93,7 @@ export function* runSession(d: SessionDeps): Generator<Step, SessionSummary, Ste
   // First session for this school year: a short quick check to find gaps in earlier years.
   let planFrom = before;
   const placement = d.scope && placementScope(d.scope);
-  if (placement?.subjects.length && !d.chosen && !placementDone(d.log.all(), placement)) {
+  if (placement?.subjects.length && !chose && !placementDone(d.log.all(), placement)) {
     yield* runPlacement({
       curriculum: d.curriculum,
       packs: d.packs,
@@ -108,35 +114,41 @@ export function* runSession(d: SessionDeps): Generator<Step, SessionSummary, Ste
 
   const asked = new Set<string>();
   // The planner only offers units with packs, so a missing pack here means a picker bug: skip, don't crash.
-  const ctxFor = (unit: UnitId): StageContext | undefined => {
+  // `always`: a chosen lesson or a chapter is taught whatever happens. A poor warm-up doesn't send the child back to something else.
+  const ctxFor = (unit: UnitId, always = false): StageContext | undefined => {
     const pack = d.packs[unit];
     if (!pack) return undefined;
     const u = getUnit(d.curriculum, unit);
-    // A chosen lesson is always taught: a poor warm-up doesn't send the child back to something else.
-    const prereqsTaught = unit === d.chosen ? [] : effectivePrereqs(d.curriculum, u, teachable);
+    const prereqsTaught = always ? [] : effectivePrereqs(d.curriculum, u, teachable);
     return { unit: u, pack, child: d.child, rng: d.rng, lines: d.lines, log, canRender: d.canRender, asked, prereqsTaught };
   };
 
   const reviewed = yield* runMixedReview(plan.reviews.map((r) => ctxFor(r.unit)).filter((ctx) => ctx !== undefined));
   const summary: SessionSummary = { reviewed, noContent: elig.noContent };
 
-  // A finale goes before new lessons, but after one that has to be learnt again. Other finales wait for their own session.
-  const finale = d.chosen || plan.main?.flow === "relearn" ? undefined : finalesDue(d.curriculum, computeMastery(d.log.all(), d.curriculum), d.log.all(), d.scope?.subjects ?? [])[0];
-  const mainCtx = plan.main ? ctxFor(plan.main.unit) : undefined;
+  // A story or a finale goes before new lessons, but after one that has to be learnt again. Other finales wait for their own session.
+  const now = computeMastery(d.log.all(), d.curriculum);
+  const free = !chose && plan.main?.flow !== "relearn";
+  const story = d.storyline ?? (free && d.scope ? storylineOn(d.curriculum, now, d.log.all(), d.scope) : undefined);
+  const chapter = story && nextChapter(story, now);
+  if (chapter) plan = { ...plan, main: chosenCandidate(chapter, now.get(chapter)) };
+  const due = free ? finalesDue(d.curriculum, now, d.log.all(), d.scope?.subjects ?? [])[0] : undefined;
+  const finale = chapter ? undefined : (story ?? due);
+  const mainCtx = plan.main ? ctxFor(plan.main.unit, !!(d.chosen ?? chapter)) : undefined;
   if (finale) {
     yield* runFinale(d, finale);
   } else if (plan.main && mainCtx) {
     const u = mainCtx.unit;
     const pack = mainCtx.pack;
-    yield* startLesson(d, plan.main.flow, mainCtx);
-    log({ type: "lesson_started", unit: u.id, flow: plan.main.flow });
+    yield* startLesson(d, plan.main.flow, mainCtx, story);
+    log({ type: "lesson_started", unit: u.id, flow: plan.main.flow, ...(story ? { storyline: story.id } : {}) });
     const result = yield* runFlow(plan.main.flow, mainCtx);
     log({ type: "lesson_ended", unit: u.id, result });
     summary.learnt = u.id;
     summary.result = result;
     if (result === "secure" || result === "known") {
       yield { kind: "celebrate", stars: 1, line: pack.win.replace("{name}", name) };
-      yield* whatsNext(d, u.id);
+      yield* whatsNext(d, u.id, story);
     } else if (plan.main.flow === "again") {
       yield { kind: "say", mood: "happy", line: line(d.lines, "again_done", d.rng, { name }) };
     }
@@ -156,18 +168,23 @@ export function* runSession(d: SessionDeps): Generator<Step, SessionSummary, Ste
     }
   }
 
-  if (!d.chosen) yield { kind: "say", mood: "wave", cta: "Bye!", line: line(d.lines, "goodbye", d.rng, { name }) };
+  if (!chose) yield { kind: "say", mood: "wave", cta: "Bye!", line: line(d.lines, "goodbye", d.rng, { name }) };
   log({ type: "session_ended" });
   return summary;
+}
+
+/** Where a lesson is in the story it is taught in: the storyline, or else its own journey. */
+function placeIn(c: Curriculum, unit: UnitId, story?: Storyline): { journey: Tale; at: number } | undefined {
+  return story ? { journey: story, at: story.lessons.findIndex((l) => l.unit === unit) } : placeOf(c, unit);
 }
 
 /**
  * What the lesson is about. A new lesson on a journey is introduced on the journey's map, after the story's opening if the
  * child hasn't heard it. Its link to the lesson before only makes sense once that one is learnt.
  */
-function* startLesson(d: SessionDeps, flow: FlowName, { unit, pack }: StageContext): Generator<Step, void, StepResponse> {
+function* startLesson(d: SessionDeps, flow: FlowName, { unit, pack }: StageContext, story?: Storyline): Generator<Step, void, StepResponse> {
   const say = (text: string) => fill(text, { name: d.child.name });
-  const place = flow === "learn" ? placeOf(d.curriculum, unit.id) : undefined;
+  const place = story || flow === "learn" ? placeIn(d.curriculum, unit.id, story) : undefined;
   if (!place) {
     yield { kind: "say", mood: "happy", cta: "OK!", line: say(pack.intro) };
     return;
@@ -183,9 +200,12 @@ function* startLesson(d: SessionDeps, flow: FlowName, { unit, pack }: StageConte
   yield { kind: "journey", mood: "happy", cta: "OK!", line: say((follows && journey.lessons[at].link) || pack.intro), view };
 }
 
-/** After a lesson is learnt: a hint of the next one, or of the finale. Nothing if the child has done what comes next. */
-function* whatsNext(d: SessionDeps, unit: UnitId): Generator<Step, void, StepResponse> {
-  const place = placeOf(d.curriculum, unit);
+/**
+ * After a lesson is learnt: a hint of the next one, or of the finale. Nothing if the child has done what comes next, except
+ * in a storyline, which always shows what the lesson won.
+ */
+function* whatsNext(d: SessionDeps, unit: UnitId, story?: Storyline): Generator<Step, void, StepResponse> {
+  const place = placeIn(d.curriculum, unit, story);
   if (!place) return;
   const { journey, at } = place;
   const mastery = computeMastery(d.log.all(), d.curriculum);
@@ -193,6 +213,12 @@ function* whatsNext(d: SessionDeps, unit: UnitId): Generator<Step, void, StepRes
   const next = after && !isSecureOrBetter(mastery.get(after)) ? after : undefined;
   const view = viewJourney(d.curriculum, journey, mastery, d.log.all(), next);
   const vars = { name: d.child.name, finale: journey.finale.title };
-  const text = view.finale === "open" ? line(d.lines, "journey_ready", d.rng, vars) : next && fill(journey.lessons[at].next!, vars);
+  const hint = next && fill(journey.lessons[at].next!, vars);
+  if (isStoryline(journey)) {
+    const more = view.finale === "open" ? line(d.lines, "story_ready", d.rng, vars) : hint || line(d.lines, "story_on", d.rng, vars);
+    yield { kind: "journey", mood: "wow", cta: "OK!", line: `${fill(journey.lessons[at].wins.line, vars)} ${more}`, view, won: unit };
+    return;
+  }
+  const text = view.finale === "open" ? line(d.lines, "journey_ready", d.rng, vars) : hint;
   if (text) yield { kind: "journey", mood: "wow", cta: "OK!", line: text, view };
 }

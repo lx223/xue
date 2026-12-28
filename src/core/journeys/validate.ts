@@ -1,8 +1,8 @@
-// Journey checks when lessons load. A journey with a problem is left out, and its lessons are taught without it.
+// Checks on journeys and storylines when lessons load. One with a problem is left out, and its lessons are taught without it.
 import { ICON_NAMES } from "../content/icon-names";
 import { normaliseWidget, widgetProblems } from "../content/schemas";
 import type { ContentPack } from "../content/types";
-import { findUnit } from "../curriculum/graph";
+import { effectivePrereqs, findUnit } from "../curriculum/graph";
 import type { Curriculum, UnitId } from "../curriculum/types";
 import { grade } from "../grader/grade";
 import type { GeneratorDef } from "../items/types";
@@ -10,21 +10,20 @@ import { TOPIC_LABELS } from "../planner/topics";
 import { check, s } from "../schema";
 import { makeRng } from "../util/rng";
 import { FINALE_BAND } from "../session/finale";
-import type { Journey } from "./types";
-import { topicOf } from "./journeys";
+import { SCENES, STORY, type Chapter, type FinaleStep, type Journey, type Storyline, type Tale } from "./types";
+import { subjectOf, topicOf } from "./journeys";
 
 export const MIN_LESSONS = 3;
 export const MAX_LESSONS = 9;
 
 const icon = s.str(ICON_NAMES);
-const JOURNEY = s.obj({
+const LESSON = { unit: s.text(), link: s.opt(s.text()), next: s.opt(s.text()) };
+const TALE = {
   id: s.text(),
-  area: s.text(),
   title: s.text(),
   icon,
   question: s.text(),
   open: s.text(),
-  lessons: s.arr(s.obj({ unit: s.text(), link: s.opt(s.text()), next: s.opt(s.text()) }), MIN_LESSONS, MAX_LESSONS),
   finale: s.obj({
     title: s.text(),
     intro: s.text(),
@@ -40,7 +39,11 @@ const JOURNEY = s.obj({
       8,
     ),
   }),
-});
+};
+const JOURNEY = s.obj({ ...TALE, area: s.text(), lessons: s.arr(s.obj(LESSON), MIN_LESSONS, MAX_LESSONS) });
+const PERCENT = s.num({ min: 0, max: 100 });
+const WINS = s.obj({ icon, line: s.text(), at: s.tuple(PERCENT, PERCENT), size: s.num({ min: 5, max: 50 }) });
+const STORYLINE = s.obj({ ...TALE, scene: s.str(SCENES), lessons: s.arr(s.obj({ ...LESSON, wins: WINS }), MIN_LESSONS, MAX_LESSONS) });
 const ID = /^([A-Z]{2})\.(R|Y\d{1,2})\.[a-z0-9]+(-[a-z0-9]+)*$/;
 
 export interface JourneyContext {
@@ -59,31 +62,55 @@ export function journeyProblems(j: Journey, folder: string, ctx: JourneyContext)
   if (!id || `${id[1]}.${id[2]}` !== folder) out.push(`id must be ${folder}.<slug>`);
   if (!TOPIC_LABELS[topicOf(j)]) out.push(`area: ${topicOf(j)} has no name in TOPIC_LABELS`);
 
+  for (const l of j.lessons) {
+    const u = findUnit(ctx.curriculum, l.unit);
+    if (u && `${u.subject}.${u.year}` !== folder) out.push(`${l.unit}: not in ${folder}`);
+  }
+  return [...out, ...taleProblems(j, ctx)];
+}
+
+/** Problems with one storyline. `year`: the one its file is named after. The lessons it borrows must be in teaching order. */
+export function storylineProblems(story: Storyline, year: string, ctx: JourneyContext): string[] {
+  const out = check(STORYLINE, story, "storyline");
+  if (out.length) return out;
+  if (!story.id.startsWith(`${STORY}.${year}.`) || !ID.test(story.id)) out.push(`id must be ${STORY}.${year}.<slug>`);
+  if (new Set(story.lessons.map((l) => subjectOf(l.unit))).size < 2) out.push("lessons: all of one subject. Make it a journey");
+  const before = new Set<UnitId>();
+  for (const { unit } of story.lessons) {
+    const u = findUnit(ctx.curriculum, unit);
+    if (u && u.year !== year) out.push(`${unit}: not a ${year} lesson`);
+    for (const p of u ? effectivePrereqs(ctx.curriculum, u, (id) => !!ctx.packs[id]) : [])
+      if (findUnit(ctx.curriculum, p)?.year === year && !before.has(p)) out.push(`${unit}: builds on ${p}, which has to come before it in the story`);
+    before.add(unit);
+  }
+  return [...out, ...taleProblems(story, ctx)];
+}
+
+function taleProblems(j: Tale, ctx: JourneyContext): string[] {
+  const out: string[] = [];
   const units = new Set<UnitId>();
   j.lessons.forEach((l, i) => {
     const where = `lessons[${i}] (${l.unit})`;
-    const u = findUnit(ctx.curriculum, l.unit);
     if (units.has(l.unit)) out.push(`${where}: listed twice`);
     units.add(l.unit);
-    if (!u || u.id !== l.unit) out.push(`${where}: not a knowledge point`);
-    else if (`${u.subject}.${u.year}` !== folder) out.push(`${where}: not in ${folder}`);
+    if (findUnit(ctx.curriculum, l.unit)?.id !== l.unit) out.push(`${where}: not a knowledge point`);
     if (!ctx.packs[l.unit]) out.push(`${where}: no pack`);
     if ((i > 0) !== (l.link !== undefined)) out.push(`${where}: ${i ? "needs a link" : "the first lesson has no link: Pip says `open`"}`);
     if (i < j.lessons.length - 1 !== (l.next !== undefined)) out.push(`${where}: ${l.next ? "the last lesson has no next: Pip points to the finale" : "needs a next"}`);
   });
 
-  const lines = [j.open, j.finale.intro, j.finale.win, ...j.lessons.flatMap((l) => [l.link, l.next]), ...j.finale.steps.map((x) => x.say)];
+  const lines = [j.open, j.finale.intro, j.finale.win, ...j.lessons.flatMap((l) => [l.link, l.next, "wins" in l ? (l as Chapter).wins.line : undefined]), ...j.finale.steps.map((x) => x.say)];
   for (const line of lines) for (const m of (line ?? "").matchAll(/\{(\w*)\}/g)) if (m[1] !== "name") out.push(`unknown slot ${m[0]} in "${line}" (allowed: {name})`);
 
   j.finale.steps.forEach((step, i) => {
     const where = `finale.steps[${i}]`;
-    if (!units.has(step.unit)) out.push(`${where}: ${step.unit} isn't a lesson of this journey`);
+    if (!units.has(step.unit)) out.push(`${where}: ${step.unit} isn't one of the lessons`);
     if (step.item) out.push(...itemProblems(step.item, step.unit, where, ctx));
   });
   return out;
 }
 
-function itemProblems(spec: NonNullable<Journey["finale"]["steps"][number]["item"]>, unit: UnitId, where: string, ctx: JourneyContext): string[] {
+function itemProblems(spec: NonNullable<FinaleStep["item"]>, unit: UnitId, where: string, ctx: JourneyContext): string[] {
   const g = ctx.generators[spec.generator];
   if (!g) return [`${where}: unknown generator ${spec.generator}`];
   const params = spec.params ?? {};

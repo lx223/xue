@@ -3,6 +3,7 @@
 import type { UnitId } from "../core/curriculum/types";
 import { findUnit } from "../core/curriculum/graph";
 import { viewJourney } from "../core/journeys/journeys";
+import { storylinesFor } from "../core/journeys/storylines";
 import { computeMastery } from "../core/learner/mastery";
 import { topicsFor } from "../core/planner/topics";
 import { runFinaleSession } from "../core/session/finale";
@@ -24,13 +25,14 @@ import { type Profile, scopeFor, services } from "./services";
 export function startSession(p: Profile, activity?: Activity): Generator<Step, SessionEnd, StepResponse> | undefined {
   if (!activity) return runSession(sessionDeps(p));
   const { curriculum, packs, log, clock } = services;
+  const storylines = storylinesFor(curriculum, scopeFor(p));
   const teachable = (u: UnitId) => packs[u] !== undefined;
   switch (activity.kind) {
     case "lesson":
     case "practice": {
       const { kind, unit } = activity;
       if (!teachable(unit) || !findUnit(curriculum, unit)) return undefined;
-      return kind === "practice" ? runPractice(sessionDeps(p), unit) : runSession(sessionDeps(p, unit));
+      return kind === "practice" ? runPractice(sessionDeps(p), unit) : runSession({ ...sessionDeps(p), chosen: unit });
     }
     case "topic_check": {
       const events = log.all();
@@ -40,14 +42,18 @@ export function startSession(p: Profile, activity?: Activity): Generator<Step, S
     }
     case "finale": {
       const events = log.all();
-      const journey = curriculum.journeys?.find((j) => j.id === activity.journey);
+      const journey = [...(curriculum.journeys ?? []), ...storylines].find((j) => j.id === activity.journey);
       const open = journey && viewJourney(curriculum, journey, computeMastery(events, curriculum), events).finale !== "locked";
       return open ? runFinaleSession(sessionDeps(p), journey) : undefined;
+    }
+    case "story": {
+      const storyline = storylines.find((x) => x.id === activity.storyline);
+      return storyline && runSession({ ...sessionDeps(p), storyline });
     }
   }
 }
 
-function sessionDeps(p: Profile, chosen?: UnitId): SessionDeps {
+function sessionDeps(p: Profile): SessionDeps {
   return {
     ...services,
     rng: makeRng(sessionSeed()),
@@ -55,6 +61,5 @@ function sessionDeps(p: Profile, chosen?: UnitId): SessionDeps {
     reward: p.reward,
     canRender,
     scope: scopeFor(p),
-    chosen,
   };
 }

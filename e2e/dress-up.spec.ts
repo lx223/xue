@@ -178,7 +178,7 @@ test("nothing moves under a child's finger when the browser turns out not to dra
   let arrive = () => {};
   const held = new Promise<void>((r) => (arrive = r));
   await page.route(/\/stage-[^/]+\.js$/, (route) => held.then(() => route.continue()));
-  await openAs(page, SAM);
+  await openAs(page, SAM, undefined, 1, "domcontentloaded");
   const choose = page.getByRole("button", { name: "Choose what to learn" });
   await expect(dressUp(page)).toBeVisible();
   const before = await choose.boundingBox();

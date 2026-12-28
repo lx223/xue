@@ -54,7 +54,7 @@ describe("journeys", () => {
     expect(problems((j) => delete j.lessons[1].link)).toMatch(/needs a link/);
     expect(problems((j) => (j.lessons.at(-1)!.next = "More!"))).toMatch(/last lesson has no next/);
     expect(problems((j) => (j.open = "Hi {item}"))).toMatch(/unknown slot/);
-    expect(problems((j) => (j.finale.steps[0].unit = "MA.Y2.F.1.k1"))).toMatch(/isn't a lesson of this journey/);
+    expect(problems((j) => (j.finale.steps[0].unit = "MA.Y2.F.1.k1"))).toMatch(/isn't one of the lessons/);
     expect(problems((j) => (j.finale.steps[0].item!.params!.answer = "nope + 1"))).toMatch(/finale\.steps\[0\]/);
     expect(journeyProblems(PENCILS, "MA.Y3", ctx).join()).toMatch(/id must be/);
 

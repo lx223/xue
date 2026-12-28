@@ -28,10 +28,13 @@ type StepBody =
   | { kind: "item"; item: Item; stage: AskStage; attempt: number; hint?: string; progress: [number, number]; story?: Story }
   | { kind: "feedback"; correct: boolean; line: string; mood: Mood }
   | { kind: "reflect"; line: string }
-  /** The child's journey: before a lesson, with what it is about, and after it, with a hint of what comes next. */
-  | { kind: "journey"; line: string; mood: Mood; cta: string; view: JourneyView }
-  /** The first and last screens of a finale. */
-  | { kind: "finale"; at: "start" | "end"; line: string; mood: Mood; title: string; question: string; icon: IconName; pieces: IconName[] }
+  /**
+   * The child's journey or storyline: before a lesson, with what it is about, and after it, with a hint of what comes next.
+   * `won`: the chapter of a storyline that they have just learnt.
+   */
+  | { kind: "journey"; line: string; mood: Mood; cta: string; view: JourneyView; won?: UnitId }
+  /** The first and last screens of a finale. A storyline's has its picture, `view`. */
+  | { kind: "finale"; at: "start" | "end"; line: string; mood: Mood; title: string; question: string; icon: IconName; pieces: IconName[]; view?: JourneyView }
   | { kind: "celebrate"; line: string; stars: number }
   /** How a topic check went, and lessons to practise: answered with `continue`, or `practise` for one of them. */
   | { kind: "results"; line: string; mood: Mood; correct: number; total: number; revisit: { unit: UnitId; title: string }[] };

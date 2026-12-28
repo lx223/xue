@@ -235,7 +235,7 @@ function Screens() {
         key={visit} // practising straight after a topic check is a new session
         profile={profile}
         activity={route.activity}
-        onPicked={(unit) => nav.rename({ at: "session", activity: { kind: "lesson", unit } })}
+        onPicked={(activity) => nav.rename({ at: "session", activity })}
         onExit={endSession}
       />
     );

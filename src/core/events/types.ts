@@ -20,8 +20,8 @@ export type TutorEventBody =
   | { type: "session_started"; chosen?: true }
   /** `stopped`: the child stopped it part-way. */
   | { type: "session_ended"; stopped?: true }
-  /** The session's one lesson. Stopping the session part-way leaves no `lesson_ended`. */
-  | { type: "lesson_started"; unit: UnitId; flow: FlowName }
+  /** The session's one lesson. Stopping the session part-way leaves no `lesson_ended`. `storyline`: it was a chapter of this one. */
+  | { type: "lesson_started"; unit: UnitId; flow: FlowName; storyline?: JourneyId }
   | { type: "lesson_ended"; unit: UnitId; result: FlowResult }
   | {
       type: "item_answered";

@@ -1,11 +1,13 @@
 // The child picks what to learn: a subject, then a topic from their year (or times tables), then a lesson in one of its
-// journeys, or carries on with the journey they are on. Or the piano.
+// journeys, or carries on with the journey they are on. Or the piano, or the story of their year.
 // A lesson already learnt can be practised without the teaching, and a topic with enough of those has a check.
 import { Button } from "@ui-sdk/react/button";
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@ui-sdk/react/collapsible";
 import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogTitle } from "@ui-sdk/react/dialog";
 import { type ReactNode, useState } from "react";
-import { currentJourney, type JourneyView } from "../../core/journeys/journeys";
+import { currentJourney, type JourneyView, startedJourneys, viewJourney } from "../../core/journeys/journeys";
+import { nextChapter, storylinesFor } from "../../core/journeys/storylines";
+import type { Storyline } from "../../core/journeys/types";
 import { computeMastery, isSecureOrBetter, type Mastery } from "../../core/learner/mastery";
 import { latestChecks, SUBJECT_ICONS, type Topic, type TopicCheck, topicsFor } from "../../core/planner/topics";
 import { SUBJECTS } from "../../core/curriculum/ids";
@@ -16,12 +18,13 @@ import { Icon, JourneyPath } from "../journey/JourneyPath";
 import { BuddySays } from "../SpeechBubble";
 import type { Activity } from "../route";
 import { type Profile, scopeFor, services, subjectsFor } from "../services";
+import { StoryCard, StoryCardSoon, StoryPage } from "./StoryPage";
 
 interface ChooseProps {
   profile: Profile;
   /** Whether the lessons have downloaded. Times tables and the piano need none, so they are offered straight away. */
   ready: boolean;
-  /** The subject ("EN") or topic ("EN.WR") that is open. It is part of the screen's link, so a child comes back to it after a lesson. */
+  /** The subject ("EN"), topic ("EN.WR") or storyline ("ST.Y2.penguin-in-the-post") that is open. It is part of the screen's link, so a child comes back to it after a lesson. */
   place?: string;
   onPlace: (id: string) => void;
   onStart: (activity: Activity) => void;
@@ -47,11 +50,16 @@ function Loaded({ profile, onStart, ...rest }: Omit<ChooseProps, "ready">) {
     const lastCheck = latestChecks(services.log.all()).find((c) => c.topic === open.id && c.year === scopeFor(profile).year);
     return <Lessons key={open.id} topic={open} mastery={mastery} lastCheck={lastCheck} onStart={onStart} onBack={rest.onExit} />;
   }
+  const events = services.log.all();
+  const stories = storylinesFor(services.curriculum, scopeFor(profile)).map((s) => viewJourney(services.curriculum, s, mastery, events, nextChapter(s, mastery)));
+  const story = stories.find((view) => view.journey.id === rest.place);
+  const started = (view: JourneyView) => startedJourneys(events).has(view.journey.id);
+  if (story) return <StoryPage view={story} started={started(story)} name={profile.name} onStart={onStart} onBack={rest.onExit} />;
   // A subject with nothing for this year yet isn't offered. Maths always has times tables.
   const enabled = subjectsFor(profile);
   const subjects = enabled.filter((s) => s === "MA" || topics.some((t) => t.subject === s));
-  const journeyOn = (s: string) => currentJourney(services.curriculum, mastery, services.log.all(), s);
-  return <Places subjects={subjects} only={enabled.length === 1} topics={topics} current={journeyOn} onStart={onStart} {...rest} />;
+  const journeyOn = (s: string) => currentJourney(services.curriculum, mastery, events, s);
+  return <Places subjects={subjects} only={enabled.length === 1} topics={topics} stories={stories} started={started} current={journeyOn} onStart={onStart} {...rest} />;
 }
 
 /** The next thing to do on a journey: its first lesson that isn't learnt, or the finale. */
@@ -66,13 +74,16 @@ interface PlacesProps extends Pick<ChooseProps, "place" | "onPlace" | "onTables"
   only: boolean;
   /** Null while the lessons are downloading. */
   topics: Topic[] | null;
+  /** The stories of the child's year. */
+  stories?: JourneyView<Storyline>[];
+  started?: (view: JourneyView) => boolean;
   /** The journey the child is on in a subject. */
   current?: (subject: string) => JourneyView | undefined;
   onStart?: (activity: Activity) => void;
 }
 
 /** The subjects, or the topics of the open one. */
-function Places({ subjects, only, topics, current, place, onPlace, onStart, onTables, onPiano, onExit }: PlacesProps) {
+function Places({ subjects, only, topics, stories, started, current, place, onPlace, onStart, onTables, onPiano, onExit }: PlacesProps) {
   const subject = only ? subjects[0] : subjects.find((s) => s === place);
   const journey = subject ? current?.(subject) : undefined;
   const [tables] = useState(() => factReport(computeFacts(services.log.all())));
@@ -83,6 +94,8 @@ function Places({ subjects, only, topics, current, place, onPlace, onStart, onTa
         ✕
       </Button>
       <h1>{subject && !only ? SUBJECTS[subject] : "What shall we learn?"}</h1>
+      {!subject && !topics && subjects.length === Object.keys(SUBJECTS).length && <StoryCardSoon />}
+      {!subject && stories?.map((view) => <StoryCard key={view.journey.id} view={view} started={started!(view)} onOpen={() => onPlace(view.journey.id)} />)}
       {journey && (
         <Button className="jn-card jn-open" data-next onClick={() => onStart?.(nextOn(journey))}>
           <Icon name={journey.journey.icon} />

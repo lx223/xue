@@ -57,7 +57,7 @@ src/core/database     the database: sorting, filtering and adding records, and t
 src/core/files        files and folders: opening, naming, saving, filing away, and the goals they are marked by
 src/core/making       tools to make things with: a keyboard, a camera, stop-motion, sound, shapes, a website, punctuation, swapping words (with a little theatre that plays the sentence), a train of sentence parts, two things side by side to compare, paper to fold and cut, hide and seek, patterns to lay or stamp, a time machine, devices to try, things at their true size (or not), a machine that makes any number, things to pack in equal rows, a word machine, scissors that cut words into sounds, beats or parts, a squasher for contractions, pens for hunting clues in a passage, a stage for acting, conversations to take part in, ladders and boxes that show what words mean, strips of writing to cut and stick, a shop that sends exactly what was spelt, a pretend screen for trying out what to do online, a network, a search engine, a video editor, photos that trick people, a lab bench for materials, a test bench for forces, sounds, plants, habitats, bodies, life cycles, the past and fair tests, sorting games, food chains and food webs, animals that change over generations, the inside of a body to travel through, life cycles to help along, rocks and fossils to make, a pegboard for shapes, a lucky dip for chance, slides, turns and flips, and a balance scale
 src/core/doc          pages of the text editor: editing them, and the goals they are marked by
-src/core/journeys     lessons joined into journeys: order, a child's place on one, checks (see "Journeys")
+src/core/journeys     lessons joined into journeys: order, a child's place on one, checks (see "Journeys"); storylines.ts (stories across subjects)
 src/core/items        registry.ts + generators/*.ts (code generators and the data-driven "template" generator),
                       expr.ts (safe expression language), words.ts (number words)
 src/core/grader       answer checks: number (±tolerance), text (normalised), choice, set, list, pairs, point, tens/ones, blanks
@@ -74,6 +74,7 @@ src/core/piano        the piano: notes.ts, score.ts (reads a tune written as tex
 src/core/pip          decorations.ts (what Pip can wear), wardrobe.ts (how they are earned)
 src/content/packs     content packs, JSON only: packs/<SUBJECT>/<YEAR>/<knowledge-point id>.json (npv2/ = the original six)
 src/content/journeys  journeys, JSON only: journeys/<SUBJECT>/<YEAR>.json
+src/content/storylines  storylines, JSON only: storylines/<YEAR>.json
 src/visuals           shared SVG views used by scenes AND widgets: blocks (H/T/O), place-value chart (H/T/O),
                       part-whole, number line, ten frame, objects, array, equation, number, words, text
 src/scenes            registry.ts + library/*.tsx: each scene = component + param schema; timeline.ts (the clock scenes draw from),
@@ -105,9 +106,10 @@ src/ui                screens: home, choose (topics and lessons), dress (dressin
 | Link | Screen |
 |---|---|
 | `#/choose`, `#/choose/EN`, `#/choose/EN.WR` | subjects, a subject's topics, a topic's lessons |
-| `#/lesson` | a lesson Pip picks. Once it starts, the link changes to that lesson's |
+| `#/choose/<storyline>`, `#/story/<storyline>` | a storyline's page, and its next chapter (or its finale) |
+| `#/lesson` | a lesson Pip picks. Once it starts, the link changes to that lesson's, or its storyline's |
 | `#/lesson/<unit>`, `#/practice/<unit>` | one lesson, or just its practice |
-| `#/topic-check/<topic>`, `#/finale/<journey>` | a topic check, or the end of a journey |
+| `#/topic-check/<topic>`, `#/finale/<journey>` | a topic check, or the end of a journey or storyline |
 | `#/times-tables`, `#/times-tables/7`, `#/times-tables/mix` | times tables, and a round |
 | `#/piano`, `#/piano/lesson/<id>`, `#/piano/song/<id>`, `#/piano/instrument` | the piano |
 | `#/dress-up`, `#/grown-ups`, `#/grown-ups/settings` | dressing up Pip, and Grown-ups and its tabs |
@@ -157,6 +159,25 @@ A lesson teaches one small idea. A **journey** joins 3 to 9 of them into a story
 | `finale` | `title`, `intro`, `steps` (`{ say, piece, unit, item? }`) and `win`, which answers the big question |
 
 Lines may use `{name}`. Don't write "last time" or "yesterday" in a `link`: the gap may be a minute or a month. `item` is `{ generator, params }`, as in a pack, asked at band 3. `tests/journeys.test.ts` checks every journey, and that the years listed in it have no lesson left out. A journey with a problem is left out of the app, and its lessons are taught without it.
+
+### Storylines
+
+A **storyline** is a story that crosses subjects: a lost penguin is a science lesson about habitats, a maths lesson on a thermometer, an English lesson on commands and a computing lesson on giving directions. Each year from Reception to Year 6 has one, and it mixes maths, English, science and computing. It borrows lessons from the ordinary journeys, and doesn't change what is taught, the order Pip teaches it in, or whose turn it is. A lesson learnt in a story is learnt everywhere.
+
+- **The child starts it**, from the card above the subjects in **Choose what to learn**. It is offered only when every subject in the story is switched on. Pip never begins one.
+- **Then Pip carries on with it.** Each **Let's learn!** is the next chapter, after re-checks and anything that has to be learnt again, until the finale is done (`storylineOn` in `src/core/journeys/storylines.ts`). After a chapter that didn't go well, Pip teaches something else before trying it again.
+- **A chapter is always taught**, ready or not, as a chosen lesson is. One the child has already learnt is skipped.
+- **The picture.** Each chapter wins something that drops into the story's picture (`src/ui/journey/StoryScene.tsx`); before that it is only a shape. The finale changes the whole scene: a lighthouse lights up, a radio show goes on air.
+
+Storylines are data too, one file per year (`src/content/storylines/Y2.json`), with the same fields as a journey, except:
+
+| Field | What it is |
+|---|---|
+| `id` | `ST.<YEAR>.<slug>`. There is no `area`. |
+| `scene` | the picture, one of `SCENES` (`src/core/journeys/types.ts`), drawn in `src/ui/journey/scenes.tsx` on a 500 × 300 canvas |
+| `lessons` | also `wins: { icon, line, at, size }`: what the chapter adds, what Pip says about it, and where it goes. `at` is its centre and `size` its width, in % of the picture. |
+
+Choose lessons that the story needs, not lessons that are only given a story's words. All of them are from the story's own year, from at least two subjects, and a lesson comes after any it builds on in that year. `tests/storylines.test.ts` checks the data, and `e2e/story.spec.ts` plays every finale. If a lesson used in a story is renamed or merged into another, change the story too: the test names it.
 
 ## A right answer
 
@@ -281,7 +302,7 @@ A subject is a two-letter code: `MA`, `EN`, `SC` or `CO`. To add one, put its na
 
 ## Choosing what to learn
 
-**Let's learn!** lets Pip pick the lesson. **Choose what to learn** opens the subjects, then a subject's topics. Maths also has times tables, and the piano has a card of its own. A topic is offered if it has lessons in the child's year (`src/core/planner/topics.ts`, `src/ui/choose`). Its page lists its journeys, and a subject's page offers to carry on with the journey the child is on. A topic is a curriculum strand. Give a new strand its child-facing name in `TOPIC_LABELS`.
+**Let's learn!** lets Pip pick the lesson. **Choose what to learn** opens the subjects, then a subject's topics. Maths also has times tables, and the piano has a card of its own. The story of the child's year has a card above them (see "Storylines"). A topic is offered if it has lessons in the child's year (`src/core/planner/topics.ts`, `src/ui/choose`). Its page lists its journeys, and a subject's page offers to carry on with the journey the child is on. A topic is a curriculum strand. Give a new strand its child-facing name in `TOPIC_LABELS`.
 
 A chosen lesson (`SessionDeps.chosen`) differs from one Pip picks:
 - There is no quick check first. It is still offered the next time Pip picks.

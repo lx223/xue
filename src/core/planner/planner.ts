@@ -51,13 +51,14 @@ export const LESSONS_PER_TURN = 3;
  * Subjects take turns. A turn is a few lessons, and a subject keeps its turn while just one lesson of its journey is left.
  * Then it's the subject taught longest ago (ties: subject order). Lessons to teach again after a failed re-check still go
  * first. Within a subject, the journey the child is on goes before the others, and gaps from earlier years before that.
+ * The chapters of a storyline are nobody's turn, and don't change which journey the child is on.
  */
 export function takeTurns(learn: Candidate[], c: Curriculum, events: TutorEvent[]): Candidate[] {
   const lastTaught = new Map<string, number>();
   const lastNew = new Map<string, UnitId>(); // the last new lesson in each subject
   let turn: { subject: string; lessons: number } | undefined;
   for (const e of events) {
-    if (e.type === "lesson_started" && e.flow === "learn") {
+    if (e.type === "lesson_started" && e.flow === "learn" && !e.storyline) {
       const u = findUnit(c, e.unit);
       if (!u) continue;
       turn = { subject: u.subject, lessons: turn?.subject === u.subject ? turn.lessons + 1 : 1 };
