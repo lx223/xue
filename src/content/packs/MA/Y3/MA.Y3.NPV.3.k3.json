@@ -1,24 +1,122 @@
 {
   "unit": "MA.Y3.NPV.3.k3",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "reviewed": false,
-  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b02",
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b02; joined with MA.Y3.NPV.3.k1 and MA.Y3.NPV.3.k2, 2026-12-28",
   "sources": [
     "NC Y3 maths statutory text (OGL): compare and order numbers up to 1000",
-    "KP description MA.Y3.NPV.3.k3"
+    "KP description MA.Y3.NPV.3.k3",
+    "KP description MA.Y3.NPV.3.k1",
+    "KP description MA.Y3.NPV.3.k2"
   ],
   "meta": {
-    "title": "Hundreds first, then tens"
+    "title": "Which big number is greater?"
   },
-  "intro": "Today: compare 3-digit numbers. Hundreds first, then tens, then ones.",
+  "intro": "Today: compare 3-digit numbers on a line, then by their digits: hundreds, tens, ones.",
   "win": "Hundreds, then tens, then ones. You can compare any 3-digit numbers, {name}!",
-  "parentTip": "look at prices or page numbers in a book. Pick two 3-digit numbers: which is greater? Check the hundreds first.",
+  "parentTip": "pick two page numbers from a big book. Which is greater? Check the hundreds first, then ask which one is further along a line.",
   "episode": {
     "id": "npv3-k3-main",
-    "title": "Hundreds first",
+    "title": "Which big number is greater?",
     "beats": [
       {
-        "say": "Two dragons, 624 and 381. Start with the hundreds. Tap the place that decides, then choose the sign.",
+        "say": "Two dragons in a race: one flew 300 m, one flew 700 m. Put their flags on the line.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "side-by-side",
+            "look": {
+              "kind": "line",
+              "numbers": [
+                300,
+                700
+              ],
+              "min": 0,
+              "max": 1000,
+              "every": 100,
+              "snap": 50
+            },
+            "start": {
+              "at": [
+                0,
+                1000
+              ]
+            },
+            "goals": [
+              {
+                "fair": true,
+                "key": "fair"
+              },
+              {
+                "pick": true
+              }
+            ]
+          },
+          "answer": {
+            "at": [
+              300,
+              700
+            ],
+            "pick": "b"
+          },
+          "react": {
+            "correct": "300 < 700. The one further along is greater.",
+            "other": "The number further along is greater.",
+            "fair": "Put each flag on its own number first."
+          }
+        }
+      },
+      {
+        "say": "409 ends in a 9, so I said it's greater than 490! Put them on the line, and check.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "side-by-side",
+            "look": {
+              "kind": "line",
+              "numbers": [
+                409,
+                490
+              ],
+              "min": 0,
+              "max": 1000,
+              "every": 100,
+              "mark": 50,
+              "snap": 10,
+              "near": 10
+            },
+            "start": {
+              "at": [
+                0,
+                1000
+              ]
+            },
+            "goals": [
+              {
+                "fair": true,
+                "key": "fair"
+              },
+              {
+                "pick": true
+              }
+            ]
+          },
+          "answer": {
+            "at": [
+              409,
+              490
+            ],
+            "pick": "b"
+          },
+          "react": {
+            "correct": "409 < 490. 409 has only just passed 400, and 490 is nearly 500!",
+            "other": "The number further along is greater.",
+            "fair": "Put each flag close to its number. Use the marks to help."
+          }
+        }
+      },
+      {
+        "say": "Can you tell without a line? Start with the hundreds in 624 and 381. Tap the place that decides, then choose the sign.",
         "yourTurn": {
           "together": true,
           "widget": {
@@ -53,7 +151,7 @@
         }
       },
       {
-        "say": "9 is bigger than 0, so I said 509 is greater than 590! Go from the left, one place at a time.",
+        "say": "Now 509 and 590. The hundreds match! Go from the left, one place at a time.",
         "yourTurn": {
           "together": true,
           "widget": {
@@ -337,138 +435,6 @@
       }
     },
     {
-      "generator": "template",
-      "params": {
-        "vars": {
-          "kind": {
-            "choose": [
-              "tidy",
-              "trap",
-              "tens",
-              "swap"
-            ]
-          },
-          "flip": {
-            "int": [
-              0,
-              1
-            ]
-          },
-          "h1": {
-            "int": [
-              1,
-              9
-            ]
-          },
-          "dh": {
-            "int": [
-              0,
-              7
-            ]
-          },
-          "h2": "1 + (h1 + dh) % 9",
-          "t1": {
-            "int": [
-              0,
-              9
-            ]
-          },
-          "et": {
-            "int": [
-              0,
-              8
-            ]
-          },
-          "t2": "(t1 + 1 + et) % 10",
-          "o1": {
-            "int": [
-              0,
-              9
-            ]
-          },
-          "eo": {
-            "int": [
-              0,
-              8
-            ]
-          },
-          "o2": "(o1 + 1 + eo) % 10",
-          "lh": "min(h1, h2)",
-          "hh": "max(h1, h2)",
-          "lt": "min(t1, t2)",
-          "ht": "max(t1, t2)",
-          "lo": "min(o1, o2)",
-          "hi": "max(o1, o2)",
-          "x": "kind == 'tidy' ? 100 * lh + 10 * lt + lo : (kind == 'trap' ? 100 * lh + 10 * ht + hi : (kind == 'tens' ? 100 * h1 + 10 * lt + hi : (kind == 'ones' ? 100 * h1 + 10 * t1 + lo : (kind == 'swap' ? 100 * h1 + 10 * lt + ht : 100 * h1 + 10 * t1 + o1))))",
-          "y": "kind == 'tidy' ? 100 * hh + 10 * ht + hi : (kind == 'trap' ? 100 * hh + 10 * lt + lo : (kind == 'tens' ? 100 * h1 + 10 * ht + lo : (kind == 'ones' ? 100 * h1 + 10 * t1 + hi : (kind == 'swap' ? 100 * h1 + 10 * ht + lt : 100 * h1 + 10 * t1 + o1))))",
-          "a": "flip == 1 ? y : x",
-          "b": "flip == 1 ? x : y"
-        },
-        "bands": {
-          "1": {
-            "kind": {
-              "choose": [
-                "tidy",
-                "tens"
-              ]
-            }
-          },
-          "3": {
-            "kind": {
-              "choose": [
-                "trap",
-                "trap",
-                "swap"
-              ]
-            }
-          }
-        },
-        "rep": "place-value-chart",
-        "prompt": "Which number is greater?",
-        "say": "Look at the two charts. Which number is greater? Hundreds first!",
-        "widget": {
-          "type": "single-choice",
-          "show": {
-            "kind": "row",
-            "items": [
-              {
-                "kind": "chart",
-                "hundreds": "{hundreds(a)}",
-                "tens": "{tens(a)}",
-                "ones": "{ones(a)}",
-                "digits": true
-              },
-              {
-                "kind": "chart",
-                "hundreds": "{hundreds(b)}",
-                "tens": "{tens(b)}",
-                "ones": "{ones(b)}",
-                "digits": true
-              }
-            ]
-          },
-          "options": "{[a, b]}"
-        },
-        "answer": "max(a, b)",
-        "answerText": "{max(a, b)}",
-        "explain": "{hundreds(a) != hundreds(b) ? 'More hundreds' : 'Same hundreds, more tens'}: {max(a, b)} is greater than {min(a, b)}.",
-        "misconceptions": [
-          {
-            "id": "hundreds_not_first",
-            "when": "hundreds(a) != hundreds(b) && tens(min(a, b)) > tens(max(a, b)) && response == min(a, b)",
-            "example": "hundreds(a) != hundreds(b) && tens(min(a, b)) > tens(max(a, b)) ? min(a, b) : max(a, b)"
-          }
-        ],
-        "band3Trap": {
-          "reason": "more hundreds but fewer tens and ones (409 and 391), and tens and ones swapped (536 and 563)",
-          "when": "kind == 'trap' || kind == 'swap'",
-          "rules": [
-            "hundreds_not_first"
-          ]
-        }
-      }
-    },
-    {
       "generator": "question-bank",
       "params": {
         "rep": "picture",
@@ -655,6 +621,388 @@
             },
             "answerText": "699 < 701",
             "explain": "7 hundreds is more than 6 hundreds."
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": {
+            "choose": [
+              "far",
+              "near",
+              "swap"
+            ]
+          },
+          "flip": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "h1": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "dh": {
+            "int": [
+              0,
+              7
+            ]
+          },
+          "h2": "1 + (h1 + dh) % 9",
+          "t1": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "et": {
+            "int": [
+              0,
+              8
+            ]
+          },
+          "t2": "(t1 + 1 + et) % 10",
+          "o1": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "o2": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "x": "kind == 'far' ? 100 * min(h1, h2) + 10 * t1 + o1 : (kind == 'near' ? 100 * h1 + 10 * min(t1, t2) + o1 : 100 * h1 + 10 * min(t1, t2) + max(t1, t2))",
+          "y": "kind == 'far' ? 100 * max(h1, h2) + 10 * t2 + o2 : (kind == 'near' ? 100 * h1 + 10 * max(t1, t2) + o2 : 100 * h1 + 10 * max(t1, t2) + min(t1, t2))",
+          "a": "flip == 1 ? y : x",
+          "b": "flip == 1 ? x : y",
+          "z": "kind == 'far' ? 0 : 1",
+          "lmin": "z == 1 ? 100 * h1 : 0",
+          "lmax": "z == 1 ? 100 * h1 + 100 : 1000"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "far"
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "near",
+                "swap",
+                "swap"
+              ]
+            }
+          }
+        },
+        "rep": "number-line",
+        "prompt": "Which number is greater?",
+        "say": "Look at the line. Which number is greater, {a} or {b}?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "number_line",
+            "min": "{lmin}",
+            "max": "{lmax}",
+            "step": "{z == 1 ? 5 : 50}",
+            "labelEvery": "{z == 1 ? 10 : 100}",
+            "marks": [
+              "{a}",
+              "{b}"
+            ]
+          },
+          "options": "{[a, b]}"
+        },
+        "answer": "y",
+        "answerText": "{y}",
+        "explain": "{y} is further along the line than {x}, so {y} is greater.",
+        "misconceptions": [
+          {
+            "id": "ones_first",
+            "when": "kind != 'far' && ones(x) > ones(y) && response == x",
+            "example": "kind != 'far' && ones(x) > ones(y) ? x : y",
+            "overlapOk": "both numbers are marks on the line, so the wrong pick is always a shown number: choosing the one with bigger ones is the misconception"
+          }
+        ],
+        "band3Trap": {
+          "reason": "same hundreds on a zoomed-in line, often with the tens and ones swapped (409 and 490)",
+          "when": "kind != 'far'",
+          "rules": [
+            "ones_first"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "question-bank",
+      "params": {
+        "rep": "picture",
+        "questions": [
+          {
+            "band": 1,
+            "prompt": "Put the flags on the line. Then pick the sign.",
+            "widget": {
+              "type": "side-by-side",
+              "look": {
+                "kind": "line",
+                "numbers": [
+                  200,
+                  900
+                ],
+                "min": 0,
+                "max": 1000,
+                "every": 100,
+                "snap": 50
+              },
+              "start": {
+                "at": [
+                  0,
+                  1000
+                ]
+              },
+              "goals": [
+                {
+                  "fair": true
+                },
+                {
+                  "pick": true
+                }
+              ]
+            },
+            "answer": {
+              "at": [
+                200,
+                900
+              ],
+              "pick": "b"
+            },
+            "answerText": "200 < 900",
+            "explain": "900 is further along."
+          },
+          {
+            "band": 1,
+            "prompt": "Put the flags on the line. Then pick the sign.",
+            "widget": {
+              "type": "side-by-side",
+              "look": {
+                "kind": "line",
+                "numbers": [
+                  650,
+                  400
+                ],
+                "min": 0,
+                "max": 1000,
+                "every": 100,
+                "mark": 50,
+                "snap": 50
+              },
+              "start": {
+                "at": [
+                  0,
+                  1000
+                ]
+              },
+              "goals": [
+                {
+                  "fair": true
+                },
+                {
+                  "pick": true
+                }
+              ]
+            },
+            "answer": {
+              "at": [
+                650,
+                400
+              ],
+              "pick": "a"
+            },
+            "answerText": "650 > 400",
+            "explain": "650 is further along."
+          },
+          {
+            "band": 2,
+            "prompt": "Put the flags on the line. Then pick the sign.",
+            "widget": {
+              "type": "side-by-side",
+              "look": {
+                "kind": "line",
+                "numbers": [
+                  330,
+                  280
+                ],
+                "min": 0,
+                "max": 1000,
+                "every": 100,
+                "mark": 50,
+                "snap": 10,
+                "near": 10
+              },
+              "start": {
+                "at": [
+                  0,
+                  1000
+                ]
+              },
+              "goals": [
+                {
+                  "fair": true
+                },
+                {
+                  "pick": true
+                }
+              ]
+            },
+            "answer": {
+              "at": [
+                330,
+                280
+              ],
+              "pick": "a"
+            },
+            "answerText": "330 > 280",
+            "explain": "330 is after 300, and 280 is before it."
+          },
+          {
+            "band": 2,
+            "prompt": "Put the flags on the line. Then pick the sign.",
+            "widget": {
+              "type": "side-by-side",
+              "look": {
+                "kind": "line",
+                "numbers": [
+                  590,
+                  610
+                ],
+                "min": 0,
+                "max": 1000,
+                "every": 100,
+                "mark": 50,
+                "snap": 10,
+                "near": 5
+              },
+              "start": {
+                "at": [
+                  0,
+                  1000
+                ]
+              },
+              "goals": [
+                {
+                  "fair": true
+                },
+                {
+                  "pick": true
+                }
+              ]
+            },
+            "answer": {
+              "at": [
+                590,
+                610
+              ],
+              "pick": "b"
+            },
+            "answerText": "590 < 610",
+            "explain": "590 is before 600, and 610 is after it."
+          },
+          {
+            "band": 3,
+            "prompt": "Put the flags on the line. Then pick the sign.",
+            "widget": {
+              "type": "side-by-side",
+              "look": {
+                "kind": "line",
+                "numbers": [
+                  805,
+                  850
+                ],
+                "min": 0,
+                "max": 1000,
+                "every": 100,
+                "mark": 50,
+                "snap": 10,
+                "near": 10
+              },
+              "start": {
+                "at": [
+                  0,
+                  1000
+                ]
+              },
+              "goals": [
+                {
+                  "fair": true
+                },
+                {
+                  "pick": true
+                }
+              ]
+            },
+            "answer": {
+              "at": [
+                805,
+                850
+              ],
+              "pick": "b"
+            },
+            "answerText": "805 < 850",
+            "explain": "805 has only just passed 800."
+          },
+          {
+            "band": 3,
+            "prompt": "Put the flags on the line. Then pick the sign.",
+            "widget": {
+              "type": "side-by-side",
+              "look": {
+                "kind": "line",
+                "numbers": [
+                  470,
+                  407
+                ],
+                "min": 0,
+                "max": 1000,
+                "every": 100,
+                "mark": 50,
+                "snap": 10,
+                "near": 10
+              },
+              "start": {
+                "at": [
+                  0,
+                  1000
+                ]
+              },
+              "goals": [
+                {
+                  "fair": true
+                },
+                {
+                  "pick": true
+                }
+              ]
+            },
+            "answer": {
+              "at": [
+                470,
+                407
+              ],
+              "pick": "a"
+            },
+            "answerText": "470 > 407",
+            "explain": "407 has only just passed 400."
           }
         ]
       }

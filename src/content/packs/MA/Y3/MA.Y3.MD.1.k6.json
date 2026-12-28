@@ -1,21 +1,22 @@
 {
   "unit": "MA.Y3.MD.1.k6",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "reviewed": false,
-  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b05",
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b05; joined with MA.Y3.MD.1.k7, 2026-12-28",
   "sources": [
     "NC Y3 maths statutory text (OGL): recall and use multiplication and division facts for the 3, 4 and 8 multiplication tables",
-    "KP description MA.Y3.MD.1.k6"
+    "KP description MA.Y3.MD.1.k6",
+    "KP description MA.Y3.MD.1.k7"
   ],
   "meta": {
     "title": "Divide with 3s, 4s and 8s"
   },
-  "intro": "Today: divide using the 3, 4 and 8 times tables.",
-  "win": "You used times facts backwards to divide, {name}!",
-  "parentTip": "share 24 buttons into groups of 3, 4 and 8, and say the divide fact each time: 24 ÷ 8 = 3.",
+  "intro": "Today: divide using the 3, 4 and 8 times tables, then mix all the signs.",
+  "win": "You can divide with the 3s, 4s and 8s, {name}, and you read the sign first!",
+  "parentTip": "pick a times fact you both know, like 4 × 8 = 32. Take turns to say the two divide facts that go with it.",
   "episode": {
     "id": "md1-k6-main",
-    "title": "Times facts backwards",
+    "title": "Divide with 3s, 4s and 8s",
     "beats": [
       {
         "scene": "Show",
@@ -94,19 +95,63 @@
       {
         "scene": "Caption",
         "props": {
-          "text": "27 ÷ 3 = ?"
+          "text": "4 × 5 = 20",
+          "sub": "5 × 4 = 20, 20 ÷ 5 = 4, 20 ÷ 4 = 5"
+        },
+        "seconds": 7,
+        "say": "4 groups of 5 make 20. That gives four facts: two times facts and two divide facts."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "6 × 4 = ?"
         },
         "seconds": 5,
-        "say": "Your turn. How many 3s make 27? What is 27 divided by 3?",
+        "say": "6 times 4. 6 and 4 make 10, so it's 10! What is 6 times 4 really, {name}?",
         "yourTurn": {
           "widget": {
             "type": "number-entry",
             "show": {
               "kind": "equation",
               "parts": [
-                27,
+                6,
+                "×",
+                4,
+                "=",
+                null
+              ]
+            }
+          },
+          "answer": 24,
+          "diagnose": [
+            {
+              "response": 10,
+              "key": "added_factors"
+            }
+          ],
+          "react": {
+            "correct": "Yes! The sign says times. 6 fours are 24.",
+            "added_factors": "That's what I did! I added. The sign says times: 6 fours are 24.",
+            "other": "6 times 2 is 12, and double 12 is 24. So 6 × 4 = 24."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "72 ÷ 8 = ?"
+        },
+        "seconds": 5,
+        "say": "Your turn. Read the sign first. What is 72 divided by 8?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "equation",
+              "parts": [
+                72,
                 "÷",
-                3,
+                8,
                 "=",
                 null
               ]
@@ -115,14 +160,19 @@
           "answer": 9,
           "diagnose": [
             {
-              "response": 81,
+              "response": 576,
               "key": "multiplied"
+            },
+            {
+              "response": 8,
+              "key": "gave_divisor"
             }
           ],
           "react": {
-            "correct": "Yes! 9 threes are 27, so 27 ÷ 3 = 9.",
-            "multiplied": "That's 27 times 3. We want how many 3s make 27: 9.",
-            "other": "10 threes are 30. One 3 less is 27, so it's 9 threes."
+            "correct": "Yes! It says divide. 9 eights make 72, so 72 ÷ 8 = 9.",
+            "multiplied": "That's times. The sign says divide: 9 eights make 72.",
+            "gave_divisor": "8 is what we divide by. How many 8s make 72? 9.",
+            "other": "10 eights are 80. Take one 8 away: 72. That's 9 eights."
           }
         }
       }
@@ -160,6 +210,15 @@
         },
         "seconds": 5,
         "say": "So 28 divided by 4 is 7. The answer is the number of jumps."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "3 × 8 = 24",
+          "sub": "24 ÷ 3 = 8 and 24 ÷ 8 = 3"
+        },
+        "seconds": 6,
+        "say": "3 eights make 24. So 24 divided by 3 is 8, and 24 divided by 8 is 3."
       }
     ]
   },
@@ -254,76 +313,6 @@
               8
             ]
           },
-          "lo": 1,
-          "hi": 12,
-          "r": {
-            "int": [
-              0,
-              9999
-            ]
-          },
-          "top": "t == 10 ? min(hi, 10) : hi",
-          "k": "lo + r % (top - lo + 1)",
-          "p": "k * t",
-          "flip": {
-            "int": [
-              0,
-              1
-            ]
-          },
-          "a": "flip == 1 ? t : k",
-          "b": "flip == 1 ? k : t",
-          "op": "'d'",
-          "first": "op == 'x' ? a : p",
-          "second": "op == 'x' ? b : t",
-          "sign": "op == 'x' ? '×' : '÷'",
-          "word": "op == 'x' ? 'times' : 'divided by'",
-          "ans": "op == 'x' ? p : k",
-          "kind": {
-            "choose": [
-              "true",
-              "false"
-            ]
-          },
-          "dir": {
-            "choose": [
-              1,
-              -1
-            ]
-          },
-          "shown": "kind == 'true' ? ans : (op == 'x' ? (k == 1 ? p + t : p + dir * t) : (k == 1 ? 2 : k + dir))"
-        },
-        "bands": {
-          "1": {
-            "hi": 5
-          },
-          "3": {
-            "lo": 6
-          }
-        },
-        "rep": "symbols",
-        "prompt": "True or false? {first} {sign} {second} = {shown}",
-        "say": "True or false? {first} {word} {second} equals {shown}.",
-        "widget": {
-          "type": "true-false",
-          "statement": "{first} {sign} {second} = {shown}"
-        },
-        "answer": "shown == ans ? 'true' : 'false'",
-        "answerText": "{shown == ans ? \"That's true: \" + first + ' ' + word + ' ' + second + ' is ' + ans : \"That's false: \" + first + ' ' + word + ' ' + second + ' is ' + ans + ', not ' + shown}",
-        "explain": "{(op == 'x' ? plural(k, 'lot') + ' of ' + t + ' is ' + p : k + ' × ' + t + ' = ' + p + ', so ' + p + ' ÷ ' + t + ' = ' + k)}{shown == ans ? '. It is true' : ', not ' + shown + '. It is false'}."
-      }
-    },
-    {
-      "generator": "template",
-      "params": {
-        "vars": {
-          "t": {
-            "choose": [
-              3,
-              4,
-              8
-            ]
-          },
           "k": {
             "int": [
               2,
@@ -388,6 +377,176 @@
           }
         ]
       }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "op": {
+            "choose": [
+              "x",
+              "d",
+              "a",
+              "s"
+            ]
+          },
+          "t": {
+            "choose": [
+              2,
+              3,
+              4,
+              5,
+              8,
+              10
+            ]
+          },
+          "k": {
+            "int": [
+              2,
+              10
+            ]
+          },
+          "p": "k * t",
+          "first": "op == 'x' ? k : p",
+          "sign": "at(['×', '÷', '+', '−'], indexOf(['x', 'd', 'a', 's'], op))",
+          "word": "at(['times', 'divided by', 'add', 'take away'], indexOf(['x', 'd', 'a', 's'], op))",
+          "ans": "op == 'x' ? p : (op == 'd' ? k : (op == 'a' ? p + t : p - t))"
+        },
+        "bands": {
+          "1": {
+            "k": {
+              "int": [
+                2,
+                5
+              ]
+            }
+          },
+          "3": {
+            "k": {
+              "int": [
+                6,
+                10
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "{first} {sign} {t} = ?",
+        "say": "Read the sign. What is {first} {word} {t}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "equation",
+            "parts": [
+              "{first}",
+              "{sign}",
+              "{t}",
+              "=",
+              null
+            ]
+          }
+        },
+        "answer": "ans",
+        "answerText": "{first} {word} {t} is {ans}",
+        "explain": "The sign is {sign}. {op == 'x' ? plural(k, 'lot') + ' of ' + t + ' is ' + p : (op == 'd' ? k + ' × ' + t + ' = ' + p + ', so ' + p + ' ÷ ' + t + ' = ' + k : first + ' ' + word + ' ' + t + ' is ' + ans)}.",
+        "misconceptions": [
+          {
+            "id": "multiplied",
+            "when": "op == 'd' && response == p * t",
+            "example": "op == 'd' ? p * t : ans"
+          },
+          {
+            "id": "added_factors",
+            "when": "op == 'x' && abs(k + t - p) > 1 && response == k + t",
+            "example": "op == 'x' && abs(k + t - p) > 1 ? k + t : ans"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "r": {
+            "choose": [
+              2,
+              3,
+              4,
+              5,
+              8,
+              10
+            ]
+          },
+          "c": {
+            "choose": [
+              3,
+              4,
+              5,
+              8
+            ]
+          },
+          "p": "r * c"
+        },
+        "bands": {
+          "1": {
+            "r": {
+              "choose": [
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "3": {
+            "r": {
+              "choose": [
+                5,
+                8,
+                10
+              ]
+            },
+            "c": {
+              "choose": [
+                4,
+                8
+              ]
+            }
+          }
+        },
+        "where": [
+          "r != c"
+        ],
+        "rep": "array",
+        "prompt": "Fill in the four facts for the array.",
+        "say": "The array has {r} rows of {c}. Fill in the two times facts and the two divide facts.",
+        "widget": {
+          "type": "fill-blanks",
+          "show": {
+            "kind": "array",
+            "rows": "{r}",
+            "cols": "{c}"
+          },
+          "text": "{r} × {c} = {{0}}   {c} × {r} = {{1}}   {p} ÷ {c} = {{2}}   {p} ÷ {r} = {{3}}",
+          "blanks": [
+            {
+              "input": "number"
+            },
+            {
+              "input": "number"
+            },
+            {
+              "input": "number"
+            },
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[p, p, r, c]",
+        "answerText": "{p}, {p}, {r} and {c}",
+        "explain": "{r} rows of {c} make {p}. So {r} × {c} = {p}, {c} × {r} = {p}, {p} ÷ {c} = {r} and {p} ÷ {r} = {c}."
+      }
     }
   ],
   "misconceptions": [
@@ -402,6 +561,12 @@
       "description": "Multiplies when the sign says divide (24 ÷ 8 → 192)",
       "reaction": "That's times, but the sign says divide, so {answer}.",
       "hint": "Look at the sign. How many of the second number make the first?"
+    },
+    {
+      "id": "added_factors",
+      "description": "Adds the two numbers when the sign says times (6 × 4 → 10)",
+      "reaction": "That's adding the two numbers. Times means lots of, so {answer}.",
+      "hint": "How many lots? How many in each lot?"
     }
   ]
 }

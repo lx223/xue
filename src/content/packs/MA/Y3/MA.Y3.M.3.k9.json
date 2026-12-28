@@ -1,21 +1,22 @@
 {
   "unit": "MA.Y3.M.3.k9",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "reviewed": false,
-  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b10",
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b10; joined with MA.Y3.M.3.k8, 2026-12-28",
   "sources": [
     "NC Y3 maths statutory text (OGL): Add and subtract amounts of money to give change, using both £ and p in practical contexts",
-    "KP description MA.Y3.M.3.k9"
+    "KP description MA.Y3.M.3.k9",
+    "KP description MA.Y3.M.3.k8"
   ],
   "meta": {
-    "title": "Change from £1 or £10"
+    "title": "Work out the change"
   },
-  "intro": "Today: we work out the change when we pay with £1 or £10.",
-  "win": "Count on from the price to what you paid. You can give change, {name}!",
-  "parentTip": "play shop with prices like 64p or £6 and 50p. Your child pays with £1 or a £10 note and counts on to find the change.",
+  "intro": "Today: we count on to £1 or £10 to work out the change.",
+  "win": "Count on from the price. You can work out the change from £1 and from £10, {name}!",
+  "parentTip": "play shops. Put a price on something, like 64p, and pay with a pretend £1. Count on from the price to find the change.",
   "episode": {
     "id": "m3-k9-main",
-    "title": "Count on to what you paid",
+    "title": "Work out the change",
     "beats": [
       {
         "scene": "Show",
@@ -45,6 +46,46 @@
         },
         "seconds": 7,
         "say": "Count on from the price. 6p takes 64p to 70p. Then 30p takes 70p to £1. The change is 36p."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 100,
+            "labelEvery": 10,
+            "arrow": 56
+          },
+          "caption": "56p"
+        },
+        "seconds": 5,
+        "say": "Your turn. The arrow is at 56p. How much more makes £1?",
+        "yourTurn": {
+          "widget": {
+            "type": "money-entry",
+            "show": {
+              "kind": "number_line",
+              "min": 0,
+              "max": 100,
+              "labelEvery": 10,
+              "arrow": 56
+            },
+            "unit": "p"
+          },
+          "answer": 44,
+          "diagnose": [
+            {
+              "response": 54,
+              "key": "tens_to_ten"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 4p makes 60p, then 40p makes £1. 44p.",
+            "tens_to_ten": "56p and 54p make 110p. Count on 4p to 60p, then 40p to £1. It's 44p.",
+            "other": "Count on to the next ten: 4p makes 60p. Then 40p makes £1. 4p + 40p = 44p."
+          }
+        }
       },
       {
         "scene": "Caption",
@@ -276,69 +317,6 @@
       "generator": "template",
       "params": {
         "vars": {
-          "paid": {
-            "choose": [
-              500,
-              1000,
-              1000
-            ]
-          },
-          "pf": {
-            "int": [
-              0,
-              99
-            ]
-          },
-          "pr": "1 + floor(pf * (paid / 100 - 1) / 100)",
-          "ch": "paid / 100 - pr",
-          "P": "paid == 500 ? '£5 note' : '£10 note'"
-        },
-        "bands": {
-          "1": {
-            "paid": {
-              "choose": [
-                500
-              ]
-            }
-          },
-          "3": {
-            "paid": {
-              "choose": [
-                1000
-              ]
-            },
-            "pr": "6 + floor(pf * 4 / 100)"
-          }
-        },
-        "rep": "coins",
-        "prompt": "It costs £{pr}. How much change from this note?",
-        "say": "It costs £{pr}. You pay with a {P}. How much change do you get?",
-        "widget": {
-          "type": "money-entry",
-          "show": {
-            "kind": "coins",
-            "coins": [
-              "{paid}"
-            ]
-          },
-          "unit": "£p"
-        },
-        "answer": "ch * 100",
-        "answerText": "{money(ch * 100, 'and')}",
-        "explain": "The note is £{paid / 100}. Count on from £{pr} to £{paid / 100}: that's £{ch} change.",
-        "misconceptions": [
-          {
-            "id": "added",
-            "when": "response == (paid / 100 + pr) * 100",
-            "example": "(paid / 100 + pr) * 100"
-          }
-        ]
-      }
-    },
-    {
-      "generator": "template",
-      "params": {
-        "vars": {
           "P": {
             "int": [
               1,
@@ -428,14 +406,209 @@
           ]
         }
       }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "ta": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "oa": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "a": "10 * ta + oa",
+          "r": "100 - a",
+          "n200": "floor(a / 200)",
+          "r0": "a % 200",
+          "n100": "floor(r0 / 100)",
+          "r1": "r0 % 100",
+          "n50": "floor(r1 / 50)",
+          "r2": "r1 % 50",
+          "n20": "floor(r2 / 20)",
+          "r3": "r2 % 20",
+          "n10": "floor(r3 / 10)",
+          "r4": "r3 % 10",
+          "n5": "floor(r4 / 5)",
+          "r5": "r4 % 5",
+          "n2": "floor(r5 / 2)",
+          "r6": "r5 % 2",
+          "n1": "r6",
+          "fc": "concat(repeat(200, n200), repeat(100, n100), repeat(50, n50), repeat(20, n20), repeat(10, n10), repeat(5, n5), repeat(2, n2), repeat(1, n1))",
+          "k": "len(fc)",
+          "lab": "join(map(fc, it < 100 ? it + 'p' : '£' + it / 100), ', ')"
+        },
+        "bands": {
+          "1": {
+            "oa": {
+              "choose": [
+                0
+              ]
+            }
+          },
+          "3": {
+            "ta": {
+              "int": [
+                1,
+                8
+              ]
+            },
+            "oa": {
+              "int": [
+                1,
+                9
+              ]
+            }
+          }
+        },
+        "rep": "coins",
+        "prompt": "How much more makes £1?",
+        "say": "These coins make {a}p. How much more makes £1?",
+        "widget": {
+          "type": "money-entry",
+          "show": {
+            "kind": "coins",
+            "coins": "{fc}"
+          },
+          "unit": "p"
+        },
+        "answer": "r",
+        "answerText": "{r}p",
+        "explain": "{ta == 9 && oa != 0 ? 'From ' + a + 'p, count on ' + r + 'p to reach 100p, which is £1.' : (oa == 0 ? 'Count on in tens from ' + a + 'p to 100p: that is ' + r + 'p.' : 'Count on ' + (10 - oa) + 'p to ' + (a + 10 - oa) + 'p, then ' + (100 - a - 10 + oa) + 'p to £1. ' + (10 - oa) + 'p + ' + (90 - a + oa) + 'p = ' + r + 'p.')}",
+        "misconceptions": [
+          {
+            "id": "tens_to_ten",
+            "when": "oa != 0 && a != 55 && response == 110 - a",
+            "example": "oa != 0 && a != 55 ? 110 - a : r"
+          },
+          {
+            "id": "one_step_only",
+            "when": "oa != 0 && oa != 9 && ta < 8 && !has(fc, 10 - oa) && response == 10 - oa",
+            "example": "oa != 0 && oa != 9 && ta < 8 && !has(fc, 10 - oa) ? 10 - oa : r"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the amount always has ones, so a step to the next ten comes first",
+          "when": "oa != 0",
+          "rules": [
+            "tens_to_ten",
+            "one_step_only"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "ta": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "oa": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "a": "10 * ta + oa",
+          "r": "100 - a",
+          "n200": "floor(a / 200)",
+          "r0": "a % 200",
+          "n100": "floor(r0 / 100)",
+          "r1": "r0 % 100",
+          "n50": "floor(r1 / 50)",
+          "r2": "r1 % 50",
+          "n20": "floor(r2 / 20)",
+          "r3": "r2 % 20",
+          "n10": "floor(r3 / 10)",
+          "r4": "r3 % 10",
+          "n5": "floor(r4 / 5)",
+          "r5": "r4 % 5",
+          "n2": "floor(r5 / 2)",
+          "r6": "r5 % 2",
+          "n1": "r6",
+          "fc": "concat(repeat(200, n200), repeat(100, n100), repeat(50, n50), repeat(20, n20), repeat(10, n10), repeat(5, n5), repeat(2, n2), repeat(1, n1))",
+          "k": "len(fc)",
+          "lab": "join(map(fc, it < 100 ? it + 'p' : '£' + it / 100), ', ')"
+        },
+        "bands": {
+          "1": {
+            "oa": {
+              "choose": [
+                0
+              ]
+            }
+          },
+          "3": {
+            "ta": {
+              "int": [
+                1,
+                8
+              ]
+            },
+            "oa": {
+              "int": [
+                1,
+                9
+              ]
+            }
+          }
+        },
+        "rep": "number-line",
+        "prompt": "The arrow is at {a}p. How much more makes £1?",
+        "say": "The arrow is at {a}p. How much more makes £1?",
+        "widget": {
+          "type": "money-entry",
+          "show": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 100,
+            "labelEvery": 10,
+            "arrow": "{a}"
+          },
+          "unit": "p"
+        },
+        "answer": "r",
+        "answerText": "{r}p",
+        "explain": "{ta == 9 && oa != 0 ? 'From ' + a + 'p, count on ' + r + 'p to reach 100p, which is £1.' : (oa == 0 ? 'Count on in tens from ' + a + 'p to 100p: that is ' + r + 'p.' : 'Count on ' + (10 - oa) + 'p to ' + (a + 10 - oa) + 'p, then ' + (100 - a - 10 + oa) + 'p to £1. ' + (10 - oa) + 'p + ' + (90 - a + oa) + 'p = ' + r + 'p.')}",
+        "misconceptions": [
+          {
+            "id": "tens_to_ten",
+            "when": "oa != 0 && a != 55 && response == 110 - a",
+            "example": "oa != 0 && a != 55 ? 110 - a : r"
+          },
+          {
+            "id": "one_step_only",
+            "when": "oa != 0 && oa != 9 && ta < 8 && !has(fc, 10 - oa) && response == 10 - oa",
+            "example": "oa != 0 && oa != 9 && ta < 8 && !has(fc, 10 - oa) ? 10 - oa : r"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the amount always has ones, so a step to the next ten comes first",
+          "when": "oa != 0",
+          "rules": [
+            "tens_to_ten",
+            "one_step_only"
+          ]
+        }
+      }
     }
   ],
   "misconceptions": [
     {
       "id": "tens_to_ten",
       "description": "Finding change from £1, makes both the tens and the ones add to 10, so the change is 10p too much (38p paid with £1 → 72p)",
-      "reaction": "Check: the price and the change should make exactly £1. It's {answer}.",
-      "hint": "Count on from the price to the next ten first. How far is that?"
+      "reaction": "Check: do the two amounts make exactly the whole money? It's {answer}.",
+      "hint": "Count on to the next ten first. How far is that?"
     },
     {
       "id": "added",
@@ -448,6 +621,12 @@
       "description": "Finding change from £10, makes the pounds add to 10 and the pence add to 100, so the change is £1 too much (price £7 and 20p → £3 and 80p)",
       "reaction": "The pence already take you to the next pound, so one pound fewer is needed. It's {answer}.",
       "hint": "After you count on the pence, which pound have you reached?"
+    },
+    {
+      "id": "one_step_only",
+      "description": "Stops after the first step: gives only the jump to the next ten (says 37p needs 3p to make £1)",
+      "reaction": "That only gets to the next ten. Keep counting on to £1. It's {answer}.",
+      "hint": "You reached the next ten. How far is it from there to £1?"
     }
   ]
 }

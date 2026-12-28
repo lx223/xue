@@ -1,11 +1,13 @@
 {
   "unit": "MA.Y3.M.4.k1",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "reviewed": false,
-  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b11",
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b11; joined with MA.Y3.M.5.k1, 2026-12-28",
   "sources": [
     "NC Y3 maths statutory text (OGL): Tell and write the time from an analogue clock, including using Roman numerals from I to XII, and 12-hour and 24-hour clocks.",
-    "KP description MA.Y3.M.4.k1"
+    "KP description MA.Y3.M.4.k1",
+    "NC Y3 maths statutory text (OGL): Estimate and read time with increasing accuracy to the nearest minute; record and compare time in terms of seconds, minutes and hours; use vocabulary such as o'clock, a.m./p.m., morning, afternoon, noon and midnight.",
+    "KP description MA.Y3.M.5.k1"
   ],
   "meta": {
     "title": "Five-minute times again"
@@ -490,6 +492,93 @@
           }
         ]
       }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "h": {
+            "int": [
+              1,
+              12
+            ]
+          },
+          "m": {
+            "choose": [
+              0,
+              15,
+              30,
+              45
+            ]
+          },
+          "nh": "h % 12 + 1",
+          "pv": "h == 1 ? 12 : h - 1",
+          "tw": "timeWords(h, m)"
+        },
+        "bands": {
+          "1": {
+            "m": {
+              "choose": [
+                0,
+                30,
+                15
+              ]
+            }
+          },
+          "3": {
+            "m": {
+              "choose": [
+                45,
+                45,
+                15
+              ]
+            },
+            "h": {
+              "choose": [
+                12,
+                11,
+                2,
+                5,
+                8
+              ]
+            }
+          }
+        },
+        "rep": "clock",
+        "prompt": "Set the clock to {tw}.",
+        "say": "Move the hands to show {tw}.",
+        "widget": {
+          "type": "clock-set",
+          "show": {
+            "kind": "words",
+            "text": "{tw}"
+          },
+          "step": 5
+        },
+        "answer": "time(h, m)",
+        "answerText": "{tw}",
+        "explain": "{m == 0 ? 'The long hand points to the 12 and the short hand to the ' + h + '.' : (m == 15 ? 'The long hand points to the 3, a quarter of the way round. The short hand is just past the ' + h + '.' : (m == 30 ? 'The long hand points to the 6, halfway round. The short hand is halfway between the ' + h + ' and the ' + nh + '.' : 'The long hand points to the 9. The short hand is past the ' + h + ', nearly at the ' + nh + '.'))}",
+        "misconceptions": [
+          {
+            "id": "quarter_to_hour",
+            "when": "m == 45 && response == time(nh, 45)",
+            "example": "m == 45 ? time(nh, 45) : time(h, m)"
+          },
+          {
+            "id": "past_to_swap",
+            "when": "(m == 45 && response == time(nh, 15)) || (m == 15 && response == time(pv, 45))",
+            "example": "m == 45 ? time(nh, 15) : (m == 15 ? time(pv, 45) : time(h, m))"
+          }
+        ],
+        "band3Trap": {
+          "reason": "mostly 'quarter to' set from words, where the hour named hasn't come yet",
+          "when": "m == 45",
+          "rules": [
+            "quarter_to_hour",
+            "past_to_swap"
+          ]
+        }
+      }
     }
   ],
   "misconceptions": [
@@ -516,6 +605,18 @@
       "description": "Gives the minutes past when asked how many minutes to the next hour (at 3:40 says 40 minutes to 4, not 20)",
       "reaction": "That's how many minutes past the hour. Minutes to the hour count on from the long hand round to the 12. That's {answer}.",
       "hint": "Start at the long hand. How many fives until you reach the 12?"
+    },
+    {
+      "id": "quarter_to_hour",
+      "description": "Pairs 'quarter to' with the hour just gone: calls 9:45 'quarter to nine', or sets quarter to four as 4:45",
+      "reaction": "'Quarter to' names the hour that is coming next. We are still in the hour before. It's {answer}.",
+      "hint": "Which o'clock comes next after a quarter of an hour more?"
+    },
+    {
+      "id": "past_to_swap",
+      "description": "Mixes up quarter past and quarter to (calls 11:15 'quarter to eleven', or sets quarter to six with the long hand on the 3)",
+      "reaction": "Quarter past has the long hand on the 3. Quarter to has it on the 9. It's {answer}.",
+      "hint": "Is the long hand a quarter past the 12, or a quarter away from getting back to it?"
     }
   ]
 }

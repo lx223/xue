@@ -4,7 +4,7 @@ import { findUnit, unitsInOrder } from "../curriculum/graph";
 import type { ContentPack } from "../content/types";
 import type { TutorEvent } from "../events/types";
 import type { Mastery, MasteryState } from "../learner/mastery";
-import { computeMastery } from "../learner/mastery";
+import { computeMastery, knownNow } from "../learner/mastery";
 import { latestChecks, TOPIC_LABELS } from "../planner/topics";
 import { SUBJECTS } from "../curriculum/ids";
 import { DAY } from "../util/clock";
@@ -90,7 +90,7 @@ export function parentReport(
     at: e.at,
     correct: e.correct,
     total: e.total,
-    revisit: e.revisit.flatMap((id) => findUnit(c, id)?.title ?? []),
+    revisit: [...new Set(e.revisit.flatMap((id) => findUnit(c, id)?.title ?? []))],
   }));
 
   const hardSpots: HardSpot[] = [];
@@ -105,7 +105,7 @@ export function parentReport(
   const weekAgo = now - 7 * DAY;
   const sessionsThisWeek = events.filter((e) => e.type === "session_started" && e.at >= weekAgo).length;
 
-  const learntCount = units.filter((u) => u.state === "secure" || u.state === "learnt").length;
+  const learntCount = knownNow(events, c);
   const weeklyNote = buildNote(childName, units, hardSpots, sessionsThisWeek, weekAgo, packs);
   return { units, topicChecks, hardSpots, sessionsThisWeek, learntCount, weeklyNote };
 }

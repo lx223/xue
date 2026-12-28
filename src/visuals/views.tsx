@@ -420,8 +420,8 @@ export function TenFrameSVG({ filled, frames }: { filled: number; frames?: numbe
   );
 }
 
-/** A count of objects, optionally in equal groups. */
-export function ObjectsSVG({ count, shape = "dot", groups }: { count: number; shape?: ThemeShape | "dot"; groups?: number }) {
+/** A count of objects, optionally in equal groups. `shown`: how many are there so far, while they appear one by one; the rest keep their places. */
+export function ObjectsSVG({ count, shape = "dot", groups, shown = count }: { count: number; shape?: ThemeShape | "dot"; groups?: number; shown?: number }) {
   const g = Math.max(1, groups ?? 1);
   const per = Math.ceil(count / g);
   const s = 44;
@@ -437,7 +437,7 @@ export function ObjectsSVG({ count, shape = "dot", groups }: { count: number; sh
       {Array.from({ length: g }, (_, gi) => {
         const gx = 16 + (gi % gcols) * (gw + 16);
         const gy = 16 + Math.floor(gi / gcols) * (gh + 16);
-        const inGroup = Math.min(per, count - gi * per);
+        const inGroup = Math.min(per, shown - gi * per);
         return (
           <g key={gi}>
             {groups && <rect x={gx} y={gy} width={gw} height={gh} rx={22} fill="none" stroke={C.line} strokeWidth={4} />}

@@ -1,21 +1,22 @@
 {
   "unit": "MA.Y3.AS.3.k1",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "reviewed": false,
-  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b04",
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b04; joined with MA.Y3.AS.3.k2, 2026-12-28",
   "sources": [
     "NC Y3 maths statutory text (OGL): estimate the answer to a calculation and use inverse operations to check answers",
-    "KP description MA.Y3.AS.3.k1"
+    "KP description MA.Y3.AS.3.k1",
+    "KP description MA.Y3.AS.3.k2"
   ],
   "meta": {
-    "title": "Round, then add"
+    "title": "Round, then add or subtract"
   },
-  "intro": "Today: round each number, then add to estimate the total.",
-  "win": "You can estimate a sum by rounding first, {name}!",
-  "parentTip": "at the shops, round two prices to the nearest 10p and add them in your heads. Then see how close the real total is.",
+  "intro": "Today: round each number, then add or subtract to estimate the answer.",
+  "win": "Round first, then add or take away. You can estimate, {name}!",
+  "parentTip": "in a shop or with a receipt, round two prices to the nearest 10p. About how much are they together? About how much more is one than the other?",
   "episode": {
     "id": "as3-k1-main",
-    "title": "About how many?",
+    "title": "Round, then add or subtract",
     "beats": [
       {
         "scene": "Show",
@@ -108,12 +109,41 @@
         }
       },
       {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "number_line",
+                "min": 70,
+                "max": 80,
+                "step": 1,
+                "labelEvery": 5,
+                "arrow": 72
+              },
+              {
+                "kind": "number_line",
+                "min": 30,
+                "max": 40,
+                "step": 1,
+                "labelEvery": 5,
+                "arrow": 38
+              }
+            ]
+          },
+          "caption": "72 → 70    38 → 40"
+        },
+        "seconds": 8,
+        "say": "Taking away works the same way. For 72 − 38, round to 70 and 40. 70 − 40 = 30, so it is about 30."
+      },
+      {
         "scene": "Caption",
         "props": {
-          "text": "412 + 279"
+          "text": "621 − 389"
         },
         "seconds": 5,
-        "say": "Your turn. Round each number to the nearest 100. About how much is 412 add 279?",
+        "say": "Your turn. Round each number to the nearest 100. About how much is 621 take away 389?",
         "yourTurn": {
           "widget": {
             "type": "single-choice",
@@ -124,36 +154,36 @@
               "step": 50,
               "labelEvery": 100,
               "marks": [
-                279,
-                412
+                389,
+                621
               ]
             },
             "options": [
               {
-                "label": "600",
-                "value": "600"
+                "label": "100",
+                "value": "100"
               },
               {
-                "label": "700",
-                "value": "700"
+                "label": "200",
+                "value": "200"
               },
               {
-                "label": "800",
-                "value": "800"
+                "label": "300",
+                "value": "300"
               }
             ]
           },
-          "answer": "700",
+          "answer": "200",
           "diagnose": [
             {
-              "response": "600",
+              "response": "300",
               "key": "rounded_down_hundreds_digit"
             }
           ],
           "react": {
-            "correct": "Yes! 412 is nearest 400 and 279 is nearest 300. 400 + 300 = 700.",
-            "rounded_down_hundreds_digit": "279 is nearer 300 than 200. So the estimate is 400 + 300 = 700.",
-            "other": "412 rounds to 400 and 279 rounds to 300. 400 + 300 = 700."
+            "correct": "Yes! 621 is nearest 600 and 389 is nearest 400. 600 − 400 = 200.",
+            "rounded_down_hundreds_digit": "389 is nearer 400 than 300. So the estimate is 600 − 400 = 200.",
+            "other": "621 rounds to 600 and 389 rounds to 400. 600 − 400 = 200."
           }
         }
       }
@@ -182,21 +212,21 @@
           "visual": {
             "kind": "blocks",
             "tens": 3,
-            "ones": 1
+            "ones": 8
           },
-          "caption": "31 is about 3 tens"
+          "caption": "38 is nearly 4 tens"
         },
-        "seconds": 5,
-        "say": "31 is 3 tens and just 1 one. That's about 3 tens: 30."
+        "seconds": 6,
+        "say": "38 is 3 tens and 8 ones. 8 ones is nearly another ten. So 38 is about 4 tens: 40."
       },
       {
         "scene": "Caption",
         "props": {
-          "text": "50 + 30 = 80",
-          "sub": "48 + 31 is about 80"
+          "text": "70 − 40 = 30",
+          "sub": "72 − 38 is about 30"
         },
-        "seconds": 5,
-        "say": "Add the rounded numbers: 50 + 30 = 80. So 48 + 31 is about 80."
+        "seconds": 7,
+        "say": "72 is about 7 tens. 7 tens take away 4 tens leaves 3 tens. So 72 − 38 is about 30."
       }
     ]
   },
@@ -392,6 +422,93 @@
       "generator": "template",
       "params": {
         "vars": {
+          "kind": {
+            "choose": [
+              "down",
+              "up",
+              "mixed",
+              "mixed"
+            ]
+          },
+          "r": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "ta": {
+            "int": [
+              5,
+              9
+            ]
+          },
+          "tb": {
+            "int": [
+              1,
+              4
+            ]
+          },
+          "oa": "kind == 'up' ? 5 + r % 5 : 1 + r % 4",
+          "ob": "kind == 'down' ? 1 + floor(r / 7) % 4 : 5 + floor(r / 3) % 5",
+          "a": "ta * 10 + oa",
+          "b": "tb * 10 + ob",
+          "ra": "oa >= 5 ? ta * 10 + 10 : ta * 10",
+          "rb": "ob >= 5 ? tb * 10 + 10 : tb * 10",
+          "low": "ta * 10 - tb * 10",
+          "est": "ra - rb",
+          "sum": "ra + rb"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "down",
+                "up"
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "mixed"
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "Round each number to the nearest 10. Estimate {a} − {b}.",
+        "say": "Round each number to the nearest 10. About how much is {a} take away {b}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "text",
+            "text": "{a} − {b} is about ?"
+          }
+        },
+        "answer": "est",
+        "answerText": "about {est}",
+        "explain": "{a} rounds to {ra} and {b} rounds to {rb}. {ra} − {rb} = {est}, so {a} − {b} is about {est}.",
+        "misconceptions": [
+          {
+            "id": "rounded_down_tens_digit",
+            "when": "low != est && response == low",
+            "example": "low != est ? low : est"
+          },
+          {
+            "id": "added",
+            "when": "response == sum",
+            "example": "sum"
+          }
+        ],
+        "where": [
+          "est >= 20"
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
           "who": {
             "int": [
               0,
@@ -401,99 +518,86 @@
           "th": {
             "int": [
               0,
-              5
+              3
+            ]
+          },
+          "story": {
+            "choose": [
+              "left",
+              "more"
+            ]
+          },
+          "kind": {
+            "choose": [
+              "down",
+              "up",
+              "mixed",
+              "mixed"
+            ]
+          },
+          "r": {
+            "int": [
+              0,
+              99
             ]
           },
           "ta": {
             "int": [
-              1,
-              8
-            ]
-          },
-          "oa": {
-            "int": [
-              1,
+              5,
               9
             ]
           },
           "tb": {
             "int": [
               1,
-              8
+              4
             ]
           },
-          "ob": {
-            "int": [
-              1,
-              9
-            ]
-          },
+          "oa": "kind == 'up' ? 5 + r % 5 : 1 + r % 4",
+          "ob": "kind == 'down' ? 1 + floor(r / 7) % 4 : 5 + floor(r / 3) % 5",
           "a": "ta * 10 + oa",
           "b": "tb * 10 + ob",
           "ra": "oa >= 5 ? ta * 10 + 10 : ta * 10",
           "rb": "ob >= 5 ? tb * 10 + 10 : tb * 10",
-          "low": "ta * 10 + tb * 10",
-          "est": "ra + rb",
-          "dif": "abs(ra - rb)",
-          "N": "at(['Priya', 'Arjun', 'Zainab', 'Yusuf', 'Chloe', 'Harry', 'Ruby', 'Alfie'], who)",
+          "low": "ta * 10 - tb * 10",
+          "est": "ra - rb",
+          "sum": "ra + rb",
+          "N": "at(['Grace', 'Kofi', 'Ana', 'Mateo', 'Ffion', 'Rhys', 'Isla', 'Noah'], who)",
+          "M": "at(['Kofi', 'Ana', 'Mateo', 'Ffion', 'Rhys', 'Isla', 'Noah', 'Grace'], who)",
           "pr": "who % 2 == 0 ? 'she' : 'he'",
-          "T": "at(['stickers', 'beads', 'shells', 'stamps', 'cards', 'marbles'], th)"
+          "T": "at(['stickers', 'shells', 'stamps', 'cards'], th)",
+          "P": "story == 'left' ? N + ' has ' + a + ' ' + T + ' and gives ' + b + ' away. About how many ' + T + ' does ' + pr + ' have left?' : N + ' has ' + a + ' ' + T + ' and ' + M + ' has ' + b + '. About how many more ' + T + ' does ' + N + ' have?'"
         },
         "bands": {
           "1": {
-            "ta": {
-              "int": [
-                1,
-                4
-              ]
-            },
-            "tb": {
-              "int": [
-                1,
-                4
+            "kind": {
+              "choose": [
+                "down",
+                "up"
               ]
             }
           },
           "3": {
-            "ta": {
-              "int": [
-                4,
-                8
-              ]
-            },
-            "tb": {
-              "int": [
-                3,
-                8
-              ]
-            },
-            "oa": {
-              "int": [
-                5,
-                9
-              ]
-            },
-            "ob": {
-              "int": [
-                5,
-                9
+            "kind": {
+              "choose": [
+                "mixed"
               ]
             }
           }
         },
         "rep": "text-passage",
         "prompt": "Round to the nearest 10 to estimate.",
-        "say": "{N} has {a} {T} and is given {b} more. About how many {T} does {pr} have now? Round each number to the nearest 10.",
+        "say": "{P} Round each number to the nearest 10.",
         "widget": {
           "type": "number-entry",
           "show": {
             "kind": "passage",
-            "text": "{N} has {a} {T} and is given {b} more. About how many {T} does {pr} have now?"
+            "text": "{P}"
           }
         },
         "answer": "est",
         "answerText": "about {est}",
-        "explain": "{a} rounds to {ra} and {b} rounds to {rb}. {ra} + {rb} = {est}, so about {est} {T}.",
+        "explain": "{a} rounds to {ra} and {b} rounds to {rb}. {ra} − {rb} = {est}, so about {est} {T}.",
         "misconceptions": [
           {
             "id": "rounded_down_tens_digit",
@@ -501,11 +605,21 @@
             "example": "low != est ? low : est"
           },
           {
-            "id": "subtracted",
-            "when": "dif > 10 && dif != low && response == dif",
-            "example": "dif > 10 && dif != low ? dif : est"
+            "id": "added",
+            "when": "response == sum",
+            "example": "sum"
           }
-        ]
+        ],
+        "where": [
+          "est >= 20"
+        ],
+        "band3Trap": {
+          "reason": "the first number rounds down but the second rounds up, so keeping the tens digits gives the wrong estimate",
+          "when": "oa < 5 && ob >= 5",
+          "rules": [
+            "rounded_down_tens_digit"
+          ]
+        }
       }
     }
   ],
@@ -523,10 +637,10 @@
       "hint": "Is each number nearer the hundred below or the hundred above?"
     },
     {
-      "id": "subtracted",
-      "description": "Takes the rounded numbers away in a 'how many altogether' story (48 and 31 more → 50 − 30 = 20)",
-      "reaction": "The story puts the two amounts together, so add them. The estimate is {answer}.",
-      "hint": "Does the story put the amounts together, or take some away?"
+      "id": "added",
+      "description": "Adds the rounded numbers when the question asks how many are left or how many more (72 − 38 estimated as 70 + 40 = 110)",
+      "reaction": "We want what's left, or the difference, so take away. The estimate is {answer}.",
+      "hint": "Should the answer be more or less than the bigger number?"
     }
   ]
 }

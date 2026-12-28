@@ -1,21 +1,23 @@
 {
   "unit": "MA.Y3.NPV.1.k7",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "reviewed": false,
-  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b02",
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b02; joined with MA.Y3.NPV.6.k1, 2026-12-28",
   "sources": [
     "NC Y3 maths statutory text (OGL): count from 0 in multiples of 4, 8, 50 and 100; find 10 or 100 more or less than a given number",
-    "KP description MA.Y3.NPV.1.k7"
+    "KP description MA.Y3.NPV.1.k7",
+    "NC Y3 maths statutory text (OGL): solve number problems and practical problems involving these ideas",
+    "KP description MA.Y3.NPV.6.k1"
   ],
   "meta": {
     "title": "Find the step, keep going"
   },
-  "intro": "Today: find the step in a pattern and keep it going, up or down.",
-  "win": "You can find the step and carry on a pattern either way, {name}!",
-  "parentTip": "start a number pattern for each other, like 120, 130, 140 or 600, 550, 500. Can the other person find the step and say the next two?",
+  "intro": "Today: find the step in a pattern, keep it going, and use it in a story.",
+  "win": "You can find the step, carry it on either way, and use it to solve a story, {name}!",
+  "parentTip": "start a pattern for each other, like 600, 550, 500. Can the other person find the step and say the next two? Then try a story: how many hops of 50 to get to 300?",
   "episode": {
     "id": "npv1-k7-main",
-    "title": "What's the step?",
+    "title": "Find the step, keep going",
     "beats": [
       {
         "scene": "Show",
@@ -163,6 +165,48 @@
             "tens": "Those use a step of 10. The step here is 8: 360 and 392.",
             "twos": "Those use a step of 2. Find the gap between 368 and 376: it's 8.",
             "other": "The step is 8. One step back from 368 is 360. One step on from 384 is 392."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "50, 100, 150, 200",
+          "sub": "4 hops of 50 centimetres"
+        },
+        "seconds": 7,
+        "say": "Stories have steps too. A frog hops 50 centimetres, 4 times. 50, 100, 150, 200: that's 200 centimetres."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "Hops of 50 cm",
+          "sub": "How many hops to reach 300 cm?"
+        },
+        "seconds": 7,
+        "say": "The frog hops 50 centimetres each time. How many hops to reach 300 centimetres? I say 300 hops! How many hops is it really, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "number_line",
+              "min": 0,
+              "max": 400,
+              "step": 50,
+              "labelEvery": 100
+            }
+          },
+          "answer": 6,
+          "diagnose": [
+            {
+              "response": 300,
+              "key": "total_not_groups"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Count the hops: 50, 100, 150, 200, 250, 300. That's 6 hops.",
+            "total_not_groups": "That's what I said! But 300 is how far, not how many hops. Count in 50s: 6 hops.",
+            "other": "Count in 50s to 300 and count the hops: 6."
           }
         }
       }
@@ -420,95 +464,160 @@
       "generator": "template",
       "params": {
         "vars": {
-          "di": {
+          "qi": {
             "int": [
               0,
-              7
+              3
             ]
           },
-          "d": "at([2, 3, 4, 5, 8, 10, 50, 100], di)",
-          "s": {
-            "choose": [
-              1,
-              -1
+          "q": "at([4, 8, 50, 100], qi)",
+          "k": {
+            "int": [
+              3,
+              9
             ]
           },
-          "r": {
+          "w": {
             "int": [
               0,
-              999
+              23
             ]
           },
-          "a": "s > 0 ? r % (1001 - 3 * d) : 3 * d + r % (1001 - 3 * d)",
-          "t1": "a + s * d",
-          "t2": "a + 2 * s * d",
-          "t3": "a + 3 * s * d",
-          "d2": "d == 100 ? 10 : 2 * d"
+          "who": "at(['Amara', 'Kwame', 'Mei', 'Jun', 'Oliwia', 'Tomasz', 'Siobhan', 'Ciaran', 'Priya', 'Arjun', 'Zainab', 'Yusuf', 'Chloe', 'Harry', 'Ruby', 'Alfie', 'Isla', 'Noah', 'Grace', 'Kofi', 'Ana', 'Mateo', 'Ffion', 'Rhys'], w)",
+          "V": "['sets out', 'draws', 'fills', 'buys']",
+          "B": "['tables', 'spiders', 'bags', 'books']",
+          "TH": "['chairs', 'legs', 'marbles', 'stickers']",
+          "th": "at(TH, qi)"
         },
         "bands": {
           "1": {
-            "di": {
+            "qi": {
               "choose": [
-                5,
-                7,
+                0,
                 3
+              ]
+            },
+            "k": {
+              "int": [
+                3,
+                6
               ]
             }
           },
           "3": {
-            "di": {
+            "qi": {
               "choose": [
                 1,
-                2,
-                4,
-                6
+                2
               ]
             },
-            "s": {
-              "choose": [
-                -1,
-                -1,
-                1
+            "k": {
+              "int": [
+                6,
+                9
               ]
             }
           }
         },
-        "rep": "symbols",
-        "prompt": "What is the rule? {a}, {t1}, {t2}, {t3}",
-        "say": "{a}, {t1}, {t2}, {t3}. What is the rule?",
+        "rep": "text-passage",
+        "prompt": "How many {th} altogether?",
+        "say": "{who} {at(V, qi)} {k} {at(B, qi)}, and each has {q} {th}. How many {th} altogether?",
         "widget": {
-          "type": "single-choice",
+          "type": "number-entry",
           "show": {
-            "kind": "text",
-            "text": "{a}, {t1}, {t2}, {t3}"
-          },
-          "options": [
-            {
-              "label": "+ {d}",
-              "value": "add{d}"
-            },
-            {
-              "label": "− {d}",
-              "value": "sub{d}"
-            },
-            {
-              "label": "+ {d2}",
-              "value": "add{d2}"
-            },
-            {
-              "label": "− {d2}",
-              "value": "sub{d2}"
-            }
-          ]
+            "kind": "passage",
+            "text": "{who} {at(V, qi)} {k} {at(B, qi)}, and each has {q} {th}. How many {th} altogether?"
+          }
         },
-        "answer": "(s > 0 ? 'add' : 'sub') + d",
-        "answerText": "{s > 0 ? 'Add' : 'Take away'} {d} each time",
-        "explain": "Each number is {d} {s > 0 ? 'more' : 'less'} than the one before, so the rule is {s > 0 ? 'add' : 'take away'} {d}.",
+        "answer": "k * q",
+        "explain": "There are {k} {at(B, qi)}. Count in {q}s: {join(map(range(1, k), it * q), ', ')}. So {k * q} {th}.",
         "misconceptions": [
           {
-            "id": "wrong_direction",
-            "when": "response == (s > 0 ? 'sub' : 'add') + d",
-            "example": "(s > 0 ? 'sub' : 'add') + d"
+            "id": "groups_not_total",
+            "when": "response == k",
+            "example": "k",
+            "overlapOk": "the number of groups is in the story: giving it back instead of the total is the misconception"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "qi": {
+            "int": [
+              0,
+              3
+            ]
+          },
+          "q": "at([4, 8, 50, 100], qi)",
+          "k": {
+            "int": [
+              3,
+              9
+            ]
+          },
+          "w": {
+            "int": [
+              0,
+              23
+            ]
+          },
+          "who": "at(['Amara', 'Kwame', 'Mei', 'Jun', 'Oliwia', 'Tomasz', 'Siobhan', 'Ciaran', 'Priya', 'Arjun', 'Zainab', 'Yusuf', 'Chloe', 'Harry', 'Ruby', 'Alfie', 'Isla', 'Noah', 'Grace', 'Kofi', 'Ana', 'Mateo', 'Ffion', 'Rhys'], w)",
+          "S1": "['Stickers come in strips of 4.', 'Pencils come in packs of 8.', 'A frog hops 50 centimetres each time.', 'Each roll has 100 tickets.']",
+          "U": "['strips', 'packs', 'hops', 'rolls']",
+          "W": "['stickers', 'pencils', 'centimetres', 'tickets']",
+          "total": "k * q"
+        },
+        "bands": {
+          "1": {
+            "qi": {
+              "choose": [
+                0,
+                3
+              ]
+            },
+            "k": {
+              "int": [
+                3,
+                6
+              ]
+            }
+          },
+          "3": {
+            "qi": {
+              "choose": [
+                1,
+                2
+              ]
+            },
+            "k": {
+              "int": [
+                6,
+                9
+              ]
+            }
+          }
+        },
+        "rep": "text-passage",
+        "prompt": "How many {at(U, qi)}?",
+        "say": "{at(S1, qi)} How many {at(U, qi)} make {total} {at(W, qi)}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "passage",
+            "text": "{at(S1, qi)} How many {at(U, qi)} make {total} {at(W, qi)}?"
+          }
+        },
+        "answer": "k",
+        "explain": "Count in {q}s to {total}: {join(map(range(1, k), it * q), ', ')}. That's {k} {at(U, qi)}.",
+        "misconceptions": [
+          {
+            "id": "total_not_groups",
+            "when": "response == total",
+            "example": "total",
+            "overlapOk": "the total is in the story: giving it back instead of the number of groups is the misconception"
           }
         ]
       }
@@ -526,6 +635,18 @@
       "description": "Uses a step of one or ten instead of the pattern's step (540, then 530 when the step is 50)",
       "reaction": "That step is the wrong size. Find the gap between two numbers next to each other: {answer}.",
       "hint": "How far is it from one number to the next?"
+    },
+    {
+      "id": "groups_not_total",
+      "description": "Gives the number of groups instead of the total (6 spiders with 8 legs each → 6)",
+      "reaction": "That's how many groups there are. Count in steps, once for each group: {answer}.",
+      "hint": "How many are in each group? Count in that step."
+    },
+    {
+      "id": "total_not_groups",
+      "description": "Gives the total instead of the number of jumps or groups (hops of 50 to reach 300 → 300)",
+      "reaction": "That's the total. The question asks how many jumps or groups: {answer}.",
+      "hint": "Count in steps up to the total. How many steps did you make?"
     }
   ]
 }

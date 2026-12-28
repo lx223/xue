@@ -2,7 +2,8 @@ import { loadCatalog } from "../src/catalog";
 import { migrateEvents } from "../src/core/events/migrate";
 import { EVENTS_KEY, LocalStorageEventLog, type KeyValueStore } from "../src/core/events/store";
 import type { TutorEvent } from "../src/core/events/types";
-import { computeMastery } from "../src/core/learner/mastery";
+import { computeMastery, knownNow } from "../src/core/learner/mastery";
+import { wardrobe } from "../src/core/pip/wardrobe";
 import aliases from "../src/curriculum/aliases.json";
 
 const { curriculum: CURRICULUM } = await loadCatalog(["MA"]);
@@ -65,5 +66,36 @@ describe("event-log migration", () => {
   it("mastery also reads un-migrated ids through curriculum aliases", () => {
     const m = computeMastery(V1_LOG, CURRICULUM);
     expect(m.get("MA.Y2.NPV.2.k1")!.state).toBe("secure");
+  });
+});
+
+// "MA.Y3.AS.2.k1" was joined into "MA.Y3.AS.2.k3" (column addition, with and without an exchange).
+describe("a child who learnt lessons that are now one", () => {
+  const JOINED = "MA.Y3.AS.2.k3";
+  const FOLDED = "MA.Y3.AS.2.k1";
+  const DAY_1 = Date.UTC(2026, 11, 1);
+  const result = (unit: string, stage: "quiz" | "check" | "revisit", outcome: string, at = DAY_1): TutorEvent => ({ id: `${unit}-${stage}-${at}`, at, type: "stage_result", unit, stage, outcome });
+  const now = (...log: TutorEvent[]) => {
+    const { events } = migrateEvents(log, aliases);
+    return { events, state: computeMastery(events, CURRICULUM).get(JOINED)!.state, known: knownNow(events, CURRICULUM), choices: wardrobe(events).choices };
+  };
+
+  it("knows the joined lesson, whichever of the two they learnt", () => {
+    expect(now(result(FOLDED, "quiz", "pass"))).toMatchObject({ state: "secure", known: 1, choices: 2 });
+    expect(now(result(JOINED, "quiz", "pass"))).toMatchObject({ state: "secure", known: 1, choices: 2 });
+  });
+
+  it("keeps both towards the reward and Pip's decorations", () => {
+    const both = [result(FOLDED, "quiz", "pass"), result(JOINED, "check", "known", DAY_1 + 1)];
+    const joined = now(...both);
+    expect(joined).toMatchObject({ state: "secure", known: 2, choices: 3 });
+    expect(migrateEvents(joined.events, aliases)).toEqual({ events: joined.events, changed: 0 });
+  });
+
+  it("keeps their re-checks, passed or not", () => {
+    const passed = now(result(FOLDED, "quiz", "pass"), result(FOLDED, "revisit", "pass", DAY_1 + 1));
+    expect(passed.state).toBe("learnt");
+    const forgot = now(result(FOLDED, "quiz", "pass"), result(FOLDED, "revisit", "fail", DAY_1 + 1));
+    expect(forgot).toMatchObject({ state: "needs_review", known: 0, choices: 2 });
   });
 });

@@ -1,21 +1,22 @@
 {
   "unit": "MA.Y3.AS.4.k2",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "reviewed": false,
-  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b04",
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b04; joined with MA.Y3.AS.4.k3, 2026-12-28",
   "sources": [
     "NC Y3 maths statutory text (OGL): solve problems, including missing number problems, using number facts, place value, and more complex addition and subtraction",
-    "KP description MA.Y3.AS.4.k2"
+    "KP description MA.Y3.AS.4.k2",
+    "KP description MA.Y3.AS.4.k3"
   ],
   "meta": {
     "title": "Take away facts to 20"
   },
-  "intro": "Today: take away within 20 by going back to ten.",
-  "win": "You know your take away facts to 20, {name}! Back to ten, then the rest.",
-  "parentTip": "put 15 spoons on the table and hide some under a tea towel. How many are hidden? Talk about going back to 10 first.",
+  "intro": "Today: take away within 20 by going back to ten, then mix it with adding.",
+  "win": "You know your take away facts to 20, {name}, and you read the sign first!",
+  "parentTip": "put 15 spoons on the table and hide some under a tea towel. How many are hidden? Then say the adding fact that goes with it.",
   "episode": {
     "id": "as4-k2-main",
-    "title": "Back to ten",
+    "title": "Take away facts to 20",
     "beats": [
       {
         "scene": "Show",
@@ -92,28 +93,51 @@
       {
         "scene": "Caption",
         "props": {
-          "text": "13 − 9"
+          "text": "9 + 6 = 15",
+          "sub": "15 − 6 = 9"
         },
-        "seconds": 4,
-        "say": "Your turn. What is 13 take away 9?",
+        "seconds": 9,
+        "say": "9 + 6 = 15. And if the 6 go away, 9 are left: 15 − 6 = 9. One fact gives you the other!"
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "+ or − ?",
+          "sub": "read the sign first"
+        },
+        "seconds": 5,
+        "say": "Some facts add and some take away. Read the sign first, then use what you know."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "7 + 6    13 − 6"
+        },
+        "seconds": 5,
+        "say": "Your turn. Fill in both facts: 7 add 6, and 13 take away 6.",
         "yourTurn": {
           "widget": {
-            "type": "number-entry",
+            "type": "fill-blanks",
             "show": {
-              "kind": "equation",
-              "parts": [
-                13,
-                "−",
-                9,
-                "=",
-                null
-              ]
-            }
+              "kind": "none"
+            },
+            "text": "7 + 6 = {0}    13 − 6 = {1}",
+            "blanks": [
+              {
+                "input": "number"
+              },
+              {
+                "input": "number"
+              }
+            ]
           },
-          "answer": 4,
+          "answer": [
+            13,
+            7
+          ],
           "react": {
-            "correct": "Yes! Take 3 to reach 10, then 6 more: 4. And 9 + 4 = 13 checks it.",
-            "other": "From 13, take 3 to get to 10. Then take 6 more. That leaves 4."
+            "correct": "Yes! 7 + 6 = 13, so 13 − 6 = 7.",
+            "other": "7 + 6 = 13. Take the 6 away again and 7 are left: 13 − 6 = 7."
           }
         }
       }
@@ -152,97 +176,6 @@
     ]
   },
   "items": [
-    {
-      "generator": "template",
-      "params": {
-        "vars": {
-          "kind": {
-            "choose": [
-              "bridge",
-              "bridge",
-              "double",
-              "zero",
-              "all",
-              "tidy"
-            ]
-          },
-          "r": {
-            "int": [
-              0,
-              99
-            ]
-          },
-          "q": {
-            "int": [
-              0,
-              99
-            ]
-          },
-          "o": "1 + r % 8",
-          "a": "kind == 'bridge' ? 10 + o : (kind == 'double' ? 2 * (2 + r % 8) : (kind == 'zero' || kind == 'all' ? 2 + r % 18 : 11 + r % 9))",
-          "b": "kind == 'bridge' ? o + 1 + q % (9 - o) : (kind == 'double' ? a / 2 : (kind == 'zero' ? 0 : (kind == 'all' ? a : 1 + q % (a - 10))))",
-          "oa": "ones(a)"
-        },
-        "bands": {
-          "1": {
-            "kind": {
-              "choose": [
-                "tidy",
-                "zero",
-                "all",
-                "double"
-              ]
-            }
-          },
-          "3": {
-            "kind": {
-              "choose": [
-                "bridge",
-                "bridge",
-                "double",
-                "bridge"
-              ]
-            }
-          }
-        },
-        "rep": "symbols",
-        "prompt": "{a} − {b} = ?",
-        "say": "What is {a} take away {b}?",
-        "widget": {
-          "type": "number-entry",
-          "show": {
-            "kind": "equation",
-            "parts": [
-              "{a}",
-              "−",
-              "{b}",
-              "=",
-              null
-            ]
-          }
-        },
-        "answer": "a - b",
-        "explain": "{kind == 'zero' ? 'Taking away 0 takes nothing, so ' + a + ' stays ' + a : (kind == 'all' ? 'Taking away all ' + a + ' leaves none: 0' : (a > 10 && b > oa ? 'Take away ' + oa + ' to reach 10, then ' + (b - oa) + ' more leaves ' + (a - b) : (kind == 'double' ? 'Double ' + b + ' is ' + a + ', so ' + a + ' − ' + b + ' = ' + b : a + ' − ' + b + ' = ' + (a - b) + '. The 10 stays and ' + b + ' comes off the ' + oa)))}.",
-        "misconceptions": [
-          {
-            "id": "minus_zero_is_zero",
-            "when": "kind == 'zero' && response == 0",
-            "example": "kind == 'zero' ? 0 : a - b",
-            "overlapOk": "the wrong answer 0 is the 0 in the question, and that copy is the misconception (taking away nothing read as leaving nothing)"
-          },
-          {
-            "id": "smaller_from_larger",
-            "when": "a > 10 && b < 10 && b > oa && b != 2 * oa && response == 10 + b - oa",
-            "example": "a > 10 && b < 10 && b > oa && b != 2 * oa ? 10 + b - oa : a - b"
-          },
-          {
-            "id": "added",
-            "when": "b > 0 && response == a + b",
-            "example": "b > 0 ? a + b : a - b"
-          }
-        ]
-      }
-    },
     {
       "generator": "template",
       "params": {
@@ -315,6 +248,234 @@
           }
         ]
       }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": {
+            "choose": [
+              "ab",
+              "at",
+              "sb",
+              "st"
+            ]
+          },
+          "r": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "q": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "x": "kind == 'ab' || kind == 'sb' ? 2 + r % 8 : 1 + r % 8",
+          "y": "kind == 'ab' || kind == 'sb' ? 11 - x + q % (x - 1) : 1 + q % (10 - x)",
+          "w": "x + y",
+          "isadd": "kind == 'ab' || kind == 'at'",
+          "a": "isadd ? x : w",
+          "b": "y",
+          "op": "isadd ? '+' : '−'",
+          "ans": "isadd ? w : x",
+          "big": "max(x, y)",
+          "small": "min(x, y)",
+          "ow": "ones(w)"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "at",
+                "st"
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "ab",
+                "sb",
+                "sb",
+                "ab"
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "{a} {op} {b} = ?",
+        "say": "What is {a} {isadd ? 'add' : 'take away'} {b}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "equation",
+            "parts": [
+              "{a}",
+              "{op}",
+              "{b}",
+              "=",
+              null
+            ]
+          }
+        },
+        "answer": "ans",
+        "explain": "{isadd ? (w > 10 ? big + ' and ' + (10 - big) + ' make 10, then ' + (small - 10 + big) + ' more makes ' + w : 'Count on ' + small + ' from ' + big + ': ' + w) : (w > 10 && y > ow ? 'Take away ' + ow + ' to reach 10, then ' + (y - ow) + ' more leaves ' + x : w + ' − ' + y + ' = ' + x + ', because ' + x + ' + ' + y + ' = ' + w)}.",
+        "misconceptions": [
+          {
+            "id": "added",
+            "when": "!isadd && response == w + y",
+            "example": "!isadd ? w + y : ans"
+          },
+          {
+            "id": "subtracted",
+            "when": "isadd && x != y && x != 2 * y && y != 2 * x && response == abs(x - y)",
+            "example": "isadd && x != y && x != 2 * y && y != 2 * x ? abs(x - y) : ans"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": {
+            "choose": [
+              "b",
+              "b",
+              "t"
+            ]
+          },
+          "m": {
+            "choose": [
+              0,
+              1
+            ]
+          },
+          "r": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "q": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "x": "kind == 'b' ? 2 + r % 8 : 1 + r % 8",
+          "y": "kind == 'b' ? 11 - x + q % (x - 1) : 1 + q % (10 - x)",
+          "w": "x + y"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "t"
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "b"
+              ]
+            }
+          }
+        },
+        "rep": "part-whole",
+        "prompt": "Find the missing number.",
+        "say": "{m == 0 ? 'The whole is ' + w + '. One part is ' + x + '. What is the other part?' : 'The parts are ' + x + ' and ' + y + '. What is the whole?'}",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "part_whole",
+            "whole": "{m == 0 ? w : null}",
+            "parts": [
+              "{x}",
+              "{m == 0 ? null : y}"
+            ]
+          }
+        },
+        "answer": "m == 0 ? y : w",
+        "explain": "{m == 0 ? 'Take the part from the whole: ' + w + ' − ' + x + ' = ' + y : 'Add the parts: ' + x + ' + ' + y + ' = ' + w}.",
+        "misconceptions": [
+          {
+            "id": "added",
+            "when": "m == 0 && response == w + x",
+            "example": "m == 0 ? w + x : w"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "kind": {
+            "choose": [
+              "b",
+              "b",
+              "t"
+            ]
+          },
+          "r": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "q": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "x": "kind == 'b' ? 2 + r % 8 : 1 + r % 8",
+          "y": "kind == 'b' ? 11 - x + q % (x - 1) : 1 + q % (10 - x)",
+          "w": "x + y"
+        },
+        "bands": {
+          "1": {
+            "kind": {
+              "choose": [
+                "t"
+              ]
+            }
+          },
+          "3": {
+            "kind": {
+              "choose": [
+                "b"
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "Fill in both facts.",
+        "say": "Fill in both facts. {x} add {y}, and {w} take away {y}.",
+        "widget": {
+          "type": "fill-blanks",
+          "show": {
+            "kind": "none"
+          },
+          "text": "{x} + {y} = {{0}}    {w} − {y} = {{1}}",
+          "blanks": [
+            {
+              "input": "number"
+            },
+            {
+              "input": "number"
+            }
+          ]
+        },
+        "answer": "[w, x]",
+        "answerText": "{x} + {y} = {w} and {w} − {y} = {x}",
+        "explain": "{x} + {y} = {w}. Take the {y} away again and {x} is left: {w} − {y} = {x}."
+      }
     }
   ],
   "misconceptions": [
@@ -326,15 +487,15 @@
     },
     {
       "id": "added",
-      "description": "Adds the two numbers in a take away fact (13 − 9 → 22)",
-      "reaction": "The sign is take away, so the answer is smaller than the first number. It's {answer}.",
-      "hint": "Should the answer be more or less than the first number?"
+      "description": "Adds when the fact or the model asks to take away (14 − 5 → 19)",
+      "reaction": "Taking away, or finding a missing part, gives a smaller number. It's {answer}.",
+      "hint": "Should the answer be more or less than the biggest number?"
     },
     {
-      "id": "minus_zero_is_zero",
-      "description": "Thinks taking away 0 leaves 0 (writes 12 − 0 = 0), mixing up 'take away nothing' with 'take away all'",
-      "reaction": "Taking away 0 takes nothing away, so all of them stay. It's {answer}.",
-      "hint": "If you take away nothing, how many are still there?"
+      "id": "subtracted",
+      "description": "Takes the smaller number from the larger in an adding fact (8 + 3 → 5)",
+      "reaction": "The sign is +, so put the two numbers together. It's {answer}.",
+      "hint": "Is the sign + or −?"
     }
   ]
 }

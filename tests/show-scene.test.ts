@@ -66,7 +66,7 @@ walk(Object.values(packs));
 const sampleFor = (kind: string) =>
   [...EXTRA, ...harvested].filter((v) => v.kind === kind && !check(VISUAL_SCHEMA, v).length);
 
-const render = (v: Visual) => renderToStaticMarkup(h(ShowContent, { visual: v, t: 1 }));
+const render = (v: Visual, t = 1) => renderToStaticMarkup(h(ShowContent, { visual: v, t }));
 const BLANK = render({ kind: "none" }).length;
 
 describe("Show scene draws every visual", () => {
@@ -82,4 +82,12 @@ describe("Show scene draws every visual", () => {
       }
     });
   }
+
+  it("things in groups appear one by one, in groups that are there from the start", () => {
+    const groups: Visual = { kind: "objects", count: 12, groups: 3 };
+    const [start, half, end] = [0, 1 / 3, 1].map((t) => render(groups, t));
+    const boxes = (html: string) => html.match(/viewBox="[^"]*"|<rect[^>]*>/g);
+    expect(boxes(start)).toEqual(boxes(end));
+    expect([start, half, end].map((html) => html.match(/<circle/g)?.length ?? 0)).toEqual([0, 6, 12]);
+  });
 });

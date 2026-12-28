@@ -1,21 +1,22 @@
 {
   "unit": "MA.Y3.MD.2.k4",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "reviewed": false,
-  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b06",
+  "draftedBy": "content agent (Claude), 2026-12-15, Y3 batch b06; joined with MA.Y3.MD.2.k6, 2026-12-28",
   "sources": [
     "NC Y3 maths statutory text (OGL): write and calculate mathematical statements for multiplication and division using the multiplication tables that they know, including for two-digit numbers times one-digit numbers, using mental and progressing to formal written methods",
-    "KP description MA.Y3.MD.2.k4"
+    "KP description MA.Y3.MD.2.k4",
+    "KP description MA.Y3.MD.2.k6"
   ],
   "meta": {
     "title": "Share, group and divide"
   },
-  "intro": "Today: we write sharing and grouping as a division, and link it to a times fact.",
-  "win": "You can write a division and check it with a times fact, {name}!",
-  "parentTip": "share 24 pasta shapes onto 3 plates, one at a time. Say 24 ÷ 3 = 8, then check: 3 plates of 8 is 24.",
+  "intro": "Today: we show sharing, grouping and equal jumps as a division.",
+  "win": "You can write a division for sharing, for groups and for jumps, {name}!",
+  "parentTip": "share 24 buttons or dry pasta into bags of 4. How many bags? Say it as a division: 24 ÷ 4 = 6. Then check it: 6 × 4 = 24.",
   "episode": {
     "id": "md2-k4-main",
-    "title": "Pack the bags",
+    "title": "Share, group and divide",
     "beats": [
       {
         "scene": "Show",
@@ -134,6 +135,71 @@
             "other": "Use ÷ and start with the whole, 20. Groups of 4 make 5 groups: 20 ÷ 4 = 5."
           }
         }
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 24,
+          "start": 24,
+          "jumps": [
+            -8,
+            -8,
+            -8
+          ],
+          "labelEvery": 8
+        },
+        "seconds": 12,
+        "say": "Jumps can show it too. For 24 ÷ 8, jump back 8 each time: 16, 8, 0. That's 3 jumps, so 24 ÷ 8 = 3."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 32,
+            "step": 8,
+            "labelEvery": 8,
+            "marks": [
+              0,
+              8,
+              16,
+              24,
+              32
+            ]
+          }
+        },
+        "seconds": 4,
+        "say": "Your turn. Jumps of 8 go from 32 back to 0. Write the division.",
+        "yourTurn": {
+          "widget": {
+            "type": "equation-entry",
+            "show": {
+              "kind": "number_line",
+              "min": 0,
+              "max": 32,
+              "step": 8,
+              "labelEvery": 8,
+              "marks": [
+                0,
+                8,
+                16,
+                24,
+                32
+              ]
+            }
+          },
+          "answer": "32 ÷ 8 = 4",
+          "check": {
+            "kind": "equation",
+            "operation": "÷"
+          },
+          "react": {
+            "correct": "Yes! 4 jumps of 8 take 32 back to 0: 32 ÷ 8 = 4.",
+            "other": "Start with 32 and use ÷. Count the jumps of 8 back to 0: 4. So 32 ÷ 8 = 4."
+          }
+        }
       }
     ]
   },
@@ -165,6 +231,15 @@
         },
         "seconds": 5,
         "say": "3 groups of 5 fit into 15. So 15 ÷ 5 = 3, and 3 × 5 = 15."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "15 ÷ 5 = 3",
+          "sub": "3 groups of 5"
+        },
+        "seconds": 5,
+        "say": "Each group is like one jump of 5. There are 3 groups, so 15 ÷ 5 = 3."
       }
     ]
   },
@@ -461,6 +536,99 @@
           }
         ]
       }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "dir": {
+            "choose": [
+              "back",
+              "along"
+            ]
+          },
+          "s": {
+            "choose": [
+              2,
+              3,
+              4,
+              5,
+              8,
+              10
+            ]
+          },
+          "k": {
+            "int": [
+              2,
+              8
+            ]
+          },
+          "p": "k * s"
+        },
+        "bands": {
+          "1": {
+            "s": {
+              "choose": [
+                2,
+                5,
+                10
+              ]
+            },
+            "k": {
+              "int": [
+                2,
+                5
+              ]
+            }
+          },
+          "3": {
+            "s": {
+              "choose": [
+                3,
+                4,
+                8
+              ]
+            },
+            "k": {
+              "int": [
+                6,
+                10
+              ]
+            }
+          }
+        },
+        "rep": "number-line",
+        "prompt": "{dir == 'back' ? 'Jump back in ' + s + 's from ' + p + ' to 0.' : 'Jump in ' + s + 's from 0 to ' + p + '.'} How many jumps?",
+        "say": "{dir == 'back' ? 'Start at ' + p + ' and jump back in ' + s + 's to 0.' : 'Start at 0 and jump in ' + s + 's to ' + p + '.'} How many jumps is that?",
+        "widget": {
+          "type": "number-line-read",
+          "line": {
+            "min": 0,
+            "max": "{p}",
+            "step": "{s}",
+            "labelEvery": "{s}",
+            "arrow": "{p}",
+            "marks": "{range(0, p, s)}"
+          }
+        },
+        "answer": "k",
+        "answerText": "{k} jumps. {p} divided by {s} is {k}",
+        "explain": "{k} jumps of {s} fit between 0 and {p}. So {p} ÷ {s} = {k}.",
+        "misconceptions": [
+          {
+            "id": "gave_divisor",
+            "when": "abs(s - k) > 1 && response == s",
+            "example": "abs(s - k) > 1 ? s : answer",
+            "overlapOk": "Answering with the shown jump size instead of counting jumps is the misconception itself."
+          },
+          {
+            "id": "total_not_groups",
+            "when": "response == p",
+            "example": "p",
+            "overlapOk": "Giving back the shown total instead of counting jumps is the misconception itself."
+          }
+        ]
+      }
     }
   ],
   "misconceptions": [
@@ -473,14 +641,14 @@
     {
       "id": "gave_divisor",
       "description": "Answers with the number of groups or group size given in the question (24 shared into 4 groups → 4)",
-      "reaction": "That number is in the question. Use a times fact to divide: {answer}.",
-      "hint": "Which times fact uses both numbers in the question?"
+      "reaction": "That's the number we divide by. The answer is how many of them, or how many in each: {answer}.",
+      "hint": "Which number is the size of each group or jump? Now count the groups."
     },
     {
       "id": "total_not_groups",
       "description": "Gives the whole amount instead of the number in each group or the number of groups (24 shared into 4 groups → 24)",
       "reaction": "That's the whole amount before dividing. Split it up: {answer}.",
-      "hint": "After sharing, how many are in just one group?"
+      "hint": "Is the answer bigger or smaller than the whole amount?"
     },
     {
       "id": "commutes_division",
