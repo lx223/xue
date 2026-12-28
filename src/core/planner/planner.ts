@@ -3,7 +3,7 @@ import type { TutorEvent } from "../events/types";
 import { SUBJECTS, yearRank } from "../curriculum/ids";
 import { effectivePrereqs, findUnit, unitsInOrder } from "../curriculum/graph";
 import { placeOf } from "../journeys/journeys";
-import { assumedKnown, unitRankFor, yearCeilings, type LearnerScope } from "./scope";
+import { assumedKnown, subjectProgress, unitRankFor, yearCeilings, type LearnerScope } from "./scope";
 import type { Mastery } from "../learner/mastery";
 import { computeMastery, isSecureOrBetter } from "../learner/mastery";
 
@@ -48,26 +48,25 @@ export function chosenCandidate(unit: UnitId, m: Mastery | undefined): Candidate
 export const LESSONS_PER_TURN = 3;
 
 /**
- * Subjects take turns. A turn is a few lessons, and a subject keeps its turn while just one lesson of its journey is left.
- * Then it's the subject taught longest ago (ties: subject order). Lessons to teach again after a failed re-check still go
- * first. Within a subject, the journey the child is on goes before the others, and gaps from earlier years before that.
+ * Subjects take turns, so that they all finish the school year at about the same time. A turn is a few lessons, and a subject
+ * keeps its turn while just one lesson of its journey is left. Then it goes to the subject with the smallest share of its
+ * year learnt, other than the one that just had it. A subject that has finished the year waits for the others before it
+ * goes on to the next one. Lessons to teach again after a failed re-check still go first. Within a subject, the journey the
+ * child is on goes before the others, and gaps from earlier years before that.
  * The chapters of a storyline are nobody's turn, and don't change which journey the child is on.
  */
-export function takeTurns(learn: Candidate[], c: Curriculum, events: TutorEvent[]): Candidate[] {
-  const lastTaught = new Map<string, number>();
+export function takeTurns(learn: Candidate[], c: Curriculum, events: TutorEvent[], opts: EligibleOptions = {}): Candidate[] {
   const lastNew = new Map<string, UnitId>(); // the last new lesson in each subject
   let turn: { subject: string; lessons: number } | undefined;
   for (const e of events) {
-    if (e.type === "lesson_started" && e.flow === "learn" && !e.storyline) {
-      const u = findUnit(c, e.unit);
-      if (!u) continue;
-      turn = { subject: u.subject, lessons: turn?.subject === u.subject ? turn.lessons + 1 : 1 };
-      lastNew.set(u.subject, u.id);
-    }
-    if (e.type !== "stage_result" || e.stage === "revisit" || e.stage === "practise") continue; // neither teaches anything new
-    const subject = findUnit(c, e.unit)?.subject;
-    if (subject) lastTaught.set(subject, Math.max(lastTaught.get(subject) ?? 0, e.at));
+    if (e.type !== "lesson_started" || e.flow !== "learn" || e.storyline) continue;
+    const u = findUnit(c, e.unit);
+    if (!u) continue;
+    turn = { subject: u.subject, lessons: turn?.subject === u.subject ? turn.lessons + 1 : 1 };
+    lastNew.set(u.subject, u.id);
   }
+  const mastery = computeMastery(events, c);
+  const progress = subjectProgress(c, mastery, opts.scope, opts.teachable ?? (() => true));
   const units = new Map(learn.map((x) => [x.unit, findUnit(c, x.unit)!]));
   const current = (u: Unit) => {
     const last = lastNew.get(u.subject);
@@ -76,15 +75,16 @@ export function takeTurns(learn: Candidate[], c: Curriculum, events: TutorEvent[
   };
   const oneLeft = (subject: string) => {
     const journey = placeOf(c, lastNew.get(subject)!)?.journey;
-    const mastery = computeMastery(events, c);
     return journey?.lessons.filter((l) => !isSecureOrBetter(mastery.get(l.unit))).length === 1;
   };
-  const staysWith = turn && (turn.lessons < LESSONS_PER_TURN || (turn.lessons === LESSONS_PER_TURN && oneLeft(turn.subject))) ? turn.subject : undefined;
+  const keepsTurn = !!turn && (turn.lessons < LESSONS_PER_TURN || (turn.lessons === LESSONS_PER_TURN && oneLeft(turn.subject)));
   const subjects = Object.keys(SUBJECTS);
   const key = (x: Candidate): number[] => {
     const u = units.get(x.unit)!;
     if (x.flow === "relearn") return [0];
-    return [1, u.subject === staysWith ? -1 : (lastTaught.get(u.subject) ?? 0), subjects.indexOf(u.subject), yearRank(u.year), current(u) ? 0 : 1];
+    const { years, share } = progress.get(u.subject)!;
+    const place = u.subject !== turn?.subject ? 1 : keepsTurn ? 0 : 2;
+    return [1, years, place, share, subjects.indexOf(u.subject), yearRank(u.year), current(u) ? 0 : 1];
   };
   return learn
     .map((x, i) => ({ x, key: [...key(x), i] }))

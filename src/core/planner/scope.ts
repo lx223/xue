@@ -70,6 +70,39 @@ export function yearCeilings(
   return out;
 }
 
+/** How far a child has got in a subject. */
+export interface SubjectProgress {
+  /** School years finished, counted from the child's own. */
+  years: number;
+  /** Share learnt of the year they are on. Gaps from earlier years count towards the child's own year. */
+  share: number;
+}
+
+/** How far the child has got in each subject. Without a scope, all of a subject's lessons count as one year. */
+export function subjectProgress(
+  c: Curriculum,
+  mastery: Map<UnitId, Mastery>,
+  scope: LearnerScope | undefined,
+  teachable: (id: UnitId) => boolean,
+): Map<string, SubjectProgress> {
+  const ceilings = scope && yearCeilings(c, mastery, scope, teachable);
+  const counts = new Map<string, { learnt: number; all: number }>();
+  for (const u of c.units) {
+    if (!teachable(u.id)) continue;
+    if (scope) {
+      const ceiling = ceilings![u.subject];
+      const rank = unitRankFor(c, u, scope.year);
+      const gap = ceiling === yearRank(scope.year) && rank < ceiling && !assumedKnown(c, u, mastery.get(u.id), scope);
+      if (rank !== ceiling && !gap) continue;
+    }
+    const n = counts.get(u.subject) ?? { learnt: 0, all: 0 };
+    n.all++;
+    if (isSecureOrBetter(mastery.get(u.id))) n.learnt++;
+    counts.set(u.subject, n);
+  }
+  return new Map([...counts].map(([s, n]) => [s, { years: scope ? ceilings![s] - yearRank(scope.year) : 0, share: n.learnt / n.all }]));
+}
+
 /** Below the child's year, never started and not flagged as a gap: treated as already known. */
 export function assumedKnown(c: Curriculum, u: Unit, m: Mastery | undefined, scope: LearnerScope): boolean {
   return unitRankFor(c, u, scope.year) < yearRank(scope.year) && (!m || (m.state === "unknown" && !m.gap));

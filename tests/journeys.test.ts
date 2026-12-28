@@ -79,7 +79,7 @@ function child(subjects = ["MA"], seed = 1) {
     add: (...events: TutorEventBody[]) => events.forEach((e) => log.append(e, ++clock.t)),
     session: (chosen?: string, policy: Policy = alwaysRight) => drive(runSession({ ...deps, chosen }), policy),
     finale: (policy: Policy = alwaysRight) => drive(runFinaleSession(deps, PENCILS), policy),
-    next: () => takeTurns(eligible(C, mastery(), clock.t, { teachable, scope }).learn, C, log.all())[0]?.unit,
+    next: () => takeTurns(eligible(C, mastery(), clock.t, { teachable, scope }).learn, C, log.all(), { teachable, scope })[0]?.unit,
   };
 }
 const known = (unit: string): TutorEventBody[] => [

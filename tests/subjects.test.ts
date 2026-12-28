@@ -2,13 +2,14 @@
 import { loadKnowledgePoints, type KnowledgePointFile } from "../src/core/curriculum/kp";
 import { MemoryEventLog } from "../src/core/events/store";
 import type { TutorEventBody } from "../src/core/events/types";
+import type { Curriculum } from "../src/core/curriculum/types";
 import { computeMastery } from "../src/core/learner/mastery";
-import { eligible, takeTurns } from "../src/core/planner/planner";
-import { yearUnits, type LearnerScope } from "../src/core/planner/scope";
+import { eligible, LESSONS_PER_TURN, takeTurns } from "../src/core/planner/planner";
+import { subjectProgress, yearUnits, type LearnerScope } from "../src/core/planner/scope";
 import { placementScope } from "../src/core/session/placement";
 import { subjectsFor } from "../src/ui/services";
 
-const file = (subject: string, year: string): KnowledgePointFile => ({
+const file = (subject: string, year: string, lessons = 2): KnowledgePointFile => ({
   subject,
   year,
   source: "test",
@@ -18,7 +19,7 @@ const file = (subject: string, year: string): KnowledgePointFile => ({
       strand: "AA",
       statement_id: "s",
       statement_text: "t",
-      knowledge_points: ["k1", "k2"].map((k) => ({
+      knowledge_points: Array.from({ length: lessons }, (_, i) => `k${i + 1}`).map((k) => ({
         id: `${subject}.${year}.AA.1.${k}`,
         title: k,
         description: k,
@@ -30,6 +31,8 @@ const file = (subject: string, year: string): KnowledgePointFile => ({
   ],
 });
 const { curriculum: C } = loadKnowledgePoints([file("MA", "Y5"), file("EN", "Y5"), file("SC", "Y1")]);
+/** A lesson Pip has taught. */
+const taught = (unit: string, stage: "check" | "quiz" = "check", outcome = "known"): TutorEventBody[] => [{ type: "lesson_started", unit, flow: "learn" }, result(unit, stage, outcome)];
 const scope = (year: string): LearnerScope => ({ year, subjects: ["MA", "EN", "SC"] });
 const logOf = (...events: TutorEventBody[]) => {
   const log = new MemoryEventLog();
@@ -37,11 +40,13 @@ const logOf = (...events: TutorEventBody[]) => {
   return log.all();
 };
 const result = (unit: string, stage: "check" | "quiz" | "revisit", outcome: string): TutorEventBody => ({ type: "stage_result", unit, stage, outcome });
-const next = (...events: TutorEventBody[]) => {
+/** What Pip would teach a Year 5 child, in order. */
+const nextFrom = (c: Curriculum, events: TutorEventBody[]) => {
   const log = logOf(...events);
-  const { learn } = eligible(C, computeMastery(log, C), 100, { scope: scope("Y5") });
-  return takeTurns(learn, C, log).map((x) => x.unit);
+  const { learn } = eligible(c, computeMastery(log, c), 100, { scope: scope("Y5") });
+  return takeTurns(learn, c, log, { scope: scope("Y5") }).map((x) => x.unit);
 };
+const next = (...events: TutorEventBody[]) => nextFrom(C, events);
 
 it("waits for a lesson in another subject only if the child is learning that subject", () => {
   const maths = file("MA", "Y5");
@@ -59,15 +64,49 @@ describe("subjects take turns", () => {
     expect(next()).toEqual(["MA.Y5.AA.1.k1", "MA.Y5.AA.1.k2", "EN.Y5.AA.1.k1", "EN.Y5.AA.1.k2"]);
   });
 
-  it("moves on to the subject taught longest ago, whether or not the lesson went well", () => {
-    expect(next(result("MA.Y5.AA.1.k1", "check", "known"))[0]).toBe("EN.Y5.AA.1.k1");
-    expect(next(result("MA.Y5.AA.1.k1", "quiz", "fail"))[0]).toBe("EN.Y5.AA.1.k1");
-    expect(next(result("MA.Y5.AA.1.k1", "check", "known"), result("EN.Y5.AA.1.k1", "check", "known"))[0]).toBe("MA.Y5.AA.1.k2");
+  const FAILED_TURN = Array.from({ length: LESSONS_PER_TURN }, () => taught("MA.Y5.AA.1.k1", "quiz", "fail")).flat();
+
+  it("moves on after a turn, even if the lessons didn't go well", () => {
+    expect(next(...FAILED_TURN.slice(0, -2))[0]).toBe("MA.Y5.AA.1.k1");
+    expect(next(...FAILED_TURN)[0]).toBe("EN.Y5.AA.1.k1");
+    expect(next(...FAILED_TURN, ...taught("EN.Y5.AA.1.k1"), ...taught("EN.Y5.AA.1.k2"))[0]).toBe("MA.Y5.AA.1.k1");
   });
 
   it("puts a lesson that was forgotten first, and a re-check doesn't use up a turn", () => {
-    const events = [result("MA.Y5.AA.1.k1", "check", "known"), result("EN.Y5.AA.1.k1", "check", "known")];
-    expect(next(...events, result("EN.Y5.AA.1.k1", "revisit", "fail"))).toEqual(["EN.Y5.AA.1.k1", "MA.Y5.AA.1.k2", "EN.Y5.AA.1.k2"]);
+    const events = [...taught("MA.Y5.AA.1.k1"), ...taught("EN.Y5.AA.1.k1")];
+    expect(next(...events, result("MA.Y5.AA.1.k1", "revisit", "pass"))[0]).toBe("EN.Y5.AA.1.k2");
+    expect(next(...events, result("EN.Y5.AA.1.k1", "revisit", "fail"))[0]).toBe("EN.Y5.AA.1.k1");
+  });
+
+  describe("so that they all finish the year together", () => {
+    const { curriculum } = loadKnowledgePoints([file("MA", "Y5", 18), file("EN", "Y5", 15), file("SC", "Y5", 6), file("SC", "Y6", 4), file("MA", "Y4", 1)]);
+    /** The subject of each lesson, when Pip picks and every one goes well. */
+    const picks = (lessons: number, ...events: TutorEventBody[]) =>
+      Array.from({ length: lessons }, () => {
+        const unit = nextFrom(curriculum, events)[0];
+        events.push(...taught(unit));
+        return unit;
+      });
+
+    it("a subject with more lessons gets more turns, but never two in a row while the others have some left", () => {
+      const units = picks(39);
+      const turns = units.filter((_, i) => i % LESSONS_PER_TURN === 0).map((u) => u.slice(0, 2));
+      expect(turns).toEqual(["MA", "EN", "SC", "MA", "EN", "MA", "EN", "MA", "SC", "EN", "MA", "EN", "MA"]);
+    });
+
+    it("none starts the next year until they have all finished this one", () => {
+      const years = picks(43).map((u) => u.slice(0, 5));
+      expect(years.slice(0, 39).filter((y) => !y.endsWith("Y5"))).toEqual([]);
+      expect(years.slice(39)).toEqual(Array(4).fill("SC.Y6"));
+    });
+
+    it("a gap from an earlier year is part of the child's own year", () => {
+      const gap: TutorEventBody = { type: "placement_result", unit: "MA.Y4.AA.1.k1", outcome: "gap" };
+      const progress = (...events: TutorEventBody[]) => subjectProgress(curriculum, computeMastery(logOf(...events), curriculum), scope("Y5"), () => true).get("MA");
+      expect(picks(2, gap)).toEqual(["MA.Y4.AA.1.k1", "MA.Y5.AA.1.k1"]);
+      expect(progress(gap, ...taught("MA.Y5.AA.1.k1"))).toEqual({ years: 0, share: 1 / 19 });
+      expect(progress(gap, ...taught("MA.Y4.AA.1.k1"), ...taught("MA.Y5.AA.1.k1"))).toEqual({ years: 0, share: 2 / 19 });
+    });
   });
 });
 

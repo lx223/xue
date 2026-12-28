@@ -19,7 +19,7 @@ import { makeRng } from "../src/core/util/rng";
 import { THEMES } from "../src/content";
 import { alwaysRight, alwaysWrong, drive } from "./helpers";
 
-const cat = await loadCatalog(["MA", "EN"]);
+const cat = await loadCatalog(["MA", "EN", "SC"]);
 const C = cat.curriculum;
 const legacy = Object.values(aliases);
 const K1 = "MA.Y2.NPV.2.k1";
@@ -89,6 +89,32 @@ describe("year-qualified scheduling", () => {
     const y12 = findUnit(C, "EN.Y12.RC.1.k1")!;
     expect(unitRankFor(C, y12, "Y13")).toBe(13);
     expect(unitRankFor(C, y12, "Y12")).toBe(12);
+  });
+});
+
+describe("nothing right on the opening questions", () => {
+  // K1 builds on a lesson from the year before.
+  const start = (scope: LearnerScope, ...before: TutorEvent[]) => session(scope, alwaysWrong, new MemoryEventLog([placed(Y2_MATHS), ...before]));
+  const results = (log: MemoryEventLog) => log.all().flatMap((e) => (e.type === "lesson_ended" ? [[e.unit, e.result]] : []));
+
+  it("goes back to an earlier lesson that Pip only assumed the child knew", () => {
+    const { log } = start(Y2_MATHS);
+    expect(results(log)).toEqual([[K1, "step_back"]]);
+    expect(learnable(log.all(), Y2_MATHS)[0]).toBe(Y1_PREREQ);
+  });
+
+  it("teaches the lesson if the child has learnt that earlier one in Pip, which still counts as learnt", () => {
+    const { log } = start(Y2_MATHS, known(Y1_PREREQ));
+    expect(results(log)).toEqual([[K1, "struggling"]]);
+    expect(computeMastery(log.all(), C).get(Y1_PREREQ)!.state).toBe("secure");
+  });
+
+  it("teaches the lesson if the earlier one is in a subject the child isn't learning in Pip", () => {
+    const science = "SC.Y3.WS.3.k1"; // builds on a maths lesson about reading scales
+    const log = new MemoryEventLog();
+    const deps = { ...depsFor({ year: "Y3", subjects: ["SC"] }, log), packs: { [science]: clone(science), "MA.Y3.M.1.k11": clone("MA.Y3.M.1.k11") } };
+    drive(runSession(deps), alwaysWrong);
+    expect(results(log)).toEqual([[science, "struggling"]]);
   });
 });
 

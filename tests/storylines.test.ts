@@ -88,7 +88,10 @@ function child(on = CORE, seed = 1) {
     session: (storyline?: Storyline, policy: Policy = alwaysRight) => drive(runSession({ ...deps, storyline }), policy),
     finale: () => drive(runFinaleSession(deps, PERCY), alwaysRight),
     on: () => storylineOn(C, mastery(), log.all(), scope),
-    planned: () => takeTurns(eligible(C, mastery(), clock.t, { teachable: (u) => packs[u] !== undefined, scope }).learn, C, log.all())[0]?.unit,
+    planned: () => {
+      const inPlay = { teachable: (u: string) => packs[u] !== undefined, scope };
+      return takeTurns(eligible(C, mastery(), clock.t, inPlay).learn, C, log.all(), inPlay)[0]?.unit;
+    },
   };
 }
 const known = (unit: string, storyline?: string): TutorEventBody[] => [

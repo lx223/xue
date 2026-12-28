@@ -103,8 +103,9 @@ export function* runSession(d: SessionDeps): Generator<Step, SessionSummary, Ste
     planFrom = computeMastery(d.log.all(), d.curriculum);
   }
 
-  const elig = eligible(d.curriculum, planFrom, d.clock.now(), { teachable, scope: d.scope });
-  elig.learn = takeTurns(elig.learn, d.curriculum, d.log.all());
+  const inPlay = { teachable, scope: d.scope };
+  const elig = eligible(d.curriculum, planFrom, d.clock.now(), inPlay);
+  elig.learn = takeTurns(elig.learn, d.curriculum, d.log.all(), inPlay);
   let plan = d.picker.plan(elig);
   if (!validatePlan(plan, elig)) plan = { reviews: [], main: elig.learn[0], options: [] }; // picker went off-piste
   if (d.chosen) {
@@ -114,13 +115,10 @@ export function* runSession(d: SessionDeps): Generator<Step, SessionSummary, Ste
 
   const asked = new Set<string>();
   // The planner only offers units with packs, so a missing pack here means a picker bug: skip, don't crash.
-  // `always`: a chosen lesson or a chapter is taught whatever happens. A poor warm-up doesn't send the child back to something else.
-  const ctxFor = (unit: UnitId, always = false): StageContext | undefined => {
+  const ctxFor = (unit: UnitId, stepBackTo?: UnitId[]): StageContext | undefined => {
     const pack = d.packs[unit];
     if (!pack) return undefined;
-    const u = getUnit(d.curriculum, unit);
-    const prereqsTaught = always ? [] : effectivePrereqs(d.curriculum, u, teachable);
-    return { unit: u, pack, child: d.child, rng: d.rng, lines: d.lines, log, canRender: d.canRender, asked, prereqsTaught };
+    return { unit: getUnit(d.curriculum, unit), pack, child: d.child, rng: d.rng, lines: d.lines, log, canRender: d.canRender, asked, stepBackTo };
   };
 
   const reviewed = yield* runMixedReview(plan.reviews.map((r) => ctxFor(r.unit)).filter((ctx) => ctx !== undefined));
@@ -134,7 +132,14 @@ export function* runSession(d: SessionDeps): Generator<Step, SessionSummary, Ste
   if (chapter) plan = { ...plan, main: chosenCandidate(chapter, now.get(chapter)) };
   const due = free ? finalesDue(d.curriculum, now, d.log.all(), d.scope?.subjects ?? [])[0] : undefined;
   const finale = chapter ? undefined : (story ?? due);
-  const mainCtx = plan.main ? ctxFor(plan.main.unit, !!(d.chosen ?? chapter)) : undefined;
+  // A chosen lesson or a chapter is taught whatever happens. So is one that only builds on lessons learnt in Pip: getting the
+  // opening questions of something new wrong is no sign that those are forgotten, and re-checks look after that. Nor can a
+  // child go back to a subject they aren't learning here.
+  const unproven = (unit: UnitId) =>
+    effectivePrereqs(d.curriculum, getUnit(d.curriculum, unit), teachable).filter(
+      (p) => !isSecureOrBetter(now.get(p)) && (!d.scope || d.scope.subjects.includes(getUnit(d.curriculum, p).subject)),
+    );
+  const mainCtx = plan.main ? ctxFor(plan.main.unit, d.chosen || chapter ? [] : unproven(plan.main.unit)) : undefined;
   if (finale) {
     yield* runFinale(d, finale);
   } else if (plan.main && mainCtx) {

@@ -20,7 +20,7 @@ export const BAND_PLAN: Record<"check" | "practise" | "practise_more" | "quiz", 
 const pick = (ctx: StageContext, n: number, stage: keyof typeof BAND_PLAN) =>
   selectItems(ctx.pack, n, ctx.rng, new Set(), { band: ctx.unit.band, bandFor: (i) => BAND_PLAN[stage](i, n), canRender: ctx.canRender, asked: ctx.asked });
 
-/** Probe: already know it → skip; nothing right and has prereqs → step back; otherwise teach. */
+/** Probe: already know it → skip; nothing right and something to go back to → step back; otherwise teach. */
 export const check: Stage = {
   name: "check",
   *run(ctx) {
@@ -32,9 +32,7 @@ export const check: Stage = {
       if (yield* askItem(ctx, item, { stage: "check", attempts: 1, progress: [i + 1, items.length], revealOnMiss: false }))
         correct++;
     }
-    // Step back only to prerequisites that can be taught; a prereq with no content (e.g. a year not built yet)
-    // would otherwise send the child round in a loop. Without one, teach this unit as normal.
-    const stepBackTo = ctx.prereqsTaught ?? ctx.unit.prereqs;
+    const stepBackTo = ctx.stepBackTo ?? ctx.unit.prereqs;
     const outcome = correct === items.length ? "known" : correct === 0 && stepBackTo.length ? "step_back" : "teach";
     ctx.log({
       type: "stage_result",
