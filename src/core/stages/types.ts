@@ -63,8 +63,8 @@ export interface StageContext {
   canRender?: (widgetType: string) => boolean;
   /** Questions already asked this session, so that the quiz doesn't repeat practice while there are others. */
   asked?: Set<string>;
-  /** The unit's prerequisites that have content (no-content ones seen through). Default: unit.prereqs. */
-  prereqsTaught?: UnitId[];
+  /** Lessons to go back to if the child gets nothing right on the opening questions. None: teach the unit anyway. Default: unit.prereqs. */
+  stepBackTo?: UnitId[];
 }
 
 export type StageOutcome = string; // e.g. "known" | "teach" | "pass" | "fail" | "done"
