@@ -1,0 +1,72 @@
+/* Storylines: the picture that fills in, the card and page in the chooser. Sizes follow the screen, as in journey.css. */
+.st-scene { position: relative; flex: none; width: min(100%, 560px, 72dvh); aspect-ratio: 5 / 3; border: 5px solid #fff; border-radius: 26px; box-shadow: 0 0 0 3px var(--line), 0 8px 0 3px var(--line); background: #fff; overflow: hidden; }
+.st-scene svg { display: block; width: 100%; height: 100%; }
+.st-piece { position: absolute; aspect-ratio: 1; transform: translate(-50%, -50%); filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.25)); }
+.st-piece[data-state="ahead"] { filter: brightness(0); opacity: 0.16; }
+.st-piece[data-state="now"] { filter: brightness(0) drop-shadow(0 0 5px var(--gold)); opacity: 0.4; animation: st-pulse 1.6s ease-in-out infinite; }
+[data-dark] > .st-piece[data-state="ahead"] { filter: brightness(0) invert(1); opacity: 0.22; }
+[data-dark] > .st-piece[data-state="now"] { filter: brightness(0) invert(1) drop-shadow(0 0 5px var(--gold)); opacity: 0.6; }
+.st-piece[data-new] { animation: st-drop 0.9s 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) backwards; }
+
+.st-fossil { filter: grayscale(1) brightness(1.7) sepia(0.25); }
+.st-star { animation: st-twinkle 3s ease-in-out infinite; }
+.st-wave { animation: st-wave 4s linear infinite; }
+.st-drift { animation: st-drift 14s ease-in-out infinite alternate; }
+.st-snowflake { animation: st-snow 7s linear infinite; }
+.st-aurora { animation: st-twinkle 5s ease-in-out infinite; }
+.st-ring { transform-box: fill-box; transform-origin: center; animation: st-ring 1.8s ease-out infinite; }
+.st-beam { transform-origin: 358px 66px; animation: st-beam 6s ease-in-out infinite alternate; }
+.st-glow, .st-flicker { transform-box: fill-box; transform-origin: center bottom; animation: st-flicker 1.4s ease-in-out infinite alternate; }
+
+@keyframes st-pulse { 50% { transform: translate(-50%, -50%) scale(1.14); } }
+@keyframes st-drop { from { transform: translate(-50%, -260%) scale(2.6) rotate(-25deg); opacity: 0; } }
+@keyframes st-twinkle { 50% { opacity: 0.3; } }
+@keyframes st-wave { to { transform: translateX(40px); } }
+@keyframes st-drift { to { transform: translateX(46px); } }
+@keyframes st-snow { from { transform: translateY(-40px); } to { transform: translateY(260px); } }
+@keyframes st-ring { from { transform: scale(0.5); opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
+@keyframes st-beam { from { transform: rotate(-9deg); } to { transform: rotate(7deg); } }
+@keyframes st-flicker { to { transform: scale(1.07); } }
+@media (prefers-reduced-motion: reduce) { .st-scene * { animation: none; } }
+
+/* In the chooser: a card for the year's story, and its page */
+.st-card { width: 100%; min-height: 116px; display: grid; grid-template-columns: clamp(118px, 26vw, 220px) 1fr; align-items: center; gap: 6px 16px; padding: 10px 16px 10px 10px; border: 4px solid #7c3aed; border-radius: var(--radius); background: linear-gradient(100deg, #f5f3ff, #fff); box-shadow: 0 5px 0 #7c3aed; text-align: left; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.st-card:active { transform: translateY(3px); box-shadow: none; }
+.st-card:focus-visible { outline: 4px solid var(--gold); outline-offset: 2px; }
+.st-card .st-scene { width: 100%; border-width: 3px; border-radius: 16px; box-shadow: none; }
+.st-about { display: flex; flex-direction: column; gap: 4px; }
+.st-tag { font-size: 16px; font-weight: 800; color: #6d28d9; }
+.st-about strong { font-size: clamp(20px, 2.6vw, 28px); font-weight: 900; line-height: 1.15; }
+.st-about > span:last-child { font-size: clamp(16px, 1.9vw, 20px); font-weight: 600; line-height: 1.25; color: var(--soft); }
+.st-soon { cursor: default; border-color: var(--line); box-shadow: 0 5px 0 var(--line); background: #fff; opacity: 0.6; }
+
+.st-page .buddy-says { max-width: 720px; }
+.st-page h1 + .st-question { margin: -8px 0 0; font-size: clamp(19px, 2.4vw, 26px); font-weight: 700; color: var(--soft); text-align: center; text-wrap: balance; }
+.st-chapters { width: 100%; max-width: 720px; margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.st-chapters li { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 0 12px; padding: 8px 10px; border-radius: 16px; font-size: 19px; font-weight: 700; line-height: 1.25; }
+.st-chapters li[data-state="now"] { background: #fff; box-shadow: 0 0 0 3px var(--go); }
+.st-chapters img { grid-row: span 2; width: 44px; height: 44px; }
+.st-chapters li:not([data-state="learnt"]) img { filter: brightness(0); opacity: 0.18; }
+.st-chapters small { grid-column: 2; font-size: 15px; font-weight: 700; color: var(--soft); }
+.st-chapters li > span:last-child { grid-column: 3; grid-row: 1 / span 2; font-size: 24px; }
+
+/* A phone upright: the picture, Pip's words and the button have to fit together */
+@media (max-width: 600px) {
+  .screen-center.st-screen header { padding: 0 44px; }
+  .screen-center.st-screen h1 { font-size: 21px; }
+  .screen-center.st-screen .jn-name { margin: 0 -4px; font-size: 15px; gap: 5px; }
+  .screen-center.st-screen .jn-name img { width: 20px; height: 20px; }
+  .screen-center.st-screen { gap: 12px; }
+  .st-screen .st-scene { width: min(100%, 47dvh); }
+  .screen-center.st-screen .buddy-says { flex-direction: row; gap: 14px; }
+  .screen-center.st-screen .buddy-says .buddy { width: 76px; height: 76px; }
+  .screen-center.st-screen .bubble { flex: 1; font-size: 17px; line-height: 1.3; padding: 12px 44px 12px 14px; }
+  .screen-center.st-screen .bubble::before { left: -16px; top: 50%; margin: -12px 0 0; border: 12px solid transparent; border-right: 16px solid var(--line); border-left: 0; }
+}
+/* On its side: the picture stands next to the words */
+@media (max-height: 500px) {
+  .st-screen { display: grid; grid-template-columns: auto 1fr; grid-auto-rows: min-content; align-content: center; justify-items: center; gap: 8px 18px; }
+  .st-screen .st-scene { grid-column: 1; grid-row: 1 / span 4; width: min(44vw, 100dvh); align-self: center; }
+  .st-screen > :not(.st-scene) { grid-column: 2; }
+  .st-screen header { padding: 0 40px 0 0; }
+}

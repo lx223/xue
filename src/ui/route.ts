@@ -2,12 +2,18 @@
 // after a "#", because the site is plain files: the server is only ever asked for the one page, and offline works too.
 // This file turns links into screens and back. Whether a lesson exists or is open is checked by the screen itself.
 import type { UnitId } from "../core/curriculum/types";
-import type { JourneyId } from "../core/journeys/types";
+import { isStoryId, type JourneyId } from "../core/journeys/types";
 import { FACTORS } from "../core/tables/facts";
 import type { RoundPlan } from "../core/tables/memory";
 
 /** What the child chose to do. A topic is "<subject>.<strand>". */
-export type Activity = { kind: "lesson" | "practice"; unit: UnitId } | { kind: "topic_check"; topic: string } | { kind: "finale"; journey: JourneyId };
+export type Activity =
+  | { kind: "lesson" | "practice"; unit: UnitId }
+  | { kind: "topic_check"; topic: string }
+  /** The finale of a journey or a storyline. */
+  | { kind: "finale"; journey: JourneyId }
+  /** The next chapter of a storyline, or its finale. */
+  | { kind: "story"; storyline: JourneyId };
 
 /** "choose": what to play on. */
 export type PianoPlace = { kind: "home" } | { kind: "choose" } | { kind: "lesson"; lesson: string } | { kind: "song"; song: string };
@@ -17,7 +23,7 @@ export type ParentTab = (typeof PARENT_TABS)[number];
 
 export type Route =
   | { at: "home" }
-  /** `place` is the subject ("EN") or topic ("EN.WR") that is open. */
+  /** `place` is the subject ("EN"), topic ("EN.WR") or storyline ("ST.Y2.penguin-in-the-post") that is open. */
   | { at: "choose"; place?: string }
   /** Without an activity, Pip picks. */
   | { at: "session"; activity?: Activity }
@@ -62,6 +68,8 @@ function activityPath(activity?: Activity): string[] {
       return ["topic-check", activity.topic];
     case "finale":
       return ["finale", activity.journey];
+    case "story":
+      return ["story", activity.storyline];
     default:
       return [activity.kind, activity.unit];
   }
@@ -100,6 +108,8 @@ export function routeOf(link: string): Route {
       return id ? { at: "session", activity: { kind: "topic_check", topic: id } } : HOME;
     case "finale":
       return id ? { at: "session", activity: { kind: "finale", journey: id } } : HOME;
+    case "story":
+      return id ? { at: "session", activity: { kind: "story", storyline: id } } : HOME;
     case "times-tables": {
       if (id === "mix") return { at: "tables", round: { kind: "mix" } };
       const table = FACTORS.find((n) => String(n) === id);
@@ -124,6 +134,7 @@ export function parentOf(route: Route): Route {
   switch (route.at) {
     case "choose": {
       if (!route.place) return HOME;
+      if (isStoryId(route.place)) return { at: "choose" };
       const [subject, strand] = route.place.split(".");
       return strand ? { at: "choose", place: subject } : { at: "choose" };
     }
@@ -131,7 +142,9 @@ export function parentOf(route: Route): Route {
       const { activity } = route;
       if (!activity) return HOME;
       if (activity.kind === "topic_check") return { at: "choose", place: activity.topic };
-      return { at: "choose", place: (activity.kind === "finale" ? activity.journey : activity.unit).split(".")[0] };
+      if (activity.kind === "story") return { at: "choose", place: activity.storyline };
+      const id = activity.kind === "finale" ? activity.journey : activity.unit;
+      return { at: "choose", place: isStoryId(id) ? id : id.split(".")[0] };
     }
     case "tables":
       return route.round ? { at: "tables" } : { at: "choose", place: "MA" };

@@ -211,13 +211,22 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
   const root = page.locator(".wroot");
   const check = root.getByRole("button", { name: /^Check( ✓)?$/ }); // a lesson's own words can say check too
   const type = async (n: number) => {
-    for (const d of String(n)) await root.locator(".key", { hasText: d }).click();
+    for (const d of String(n).replace("-", "−")) await root.locator(".key", { hasText: d }).click(); // the key is a true minus sign
   };
   switch (widget.type) {
     case "number-entry":
     case "measure-read": // read off an instrument, then typed
       await type(answer as number);
       return check.click();
+    case "coin-select": {
+      let left = answer as number;
+      for (const coin of [...widget.coins].sort((a, b) => b - a)) {
+        if (coin > left) continue;
+        await root.getByRole("group", { name: "purse" }).getByRole("button", { name: coin < 100 ? `${coin}p` : `£${coin / 100}`, exact: true }).first().click();
+        left -= coin;
+      }
+      return check.click();
+    }
     case "table-fill":
       for (const [i, v] of (answer as (string | number)[]).entries()) await root.locator(".w-cell-input").nth(i).fill(String(v));
       return check.click();
@@ -322,13 +331,15 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
         await root.getByRole("button", { name: "remove block" }).click();
       }
       const put = async (list: CodeBlock[], at: string) => {
-        for (const [i, b] of list.entries()) {
+        let i = 0;
+        for (const b of list) {
           const slot = script.locator(`[data-slot="${at}#${i}"]`);
           if ((await slot.getAttribute("aria-pressed")) !== "true") await slot.click();
           const same = widget.palette.findIndex((p) => bare(p) === bare(b));
           const pick = same < 0 ? widget.palette.findIndex((p) => p.do === b.do) : same;
           // a palette whose blocks only move one step: "move 3" is three taps
-          for (let n = 0; n < (same < 0 && "steps" in b ? Number(b.steps ?? 1) : 1); n++) await blocks.nth(pick).click();
+          const taps = same < 0 && "steps" in b ? Number(b.steps ?? 1) : 1;
+          for (let n = 0; n < taps; n++) await blocks.nth(pick).click();
           const from = widget.palette[pick];
           if (same < 0 && b.do === "repeat" && from.do === "repeat") { // a loop whose number has to be changed
             await script.locator(".w-block > .cb").filter({ hasText: "repeat" }).last().click();
@@ -337,6 +348,7 @@ export async function enterAnswer(page: Page, widget: WidgetSpec, answer: Answer
           if ("body" in b) await put(b.body, `${at}${i}.`);
           if ("then" in b) await put(b.then, `${at}${i}.`);
           if ("else" in b && b.else) await put(b.else, `${at}${i}.e`);
+          i += taps;
         }
       };
       await put(answer as CodeBlock[], "");
@@ -736,7 +748,7 @@ async function solve(root: Locator, widget: BalanceProps & { start: BalanceWork 
 
 /** Make with the tool what the answer made, one tap at a time. Leaves the step unmarked. */
 export async function make(page: Page, widget: Extract<WidgetSpec, { type: MakerSpec["type"] }>, answer: Made) {
-  const root = page.locator(".sb, .fc, .hs, .pm, .tm, .ts, .nm, .pk, .td, .gn, .sp-shop, .sk, .ho, .cv, .os, .hu, .wm, .wc, .wq, .lv, .ev, .fw, .so, .tb, .mt, .ve, .pt, .nb, .fe, .ps, .tr, .bs, .ty, .ph, .sm, .se, .sd, .ws, .pu, .sw, .pg, .ld, .st");
+  const root = page.locator(".sb, .fc, .hs, .pm, .tm, .ts, .nm, .pk, .td, .gn, .sp-shop, .sk, .ho, .cv, .os, .hu, .wm, .wc, .wq, .lv, .ev, .fw, .so, .tb, .mt, .ve, .pt, .nb, .fe, .ps, .tr, .bs, .ty, .ph, .sm, .se, .sd, .ws, .pu, .sw, .pg, .ld, .st, .space-lab");
   const press = (name: string | RegExp) => root.getByRole("button", { name, exact: true }).click();
   if (widget.type === "typing") {
     let now = widget.start.text;
@@ -1209,7 +1221,7 @@ export async function make(page: Page, widget: Extract<WidgetSpec, { type: Maker
   } else if (widget.type === "space-lab") {
     for (const did of (answer as SpaceWork).did.slice(widget.start.did.length)) {
       const to = Number(did.split(":")[1]);
-      if (!did.startsWith("to:")) await root.locator(`[data-do="${did}"]`).click();
+      if (!did.startsWith("to:")) await root.locator(`.space-tools [data-do="${did}"]`).click();
       else if (widget.lab !== "stars") await root.getByRole("slider").fill(String(to));
       else for (let n = (await root.locator(".space-spot[data-made]").count()) + 1; n <= to; n++) await root.locator(`[data-do="to:${n}"]`).click();
       if (await page.locator(".together[data-done]").isVisible()) return;

@@ -3,7 +3,7 @@ import { findUnit } from "../curriculum/graph";
 import type { Curriculum, UnitId } from "../curriculum/types";
 import type { TutorEvent } from "../events/types";
 import { isSecureOrBetter, type Mastery } from "../learner/mastery";
-import type { Journey, JourneyId } from "./types";
+import type { Journey, JourneyId, Tale } from "./types";
 
 export const subjectOf = (id: JourneyId) => id.split(".")[0];
 export const yearOf = (id: JourneyId) => id.split(".")[1];
@@ -45,9 +45,9 @@ export function withJourneys(c: Curriculum, journeys: Journey[]): Curriculum {
 
 export type StopState = "learnt" | "now" | "ahead";
 
-/** A journey as a child sees it. */
-export interface JourneyView {
-  journey: Journey;
+/** A journey as a child sees it, or a storyline. */
+export interface JourneyView<T extends Tale = Tale> {
+  journey: T;
   lessons: { unit: UnitId; title: string; state: StopState }[];
   learnt: number;
   /** "open" once every lesson is learnt. */
@@ -58,7 +58,7 @@ export const finishedJourneys = (events: TutorEvent[]) => new Set(events.flatMap
 export const startedJourneys = (events: TutorEvent[]) => new Set(events.flatMap((e) => (e.type === "journey_started" ? [e.journey] : [])));
 
 /** `now`: the lesson to mark as the one being done. */
-export function viewJourney(c: Curriculum, journey: Journey, mastery: Map<UnitId, Mastery>, events: TutorEvent[], now?: UnitId): JourneyView {
+export function viewJourney<T extends Tale>(c: Curriculum, journey: T, mastery: Map<UnitId, Mastery>, events: TutorEvent[], now?: UnitId): JourneyView<T> {
   const lessons = journey.lessons.map(({ unit }) => ({
     unit,
     title: findUnit(c, unit)?.title ?? unit,
@@ -70,8 +70,8 @@ export function viewJourney(c: Curriculum, journey: Journey, mastery: Map<UnitId
 }
 
 /** The journey the child is on in a subject: the one with the last new lesson, unless it is finished. */
-export function currentJourney(c: Curriculum, mastery: Map<UnitId, Mastery>, events: TutorEvent[], subject: string): JourneyView | undefined {
-  const last = events.filter((e) => e.type === "lesson_started" && e.flow === "learn" && findUnit(c, e.unit)?.subject === subject).at(-1);
+export function currentJourney(c: Curriculum, mastery: Map<UnitId, Mastery>, events: TutorEvent[], subject: string): JourneyView<Journey> | undefined {
+  const last = events.filter((e) => e.type === "lesson_started" && e.flow === "learn" && !e.storyline && findUnit(c, e.unit)?.subject === subject).at(-1);
   const place = last && "unit" in last ? placeOf(c, last.unit) : undefined;
   const view = place && viewJourney(c, place.journey, mastery, events);
   return view?.finale === "done" ? undefined : view;

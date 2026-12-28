@@ -10,6 +10,9 @@ const SCREENS: [string, Route][] = [
   ["#/practice/MA.Y2.NPV.2.k4", { at: "session", activity: { kind: "practice", unit: "MA.Y2.NPV.2.k4" } }],
   ["#/topic-check/MA.NPV", { at: "session", activity: { kind: "topic_check", topic: "MA.NPV" } }],
   ["#/finale/MA.Y2.tens-and-ones", { at: "session", activity: { kind: "finale", journey: "MA.Y2.tens-and-ones" } }],
+  ["#/choose/ST.Y2.penguin-in-the-post", { at: "choose", place: "ST.Y2.penguin-in-the-post" }],
+  ["#/story/ST.Y2.penguin-in-the-post", { at: "session", activity: { kind: "story", storyline: "ST.Y2.penguin-in-the-post" } }],
+  ["#/finale/ST.Y2.penguin-in-the-post", { at: "session", activity: { kind: "finale", journey: "ST.Y2.penguin-in-the-post" } }],
   ["#/times-tables", { at: "tables" }],
   ["#/times-tables/7", { at: "tables", round: { kind: "table", table: 7 } }],
   ["#/times-tables/mix", { at: "tables", round: { kind: "mix" } }],
@@ -46,4 +49,6 @@ test("closing screens opened by a link always ends up at home", () => {
     expect(route, link).toEqual(HOME);
   }
   expect(parentOf(routeOf("#/lesson/EN.Y1.WR.1.k1"))).toEqual({ at: "choose", place: "EN" });
+  for (const link of ["#/story/ST.Y1.treasure-map", "#/finale/ST.Y1.treasure-map"]) expect(parentOf(routeOf(link))).toEqual(routeOf("#/choose/ST.Y1.treasure-map"));
+  expect(parentOf(routeOf("#/choose/ST.Y1.treasure-map"))).toEqual({ at: "choose" });
 });

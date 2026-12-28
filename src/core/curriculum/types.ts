@@ -1,6 +1,6 @@
 // Curriculum layer: pure data types. Nothing here knows about UI, content or learners.
 // The graph is built from knowledge-point files (research/knowledge-points/SPEC.md) by ./kp.ts.
-import type { Journey } from "../journeys/types";
+import type { Journey, Storyline } from "../journeys/types";
 import type { Interaction, Representation } from "./vocab";
 
 /** Representation tag (SPEC representations vocabulary, e.g. "base-10", "place-value-chart", "symbols"). */
@@ -56,6 +56,8 @@ export interface Curriculum {
   aliases?: Record<string, UnitId>;
   /** Lessons joined into journeys, in teaching order (src/core/journeys). A lesson with no journey is taught after them. */
   journeys?: Journey[];
+  /** Stories across subjects. They borrow lessons, and don't change the teaching order. */
+  storylines?: Storyline[];
   /** Years that reuse another year's knowledge points (SPEC same_as_year), e.g. EN Y13 = EN Y12. */
   yearRefs?: { subject: string; year: string; sameAsYear: string; refs: UnitId[] }[];
 }

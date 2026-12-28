@@ -23,7 +23,7 @@ import { Cheer } from "./cheer/Cheer";
 import { Confetti } from "./cheer/Confetti";
 import { UI_CHECKS } from "./checks";
 import { FinaleScreen, JourneyScreen, Pieces } from "./journey/JourneyPath";
-import type { UnitId } from "../core/curriculum/types";
+import { isStoryId, type JourneyId } from "../core/journeys/types";
 import type { Activity } from "./route";
 import { type Profile, services, subjectsFor } from "./services";
 import { startSession } from "./session-deps";
@@ -59,8 +59,8 @@ interface SessionProps {
   profile: Profile;
   /** What the child chose to do. Without it, Pip picks. */
   activity?: Activity;
-  /** The lesson Pip picked has begun. */
-  onPicked: (unit: UnitId) => void;
+  /** The lesson Pip picked has begun, or the next chapter of a storyline. */
+  onPicked: (activity: Activity) => void;
   /** Called without an end when the child stops part-way. */
   onExit: (end?: SessionEnd) => void;
 }
@@ -106,9 +106,12 @@ export function SessionScreen({ profile, activity, onPicked, onExit }: SessionPr
   }, []);
 
   // From here on, a refresh should bring back this lesson. Pip might pick another one, now that this one has been started.
-  const picked = !activity && step && isLesson(step) ? unit : undefined;
+  // In a storyline, it brings back the story.
+  const story = useRef<JourneyId | undefined>(undefined);
+  if (step?.kind === "journey" && isStoryId(step.view.journey.id)) story.current = step.view.journey.id;
+  const picked = activity || !step ? undefined : (story.current ?? (isLesson(step) ? unit : undefined));
   useEffect(() => {
-    if (picked) onPicked(picked);
+    if (picked) onPicked(isStoryId(picked) ? { kind: "story", storyline: picked } : { kind: "lesson", unit: picked });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once for each lesson
   }, [picked]);
 
