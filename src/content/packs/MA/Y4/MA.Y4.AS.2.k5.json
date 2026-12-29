@@ -1,22 +1,103 @@
 {
   "unit": "MA.Y4.AS.2.k5",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "reviewed": false,
-  "draftedBy": "content agent (Claude), 2026-12-15, Y4 batch b03",
+  "draftedBy": "content agent (Claude), 2026-12-15, Y4 batch b03; joined with MA.Y4.NPV.5.k3, 2026-12-29",
   "sources": [
     "NC Y4 maths statutory text (OGL): estimate and use inverse operations to check answers to a calculation",
-    "KP description MA.Y4.AS.2.k5"
+    "KP description MA.Y4.AS.2.k5",
+    "NC Y4 maths statutory text (OGL): order and compare numbers beyond 1000",
+    "KP description MA.Y4.NPV.5.k3"
   ],
   "meta": {
-    "title": "Bigger or smaller? Estimate"
+    "title": "Which is more? Estimate"
   },
-  "intro": "Today: decide if a calculation is more or less than a number, without working it out exactly.",
-  "win": "You can compare calculations by estimating, {name}!",
+  "intro": "Today: decide which calculation is more, or if it's more than a number, without working it out exactly.",
+  "win": "You can compare calculations by looking at what changes and by estimating, {name}!",
   "parentTip": "in a shop, ask: are these two things together more or less than £10? Decide by rounding, then check the receipt.",
   "episode": {
     "id": "as2-k5-main",
-    "title": "More or less, without working it out",
+    "title": "Which is more? Estimate",
     "beats": [
+      {
+        "say": "Two ships! Blue flies 3,600 miles and then 250. Orange flies 3,700 and then 150. Who is ahead? Hop both.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "side-by-side",
+            "look": {
+              "kind": "hops",
+              "sums": [
+                "3,600 + 250",
+                "3,700 + 150"
+              ]
+            },
+            "start": {},
+            "goals": [
+              {
+                "fair": true,
+                "key": "fair"
+              },
+              {
+                "pick": true
+              }
+            ]
+          },
+          "answer": {
+            "hops": [
+              2,
+              2
+            ],
+            "pick": "same"
+          },
+          "react": {
+            "correct": "Both at 3,850. It's a tie in space!",
+            "other": "Work out both sides before you compare.",
+            "fair": "Hop both of them first. Then look where they land."
+          }
+        }
+      },
+      {
+        "say": "5,000 − 199, or 5,000 − 210? 210 is bigger, so I say that ship is ahead! No numbers this time. Check.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "side-by-side",
+            "look": {
+              "kind": "hops",
+              "sums": [
+                "5,000 − 199",
+                "5,000 − 210"
+              ],
+              "hide": true,
+              "from": 4700,
+              "to": 5000
+            },
+            "start": {},
+            "goals": [
+              {
+                "fair": true,
+                "key": "fair"
+              },
+              {
+                "pick": true
+              }
+            ]
+          },
+          "answer": {
+            "hops": [
+              2,
+              2
+            ],
+            "pick": "a"
+          },
+          "react": {
+            "correct": "Take away more, and you end up further back. 5,000 − 199 wins!",
+            "other": "Both start at 5,000. Which one goes back further?",
+            "fair": "Hop both of them first. Then look where they land."
+          }
+        }
+      },
       {
         "say": "The paper says 3,005 + 1,995 is less than 5,000! Look at the numbers first. Then hop to check.",
         "yourTurn": {
@@ -144,6 +225,24 @@
     "title": "Start at the round total",
     "beats": [
       {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 4700,
+            "max": 5000,
+            "step": 10,
+            "labelEvery": 100,
+            "marks": [
+              4801,
+              4790
+            ]
+          }
+        },
+        "seconds": 8,
+        "say": "From 5000, taking away 199 lands on 4801. Taking away 210 lands further back, on 4790."
+      },
+      {
         "scene": "NumberLineJump",
         "props": {
           "min": 3990,
@@ -158,15 +257,6 @@
         },
         "say": "2000 + 2000 = 4000. 1998 is 2 less, so step back 2. 2013 is 13 more, so jump 13.",
         "seconds": 10
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "4011 > 4000",
-          "sub": "we end past 4000"
-        },
-        "say": "We end past 4000, so 1998 + 2013 is greater than 4000.",
-        "seconds": 6
       }
     ]
   },
@@ -175,171 +265,249 @@
       "generator": "template",
       "params": {
         "vars": {
-          "rel": {
+          "kind": {
             "choose": [
-              "gt",
-              "lt",
-              "gt",
-              "lt",
+              "add",
+              "sub",
+              "sub2",
               "eq"
             ]
           },
-          "pat": {
+          "e": {
             "choose": [
-              "same",
-              "mix"
+              "turn",
+              "bal"
             ]
           },
-          "m1": {
+          "a": {
             "int": [
-              1,
-              9
+              2000,
+              7000
             ]
           },
-          "m2": {
+          "b": {
             "int": [
-              1,
-              9
+              101,
+              999
             ]
           },
-          "sc": {
+          "g": {
+            "int": [
+              2,
+              90
+            ]
+          },
+          "dn": {
             "choose": [
               1,
+              -1
+            ]
+          },
+          "t": {
+            "int": [
               1,
-              10
+              3
             ]
           },
-          "hi": "max(m1, m2) * sc",
-          "lo": "min(m1, m2) * sc",
-          "op": {
-            "choose": [
-              "+",
-              "+",
-              "-"
-            ]
-          },
-          "xh": {
-            "int": [
-              12,
-              69
-            ]
-          },
-          "X": "100 * xh",
-          "yh": {
-            "int": [
-              10,
-              39
-            ]
-          },
-          "Y": "100 * yh",
-          "sw": {
-            "int": [
-              0,
-              1
-            ]
-          },
-          "dv": "op == '+' ? (sw == 1 ? reversed(rel == 'eq' ? [m1 * sc, -m1 * sc] : (pat == 'same' ? (rel == 'gt' ? [hi, lo] : [-hi, -lo]) : (rel == 'gt' ? [hi, -lo] : [-hi, lo]))) : rel == 'eq' ? [m1 * sc, -m1 * sc] : (pat == 'same' ? (rel == 'gt' ? [hi, lo] : [-hi, -lo]) : (rel == 'gt' ? [hi, -lo] : [-hi, lo]))) : rel == 'eq' ? [m1 * sc, m1 * sc] : (pat == 'same' ? (rel == 'gt' ? [hi, lo] : [lo, hi]) : (rel == 'gt' ? [hi, -lo] : [-hi, lo]))",
-          "x": "X + dv[0]",
-          "y": "Y + dv[1]",
-          "T": "op == '+' ? X + Y : X - Y",
-          "val": "op == '+' ? x + y : x - y",
-          "ans": "val > T ? 'gt' : (val < T ? 'lt' : 'eq')",
-          "sg": "op == '+' ? '+' : '−'"
+          "c": "b + dn * g",
+          "d": "a + dn * g",
+          "L": "kind == 'add' || kind == 'eq' ? a + ' + ' + b : a + ' − ' + b",
+          "R": "kind == 'add' ? a + ' + ' + c : (kind == 'sub' ? a + ' − ' + c : (kind == 'sub2' ? d + ' − ' + b : (e == 'turn' ? b + ' + ' + a : (a + 100 * t) + ' + ' + (b - 100 * t))))",
+          "Ls": "kind == 'add' || kind == 'eq' ? a + ' add ' + b : a + ' take away ' + b",
+          "Rs": "kind == 'add' ? a + ' add ' + c : (kind == 'sub' ? a + ' take away ' + c : (kind == 'sub2' ? d + ' take away ' + b : (e == 'turn' ? b + ' add ' + a : (a + 100 * t) + ' add ' + (b - 100 * t))))",
+          "lv": "kind == 'add' || kind == 'eq' ? a + b : a - b",
+          "rv": "kind == 'add' ? a + c : (kind == 'sub' ? a - c : (kind == 'sub2' ? d - b : a + b))",
+          "sign": "lv < rv ? '<' : (lv > rv ? '>' : '=')",
+          "wrong": "kind == 'sub' ? (sign == '<' ? '>' : '<') : 'none'"
         },
         "bands": {
           "1": {
-            "op": {
+            "kind": {
               "choose": [
-                "+"
-              ]
-            },
-            "pat": {
-              "choose": [
-                "same"
-              ]
-            },
-            "rel": {
-              "choose": [
-                "gt",
-                "lt",
-                "gt",
-                "lt",
+                "add",
+                "add",
+                "sub",
                 "eq"
+              ]
+            },
+            "e": {
+              "choose": [
+                "turn"
+              ]
+            },
+            "g": {
+              "int": [
+                10,
+                90
               ]
             }
           },
           "3": {
-            "op": {
+            "kind": {
               "choose": [
-                "-",
-                "-",
-                "+"
+                "sub",
+                "sub",
+                "sub2",
+                "eq",
+                "add"
               ]
             },
-            "pat": {
-              "choose": [
-                "mix",
-                "same"
+            "g": {
+              "int": [
+                1,
+                3
               ]
             }
           }
         },
         "where": [
-          "pat == 'same' || rel == 'eq' || m1 != m2",
-          "op == '+' || X > Y + 200",
-          "x + y <= 9999",
-          "x % 100 != 0",
-          "y % 100 != 0"
+          "c >= 10",
+          "a - max(b, c) >= 10",
+          "b - 100 * t >= 10",
+          "rv <= 9999",
+          "lv <= 9999"
         ],
         "rep": "symbols",
-        "isRight": "option == (val > T ? 'gt' : (val < T ? 'lt' : 'eq'))",
-        "band3Trap": {
-          "reason": "take-aways where the number taken is a little over a round number, so less is left (5000 − 2013 < 3000)",
-          "when": "op == '-'",
-          "rules": [
-            "bigger_subtrahend_bigger"
-          ]
-        },
-        "shuffle": false,
-        "prompt": "{x} {sg} {y} ○ {T}",
-        "say": "Without working it out exactly: is {x} {op == '+' ? 'add' : 'take away'} {y} less than, greater than, or equal to {T}?",
+        "prompt": "Choose <, > or =.",
+        "say": "Which sign goes between them? {Ls}, and {Rs}.",
         "widget": {
           "type": "single-choice",
           "show": {
             "kind": "equation",
             "parts": [
-              "{x}",
-              "{sg}",
-              "{y}",
-              "○",
-              "{T}"
+              "{L}",
+              null,
+              "{R}"
             ]
           },
           "options": [
             {
               "label": "<",
-              "value": "lt"
+              "value": "<"
             },
             {
               "label": ">",
-              "value": "gt"
+              "value": ">"
             },
             {
               "label": "=",
-              "value": "eq"
+              "value": "="
             }
           ]
         },
-        "answer": "ans",
-        "answerText": "{x} {sg} {y} {ans == 'gt' ? 'is greater than' : (ans == 'lt' ? 'is less than' : 'is equal to')} {T}",
-        "explain": "{x} is {abs(dv[0])} {dv[0] > 0 ? 'more' : 'less'} than {X}, and {y} is {abs(dv[1])} {dv[1] > 0 ? 'more' : 'less'} than {Y}. So the answer is {ans == 'gt' ? 'more than' : (ans == 'lt' ? 'less than' : 'exactly')} {T}.",
+        "shuffle": false,
+        "answer": "sign",
+        "answerText": "{Ls}{sign == '<' ? ' is less than ' : (sign == '>' ? ' is greater than ' : ' is equal to ')}{Rs}",
+        "explain": "{kind == 'add' ? 'Both start at ' + a + '. Adding ' + b + ' gives ' + (b < c ? 'less' : 'more') + ' than adding ' + c + '.' : (kind == 'sub' ? 'Both start at ' + a + '. Taking away ' + b + ' leaves ' + (b < c ? 'more' : 'less') + ' than taking away ' + c + '.' : (kind == 'sub2' ? 'Both take away ' + b + '. ' + a + ' is ' + (a < d ? 'less' : 'more') + ' than ' + d + ', so its side is ' + (a < d ? 'less' : 'greater') + '.' : (e == 'turn' ? 'The same two numbers are added in a different order, so the totals are equal.' : 'One number went up by ' + 100 * t + ' and the other went down by ' + 100 * t + ', so the totals are equal.')))}",
+        "isRight": "option == (lv < rv ? '<' : (lv > rv ? '>' : '='))",
         "misconceptions": [
           {
             "id": "bigger_subtrahend_bigger",
-            "when": "op == '-' && dv[1] > dv[0] && response == 'gt'",
-            "example": "op == '-' && dv[1] > dv[0] ? 'gt' : ans"
+            "when": "kind == 'sub' && response == wrong",
+            "example": "kind == 'sub' ? wrong : sign"
           }
-        ]
+        ],
+        "band3Trap": {
+          "reason": "the numbers that change are only 1 to 3 apart, and most are take aways, where taking away more leaves less",
+          "when": "g <= 3",
+          "rules": [
+            "bigger_subtrahend_bigger"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "ask": {
+            "choose": [
+              "greatest",
+              "smallest"
+            ]
+          },
+          "a": {
+            "int": [
+              3000,
+              9000
+            ]
+          },
+          "b": {
+            "int": [
+              200,
+              1900
+            ]
+          },
+          "g1": {
+            "int": [
+              5,
+              60
+            ]
+          },
+          "g2": {
+            "int": [
+              5,
+              60
+            ]
+          },
+          "S": "[b, b + g1, b + g1 + g2]",
+          "P": "[[0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1]]",
+          "pi": {
+            "int": [
+              0,
+              3
+            ]
+          },
+          "sh": "map(at(P, pi), at(S, it))",
+          "right": "ask == 'greatest' ? b : b + g1 + g2",
+          "wrong": "ask == 'greatest' ? b + g1 + g2 : b",
+          "BARS": "map(sh, {total: a, parts: [{value: it, size: it}, {value: '?', size: a - it}]})",
+          "vis": "{kind: 'bar_model', bars: BARS}",
+          "OPTS": "map(sh, {label: a + ' − ' + it, value: str(it)})"
+        },
+        "bands": {
+          "3": {
+            "g1": {
+              "int": [
+                1,
+                3
+              ]
+            },
+            "g2": {
+              "int": [
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "rep": "bar-model",
+        "prompt": "Which has the {ask} answer?",
+        "say": "Each bar is {a}. Which take away has the {ask} answer?",
+        "widget": {
+          "type": "single-choice",
+          "show": "{vis}",
+          "options": "{OPTS}"
+        },
+        "answer": "str(right)",
+        "answerText": "{a} take away {right}",
+        "explain": "All three start at {a}. Taking away {ask == 'greatest' ? 'the least leaves the most' : 'the most leaves the least'}, so {a} − {right} is the {ask}.",
+        "isRight": "num(option) == (ask == 'greatest' ? min(S) : max(S))",
+        "misconceptions": [
+          {
+            "id": "bigger_subtrahend_bigger",
+            "when": "response == str(wrong)",
+            "example": "str(wrong)",
+            "overlapOk": "picking the other calculation shown is the misconception"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the numbers taken away are only 1 to 3 apart, so the bars look the same and the answer must be reasoned",
+          "when": "g1 <= 3 && g2 <= 3",
+          "rules": [
+            "bigger_subtrahend_bigger"
+          ]
+        }
       }
     },
     {
@@ -686,9 +854,9 @@
   "misconceptions": [
     {
       "id": "bigger_subtrahend_bigger",
-      "description": "Thinks taking away a bigger number leaves more, so points the sign the wrong way (says 5000 − 2013 > 3000 because 2013 > 2000)",
-      "reaction": "Taking away more leaves less. {answer}.",
-      "hint": "Is the number taken away more or less than the round number? What does that do to the answer?"
+      "description": "Thinks taking away a bigger number leaves more (says 5000 − 210 > 5000 − 199 because 210 > 199)",
+      "reaction": "Taking away more leaves less. It's {answer}.",
+      "hint": "Both start the same. Which one takes away more?"
     }
   ]
 }

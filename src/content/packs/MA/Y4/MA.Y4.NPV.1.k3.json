@@ -1,21 +1,23 @@
 {
   "unit": "MA.Y4.NPV.1.k3",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "reviewed": false,
-  "draftedBy": "content agent (Claude), 2026-12-15, Y4 batch b01",
+  "draftedBy": "content agent (Claude), 2026-12-15, Y4 batch b01; joined with MA.Y4.NPV.8.k1, 2026-12-29",
   "sources": [
     "NC Y4 maths statutory text (OGL): count in multiples of 6, 7, 9, 25 and 1000",
-    "KP description MA.Y4.NPV.1.k3"
+    "KP description MA.Y4.NPV.1.k3",
+    "NC Y4 maths statutory text (OGL): solve number and practical problems that involve all of the above and with increasingly large positive numbers",
+    "KP description MA.Y4.NPV.8.k1"
   ],
   "meta": {
-    "title": "What's the rule?"
+    "title": "Find the rule, then use it"
   },
-  "intro": "Today: find the rule in a number pattern and use it to fill the gaps.",
-  "win": "You can find a pattern's rule and use it to fill any gap, {name}!",
-  "parentTip": "write a number pattern with a gap, like 14, 21, ?, 35. Can the other person find the rule and the missing number?",
+  "intro": "Today: find the rule in a number pattern, fill the gaps, and use steps to solve puzzles.",
+  "win": "You can find a rule and use it to reach any number in a pattern, {name}!",
+  "parentTip": "write a number pattern with a gap, like 14, 21, ?, 35. Can the other person find the rule and the missing number? What comes 5 steps later?",
   "episode": {
     "id": "npv1-k3-main",
-    "title": "Finding the rule",
+    "title": "Find the rule, then use it",
     "beats": [
       {
         "scene": "Caption",
@@ -42,17 +44,8 @@
             ]
           }
         },
-        "seconds": 7,
-        "say": "Find the gap between neighbours. 18 to 25 is 7. 25 to 32 is 7. 32 to 39 is 7."
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "rule: add 7",
-          "sub": "check every gap"
-        },
-        "seconds": 6,
-        "say": "Every gap is 7, so the rule is add 7. Use it: 7 more than 39 is 46."
+        "seconds": 11,
+        "say": "Look at the gap between neighbours. 18 to 25 is 7. 25 to 32 is 7. 32 to 39 is 7. So the rule is add 7, and next comes 46."
       },
       {
         "scene": "Caption",
@@ -123,6 +116,78 @@
             "other": "Each number is 25 less. One step before 175 is 200. One step after 125 is 100."
           }
         }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "start 200, steps of 6",
+          "sub": "200 + 5 × 6 = 230"
+        },
+        "say": "A rule can tell you where you land. Start at 200 and jump 6 five times. 5 sixes are 30, so you land on 230.",
+        "seconds": 11
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 63,
+            "step": 9,
+            "labelEvery": 9
+          }
+        },
+        "say": "I count in nines from 0 and stop at 63. I touch 0 as well, so I say 8 jumps. How many jumps is it?",
+        "seconds": 11,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "number_line",
+              "min": 0,
+              "max": 63,
+              "step": 9,
+              "labelEvery": 9
+            }
+          },
+          "answer": 7,
+          "diagnose": [
+            {
+              "response": 8,
+              "key": "counted_marks_not_jumps"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 63 is 7 nines, so 7 jumps. The 0 is where we start, not a jump.",
+            "counted_marks_not_jumps": "That's what I did! But 0 is the start, not a jump. 63 ÷ 9 = 7 jumps.",
+            "other": "7 nines are 63, so there are 7 jumps."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "start 50, steps of 7"
+        },
+        "say": "Your turn. Start at 50 and take 4 steps of 7. Where do you land?",
+        "seconds": 7,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry"
+          },
+          "answer": 78,
+          "diagnose": [
+            {
+              "response": 28,
+              "key": "start_not_added"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 4 sevens are 28, and 50 + 28 = 78.",
+            "start_not_added": "28 is how far you moved. You started at 50, so you land on 78.",
+            "other": "4 × 7 = 28. Then 50 + 28 = 78."
+          }
+        }
       }
     ]
   },
@@ -155,132 +220,53 @@
         "say": "Write each gap under the numbers. Every gap is add 7, so that's the rule."
       },
       {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "bar_model",
+            "bars": [
+              {
+                "parts": [
+                  {
+                    "value": 50,
+                    "size": 5
+                  },
+                  {
+                    "value": 7,
+                    "size": 1
+                  },
+                  {
+                    "value": 7,
+                    "size": 1
+                  },
+                  {
+                    "value": 7,
+                    "size": 1
+                  },
+                  {
+                    "value": 7,
+                    "size": 1
+                  }
+                ],
+                "total": 78
+              }
+            ]
+          }
+        },
+        "say": "Start with 50. Add four steps of 7. The four sevens make 28.",
+        "seconds": 6
+      },
+      {
         "scene": "Caption",
         "props": {
-          "text": "39 + 7 = 46",
-          "sub": "use the rule to go on"
+          "text": "50 + 28 = 78"
         },
-        "seconds": 5,
-        "say": "Then use the rule to keep going: 39 add 7 is 46."
+        "say": "The bar is 78 long. The start and all the steps count.",
+        "seconds": 6
       }
     ]
   },
   "items": [
-    {
-      "generator": "template",
-      "params": {
-        "vars": {
-          "di": {
-            "int": [
-              0,
-              6
-            ]
-          },
-          "d": "at([6, 7, 9, 25, 50, 100, 1000], di)",
-          "d2": "at([7, 6, 10, 50, 25, 10, 100], di)",
-          "s": {
-            "choose": [
-              1,
-              -1
-            ]
-          },
-          "k": {
-            "int": [
-              1,
-              6
-            ]
-          },
-          "off": 0,
-          "a": "s > 0 ? d * k + off : d * (k + 3) + off",
-          "t1": "a + s * d",
-          "t2": "a + 2 * s * d",
-          "t3": "a + 3 * s * d"
-        },
-        "bands": {
-          "1": {
-            "di": {
-              "choose": [
-                3,
-                5,
-                6
-              ]
-            },
-            "s": {
-              "choose": [
-                1
-              ]
-            }
-          },
-          "3": {
-            "di": {
-              "int": [
-                0,
-                3
-              ]
-            },
-            "s": {
-              "choose": [
-                -1,
-                -1,
-                1
-              ]
-            },
-            "off": {
-              "int": [
-                1,
-                5
-              ]
-            }
-          }
-        },
-        "rep": "symbols",
-        "prompt": "What is the rule? {a}, {t1}, {t2}, {t3}",
-        "say": "{a}, {t1}, {t2}, {t3}. What is the rule?",
-        "widget": {
-          "type": "single-choice",
-          "show": {
-            "kind": "text",
-            "text": "{a}, {t1}, {t2}, {t3}"
-          },
-          "options": [
-            {
-              "label": "+ {d}",
-              "value": "add{d}"
-            },
-            {
-              "label": "− {d}",
-              "value": "sub{d}"
-            },
-            {
-              "label": "+ {d2}",
-              "value": "add{d2}"
-            },
-            {
-              "label": "− {d2}",
-              "value": "sub{d2}"
-            }
-          ]
-        },
-        "answer": "(s > 0 ? 'add' : 'sub') + d",
-        "answerText": "{s > 0 ? 'add' : 'take away'} {d} each time",
-        "explain": "Each number is {d} {s > 0 ? 'more' : 'less'} than the one before, so the rule is {s > 0 ? 'add' : 'take away'} {d}.",
-        "isRight": "option == (t1 > a ? 'add' : 'sub') + abs(t1 - a)",
-        "misconceptions": [
-          {
-            "id": "wrong_direction",
-            "when": "response == (s > 0 ? 'sub' : 'add') + d",
-            "example": "(s > 0 ? 'sub' : 'add') + d"
-          }
-        ],
-        "band3Trap": {
-          "reason": "steps of 6, 7, 9 or 25 from a start off the times table, mostly going down, so the rule must come from the gaps",
-          "when": "off > 0",
-          "rules": [
-            "wrong_direction"
-          ]
-        }
-      }
-    },
     {
       "generator": "template",
       "params": {
@@ -466,20 +452,229 @@
           }
         ]
       }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "CAST": "['Amara', 'Kwame', 'Mei', 'Jun', 'Oliwia', 'Tomasz', 'Siobhan', 'Ciaran', 'Priya', 'Arjun', 'Zainab', 'Yusuf', 'Chloe', 'Harry', 'Ruby', 'Alfie', 'Isla', 'Noah', 'Grace', 'Kofi', 'Ana', 'Mateo', 'Ffion', 'Rhys']",
+          "who": {
+            "int": [
+              0,
+              23
+            ]
+          },
+          "nm": "at(CAST, who)",
+          "t": {
+            "choose": [
+              6,
+              7,
+              9,
+              25
+            ]
+          },
+          "k": {
+            "int": [
+              3,
+              9
+            ]
+          },
+          "s": {
+            "int": [
+              10,
+              90
+            ]
+          },
+          "up": {
+            "choose": [
+              1
+            ]
+          },
+          "dir": "up == 1 ? 'on' : 'back'",
+          "ans": "up == 1 ? s + k * t : s - k * t"
+        },
+        "bands": {
+          "1": {
+            "s": {
+              "choose": [
+                10,
+                20,
+                50,
+                100
+              ]
+            },
+            "k": {
+              "int": [
+                2,
+                4
+              ]
+            }
+          },
+          "3": {
+            "up": {
+              "choose": [
+                0
+              ]
+            },
+            "s": {
+              "int": [
+                100,
+                300
+              ]
+            },
+            "k": {
+              "int": [
+                5,
+                9
+              ]
+            }
+          }
+        },
+        "where": [
+          "ans > 0"
+        ],
+        "rep": "text-passage",
+        "prompt": "{nm} starts at {s} and counts {dir} in {t}s. What number comes after {k} steps?",
+        "widget": {
+          "type": "number-entry"
+        },
+        "answer": "ans",
+        "explain": "{k} steps of {t} is {k * t}. {s} {up == 1 ? '+' : '−'} {k * t} = {ans}.",
+        "misconceptions": [
+          {
+            "id": "start_not_added",
+            "when": "response == (k * t) && (abs(num(k * t) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(k * t) - num(answer)) != 1) ? answer : (k * t)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          },
+          {
+            "id": "one_step_short",
+            "when": "response == (up == 1 ? ans - t : ans + t) && (abs(num(up == 1 ? ans - t : ans + t) - num(answer)) != 1) && response != answer",
+            "example": "((up == 1 ? ans - t : ans + t) == (k * t) && (abs(num(k * t) - num(answer)) != 1)) || !(abs(num(up == 1 ? ans - t : ans + t) - num(answer)) != 1) ? answer : (up == 1 ? ans - t : ans + t)"
+          },
+          {
+            "id": "one_step_only",
+            "when": "response == (up == 1 ? s + t : s - t) && (abs(num(up == 1 ? s + t : s - t) - num(answer)) != 1) && response != answer",
+            "example": "((up == 1 ? s + t : s - t) == (k * t) && (abs(num(k * t) - num(answer)) != 1)) || ((up == 1 ? s + t : s - t) == (up == 1 ? ans - t : ans + t) && (abs(num(up == 1 ? ans - t : ans + t) - num(answer)) != 1)) || !(abs(num(up == 1 ? s + t : s - t) - num(answer)) != 1) ? answer : (up == 1 ? s + t : s - t)"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "t": {
+            "choose": [
+              6,
+              7,
+              9,
+              25
+            ]
+          },
+          "k": {
+            "int": [
+              3,
+              9
+            ]
+          },
+          "s": 0,
+          "e": "s + k * t"
+        },
+        "bands": {
+          "1": {
+            "k": {
+              "int": [
+                2,
+                5
+              ]
+            }
+          },
+          "3": {
+            "s": {
+              "int": [
+                20,
+                95
+              ]
+            },
+            "k": {
+              "int": [
+                5,
+                9
+              ]
+            }
+          }
+        },
+        "rep": "number-line",
+        "prompt": "A count goes up in {t}s from {s}. Which step lands on {e}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "number_line",
+            "min": "{s}",
+            "max": "{e}",
+            "step": "{t}",
+            "labelEvery": "{e - s}",
+            "marks": [
+              "{e}"
+            ]
+          }
+        },
+        "answer": "k",
+        "explain": "From {s} to {e} is {e - s}. {e - s} ÷ {t} = {k}, so it is step {k}.",
+        "misconceptions": [
+          {
+            "id": "counted_marks_not_jumps",
+            "when": "response == (k + 1) && response != answer",
+            "example": "k + 1",
+            "overlapOk": "counting the start as a jump is always one too many; that is the error"
+          },
+          {
+            "id": "total_not_groups",
+            "when": "response == (e - s) && (abs(num(e - s) - num(answer)) != 1) && response != answer",
+            "example": "((e - s) == (k + 1)) || !(abs(num(e - s) - num(answer)) != 1) ? answer : (e - s)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          }
+        ]
+      }
     }
   ],
   "misconceptions": [
-    {
-      "id": "wrong_direction",
-      "description": "Continues the count the wrong way (63, 56, 49 → 56 instead of 42)",
-      "reaction": "Check which way the count goes: up or down? It's {answer}.",
-      "hint": "Is each number bigger or smaller than the one before?"
-    },
     {
       "id": "wrong_step",
       "description": "Takes the gap across a missing number as the step (12, ?, 30 → step 18 instead of 9)",
       "reaction": "That gap goes across a missing number, so it is 2 steps. One step is {answer}.",
       "hint": "How many steps are there between the two numbers you used?"
+    },
+    {
+      "id": "counted_marks_not_jumps",
+      "description": "Counts the starting mark as a jump, so gets one too many (0 to 63 in nines → 8)",
+      "reaction": "The start isn't a jump. Count the gaps between marks: {answer}.",
+      "hint": "Where does the first jump land?"
+    },
+    {
+      "id": "start_not_added",
+      "description": "Works out the steps but forgets where the count started (from 50, 4 steps of 7 → 28)",
+      "reaction": "That is how far the steps go. Now use the starting number too: {answer}.",
+      "hint": "Which number did the count start from?"
+    },
+    {
+      "id": "one_step_short",
+      "description": "Counts the starting number as the first step, so stops one step early",
+      "reaction": "The first step lands on the next number, not on the start. It is {answer}.",
+      "hint": "Say the numbers after the start, one for each step."
+    },
+    {
+      "id": "one_step_only",
+      "description": "Takes only one step instead of all of them (from 50, 4 steps of 7 → 57)",
+      "reaction": "That is one step. Take all of them: {answer}.",
+      "hint": "How many steps does the question ask for?"
+    },
+    {
+      "id": "total_not_groups",
+      "description": "Gives how far the count went instead of the number of steps",
+      "reaction": "That is the distance. Now find how many steps fit in it: {answer}.",
+      "hint": "How many steps of that size make the distance?"
     }
   ]
 }

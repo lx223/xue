@@ -1,21 +1,22 @@
 {
   "unit": "MA.Y4.EXT.6.k1",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "reviewed": false,
-  "draftedBy": "content agent (Claude), 2026-12-22",
+  "draftedBy": "content agent (Claude), 2026-12-22; joined with MA.Y4.EXT.6.k2, 2026-12-29",
   "sources": [
     "NC Y4 maths guidance (OGL): fraction foundations: fractions of shapes and fractions as numbers on a number line (review of Y3)",
-    "KP description MA.Y4.EXT.6.k1"
+    "KP description MA.Y4.EXT.6.k1",
+    "KP description MA.Y4.EXT.6.k2"
   ],
   "meta": {
-    "title": "Fractions you can see"
+    "title": "Fractions of shapes and lines"
   },
-  "intro": "Today: name and show fractions of shapes.",
-  "win": "You can name and show fractions, {name}!",
-  "parentTip": "cut toast into equal pieces. What fraction is each piece? What fraction have you eaten?",
+  "intro": "Today: name and show fractions of shapes, then put them on a number line.",
+  "win": "You can name a fraction of a shape and find it on a line, {name}!",
+  "parentTip": "fold a strip of paper into 4, 6 or 8 equal parts. Colour some. What fraction is coloured? Label each fold with its fraction.",
   "episode": {
     "id": "ext6-k1-main",
-    "title": "Equal parts first",
+    "title": "Fractions of shapes and lines",
     "beats": [
       {
         "scene": "Show",
@@ -36,21 +37,6 @@
           "text": "4/6"
         },
         "say": "The bottom number counts all the equal parts: 6. The top number counts the full ones: 4.",
-        "seconds": 8
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "fraction_wall",
-            "rows": [
-              1,
-              2,
-              4
-            ]
-          }
-        },
-        "say": "A fraction wall shows equal parts of one whole. 2 quarters are as long as 1 half.",
         "seconds": 8
       },
       {
@@ -122,6 +108,93 @@
             "other": "Split the 8 parts into 4 equal groups of 2. Shade 3 groups: 6 parts."
           }
         }
+      },
+      {
+        "scene": "NumberLineJump",
+        "props": {
+          "min": 0,
+          "max": 1,
+          "start": 0,
+          "jumps": [
+            "1/4",
+            "1/4",
+            "1/4"
+          ],
+          "denominator": 4
+        },
+        "say": "On a line, count the gaps. The bottom number is 4, so there are 4 equal gaps. Start at 0: one quarter, two quarters, three quarters.",
+        "seconds": 11
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 1,
+            "denominator": 5,
+            "arrow": "2/5"
+          }
+        },
+        "say": "I count the marks from 0: one, two, three. So the arrow is at 3/5! Where is it really?",
+        "seconds": 9,
+        "yourTurn": {
+          "widget": {
+            "type": "exact-entry",
+            "format": "fraction",
+            "show": {
+              "kind": "number_line",
+              "min": 0,
+              "max": 1,
+              "step": 0.2,
+              "labelEvery": 1,
+              "arrow": "2/5"
+            }
+          },
+          "answer": {
+            "n": 2,
+            "d": 5
+          },
+          "diagnose": [
+            {
+              "response": {
+                "n": 3,
+                "d": 5
+              },
+              "key": "counted_marks"
+            }
+          ],
+          "react": {
+            "correct": "Yes! It is 2 gaps from 0, so 2/5.",
+            "counted_marks": "That's what I did! But 0 isn't a jump. Count gaps: 2/5.",
+            "other": "Count the gaps from 0 to the arrow. There are 2, so 2/5."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "5/6"
+        },
+        "say": "Your turn. Put five sixths on the line.",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-line-place",
+            "min": 0,
+            "max": 1,
+            "denominator": 6,
+            "readout": false
+          },
+          "answer": {
+            "n": 5,
+            "d": 6
+          },
+          "react": {
+            "correct": "Yes! 5 gaps from 0, one gap before 1.",
+            "other": "There are 6 gaps. Count 5 of them from 0."
+          }
+        }
       }
     ]
   },
@@ -160,6 +233,22 @@
         },
         "say": "Three over eight: 3/8.",
         "seconds": 5
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 1,
+            "denominator": 5,
+            "marks": [
+              "2/5"
+            ]
+          }
+        },
+        "say": "A line works like a bar. Two fifths of the bar stops at 2/5 on the line.",
+        "seconds": 9
       }
     ]
   },
@@ -299,60 +388,151 @@
     },
     {
       "generator": "template",
-      "band": 2,
       "params": {
         "vars": {
-          "DS": "['', 'whole', 'half', 'third', 'quarter', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth']",
           "d": {
-            "int": [
-              2,
-              5
+            "choose": [
+              3,
+              4,
+              5,
+              6,
+              8,
+              10
             ]
           },
           "n": {
             "int": [
               1,
-              4
+              9
             ]
+          }
+        },
+        "bands": {
+          "1": {
+            "d": {
+              "choose": [
+                3,
+                4,
+                5
+              ]
+            }
           },
-          "k": {
-            "int": [
-              2,
-              3
-            ]
+          "3": {
+            "d": {
+              "choose": [
+                7,
+                8,
+                9,
+                12
+              ]
+            },
+            "n": {
+              "int": [
+                2,
+                11
+              ]
+            }
           }
         },
         "where": [
-          "n < d",
-          "d * k <= 12"
+          "n < d"
         ],
-        "rep": "fraction-wall",
-        "prompt": "{n}/{d} is the same length as how many {at(['', '', 'halves', 'thirds', 'quarters', 'fifths', 'sixths', '', 'eighths', 'ninths', 'tenths', '', 'twelfths'], d * k)}?",
-        "say": "Look at the wall. How many {at(['', '', 'halves', 'thirds', 'quarters', 'fifths', 'sixths', '', 'eighths', 'ninths', 'tenths', '', 'twelfths'], d * k)} are the same length as {(words(n) + ' ' + (n == 1 ? (d == 100 ? 'hundredth' : at(DS, d)) : (d == 2 ? 'halves' : (d == 100 ? 'hundredth' : at(DS, d)) + 's')))}?",
+        "rep": "number-line",
+        "prompt": "Which fraction is the arrow pointing to?",
         "widget": {
-          "type": "number-entry",
+          "type": "exact-entry",
+          "format": "fraction",
           "show": {
-            "kind": "fraction_wall",
-            "rows": [
-              "{d}",
-              "{d * k}"
-            ],
-            "shaded": [
-              "{n}",
-              0
+            "kind": "number_line",
+            "min": 0,
+            "max": 1,
+            "step": "{1 / d}",
+            "labelEvery": 1,
+            "arrow": "{n + '/' + d}"
+          }
+        },
+        "answer": "frac(n, d)",
+        "answerText": "{n}/{d}",
+        "explain": "There are {d} equal gaps from 0 to 1. The arrow is {n} from 0, so {n}/{d}.",
+        "misconceptions": [
+          {
+            "id": "counted_marks",
+            "when": "response == frac(n + 1, d) && n + 1 < d",
+            "example": "n + 1 < d ? frac(n + 1, d) : answer"
+          },
+          {
+            "id": "counted_all_marks",
+            "when": "response == frac(n, d + 1)",
+            "example": "frac(n, d + 1)"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "DS": "['', 'whole', 'half', 'third', 'quarter', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth']",
+          "d": {
+            "choose": [
+              3,
+              4,
+              5,
+              6,
+              8,
+              10
+            ]
+          },
+          "n": {
+            "int": [
+              1,
+              9
             ]
           }
         },
-        "answer": "n * k",
-        "explain": "Each {at(DS, d)} is as long as {k} {at(DS, d * k)}s. {n} × {k} = {n * k}.",
-        "misconceptions": [
-          {
-            "id": "top_unchanged",
-            "when": "response == (n) && (abs(num(n) - num(answer)) != 1) && response != answer",
-            "example": "!(abs(num(n) - num(answer)) != 1) ? answer : (n)",
-            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+        "bands": {
+          "1": {
+            "d": {
+              "choose": [
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "3": {
+            "d": {
+              "choose": [
+                7,
+                8,
+                9,
+                12
+              ]
+            },
+            "n": {
+              "int": [
+                2,
+                11
+              ]
+            }
           }
-        ]
+        },
+        "where": [
+          "n < d"
+        ],
+        "rep": "number-line",
+        "prompt": "Put {n}/{d} on the number line.",
+        "say": "Put {(words(n) + ' ' + (n == 1 ? (d == 100 ? 'hundredth' : at(DS, d)) : (d == 2 ? 'halves' : (d == 100 ? 'hundredth' : at(DS, d)) + 's')))} on the number line.",
+        "widget": {
+          "type": "number-line-place",
+          "min": 0,
+          "max": 1,
+          "denominator": "{d}",
+          "readout": false
+        },
+        "answer": "frac(n, d)",
+        "answerText": "{n}/{d}",
+        "explain": "The line has {d} equal gaps. Count {n} of them from 0."
       }
     }
   ],
@@ -364,10 +544,16 @@
       "hint": "How many equal parts are there altogether?"
     },
     {
-      "id": "top_unchanged",
-      "description": "Keeps the same top number when the parts get smaller",
-      "reaction": "The parts are smaller, so you need more of them: {answer}.",
-      "hint": "How many small parts fit in one big part?"
+      "id": "counted_marks",
+      "description": "Counts the marks on a number line, including 0, instead of the gaps",
+      "reaction": "You counted the mark at 0. Count the gaps instead: {answer}.",
+      "hint": "How many jumps is it from 0 to the arrow?"
+    },
+    {
+      "id": "counted_all_marks",
+      "description": "Counts all the marks on the line, including both ends, for the bottom number",
+      "reaction": "Count the gaps from 0 to 1, not the marks. It is {answer}.",
+      "hint": "How many equal gaps are there from 0 to 1?"
     }
   ]
 }

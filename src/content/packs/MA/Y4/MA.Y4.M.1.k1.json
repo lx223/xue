@@ -1,21 +1,23 @@
 {
   "unit": "MA.Y4.M.1.k1",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "reviewed": false,
-  "draftedBy": "content agent (Claude), 2026-12-22",
+  "draftedBy": "content agent (Claude), 2026-12-22; joined with MA.Y4.M.4.k5, 2026-12-29",
   "sources": [
     "NC Y4 maths statutory text (OGL): convert between different units of measure [for example, kilometre to metre; hour to minute]",
-    "KP description MA.Y4.M.1.k1"
+    "KP description MA.Y4.M.1.k1",
+    "NC Y4 maths statutory text (OGL): estimate, compare and calculate different measures, including money in pounds and pence",
+    "KP description MA.Y4.M.4.k5"
   ],
   "meta": {
-    "title": "Which unit fits?"
+    "title": "Sensible sizes and units"
   },
-  "intro": "Today: pick the best unit to measure different things.",
-  "win": "You can choose the best unit for anything, {name}!",
-  "parentTip": "look round the kitchen. What is measured in grams? In litres? In centimetres?",
+  "intro": "Today: pick the best unit to measure something, and make a sensible guess at its size.",
+  "win": "You can choose the best unit and make a sensible guess, {name}!",
+  "parentTip": "look round the kitchen. What is measured in grams? In litres? In centimetres? Guess the length of three things, then measure. How close were you?",
   "episode": {
     "id": "m1-k1-main",
-    "title": "Length, mass, capacity",
+    "title": "Sensible sizes and units",
     "beats": [
       {
         "say": "My breakfast machine poured 200 litres of milk into one glass. Mend the machine!",
@@ -155,6 +157,106 @@
             "other": "First ask what it measures. Then look at what it's next to."
           }
         }
+      },
+      {
+        "say": "A house is taller than me, so I guess 50 centimetres! Look, then make a better guess.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "true-size",
+            "things": [
+              {
+                "thing": "house",
+                "of": "long",
+                "sizes": [
+                  "50 cm",
+                  "8 m",
+                  "80 m"
+                ]
+              }
+            ],
+            "start": {
+              "set": [
+                0
+              ]
+            },
+            "goals": [
+              {
+                "right": true
+              }
+            ]
+          },
+          "answer": {
+            "set": [
+              1
+            ]
+          },
+          "react": {
+            "correct": "8 metres. That's 4 doors, one on top of the other!",
+            "other": "Picture a door. A door is 2 metres, and a house is taller."
+          }
+        }
+      },
+      {
+        "say": "Three things for the shed. Make a sensible guess for each.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "true-size",
+            "things": [
+              {
+                "thing": "banana",
+                "of": "long",
+                "sizes": [
+                  "2 cm",
+                  "18 cm",
+                  "90 cm"
+                ]
+              },
+              {
+                "thing": "door",
+                "of": "long",
+                "sizes": [
+                  "2 m",
+                  "5 m",
+                  "10 m"
+                ]
+              },
+              {
+                "thing": "giraffe",
+                "of": "long",
+                "sizes": [
+                  "1 m",
+                  "5 m",
+                  "20 m"
+                ]
+              }
+            ],
+            "start": {
+              "set": [
+                -1,
+                -1,
+                -1
+              ]
+            },
+            "goals": [
+              {
+                "right": true
+              }
+            ]
+          },
+          "answer": {
+            "set": [
+              1,
+              0,
+              1
+            ]
+          },
+          "react": {
+            "correct": "You didn't need a ruler. You used pictures in your head!",
+            "other": "A finger end is 1 cm. A big step is 1 m."
+          }
+        }
       }
     ]
   },
@@ -197,6 +299,23 @@
         },
         "say": "If the number would be huge, choose a bigger unit.",
         "seconds": 5
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 3,
+            "step": 1,
+            "labelEvery": 1,
+            "marks": [
+              2
+            ]
+          }
+        },
+        "say": "To guess a length, picture something you know. A door is about 2 metres high. How many doors would match it?",
+        "seconds": 12
       }
     ]
   },
@@ -269,67 +388,6 @@
         "band3Trap": {
           "reason": "things we rarely measure, where a nearby unit looks possible",
           "when": "true"
-        }
-      }
-    },
-    {
-      "generator": "template",
-      "params": {
-        "vars": {
-          "i": {
-            "int": [
-              0,
-              9
-            ]
-          },
-          "T": "['the height of a door', 'the mass of an apple', 'a full mug of tea', 'the length of a new pencil', 'the mass of a cat', 'the height of a tall tree', 'a full bath', 'the length of a car', 'the width of a door', 'the thickness of a coin']",
-          "O": "[['2 m', '2 cm', '2 km'], ['150 g', '150 kg', '15 kg'], ['300 ml', '300 l', '3 ml'], ['17 cm', '17 m', '17 mm'], ['4 kg', '4 g', '400 kg'], ['20 m', '20 cm', '20 km'], ['150 l', '150 ml', '1 l'], ['4 m', '4 cm', '4 km'], ['80 cm', '80 m', '8 cm'], ['2 mm', '2 cm', '2 m']]"
-        },
-        "bands": {
-          "1": {
-            "i": {
-              "int": [
-                0,
-                5
-              ]
-            }
-          },
-          "3": {
-            "i": {
-              "int": [
-                4,
-                9
-              ]
-            }
-          }
-        },
-        "rep": "symbols",
-        "prompt": "Which is about right for {at(T, i)}?",
-        "say": "Which one is about right for {at(T, i)}?",
-        "widget": {
-          "type": "single-choice",
-          "options": "{at(O, i)}"
-        },
-        "answer": "at(at(O, i), 0)",
-        "explain": "{at(at(O, i), 0)} is about right for {at(T, i)}.",
-        "misconceptions": [
-          {
-            "id": "unit_wrong_size",
-            "when": "response == (at(at(O, i), 1)) && (abs(num(at(at(O, i), 1)) - num(answer)) != 1) && response != answer",
-            "example": "!(abs(num(at(at(O, i), 1)) - num(answer)) != 1) ? answer : (at(at(O, i), 1))"
-          },
-          {
-            "id": "unit_wrong_size",
-            "when": "response == (at(at(O, i), 2)) && (abs(num(at(at(O, i), 2)) - num(answer)) != 1) && response != answer",
-            "example": "((at(at(O, i), 2)) == (at(at(O, i), 1)) && (abs(num(at(at(O, i), 1)) - num(answer)) != 1)) || !(abs(num(at(at(O, i), 2)) - num(answer)) != 1) ? answer : (at(at(O, i), 2))"
-          }
-        ],
-        "band3Trap": {
-          "reason": "two of the choices use the same number with a different unit",
-          "when": "true",
-          "rules": [
-            "unit_wrong_size"
-          ]
         }
       }
     },
@@ -572,6 +630,189 @@
           }
         ]
       }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "i": {
+            "int": [
+              0,
+              13
+            ]
+          },
+          "T": "['a new pencil', 'a door', 'a car', 'a teaspoon', 'a bed', 'a house with two floors', 'a banana', 'a football pitch', 'a table', 'a book', 'a swimming pool', 'a grown-up', 'a paper clip', 'a kitchen']",
+          "M": "['long', 'high', 'long', 'long', 'long', 'high', 'long', 'long', 'high', 'wide', 'long', 'tall', 'long', 'wide']",
+          "O": "[['17 cm', '2 cm', '2 m'], ['2 m', '20 cm', '20 m'], ['4 m', '40 cm', '40 m'], ['13 cm', '1 cm', '1 m'], ['2 m', '20 cm', '20 m'], ['7 m', '1 m', '70 m'], ['18 cm', '2 cm', '1 m'], ['100 m', '10 m', '2 m'], ['75 cm', '8 cm', '7 m'], ['20 cm', '2 cm', '2 m'], ['25 m', '2 m', '50 cm'], ['170 cm', '17 cm', '17 m'], ['3 cm', '30 cm', '3 m'], ['3 m', '30 cm', '30 m']]",
+          "V": "[[17, 2, 200], [200, 20, 2000], [400, 40, 4000], [13, 1, 100], [200, 20, 2000], [700, 100, 7000], [18, 2, 100], [10000, 1000, 200], [75, 8, 700], [20, 2, 200], [2500, 200, 50], [170, 17, 1700], [3, 30, 300], [300, 30, 3000]]"
+        },
+        "bands": {
+          "1": {
+            "i": {
+              "int": [
+                0,
+                6
+              ]
+            }
+          },
+          "3": {
+            "i": {
+              "int": [
+                5,
+                13
+              ]
+            }
+          }
+        },
+        "rep": "picture",
+        "prompt": "About how {at(M, i)} is {at(T, i)}?",
+        "widget": {
+          "type": "single-choice",
+          "options": "{at(O, i)}"
+        },
+        "answer": "at(at(O, i), 0)",
+        "explain": "{at(at(O, i), 0)} is about right. The others are much too big or too small.",
+        "misconceptions": [
+          {
+            "id": "estimate_too_small",
+            "when": "response == (at(at(O, i), 1)) && (i != 12) && (abs(num(at(at(O, i), 1)) - num(answer)) != 1) && response != answer",
+            "example": "!(i != 12) || !(abs(num(at(at(O, i), 1)) - num(answer)) != 1) ? answer : (at(at(O, i), 1))"
+          },
+          {
+            "id": "estimate_too_big",
+            "when": "response == (at(at(O, i), 2)) && (!has([7, 10], i)) && (abs(num(at(at(O, i), 2)) - num(answer)) != 1) && response != answer",
+            "example": "((at(at(O, i), 2)) == (at(at(O, i), 1)) && (i != 12) && (abs(num(at(at(O, i), 1)) - num(answer)) != 1)) || !(!has([7, 10], i)) || !(abs(num(at(at(O, i), 2)) - num(answer)) != 1) ? answer : (at(at(O, i), 2))"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the choices use the same digits in different units",
+          "when": "true",
+          "rules": [
+            "estimate_too_small"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "p": {
+            "int": [
+              0,
+              3
+            ]
+          },
+          "a": "at(['crayon', 'pen', 'stick', 'ribbon'], p)",
+          "b": "at(['shelf', 'tray', 'plank', 'rope'], p)",
+          "k": {
+            "int": [
+              2,
+              8
+            ]
+          },
+          "x": {
+            "int": [
+              5,
+              15
+            ],
+            "step": 5
+          }
+        },
+        "bands": {
+          "1": {
+            "k": {
+              "int": [
+                2,
+                4
+              ]
+            }
+          },
+          "3": {
+            "k": {
+              "int": [
+                6,
+                8
+              ]
+            },
+            "x": {
+              "choose": [
+                15,
+                20,
+                25
+              ]
+            }
+          }
+        },
+        "rep": "ruler",
+        "prompt": "The {a} is {x} cm. About how long is the {b}?",
+        "say": "The short {a} is {x} centimetres long. Use it to estimate how long the {b} is.",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "diagram",
+            "w": 560,
+            "h": 170,
+            "elements": [
+              {
+                "el": "rect",
+                "x": 30,
+                "y": 30,
+                "w": "{60}",
+                "h": 26,
+                "fill": "#fb923c",
+                "stroke": "#9a3412"
+              },
+              {
+                "el": "rect",
+                "x": 30,
+                "y": 100,
+                "w": "{60 * k}",
+                "h": 26,
+                "fill": "#93c5fd",
+                "stroke": "#1d4ed8"
+              },
+              {
+                "el": "text",
+                "x": "{100}",
+                "y": 50,
+                "text": "{x} cm",
+                "size": 20,
+                "anchor": "start"
+              },
+              {
+                "el": "text",
+                "x": "{40 + 60 * k}",
+                "y": 120,
+                "text": "?",
+                "size": 22,
+                "anchor": "start"
+              }
+            ]
+          },
+          "unit": "cm"
+        },
+        "answer": "k * x",
+        "check": {
+          "kind": "number",
+          "tolerance": "{floor(x / 5)}"
+        },
+        "answerText": "about {k * x} cm",
+        "explain": "The short one fits about {k} times: {k} × {x} = {k * x} cm.",
+        "misconceptions": [
+          {
+            "id": "counted_units_only",
+            "when": "response == (k) && (k != x) && (abs(num(k) - num(answer)) != 1) && response != answer",
+            "example": "!(k != x) || !(abs(num(k) - num(answer)) != 1) ? answer : (k)"
+          },
+          {
+            "id": "same_as_known",
+            "when": "response == (x) && (abs(num(x) - num(answer)) != 1) && response != answer",
+            "example": "((x) == (k) && (k != x) && (abs(num(k) - num(answer)) != 1)) || !(abs(num(x) - num(answer)) != 1) ? answer : (x)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          }
+        ]
+      }
     }
   ],
   "misconceptions": [
@@ -594,10 +835,28 @@
       "hint": "Are you finding how long, how heavy, or how much it holds?"
     },
     {
-      "id": "unit_wrong_size",
-      "description": "Accepts a sensible-looking number with a unit of the wrong size (a door 2 cm high)",
-      "reaction": "Picture that size. A better match is {answer}.",
-      "hint": "How big is one of that unit? Hold your hands to show it."
+      "id": "estimate_too_small",
+      "description": "Gives an estimate far smaller than the real thing (a lamp post 50 cm high)",
+      "reaction": "Picture that length with your hands. The thing is much bigger: about {answer}.",
+      "hint": "Is it longer than a pencil? Longer than a big step?"
+    },
+    {
+      "id": "estimate_too_big",
+      "description": "Gives an estimate far bigger than the real thing",
+      "reaction": "Picture that length outside. The thing is much smaller: about {answer}.",
+      "hint": "Would that length fit in your home?"
+    },
+    {
+      "id": "counted_units_only",
+      "description": "Counts how many times the known length fits but doesn't use how long it is",
+      "reaction": "That is how many fit. Now use the length of each: about {answer}.",
+      "hint": "How long is each one?"
+    },
+    {
+      "id": "same_as_known",
+      "description": "Gives the known length again instead of comparing the two",
+      "reaction": "The second one is longer. Try about {answer}.",
+      "hint": "How many short ones fit along the long one?"
     }
   ]
 }

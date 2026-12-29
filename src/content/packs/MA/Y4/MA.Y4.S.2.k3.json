@@ -1,22 +1,100 @@
 {
   "unit": "MA.Y4.S.2.k3",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "reviewed": false,
-  "draftedBy": "content agent (Claude), 2026-12-22",
+  "draftedBy": "content agent (Claude), 2026-12-22; joined with MA.Y4.S.1.k3, 2026-12-29",
   "sources": [
     "NC Y4 maths statutory text (OGL): solve comparison, sum and difference problems using information presented in bar charts, pictograms, tables and other graphs",
-    "KP description MA.Y4.S.2.k3"
+    "KP description MA.Y4.S.2.k3",
+    "NC Y4 maths statutory text (OGL): interpret and present discrete and continuous data using appropriate graphical methods, including bar charts and time graphs",
+    "KP description MA.Y4.S.1.k3"
   ],
   "meta": {
-    "title": "What does a symbol mean?"
+    "title": "Tables and pictograms"
   },
-  "intro": "Today: use the key to read a pictogram.",
-  "win": "You can use a pictogram key, {name}!",
-  "parentTip": "draw a pictogram of what you ate this week. Choose a key, such as 1 symbol for 2.",
+  "intro": "Today: turn a list into a table, then use a key to read and make a pictogram.",
+  "win": "You can organise data and use a pictogram key, {name}!",
+  "parentTip": "list the pets of ten people you know. Make a frequency table, then a pictogram. Choose a key, such as 1 symbol for 2.",
   "episode": {
     "id": "s2-k3-main",
-    "title": "The key is the secret",
+    "title": "Tables and pictograms",
     "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "red",
+                "3"
+              ],
+              [
+                "blue",
+                "2"
+              ],
+              [
+                "green",
+                "1"
+              ]
+            ],
+            "header": [
+              "Colour",
+              "Frequency"
+            ]
+          },
+          "caption": "frequency table"
+        },
+        "say": "Pip wrote down flag colours: red, blue, red, green, red, blue. What a muddle! Count each colour and make a table. Frequency means how many times something comes up.",
+        "seconds": 14
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "passage",
+            "text": "cat, dog, cat, fish, dog, cat, cat"
+          }
+        },
+        "say": "Your turn. Fill in the frequency table.",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "table-fill",
+            "show": {
+              "kind": "passage",
+              "text": "cat, dog, cat, fish, dog, cat, cat"
+            },
+            "header": [
+              "Pet",
+              "Frequency"
+            ],
+            "rows": [
+              [
+                "cat",
+                null
+              ],
+              [
+                "dog",
+                null
+              ],
+              [
+                "fish",
+                null
+              ]
+            ]
+          },
+          "answer": [
+            4,
+            2,
+            1
+          ],
+          "react": {
+            "correct": "Yes! 4 cats, 2 dogs and 1 fish.",
+            "other": "Count one kind at a time. 4 cats, 2 dogs, 1 fish."
+          }
+        }
+      },
       {
         "scene": "Show",
         "props": {
@@ -34,8 +112,8 @@
             "title": "Flags"
           }
         },
-        "say": "This pictogram shows flags at {setting}. How many blue flags? First, find the key.",
-        "seconds": 7
+        "say": "A pictogram shows numbers with symbols. This one shows flags at {setting}. How many blue flags? First, find the key.",
+        "seconds": 10
       },
       {
         "scene": "Show",
@@ -56,14 +134,6 @@
         },
         "say": "1 symbol means 10. So half a symbol means 5. Blue is 30 and 5: that's 35.",
         "seconds": 8
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "3 × 10 + 5 = 35"
-        },
-        "say": "Count the whole symbols first. Then add the half.",
-        "seconds": 5
       },
       {
         "scene": "Show",
@@ -157,6 +227,35 @@
             "other": "2 symbols are 8. Half a symbol is 2. That makes 10."
           }
         }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "1 symbol = 5"
+        },
+        "say": "Now make one. 20 people voted for cake, so I'll draw 20 symbols! 1 symbol is worth 5. How many symbols do I really need?",
+        "seconds": 11,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "text",
+              "text": "1 symbol = 5"
+            }
+          },
+          "answer": 4,
+          "diagnose": [
+            {
+              "response": 20,
+              "key": "key_ignored"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 4 symbols, because 4 × 5 = 20.",
+            "key_ignored": "That's what I'd do! But each symbol is worth 5. 20 ÷ 5 = 4.",
+            "other": "Count in 5s to 20: 5, 10, 15, 20. That's 4 symbols."
+          }
+        }
       }
     ]
   },
@@ -164,6 +263,26 @@
     "id": "s2-k3-reteach",
     "title": "Count in steps of the key",
     "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "tally_chart",
+            "categories": [
+              "cat",
+              "dog",
+              "fish"
+            ],
+            "values": [
+              4,
+              2,
+              1
+            ]
+          }
+        },
+        "say": "Go through the list once. Make one tally mark each time.",
+        "seconds": 6
+      },
       {
         "scene": "Show",
         "props": {
@@ -425,14 +544,217 @@
           }
         ]
       }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "k": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "cats": "at([['cat', 'dog', 'fish'], ['red', 'blue', 'green'], ['bus', 'car', 'bike']], k)",
+          "a": {
+            "int": [
+              2,
+              4
+            ]
+          },
+          "b": {
+            "int": [
+              1,
+              4
+            ]
+          },
+          "c": {
+            "int": [
+              1,
+              3
+            ]
+          },
+          "V": "[a, b, c]",
+          "p": {
+            "choose": [
+              2,
+              3,
+              5
+            ]
+          },
+          "L0": "concat(repeat(at(cats, 0), a), repeat(at(cats, 1), b), repeat(at(cats, 2), c))",
+          "n": "a + b + c",
+          "q": "at([7, 5, 3], indexOf([2, 3, 5], p))",
+          "step": "n % 2 == 1 ? 2 : (n % 3 != 0 ? 3 : 5)",
+          "L": "map(range(0, n - 1), at(L0, (it * step) % n))"
+        },
+        "bands": {
+          "1": {
+            "a": {
+              "int": [
+                2,
+                3
+              ]
+            },
+            "b": {
+              "int": [
+                1,
+                2
+              ]
+            },
+            "c": 1
+          },
+          "3": {
+            "a": {
+              "int": [
+                4,
+                6
+              ]
+            },
+            "b": {
+              "int": [
+                3,
+                5
+              ]
+            },
+            "c": {
+              "int": [
+                2,
+                4
+              ]
+            }
+          }
+        },
+        "where": [
+          "n % 2 == 1 || n % 3 != 0 || n % 5 != 0",
+          "n >= 5"
+        ],
+        "rep": "table",
+        "prompt": "Fill in the frequency table.",
+        "say": "Count how many times each one comes up. Fill in the table.",
+        "widget": {
+          "type": "table-fill",
+          "show": {
+            "kind": "passage",
+            "text": "{join(L, ', ')}"
+          },
+          "header": "{['Item', 'Frequency']}",
+          "rows": "{map(cats, [it, null])}"
+        },
+        "answer": "V",
+        "answerText": "{join(map(cats, it + ' ' + at(V, i)), ', ')}",
+        "explain": "Count one kind at a time, then check the total. {join(V, ' + ')} = {sum(V)}."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "TT": "['Ice creams sold', 'Birds seen', 'Books borrowed', 'Trees in the park', 'Badges won', 'Cars counted']",
+          "HD": "['Flavour', 'Bird', 'Type', 'Tree', 'Team', 'Day']",
+          "CT": "[['Mint', 'Plum', 'Toffee', 'Lemon'], ['Robin', 'Crow', 'Gull', 'Wren'], ['Comics', 'Facts', 'Poems', 'Stories'], ['Oak', 'Ash', 'Birch', 'Holly'], ['Red', 'Blue', 'Green', 'Gold'], ['Mon', 'Tue', 'Wed', 'Thu']]",
+          "t": {
+            "int": [
+              0,
+              5
+            ]
+          },
+          "cats": "at(CT, t)",
+          "ttl": "at(TT, t)",
+          "hd": "at(HD, t)",
+          "ky": {
+            "choose": [
+              2,
+              4,
+              5,
+              10
+            ]
+          },
+          "h": 0,
+          "a": {
+            "int": [
+              1,
+              7
+            ]
+          },
+          "b": {
+            "int": [
+              1,
+              7
+            ]
+          },
+          "c": {
+            "int": [
+              1,
+              7
+            ]
+          },
+          "d": {
+            "int": [
+              1,
+              7
+            ]
+          },
+          "V": "[a * ky + h * ky / 2, b * ky, c * ky + h * ky / 2, d * ky]"
+        },
+        "bands": {
+          "1": {
+            "ky": {
+              "choose": [
+                2,
+                5
+              ]
+            }
+          },
+          "3": {
+            "ky": {
+              "choose": [
+                4,
+                10,
+                20
+              ]
+            },
+            "h": 1
+          }
+        },
+        "where": [
+          "len(unique(V)) >= 3"
+        ],
+        "rep": "pictogram",
+        "prompt": "Make a pictogram. 1 symbol = {ky}.",
+        "say": "Make a pictogram of the table. Each symbol stands for {ky}.",
+        "widget": {
+          "type": "chart-build",
+          "show": {
+            "kind": "table",
+            "header": [
+              "{hd}",
+              "Number"
+            ],
+            "rows": "{map(cats, [it, at(V, i)])}"
+          },
+          "chart": "pictogram",
+          "categories": "{cats}",
+          "max": "{8 * ky}",
+          "key": "{ky}",
+          "step": "{h == 1 ? ky / 2 : ky}"
+        },
+        "answer": "V",
+        "answerText": "{join(map(cats, it + ' ' + at(V, i)), ', ')}",
+        "explain": "Divide each number by {ky} to find the symbols. {h == 1 ? 'Half a symbol means ' + ky / 2 : at(V, 0) + ' ÷ ' + ky + ' = ' + at(V, 0) / ky}.",
+        "band3Trap": {
+          "reason": "two rows need half a symbol",
+          "when": "h == 1"
+        }
+      }
     }
   ],
   "misconceptions": [
     {
       "id": "key_ignored",
       "description": "Ignores the key and treats each symbol as 1 (reads 4 symbols of 2 as 4, or draws 6 symbols for 6)",
-      "reaction": "You counted symbols. Use the key: it is {answer}.",
-      "hint": "What is one symbol worth?"
+      "reaction": "Each symbol is worth more than 1. Use the key: it is {answer}.",
+      "hint": "How much is one symbol worth?"
     },
     {
       "id": "half_symbol_as_one",

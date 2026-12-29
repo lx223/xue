@@ -1,21 +1,23 @@
 {
   "unit": "MA.Y4.AS.3.k3",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "reviewed": false,
-  "draftedBy": "content agent (Claude), 2026-12-22",
+  "draftedBy": "content agent (Claude), 2026-12-22; joined with MA.Y4.EXT.1.k3, 2026-12-29",
   "sources": [
     "NC Y4 maths statutory text (OGL): solve addition and subtraction two-step problems in contexts, deciding which operations and methods to use and why",
-    "KP description MA.Y4.AS.3.k3"
+    "KP description MA.Y4.AS.3.k3",
+    "NC Y4 maths guidance (OGL): logic puzzles: ordering clues, age puzzles and finding numbers from combined clues (extension, no Y4 statement)",
+    "KP description MA.Y4.EXT.1.k3"
   ],
   "meta": {
     "title": "Two secret numbers"
   },
-  "intro": "Today: find two numbers from their total and their difference.",
-  "win": "You can find two numbers from a total and a difference, {name}!",
-  "parentTip": "think of two numbers. Tell your child the total and the difference. Can they find both?",
+  "intro": "Today: find two numbers from clues about their total, their difference or their product.",
+  "win": "You can find two secret numbers from their clues, {name}!",
+  "parentTip": "think of two small numbers. Say their total and their difference, or their total and what they multiply to. Can someone find them?",
   "episode": {
     "id": "as3-k3-main",
-    "title": "Make them equal first",
+    "title": "Two secret numbers",
     "beats": [
       {
         "scene": "Show",
@@ -121,54 +123,98 @@
         }
       },
       {
-        "scene": "Caption",
+        "scene": "Show",
         "props": {
-          "text": "total 25, difference 7"
+          "visual": {
+            "kind": "passage",
+            "text": "Two numbers add up to 9. They multiply to make 20."
+          }
         },
-        "say": "Your turn. Two numbers have a total of 25 and a difference of 7. What is the greater one?",
-        "seconds": 9,
+        "say": "Some clues need a list. A lock has two secret numbers, and here are its clues.",
+        "seconds": 7
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                "1 and 8",
+                "9",
+                "8"
+              ],
+              [
+                "2 and 7",
+                "9",
+                "14"
+              ],
+              [
+                "3 and 6",
+                "9",
+                "18"
+              ],
+              [
+                "4 and 5",
+                "9",
+                "20"
+              ]
+            ],
+            "header": [
+              "Pair",
+              "Sum",
+              "Product"
+            ]
+          }
+        },
+        "say": "List the pairs that make 9, then multiply each pair. 4 and 5 make 20, so both clues work!",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "passage",
+            "text": "Two numbers multiply to make 12. They add up to 8."
+          }
+        },
+        "say": "Your turn. Find both numbers.",
+        "seconds": 5,
         "yourTurn": {
           "widget": {
-            "type": "number-entry",
+            "type": "fill-blanks",
             "show": {
-              "kind": "bar_model",
-              "bars": [
-                {
-                  "parts": [
-                    {
-                      "value": "?",
-                      "size": 3
-                    }
-                  ],
-                  "label": "smaller"
-                },
-                {
-                  "parts": [
-                    {
-                      "value": "?",
-                      "size": 3
-                    },
-                    {
-                      "value": 7,
-                      "size": 2
-                    }
-                  ],
-                  "label": "greater"
-                }
-              ]
-            }
+              "kind": "passage",
+              "text": "Two numbers multiply to make 12. They add up to 8."
+            },
+            "text": "{0} and {1}",
+            "blanks": [
+              {
+                "input": "number"
+              },
+              {
+                "input": "number"
+              }
+            ],
+            "anyOrder": true
           },
-          "answer": 16,
+          "answer": [
+            2,
+            6
+          ],
           "diagnose": [
             {
-              "response": 9,
-              "key": "gave_other_number"
+              "response": [
+                3,
+                4
+              ],
+              "key": "one_clue_only"
             }
           ],
           "react": {
-            "correct": "Yes! 25 − 7 = 18, half is 9, and 9 + 7 = 16.",
-            "gave_other_number": "9 is the smaller one. The greater one is 7 more: 16.",
-            "other": "25 − 7 = 18. Half is 9. The greater one is 9 + 7 = 16."
+            "correct": "Yes! 2 × 6 = 12 and 2 + 6 = 8.",
+            "one_clue_only": "3 × 4 = 12, but 3 + 4 = 7. Try 2 and 6.",
+            "other": "List pairs that make 12: 1 and 12, 2 and 6, 3 and 4. Only 2 and 6 add to 8."
           }
         }
       }
@@ -429,6 +475,102 @@
           }
         ]
       }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "q": {
+            "int": [
+              0,
+              1
+            ]
+          },
+          "m": {
+            "int": [
+              2,
+              5
+            ]
+          },
+          "a": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "b0": {
+            "int": [
+              3,
+              12
+            ]
+          },
+          "b": "q == 2 ? m * a : b0"
+        },
+        "bands": {
+          "1": {
+            "q": 0,
+            "a": {
+              "int": [
+                2,
+                4
+              ]
+            },
+            "b0": {
+              "int": [
+                3,
+                6
+              ]
+            }
+          },
+          "3": {
+            "q": {
+              "choose": [
+                1,
+                2,
+                2,
+                0
+              ]
+            },
+            "a": {
+              "int": [
+                4,
+                9
+              ]
+            },
+            "b0": {
+              "int": [
+                7,
+                12
+              ]
+            }
+          }
+        },
+        "where": [
+          "b > a"
+        ],
+        "rep": "text-passage",
+        "prompt": "Two numbers {at(['add up to ' + (a + b) + ' and multiply to make ' + a * b, 'multiply to make ' + a * b + '. The difference is ' + (b - a), 'add up to ' + (a + b) + '. One is ' + m + ' times the other'], q)}. What are they?",
+        "widget": {
+          "type": "fill-blanks",
+          "text": "{{0}} and {{1}}",
+          "blanks": [
+            {
+              "input": "number"
+            },
+            {
+              "input": "number"
+            }
+          ],
+          "anyOrder": true
+        },
+        "answer": "[a, b]",
+        "answerText": "{a} and {b}",
+        "explain": "{at([a + ' + ' + b + ' = ' + (a + b) + ' and ' + a + ' × ' + b + ' = ' + a * b, a + ' × ' + b + ' = ' + a * b + ' and ' + b + ' − ' + a + ' = ' + (b - a), a + ' + ' + b + ' = ' + (a + b) + ' and ' + m + ' × ' + a + ' = ' + b], q)}. Both clues work.",
+        "band3Trap": {
+          "reason": "the second clue is about the difference, or times as many",
+          "when": "q > 0"
+        }
+      }
     }
   ],
   "misconceptions": [
@@ -449,6 +591,12 @@
       "description": "Takes off the difference but forgets to share what is left between two",
       "reaction": "That is both equal parts together. Share it in two: {answer}.",
       "hint": "How many equal parts are left?"
+    },
+    {
+      "id": "one_clue_only",
+      "description": "Finds numbers that fit one clue but doesn't check the other",
+      "reaction": "That fits one clue, but not both. Try again: {answer}.",
+      "hint": "Do your numbers fit both clues?"
     }
   ]
 }
