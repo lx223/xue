@@ -31,6 +31,7 @@ export const FIT: Partial<Record<DecorationId, Fit>> = {
   "space-suit": { sleeves: clay(WHITE), gloves: clay(ORANGE) },
   "pirate-coat": { sleeves: clay("#fdf6e8") },
   "ball-gown": { armsOut: true },
+  "fairy-dress": { armsOut: true },
   "royal-jacket": { sleeves: clay(ROYAL), gloves: clay("#ffffff") },
   "dino-suit": { sleeves: clay(DINO), gloves: clay(DINO) },
   "dino-hood": { hood: true },
@@ -190,6 +191,66 @@ export const OUTFIT_PIECES = {
       tubeOf(0.14, 0.32, 0.58, brass),
       ...[[0.095, 0.13], [0.12, 0.44], [0.15, 0.74], [0.095, -0.19]].map(([r, y]) => mesh(new TorusGeometry(r, 0.025, 10, 30), gold(), [0, y, 0], [PI / 2, 0, 0])),
       ball([0.135, 0.05, 0.135], clay("#bfe6ff", { roughness: 0.08 }), [0, 0.74, 0]),
+    );
+  },
+
+  // ---------- fairy ----------
+  "flower-crown": () => {
+    const petals = ["#ff8cc0", "#ffffff", "#c4a5ff", "#ffb35c"];
+    const n = 12;
+    const place = (i: number) => around((i / n) * 2 * PI, 0.75 + 0.05 * cos((i / n) * 2 * PI), 1.04);
+    const stick = (o: Object3D, at: Vec) => {
+      o.position.set(...at);
+      o.lookAt(at[0] * 3, at[1] * 2.2, at[2] * 3);
+      return o;
+    };
+    return group(
+      tube(Array.from({ length: n }, (_, i) => place(i)), 0.045, clay("#4caf50"), true),
+      ...Array.from({ length: n }, (_, i) => stick(flower(petals[i % petals.length], i % 2 ? 0.12 : 0.15), place(i))),
+      ...Array.from({ length: n }, (_, i) => stick(group(...both((s) => ball([0.05, 0.1, 0.025], clay("#6cc644"), [0, s * 0.09, 0], [0, 0, s * 0.4]))), place(i + 0.5))),
+    );
+  },
+  "fairy-dress": () => {
+    const [leaf, lilac, mint] = [clay("#5fbf57"), clay("#c4a5ff", { roughness: 0.5 }), clay("#c8f5d3", { roughness: 0.5 })];
+    /** A ring of petals from the waist, `n` of them, coming to a point `out` from the middle. */
+    const petals = (n: number, turn: number, hem: number, out: number, m: MeshStandardMaterial) =>
+      Array.from({ length: n }, (_, i) =>
+        sheet((u, v) => {
+          const wide = (1.5 * PI * Math.sqrt(1 - v ** 3)) / n; // they overlap at the waist, and narrow to the tip
+          const a = ((i + turn) / n) * 2 * PI + (u - 0.5) * wide;
+          const r = 0.92 + (out - 0.92) * v ** 0.8 + 0.05 * cos((u - 0.5) * PI) * (1 - v);
+          return [sin(a) * r, -0.41 + (hem + 0.41) * v, cos(a) * r * 0.95];
+        }, m, 14, 12),
+      );
+    return group(
+      onesie(leaf),
+      trim(leaf, 0.045),
+      ...petals(9, 0.5, -0.76, 1.22, mint),
+      ...petals(9, 0, -0.68, 1.25, lilac),
+      mesh(new TorusGeometry(0.905, 0.04, 12, 64), clay("#4caf50"), [0, -0.41, 0], [PI / 2, 0, 0]),
+      ...[-0.5, 0, 0.5].map((a, i) => {
+        const f = flower(["#ffffff", "#ff8cc0", "#ffffff"][i], 0.1);
+        f.position.set(sin(a) * 0.96, -0.41, cos(a) * 0.93);
+        f.rotation.y = a;
+        return f;
+      }),
+      ...Array.from({ length: 9 }, (_, i) => {
+        const a = (i / 9) * 2 * PI;
+        return ball(0.03, gold(), [sin(a) * 1.25, -0.69, cos(a) * 1.19]); // a dewdrop on each tip
+      }),
+    );
+  },
+  "fairy-slippers": () => {
+    const lilac = clay("#9b72f2", { roughness: 0.45 });
+    return group(
+      ...both((s) => {
+        const bloom = flower("#ffd6e8", 0.12);
+        bloom.position.set(0, 0.1, 0.3);
+        bloom.rotation.x = -0.45;
+        const slipper = group(ball([0.27, 0.17, 0.35], lilac), bloom, ...both((k) => ball([0.07, 0.035, 0.03], clay("#5fbf57"), [k * 0.15, 0.06, 0.29], [0, k * 0.5, k * -0.3])));
+        slipper.position.set(s * 0.4, -0.92, 0.5);
+        return slipper;
+      }),
     );
   },
 

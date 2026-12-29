@@ -2,7 +2,7 @@
 // The rules for earning are in src/core/pip/wardrobe.ts.
 import { Button } from "@ui-sdk/react/button";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { type DecorationId, DECORATIONS, findDecoration, type Look, type Outfit, OUTFITS, type Slot, wearing } from "../../core/pip/decorations";
 import { onlyOwned, toggle, type Wardrobe, wardrobe } from "../../core/pip/wardrobe";
 import type { PipView } from "../../pip3d/stage";
@@ -42,6 +42,11 @@ export function DressScreen({ earned, onExit }: DressProps) {
   const pip = useRef<PipView | null>(null);
 
   const shown: Look = modelling ? { ...look, worn: wearing(outfit) } : trying ? toggle(look, trying) : look;
+  const chosenSet = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    chosenSet.current?.scrollIntoView({ block: "nearest", inline: "nearest" }); // the row can be wider than a phone
+  }, [outfit, tab, stage]);
+
   const line = trying ? tryingLine(trying, closet.choices) : (said ?? hello(closet, earned));
   const { talking, say } = useSpoken(line);
 
@@ -167,7 +172,7 @@ export function DressScreen({ earned, onExit }: DressProps) {
               {OUTFITS.map((o) => {
                 const got = o.pieces.filter((id) => closet.owned.has(id)).length;
                 return (
-                  <Button key={o.id} className="dr-set" aria-pressed={o === outfit} aria-label={`${o.name}, ${got} of ${o.pieces.length} collected`} onClick={() => tapOutfit(o)}>
+                  <Button key={o.id} ref={o === outfit ? chosenSet : undefined} className="dr-set" aria-pressed={o === outfit} aria-label={`${o.name}, ${got} of ${o.pieces.length} collected`} onClick={() => tapOutfit(o)}>
                     <Picture of={stage.outfitPicture(o, look.body, look.colour)} />
                     <span>{o.name}</span>
                     <span className="dr-count" data-all={got === o.pieces.length || undefined}>
