@@ -21,6 +21,7 @@ export const DECORATIONS = [
   { id: "space-helmet", name: "Space helmet", slot: "hat" },
   { id: "tiara", name: "Tiara", slot: "hat" },
   { id: "dino-hood", name: "Dino hood", slot: "hat" },
+  { id: "flower-crown", name: "Flower crown", slot: "hat" },
 
   { id: "round-glasses", name: "Round glasses", slot: "face" },
   { id: "star-glasses", name: "Star glasses", slot: "face" },
@@ -40,12 +41,14 @@ export const DECORATIONS = [
   { id: "ball-gown", name: "Ball gown", slot: "suit" },
   { id: "royal-jacket", name: "Royal jacket", slot: "suit" },
   { id: "dino-suit", name: "Dino suit", slot: "suit" },
+  { id: "fairy-dress", name: "Fairy dress", slot: "suit" },
 
   { id: "moon-boots", name: "Moon boots", slot: "feet" },
   { id: "pirate-boots", name: "Pirate boots", slot: "feet" },
   { id: "sparkly-shoes", name: "Sparkly shoes", slot: "feet" },
   { id: "royal-boots", name: "Royal boots", slot: "feet" },
   { id: "dino-feet", name: "Dino feet", slot: "feet" },
+  { id: "fairy-slippers", name: "Fairy slippers", slot: "feet" },
 
   { id: "cape", name: "Hero cape", slot: "back" },
   { id: "butterfly-wings", name: "Butterfly wings", slot: "back" },
@@ -83,6 +86,7 @@ export interface Outfit {
 export const OUTFITS: Outfit[] = [
   { id: "astronaut", name: "Astronaut", iAm: "I'm an astronaut!", pieces: ["space-helmet", "space-suit", "moon-boots", "rocket-pack", "space-flag"] },
   { id: "pirate", name: "Pirate", iAm: "I'm a pirate!", pieces: ["pirate-hat", "eye-patch", "pirate-coat", "pirate-boots", "parrot", "telescope"] },
+  { id: "fairy", name: "Fairy", iAm: "I'm a fairy!", pieces: ["flower-crown", "fairy-dress", "fairy-slippers", "butterfly-wings", "magic-wand"] },
   { id: "princess", name: "Princess", iAm: "I'm a princess!", pieces: ["tiara", "pearls", "ball-gown", "sparkly-shoes", "bouquet"] },
   { id: "prince", name: "Prince", iAm: "I'm a prince!", pieces: ["crown", "royal-jacket", "royal-boots", "royal-cape", "sceptre"] },
   { id: "dinosaur", name: "Dinosaur", iAm: "I'm a dinosaur!", pieces: ["dino-hood", "dino-suit", "dino-feet", "dino-spikes", "dino-egg"] },

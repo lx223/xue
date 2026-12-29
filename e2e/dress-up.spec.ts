@@ -42,7 +42,7 @@ test("Pip can turn into something else later, and keeps what Pip has on", async 
   if (!(await in3D(page))) return;
   await dressUp(page).click();
   await page.getByRole("tab", { name: "Head" }).click();
-  await page.getByRole("button", { name: "Crown" }).click();
+  await page.getByRole("button", { name: "Crown", exact: true }).click();
   await page.getByRole("tab", { name: "Body" }).click();
   await page.getByRole("button", { name: "Dragon" }).click();
   await expect(page.locator(".bubble")).toContainText("I'm a dragon!");
@@ -94,6 +94,10 @@ test("a child tries on an outfit, collects its last piece and wears it all", asy
   await expect(page.locator(".bubble")).toContainText("I'm a pirate!");
   expect(await saved(page)).toBeNull();
   await expectFits(page, "outfits");
+  const last = page.getByRole("button", { name: "Dinosaur, 0 of 5 collected" }); // out of sight on a phone until the row scrolls
+  await last.click();
+  await expect(last).toBeInViewport({ ratio: 0.99 });
+  await page.getByRole("button", { name: "Pirate, 5 of 6 collected" }).click();
 
   await page.getByRole("button", { name: /^Telescope/ }).click();
   await page.getByRole("button", { name: "Keep it" }).click();
@@ -158,7 +162,7 @@ test("deleting progress also undresses Pip", async ({ page }) => {
   if (!(await in3D(page))) return;
   await dressUp(page).click();
   await page.getByRole("tab", { name: "Head" }).click();
-  await page.getByRole("button", { name: "Crown" }).click();
+  await page.getByRole("button", { name: "Crown", exact: true }).click();
   await page.getByRole("button", { name: "back", exact: true }).click();
   expect(await saved(page)).toEqual({ body: "pip", colour: "teal", worn: { hat: "crown" } });
   await openGrownUps(page);
