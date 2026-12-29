@@ -4,7 +4,7 @@
 // Open from Grown-ups → Content → Storyboard, or directly: ?storyboard=MA.Y2.M.3.k1 (several: comma-separated).
 import { useEffect, useState } from "react";
 import type { ContentPack, Episode, Theme } from "../core/content/types";
-import { SUBJECTS } from "../core/curriculum/ids";
+import { parseId, SUBJECTS, yearRank } from "../core/curriculum/ids";
 import { fill } from "../core/buddy/lines";
 import { makeItem } from "../core/items/select";
 import type { Item } from "../core/items/types";
@@ -104,7 +104,11 @@ export function StoryboardPage({ units }: { units: string[] }) {
   const [packs, setPacks] = useState<ContentPack[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
-    loadCatalog(Object.keys(SUBJECTS)).then(
+    // Only what these lessons need: all the subjects together take a slow computer 10 seconds.
+    const ids = units.flatMap((u) => parseId(u) ?? []);
+    const subjects = [...new Set(ids.map((i) => i.subject))].filter((s) => s in SUBJECTS);
+    const upToYear = ids.map((i) => i.year).sort((a, b) => yearRank(b) - yearRank(a))[0];
+    loadCatalog(subjects, 0, { upToYear }).then(
       (c) => setPacks(units.map((u) => c.packs[u]).filter(Boolean)),
       (e: unknown) => setError(String(e)),
     );
