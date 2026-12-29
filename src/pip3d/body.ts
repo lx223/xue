@@ -1,11 +1,12 @@
 // Pip in 3D: the same character as the flat drawing in src/ui/FlatPip.tsx, with moods, a colour and decorations.
-import { CapsuleGeometry, CircleGeometry, CanvasTexture, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, type Object3D } from "three";
-import { type BodyId, colourOf, type DecorationId, type Look, SLOTS } from "../core/pip/decorations";
+import { CapsuleGeometry, CircleGeometry, CanvasTexture, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, type Object3D, Vector3 } from "three";
+import { type BodyId, colourOf, type DecorationId, type Look, type OutfitId, playing, SLOTS } from "../core/pip/decorations";
 import type { Mood } from "../core/stages/types";
 import { buildSpecies, type Species } from "./bodies";
 import { buildDecoration } from "./decorations";
 import { FIT } from "./outfits";
-import { ball, BODY, clay, front, group, mesh, onFront, tube, type Vec } from "./parts";
+import { ball, BODY, clay, front, group, HAND, mesh, onFront, tube, type Vec } from "./parts";
+import { type Reach, REST, STILL_AT, type Strike, STRIKES } from "./poses";
 
 export interface Pose {
   mood: Mood;
@@ -21,7 +22,8 @@ export interface Pose {
 }
 
 const INK = "#1f2937";
-const { PI, sin, abs, max } = Math;
+const { PI, sin, abs, max, min } = Math;
+const ARM = 0.35; // from shoulder to paw
 
 export interface Pip {
   root: Group;
@@ -90,6 +92,12 @@ export function buildPip(): Pip {
   const shoes = group(); // stay on the ground while the body breathes
   body.add(wearing);
   root.add(shoes);
+  // What Pip holds moves with the paw: `grip` is where it is held, and `held` puts that place back in the middle.
+  const grip = group(group());
+  const [held] = grip.children;
+  held.position.set(-HAND[0], -HAND[1], -HAND[2]);
+  body.add(grip);
+  let as: OutfitId | undefined;
   let holding = false;
   let armsOut = false;
 
@@ -102,9 +110,10 @@ export function buildPip(): Pip {
       paws.color.set(c.dark);
       wearing.clear();
       shoes.clear();
+      held.clear();
+      as = playing(look);
       species = bodies.get(look.body) ?? buildSpecies(look.body, { skin, pale, dark: paws });
       bodies.set(look.body, species);
-      for (const ear of species.ears ?? []) wearing.add(ear);
       const worn = SLOTS.flatMap((slot) => look.worn[slot] ?? []);
       const fits = worn.map((id) => FIT[id] ?? {});
       const hood = fits.some((f) => f.hood);
@@ -113,9 +122,9 @@ export function buildPip(): Pip {
         const id = look.worn[slot];
         if (id && !FIT[id]?.beside) for (const part of species.under?.[slot] ?? []) hidden.add(part);
       }
-      for (const part of [...(species.parts ?? []), ...Object.values(species.under ?? {}).flat()]) if (!hidden.has(part)) wearing.add(part);
+      if (species.twin && worn.includes(species.twin.of)) for (const part of species.twin.parts) hidden.add(part);
+      for (const part of [...(species.ears ?? []), ...(species.parts ?? []), ...Object.values(species.under ?? {}).flat()]) if (!hidden.has(part)) wearing.add(part);
       for (const part of species.tall ?? []) part.scale.y = look.worn.hat === "space-helmet" ? 0.55 : 1;
-      if (species.horn) species.horn.visible = look.worn.hat !== "unicorn-horn";
       tummy.visible = !species.plainTummy && !look.worn.suit;
       feet.visible = !look.worn.feet;
       const sleeves = fits.find((f) => f.sleeves)?.sleeves;
@@ -128,20 +137,28 @@ export function buildPip(): Pip {
       for (const id of worn) {
         let d = wardrobe.get(id);
         if (!d) wardrobe.set(id, (d = buildDecoration(id)));
-        (id === look.worn.feet ? shoes : wearing).add(d);
+        (id === look.worn.feet ? shoes : id === look.worn.hand ? held : wearing).add(d);
       }
       holding = !!look.worn.hand;
     },
     pose({ mood, talking, t, since, turn, hop }) {
+      const strike: Strike | undefined = mood === "wow" && as ? STRIKES[as](since === Infinity ? STILL_AT : since) : undefined;
+      const into = strike ? min(1, since / 0.35) : 0; // eases into the pose
       const breath = sin(t * 2.4);
-      const cheer = mood === "wow" && since < 1.3 ? abs(sin((since / 1.3) * 2 * PI)) * 0.24 * (1 - since / 2.6) : 0;
+      const cheer = strike ? (strike.up ?? 0) * into : mood === "wow" && since < 1.3 ? abs(sin((since / 1.3) * 2 * PI)) * 0.24 * (1 - since / 2.6) : 0;
       const up = cheer + sin(hop * PI) * 0.2;
       root.rotation.y = turn;
-      root.position.y = up;
+      root.position.set((strike?.side ?? 0) * into, up, 0);
       shadow.position.y = -1.07 - up;
       body.position.y = breath * 0.018;
       body.scale.set(1 - breath * 0.006, 1 + breath * 0.01, 1 - breath * 0.006);
-      body.rotation.z = mood === "thinking" ? 0.07 : 0;
+      body.rotation.set((strike?.bow ?? 0) * into, 0, mood === "thinking" ? 0.07 : (strike?.lean ?? 0) * into);
+      for (const pair of [feet, ...shoes.children]) {
+        pair.children.forEach((foot, i) => {
+          foot.userData.y ??= foot.position.y;
+          foot.position.y = foot.userData.y + (strike?.feet?.[i] ?? 0) * into;
+        });
+      }
       species.ears?.forEach((ear, i) => (ear.rotation.z = (i ? -1 : 1) * ((species.tilt ?? 0.35) + sin(t * 2.4 - 0.7) * 0.03 + (mood === "oops" ? 0.4 : 0) - up * 0.5)));
 
       const blink = t % 3.7 > 3.58 ? 0.12 : 1;
@@ -159,23 +176,42 @@ export function buildPip(): Pip {
 
       for (const tooth of species.teeth ?? []) tooth.visible = mouths.smile.visible;
 
-      const [held, free] = arms.map((a) => a.arm);
-      held.rotation.set(-0.35, 0, holding ? -1.15 : armsOut ? -1.05 : -0.45 - (mood === "wow" ? 1.7 : 0));
+      const [right, left] = arms.map((a) => a.arm);
+      right.scale.y = left.scale.y = 1;
+      right.position.set(-0.88, mood === "wow" && !holding ? -0.12 : -0.36, 0.16);
+      right.rotation.set(-0.35, 0, holding ? -1.15 : armsOut ? -1.05 : -0.45 - (mood === "wow" ? 1.7 : 0));
       const raised = mood === "wave" || mood === "wow";
-      free.position.y = raised ? -0.12 : -0.36;
-      held.position.y = mood === "wow" && !holding ? -0.12 : -0.36;
-      free.rotation.set(-0.35, 0, mood === "wave" ? 2.3 + sin(t * 7) * 0.3 : mood === "wow" ? 2.15 : armsOut ? 1.05 : 0.45);
+      left.position.set(0.88, raised ? -0.12 : -0.36, 0.16);
+      left.rotation.set(-0.35, 0, mood === "wave" ? 2.3 + sin(t * 7) * 0.3 : mood === "wow" ? 2.15 : armsOut ? 1.05 : 0.45);
+      grip.position.set(...HAND);
+      grip.rotation.z = (strike?.tip ?? 0) * into;
+      if (strike?.held) grip.position.copy(reach(right, REST.held, strike.held, into));
+      if (strike?.free) reach(left, REST.free, strike.free, into);
 
       sparkles.visible = mood === "wow";
       sparkles.scale.setScalar(1 + sin(t * 5) * 0.06);
 
-      wearing.traverse((o) => {
-        if (o.name === "wing-left") o.rotation.y = 0.35 + sin(t * 3) * 0.22;
-        else if (o.name === "wing-right") o.rotation.y = -0.35 - sin(t * 3) * 0.22;
+      const beat = strike?.flap ? sin(since === Infinity ? 0 : since * 3 * strike.flap) * 0.35 : sin(t * 3) * 0.22;
+      for (const worn of [wearing, shoes]) worn.traverse((o) => {
+        if (o.name === "wing-left") o.rotation.y = 0.35 + beat;
+        else if (o.name === "wing-right") o.rotation.y = -0.35 - beat;
+        else if (o.name === "wheel") o.rotation.z = -t * (strike ? 9 : 2.5);
         else if (o.name.startsWith("flame")) o.scale.y = max(0.7, 1 + sin(t * 23 + o.id) * 0.14);
       });
     },
   };
+}
+
+const DOWN = new Vector3(0, -1, 0);
+/** Move an arm part of the way, `k` from 0 to 1, from one reach to another. Gives the place of the paw. */
+function reach(arm: Object3D, from: Reach, to: Reach, k: number): Vector3 {
+  const between = (end: keyof Reach) => new Vector3(...from[end]).lerp(new Vector3(...to[end]), k);
+  const [shoulder, paw] = [between("from"), between("to")];
+  const along = paw.clone().sub(shoulder);
+  arm.position.copy(shoulder);
+  arm.scale.y = along.length() / ARM;
+  arm.quaternion.setFromUnitVectors(DOWN, along.normalize());
+  return paw;
 }
 
 /** The soft dark patch under Pip's feet. */

@@ -22,6 +22,8 @@ export const DECORATIONS = [
   { id: "tiara", name: "Tiara", slot: "hat" },
   { id: "dino-hood", name: "Dino hood", slot: "hat" },
   { id: "flower-crown", name: "Flower crown", slot: "hat" },
+  { id: "hair-buns", name: "Hair buns", slot: "hat" },
+  { id: "feather-crown", name: "Feather crown", slot: "hat" },
 
   { id: "round-glasses", name: "Round glasses", slot: "face" },
   { id: "star-glasses", name: "Star glasses", slot: "face" },
@@ -42,6 +44,8 @@ export const DECORATIONS = [
   { id: "royal-jacket", name: "Royal jacket", slot: "suit" },
   { id: "dino-suit", name: "Dino suit", slot: "suit" },
   { id: "fairy-dress", name: "Fairy dress", slot: "suit" },
+  { id: "lotus-clothes", name: "Lotus clothes", slot: "suit" },
+  { id: "golden-armour", name: "Golden armour", slot: "suit" },
 
   { id: "moon-boots", name: "Moon boots", slot: "feet" },
   { id: "pirate-boots", name: "Pirate boots", slot: "feet" },
@@ -49,6 +53,8 @@ export const DECORATIONS = [
   { id: "royal-boots", name: "Royal boots", slot: "feet" },
   { id: "dino-feet", name: "Dino feet", slot: "feet" },
   { id: "fairy-slippers", name: "Fairy slippers", slot: "feet" },
+  { id: "fire-wheels", name: "Fire wheels", slot: "feet" },
+  { id: "cloud-boots", name: "Cloud boots", slot: "feet" },
 
   { id: "cape", name: "Hero cape", slot: "back" },
   { id: "butterfly-wings", name: "Butterfly wings", slot: "back" },
@@ -56,6 +62,8 @@ export const DECORATIONS = [
   { id: "rocket-pack", name: "Rocket pack", slot: "back" },
   { id: "parrot", name: "Parrot", slot: "back" },
   { id: "royal-cape", name: "Royal cape", slot: "back" },
+  { id: "sky-ribbon", name: "Sky ribbon", slot: "back" },
+  { id: "flying-cloud", name: "Flying cloud", slot: "back" },
 
   { id: "balloon", name: "Balloon", slot: "hand" },
   { id: "magic-wand", name: "Magic wand", slot: "hand" },
@@ -66,6 +74,8 @@ export const DECORATIONS = [
   { id: "bouquet", name: "Bunch of flowers", slot: "hand" },
   { id: "sceptre", name: "Golden sceptre", slot: "hand" },
   { id: "dino-egg", name: "Dino egg", slot: "hand" },
+  { id: "universe-ring", name: "Universe ring", slot: "hand" },
+  { id: "magic-staff", name: "Magic staff", slot: "hand" },
 ] as const satisfies readonly Decoration[];
 
 export type DecorationId = (typeof DECORATIONS)[number]["id"];
@@ -73,8 +83,10 @@ export type DecorationId = (typeof DECORATIONS)[number]["id"];
 const BY_ID = new Map<string, Decoration & { id: DecorationId }>(DECORATIONS.map((d) => [d.id, d]));
 export const findDecoration = (id: string) => BY_ID.get(id);
 
+export type OutfitId = "astronaut" | "pirate" | "fairy" | "nezha" | "wukong" | "princess" | "prince" | "dinosaur";
+
 export interface Outfit {
-  id: string;
+  id: OutfitId;
   name: string;
   /** "I'm an astronaut!" */
   iAm: string;
@@ -82,11 +94,17 @@ export interface Outfit {
   pieces: DecorationId[];
 }
 
-/** Decorations that belong together. They are earned one at a time, like all the others, and can be mixed. */
+/**
+ * Decorations that belong together. Nezha and Wukong, the Monkey King, are from the old Chinese stories "Investiture of the
+ * Gods" and "Journey to the West", and are drawn from those, not from any film or game. The pieces are earned one at a
+ * time, like all the others, and can be mixed.
+ */
 export const OUTFITS: Outfit[] = [
   { id: "astronaut", name: "Astronaut", iAm: "I'm an astronaut!", pieces: ["space-helmet", "space-suit", "moon-boots", "rocket-pack", "space-flag"] },
   { id: "pirate", name: "Pirate", iAm: "I'm a pirate!", pieces: ["pirate-hat", "eye-patch", "pirate-coat", "pirate-boots", "parrot", "telescope"] },
   { id: "fairy", name: "Fairy", iAm: "I'm a fairy!", pieces: ["flower-crown", "fairy-dress", "fairy-slippers", "butterfly-wings", "magic-wand"] },
+  { id: "nezha", name: "Nezha", iAm: "I'm Nezha!", pieces: ["hair-buns", "lotus-clothes", "fire-wheels", "sky-ribbon", "universe-ring"] },
+  { id: "wukong", name: "Wukong", iAm: "I'm Wukong, the Monkey King!", pieces: ["feather-crown", "golden-armour", "cloud-boots", "flying-cloud", "magic-staff"] },
   { id: "princess", name: "Princess", iAm: "I'm a princess!", pieces: ["tiara", "pearls", "ball-gown", "sparkly-shoes", "bouquet"] },
   { id: "prince", name: "Prince", iAm: "I'm a prince!", pieces: ["crown", "royal-jacket", "royal-boots", "royal-cape", "sceptre"] },
   { id: "dinosaur", name: "Dinosaur", iAm: "I'm a dinosaur!", pieces: ["dino-hood", "dino-suit", "dino-feet", "dino-spikes", "dino-egg"] },
@@ -105,9 +123,13 @@ export const BODIES = [
   { id: "panda", name: "Panda" },
   { id: "robot", name: "Robot" },
   { id: "bee", name: "Bee" },
+  { id: "nezha", name: "Nezha" },
+  { id: "wukong", name: "Wukong" },
 ] as const;
 
 export type BodyId = (typeof BODIES)[number]["id"];
+/** What Pip says when turned into this. */
+export const iAm = (b: (typeof BODIES)[number]) => (b.id === "pip" ? "I'm Pip!" : (OUTFITS.find((o) => o.id === b.id)?.iAm ?? `I'm a ${b.name.toLowerCase()}!`));
 export const bodyOf = (id: string) => BODIES.find((b) => b.id === id) ?? BODIES[0];
 
 /** Every body comes in every colour. */
@@ -132,5 +154,9 @@ export interface Look {
   colour: ColourId;
   worn: Partial<Record<Slot, DecorationId>>;
 }
+
+/** Who Pip is dressed up as: the outfit whose clothes Pip has on, or else the body, if it is one of them. */
+export const playing = (look: Look): OutfitId | undefined =>
+  OUTFITS.find((o) => look.worn.suit && o.pieces.includes(look.worn.suit))?.id ?? OUTFITS.find((o) => o.id === look.body)?.id;
 
 export const PLAIN: Look = { body: "pip", colour: "teal", worn: {} };

@@ -1,9 +1,10 @@
 // What makes each of Pip's bodies different: ears, horns, manes, tails and wings, added to the same round Pip so that every
 // hat and decoration still fits. Pip's own colours are used wherever they can be, so every body comes in every colour.
 // To add one: give it an id in BODIES in src/core/pip/decorations.ts and a function here (see parts.ts for the units).
-import { ConeGeometry, CylinderGeometry, type Group, type MeshStandardMaterial, type Object3D, Shape, SphereGeometry, Vector2 } from "three";
-import type { BodyId, Slot } from "../core/pip/decorations";
-import { ball, BODY, both, clay, front, group, mesh, onFront, slab, spiralHorn, tail, tube, type Vec } from "./parts";
+import { ConeGeometry, CylinderGeometry, type Group, type MeshStandardMaterial, type Object3D, Shape, SphereGeometry, TorusGeometry, Vector2 } from "three";
+import type { BodyId, DecorationId, Slot } from "../core/pip/decorations";
+import { around, lotus, nezhaHair } from "./outfits";
+import { ball, BODY, both, clay, front, gold, group, mesh, onFront, sheet, slab, spiralHorn, tail, tube, type Vec } from "./parts";
 
 /** Pip's own materials, in the colour the child picked. */
 export interface Skin {
@@ -22,8 +23,8 @@ export interface Species {
   under?: Partial<Record<Slot, Object3D[]>>;
   /** Too tall for the space helmet, so squashed under it. */
   tall?: Object3D[];
-  /** Two horns would be odd, so this one goes when Pip wears the other. */
-  horn?: Object3D;
+  /** Two horns would be odd, so these parts go when Pip wears the decoration that is like them. */
+  twin?: { of: DecorationId; parts: Object3D[] };
   /** Tucked away inside a hood. */
   hair?: Object3D[];
   /** Seen only when Pip smiles. */
@@ -93,7 +94,7 @@ const BUILD: Record<BodyId, (s: Skin) => Species> = {
     return {
       ears: both(() => at(group(ball([0.15, 0.32, 0.1], skin, [0, 0.22, 0]), ball([0.075, 0.19, 0.05], pale, [0, 0.21, 0.07])), [0.52, 0.74, 0.05])),
       parts: [...nostrils("#9f5f80"), horn, ...neckHair],
-      horn,
+      twin: { of: "unicorn-horn", parts: [horn] },
       hair: [horn, ...neckHair],
       under: {
         hat: [lock(-0.3, 0, -0.17, 0.7), lock(-0.28, 4, 0.18, -0.7), ...[0, 0.3, 0.6].map((a, i) => lock(a, i, (i % 2 ? 1 : -1) * 0.06, i % 2 ? -0.3 : 0.3))],
@@ -189,6 +190,45 @@ const BUILD: Record<BodyId, (s: Skin) => Species> = {
         neck: [chestPart],
         suit: [chestPart],
         hat: [mesh(new CylinderGeometry(0.17, 0.21, 0.1, 32), metal, [0, 0.95, 0]), mesh(new CylinderGeometry(0.028, 0.028, 0.36, 12), metal, [0, 1.16, 0]), ball(0.11, glow("#ff5a6e"), [0, 1.38, 0])],
+      },
+    };
+  },
+  nezha: () => {
+    const { buns, hair } = nezhaHair();
+    const bib = ball([0.62, 0.5, 0.52], clay("#e0302b"), [0, -0.46, 0.37]);
+    const flower = at(lotus(0.24), [0, -0.52, 0.91], [0.1, 0, 0]);
+    return {
+      ears: buns,
+      tilt: 0.3,
+      parts: [...hair, onFront(ball([0.04, 0.055, 0.02], clay("#e0302b")), 0, 0.58, 0)],
+      hair,
+      twin: { of: "hair-buns", parts: [...buns, ...hair] },
+      plainTummy: true,
+      under: { suit: [bib, flower], neck: [flower] },
+    };
+  },
+  wukong: ({ skin, pale, dark }) => {
+    // The bare part of a monkey's face, like a heart.
+    const face = sheet((u, v) => {
+      const t = u * 2 * PI;
+      const wide = 0.68 - 0.06 * cos(2 * t);
+      const tall = sin(t) > 0 ? 0.5 - 0.17 * Math.exp(-((cos(t) / 0.22) ** 2)) : 0.46;
+      const [x, y] = [cos(t) * wide * v, 0.24 + sin(t) * tall * v];
+      const k = 1.007;
+      return [x * k, y * k, front(x, y) * k];
+    }, pale, 80, 14);
+    face.material = pale; // sheet() copies it, and a copy would keep the first colour
+    face.castShadow = false;
+    const circlet = tube(Array.from({ length: 28 }, (_, i) => around((i / 28) * 2 * PI, 0.78, 1.02)), 0.045, gold(), true);
+    const curls = both((s) => mesh(new TorusGeometry(0.075, 0.03, 12, 28), gold(), [s * 0.075, 0.84, 0.54], [-0.5, 0, 0]));
+    const tuft = [-0.35, 0, 0.35].map((t) => ball([0.08, 0.2, 0.08], skin, [t * 0.35, 1.05, 0], [0, 0, -t * 1.6]));
+    return {
+      ears: both(() => at(group(ball([0.26, 0.29, 0.1], skin, [0.12, 0, 0]), ball([0.16, 0.19, 0.05], pale, [0.13, 0, 0.075])), [0.95, 0.4, 0])),
+      tilt: 0.05,
+      parts: [face, ...both((s) => onFront(ball([0.022, 0.028, 0.015], clay(INK)), s * 0.05, 0.17, 0.008)), ...both((s) => ball([0.12, 0.035, 0.05], dark, [s * 0.33, 0.725, 0.59], [0, 0, -s * 0.18]))],
+      under: {
+        hat: [circlet, ...curls, ...tuft],
+        back: [tail([[0.3, -0.6, -0.65], [0.9, -0.82, -0.62], [1.35, -0.6, -0.45], [1.5, -0.1, -0.35], [1.28, 0.2, -0.3], [1.1, 0, -0.3], [1.22, -0.14, -0.3]], 0.1, 0.07, skin)],
       },
     };
   },

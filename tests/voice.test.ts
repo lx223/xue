@@ -139,6 +139,13 @@ describe("the natural voice", () => {
     await speak("Hi Sam!");
     expect(onDevice.mock.calls.flat()).toEqual(["Hi Samm! Samm's sums are the same, Samuel.", "Well done, Zoey!", "Hi Dee!", "Hi Dee!", "Hi Sam!"]);
   });
+  it("says the Chinese names in Pip's costumes so that an English voice gets them right", async () => {
+    const { sayNameLike, speak } = await open("device");
+    await speak("I'm Nezha!");
+    sayNameLike("Sam", "Samm");
+    await speak("I'm Wukong, the Monkey King, Sam!");
+    expect(onDevice.mock.calls.flat()).toEqual(["I'm Nuh-jah!", "I'm Woo-kong, the Monkey King, Samm!"]);
+  });
   it("starts afresh when a grown-up changes their mind twice during the download", async () => {
     download = () => new Promise(() => {}); // never arrives
     const { chooseVoice, speak } = await open();
