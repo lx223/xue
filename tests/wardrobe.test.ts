@@ -2,7 +2,7 @@
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Box3, type Object3D } from "three";
-import { BODIES, COLOURS, DECORATIONS, findDecoration, type Look, OUTFITS, PLAIN, SLOTS, wearing } from "../src/core/pip/decorations";
+import { BODIES, COLOURS, DECORATIONS, findDecoration, type Look, OUTFITS, PLAIN, playing, SLOTS, wearing } from "../src/core/pip/decorations";
 import { FACTS_PER_CHOICE, onlyOwned, toggle, wardrobe } from "../src/core/pip/wardrobe";
 import type { TutorEvent, TutorEventBody } from "../src/core/events/types";
 import { ALL_FACTS } from "../src/core/tables/facts";
@@ -10,6 +10,7 @@ import { DAY } from "../src/core/util/clock";
 import { allParts, buildSpecies } from "../src/pip3d/bodies";
 import { buildDecoration } from "../src/pip3d/decorations";
 import { clay } from "../src/pip3d/parts";
+import { STILL_AT, STRIKES } from "../src/pip3d/poses";
 import { Buddy } from "../src/ui/Buddy";
 import { parseLook } from "../src/ui/pip-look";
 
@@ -93,6 +94,28 @@ describe("the catalogue", () => {
     for (const slot of SLOTS) expect(DECORATIONS.filter((d) => d.slot === slot).length, slot).toBeGreaterThanOrEqual(4);
     expect(new Set(COLOURS.map((c) => c.id)).size).toBe(COLOURS.length);
     expect(new Set(BODIES.map((b) => b.id)).size).toBe(BODIES.length);
+  });
+
+  it("knows who Pip is dressed up as", () => {
+    for (const o of OUTFITS) {
+      expect(playing({ ...PLAIN, worn: wearing(o) })).toBe(o.id);
+      expect(playing({ ...PLAIN, worn: { suit: wearing(o).suit } }), "the clothes are enough").toBe(o.id);
+    }
+    expect(playing({ ...PLAIN, body: "wukong" })).toBe("wukong");
+    expect(playing({ ...PLAIN, body: "wukong", worn: wearing(OUTFITS[0]) }), "clothes come first").toBe(OUTFITS[0].id);
+    expect(playing({ ...PLAIN, body: "unicorn", worn: { hat: "crown" } })).toBeUndefined();
+  });
+
+  it.each(OUTFITS.map((o) => [o.id]))("the %s celebration stays in the picture", (id) => {
+    for (let t = 0; t < 8; t += 0.05) {
+      const { up = 0, side = 0, held, free, feet = [0, 0] } = STRIKES[id](t);
+      expect(up).toBeGreaterThanOrEqual(0);
+      expect(up).toBeLessThanOrEqual(0.22);
+      expect(Math.abs(side)).toBeLessThanOrEqual(0.1);
+      for (const lift of feet) expect(lift).toBeGreaterThanOrEqual(0);
+      for (const arm of [held, free]) if (arm) expect(Math.abs(arm.to[0])).toBeLessThanOrEqual(1.3);
+    }
+    expect(STRIKES[id](STILL_AT), "seen even where nothing moves").not.toEqual({});
   });
 
   it("has outfits whose pieces can all be worn together, with clothes and shoes", () => {

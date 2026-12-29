@@ -155,12 +155,15 @@ export function chooseVoice(id: string, pace: Pace = "normal") {
   if (!testing) natural.chooseVoice(id, pace);
 }
 
-let respell = (text: string) => text;
+/** Names from Chinese stories, which an English voice would misread. */
+const chineseNames = (text: string) => text.replace(/\bNezha\b/g, "Nuh-jah").replace(/\bWukong\b/g, "Woo-kong");
+
+let respell = chineseNames;
 /** Say the child's name as a grown-up has respelt it ("Shivawn" for Siobhan). The words on screen don't change. */
 export function sayNameLike(name: string, sound: string | undefined) {
   const letters = name.replace(/[\\^$.*+?()[\]{}|/]/g, "\\$&");
   const whole = new RegExp(`(?<!\\p{L})${letters}(?!\\p{L})`, "gu");
-  respell = sound ? (text) => text.replace(whole, () => sound) : (text) => text;
+  respell = sound ? (text) => chineseNames(text.replace(whole, () => sound)) : chineseNames;
 }
 
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));

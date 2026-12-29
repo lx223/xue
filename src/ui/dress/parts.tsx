@@ -1,7 +1,7 @@
 // Shared by the welcome page and the dressing-up screen: a Pip to turn round, and buttons for what Pip can be.
 import { Button } from "@ui-sdk/react/button";
 import { type CSSProperties, type PointerEvent, type ReactNode, type RefObject, useLayoutEffect, useRef } from "react";
-import { BODIES, COLOURS, type ColourId, colourOf, type Look } from "../../core/pip/decorations";
+import { BODIES, COLOURS, type ColourId, colourOf, iAm, type Look } from "../../core/pip/decorations";
 import type { PipView, Stage } from "../../pip3d/stage";
 
 const TURN_PER_PX = 0.012;
@@ -56,7 +56,7 @@ export function BodyButtons({ stage, look, pip, onPick }: PickProps & { stage: S
           pip.current?.hop();
           pip.current?.spin(2 * Math.PI); // or the child would hardly see the tail
         }
-        onPick({ ...look, body: b.id }, b.id === "pip" ? "I'm Pip!" : `I'm a ${b.name.toLowerCase()}!`);
+        onPick({ ...look, body: b.id }, iAm(b));
       }}
     >
       <Picture of={stage.bodyPicture(b.id, look.colour)} />

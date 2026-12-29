@@ -130,17 +130,18 @@ src/ui                screens: home, choose (topics and lessons), dress (dressin
 
 ## Choosing and dressing up Pip
 
-The first page a new family sees is **Choose your Pip** (`src/ui/Welcome.tsx`): the child picks what Pip is, such as a unicorn, a dragon or a robot, and a colour. Then a grown-up fills in the set-up form. Bodies and colours are always free, and can be changed later in Dress up Pip.
+The first page a new family sees is **Choose your Pip** (`src/ui/Welcome.tsx`): the child picks what Pip is, such as a unicorn, a robot or the Monkey King, and a colour. Then a grown-up fills in the set-up form. Bodies and colours are always free, and can be changed later in Dress up Pip.
 
 Children collect decorations by learning, and dress Pip in them. Pip wears them on every screen, lessons included.
 
 - **Earning** (`src/core/pip/wardrobe.ts`): a new child has one choice. Each lesson learnt gives one more, and so does every fifth times tables fact learnt. Two lessons that were later joined into one still count as two.
 - **Outfits** (`OUTFITS` in `src/core/pip/decorations.ts`): some decorations make a set, such as an astronaut's helmet, suit, boots, rocket pack and flag. The pieces are earned one at a time like the rest, and can be mixed. A child can try a whole outfit on at any time, and Pip puts it all on when the last piece is kept. Every child is offered every outfit.
+- **Nezha and Wukong** are both outfits and bodies. They are from the old Chinese stories *Investiture of the Gods* and *Journey to the West*, not from any film or game. `src/ui/speech.ts` spells their names out for an English voice.
 - **The child chooses** which decoration to keep, and can try on any of them first. Nothing is random, nothing runs out, and forgetting a lesson or staying away takes nothing back. Keep it that way.
 - It is separate from the grown-up's reward, which counts lessons the child knows now.
 - What was chosen is in the event log (`decoration_chosen`). What Pip has on now is in `tutor.pip.v1`.
 
-To add a decoration, add it to `DECORATIONS` in `src/core/pip/decorations.ts` and its shape to `src/pip3d/decorations.ts`, or to `src/pip3d/outfits.ts` for a piece of an outfit. If it changes the body under it (sleeves, a hood), say so in `FIT` there. To add a body, add it to `BODIES` there and its shape to `src/pip3d/bodies.ts`. `tests/wardrobe.test.ts` checks that both fit in the picture. Never rename an id: it is in children's saved history.
+To add a decoration, add it to `DECORATIONS` in `src/core/pip/decorations.ts` and its shape to `src/pip3d/decorations.ts`, or to `src/pip3d/outfits.ts` for a piece of an outfit. If it changes the body under it (sleeves, a hood), say so in `FIT` there. To add a body, add it to `BODIES` there and its shape to `src/pip3d/bodies.ts`. `tests/wardrobe.test.ts` checks that both fit in the picture. Never rename an id: it is in children's saved history. A new outfit also needs its own celebration in `src/pip3d/poses.ts`.
 
 ## Journeys
 
@@ -185,6 +186,7 @@ Choose lessons that the story needs, not lessons that are only given a story's w
 
 Pip celebrates over the whole screen (`src/ui/cheer/Cheer.tsx`) in lessons, checks and times tables, then moves on by itself after about 2 seconds. **Next** skips the rest.
 
+- Pip celebrates as whoever Pip is dressed up as (`src/pip3d/poses.ts`): a fairy flies, a dinosaur stomps, the Monkey King looks out from one leg. The clothes decide, or the body if it is Nezha or Wukong. Without either, Pip jumps for joy.
 - The lines are `correct` and `correct_after_hint` in `src/core/buddy/lines.ts`. Keep them to a few words, and don't repeat the answer: the child has just given it.
 - It waits while "Stop for today?" is open.
 - Muting silences the fanfare. With reduced motion on the device, nothing flies or bounces.

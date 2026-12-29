@@ -1,8 +1,8 @@
 // The pieces of the themed outfits (OUTFITS in src/core/pip/decorations.ts) that only came with them: clothes, shoes and
 // what goes with those. Older pieces, such as the space helmet, are in decorations.ts. See parts.ts for the units.
-import { CapsuleGeometry, ConeGeometry, CylinderGeometry, type MeshStandardMaterial, type Object3D, Shape, SphereGeometry, TorusGeometry } from "three";
+import { CapsuleGeometry, CatmullRomCurve3, ConeGeometry, CylinderGeometry, type MeshStandardMaterial, type Object3D, Shape, SphereGeometry, TorusGeometry, Vector3 } from "three";
 import type { DecorationId } from "../core/pip/decorations";
-import { ball, BODY, both, cape, clay, collar, EYE, flower, front, gold, group, HAND, mesh, necklace, onFront, sheet, slab, starShape, tube, type Vec } from "./parts";
+import { ball, BODY, both, cape, clay, collar, EYE, flower, front, gold, group, HAND, mesh, necklace, onFront, sheet, slab, starShape, tail, tube, type Vec } from "./parts";
 
 const { PI, sin, cos, min, acos } = Math;
 
@@ -35,14 +35,17 @@ export const FIT: Partial<Record<DecorationId, Fit>> = {
   "royal-jacket": { sleeves: clay(ROYAL), gloves: clay("#ffffff") },
   "dino-suit": { sleeves: clay(DINO), gloves: clay(DINO) },
   "dino-hood": { hood: true },
+  "golden-armour": { sleeves: clay("#d8322a") },
   parrot: { beside: true },
+  "sky-ribbon": { beside: true },
+  "flying-cloud": { beside: true },
 };
 
 /** The top edge of clothes, `a` radians round from the front: lower there, to leave Pip's mouth clear. */
 const neckline = (a: number) => -0.1 - 0.22 * ((1 + cos(a)) / 2) ** 1.5;
 
 /** A point just outside Pip's body: `k` times as far from the middle as the body's surface. */
-const around = (a: number, y: number, k: number): Vec => {
+export const around = (a: number, y: number, k: number): Vec => {
   const r = Math.sqrt(1 - (y / BODY.y) ** 2) * k;
   return [sin(a) * r * BODY.x, y * k, cos(a) * r * BODY.z];
 };
@@ -95,6 +98,77 @@ function held(lean: number, ...parts: Object3D[]) {
   g.rotation.z = lean;
   return g;
 }
+
+/** A ring of petals from the waist, `n` of them, coming to a point `out` from the middle. */
+const petalSkirt = (n: number, turn: number, hem: number, out: number, m: MeshStandardMaterial) =>
+  Array.from({ length: n }, (_, i) =>
+    sheet(
+      (u, v) => {
+        const wide = (1.5 * PI * Math.sqrt(1 - v ** 3)) / n; // they overlap at the waist, and narrow to the tip
+        const a = ((i + turn) / n) * 2 * PI + (u - 0.5) * wide;
+        const r = 0.92 + (out - 0.92) * v ** 0.8 + 0.05 * cos((u - 0.5) * PI) * (1 - v);
+        return [sin(a) * r, -0.41 + (hem + 0.41) * v, cos(a) * r * 0.95];
+      },
+      m,
+      14,
+      12,
+    ),
+  );
+
+/** A lotus flower seen from the side. */
+export function lotus(size: number): Object3D {
+  const petal = (turn: number, long: number, m: MeshStandardMaterial, z: number) => ball([size * 0.27, size * 0.55 * long, size * 0.16], m, [-sin(turn) * size * 0.5 * long, cos(turn) * size * 0.5 * long, z], [0, 0, turn]);
+  const [pink, pale] = [clay("#ff86b3"), clay("#fff0f5")];
+  return group(...[-1.15, 1.15].map((t) => petal(t, 0.95, pink, 0)), ...[-0.6, 0.6].map((t) => petal(t, 1.05, pale, size * 0.1)), petal(0, 1.15, pink, size * 0.2), ball([size * 0.5, size * 0.12, size * 0.2], gold(), [0, -size * 0.05, size * 0.12]));
+}
+
+/** Nezha's black hair in two buns, for the body and for the hat. The buns are built on the right-hand side, like ears. */
+export function nezhaHair() {
+  const [black, red] = [clay("#26232b", { roughness: 0.55 }), clay("#e0302b", { roughness: 0.45 })];
+  const buns = both((s) => {
+    const bun = group(
+      ball([0.25, 0.24, 0.24], black, [0, 0.2, 0]),
+      mesh(new TorusGeometry(0.15, 0.05, 12, 30), red, [0, 0.03, 0], [PI / 2, 0, 0]),
+      ...[-0.25, 0.25].map((t) => ball([0.045, 0.19, 0.03], red, [s * (0.17 + t * 0.12), -0.1 + t * 0.12, 0.14], [0, 0, s * (0.55 + t)])),
+    );
+    bun.position.set(0.54, 0.76, 0.02);
+    return bun;
+  });
+  // Low at the back and behind the cheeks, high over the eyes, with a parting in the middle.
+  const hairline = (a: number) => {
+    const side = min(1, Math.abs(a) / 1.5);
+    return 0.72 - 0.75 * side ** 4 + 0.05 * Math.exp(-((a / 0.12) ** 2)) - 0.02 * Math.abs(sin(a * 6)) * (1 - side);
+  };
+  const cap = sheet(
+    (u, v) => {
+      const a = (u * 2 - 1) * PI;
+      return around(a, BODY.y * cos(acos((Math.abs(a) < 1.5 ? hairline(a) : -0.05) / BODY.y) * v), 1.03);
+    },
+    black,
+    120,
+    30,
+  );
+  return { buns, hair: [cap] as Object3D[] };
+}
+
+/** A flat strip along a path, facing the front: `wide` across and `lift` forward at each place from 0 to 1. */
+const ribbon = (path: CatmullRomCurve3, wide: (u: number) => number, lift: (u: number) => number, m: MeshStandardMaterial, from = 0, to = 1) =>
+  sheet(
+    (k, v) => {
+      const u = from + (to - from) * k;
+      const [p, along] = [path.getPoint(u), path.getTangent(u)];
+      const w = (v - 0.5) * wide(u);
+      return [p.x - along.y * w, p.y + along.x * w, p.z + lift(u) + w * 0.5];
+    },
+    m,
+    Math.ceil((to - from) * 160),
+    4,
+  );
+
+const onSpot = (o: Object3D, at: Vec) => {
+  o.position.set(...at);
+  return o;
+};
 
 const eye = (size: number, at: Vec) => group(ball(size, clay("#ffffff", { roughness: 0.3 }), at), ball(size * 0.55, clay("#1f2937", { roughness: 0.25 }), [at[0], at[1], at[2] + size * 0.62]));
 
@@ -212,21 +286,11 @@ export const OUTFIT_PIECES = {
   },
   "fairy-dress": () => {
     const [leaf, lilac, mint] = [clay("#5fbf57"), clay("#c4a5ff", { roughness: 0.5 }), clay("#c8f5d3", { roughness: 0.5 })];
-    /** A ring of petals from the waist, `n` of them, coming to a point `out` from the middle. */
-    const petals = (n: number, turn: number, hem: number, out: number, m: MeshStandardMaterial) =>
-      Array.from({ length: n }, (_, i) =>
-        sheet((u, v) => {
-          const wide = (1.5 * PI * Math.sqrt(1 - v ** 3)) / n; // they overlap at the waist, and narrow to the tip
-          const a = ((i + turn) / n) * 2 * PI + (u - 0.5) * wide;
-          const r = 0.92 + (out - 0.92) * v ** 0.8 + 0.05 * cos((u - 0.5) * PI) * (1 - v);
-          return [sin(a) * r, -0.41 + (hem + 0.41) * v, cos(a) * r * 0.95];
-        }, m, 14, 12),
-      );
     return group(
       onesie(leaf),
       trim(leaf, 0.045),
-      ...petals(9, 0.5, -0.76, 1.22, mint),
-      ...petals(9, 0, -0.68, 1.25, lilac),
+      ...petalSkirt(9, 0.5, -0.76, 1.22, mint),
+      ...petalSkirt(9, 0, -0.68, 1.25, lilac),
       mesh(new TorusGeometry(0.905, 0.04, 12, 64), clay("#4caf50"), [0, -0.41, 0], [PI / 2, 0, 0]),
       ...[-0.5, 0, 0.5].map((a, i) => {
         const f = flower(["#ffffff", "#ff8cc0", "#ffffff"][i], 0.1);
@@ -252,6 +316,159 @@ export const OUTFIT_PIECES = {
         return slipper;
       }),
     );
+  },
+
+  // ---------- Nezha ----------
+  "hair-buns": () => {
+    const { buns, hair } = nezhaHair();
+    for (const [i, bun] of buns.entries()) bun.position.x *= i ? 1 : -1;
+    return group(...buns, ...hair);
+  },
+  "lotus-clothes": () => {
+    const [red, leaf, vein] = [clay("#e0302b"), clay("#4faf56"), clay("#2f8a43")];
+    const [pink, pale] = [clay("#ff9cc2", { roughness: 0.5 }), clay("#ffe0ea", { roughness: 0.5 })];
+    // A lotus leaf round the shoulders, with a wavy edge.
+    const collarLeaf = sheet((u, v) => {
+      const a = u * 2 * PI;
+      const y = neckline(a) + 0.02 - 0.13 * v - 0.03 * v * cos(a * 11);
+      return around(a, y, 1.04 + 0.09 * v);
+    }, leaf, 154, 6);
+    const veins = Array.from({ length: 11 }, (_, i) => {
+      const a = (i / 11) * 2 * PI;
+      return tube([0.05, 0.5, 0.95].map((v) => around(a, neckline(a) + 0.02 - 0.16 * v, 1.055 + 0.09 * v)), 0.012, vein);
+    });
+    return group(
+      onesie(red),
+      collarLeaf,
+      ...veins,
+      trim(gold(), 0.04, 1.045),
+      ...petalSkirt(8, 0.5, -0.74, 1.17, pale),
+      ...petalSkirt(8, 0, -0.68, 1.2, pink),
+      mesh(new TorusGeometry(0.89, 0.05, 12, 64), gold(), [0, -0.46, 0], [PI / 2, 0, 0]),
+      onSpot(lotus(0.17), [0, -0.5, 1]),
+    );
+  },
+  "fire-wheels": () =>
+    group(
+      ...both((s) => {
+        const spokes = [0, 1, 2, 3].map((i) => mesh(new CylinderGeometry(0.022, 0.022, 0.4, 10), gold(), [0, 0, 0], [0, 0, (i * PI) / 4]));
+        const wheel = group(mesh(new TorusGeometry(0.2, 0.05, 14, 40), gold(), [0, 0, 0]), ...spokes, ball([0.075, 0.075, 0.06], clay("#e0302b")));
+        wheel.name = "wheel"; // turned in body.ts
+        const fire = [-0.35, 0.3, 0.95, 1.6].map((a, i) => {
+          const flame = group(
+            ball([0.075, 0.17, 0.05], clay("#ff6a1f", { emissive: "#ff4a00", emissiveIntensity: 0.55 }), [0, 0.1, -0.03]),
+            ball([0.042, 0.1, 0.04], clay("#ffe066", { emissive: "#ffc400", emissiveIntensity: 0.6 }), [0, 0.07, 0.01]),
+          );
+          flame.name = `flame-${i}`; // flickers in body.ts
+          const arm = group(flame);
+          arm.position.set(s * sin(a) * 0.22, cos(a) * 0.22, 0);
+          arm.rotation.z = -s * (a + 0.25);
+          return arm;
+        });
+        const side = group(wheel, ...fire);
+        side.position.set(s * 0.47, -0.86, 0.5);
+        return side;
+      }),
+    ),
+  "sky-ribbon": () => {
+    const path = new CatmullRomCurve3(
+      ([[-1.6, -0.75, 0.1], [-1.28, -0.5, 0], [-1.42, 0.05, -0.25], [-1.28, 0.75, -0.5], [-0.75, 1.32, -0.65], [0, 1.52, -0.7], [0.75, 1.32, -0.65], [1.28, 0.75, -0.5], [1.42, 0.05, -0.25], [1.28, -0.5, 0], [1.6, -0.75, 0.1]] as Vec[]).map((p) => new Vector3(...p)),
+    );
+    const wave = (u: number) => sin(u * 38) * 0.05;
+    return group(ribbon(path, (u) => 0.19 + 0.05 * sin(u * 30), wave, clay("#e0302b", { roughness: 0.4 })), ribbon(path, () => 0.05, (u) => wave(u) + 0.012, gold()));
+  },
+  "universe-ring": () => {
+    const ring = mesh(new TorusGeometry(0.31, 0.05, 16, 56), gold(), [0, 0.32, 0]);
+    const beads = [0, 1, 2, 3].map((i) => ball([0.07, 0.07, 0.07], clay("#e0302b", { roughness: 0.2 }), [sin((i * PI) / 2 + PI / 4) * 0.31, 0.32 + cos((i * PI) / 2 + PI / 4) * 0.31, 0]));
+    return held(0.05, ring, ...beads);
+  },
+
+  // ---------- Wukong, the Monkey King ----------
+  "feather-crown": () => {
+    const red = clay("#d8322a");
+    const band = tube(Array.from({ length: 24 }, (_, i) => around((i / 24) * 2 * PI, 0.76, 1.03)), 0.055, gold(), true);
+    const plate = new Shape();
+    plate.moveTo(-0.3, 0);
+    plate.quadraticCurveTo(-0.36, 0.2, -0.24, 0.26);
+    plate.quadraticCurveTo(-0.14, 0.18, 0, 0.44);
+    plate.quadraticCurveTo(0.14, 0.18, 0.24, 0.26);
+    plate.quadraticCurveTo(0.36, 0.2, 0.3, 0);
+    plate.closePath();
+    const front = slab(plate, 0.05, gold(), 0.02);
+    front.position.set(0, 0.8, 0.54);
+    front.rotation.x = -0.3;
+    // Two long pheasant feathers.
+    const plumes = both((s) => {
+      const path = new CatmullRomCurve3(([[0.2, 0.92, 0.2], [0.36, 1.42, 0.08], [0.78, 1.72, -0.05], [1.2, 1.58, -0.15], [1.45, 1.15, -0.2]] as Vec[]).map(([x, y, z]) => new Vector3(s * x, y, z)));
+      const wide = (u: number) => 0.04 + 0.16 * sin(PI * min(1, u * 0.92 + 0.08)) ** 0.8;
+      const bars = [0.28, 0.42, 0.56, 0.7, 0.84].flatMap((from) => [-0.014, 0.014].map((lift) => ribbon(path, (u) => wide(u) * 0.8, () => lift, clay("#6b3416"), from, from + 0.05)));
+      return group(ribbon(path, wide, () => 0, clay("#e8842c")), ...bars, tube([0, 0.2, 0.4, 0.6, 0.8, 1].map((u) => path.getPoint(u).toArray()), 0.018, clay("#6b3416")));
+    });
+    return group(
+      band,
+      front,
+      ball([0.4, 0.2, 0.4], red, [0, 0.9, 0.05]),
+      ball([0.07, 0.08, 0.05], clay("#ff4d5e", { roughness: 0.12 }), [0, 0.93, 0.57]),
+      ...both((s) => ball(0.09, red, [s * 0.2, 0.98, 0.32])),
+      ...plumes,
+    );
+  },
+  "golden-armour": () => {
+    const [red, dark, tiger] = [clay("#d8322a"), clay("#e09a1c", { roughness: 0.35, metalness: 0.15, emissive: "#7a4a00", emissiveIntensity: 0.2 }), clay("#f59a32")];
+    /** A row of scales: gold cloth with a scalloped edge. The rows overlap, the top one outermost. */
+    const scales = (top: number, bottom: number, k: number, shift: number, m: MeshStandardMaterial) =>
+      sheet((u, v) => {
+        const a = u * 2 * PI;
+        const edge = bottom - 0.045 * Math.abs(sin(a * 13 + shift));
+        const y = min(top, neckline(a) + 0.02);
+        const low = min(edge, y - 0.05); // the top row follows the neckline at the front
+        return around(a, y + (low - y) * v, k + 0.012 * v);
+      }, m, 208, 4);
+    const skirt = sheet((u, v) => {
+      const a = u * 2 * PI;
+      const r = 0.9 + 0.2 * v ** 0.8 + 0.02 * sin(a * 9) * v;
+      return [sin(a) * r, -0.57 - (0.17 + 0.03 * sin(a * 7)) * v, cos(a) * r * 0.95];
+    }, tiger, 126, 8);
+    const stripes = Array.from({ length: 18 }, (_, i) => {
+      const a = (i / 18) * 2 * PI + 0.1;
+      const at = (v: number, turn: number): Vec => [sin(a + turn) * (0.915 + 0.2 * v ** 0.8), -0.57 - 0.17 * v, cos(a + turn) * (0.915 + 0.2 * v ** 0.8) * 0.95];
+      return tube(i % 2 ? [at(0, 0), at(0.35, 0.04), at(0.7, 0)] : [at(1, 0), at(0.7, 0.05), at(0.35, 0.02)], 0.022, clay("#4a2a18"));
+    });
+    return group(
+      onesie(red),
+      scales(-0.38, -0.54, 1.045, 0.8, dark),
+      scales(-0.26, -0.44, 1.06, 0, gold()),
+      scales(1, -0.35, 1.075, 0.8, dark),
+      trim(red, 0.04, 1.085),
+      skirt,
+      ...stripes,
+      mesh(new TorusGeometry(0.885, 0.045, 12, 64), red, [0, -0.57, 0], [PI / 2, 0, 0]),
+      ...both((s) => ball([0.1, 0.07, 0.05], red, [s * 0.09, -0.57, 0.91], [0, 0, s * 0.4])),
+      ball(0.06, gold(), [0, -0.57, 0.94]),
+      ...both((s) => group(ball([0.22, 0.14, 0.22], gold(), [s * 0.93, -0.18, 0.14], [0, 0, -s * 0.5]), ball([0.17, 0.1, 0.17], dark, [s * 1.0, -0.25, 0.14], [0, 0, -s * 0.5]))),
+    );
+  },
+  "cloud-boots": () =>
+    boots(clay("#23263a", { roughness: 0.4 }), clay("#ffffff"), () => [
+      cuff(gold(), 0.23, 0.05),
+      onFrontOfBoot(group(mesh(new TorusGeometry(0.06, 0.02, 10, 24), gold()), ...both((s) => mesh(new TorusGeometry(0.04, 0.018, 10, 20), gold(), [s * 0.085, -0.02, 0])))),
+    ]),
+  "flying-cloud": () => {
+    const [white, shade] = [clay("#ffffff", { roughness: 0.9 }), clay("#e3efff", { roughness: 0.9 })];
+    const puffs: [number, number, number, number][] = [[-1.32, -0.92, -0.05, 0.19], [-1.08, -0.82, -0.25, 0.27], [-0.75, -0.78, -0.62, 0.32], [-0.3, -0.72, -0.85, 0.36], [0.2, -0.75, -0.85, 0.34], [0.68, -0.76, -0.68, 0.33], [1.05, -0.84, -0.3, 0.28], [1.34, -0.94, -0.02, 0.18]];
+    const curl = (x: number, y: number, z: number, r: number) =>
+      tube(Array.from({ length: 12 }, (_, i): Vec => [x + cos(i * 0.62) * r * (1 - i / 14), y + sin(i * 0.62) * r * (1 - i / 14), z]), 0.02, gold());
+    return group(
+      ...puffs.map(([x, y, z, r], i) => ball([r, r * 0.9, r], i % 3 === 1 ? shade : white, [x, y + 0.05, z])),
+      ...puffs.map(([x, , z, r]) => ball([r * 1.05, 0.12, r * 1.05], shade, [x * 0.92, -0.95, z + 0.1])),
+      curl(-1.08, -0.77, 0.05, 0.13),
+      curl(1.05, -0.79, 0.01, 0.13),
+      tail([[1.35, -0.92, -0.1], [1.5, -0.9, -0.2], [1.62, -0.82, -0.3]], 0.12, 0.03, white),
+    );
+  },
+  "magic-staff": () => {
+    const end = (y: number) => [mesh(new CylinderGeometry(0.068, 0.068, 0.3, 24), gold(), [0, y, 0]), ...[-0.15, 0.15].map((d) => mesh(new TorusGeometry(0.066, 0.018, 10, 28), gold(), [0, y + d, 0], [PI / 2, 0, 0]))];
+    return held(0.1, mesh(new CylinderGeometry(0.052, 0.052, 1.9, 24), clay("#c8281f", { roughness: 0.35 }), [0, 0.34, 0]), ...end(1.2), ...end(-0.5));
   },
 
   // ---------- princess ----------
