@@ -392,6 +392,7 @@ npm run test:e2e -- --project=chrome --headed           # watch it happen
 - Any browser error, or a file that fails to load, fails the test.
 - `play()` in `e2e/pip.ts` works through a session step by step. It reads the expected answer from `window.__step`, then enters it by tapping the widget. That hook and `?seed=` (the same questions every run) exist only in dev and in the tests' own build (`src/ui/checks.ts`), not in the real one.
 - After a session in which a lesson was learnt, call `skipDressUp()`: Pip offers a new decoration before going back.
+- `e2e/pip-pictures.spec.ts` compares Pip in every outfit, dressing up and after a right answer, with the pictures in `e2e/pictures`. It runs in Chrome on Linux only, because each browser draws 3D a little differently. A new outfit gets its tests by itself. After changing how Pip looks, run `npm run test:e2e -- pip-pictures --project=chrome --update-snapshots=changed` on Linux, and look at each new picture before committing it.
 - If a test meets a widget it can't answer yet, it says so: add the widget to `enterAnswer()`.
 
 ## Pip's voice

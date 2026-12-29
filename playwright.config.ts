@@ -10,6 +10,7 @@ const launchOptions = { executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH || 
 
 export default defineConfig({
   testDir: "e2e",
+  snapshotPathTemplate: "e2e/pictures/{arg}{ext}",
   fullyParallel: true,
   forbidOnly: CI,
   retries: CI ? 1 : 0,
