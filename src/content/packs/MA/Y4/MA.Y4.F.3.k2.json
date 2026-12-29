@@ -1,22 +1,108 @@
 {
   "unit": "MA.Y4.F.3.k2",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "reviewed": false,
-  "draftedBy": "content agent (Claude), 2026-12-22",
+  "draftedBy": "content agent (Claude), 2026-12-22; joined with MA.Y4.F.3.k1, 2026-12-29",
   "sources": [
     "NC Y4 maths statutory text (OGL): solve problems involving increasingly harder fractions to calculate quantities, and fractions to divide quantities, including non-unit fractions where the answer is a whole number",
-    "KP description MA.Y4.F.3.k2"
+    "KP description MA.Y4.F.3.k2",
+    "KP description MA.Y4.F.3.k1"
   ],
   "meta": {
-    "title": "More than one part"
+    "title": "Fractions of an amount"
   },
-  "intro": "Today: find fractions like three fifths of an amount.",
+  "intro": "Today: find one equal part of an amount, then more than one part, like three fifths.",
   "win": "You can find a fraction of any amount, {name}!",
-  "parentTip": "at tea, work out three quarters of 12 grapes. Find one quarter first.",
+  "parentTip": "at tea, work out one quarter of 12 grapes. Then work out three quarters.",
   "episode": {
     "id": "f3-k2-main",
-    "title": "One part, then more",
+    "title": "Fractions of an amount",
     "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "array",
+            "rows": 4,
+            "cols": 5
+          }
+        },
+        "say": "There are 20 {items}. We want one quarter of them.",
+        "seconds": 5
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "bar_model",
+            "bars": [
+              {
+                "parts": [
+                  {
+                    "value": 5
+                  },
+                  {
+                    "value": 5
+                  },
+                  {
+                    "value": 5
+                  },
+                  {
+                    "value": 5
+                  }
+                ],
+                "total": 20
+              }
+            ]
+          },
+          "caption": "20 ÷ 4 = 5"
+        },
+        "say": "The denominator is 4, so split 20 into 4 equal parts. Each part is 5. One quarter is one of those parts, so divide by the denominator.",
+        "seconds": 14
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "bar_model",
+            "bars": [
+              {
+                "parts": [
+                  {
+                    "value": null
+                  },
+                  {
+                    "value": null
+                  },
+                  {
+                    "value": null
+                  }
+                ],
+                "total": 18
+              }
+            ]
+          }
+        },
+        "say": "One third of 18. I took away 3 and got 15. What is one third of 18?",
+        "seconds": 8,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry"
+          },
+          "answer": 6,
+          "diagnose": [
+            {
+              "response": 15,
+              "key": "subtracted_denominator"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 18 ÷ 3 = 6, so one third of 18 is 6.",
+            "subtracted_denominator": "That's what I did! But a third means 3 equal parts. 18 ÷ 3 = 6.",
+            "other": "Split 18 into 3 equal parts. 18 ÷ 3 = 6."
+          }
+        }
+      },
       {
         "scene": "Show",
         "props": {
@@ -47,8 +133,8 @@
           },
           "caption": "1/5 of 40 = 8"
         },
-        "say": "There are 40 {items}. First find one fifth: 40 ÷ 5 = 8.",
-        "seconds": 6
+        "say": "What about three fifths of 40 {items}? First find one fifth: 40 ÷ 5 = 8.",
+        "seconds": 8
       },
       {
         "scene": "Show",
@@ -74,16 +160,8 @@
           },
           "caption": "3/5 of 40 = 24"
         },
-        "say": "Three fifths is three of those parts: 3 × 8 = 24.",
-        "seconds": 6
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "÷ 5 then × 3"
-        },
-        "say": "Divide by the denominator to find one part. Multiply by the numerator to get them all.",
-        "seconds": 8
+        "say": "Three fifths is three of those parts: 3 × 8 = 24. So divide by the denominator, then multiply by the numerator.",
+        "seconds": 14
       },
       {
         "scene": "Show",
@@ -196,6 +274,20 @@
         "scene": "Show",
         "props": {
           "visual": {
+            "kind": "objects",
+            "count": 12,
+            "shape": "star",
+            "groups": 3
+          },
+          "caption": "1/3 of 12 = 4"
+        },
+        "say": "12 stars in 3 equal groups. One group is one third: 4 stars.",
+        "seconds": 6
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
             "kind": "array",
             "rows": 5,
             "cols": 3
@@ -221,6 +313,173 @@
     ]
   },
   "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "DS": "['', 'whole', 'half', 'third', 'quarter', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth']",
+          "d": {
+            "int": [
+              3,
+              10
+            ]
+          },
+          "q": {
+            "int": [
+              2,
+              12
+            ]
+          },
+          "w": "d * q",
+          "fa": "(words(1) + ' ' + (1 == 1 ? (d == 100 ? 'hundredth' : at(DS, d)) : (d == 2 ? 'halves' : (d == 100 ? 'hundredth' : at(DS, d)) + 's')))"
+        },
+        "bands": {
+          "1": {
+            "d": {
+              "choose": [
+                3,
+                4,
+                5,
+                10
+              ]
+            },
+            "q": {
+              "int": [
+                2,
+                6
+              ]
+            }
+          },
+          "3": {
+            "d": {
+              "int": [
+                6,
+                9
+              ]
+            },
+            "q": {
+              "int": [
+                6,
+                12
+              ]
+            }
+          }
+        },
+        "rep": "bar-model",
+        "prompt": "What is 1/{d} of {w}?",
+        "say": "What is {fa} of {w}?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "bar_model",
+            "bars": [
+              {
+                "parts": "{map(range(1, d), {value: null})}",
+                "total": "{w}"
+              }
+            ]
+          }
+        },
+        "answer": "q",
+        "explain": "Split {w} into {d} equal parts: {w} ÷ {d} = {q}.",
+        "misconceptions": [
+          {
+            "id": "subtracted_denominator",
+            "when": "response == (w - d) && (abs(num(w - d) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(w - d) - num(answer)) != 1) ? answer : (w - d)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "DS": "['', 'whole', 'half', 'third', 'quarter', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth']",
+          "d": {
+            "int": [
+              3,
+              8
+            ]
+          },
+          "q": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "it": {
+            "choose": [
+              "counters",
+              "buttons",
+              "beads",
+              "tiles"
+            ]
+          },
+          "vb": "'are'",
+          "fa": "(words(1) + ' ' + (1 == 1 ? (d == 100 ? 'hundredth' : at(DS, d)) : (d == 2 ? 'halves' : (d == 100 ? 'hundredth' : at(DS, d)) + 's')))"
+        },
+        "bands": {
+          "1": {
+            "d": {
+              "choose": [
+                3,
+                4,
+                5
+              ]
+            },
+            "q": {
+              "int": [
+                2,
+                5
+              ]
+            }
+          },
+          "3": {
+            "d": {
+              "int": [
+                6,
+                9
+              ]
+            },
+            "q": {
+              "int": [
+                7,
+                12
+              ]
+            }
+          }
+        },
+        "rep": "objects",
+        "prompt": "1/{d} of the {it} {vb} blue. How many is that?",
+        "say": "{upper(slice(fa, 0, 1)) + slice(fa, 1)} of the {it} are blue. How many is that?",
+        "widget": {
+          "type": "number-entry",
+          "show": {
+            "kind": "array",
+            "rows": "{d}",
+            "cols": "{q}"
+          }
+        },
+        "answer": "q",
+        "answerText": "{q}",
+        "explain": "{d * q} {it} in {d} equal rows. One row is 1/{d}: {d * q} ÷ {d} = {q}.",
+        "misconceptions": [
+          {
+            "id": "denominator_as_answer",
+            "when": "response == (d) && (d != q) && (abs(num(d) - num(answer)) != 1) && response != answer",
+            "example": "!(d != q) || !(abs(num(d) - num(answer)) != 1) ? answer : (d)",
+            "overlapOk": "this error can land on a number shown in the question; it is still the same error"
+          },
+          {
+            "id": "subtracted_denominator",
+            "when": "response == (d * q - d) && (abs(num(d * q - d) - num(answer)) != 1) && response != answer",
+            "example": "((d * q - d) == (d) && (d != q) && (abs(num(d) - num(answer)) != 1)) || !(abs(num(d * q - d) - num(answer)) != 1) ? answer : (d * q - d)"
+          }
+        ]
+      }
+    },
     {
       "generator": "template",
       "params": {
@@ -450,8 +709,14 @@
     {
       "id": "subtracted_denominator",
       "description": "Takes the denominator away from the amount instead of dividing by it (1/3 of 18 → 15)",
-      "reaction": "Divide by the denominator first, then multiply. It is {answer}.",
-      "hint": "How many equal parts do you need?"
+      "reaction": "The denominator tells you how many equal parts to make, so divide by it. It is {answer}.",
+      "hint": "How many equal parts does the bottom number ask for?"
+    },
+    {
+      "id": "denominator_as_answer",
+      "description": "Gives the denominator, the number of parts, instead of the size of one part",
+      "reaction": "That is how many parts there are. One part is {answer}.",
+      "hint": "How many are in just one row?"
     }
   ]
 }

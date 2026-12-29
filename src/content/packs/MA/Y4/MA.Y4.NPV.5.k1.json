@@ -1,21 +1,22 @@
 {
   "unit": "MA.Y4.NPV.5.k1",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "reviewed": false,
-  "draftedBy": "content agent (Claude), 2026-12-15, Y4 batch b01",
+  "draftedBy": "content agent (Claude), 2026-12-15, Y4 batch b01; joined with MA.Y4.NPV.5.k2, 2026-12-29",
   "sources": [
     "NC Y4 maths statutory text (OGL): order and compare numbers beyond 1000",
-    "KP description MA.Y4.NPV.5.k1"
+    "KP description MA.Y4.NPV.5.k1",
+    "KP description MA.Y4.NPV.5.k2"
   ],
   "meta": {
-    "title": "Bigger than a thousand"
+    "title": "Compare and order big numbers"
   },
-  "intro": "Today: compare numbers in the thousands, place by place, with <, > and =.",
-  "win": "You can compare four-digit numbers and choose <, > or =, {name}!",
-  "parentTip": "find two four-digit numbers, such as two years or two prices. Say which is greater, and which digit told you.",
+  "intro": "Today: compare numbers in the thousands, place by place, then put four of them in order.",
+  "win": "You can compare numbers in the thousands and put them in order, {name}!",
+  "parentTip": "write the years four family members were born on cards. Which of two is greater? Then put them all in order, oldest year first.",
   "episode": {
     "id": "npv5-k1-main",
-    "title": "Place by place",
+    "title": "Compare and order big numbers",
     "beats": [
       {
         "say": "Two space ships: 4,520 km and 7,130 km. Tap the first place that's different, then choose the sign.",
@@ -130,6 +131,117 @@
             "fair": "Get the places in line first. Then find the first place where they differ."
           }
         }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "header": [
+              "Th",
+              "H",
+              "T",
+              "O"
+            ],
+            "rows": [
+              [
+                2,
+                6,
+                1,
+                5
+              ],
+              [
+                2,
+                1,
+                5,
+                6
+              ],
+              [
+                2,
+                5,
+                6,
+                1
+              ],
+              [
+                2,
+                1,
+                6,
+                5
+              ]
+            ]
+          }
+        },
+        "seconds": 13,
+        "say": "Four crews collected 2615, 2156, 2561 and 2165 {items}. Line the numbers up by place. All have 2 thousands. The hundreds are 6, 1, 5 and 1."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "2156, 2165, 2561, 2615",
+          "sub": "smallest to largest"
+        },
+        "seconds": 8,
+        "say": "Two have 1 hundred, so look at their tens: 5 is less than 6. Smallest first: 2156, 2165, 2561, 2615."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "largest first"
+        },
+        "seconds": 4,
+        "say": "Your turn. Put these in order, largest first.",
+        "yourTurn": {
+          "widget": {
+            "type": "drag-order",
+            "show": {
+              "kind": "none"
+            },
+            "ends": [
+              "largest",
+              "smallest"
+            ],
+            "items": [
+              {
+                "label": "7031",
+                "value": "7031"
+              },
+              {
+                "label": "7310",
+                "value": "7310"
+              },
+              {
+                "label": "7013",
+                "value": "7013"
+              },
+              {
+                "label": "7103",
+                "value": "7103"
+              }
+            ]
+          },
+          "answer": [
+            "7310",
+            "7103",
+            "7031",
+            "7013"
+          ],
+          "diagnose": [
+            {
+              "response": [
+                "7013",
+                "7031",
+                "7103",
+                "7310"
+              ],
+              "key": "reversed"
+            }
+          ],
+          "react": {
+            "correct": "Yes! All have 7 thousands, so the hundreds decide. Then 7031 beats 7013 on the tens.",
+            "reversed": "That's smallest first. Largest first starts with 7310.",
+            "other": "Same thousands, so look at the hundreds: 7310, 7103, then 7031 and 7013."
+          }
+        }
       }
     ]
   },
@@ -156,13 +268,24 @@
         "say": "On a number line, 6120 is further right than 6098, so 6120 is greater."
       },
       {
-        "scene": "Caption",
+        "scene": "Show",
         "props": {
-          "text": "6098 < 6120",
-          "sub": "further right is greater"
+          "visual": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 5000,
+            "step": 500,
+            "labelEvery": 1000,
+            "marks": [
+              980,
+              1999,
+              4102,
+              4210
+            ]
+          }
         },
-        "seconds": 5,
-        "say": "So 6098 is less than 6120."
+        "seconds": 11,
+        "say": "Four numbers work the same way. 980 is nearest to 0, so it is the smallest. 4210 is furthest to the right."
       }
     ]
   },
@@ -351,167 +474,6 @@
           "rules": [
             "hundreds_not_first",
             "digits_not_lined_up"
-          ]
-        }
-      }
-    },
-    {
-      "generator": "template",
-      "params": {
-        "vars": {
-          "ask": {
-            "choose": [
-              "greatest",
-              "smallest"
-            ]
-          },
-          "mode": {
-            "choose": [
-              "th",
-              "h",
-              "h",
-              "t"
-            ]
-          },
-          "th": {
-            "int": [
-              1,
-              9
-            ]
-          },
-          "hh": {
-            "int": [
-              0,
-              9
-            ]
-          },
-          "dA": {
-            "int": [
-              1,
-              9
-            ]
-          },
-          "dB": {
-            "int": [
-              1,
-              9
-            ]
-          },
-          "dC": {
-            "int": [
-              1,
-              9
-            ]
-          },
-          "rA": {
-            "int": [
-              0,
-              999
-            ]
-          },
-          "rB": {
-            "int": [
-              0,
-              999
-            ]
-          },
-          "rC": {
-            "int": [
-              0,
-              999
-            ]
-          },
-          "n1": "mode == 'th' ? 1000 * dA + rA : (mode == 'h' ? 1000 * th + 100 * (dA - 1) + rA % 100 : 1000 * th + 100 * hh + 10 * (dA - 1) + rA % 10)",
-          "n2": "mode == 'th' ? 1000 * dB + rB : (mode == 'h' ? 1000 * th + 100 * (dB - 1) + rB % 100 : 1000 * th + 100 * hh + 10 * (dB - 1) + rB % 10)",
-          "n3": "mode == 'th' ? 1000 * dC + rC : (mode == 'h' ? 1000 * th + 100 * (dC - 1) + rC % 100 : 1000 * th + 100 * hh + 10 * (dC - 1) + rC % 10)",
-          "ns": "[n1, n2, n3]",
-          "right": "ask == 'greatest' ? max(ns) : min(ns)",
-          "TW": "ask == 'greatest' ? at(ns, indexOf(map(ns, tens(it)), max(map(ns, tens(it))))) : at(ns, indexOf(map(ns, tens(it)), min(map(ns, tens(it)))))",
-          "OW": "ask == 'greatest' ? at(ns, indexOf(map(ns, ones(it)), max(map(ns, ones(it))))) : at(ns, indexOf(map(ns, ones(it)), min(map(ns, ones(it)))))",
-          "PLD": "mode == 'th' ? 'thousands' : (mode == 'h' ? 'hundreds' : 'tens')"
-        },
-        "bands": {
-          "1": {
-            "mode": {
-              "choose": [
-                "th"
-              ]
-            }
-          },
-          "3": {
-            "mode": {
-              "choose": [
-                "t",
-                "t",
-                "h"
-              ]
-            }
-          }
-        },
-        "where": [
-          "len(unique([dA, dB, dC])) == 3",
-          "mode != 'h' || len(unique(map(ns, tens(it)))) == 3",
-          "mode != 't' || len(unique(map(ns, ones(it)))) == 3"
-        ],
-        "rep": "table",
-        "prompt": "Which number is the {ask}?",
-        "say": "Look at the chart: {n1}, {n2} and {n3}. Which number is the {ask}?",
-        "widget": {
-          "type": "single-choice",
-          "show": {
-            "kind": "table",
-            "header": [
-              "Th",
-              "H",
-              "T",
-              "O"
-            ],
-            "rows": [
-              [
-                "{n1 >= 1000 ? thousands(n1) : ''}",
-                "{hundreds(n1)}",
-                "{tens(n1)}",
-                "{ones(n1)}"
-              ],
-              [
-                "{n2 >= 1000 ? thousands(n2) : ''}",
-                "{hundreds(n2)}",
-                "{tens(n2)}",
-                "{ones(n2)}"
-              ],
-              [
-                "{n3 >= 1000 ? thousands(n3) : ''}",
-                "{hundreds(n3)}",
-                "{tens(n3)}",
-                "{ones(n3)}"
-              ]
-            ]
-          },
-          "options": "{[str(n1), str(n2), str(n3)]}"
-        },
-        "answer": "str(right)",
-        "explain": "{mode == 'th' ? 'The thousands are all different' : (mode == 'h' ? 'The thousands are the same, so look at the hundreds' : 'The thousands and hundreds are the same, so look at the tens')}. The {ask} is {right}.",
-        "isRight": "num(option) == (ask == 'greatest' ? max(n1, n2, n3) : min(n1, n2, n3))",
-        "misconceptions": [
-          {
-            "id": "hundreds_not_first",
-            "when": "mode == 'h' && TW != right && response == str(TW)",
-            "example": "mode == 'h' && TW != right ? str(TW) : str(right)",
-            "overlapOk": "picking another number in the list is the misconception"
-          },
-          {
-            "id": "ones_first",
-            "when": "mode == 't' && OW != right && response == str(OW)",
-            "example": "mode == 't' && OW != right ? str(OW) : str(right)",
-            "overlapOk": "picking another number in the list is the misconception"
-          }
-        ],
-        "band3Trap": {
-          "reason": "the numbers share their first digits, so a later place decides, and the digits after it point the other way",
-          "when": "mode != 'th'",
-          "rules": [
-            "ones_first",
-            "hundreds_not_first"
           ]
         }
       }
@@ -706,6 +668,343 @@
           }
         ]
       }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "dir": {
+            "choose": [
+              "small",
+              "large"
+            ]
+          },
+          "mode": {
+            "choose": [
+              "th",
+              "same",
+              "short"
+            ]
+          },
+          "x1": {
+            "int": [
+              1000,
+              9999
+            ]
+          },
+          "x2": {
+            "int": [
+              1000,
+              9999
+            ]
+          },
+          "x3": {
+            "int": [
+              1000,
+              9999
+            ]
+          },
+          "x4": {
+            "int": [
+              1000,
+              9999
+            ]
+          },
+          "th": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "p": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "q": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "r": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "D": "[p, q, r]",
+          "PERM": "[[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]",
+          "C4": "[[0, 1, 2, 3], [0, 2, 4, 5], [1, 2, 3, 5], [0, 3, 4, 5], [1, 2, 4, 5], [0, 1, 3, 5], [1, 3, 4, 5], [0, 2, 3, 4]]",
+          "ci": {
+            "int": [
+              0,
+              7
+            ]
+          },
+          "SAME": "map(at(C4, ci), 1000 * th + 100 * at(D, at(at(PERM, it), 0)) + 10 * at(D, at(at(PERM, it), 1)) + at(D, at(at(PERM, it), 2)))",
+          "hb": {
+            "int": [
+              5,
+              9
+            ]
+          },
+          "s3": "100 * hb + x1 % 100",
+          "SHORT": "[s3, 1000 + x2 % 3000, 1000 + x3 % 3000, 1000 + x4 % 3000]",
+          "raw": "mode == 'th' ? [x1, x2, x3, x4] : (mode == 'same' ? SAME : SHORT)",
+          "ns": "sorted(raw)",
+          "P": "[[0, 2, 1, 3], [1, 3, 0, 2], [2, 0, 3, 1], [3, 1, 2, 0], [1, 0, 3, 2], [2, 3, 0, 1], [0, 3, 1, 2], [3, 0, 2, 1], [1, 2, 3, 0], [2, 1, 0, 3]]",
+          "pi": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "ord": "dir == 'small' ? ns : reversed(ns)",
+          "ans": "map(ord, str(it))",
+          "wasc": "concat(slice(ns, 1), [at(ns, 0)])",
+          "wrongShort": "map(dir == 'small' ? wasc : reversed(wasc), str(it))"
+        },
+        "bands": {
+          "1": {
+            "mode": {
+              "choose": [
+                "th"
+              ]
+            },
+            "dir": {
+              "choose": [
+                "small"
+              ]
+            }
+          },
+          "3": {
+            "mode": {
+              "choose": [
+                "same",
+                "same",
+                "short"
+              ]
+            },
+            "dir": {
+              "choose": [
+                "large",
+                "large",
+                "small"
+              ]
+            }
+          }
+        },
+        "where": [
+          "len(unique(raw)) == 4",
+          "mode != 'th' || len(unique(map(raw, thousands(it)))) == 4",
+          "mode != 'same' || len(unique(D)) == 3"
+        ],
+        "rep": "symbols",
+        "prompt": "Put these in order, {dir == 'small' ? 'smallest' : 'largest'} first.",
+        "widget": {
+          "type": "drag-order",
+          "show": {
+            "kind": "none"
+          },
+          "items": "{map(at(P, pi), {label: str(at(ns, it)), value: str(at(ns, it))})}",
+          "ends": [
+            "{dir == 'small' ? 'smallest' : 'largest'}",
+            "{dir == 'small' ? 'largest' : 'smallest'}"
+          ]
+        },
+        "shuffle": false,
+        "answer": "ans",
+        "answerText": "{join(ord, ', ')}",
+        "explain": "{mode == 'short' ? at(ns, 0) + ' has only 3 digits, so it is the smallest. ' : (mode == 'same' ? 'They all have ' + plural(th, 'thousand') + ', so compare the hundreds, then the tens. ' : 'Compare the thousands first. ')}{dir == 'small' ? 'Smallest' : 'Largest'} first: {join(ord, ', ')}.",
+        "misconceptions": [
+          {
+            "id": "digits_not_lined_up",
+            "when": "mode == 'short' && str(response) == str(wrongShort)",
+            "example": "mode == 'short' ? wrongShort : ans"
+          },
+          {
+            "id": "reversed",
+            "when": "str(response) == str(reversed(ans))",
+            "example": "reversed(ans)"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the numbers use the same digits in different places (7031, 7310, 7103), or a three-digit number starts with a big digit; mostly largest first",
+          "when": "mode != 'th'",
+          "rules": [
+            "reversed"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "dir": {
+            "choose": [
+              "small",
+              "large"
+            ]
+          },
+          "mode": {
+            "choose": [
+              "h",
+              "t"
+            ]
+          },
+          "th": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "hh": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "dA": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "dB": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "dC": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "rA": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "rB": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "rC": {
+            "int": [
+              0,
+              99
+            ]
+          },
+          "raw": "mode == 'h' ? [1000 * th + 100 * dA + rA, 1000 * th + 100 * dB + rB, 1000 * th + 100 * dC + rC] : [1000 * th + 100 * hh + 10 * dA + rA % 10, 1000 * th + 100 * hh + 10 * dB + rB % 10, 1000 * th + 100 * hh + 10 * dC + rC % 10]",
+          "ns": "sorted(raw)",
+          "P": "[[0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1]]",
+          "pi": {
+            "int": [
+              0,
+              3
+            ]
+          },
+          "sh": "map(at(P, pi), at(ns, it))",
+          "ord": "dir == 'small' ? ns : reversed(ns)",
+          "ans": "map(ord, str(it))"
+        },
+        "bands": {
+          "1": {
+            "mode": {
+              "choose": [
+                "h"
+              ]
+            },
+            "dir": {
+              "choose": [
+                "small"
+              ]
+            }
+          },
+          "3": {
+            "mode": {
+              "choose": [
+                "t"
+              ]
+            },
+            "dir": {
+              "choose": [
+                "large",
+                "large",
+                "small"
+              ]
+            }
+          }
+        },
+        "where": [
+          "len(unique([dA, dB, dC])) == 3"
+        ],
+        "rep": "place-value-chart",
+        "prompt": "Put these in order, {dir == 'small' ? 'smallest' : 'largest'} first.",
+        "widget": {
+          "type": "drag-order",
+          "show": {
+            "kind": "table",
+            "header": [
+              "Th",
+              "H",
+              "T",
+              "O"
+            ],
+            "rows": [
+              [
+                "{thousands(at(sh, 0))}",
+                "{hundreds(at(sh, 0))}",
+                "{tens(at(sh, 0))}",
+                "{ones(at(sh, 0))}"
+              ],
+              [
+                "{thousands(at(sh, 1))}",
+                "{hundreds(at(sh, 1))}",
+                "{tens(at(sh, 1))}",
+                "{ones(at(sh, 1))}"
+              ],
+              [
+                "{thousands(at(sh, 2))}",
+                "{hundreds(at(sh, 2))}",
+                "{tens(at(sh, 2))}",
+                "{ones(at(sh, 2))}"
+              ]
+            ]
+          },
+          "items": "{map(sh, {label: str(it), value: str(it)})}",
+          "ends": [
+            "{dir == 'small' ? 'smallest' : 'largest'}",
+            "{dir == 'small' ? 'largest' : 'smallest'}"
+          ]
+        },
+        "shuffle": false,
+        "answer": "ans",
+        "answerText": "{join(ord, ', ')}",
+        "explain": "All have {plural(th, 'thousand')}{mode == 't' ? ' and ' + (hh == 0 ? 'no hundreds' : plural(hh, 'hundred')) + ', so the tens decide' : ', so the hundreds decide'}. {dir == 'small' ? 'Smallest' : 'Largest'} first: {join(ord, ', ')}.",
+        "misconceptions": [
+          {
+            "id": "reversed",
+            "when": "str(response) == str(reversed(ans))",
+            "example": "reversed(ans)"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the thousands and hundreds all match, so the tens decide; mostly largest first",
+          "when": "mode == 't'",
+          "rules": [
+            "reversed"
+          ]
+        }
+      }
     }
   ],
   "misconceptions": [
@@ -722,12 +1021,6 @@
       "hint": "The thousands are the same. Which place comes next?"
     },
     {
-      "id": "ones_first",
-      "description": "Compares the ones before the tens when the first two places match (thinks 5329 > 5341 because 9 > 1)",
-      "reaction": "The tens come before the ones. It's {answer}.",
-      "hint": "The thousands and hundreds match. Which place comes next?"
-    },
-    {
       "id": "chose_equal",
       "description": "Says two different numbers are equal (chooses = for 4352 and 4317)",
       "reaction": "These numbers are not the same. It's {answer}.",
@@ -738,6 +1031,12 @@
       "description": "Knows which number is greater but points the sign the wrong way (writes 4352 < 4317)",
       "reaction": "The wide end of the sign faces the greater number: {answer}.",
       "hint": "Which number is greater? Which way should the sign open?"
+    },
+    {
+      "id": "reversed",
+      "description": "Puts the numbers in order from the wrong end (smallest first when asked for largest first)",
+      "reaction": "That's the right order, but from the other end. It's {answer}.",
+      "hint": "Which end does the order start from: smallest or largest?"
     }
   ]
 }

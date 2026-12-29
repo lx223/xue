@@ -1,21 +1,22 @@
 {
   "unit": "MA.Y4.M.1.k3",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "reviewed": false,
-  "draftedBy": "content agent (Claude), 2026-12-22",
+  "draftedBy": "content agent (Claude), 2026-12-22; joined with MA.Y4.M.1.k4, 2026-12-29",
   "sources": [
     "NC Y4 maths statutory text (OGL): convert between different units of measure [for example, kilometre to metre; hour to minute]",
-    "KP description MA.Y4.M.1.k3"
+    "KP description MA.Y4.M.1.k3",
+    "KP description MA.Y4.M.1.k4"
   ],
   "meta": {
-    "title": "Grams and kilograms"
+    "title": "Kilograms and litres"
   },
-  "intro": "Today: change between kilograms and grams.",
-  "win": "You can swap kilograms and grams, {name}!",
-  "parentTip": "find some packets. Say each mass in grams, then in kilograms if it is over 1000 g.",
+  "intro": "Today: change between kilograms and grams, and between litres and millilitres.",
+  "win": "You can swap kilograms and grams, and litres and millilitres, {name}!",
+  "parentTip": "look at packets and bottles in the kitchen. Which hold less than a kilogram, or less than a litre? Say each one in the other unit too.",
   "episode": {
     "id": "m1-k3-main",
-    "title": "1000 grams",
+    "title": "Kilograms and litres",
     "beats": [
       {
         "scene": "Show",
@@ -38,16 +39,8 @@
         "props": {
           "text": "3 kg = 3000 g"
         },
-        "say": "Kilograms to grams: each kilogram is 1000 grams, so multiply by 1000.",
-        "seconds": 6
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "2 kg 400 g = 2400 g"
-        },
-        "say": "2 kilograms is 2000 grams. Then add on the 400.",
-        "seconds": 5
+        "say": "Each kilogram is 1000 grams, so multiply by 1000 to change kilograms to grams. To change grams back to kilograms, divide by 1000.",
+        "seconds": 11
       },
       {
         "scene": "Caption",
@@ -100,6 +93,82 @@
             "other": "Every 1000 g is 1 kg, so 7 kg."
           }
         }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "jug",
+            "max": 1000,
+            "major": 200,
+            "minor": 100,
+            "unit": "ml",
+            "value": 1000
+          },
+          "caption": "1 l = 1000 ml"
+        },
+        "say": "Litres work the same way. This jug of juice for {setting} is full: 1000 millilitres. That is one litre.",
+        "seconds": 9
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "3.5 l"
+        },
+        "say": "3.5 litres. That's 3000 ml and 5 more, so 3005 ml! How many millilitres is it?",
+        "seconds": 8,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "unit": "ml"
+          },
+          "answer": 3500,
+          "diagnose": [
+            {
+              "response": 3005,
+              "key": "half_as_five"
+            }
+          ],
+          "react": {
+            "correct": "Yes! Half a litre is 500 ml, so 3500 ml.",
+            "half_as_five": "That's what I did! But .5 is half a litre. Half of 1000 is 500: 3500 ml.",
+            "other": "The .5 is half a litre: 500 ml. So 3500 ml."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "1 l 250 ml"
+        },
+        "say": "Your turn. How many millilitres is that?",
+        "seconds": 5,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "jug",
+              "max": 2000,
+              "major": 500,
+              "minor": 250,
+              "unit": "ml",
+              "value": 1250
+            },
+            "unit": "ml"
+          },
+          "answer": 1250,
+          "diagnose": [
+            {
+              "response": 251,
+              "key": "parts_joined"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 1000 ml and 250 ml is 1250 ml.",
+            "parts_joined": "The 1 is a whole litre: 1000 ml. So it is 1250 ml.",
+            "other": "1 l is 1000 ml. Add 250 ml: 1250 ml."
+          }
+        }
       }
     ]
   },
@@ -143,6 +212,34 @@
         },
         "say": "So the half is 500 g, not 5 g.",
         "seconds": 5
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "jug",
+                "max": 1000,
+                "major": 500,
+                "minor": 250,
+                "unit": "ml",
+                "value": 1000
+              },
+              {
+                "kind": "jug",
+                "max": 1000,
+                "major": 500,
+                "minor": 250,
+                "unit": "ml",
+                "value": 500
+              }
+            ]
+          }
+        },
+        "say": "Litres are the same. One full jug and one half full jug is 1000 ml and 500 ml.",
+        "seconds": 9
       }
     ]
   },
@@ -328,6 +425,197 @@
         "answer": "(x > y) == (more == 1) ? A : B",
         "answerText": "{(x > y) == (more == 1) ? A : B}",
         "explain": "{n} kg is {x} g. {(x > y) == (more == 1) ? A : B} is {more == 1 ? 'more' : 'less'}.",
+        "isRight": "((option == A ? x : y) - (option == A ? y : x)) * (more == 1 ? 1 : 0 - 1) > 0",
+        "misconceptions": [
+          {
+            "id": "compared_numbers_only",
+            "when": "response == (y > n ? (more == 1 ? B : A) : (more == 1 ? A : B)) && (((x > y) != (y < n))) && (abs(num(y > n ? (more == 1 ? B : A) : (more == 1 ? A : B)) - num(answer)) != 1) && response != answer",
+            "example": "!(((x > y) != (y < n))) || !(abs(num(y > n ? (more == 1 ? B : A) : (more == 1 ? A : B)) - num(answer)) != 1) ? answer : (y > n ? (more == 1 ? B : A) : (more == 1 ? A : B))"
+          }
+        ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "k": {
+            "choose": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "a": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "h": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "half": {
+            "choose": [
+              250,
+              500,
+              750
+            ]
+          },
+          "r": "k == 2 ? h * 100 : 0",
+          "q": "at(['Change ' + a + ' l to ml.', 'Change ' + a * 1000 + ' ml to l.', 'Change ' + a + ' l ' + r + ' ml to ml.', 'Change ' + (a + 0.5) + ' l to ml.'], k)",
+          "ans": "at([a * 1000, a, a * 1000 + r, a * 1000 + 500], k)",
+          "u2": "k == 1 ? 'l' : 'ml'",
+          "W": "at([a + ' × 1000 = ' + a * 1000 + '.', a * 1000 + ' ÷ 1000 = ' + a + '.', a + ' l is ' + a * 1000 + ' ml. Add ' + r + ' ml: ' + (a * 1000 + r) + ' ml.', a + ' l is ' + a * 1000 + ' ml, and half a litre is 500 ml: ' + (a * 1000 + 500) + ' ml.'], k)"
+        },
+        "bands": {
+          "1": {
+            "k": {
+              "choose": [
+                0,
+                1
+              ]
+            }
+          },
+          "2": {
+            "k": {
+              "choose": [
+                0,
+                1,
+                2
+              ]
+            }
+          },
+          "3": {
+            "k": {
+              "choose": [
+                0,
+                1,
+                2,
+                2,
+                3,
+                3
+              ]
+            }
+          }
+        },
+        "rep": "symbols",
+        "prompt": "{q}",
+        "widget": {
+          "type": "number-entry",
+          "unit": "{u2}",
+          "allowDecimal": true
+        },
+        "answer": "ans",
+        "answerText": "{ans} {u2}",
+        "explain": "1 l = 1000 ml. {W}",
+        "misconceptions": [
+          {
+            "id": "wrong_factor",
+            "when": "response == (a * 100) && (k == 0) && (abs(num(a * 100) - num(answer)) != 1) && response != answer",
+            "example": "!(k == 0) || !(abs(num(a * 100) - num(answer)) != 1) ? answer : (a * 100)"
+          },
+          {
+            "id": "converted_wrong_way",
+            "when": "response == (a * 1000 * 1000) && (k == 1) && (abs(num(a * 1000 * 1000) - num(answer)) != 1) && response != answer",
+            "example": "((a * 1000 * 1000) == (a * 100) && (k == 0) && (abs(num(a * 100) - num(answer)) != 1)) || !(k == 1) || !(abs(num(a * 1000 * 1000) - num(answer)) != 1) ? answer : (a * 1000 * 1000)"
+          },
+          {
+            "id": "parts_joined",
+            "when": "response == (a + r) && (k == 2) && (abs(num(a + r) - num(answer)) != 1) && response != answer",
+            "example": "((a + r) == (a * 100) && (k == 0) && (abs(num(a * 100) - num(answer)) != 1)) || ((a + r) == (a * 1000 * 1000) && (k == 1) && (abs(num(a * 1000 * 1000) - num(answer)) != 1)) || !(k == 2) || !(abs(num(a + r) - num(answer)) != 1) ? answer : (a + r)"
+          },
+          {
+            "id": "half_as_five",
+            "when": "response == (a * 1000 + 5) && (k == 3) && (abs(num(a * 1000 + 5) - num(answer)) != 1) && response != answer",
+            "example": "((a * 1000 + 5) == (a * 100) && (k == 0) && (abs(num(a * 100) - num(answer)) != 1)) || ((a * 1000 + 5) == (a * 1000 * 1000) && (k == 1) && (abs(num(a * 1000 * 1000) - num(answer)) != 1)) || ((a * 1000 + 5) == (a + r) && (k == 2) && (abs(num(a + r) - num(answer)) != 1)) || !(k == 3) || !(abs(num(a * 1000 + 5) - num(answer)) != 1) ? answer : (a * 1000 + 5)"
+          }
+        ],
+        "band3Trap": {
+          "reason": "a leftover part or a half, not just whole units",
+          "when": "k >= 2"
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "n": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "x": "n * 1000",
+          "d": {
+            "choose": [
+              100,
+              200,
+              500,
+              -100,
+              -200,
+              -500
+            ]
+          },
+          "z": {
+            "choose": [
+              0,
+              1
+            ]
+          },
+          "y": "z == 1 ? n * 100 : x + d",
+          "A": "n + ' l'",
+          "B": "y + ' ml'",
+          "more": {
+            "choose": [
+              1,
+              0
+            ]
+          }
+        },
+        "bands": {
+          "1": {
+            "z": 1,
+            "more": 1
+          },
+          "2": {
+            "z": {
+              "choose": [
+                0,
+                1
+              ]
+            }
+          },
+          "3": {
+            "z": 0,
+            "more": {
+              "choose": [
+                0,
+                0,
+                1
+              ]
+            }
+          }
+        },
+        "where": [
+          "y > 0",
+          "y != n"
+        ],
+        "rep": "jug",
+        "prompt": "Which is {more == 1 ? 'more' : 'less'}?",
+        "say": "Which is {more == 1 ? 'more' : 'less'}: {n} litres, or {y} millilitres?",
+        "widget": {
+          "type": "single-choice",
+          "options": "{[A, B]}"
+        },
+        "answer": "(x > y) == (more == 1) ? A : B",
+        "answerText": "{(x > y) == (more == 1) ? A : B}",
+        "explain": "{n} l is {x} ml. {(x > y) == (more == 1) ? A : B} is {more == 1 ? 'more' : 'less'}.",
         "isRight": "((option == A ? x : y) - (option == A ? y : x)) * (more == 1 ? 1 : 0 - 1) > 0",
         "misconceptions": [
           {

@@ -333,22 +333,22 @@ Ids added with the Year 4 packs (2026-12-22).
 
 | id | meaning | first used in |
 |---|---|---|
-| `ignored_thousands` | Reads only the hundreds, tens and ones blocks and leaves out the thousands (2 thousands and 345 → 345) | MA.Y4.NPV.6.k1 |
+| `ignored_thousands` | Reads only the hundreds, tens and ones blocks and leaves out the thousands (2 thousands and 345 → 345) | MA.Y4.NPV.6.k2 |
 | `value_one_place_down` | Gives the value one place too small (says the 4 in 6418 is worth 40) | MA.Y4.NPV.6.k2 |
 | `tens_for_hundreds` | Writes one zero for hundreds, so gives that many tens (26 hundreds → 260) | MA.Y4.NPV.6.k3 |
 | `hundreds_for_tens` | Writes two zeros for tens, so gives that many hundreds (26 tens → 2600) | MA.Y4.NPV.6.k3 |
 | `position_as_count_before` | Thinks the 24th person has 24 people in front, forgetting that the position counts the person too | MA.Y4.NPV.6.k5 |
 | `rounded_twice` | Rounds to the nearest hundred first, then rounds that answer (7450 → 7500 → 8000) | MA.Y4.NPV.7.k2 |
-| `looked_at_last_digit` | Rounds to the nearest pound by looking at the last pence digit, not all the pence (£6.29 → £7) | MA.Y4.NPV.7.k3 |
+| `looked_at_last_digit` | Rounds to the nearest pound by looking at the last pence digit, not all the pence (£6.29 → £7) | MA.Y4.F.8.k1 |
 | `halfway_included` | Includes the upper halfway number, which really rounds up (says 75 is the largest that rounds to 70) | MA.Y4.NPV.7.k4 |
 | `used_ten_range` | Uses the 5 below and 4 above for tens when rounding to 100 or 1000 (says 295 is the smallest that rounds to 300) | MA.Y4.NPV.7.k4 |
 | `range_from_multiple` | Thinks the rounded number itself is the smallest or largest it could have been (300 for 300) | MA.Y4.NPV.7.k4 |
-| `start_not_added` | Works out the steps but forgets where the count started (from 50, 4 steps of 7 → 28) | MA.Y4.NPV.8.k1 |
-| `one_step_short` | Counts the starting number as the first step, so stops one step early | MA.Y4.NPV.8.k1 |
+| `start_not_added` | Works out the steps but forgets where the count started (from 50, 4 steps of 7 → 28) | MA.Y4.NPV.1.k3 |
+| `one_step_short` | Counts the starting number as the first step, so stops one step early | MA.Y4.NPV.1.k3 |
 | `opposite_extreme` | Makes the smallest number when asked for the largest, or the other way round | MA.Y4.NPV.8.k3 |
 | `same_first_digit_closest` | Thinks the closest number must have the same thousands digit (picks 5400 over 4950 as closest to 5000) | MA.Y4.NPV.8.k3 |
 | `one_clue_only` | Uses only one of the clues, so the number fails another one | MA.Y4.NPV.8.k4 |
-| `keyword_not_story` | Picks the operation from one word such as 'more' or 'fewer' without thinking who has more (465 is 120 fewer than Zainab → 465 − 120) | MA.Y4.AS.3.k1 |
+| `keyword_not_story` | Picks the operation from one word such as 'more' or 'fewer' without thinking who has more (465 is 120 fewer than Zainab → 465 − 120) | MA.Y4.AS.1.k5 |
 | `gave_total_not_left` | Gives the total of the known parts, not what is left (spends £18 and £15 from £50 → £33) | MA.Y4.AS.3.k2 |
 | `halved_total_first` | Halves the total before taking off the difference (total 30, difference 4 → 15 and 19) | MA.Y4.AS.3.k3 |
 | `gave_other_number` | Finds both numbers but answers with the other one | MA.Y4.AS.3.k3 |
@@ -360,9 +360,9 @@ Ids added with the Year 4 packs (2026-12-22).
 | `scale_wrong_place` | Counts each small step as a tenth when it is a hundredth, or the other way round (3.2 and 7 steps → 3.9) | MA.Y4.F.2.k3 |
 | `read_as_whole_number` | Names the places as if there were no decimal point (says the 6 in 5.26 is ones) | MA.Y4.F.2.k4 |
 | `decimal_place_too_low` | Puts a tenths digit in the hundredths (the 4 in 3.47 → 0.04) | MA.Y4.F.2.k4 |
-| `subtracted_denominator` | Takes the denominator away from the amount instead of dividing by it (1/3 of 18 → 15) | MA.Y4.F.3.k1 |
-| `wrong_fact` | Knows to divide but slips by one group in the division fact | MA.Y4.F.3.k1 |
-| `denominator_as_answer` | Gives the denominator, the number of parts, instead of the size of one part | MA.Y4.F.3.k1 |
+| `subtracted_denominator` | Takes the denominator away from the amount instead of dividing by it (1/3 of 18 → 15) | MA.Y4.F.3.k2 |
+| `wrong_fact` | Knows to divide but slips by one group in the division fact | MA.Y4.F.3.k2 |
+| `denominator_as_answer` | Gives the denominator, the number of parts, instead of the size of one part | MA.Y4.F.3.k2 |
 | `left_over_part` | Finds the parts that are left instead of the fraction asked for (3/4 of 24 → 6 left) | MA.Y4.F.3.k2 |
 | `counted_parts` | Counts the parts along the line but not what each part is worth | MA.Y4.F.3.k3 |
 | `answered_other_part` | Answers with the other part of the whole, such as how many were given away instead of how many are left | MA.Y4.F.3.k4 |
@@ -371,9 +371,9 @@ Ids added with the Year 4 packs (2026-12-22).
 | `repeated_total` | Writes the total, or makes the empty gaps alone equal the total, ignoring the part already there | MA.Y4.F.4.k1 |
 | `whole_not_total` | Makes the parts add to one whole instead of the fraction asked for (7/8 = 5/8 + 3/8) | MA.Y4.F.4.k1 |
 | `parts_added` | Adds the total and the part instead of finding the difference | MA.Y4.F.4.k1 |
-| `add_denominators` | Adds the denominators as well (1/6 + 3/6 → 4/12) | MA.Y4.F.4.k2 |
-| `counted_start` | Counts the starting mark as the first jump, so lands one part short | MA.Y4.F.4.k2 |
-| `wrong_operation` | Jumps the wrong way: back to add, or on to subtract | MA.Y4.F.4.k2 |
+| `add_denominators` | Adds the denominators as well (1/6 + 3/6 → 4/12) | MA.Y4.F.4.k3 |
+| `counted_start` | Counts the starting mark as the first jump, so lands one part short | MA.Y4.F.4.k3 |
+| `wrong_operation` | Jumps the wrong way: back to add, or on to subtract | MA.Y4.F.4.k3 |
 | `subtract_denominators` | Subtracts the denominators too, so only the numerators' difference is left (5/8 − 2/8 → 3) | MA.Y4.F.4.k3 |
 | `missed_a_term` | Stops after the first two terms and leaves the third out | MA.Y4.F.4.k3 |
 | `all_one_operation` | Uses the first sign for every term (9 − 3 + 2 worked as 9 − 3 − 2) | MA.Y4.F.4.k3 |
@@ -384,10 +384,10 @@ Ids added with the Year 4 packs (2026-12-22).
 | `digits_swapped` | Writes the hundredths digit before the tenths digit (62 hundredths → 0.26) | MA.Y4.F.5.k1 |
 | `point_left_out` | Writes how many squares are shaded without making it a decimal (37 squares → 37) | MA.Y4.F.5.k1 |
 | `tenths_for_hundredths` | Shades a full row for each hundredth (0.04 → 4 rows) | MA.Y4.F.5.k1 |
-| `tenths_as_hundredths_written` | Writes tenths in the hundredths place (7/10 → 0.07) | MA.Y4.F.5.k2 |
-| `numerator_as_whole` | Writes the numerator as a whole number (7/10 → 7) | MA.Y4.F.5.k2 |
-| `last_digit_only` | Counts only the hundredths digit and forgets that each tenth is ten hundredths (0.53 → 3/100) | MA.Y4.F.5.k2 |
-| `ten_times_too_many` | Reads hundredths as tens of hundredths (0.06 → 60/100) | MA.Y4.F.5.k2 |
+| `tenths_as_hundredths_written` | Writes tenths in the hundredths place (7/10 → 0.07) | MA.Y4.F.5.k1 |
+| `numerator_as_whole` | Writes the numerator as a whole number (7/10 → 7) | MA.Y4.F.5.k1 |
+| `last_digit_only` | Counts only the hundredths digit and forgets that each tenth is ten hundredths (0.53 → 3/100) | MA.Y4.F.5.k1 |
+| `ten_times_too_many` | Reads hundredths as tens of hundredths (0.06 → 60/100) | MA.Y4.F.5.k1 |
 | `reads_decimal_as_whole` | Reads the digits after the point as a whole number (0.46 → zero point forty-six) | MA.Y4.F.5.k3 |
 | `zero_not_said` | Skips the 0 after the point when reading (5.03 → five point three) | MA.Y4.F.5.k3 |
 | `point_ignored` | Writes all the digits with no decimal point (two and thirty-five hundredths → 235) | MA.Y4.F.5.k3 |
@@ -402,9 +402,9 @@ Ids added with the Year 4 packs (2026-12-22).
 | `tenths_dropped` | Ignores the tenths and keeps the whole number (3.7 → 3) | MA.Y4.F.8.k1 |
 | `biggest_digit_wins` | Picks the decimal with the biggest digit in it, whatever its place (0.09 > 0.20) | MA.Y4.F.9.k1 |
 | `compared_wrong_way` | Picks the smaller when asked for the bigger, or the other way round | MA.Y4.F.9.k1 |
-| `compares_tenths_first` | Compares the tenths before the ones (6.18 < 5.92 because 1 tenth < 9 tenths) | MA.Y4.F.9.k2 |
-| `zeros_ignored` | Ignores zeros, so sees 0.70 and 0.07 as equal | MA.Y4.F.9.k2 |
-| `sign_reversed_decimals` | Knows which is bigger but points the sign the wrong way | MA.Y4.F.9.k2 |
+| `compares_tenths_first` | Compares the tenths before the ones (6.18 < 5.92 because 1 tenth < 9 tenths) | MA.Y4.F.9.k1 |
+| `zeros_ignored` | Ignores zeros, so sees 0.70 and 0.07 as equal | MA.Y4.F.9.k1 |
+| `sign_reversed_decimals` | Knows which is bigger but points the sign the wrong way | MA.Y4.F.9.k1 |
 | `order_reversed` | Puts the numbers in order, but from the wrong end | MA.Y4.F.9.k3 |
 | `just_below` | Picks a number a little below the gap instead of inside it | MA.Y4.F.9.k3 |
 | `just_above` | Picks a number a little above the gap instead of inside it | MA.Y4.F.9.k3 |
@@ -429,8 +429,8 @@ Ids added with the Year 4 packs (2026-12-22).
 | `labels_only` | Adds only the lengths written on the shape and leaves out the missing edges | MA.Y4.M.2.k2 |
 | `added_edges` | Adds two edges to find a missing one when it should subtract | MA.Y4.M.2.k2 |
 | `wrong_direction_edge` | Uses the edges that go up to find one that goes across, or the other way round | MA.Y4.M.2.k2 |
-| `one_side_only` | Gives the length of one side of a regular shape instead of all of them | MA.Y4.M.2.k3 |
-| `added_side_count` | Adds the number of sides to the length instead of multiplying | MA.Y4.M.2.k3 |
+| `one_side_only` | Gives the length of one side of a regular shape instead of all of them | MA.Y4.M.2.k1 |
+| `added_side_count` | Adds the number of sides to the length instead of multiplying | MA.Y4.M.2.k1 |
 | `not_halved` | Takes off two known sides but forgets to share what is left between two sides (P = 24, side 5 → 14) | MA.Y4.M.2.k4 |
 | `took_one_side` | Takes one known side off the perimeter and stops | MA.Y4.M.2.k4 |
 | `halved_square` | Shares the perimeter by 2 instead of by the number of sides | MA.Y4.M.2.k4 |
@@ -438,32 +438,32 @@ Ids added with the Year 4 packs (2026-12-22).
 | `missed_step` | Finds the distance once round but leaves out the next step (the gate, the number of laps or the cost) | MA.Y4.M.2.k5 |
 | `counted_whole_box` | Counts all the squares in the box round the shape, including the empty corner | MA.Y4.M.3.k1 |
 | `longest_is_biggest` | Thinks the longest shape, or the one with the longest edge, has the biggest area | MA.Y4.M.3.k1 |
-| `area_as_sum` | Chooses side lengths that add up to the area instead of multiplying to make it (area 8 → 4 by 4) | MA.Y4.M.3.k2 |
-| `subtracted_for_side` | Takes the side away from the area instead of dividing (12 squares, 4 long → 8) | MA.Y4.M.3.k2 |
+| `area_as_sum` | Chooses side lengths that add up to the area instead of multiplying to make it (area 8 → 4 by 4) | MA.Y4.M.3.k1 |
+| `subtracted_for_side` | Takes the side away from the area instead of dividing (12 squares, 4 long → 8) | MA.Y4.M.3.k1 |
 | `perimeter_not_area` | Adds round the edge when asked for the area (8 by 3 → 22) | MA.Y4.M.3.k3 |
 | `sides_added` | Adds the length and the width instead of multiplying (6 by 6 → 12) | MA.Y4.M.3.k3 |
 | `subtracted_side` | Takes the known side away from the area instead of dividing (area 35, side 5 → 30) | MA.Y4.M.3.k4 |
 | `area_treated_as_perimeter` | Works back as if the area were the perimeter | MA.Y4.M.3.k4 |
-| `pounds_pence_swapped` | Writes the pence as pounds and the pounds as pence (£3 and 17p → £17.03) | MA.Y4.M.4.k1 |
+| `pounds_pence_swapped` | Writes the pence as pounds and the pounds as pence (£3 and 17p → £17.03) | MA.Y4.M.4.k2 |
 | `not_compared` | Decides without comparing the total of the coins with the price | MA.Y4.M.4.k2 |
 | `price_as_change` | Gives the price instead of the change | MA.Y4.M.4.k2 |
-| `quantity_missed` | Counts something once when the story buys two or more of it | MA.Y4.M.4.k3 |
-| `step_missed_total` | Finds the total cost and stops, when the question asks for the change or what is left | MA.Y4.M.4.k3 |
+| `quantity_missed` | Counts something once when the story buys two or more of it | MA.Y4.F.10.k2 |
+| `step_missed_total` | Finds the total cost and stops, when the question asks for the change or what is left | MA.Y4.F.10.k2 |
 | `start_ignored` | Reads the number at the end of the object without noticing that it doesn't start at 0 | MA.Y4.M.4.k4 |
 | `tool_too_small` | Chooses a tool much too small for the length | MA.Y4.M.4.k4 |
 | `tool_too_big` | Chooses a tool much too big for a small object | MA.Y4.M.4.k4 |
 | `ones_not_added` | Counts only the small marks after the last centimetre | MA.Y4.M.4.k4 |
-| `estimate_too_small` | Gives an estimate far smaller than the real thing (a lamp post 50 cm high) | MA.Y4.M.4.k5 |
-| `estimate_too_big` | Gives an estimate far bigger than the real thing | MA.Y4.M.4.k5 |
-| `counted_units_only` | Counts how many times the known length fits but doesn't use how long it is | MA.Y4.M.4.k5 |
-| `same_as_known` | Gives the known length again instead of comparing the two | MA.Y4.M.4.k5 |
+| `estimate_too_small` | Gives an estimate far smaller than the real thing (a lamp post 50 cm high) | MA.Y4.M.1.k1 |
+| `estimate_too_big` | Gives an estimate far bigger than the real thing | MA.Y4.M.1.k1 |
+| `counted_units_only` | Counts how many times the known length fits but doesn't use how long it is | MA.Y4.M.1.k1 |
+| `same_as_known` | Gives the known length again instead of comparing the two | MA.Y4.M.1.k1 |
 | `nearest_label` | Reads the closest numbered mark instead of the exact level | MA.Y4.M.4.k6 |
 | `poured_not_left` | Gives how much was poured out instead of how much is left | MA.Y4.M.4.k6 |
-| `temperature_too_hot` | Chooses a temperature far too hot for the situation (15 °C for snow) | MA.Y4.M.4.k7 |
-| `temperature_too_cold` | Chooses a temperature far too cold for the situation (6 °C for hot tea) | MA.Y4.M.4.k7 |
-| `minutes_mirrored` | Counts the minutes round the wrong way from 12 (20 past shown as 40) | MA.Y4.M.5.k1 |
+| `temperature_too_hot` | Chooses a temperature far too hot for the situation (15 °C for snow) | MA.Y4.NPV.3.k1 |
+| `temperature_too_cold` | Chooses a temperature far too cold for the situation (6 °C for hot tea) | MA.Y4.NPV.3.k1 |
+| `minutes_mirrored` | Counts the minutes round the wrong way from 12 (20 past shown as 40) | MA.Y4.M.5.k2 |
 | `number_plus_marks` | Adds the number on the clock to the extra marks (hand 3 marks past 7 → 10 minutes) | MA.Y4.M.5.k2 |
-| `half_day_not_changed` | Counts past 12 but keeps the same a.m. or p.m. | MA.Y4.M.5.k3 |
+| `half_day_not_changed` | Counts past 12 but keeps the same a.m. or p.m. | MA.Y4.M.5.k4 |
 | `added_ten` | Adds or takes away 10 instead of 12 when changing between 12-hour and 24-hour time (7 p.m. → 17:00) | MA.Y4.M.5.k4 |
 | `already_gone` | Picks a bus or train that has already left | MA.Y4.M.5.k5 |
 | `not_the_next` | Picks a later one, not the first one after the time given | MA.Y4.M.5.k5 |
@@ -472,8 +472,8 @@ Ids added with the Year 4 packs (2026-12-22).
 | `year_is_ten_months` | Uses 10 months in a year | MA.Y4.M.6.k1 |
 | `week_is_five_days` | Counts only school days in a week | MA.Y4.M.6.k1 |
 | `wrong_time_fact` | Uses the wrong number for the unit of time | MA.Y4.M.6.k1 |
-| `quarter_as_25` | Uses 25 for a quarter, as if an hour had 100 minutes | MA.Y4.M.6.k2 |
-| `part_hour_wrong` | Finds the whole hours but names the wrong part for the minutes left over | MA.Y4.M.6.k2 |
+| `quarter_as_25` | Uses 25 for a quarter, as if an hour had 100 minutes | MA.Y4.M.6.k1 |
+| `part_hour_wrong` | Finds the whole hours but names the wrong part for the minutes left over | MA.Y4.M.6.k1 |
 | `went_back_in_time` | Counts back from the start time instead of on to the end | MA.Y4.M.6.k3 |
 | `gave_end_minutes` | Reads the minutes of the finish time instead of finding how long passed | MA.Y4.M.6.k3 |
 | `weeks_as_days` | Adds the number of weeks as if they were days (two weeks after the 7th → the 9th) | MA.Y4.M.6.k4 |
@@ -493,16 +493,16 @@ Ids added with the Year 4 packs (2026-12-22).
 | `overlap_ignored` | Counts only the outer part of a Venn circle and forgets the overlap | MA.Y4.GS.1.k5 |
 | `one_rule_only` | Checks only one rule when placing a shape in a Venn diagram | MA.Y4.GS.1.k5 |
 | `whole_diagram` | Counts everything inside either circle instead of one circle | MA.Y4.GS.1.k5 |
-| `straight_up_corner` | Puts the last corner of a parallelogram straight above the first, so opposite sides aren't parallel | MA.Y4.GS.1.k6 |
-| `two_pairs_drawn` | Draws a shape with two pairs of parallel sides when asked for a trapezium | MA.Y4.GS.1.k6 |
+| `straight_up_corner` | Puts the last corner of a parallelogram straight above the first, so opposite sides aren't parallel | MA.Y4.GS.1.k4 |
+| `two_pairs_drawn` | Draws a shape with two pairs of parallel sides when asked for a trapezium | MA.Y4.GS.1.k4 |
 | `equal_sides_is_regular` | Calls a polygon regular when only its sides (or only its angles) are equal | MA.Y4.GS.1.k7 |
 | `curves_allowed` | Thinks a shape with a curved side is a polygon | MA.Y4.GS.1.k7 |
 | `five_six_seven_mixed` | Mixes up pentagon, hexagon, heptagon and octagon | MA.Y4.GS.1.k7 |
 | `visible_only` | Counts only the faces you can see in the drawing | MA.Y4.GS.1.k8 |
 | `edges_for_vertices` | Mixes up edges (lines) and vertices (corners) | MA.Y4.GS.1.k8 |
 | `solids_mixed` | Mixes up solids that look alike, such as cones and pyramids or prisms and pyramids | MA.Y4.GS.1.k8 |
-| `arm_length` | Thinks an angle is bigger because its lines are drawn longer | MA.Y4.GS.2.k1 |
-| `right_angle_100` | Thinks a right angle is 100° instead of 90° | MA.Y4.GS.2.k1 |
+| `arm_length` | Thinks an angle is bigger because its lines are drawn longer | MA.Y4.GS.2.k2 |
+| `right_angle_100` | Thinks a right angle is 100° instead of 90° | MA.Y4.GS.2.k2 |
 | `direction_not_opening` | Names an angle by the way it points instead of how far it opens | MA.Y4.GS.2.k2 |
 | `near_90_is_right` | Calls an angle near 90° a right angle | MA.Y4.GS.2.k2 |
 | `whole_turn_100` | Thinks a whole turn is 100° | MA.Y4.GS.2.k3 |
@@ -511,11 +511,11 @@ Ids added with the Year 4 packs (2026-12-22).
 | `other_way_turn` | Gives the size of the rest of the turn, not the part shown by the curve | MA.Y4.GS.2.k3 |
 | `largest_first` | Puts the items from largest to smallest when asked for smallest first | MA.Y4.GS.2.k4 |
 | `slanted_line_no` | Thinks a line of symmetry must be upright or level, so says no to a slanted one | MA.Y4.GS.3.k1 |
-| `sides_rule_everywhere` | Uses 'as many lines as sides' for a shape that isn't regular | MA.Y4.GS.3.k3 |
-| `half_the_sides` | Counts only the lines through opposite corners of a regular polygon | MA.Y4.GS.3.k3 |
+| `sides_rule_everywhere` | Uses 'as many lines as sides' for a shape that isn't regular | MA.Y4.GS.3.k2 |
+| `half_the_sides` | Counts only the lines through opposite corners of a regular polygon | MA.Y4.GS.3.k2 |
 | `slid_not_flipped` | Slides the shape across the mirror line instead of flipping it | MA.Y4.GS.4.k1 |
 | `half_turned` | Turns the half upside down instead of reflecting it | MA.Y4.GS.4.k1 |
-| `mirror_distance_wrong` | Flips the shape but puts it the wrong distance from the mirror line | MA.Y4.GS.4.k2 |
+| `mirror_distance_wrong` | Flips the shape but puts it the wrong distance from the mirror line | MA.Y4.GS.4.k1 |
 | `coords_swapped` | Writes or reads coordinates the wrong way round (up first, so (3, 5) becomes (5, 3)) | MA.Y4.GP.1.k1 |
 | `counted_the_gap` | Counts the empty squares between the two shapes instead of how far a corner moves | MA.Y4.GP.2.k1 |
 | `translation_reversed` | Describes the move from the end back to the start | MA.Y4.GP.2.k1 |
@@ -527,7 +527,7 @@ Ids added with the Year 4 packs (2026-12-22).
 | `added_coordinates` | Adds the two coordinates instead of finding the difference | MA.Y4.GP.2.k2 |
 | `rounded_to_line` | Draws a bar to the nearest line on the scale when the number is between two lines | MA.Y4.S.1.k1 |
 | `axes_swapped` | Plots the time up the side and the amount along the bottom | MA.Y4.S.1.k2 |
-| `key_subtracted` | Takes the key away from the number instead of dividing by it | MA.Y4.S.1.k3 |
+| `key_subtracted` | Takes the key away from the number instead of dividing by it | MA.Y4.S.2.k3 |
 | `total_for_difference` | Adds two amounts when asked for the difference (how many more) | MA.Y4.S.2.k1 |
 | `read_one_row_only` | Gives the value of one row instead of using it to work out the answer | MA.Y4.S.2.k1 |
 | `counted_categories` | Counts the rows of a table instead of adding the frequencies | MA.Y4.S.2.k1 |
@@ -539,15 +539,15 @@ Ids added with the Year 4 packs (2026-12-22).
 | `one_pile_only` | Counts only one pile when the question says 'or more' | MA.Y4.S.2.k5 |
 | `biggest_number_most_common` | Picks the biggest number on the line as the most common | MA.Y4.S.2.k5 |
 | `read_dots_not_label` | Gives the height of the tallest pile instead of the number under it | MA.Y4.S.2.k5 |
-| `missed_a_row` | Misses out one of the rows when finding a total | MA.Y4.S.2.k6 |
+| `missed_a_row` | Misses out one of the rows when finding a total | MA.Y4.S.2.k1 |
 | `order_of_mention` | Puts people in the order the clue names them, without using the words | MA.Y4.EXT.1.k1 |
 | `other_end` | Gives the item at the wrong end of the order | MA.Y4.EXT.1.k1 |
 | `only_one_ages` | Forgets that everyone gets older, so changes only one person's age | MA.Y4.EXT.1.k2 |
 | `wrong_way_in_time` | Goes back in time instead of forward, or the other way round | MA.Y4.EXT.1.k2 |
 | `gap_grows` | Thinks the difference between two ages changes as time goes by | MA.Y4.EXT.1.k2 |
 | `times_after_adding` | Multiplies the future age instead of today's age | MA.Y4.EXT.1.k2 |
-| `gap_not_shared` | Takes the difference off the total but forgets to halve what is left | MA.Y4.EXT.1.k3 |
-| `other_number` | Finds the right pair but gives the wrong one of the two | MA.Y4.EXT.1.k3 |
+| `gap_not_shared` | Takes the difference off the total but forgets to halve what is left | MA.Y4.AS.3.k3 |
+| `other_number` | Finds the right pair but gives the wrong one of the two | MA.Y4.AS.3.k3 |
 | `guessed_start` | Always starts the unit again, even when it isn't finished | MA.Y4.EXT.2.k1 |
 | `position_miscounted` | Counts one place too far or too few when finding a shape by its number | MA.Y4.EXT.2.k1 |
 | `same_jump_again` | Adds the last jump again when the jumps are growing | MA.Y4.EXT.2.k2 |
@@ -561,9 +561,9 @@ Ids added with the Year 4 packs (2026-12-22).
 | `tested_one_pair` | Finds a rule that works for the first pair and doesn't test it on the others | MA.Y4.EXT.4.k4 |
 | `part_to_part` | Compares shaded parts with unshaded parts instead of with all the parts (3 shaded, 5 not → 3/5) | MA.Y4.EXT.6.k1 |
 | `top_unchanged` | Keeps the same top number when the parts get smaller | MA.Y4.EXT.6.k1 |
-| `counted_marks` | Counts the marks on a number line, including 0, instead of the gaps | MA.Y4.EXT.6.k2 |
-| `counted_all_marks` | Counts all the marks on the line, including both ends, for the bottom number | MA.Y4.EXT.6.k2 |
-| `symbol_reversed` | Knows which number is bigger but writes the < or > sign the wrong way round | MA.Y4.EXT.7.k2 |
+| `counted_marks` | Counts the marks on a number line, including 0, instead of the gaps | MA.Y4.EXT.6.k1 |
+| `counted_all_marks` | Counts all the marks on the line, including both ends, for the bottom number | MA.Y4.EXT.6.k1 |
+| `symbol_reversed` | Knows which number is bigger but writes the < or > sign the wrong way round | MA.Y4.EXT.7.k1 |
 | `unit_wrong_kind` | Chooses a unit for a different kind of measure, such as pounds for length | MA.Y4.EXT.8.k1 |
 | `metric_ten` | Thinks every unit swaps at 10, as if imperial units were metric | MA.Y4.EXT.8.k2 |
 | `multiplied_not_divided` | Multiplies when changing to a bigger unit instead of dividing | MA.Y4.EXT.8.k2 |

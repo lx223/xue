@@ -1,21 +1,22 @@
 {
   "unit": "MA.Y4.NPV.4.k1",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "reviewed": false,
-  "draftedBy": "content agent (Claude), 2026-12-15, Y4 batch b01",
+  "draftedBy": "content agent (Claude), 2026-12-15, Y4 batch b01; joined with MA.Y4.NPV.4.k2, 2026-12-29",
   "sources": [
     "NC Y4 maths statutory text (OGL): recognise the place value of each digit in a four-digit number (thousands, hundreds, tens, and ones)",
-    "KP description MA.Y4.NPV.4.k1"
+    "KP description MA.Y4.NPV.4.k1",
+    "KP description MA.Y4.NPV.4.k2"
   ],
   "meta": {
-    "title": "Which place is it in?"
+    "title": "Thousands: place and worth"
   },
-  "intro": "Today: name the place of each digit in a four-digit number.",
-  "win": "You can name the place of every digit in a four-digit number, {name}!",
-  "parentTip": "look for four-digit numbers together, like a year or a house number. Point to a digit: is it thousands, hundreds, tens or ones?",
+  "intro": "Today: name the place of each digit in a four-digit number, and say what it is worth.",
+  "win": "You know the place of every digit up to the thousands, and what it is worth, {name}!",
+  "parentTip": "look for four-digit numbers together, like a year or a house number. Point to a digit. Which place is it in? How much is it worth?",
   "episode": {
     "id": "npv4-k1-main",
-    "title": "Four places",
+    "title": "Thousands: place and worth",
     "beats": [
       {
         "say": "Door 8,361! Make it, and see what each digit is worth.",
@@ -129,6 +130,114 @@
             "other": "Count the places from the right: ones, tens, hundreds, thousands."
           }
         }
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "header": [
+              "Th",
+              "H",
+              "T",
+              "O"
+            ],
+            "rows": [
+              [
+                3,
+                4,
+                8,
+                2
+              ]
+            ]
+          },
+          "caption": "3482"
+        },
+        "seconds": 13,
+        "say": "Look at 3482. The 3 is in the thousands place, so it is worth 3000. The 4 is worth 400, the 8 is worth 80 and the 2 is worth 2."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "the 6 in 6150?"
+        },
+        "seconds": 6,
+        "say": "In 6150, the 6 is just a 6, so it's worth 6. What is the 6 worth, {name}?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "table",
+              "header": [
+                "Th",
+                "H",
+                "T",
+                "O"
+              ],
+              "rows": [
+                [
+                  6,
+                  1,
+                  5,
+                  0
+                ]
+              ]
+            },
+            "maxDigits": 4
+          },
+          "answer": 6000,
+          "diagnose": [
+            {
+              "response": 6,
+              "key": "face_value"
+            },
+            {
+              "response": 600,
+              "key": "first_digit_as_hundreds"
+            }
+          ],
+          "react": {
+            "correct": "Yes! The 6 is in the thousands place. 6 thousands is 6000.",
+            "face_value": "That's what I said! But the 6 is in the thousands place, so it's worth 6000.",
+            "first_digit_as_hundreds": "6150 has four digits, so the 6 is thousands, not hundreds: 6000.",
+            "other": "Find the 6 in the chart. It's in the thousands column, so it's worth 6000."
+          }
+        }
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "the 5 in 5308?"
+        },
+        "seconds": 4,
+        "say": "Your turn. What is the 5 in 5308 worth?",
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "number",
+              "n": 5308
+            },
+            "maxDigits": 4
+          },
+          "answer": 5000,
+          "diagnose": [
+            {
+              "response": 500,
+              "key": "zero_place_skipped"
+            },
+            {
+              "response": 5,
+              "key": "face_value"
+            }
+          ],
+          "react": {
+            "correct": "Yes! 5308 is 5 thousands, 3 hundreds, no tens and 8 ones. The 5 is worth 5000.",
+            "zero_place_skipped": "The 0 holds the tens place, so the 5 is thousands, not hundreds: 5000.",
+            "face_value": "The 5 is in the thousands place, so it is worth 5000.",
+            "other": "Name the places from the right: ones, tens, hundreds, thousands. The 5 is worth 5000."
+          }
+        }
       }
     ]
   },
@@ -159,8 +268,8 @@
           "text": "2000 + 400 + 10 + 3",
           "sub": "Th, H, T, O"
         },
-        "seconds": 6,
-        "say": "The 4 is in the hundreds place, the 1 is tens and the 3 is ones."
+        "seconds": 9,
+        "say": "The 4 is in the hundreds place, so it is worth 400. The 1 is worth 10 and the 3 is worth 3."
       }
     ]
   },
@@ -258,87 +367,6 @@
             "id": "zero_place_skipped",
             "when": "below == 1 && response == at(['ones', 'tens', 'hundreds', 'thousands'], p - 1)",
             "example": "below == 1 ? at(['ones', 'tens', 'hundreds', 'thousands'], p - 1) : at(['ones', 'tens', 'hundreds', 'thousands'], p)"
-          }
-        ]
-      }
-    },
-    {
-      "generator": "template",
-      "params": {
-        "vars": {
-          "a": {
-            "int": [
-              1,
-              9
-            ]
-          },
-          "b": {
-            "int": [
-              1,
-              9
-            ]
-          },
-          "c": {
-            "int": [
-              1,
-              9
-            ]
-          },
-          "e": {
-            "int": [
-              1,
-              9
-            ]
-          },
-          "z": 0,
-          "zp": {
-            "choose": [
-              1,
-              2
-            ]
-          },
-          "th": "a",
-          "h": "z == 1 && zp == 2 ? 0 : b",
-          "t": "z == 1 && zp == 1 ? 0 : c",
-          "o": "e",
-          "n": "1000 * th + 100 * h + 10 * t + o",
-          "p": {
-            "int": [
-              0,
-              3
-            ]
-          },
-          "d": "digit(n, p)",
-          "q": "digit(n, 3 - p)"
-        },
-        "bands": {
-          "3": {
-            "z": 1
-          }
-        },
-        "where": [
-          "len(unique([a, b, c, e])) == 4"
-        ],
-        "rep": "symbols",
-        "prompt": "Which digit is in the {at(['ones', 'tens', 'hundreds', 'thousands'], p)} place?",
-        "say": "Look at {n}. Which digit is in the {at(['ones', 'tens', 'hundreds', 'thousands'], p)} place?",
-        "widget": {
-          "type": "single-choice",
-          "show": {
-            "kind": "number",
-            "n": "{n}"
-          },
-          "options": "{[str(th), str(h), str(t), str(o)]}"
-        },
-        "answer": "str(d)",
-        "explain": "In {n}, the places from the right are ones, tens, hundreds, thousands. The {at(['ones', 'tens', 'hundreds', 'thousands'], p)} digit is {d}.",
-        "isRight": "num(option) == digit(n, p)",
-        "misconceptions": [
-          {
-            "id": "reversed",
-            "when": "response == str(q)",
-            "example": "str(q)",
-            "overlapOk": "the options are the number's own digits, so a neighbouring value is not a slip; naming places from the wrong end gives this digit"
           }
         ]
       }
@@ -589,6 +617,200 @@
           }
         ]
       }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "a": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "b": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "c": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "e": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "z": 0,
+          "zp": {
+            "choose": [
+              1,
+              2
+            ]
+          },
+          "th": "a",
+          "h": "z == 1 && zp == 2 ? 0 : b",
+          "t": "z == 1 && zp == 1 ? 0 : c",
+          "o": "e",
+          "n": "1000 * th + 100 * h + 10 * t + o",
+          "p": {
+            "choose": [
+              1,
+              2,
+              3
+            ]
+          },
+          "d": "digit(n, p)",
+          "right": "d * 10 ** p",
+          "below": "z == 1 && zp < p ? 1 : 0",
+          "skip": "d * 10 ** (p - 1)",
+          "vis": "band == 3 ? {kind: 'number', n: n} : {kind: 'table', header: ['Th', 'H', 'T', 'O'], rows: [[thousands(n), hundreds(n), tens(n), ones(n)]]}"
+        },
+        "bands": {
+          "3": {
+            "z": 1,
+            "p": {
+              "choose": [
+                3,
+                2
+              ]
+            }
+          }
+        },
+        "where": [
+          "len(unique([a, b, c, e])) == 4",
+          "!(z == 1 && zp == p)"
+        ],
+        "rep": "place-value-chart",
+        "prompt": "What is the {d} in {n} worth?",
+        "widget": {
+          "type": "number-entry",
+          "show": "{vis}",
+          "maxDigits": 4
+        },
+        "answer": "right",
+        "explain": "The {d} is in the {at(['ones', 'tens', 'hundreds', 'thousands'], p)} place, so it is worth {plural(d, at(['one', 'ten', 'hundred', 'thousand'], p))}: {right}.",
+        "misconceptions": [
+          {
+            "id": "face_value",
+            "when": "response == d",
+            "example": "d",
+            "overlapOk": "giving the digit named in the question instead of its value is the face-value error"
+          },
+          {
+            "id": "zero_place_skipped",
+            "when": "below == 1 && response == skip",
+            "example": "below == 1 ? skip : right"
+          },
+          {
+            "id": "whole_number",
+            "when": "response == n",
+            "example": "n",
+            "overlapOk": "giving the whole number shown instead of one digit's value is the error"
+          }
+        ],
+        "band3Trap": {
+          "reason": "a 0 sits between the digit and the ones, so the places must be counted past it (the 4 in 4069)",
+          "when": "below == 1",
+          "rules": [
+            "zero_place_skipped"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "a": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "b": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "c": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "e": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "z": 0,
+          "zp": {
+            "choose": [
+              1,
+              2
+            ]
+          },
+          "th": "a",
+          "h": "z == 1 && zp == 2 ? 0 : b",
+          "t": "z == 1 && zp == 1 ? 0 : c",
+          "o": "e",
+          "n": "1000 * th + 100 * h + 10 * t + o",
+          "p": {
+            "int": [
+              0,
+              3
+            ]
+          },
+          "d": "digit(n, p)",
+          "right": "d * 10 ** p",
+          "below": "z == 1 && zp < p ? 1 : 0",
+          "skip": "d * 10 ** (p - 1)"
+        },
+        "bands": {
+          "3": {
+            "z": 1
+          }
+        },
+        "where": [
+          "len(unique([a, b, c, e])) == 4",
+          "!(z == 1 && zp == p)"
+        ],
+        "rep": "symbols",
+        "prompt": "How much is the {d} in {n} worth?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "number",
+            "n": "{n}"
+          },
+          "options": "{[str(d), str(10 * d), str(100 * d), str(1000 * d)]}"
+        },
+        "shuffle": false,
+        "answer": "str(right)",
+        "explain": "The {d} is in the {at(['ones', 'tens', 'hundreds', 'thousands'], p)} place, so it is worth {right}.",
+        "isRight": "num(option) == d * 10 ** (len(digits(n)) - 1 - indexOf(digits(n), d))",
+        "misconceptions": [
+          {
+            "id": "face_value",
+            "when": "p > 0 && response == str(d)",
+            "example": "p > 0 ? str(d) : str(right)",
+            "overlapOk": "picking the digit named in the question instead of its value is the face-value error"
+          },
+          {
+            "id": "zero_place_skipped",
+            "when": "below == 1 && response == str(skip)",
+            "example": "below == 1 ? str(skip) : str(right)"
+          }
+        ]
+      }
     }
   ],
   "misconceptions": [
@@ -599,10 +821,16 @@
       "hint": "Name every place from the right, the 0 too: ones, tens, hundreds, thousands."
     },
     {
-      "id": "reversed",
-      "description": "Names the places from the wrong end, starting with thousands on the right (says the ones digit of 4729 is 4)",
-      "reaction": "Start naming places from the right: ones, tens, hundreds, thousands. It's {answer}.",
-      "hint": "Which end of the number are the ones at?"
+      "id": "face_value",
+      "description": "Says a digit is worth its face value whatever its place (the 6 in 6150 is worth 6)",
+      "reaction": "The place tells us what a digit is worth. It's worth {answer}.",
+      "hint": "Which place is the digit in: thousands, hundreds, tens or ones?"
+    },
+    {
+      "id": "whole_number",
+      "description": "Gives the whole number instead of one digit's value (the 4 in 4527 → 4527)",
+      "reaction": "That's the whole number. Just that one digit is worth {answer}.",
+      "hint": "Look at only that digit. Which place is it in?"
     }
   ]
 }

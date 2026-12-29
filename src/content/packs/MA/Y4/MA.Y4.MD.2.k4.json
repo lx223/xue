@@ -1,22 +1,56 @@
 {
   "unit": "MA.Y4.MD.2.k4",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "reviewed": false,
-  "draftedBy": "content agent (Claude), 2026-12-15, Y4 batch b04",
+  "draftedBy": "content agent (Claude), 2026-12-15, Y4 batch b04; joined with MA.Y4.MD.3.k5, 2026-12-29",
   "sources": [
     "NC Y4 maths statutory text (OGL): use place value, known and derived facts to multiply and divide mentally, including: multiplying by 0 and 1; dividing by 1; multiplying together three numbers",
-    "KP description MA.Y4.MD.2.k4"
+    "KP description MA.Y4.MD.2.k4",
+    "NC Y4 maths statutory text (OGL): recognise and use factor pairs and commutativity in mental calculations",
+    "KP description MA.Y4.MD.3.k5"
   ],
   "meta": {
     "title": "Three numbers, best order"
   },
-  "intro": "Today: we multiply three numbers, choosing an easy pair first.",
-  "win": "You can multiply three numbers in an order that helps, {name}!",
-  "parentTip": "stack cups in 2 rows of 3, then make 4 of these. How many cups? Try it as 2 × 3 × 4 and as 4 × 2 × 3.",
+  "intro": "Today: we swap and pair numbers to multiply three of them the easy way.",
+  "win": "You can swap and pair numbers to multiply in your head, {name}!",
+  "parentTip": "roll three dice and multiply the numbers. Can you find an order that makes it easier, like pairing a 2 and a 5?",
   "episode": {
     "id": "md2-k4-main",
-    "title": "Pick an easy pair",
+    "title": "Three numbers, best order",
     "beats": [
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "row",
+            "items": [
+              {
+                "kind": "array",
+                "rows": 3,
+                "cols": 5
+              },
+              {
+                "kind": "array",
+                "rows": 5,
+                "cols": 3
+              }
+            ]
+          },
+          "caption": "3 × 5 and 5 × 3"
+        },
+        "seconds": 6,
+        "say": "3 rows of 5 {items}, or 5 rows of 3. Turn the array round: there are still 15."
+      },
+      {
+        "scene": "Caption",
+        "props": {
+          "text": "3 × 5 = 5 × 3",
+          "sub": "swap the numbers"
+        },
+        "seconds": 6,
+        "say": "Multiplication is commutative: swap the numbers and the product stays the same."
+      },
       {
         "scene": "Show",
         "props": {
@@ -42,8 +76,8 @@
           },
           "caption": "3 trays of 4 rows of 5"
         },
-        "seconds": 6,
-        "say": "Each tray has 4 rows of 5 {items}. There are 3 trays."
+        "seconds": 9,
+        "say": "Now three numbers. Each tray has 4 rows of 5 {items}, and there are 3 trays."
       },
       {
         "scene": "Caption",
@@ -180,6 +214,20 @@
         },
         "seconds": 5,
         "say": "4 groups of 6 is 24. So 4 × 2 × 3 = 24."
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "objects",
+            "count": 80,
+            "groups": 8,
+            "shape": "dot"
+          },
+          "caption": "8 groups of 10"
+        },
+        "seconds": 9,
+        "say": "8 × 2 × 5 looks hard. But 2 × 5 makes a ten, and 8 of those tens is 80."
       }
     ]
   },
@@ -415,6 +463,164 @@
             "example": "b * c"
           }
         ]
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "a": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "b": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "c": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "P": "a * b * c",
+          "f": {
+            "int": [
+              0,
+              2
+            ]
+          },
+          "rl": "at(['(' + a + ' × ' + c + ') × ' + b, b + ' × ' + a + ' × ' + c, c + ' × (' + a + ' × ' + b + ')'], f)",
+          "W1": "a * c + b",
+          "W2": "(a + c) * b",
+          "W3": "a * b + c"
+        },
+        "bands": {
+          "1": {
+            "a": {
+              "choose": [
+                2,
+                5
+              ]
+            },
+            "c": {
+              "choose": [
+                5,
+                2
+              ]
+            }
+          },
+          "3": {
+            "a": {
+              "int": [
+                4,
+                9
+              ]
+            },
+            "b": {
+              "int": [
+                4,
+                9
+              ]
+            },
+            "c": {
+              "int": [
+                4,
+                9
+              ]
+            }
+          }
+        },
+        "where": [
+          "P <= 500",
+          "len(unique([P, W1, W2, W3])) == 4"
+        ],
+        "rep": "symbols",
+        "prompt": "Which is equal to {a} × {b} × {c}?",
+        "say": "Which of these is equal to {a} times {b} times {c}?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "none"
+          },
+          "options": "{[{label: rl, value: '' + P}, {label: a + ' × ' + c + ' + ' + b, value: '' + W1}, {label: '(' + a + ' + ' + c + ') × ' + b, value: '' + W2}, {label: a + ' × ' + b + ' + ' + c, value: '' + W3}]}"
+        },
+        "answer": "'' + P",
+        "answerText": "{rl}",
+        "isRight": "option == a * b * c",
+        "explain": "Swapping or pairing the numbers keeps the product: {rl} = {P}. The others add instead of multiplying."
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "r": {
+            "int": [
+              3,
+              9
+            ]
+          },
+          "c": {
+            "int": [
+              3,
+              12
+            ]
+          },
+          "R": "r * c",
+          "W1": "r + c",
+          "W2": "c * c"
+        },
+        "bands": {
+          "1": {
+            "r": {
+              "int": [
+                2,
+                5
+              ]
+            },
+            "c": {
+              "int": [
+                3,
+                6
+              ]
+            }
+          },
+          "3": {
+            "r": {
+              "int": [
+                6,
+                12
+              ]
+            },
+            "c": {
+              "int": [
+                6,
+                12
+              ]
+            }
+          }
+        },
+        "where": [
+          "r != c",
+          "len(unique([R, W1, W2])) == 3"
+        ],
+        "rep": "array",
+        "prompt": "The array is {r} × {c}. Which also gives the total?",
+        "say": "This array has {r} rows of {c}. Which of these also gives the total?",
+        "widget": {
+          "type": "single-choice",
+          "show": "{{kind: 'array', rows: r, cols: c}}",
+          "options": "{[{label: c + ' × ' + r, value: '' + R}, {label: r + ' + ' + c, value: '' + W1}, {label: c + ' × ' + c, value: '' + W2}]}"
+        },
+        "answer": "'' + R",
+        "answerText": "{c} × {r}",
+        "isRight": "option == r * c",
+        "explain": "Turn the array round: {c} rows of {r}. {c} × {r} = {r} × {c} = {R}."
       }
     }
   ],

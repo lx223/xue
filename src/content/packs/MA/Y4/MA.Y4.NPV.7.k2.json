@@ -1,36 +1,111 @@
 {
   "unit": "MA.Y4.NPV.7.k2",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "reviewed": false,
-  "draftedBy": "content agent (Claude), 2026-12-22",
+  "draftedBy": "content agent (Claude), 2026-12-22; joined with MA.Y4.NPV.7.k1, 2026-12-29",
   "sources": [
     "NC Y4 maths statutory text (OGL): round any number to the nearest 10, 100 or 1000",
-    "KP description MA.Y4.NPV.7.k2"
+    "KP description MA.Y4.NPV.7.k2",
+    "KP description MA.Y4.NPV.7.k1"
   ],
   "meta": {
-    "title": "Which thousand is nearest?"
+    "title": "Round to 10, 100 or 1000"
   },
-  "intro": "Today: round numbers to the nearest 1000, 100 or 10.",
+  "intro": "Today: find which ten, hundred or thousand a number is nearest to.",
   "win": "You can round four-digit numbers three different ways, {name}!",
-  "parentTip": "find how many people live in a village or watched a match. Round it to the nearest thousand.",
+  "parentTip": "find how many people live in a village or watched a match. Round it to the nearest ten, hundred and thousand.",
   "episode": {
     "id": "npv7-k2-main",
-    "title": "One number, three answers",
+    "title": "Round to 10, 100 or 1000",
     "beats": [
       {
         "scene": "Show",
         "props": {
           "visual": {
             "kind": "number_line",
-            "min": 6000,
-            "max": 7000,
-            "step": 100,
-            "labelEvery": 500,
-            "arrow": 6382
+            "min": 340,
+            "max": 350,
+            "step": 1,
+            "labelEvery": 5,
+            "marks": [
+              347
+            ]
           }
         },
-        "say": "6382 people came to {setting}. The nearest thousands are 6000 and 7000.",
-        "seconds": 6
+        "say": "There are 347 {items} in a jar. To say about how many, find the nearest ten.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 340,
+            "max": 350,
+            "step": 1,
+            "labelEvery": 5,
+            "arrow": 347
+          },
+          "caption": "347 is nearest to 350"
+        },
+        "say": "347 is 7 from 340 but only 3 from 350. So 347 rounds to 350.",
+        "seconds": 7
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 300,
+            "max": 400,
+            "step": 10,
+            "labelEvery": 100,
+            "arrow": 347
+          },
+          "caption": "nearest hundred: 300"
+        },
+        "say": "For the nearest hundred, look at 300 and 400. The middle is 350. 347 is below the middle: 300.",
+        "seconds": 9
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "number_line",
+            "min": 860,
+            "max": 870,
+            "step": 1,
+            "labelEvery": 5,
+            "arrow": 865
+          }
+        },
+        "say": "865 is exactly in the middle. I'd go down to 860. What do we round 865 to, to the nearest 10?",
+        "seconds": 10,
+        "yourTurn": {
+          "widget": {
+            "type": "number-entry",
+            "show": {
+              "kind": "number_line",
+              "min": 860,
+              "max": 870,
+              "step": 1,
+              "labelEvery": 5,
+              "arrow": 865
+            }
+          },
+          "answer": 870,
+          "diagnose": [
+            {
+              "response": 860,
+              "key": "half_rounded_down"
+            }
+          ],
+          "react": {
+            "correct": "Yes! When it is exactly halfway, everyone agrees to round up: 870.",
+            "half_rounded_down": "That's what I did! But the rule for halfway is to round up: 870.",
+            "other": "Halfway numbers round up. So 865 rounds to 870."
+          }
+        }
       },
       {
         "scene": "Show",
@@ -45,36 +120,8 @@
           },
           "caption": "nearest 1000: 6000"
         },
-        "say": "The middle is 6500. 6382 is before the middle, so it rounds to 6000.",
-        "seconds": 7
-      },
-      {
-        "scene": "Show",
-        "props": {
-          "visual": {
-            "kind": "table",
-            "rows": [
-              [
-                10,
-                6380
-              ],
-              [
-                100,
-                6400
-              ],
-              [
-                1000,
-                6000
-              ]
-            ],
-            "header": [
-              "Round 6382 to the nearest",
-              "Answer"
-            ]
-          }
-        },
-        "say": "The same number can round to three answers. It depends which place we ask for.",
-        "seconds": 7
+        "say": "Thousands work the same way. 6382 is between 6000 and 7000. The middle is 6500, and 6382 is before it. So it rounds to 6000.",
+        "seconds": 13
       },
       {
         "scene": "Caption",
@@ -156,6 +203,51 @@
             "kind": "table",
             "rows": [
               [
+                3,
+                4,
+                7
+              ]
+            ],
+            "header": [
+              "H",
+              "T",
+              "O"
+            ]
+          }
+        },
+        "say": "To the nearest ten, look at the ones digit. 7 is 5 or more, so go up to 350.",
+        "seconds": 9
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
+                3,
+                4,
+                7
+              ]
+            ],
+            "header": [
+              "H",
+              "T",
+              "O"
+            ]
+          },
+          "caption": "347: tens digit 4"
+        },
+        "say": "To the nearest hundred, look at the tens digit. 4 is less than 5, so stay at 300.",
+        "seconds": 8
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
+            "kind": "table",
+            "rows": [
+              [
                 7,
                 4,
                 5,
@@ -172,19 +264,201 @@
         },
         "say": "To the nearest thousand, look at the hundreds digit only. It is 4.",
         "seconds": 6
-      },
-      {
-        "scene": "Caption",
-        "props": {
-          "text": "0, 1, 2, 3, 4 stay",
-          "sub": "5, 6, 7, 8, 9 go up"
-        },
-        "say": "5, 6, 7, 8 and 9 go up. A 4 stays, so 7450 rounds to 7000.",
-        "seconds": 8
       }
     ]
   },
   "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "u": {
+            "choose": [
+              10,
+              100
+            ]
+          },
+          "k": {
+            "int": [
+              11,
+              98
+            ]
+          },
+          "r": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "r2": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "L": "u * (u == 10 ? k : k % 9 + 1)",
+          "off": "u == 10 ? r : 10 * r + (r == 5 ? max(1, r2) : r2)",
+          "n": "L + off",
+          "H": "L + u",
+          "ans": "2 * off >= u ? H : L"
+        },
+        "bands": {
+          "1": {
+            "u": 10,
+            "r": {
+              "choose": [
+                1,
+                2,
+                3,
+                7,
+                8,
+                9
+              ]
+            }
+          },
+          "3": {
+            "u": {
+              "choose": [
+                10,
+                100
+              ]
+            },
+            "r": {
+              "choose": [
+                4,
+                5,
+                5,
+                6
+              ]
+            },
+            "r2": 0
+          }
+        },
+        "rep": "number-line",
+        "prompt": "Round {n} to the nearest {u}.",
+        "widget": {
+          "type": "number-entry",
+          "show": "{{kind: 'number_line', min: L, max: H, step: u / 10, labelEvery: u, arrow: n}}"
+        },
+        "answer": "ans",
+        "explain": "{n} is {n - L} from {L} and {H - n} from {H}. {n - L == H - n ? 'Halfway rounds up, so' : 'So'} it rounds to {ans}.",
+        "misconceptions": [
+          {
+            "id": "half_rounded_down",
+            "when": "response == (L) && (2 * off == u) && response != answer",
+            "example": "!(2 * off == u) ? answer : (L)",
+            "overlapOk": "going down from halfway gives the labelled ten below; that is the error"
+          },
+          {
+            "id": "rounded_down_tens_digit",
+            "when": "response == (L) && (2 * off > u) && response != answer",
+            "example": "((L) == (L) && (2 * off == u)) || !(2 * off > u) ? answer : (L)",
+            "overlapOk": "keeping the lower labelled multiple is the error"
+          },
+          {
+            "id": "next_ten_up",
+            "when": "response == (H) && (2 * off < u) && response != answer",
+            "example": "((H) == (L) && (2 * off == u)) || ((H) == (L) && (2 * off > u)) || !(2 * off < u) ? answer : (H)",
+            "overlapOk": "always going up gives the labelled multiple above; that is the error"
+          }
+        ],
+        "band3Trap": {
+          "reason": "right beside the middle, or exactly on it",
+          "when": "r >= 4 && r <= 6",
+          "rules": [
+            "half_rounded_down"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "h": {
+            "int": [
+              1,
+              8
+            ]
+          },
+          "t": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "o": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "n": "100 * h + 10 * t + o",
+          "ans": "t >= 5 ? 100 * (h + 1) : 100 * h",
+          "oth": "t >= 5 ? 100 * h : 100 * (h + 1)",
+          "tn": "10 * floor((n + 5) / 10)",
+          "opts": "[ans, oth, tn]"
+        },
+        "bands": {
+          "1": {
+            "t": {
+              "choose": [
+                1,
+                2,
+                3,
+                7,
+                8
+              ]
+            }
+          },
+          "3": {
+            "t": 4,
+            "o": {
+              "int": [
+                5,
+                9
+              ]
+            }
+          }
+        },
+        "where": [
+          "len(unique(opts)) == 3"
+        ],
+        "rep": "symbols",
+        "prompt": "{n} to the nearest 100 is…",
+        "say": "What is {n} rounded to the nearest hundred?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "number",
+            "n": "{n}"
+          },
+          "options": "{opts}"
+        },
+        "answer": "str(ans)",
+        "explain": "Look at the tens digit, {tens(n)}. It is {tens(n) >= 5 ? '5 or more, so round up' : 'less than 5, so stay'}: {ans}.",
+        "isRight": "option == round(n / 100) * 100",
+        "misconceptions": [
+          {
+            "id": "rounded_to_ten",
+            "when": "response == (str(tn)) && (abs(num(str(tn)) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(str(tn)) - num(answer)) != 1) ? answer : (str(tn))"
+          },
+          {
+            "id": "next_ten_up",
+            "when": "response == (str(oth)) && (t < 5) && (abs(num(str(oth)) - num(answer)) != 1) && response != answer",
+            "example": "((str(oth)) == (str(tn)) && (abs(num(str(tn)) - num(answer)) != 1)) || !(t < 5) || !(abs(num(str(oth)) - num(answer)) != 1) ? answer : (str(oth))"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the ones digit tempts you to round the tens first, then the hundreds (347 → 350 → 400)",
+          "when": "t == 4 && o >= 5",
+          "rules": [
+            "next_ten_up"
+          ]
+        }
+      }
+    },
     {
       "generator": "template",
       "params": {
@@ -390,6 +664,30 @@
       "description": "Keeps the digit and drops the rest, even when the next one up is nearer (4719 → 4000)",
       "reaction": "It is past the middle, so it goes up to {answer}.",
       "hint": "Is the next digit 5 or more?"
+    },
+    {
+      "id": "rounded_down_tens_digit",
+      "description": "Goes down to the lower multiple even when the upper one is nearer (347 to the nearest 10 → 340)",
+      "reaction": "That is the one below, but the one above is nearer. It rounds to {answer}.",
+      "hint": "How far is it to the one below? How far to the one above?"
+    },
+    {
+      "id": "half_rounded_down",
+      "description": "Rounds a halfway number down instead of up (865 → 860)",
+      "reaction": "It is exactly halfway, and halfway rounds up: {answer}.",
+      "hint": "What do we agree to do with halfway numbers?"
+    },
+    {
+      "id": "next_ten_up",
+      "description": "Always goes up, even when the one below is nearer (238 → 300)",
+      "reaction": "The one below is nearer this time. It rounds to {answer}.",
+      "hint": "Is the number past the middle or before it?"
+    },
+    {
+      "id": "rounded_to_ten",
+      "description": "Rounds to the nearest ten when asked for the nearest hundred (238 → 240)",
+      "reaction": "That is the nearest ten. The nearest hundred is {answer}.",
+      "hint": "Hundreds end in two zeros. Which two hundreds is it between?"
     }
   ]
 }

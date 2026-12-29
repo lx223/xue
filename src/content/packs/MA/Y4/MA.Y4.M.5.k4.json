@@ -1,22 +1,148 @@
 {
   "unit": "MA.Y4.M.5.k4",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "reviewed": false,
-  "draftedBy": "content agent (Claude), 2026-12-22",
+  "draftedBy": "content agent (Claude), 2026-12-22; joined with MA.Y4.M.5.k3, 2026-12-29",
   "sources": [
     "NC Y4 maths statutory text (OGL): read, write and convert time between analogue and digital 12- and 24-hour clocks",
-    "KP description MA.Y4.M.5.k4"
+    "KP description MA.Y4.M.5.k4",
+    "KP description MA.Y4.M.5.k3"
   ],
   "meta": {
-    "title": "The 24-hour clock"
+    "title": "a.m., p.m. and 24-hour time"
   },
-  "intro": "Today: change times into 24-hour clock times and back.",
-  "win": "You can use a 24-hour clock, {name}!",
-  "parentTip": "find a 24-hour time on a ticket, an oven or a phone. What is it in p.m.?",
+  "intro": "Today: choose a.m. or p.m. for any time, then use a 24-hour clock.",
+  "win": "You can use a.m., p.m. and the 24-hour clock, {name}!",
+  "parentTip": "talk about your day and say each time with a.m. or p.m. Then find a 24-hour time on a ticket, an oven or a phone. What is it in p.m.?",
   "episode": {
     "id": "m5-k4-main",
-    "title": "Keep counting past 12",
+    "title": "a.m., p.m. and 24-hour time",
     "beats": [
+      {
+        "say": "Control tower calling! Clear these planes to land. Watch out for a.m. and p.m.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "time-machine",
+            "trip": "day",
+            "step": 15,
+            "clocks": [
+              "face",
+              "ampm"
+            ],
+            "stops": [
+              {
+                "say": "Plane 1 lands at 6:15 a.m.",
+                "at": 375
+              },
+              {
+                "say": "Plane 2 lands at 6:15 p.m.",
+                "at": 1095
+              }
+            ],
+            "start": {
+              "at": 720,
+              "did": []
+            },
+            "goals": [
+              {
+                "done": true
+              }
+            ]
+          },
+          "answer": {
+            "at": 1095,
+            "did": [
+              375,
+              1095
+            ]
+          },
+          "react": {
+            "correct": "The same hands, but 12 hours apart!",
+            "other": "a.m. is before midday. p.m. is after it."
+          }
+        }
+      },
+      {
+        "say": "Lunch is at 12:30. It's nearly morning, so I wrote a.m. Land there, and see!",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "time-machine",
+            "trip": "day",
+            "step": 30,
+            "clocks": [
+              "face",
+              "ampm"
+            ],
+            "stops": [
+              {
+                "say": "Land at lunch, at 12:30.",
+                "at": 750
+              }
+            ],
+            "start": {
+              "at": 30,
+              "did": []
+            },
+            "goals": [
+              {
+                "done": true
+              }
+            ]
+          },
+          "answer": {
+            "at": 750,
+            "did": [
+              750
+            ]
+          },
+          "react": {
+            "correct": "12:30 p.m.! From midday on, it's p.m.",
+            "other": "12:30 a.m. is in the middle of the night. Go on to lunch."
+          }
+        }
+      },
+      {
+        "say": "The night plane lands 1 hour after 11:30 p.m. What will the clock say?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "time-machine",
+            "trip": "day",
+            "step": 30,
+            "clocks": [
+              "face",
+              "ampm"
+            ],
+            "stops": [
+              {
+                "say": "Land 1 hour later.",
+                "at": 30
+              }
+            ],
+            "start": {
+              "at": 1410,
+              "did": []
+            },
+            "goals": [
+              {
+                "done": true
+              }
+            ]
+          },
+          "answer": {
+            "at": 30,
+            "did": [
+              30
+            ]
+          },
+          "react": {
+            "correct": "12:30 a.m. A new day started at midnight!",
+            "other": "Press 1 hour on. Then look at the letters."
+          }
+        }
+      },
       {
         "say": "The tower clock counts all 24 hours. Go past midday, and watch what happens after 12!",
         "yourTurn": {
@@ -155,6 +281,25 @@
         "scene": "Show",
         "props": {
           "visual": {
+            "kind": "number_line",
+            "min": 0,
+            "max": 24,
+            "step": 2,
+            "labelEvery": 6,
+            "marks": [
+              7,
+              16,
+              20
+            ]
+          }
+        },
+        "say": "A day goes from midnight to midnight. 7 is in the first half: a.m. 16 and 20 are in the second half: p.m.",
+        "seconds": 11
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
             "kind": "table",
             "rows": [
               [
@@ -195,6 +340,187 @@
     ]
   },
   "items": [
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "i": {
+            "int": [
+              0,
+              15
+            ]
+          },
+          "m": {
+            "int": [
+              0,
+              55
+            ],
+            "step": 5
+          },
+          "T": "['Eating breakfast', 'Going to bed', 'Walking home from school', 'The sun coming up', 'Eating dinner', 'Morning playtime', 'Watching the sunset', 'Getting dressed for school', 'Lunch just after midday', 'Fast asleep just after midnight', 'A birthday party after lunch', 'A milk delivery before dawn', 'Stargazing before bed', 'Assembly before playtime', 'The end of lunch break', 'An owl hunting before sunrise']",
+          "H": "[7, 8, 3, 6, 6, 10, 8, 7, 12, 12, 2, 4, 9, 9, 12, 3]",
+          "P": "['a.m.', 'p.m.', 'p.m.', 'a.m.', 'p.m.', 'a.m.', 'p.m.', 'a.m.', 'p.m.', 'a.m.', 'p.m.', 'a.m.', 'p.m.', 'a.m.', 'p.m.', 'a.m.']",
+          "W": "['Breakfast is in the morning.', 'Bedtime is in the evening.', 'School ends in the afternoon.', 'The sun rises in the morning.', 'Dinner is in the evening.', 'It is in the morning.', 'The sun sets in the evening.', 'You get dressed in the morning.', 'It is after midday.', 'It is after midnight and before midday.', 'It is after midday.', 'Dawn is in the morning.', 'It is in the evening.', 'It is in the morning.', 'It is after midday.', 'Sunrise is in the morning.']"
+        },
+        "bands": {
+          "1": {
+            "i": {
+              "choose": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                1,
+                2
+              ]
+            }
+          },
+          "3": {
+            "i": {
+              "choose": [
+                8,
+                14,
+                9,
+                8,
+                9,
+                14,
+                11
+              ]
+            }
+          }
+        },
+        "rep": "text-passage",
+        "prompt": "{at(T, i)}: a.m. or p.m.?",
+        "say": "{at(T, i)}. Is it a.m. or p.m.?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "clock",
+            "h": "{at(H, i)}",
+            "m": "{m}"
+          },
+          "options": [
+            {
+              "label": "a.m.",
+              "value": "a.m."
+            },
+            {
+              "label": "p.m.",
+              "value": "p.m."
+            }
+          ]
+        },
+        "answer": "at(P, i)",
+        "explain": "{at(W, i)} So it is {at(P, i)}",
+        "shuffle": false,
+        "misconceptions": [
+          {
+            "id": "noon_midnight_confused",
+            "when": "response == (at(P, i) == 'a.m.' ? 'p.m.' : 'a.m.') && (at(H, i) == 12) && (abs(num(at(P, i) == 'a.m.' ? 'p.m.' : 'a.m.') - num(answer)) != 1) && response != answer",
+            "example": "!(at(H, i) == 12) || !(abs(num(at(P, i) == 'a.m.' ? 'p.m.' : 'a.m.') - num(answer)) != 1) ? answer : (at(P, i) == 'a.m.' ? 'p.m.' : 'a.m.')"
+          },
+          {
+            "id": "am_pm_swap",
+            "when": "response == (at(P, i) == 'a.m.' ? 'p.m.' : 'a.m.') && (abs(num(at(P, i) == 'a.m.' ? 'p.m.' : 'a.m.') - num(answer)) != 1) && response != answer",
+            "example": "((at(P, i) == 'a.m.' ? 'p.m.' : 'a.m.') == (at(P, i) == 'a.m.' ? 'p.m.' : 'a.m.') && (at(H, i) == 12) && (abs(num(at(P, i) == 'a.m.' ? 'p.m.' : 'a.m.') - num(answer)) != 1)) || !(abs(num(at(P, i) == 'a.m.' ? 'p.m.' : 'a.m.') - num(answer)) != 1) ? answer : (at(P, i) == 'a.m.' ? 'p.m.' : 'a.m.')"
+          }
+        ],
+        "band3Trap": {
+          "reason": "times just after 12, and hours before dawn",
+          "when": "has([8, 9, 11, 14, 15], i)"
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "h": {
+            "int": [
+              6,
+              11
+            ]
+          },
+          "n": {
+            "int": [
+              2,
+              9
+            ]
+          },
+          "m": {
+            "int": [
+              0,
+              55
+            ],
+            "step": 5
+          },
+          "pm": {
+            "choose": [
+              0,
+              1
+            ]
+          },
+          "r": "h + n - 12",
+          "rh": "r == 0 ? 12 : r",
+          "t": "(h + ':' + (m < 10 ? '0' : '') + m) + (pm == 0 ? ' a.m.' : ' p.m.')",
+          "A": "(rh + ':' + (m < 10 ? '0' : '') + m) + (pm == 0 ? ' p.m.' : ' a.m.')",
+          "B": "(rh + ':' + (m < 10 ? '0' : '') + m) + (pm == 0 ? ' a.m.' : ' p.m.')",
+          "C": "((rh % 12 + 1) + ':' + (m < 10 ? '0' : '') + m) + (pm == 0 ? ' p.m.' : ' a.m.')"
+        },
+        "bands": {
+          "1": {
+            "pm": 0,
+            "m": 0
+          },
+          "3": {
+            "pm": {
+              "choose": [
+                1,
+                1,
+                0
+              ]
+            },
+            "n": {
+              "int": [
+                5,
+                11
+              ]
+            }
+          }
+        },
+        "where": [
+          "h + n >= 12"
+        ],
+        "rep": "clock",
+        "prompt": "It is {t} What time is it {n} hours later?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "clock",
+            "h": "{h}",
+            "m": "{m}"
+          },
+          "options": "{unique([A, B, C])}"
+        },
+        "answer": "A",
+        "explain": "Count on {n} hours from {t} You go past {pm == 0 ? 'midday' : 'midnight'}, so it is {A}",
+        "misconceptions": [
+          {
+            "id": "half_day_not_changed",
+            "when": "response == (B) && (abs(num(B) - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(B) - num(answer)) != 1) ? answer : (B)"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the count passes midnight, so p.m. turns to a.m.",
+          "when": "pm == 1"
+        }
+      }
+    },
     {
       "generator": "template",
       "params": {
@@ -366,220 +692,6 @@
           "when": "h >= 12"
         }
       }
-    },
-    {
-      "generator": "question-bank",
-      "params": {
-        "rep": "picture",
-        "questions": [
-          {
-            "band": 1,
-            "prompt": "Land at 2 p.m.",
-            "widget": {
-              "type": "time-machine",
-              "trip": "day",
-              "step": 60,
-              "clocks": [
-                "24"
-              ],
-              "stops": [
-                {
-                  "say": "Land at 2 p.m.",
-                  "at": 840
-                }
-              ],
-              "start": {
-                "at": 720,
-                "did": []
-              },
-              "goals": [
-                {
-                  "done": true
-                }
-              ]
-            },
-            "answer": {
-              "at": 840,
-              "did": [
-                840
-              ]
-            },
-            "answerText": "14:00",
-            "explain": "2 + 12 = 14."
-          },
-          {
-            "band": 1,
-            "prompt": "Land at 8:30 a.m.",
-            "widget": {
-              "type": "time-machine",
-              "trip": "day",
-              "step": 30,
-              "clocks": [
-                "24"
-              ],
-              "stops": [
-                {
-                  "say": "Land at 8:30 a.m.",
-                  "at": 510
-                }
-              ],
-              "start": {
-                "at": 720,
-                "did": []
-              },
-              "goals": [
-                {
-                  "done": true
-                }
-              ]
-            },
-            "answer": {
-              "at": 510,
-              "did": [
-                510
-              ]
-            },
-            "answerText": "08:30",
-            "explain": "Morning times keep the same hour: 08:30."
-          },
-          {
-            "band": 2,
-            "prompt": "Write each time as p.m.",
-            "widget": {
-              "type": "table-fill",
-              "header": [
-                "24-hour",
-                "p.m."
-              ],
-              "rows": [
-                [
-                  "16:00",
-                  null
-                ],
-                [
-                  "21:00",
-                  null
-                ],
-                [
-                  "23:00",
-                  null
-                ]
-              ],
-              "input": "number"
-            },
-            "answer": [
-              4,
-              9,
-              11
-            ],
-            "answerText": "4, 9, 11",
-            "explain": "Take 12 away from the hour."
-          },
-          {
-            "band": 2,
-            "prompt": "Land at 10:15 p.m.",
-            "widget": {
-              "type": "time-machine",
-              "trip": "day",
-              "step": 15,
-              "clocks": [
-                "24"
-              ],
-              "stops": [
-                {
-                  "say": "Land at 10:15 p.m.",
-                  "at": 1335
-                }
-              ],
-              "start": {
-                "at": 1080,
-                "did": []
-              },
-              "goals": [
-                {
-                  "done": true
-                }
-              ]
-            },
-            "answer": {
-              "at": 1335,
-              "did": [
-                1335
-              ]
-            },
-            "answerText": "22:15",
-            "explain": "10 + 12 = 22."
-          },
-          {
-            "band": 3,
-            "prompt": "Land at quarter to 6 in the evening.",
-            "widget": {
-              "type": "time-machine",
-              "trip": "day",
-              "step": 15,
-              "clocks": [
-                "24"
-              ],
-              "stops": [
-                {
-                  "say": "Land at quarter to 6 in the evening.",
-                  "at": 1065
-                }
-              ],
-              "start": {
-                "at": 720,
-                "did": []
-              },
-              "goals": [
-                {
-                  "done": true
-                }
-              ]
-            },
-            "answer": {
-              "at": 1065,
-              "did": [
-                1065
-              ]
-            },
-            "answerText": "17:45",
-            "explain": "5:45 p.m. is 17:45."
-          },
-          {
-            "band": 3,
-            "prompt": "Put the landings in order. Start with the earliest.",
-            "widget": {
-              "type": "drag-order",
-              "items": [
-                {
-                  "label": "2:40 p.m.",
-                  "value": "2:40 p.m."
-                },
-                {
-                  "label": "07:50",
-                  "value": "07:50"
-                },
-                {
-                  "label": "13:05",
-                  "value": "13:05"
-                },
-                {
-                  "label": "11:15 a.m.",
-                  "value": "11:15 a.m."
-                }
-              ]
-            },
-            "answer": [
-              "07:50",
-              "11:15 a.m.",
-              "13:05",
-              "2:40 p.m."
-            ],
-            "answerText": "07:50, 11:15 a.m., 13:05, 2:40 p.m.",
-            "explain": "13:05 is 1:05 p.m., and 2:40 p.m. is 14:40."
-          }
-        ]
-      }
     }
   ],
   "misconceptions": [
@@ -598,8 +710,20 @@
     {
       "id": "am_pm_swap",
       "description": "Mixes up a.m. and p.m. (says lunch at 1 a.m., or thinks small numbers are always a.m.)",
-      "reaction": "Hours before 12 are a.m. From 12 on they are p.m. It is {answer}",
-      "hint": "Is the hour less than 12?"
+      "reaction": "Before midday is a.m. From midday on is p.m. It is {answer}",
+      "hint": "Is this time before midday, or after it?"
+    },
+    {
+      "id": "noon_midnight_confused",
+      "description": "Mixes up noon and midnight, often thinking 12 a.m. is noon (says 12:10 p.m. is just after midnight)",
+      "reaction": "12 at midday starts the p.m. half. It is {answer}",
+      "hint": "Is it the 12 in the middle of the day, or in the middle of the night?"
+    },
+    {
+      "id": "half_day_not_changed",
+      "description": "Counts past 12 but keeps the same a.m. or p.m.",
+      "reaction": "Going past 12 changes the half of the day: {answer}",
+      "hint": "Did you go past midday or midnight?"
     }
   ]
 }

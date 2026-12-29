@@ -1,21 +1,22 @@
 {
   "unit": "MA.Y4.F.9.k1",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "reviewed": false,
-  "draftedBy": "content agent (Claude), 2026-12-22",
+  "draftedBy": "content agent (Claude), 2026-12-22; joined with MA.Y4.F.9.k2, 2026-12-29",
   "sources": [
     "NC Y4 maths statutory text (OGL): compare numbers with the same number of decimal places up to two decimal places",
-    "KP description MA.Y4.F.9.k1"
+    "KP description MA.Y4.F.9.k1",
+    "KP description MA.Y4.F.9.k2"
   ],
   "meta": {
-    "title": "Spot the bigger decimal"
+    "title": "Compare decimals"
   },
-  "intro": "Today: use grids and lines to see which decimal is bigger.",
-  "win": "You can see which decimal is bigger, {name}!",
-  "parentTip": "write 0.42 and 0.37. Colour each on squared paper. Which is bigger?",
+  "intro": "Today: see which decimal is bigger on a line, then compare them place by place.",
+  "win": "You can compare decimals and choose the right sign, {name}!",
+  "parentTip": "write two prices, like £0.45 and £0.50. Which is more? Can your child put < or > between them?",
   "episode": {
     "id": "f9-k1-main",
-    "title": "Look, then compare",
+    "title": "Compare decimals",
     "beats": [
       {
         "say": "Two divers score 0.3 and 0.7. Put their flags between 0 and 1. Who did better?",
@@ -161,6 +162,119 @@
             "correct": "0.45 < 0.5. 4 tenths and a bit is less than 5 tenths.",
             "other": "The number further along is greater.",
             "fair": "0.45 is half way from 0.4 to 0.5."
+          }
+        }
+      },
+      {
+        "say": "Two dives: 4.71 and 4.68. Go from the left. Tap the first place that's different, then choose the sign.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "side-by-side",
+            "look": {
+              "kind": "places",
+              "numbers": [
+                "4.71",
+                "4.68"
+              ]
+            },
+            "start": {},
+            "goals": [
+              {
+                "fair": true,
+                "key": "fair"
+              },
+              {
+                "pick": true
+              }
+            ]
+          },
+          "answer": {
+            "col": -1,
+            "pick": "a"
+          },
+          "react": {
+            "correct": "The ones match. 7 tenths beats 6 tenths, so 4.71 > 4.68.",
+            "other": "Which number has more tenths?",
+            "fair": "The ones are the same. So look at the next place."
+          }
+        }
+      },
+      {
+        "say": "6.18 and 5.92. I looked at the tenths, and said 9 beats 1! But where should I start?",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "side-by-side",
+            "look": {
+              "kind": "places",
+              "numbers": [
+                "6.18",
+                "5.92"
+              ]
+            },
+            "start": {},
+            "goals": [
+              {
+                "fair": true,
+                "key": "fair"
+              },
+              {
+                "pick": true
+              }
+            ]
+          },
+          "answer": {
+            "col": 0,
+            "pick": "a"
+          },
+          "react": {
+            "correct": "6 ones beats 5 ones, so 6.18 > 5.92. The tenths don't matter here!",
+            "other": "Which number has more ones?",
+            "fair": "Start at the very left. Are the ones the same?"
+          }
+        }
+      },
+      {
+        "say": "0.5 and 0.50. Fifty is so much more than five! Slide 0.5 so its places line up. Then choose.",
+        "yourTurn": {
+          "together": true,
+          "widget": {
+            "type": "side-by-side",
+            "look": {
+              "kind": "places",
+              "numbers": [
+                "0.5",
+                "0.50"
+              ]
+            },
+            "start": {
+              "at": [
+                1,
+                0
+              ]
+            },
+            "goals": [
+              {
+                "fair": true,
+                "key": "fair"
+              },
+              {
+                "pick": true
+              }
+            ]
+          },
+          "answer": {
+            "at": [
+              0,
+              0
+            ],
+            "pick": "same"
+          },
+          "react": {
+            "correct": "0.5 = 0.50. Both have 5 tenths, and nothing else.",
+            "other": "Is there any place where one has more?",
+            "fair": "Line up the points first. An empty place is worth nothing."
           }
         }
       }
@@ -527,99 +641,36 @@
         },
         "say": "It doesn't matter that 7 hundredths is more than 2 hundredths. Tenths are worth more.",
         "seconds": 7
-      }
-    ]
-  },
-  "items": [
-    {
-      "generator": "template",
-      "params": {
-        "vars": {
-          "a": {
-            "int": [
-              2,
-              99
-            ]
-          },
-          "b": {
-            "int": [
-              2,
-              99
-            ]
-          },
-          "big": {
-            "choose": [
-              1,
-              0
-            ]
-          }
-        },
-        "bands": {
-          "1": {
-            "big": 1
-          },
-          "3": {
-            "a": {
-              "int": [
-                2,
-                60
-              ]
-            },
-            "b": {
-              "int": [
-                2,
-                60
-              ]
-            }
-          }
-        },
-        "where": [
-          "a != b",
-          "band != 1 || tens(a) != tens(b)",
-          "band != 3 || (tens(a) - tens(b)) * (ones(a) - ones(b)) < 0 || tens(a) == tens(b)"
-        ],
-        "rep": "grid",
-        "prompt": "Which is {big == 1 ? 'bigger' : 'smaller'}?",
-        "say": "Look at the two squares. Which decimal is {big == 1 ? 'bigger' : 'smaller'}?",
-        "widget": {
-          "type": "single-choice",
-          "show": {
+      },
+      {
+        "scene": "Show",
+        "props": {
+          "visual": {
             "kind": "row",
             "items": [
               {
                 "kind": "fraction",
                 "shape": "grid",
                 "parts": 100,
-                "shaded": "{a}",
+                "shaded": 70,
                 "rows": 10
               },
               {
                 "kind": "fraction",
                 "shape": "grid",
                 "parts": 100,
-                "shaded": "{b}",
+                "shaded": 7,
                 "rows": 10
               }
             ]
-          },
-          "options": "{[fixed(a / 100, 2), fixed(b / 100, 2)]}"
-        },
-        "answer": "fixed((big == 1 ? max(a, b) : min(a, b)) / 100, 2)",
-        "explain": "{fixed(max(a, b) / 100, 2)} has {tens(a) == tens(b) ? 'the same number of full rows, but more extra squares' : 'more full rows'}. So {fixed((big == 1 ? max(a, b) : min(a, b)) / 100, 2)} is {big == 1 ? 'bigger' : 'smaller'}.",
-        "misconceptions": [
-          {
-            "id": "biggest_digit_wins",
-            "when": "response == (fixed((big == 1 ? min(a, b) : max(a, b)) / 100, 2)) && ((tens(a) - tens(b)) * (ones(a) - ones(b)) < 0) && (abs(num(fixed((big == 1 ? min(a, b) : max(a, b)) / 100, 2)) - num(answer)) != 1) && response != answer",
-            "example": "!((tens(a) - tens(b)) * (ones(a) - ones(b)) < 0) || !(abs(num(fixed((big == 1 ? min(a, b) : max(a, b)) / 100, 2)) - num(answer)) != 1) ? answer : (fixed((big == 1 ? min(a, b) : max(a, b)) / 100, 2))"
-          },
-          {
-            "id": "compared_wrong_way",
-            "when": "response == (fixed((big == 1 ? min(a, b) : max(a, b)) / 100, 2)) && (abs(num(fixed((big == 1 ? min(a, b) : max(a, b)) / 100, 2)) - num(answer)) != 1) && response != answer",
-            "example": "((fixed((big == 1 ? min(a, b) : max(a, b)) / 100, 2)) == (fixed((big == 1 ? min(a, b) : max(a, b)) / 100, 2)) && ((tens(a) - tens(b)) * (ones(a) - ones(b)) < 0) && (abs(num(fixed((big == 1 ? min(a, b) : max(a, b)) / 100, 2)) - num(answer)) != 1)) || !(abs(num(fixed((big == 1 ? min(a, b) : max(a, b)) / 100, 2)) - num(answer)) != 1) ? answer : (fixed((big == 1 ? min(a, b) : max(a, b)) / 100, 2))"
           }
-        ]
+        },
+        "say": "Watch the zeros. 0.70 and 0.07 use the same digits, but they are very different amounts.",
+        "seconds": 9
       }
-    },
+    ]
+  },
+  "items": [
     {
       "generator": "template",
       "params": {
@@ -972,20 +1023,236 @@
           }
         ]
       }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "k": {
+            "choose": [
+              0,
+              1,
+              2
+            ]
+          },
+          "a": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "b": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "c": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "d": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "e": {
+            "int": [
+              1,
+              9
+            ]
+          },
+          "up": {
+            "choose": [
+              0,
+              1
+            ]
+          },
+          "p": "round(k == 0 ? a + b / 10 + c / 100 : k == 1 ? a + b / 10 + c / 100 : a + b / 10 + c / 100, 2)",
+          "q": "round(k == 0 ? a + 1 + d / 10 + e / 100 : k == 1 ? a + d / 10 + e / 100 : a + b / 10 + e / 100, 2)",
+          "x": "up == 1 ? p : q",
+          "y": "up == 1 ? q : p"
+        },
+        "bands": {
+          "1": {
+            "k": {
+              "choose": [
+                0,
+                1
+              ]
+            }
+          },
+          "3": {
+            "k": {
+              "choose": [
+                0,
+                0,
+                1
+              ]
+            }
+          }
+        },
+        "where": [
+          "p != q",
+          "k != 1 || b != d",
+          "band != 3 || (k == 0 && d < b) || (k == 1 && (b - d) * (c - e) < 0) || k == 2"
+        ],
+        "rep": "symbols",
+        "prompt": "Which sign is right?",
+        "say": "Which sign goes between {x} and {y}?",
+        "widget": {
+          "type": "single-choice",
+          "show": {
+            "kind": "equation",
+            "parts": [
+              "{fixed(x, 2)}",
+              null,
+              "{fixed(y, 2)}"
+            ]
+          },
+          "options": [
+            {
+              "label": "<",
+              "value": "<"
+            },
+            {
+              "label": ">",
+              "value": ">"
+            },
+            {
+              "label": "=",
+              "value": "="
+            }
+          ]
+        },
+        "answer": "x < y ? '<' : x > y ? '>' : '='",
+        "explain": "Compare from the left. {floor(x) != floor(y) ? 'The ones are different' : floor(x * 10 + 0.001) != floor(y * 10 + 0.001) ? 'The ones match, but the tenths are different' : 'The hundredths are different'}: {fixed(x, 2)} {x < y ? '<' : '>'} {fixed(y, 2)}.",
+        "shuffle": false,
+        "misconceptions": [
+          {
+            "id": "compares_tenths_first",
+            "when": "response == (x < y ? '>' : '<') && (k == 0 && d < b) && (abs(num(x < y ? '>' : '<') - num(answer)) != 1) && response != answer",
+            "example": "!(k == 0 && d < b) || !(abs(num(x < y ? '>' : '<') - num(answer)) != 1) ? answer : (x < y ? '>' : '<')"
+          },
+          {
+            "id": "sign_reversed_decimals",
+            "when": "response == (x < y ? '>' : '<') && (abs(num(x < y ? '>' : '<') - num(answer)) != 1) && response != answer",
+            "example": "((x < y ? '>' : '<') == (x < y ? '>' : '<') && (k == 0 && d < b) && (abs(num(x < y ? '>' : '<') - num(answer)) != 1)) || !(abs(num(x < y ? '>' : '<') - num(answer)) != 1) ? answer : (x < y ? '>' : '<')"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the bigger number has smaller digits later on",
+          "when": "k == 0 ? d < b : (b - d) * (c - e) < 0",
+          "rules": [
+            "compares_tenths_first"
+          ]
+        }
+      }
+    },
+    {
+      "generator": "template",
+      "params": {
+        "vars": {
+          "w": {
+            "int": [
+              0,
+              9
+            ]
+          },
+          "p": {
+            "int": [
+              1,
+              99
+            ]
+          },
+          "q": {
+            "int": [
+              1,
+              99
+            ]
+          },
+          "x": "round(w + p / 100, 2)",
+          "y": "round(w + q / 100, 2)",
+          "s": {
+            "choose": [
+              "<",
+              ">"
+            ]
+          },
+          "L": "fixed(x, 2) + ' ' + s + ' ' + fixed(y, 2)",
+          "ok": "s == '<' ? x < y : x > y"
+        },
+        "bands": {
+          "3": {
+            "p": {
+              "int": [
+                3,
+                99
+              ]
+            }
+          }
+        },
+        "where": [
+          "p != q",
+          "abs(p - q) >= (band == 1 ? 20 : 3)",
+          "band != 3 || (tens(p) - tens(q)) * (ones(p) - ones(q)) < 0"
+        ],
+        "rep": "number-line",
+        "prompt": "Is this true?",
+        "say": "Look at the sentence. {fixed(x, 2)} is {s == '<' ? 'less' : 'more'} than {fixed(y, 2)}. True or false?",
+        "widget": {
+          "type": "true-false",
+          "show": {
+            "kind": "number_line",
+            "min": "{floor(min(x, y))}",
+            "max": "{floor(min(x, y)) + 1}",
+            "step": 0.1,
+            "labelEvery": "{1}",
+            "marks": [
+              "{x}",
+              "{y}"
+            ]
+          },
+          "statement": "{L}"
+        },
+        "answer": "ok ? 'true' : 'false'",
+        "answerText": "{ok ? 'True' : 'False'}",
+        "explain": "{fixed(x, 2)} {x < y ? '<' : '>'} {fixed(y, 2)}, because {fixed(max(x, y), 2)} is bigger. So it is {ok ? 'true' : 'false'}.",
+        "misconceptions": [
+          {
+            "id": "sign_reversed_decimals",
+            "when": "response == (ok ? 'false' : 'true') && (abs(num(ok ? 'false' : 'true') - num(answer)) != 1) && response != answer",
+            "example": "!(abs(num(ok ? 'false' : 'true') - num(answer)) != 1) ? answer : (ok ? 'false' : 'true')"
+          }
+        ],
+        "band3Trap": {
+          "reason": "the smaller number has the bigger hundredths digit",
+          "when": "(tens(p) - tens(q)) * (ones(p) - ones(q)) < 0"
+        }
+      }
     }
   ],
   "misconceptions": [
-    {
-      "id": "biggest_digit_wins",
-      "description": "Picks the decimal with the biggest digit in it, whatever its place (0.09 > 0.20)",
-      "reaction": "A digit's place matters more than its size: {answer}.",
-      "hint": "Which has more tenths?"
-    },
     {
       "id": "compared_wrong_way",
       "description": "Picks the smaller when asked for the bigger, or the other way round",
       "reaction": "That is the other one. Read the question again: {answer}.",
       "hint": "Does the question ask for bigger or smaller?"
+    },
+    {
+      "id": "compares_tenths_first",
+      "description": "Compares the tenths before the ones (6.18 < 5.92 because 1 tenth < 9 tenths)",
+      "reaction": "Start with the ones, then the tenths. It is {answer}.",
+      "hint": "Which digits are worth the most?"
+    },
+    {
+      "id": "sign_reversed_decimals",
+      "description": "Knows which is bigger but points the sign the wrong way",
+      "reaction": "The open end faces the bigger number: {answer}.",
+      "hint": "Which end of the sign goes next to the bigger number?"
     }
   ]
 }

@@ -2133,7 +2133,7 @@ const KS2_DEMOS: FeatureDemo[] = [
     section: "ks2",
     type: "number-line-place",
     title: "Fraction number line: mixed numbers",
-    unit: "MA.Y4.EXT.6.k2",
+    unit: "MA.Y4.EXT.6.k1",
     params: {
       vars: { w: { int: [1, 2] }, n: { int: [1, 3] } },
       rep: "number-line",
