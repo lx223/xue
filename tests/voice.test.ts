@@ -167,6 +167,17 @@ describe("the natural voice", () => {
     expect(loads).toHaveBeenCalledTimes(1);
     expect(storage.get("tutor.voice.trouble")).toBe("slow");
   });
+  it("has another go when the page may use several cores, and only one", async () => {
+    storage.set("tutor.voice.trouble", "slow"); // from the first visit, on one core
+    vi.stubGlobal("crossOriginIsolated", true);
+    secondsOfWork = 1.9;
+    const { chooseVoice } = await open();
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(loads).toHaveBeenCalledTimes(1);
+    chooseVoice("freya");
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(loads).toHaveBeenCalledTimes(1);
+  });
   it("gives up when lessons turn out slower than the test", async () => {
     const { speak } = await open();
     await vi.advanceTimersByTimeAsync(5000);

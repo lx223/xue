@@ -4,6 +4,7 @@
 // - Offline, or when the network is too slow, the worker gives the page of its own release, whose files it already has.
 //   A new release's worker waits until it has every file. Then it takes over when no page is using the old one, or when
 //   the page says so (index.ts). So what opens offline is always complete.
+// - From the second time Pip opens, the page may use several of the processor's cores: see sharing() below.
 // Everything else goes to the network untouched.
 
 interface Release {
@@ -63,14 +64,32 @@ worker.addEventListener("fetch", (e) => {
   const path = request.url.slice(home.length).replace(/[?#].*/, "");
   if (request.mode === "navigate") {
     if (path === "" || path === "index.html") e.respondWith(page(request));
-  } else if (path.startsWith("assets/")) e.respondWith(file(request, (saving) => e.waitUntil(saving)));
+  } else if (path.startsWith("assets/")) e.respondWith(asset(request, (saving) => e.waitUntil(saving)));
   else if (path.endsWith(".svg")) e.respondWith(picture(request, path));
 });
 
 async function page(request: Request): Promise<Response> {
-  const saved = () => new Response(RELEASE.page, { headers: { "content-type": "text/html; charset=utf-8" } });
-  const latest = fetch(request, { cache: "no-cache" }).then((r) => (r.ok || r.type === "opaqueredirect" ? r : saved()), saved);
+  const saved = () => sharing(new Response(RELEASE.page, { headers: { "content-type": "text/html; charset=utf-8" } }));
+  const latest = fetch(request, { cache: "no-cache" }).then((r) => (r.ok ? sharing(r) : r.type === "opaqueredirect" ? r : saved()), saved);
   return Promise.race([latest, new Promise<Response>((done) => setTimeout(() => done(saved()), SLOW_MS))]);
+}
+
+/**
+ * The same response, with the headers that let a page share memory between processor cores. Pip's voice is then made on
+ * several cores, not one. GitHub Pages can't send these headers, so a page that didn't come through this worker, such as
+ * the first one ever, uses one core. In return, the browser blocks anything from another site that doesn't allow it
+ * (https://web.dev/articles/coop-coep). The scripts need the headers too, or the page can't start a worker.
+ */
+function sharing(response: Response): Response {
+  const headers = new Headers(response.headers);
+  headers.set("cross-origin-opener-policy", "same-origin");
+  headers.set("cross-origin-embedder-policy", "require-corp"); // Safari doesn't know "credentialless"
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+
+async function asset(request: Request, during: (saving: Promise<void>) => void): Promise<Response> {
+  const response = await file(request, during);
+  return response.ok && /\.js$/.test(new URL(request.url).pathname) ? sharing(response) : response;
 }
 
 /** Names in assets/ change with their contents, so a kept file is never out of date. */
