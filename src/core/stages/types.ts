@@ -7,7 +7,7 @@ import type { Item } from "../items/types";
 import type { LineBank } from "../buddy/lines";
 import type { Rng } from "../util/rng";
 
-export type Mood = "happy" | "thinking" | "wow" | "oops" | "wave";
+export type Mood = "happy" | "thinking" | "wow" | "oops" | "wave" | "sleepy";
 
 /** The part of a finale's story that a question belongs to. */
 export interface Story {

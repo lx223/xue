@@ -139,6 +139,16 @@ export async function openAs(page: Page, profile: Profile, events?: TutorEventBo
   await expect(page.getByRole("heading", { name: `Hi ${profile.name}!` })).toBeVisible();
 }
 
+/** Start with this much maths already done today. */
+export async function hasLearnt(page: Page, ms: number) {
+  await page.addInitScript((spent) => {
+    if (localStorage.getItem("tutor.time.v1")) return; // keep what the test has added, e.g. after a reload
+    const d = new Date();
+    const today = [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
+    localStorage.setItem("tutor.time.v1", JSON.stringify({ days: { [today]: { MA: spent } } }));
+  }, ms);
+}
+
 /** After learning something, Pip offers a new decoration (unless this browser can't draw 3D). Leave it for later. */
 export async function skipDressUp(page: Page) {
   const dressUp = page.getByRole("heading", { name: "Dress up Pip" });
