@@ -1,16 +1,23 @@
 // The well done after a right answer: loud, then gone. It moves on by itself, or as soon as the child taps Next.
+// Every third one is a greeting, such as a high five: it waits a little longer, so the child can tap Pip to join in.
 import { Button } from "@ui-sdk/react/button";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { moveFor } from "../../core/pip/moves";
 import type { PipView } from "../../pip3d/stage";
 import { useKeys } from "../../widgets/keys";
 import { Buddy } from "../Buddy";
+import { useLook, useStage } from "../pip-look";
 import { useSpoken } from "../SpeechBubble";
 import { Confetti } from "./Confetti";
 import { CONFETTI_MS } from "./confetti-pieces";
-import { playFanfare } from "./fanfare";
+import { playClap, playFanfare } from "./fanfare";
+import { readTurn, saveTurn } from "./turn";
 
 /** How long to wait for a slow voice to finish the line. */
 const LONGEST_MS = 4000;
+/** How long Pip holds out a hand, and how long joining in is enjoyed for. */
+const OFFER_MS = 4000;
+const JOINED_MS = 1100;
 
 interface CheerProps {
   /** A few words at most: they fill the screen. */
@@ -20,9 +27,15 @@ interface CheerProps {
   onDone: () => void;
 }
 
-export function Cheer({ line, hold = false, onDone }: CheerProps) {
+export function Cheer({ line: praise, hold = false, onDone }: CheerProps) {
   const [said, setSaid] = useState(false);
   const [seen, setSeen] = useState(false);
+  const [turn] = useState(readTurn);
+  const look = useLook();
+  const has3D = !!useStage();
+  const [{ dance, greeting }] = useState(() => (has3D ? moveFor(turn, look) : {})); // flat Pip can only jump for joy
+  const [met, setMet] = useState(false);
+  const line = greeting?.line ?? praise;
   const { talking } = useSpoken(line, () => setSaid(true));
   const pip = useRef<PipView | null>(null);
   const finished = useRef(false);
@@ -36,26 +49,54 @@ export function Cheer({ line, hold = false, onDone }: CheerProps) {
 
   useEffect(() => {
     playFanfare();
-    pip.current?.spin(2 * Math.PI);
-    const timers = [setTimeout(() => setSeen(true), CONFETTI_MS), setTimeout(() => setSaid(true), LONGEST_MS)];
+    if (!dance && !greeting) pip.current?.spin(2 * Math.PI); // the others need all of their time
+    if (has3D) saveTurn(turn + 1);
+    const timers = [setTimeout(() => setSeen(true), greeting ? OFFER_MS : CONFETTI_MS), setTimeout(() => setSaid(true), LONGEST_MS)];
     return () => timers.forEach(clearTimeout);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when it appears
   }, []);
   useEffect(() => {
-    if (said && seen && !hold) latestFinish.current();
-  }, [said, seen, hold]);
+    if (!met || hold) return;
+    const timer = setTimeout(() => latestFinish.current(), JOINED_MS);
+    return () => clearTimeout(timer);
+  }, [met, hold]);
+  useEffect(() => {
+    if (said && seen && !met && !hold) latestFinish.current();
+  }, [said, seen, met, hold]);
   useKeys((e) => {
     if (e.key === "Enter" && !e.repeat) finish();
   }, !hold);
+
+  const joinIn = () => {
+    if (met) return;
+    setMet(true);
+    playClap();
+  };
+  const buddy = <Buddy mood="wow" talking={talking} size={260} move={dance ?? greeting?.id} met={met} viewRef={pip} />;
 
   return (
     <div className="screen-center cheer">
       <div className="cheer-sky" aria-hidden />
       <div className="cheer-pip">
-        <Buddy mood="wow" talking={talking} size={260} viewRef={pip} />
+        {greeting ? (
+          <button type="button" className={`cheer-offer cheer-${greeting.id}`} data-met={met || undefined} aria-label={greeting.tap} onClick={joinIn}>
+            {buddy}
+            <span className="cheer-tap" aria-hidden>
+              {!met ? "👆" : greeting.bump ? "💥" : "✨"}
+            </span>
+          </button>
+        ) : (
+          buddy
+        )}
       </div>
       <p className="cheer-line" role="status" aria-label={line}>
         <Letters line={line} />
       </p>
+      {greeting?.chinese && (
+        <p className="cheer-chinese">
+          <span lang="zh-Hans">{greeting.chinese.text}</span> {greeting.chinese.note}
+        </p>
+      )}
       <Button className="btn btn-go btn-big" onClick={finish}>
         Next ▶
       </Button>

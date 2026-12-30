@@ -73,6 +73,36 @@ test("a child who already knows it skips the lesson", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Hi Sam!" })).toBeVisible();
 });
 
+for (const joins of [true, false]) {
+  test(`Pip offers a high five, and moves on ${joins ? "once the child joins in" : "without one"}`, async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("tutor.cheers.v1", "2"));
+    await openAs(page, SAM);
+    await startSession(page);
+    // Inside the page, as it can be over before a slow machine clicks.
+    await page.evaluate((tap) => {
+      const watch = new MutationObserver(() => {
+        const pip = document.querySelector<HTMLElement>(".cheer-offer");
+        if (!pip) return;
+        watch.disconnect();
+        const at = performance.now();
+        if (tap) pip.click();
+        new MutationObserver((_, me) => {
+          if (document.querySelector(".cheer")) return;
+          me.disconnect();
+          Object.assign(window, { __offer: { name: pip.ariaLabel, lasted: performance.now() - at } });
+        }).observe(document.body, { childList: true, subtree: true });
+      });
+      watch.observe(document.body, { childList: true, subtree: true });
+    }, joins);
+    await play(page, {}, (s) => s.kind === "feedback" && s.correct);
+    const offer = await (await page.waitForFunction(() => (window as unknown as { __offer?: { name: string; lasted: number } }).__offer)).jsonValue();
+    expect(offer!.name).toBe("Give Pip a high five");
+    if (!joins) expect(offer!.lasted, "time to notice it and tap").toBeGreaterThan(3500);
+    await expect(page.locator(".wroot")).toBeVisible(); // the next question, without tapping Next
+    expect(await page.evaluate(() => localStorage.getItem("tutor.cheers.v1")), "next time it's something else").toBe("3");
+  });
+}
+
 test("a right answer is celebrated without repeating it, then Pip moves on by itself", async ({ page }) => {
   await openAs(page, SAM);
   await startSession(page);

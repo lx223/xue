@@ -3,14 +3,17 @@ import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Box3, type Object3D } from "three";
 import { BODIES, COLOURS, DECORATIONS, findDecoration, type Look, OUTFITS, PLAIN, playing, SLOTS, wearing } from "../src/core/pip/decorations";
+import { DANCES, GREETINGS, moveFor } from "../src/core/pip/moves";
 import { FACTS_PER_CHOICE, onlyOwned, toggle, wardrobe } from "../src/core/pip/wardrobe";
 import type { TutorEvent, TutorEventBody } from "../src/core/events/types";
 import { ALL_FACTS } from "../src/core/tables/facts";
 import { DAY } from "../src/core/util/clock";
 import { allParts, buildSpecies } from "../src/pip3d/bodies";
+import { STEPS } from "../src/pip3d/dances";
 import { buildDecoration } from "../src/pip3d/decorations";
+import { OFFERS } from "../src/pip3d/greetings";
 import { clay } from "../src/pip3d/parts";
-import { STILL_AT, STRIKES } from "../src/pip3d/poses";
+import { STILL_AT, type Strike, STRIKES } from "../src/pip3d/poses";
 import { Buddy } from "../src/ui/Buddy";
 import { parseLook } from "../src/ui/pip-look";
 
@@ -106,16 +109,32 @@ describe("the catalogue", () => {
     expect(playing({ ...PLAIN, body: "unicorn", worn: { hat: "crown" } })).toBeUndefined();
   });
 
-  it.each(OUTFITS.map((o) => [o.id]))("the %s celebration stays in the picture", (id) => {
+  const MOVES: Record<string, (t: number, met?: number) => Strike> = { ...STRIKES, ...STEPS, ...OFFERS };
+  const joined = Object.keys(OFFERS).map((id): [string, boolean] => [id, true]);
+  it.each([...Object.keys(MOVES).map((id): [string, boolean] => [id, false]), ...joined])("the %s celebration stays in the picture (joined in: %s)", (id, met) => {
     for (let t = 0; t < 8; t += 0.05) {
-      const { up = 0, side = 0, held, free, feet = [0, 0] } = STRIKES[id](t);
+      const { up = 0, side = 0, held, free, feet = [0, 0] } = MOVES[id](t, met ? t : undefined);
       expect(up).toBeGreaterThanOrEqual(0);
       expect(up).toBeLessThanOrEqual(0.22);
       expect(Math.abs(side)).toBeLessThanOrEqual(0.1);
       for (const lift of feet) expect(lift).toBeGreaterThanOrEqual(0);
       for (const arm of [held, free]) if (arm) expect(Math.abs(arm.to[0])).toBeLessThanOrEqual(1.3);
     }
-    expect(STRIKES[id](STILL_AT), "seen even where nothing moves").not.toEqual({});
+    expect(MOVES[id](STILL_AT), "seen even where nothing moves").not.toEqual({});
+  });
+
+  it("takes turns between the ways to celebrate, and gets round to all of them", () => {
+    const all = (look: Look) => Array.from({ length: 30 }, (_, turn) => moveFor(turn, look));
+    const pirate: Look = { ...PLAIN, worn: wearing(OUTFITS.find((o) => o.id === "pirate")!) };
+    for (const look of [PLAIN, pirate]) {
+      const moves = all(look);
+      expect(new Set(moves.flatMap((m) => m.dance ?? []))).toEqual(new Set(DANCES));
+      expect(new Set(moves.flatMap((m) => m.greeting ?? []))).toEqual(new Set(GREETINGS));
+      expect(moves.filter((m) => m.greeting), "they last longer, so not too often").toHaveLength(10);
+      for (const [i, m] of moves.slice(1).entries()) expect(m).not.toEqual(moves[i]);
+    }
+    expect(all(PLAIN).every((m) => m.dance ?? m.greeting), "only a costume has a pose of its own").toBe(true);
+    expect(all(pirate).filter((m) => !m.dance && !m.greeting)).toHaveLength(10);
   });
 
   it("has outfits whose pieces can all be worn together, with clothes and shoes", () => {

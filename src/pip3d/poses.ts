@@ -1,12 +1,19 @@
 // How Pip celebrates while dressed up: a fairy flies, a dinosaur stomps. Used for the "wow" mood, so on the well done after a
-// right answer too. Who Pip is dressed up as comes from playing() in src/core/pip/decorations.ts.
+// right answer too, in turn with dances.ts and greetings.ts. Who Pip is dressed up as comes from playing() in src/core/pip/decorations.ts.
 import type { OutfitId } from "../core/pip/decorations";
+import type { HandShape } from "./greetings";
 import { HAND, type Vec } from "./parts";
 
 /** Where an arm starts and where its paw is, in Pip's units (see parts.ts). Pip's right arm, the one that holds things, is at minus x. */
 export interface Reach {
   from: Vec;
   to: Vec;
+}
+
+interface Offered {
+  shape: HandShape;
+  tilt?: number;
+  turn?: number;
 }
 
 export interface Strike {
@@ -16,12 +23,21 @@ export interface Strike {
   /** Tilt to the side and bow forwards, in radians. */
   lean?: number;
   bow?: number;
+  /** Which way the body faces, with the feet left where they are, and how far those turn by themselves. In radians. */
+  turn?: number;
+  heels?: number;
+  /** How far the body sinks towards the feet. */
+  squat?: number;
   /** The arm that holds things, and how far what it holds tips outwards. */
   held?: Reach;
   tip?: number;
   free?: Reach;
   /** How high each foot is lifted: [held side, free side]. */
   feet?: [number, number];
+  /** Hands with fingers in place of the paws: [held side, free side]. Tilted sideways and turned, in radians. */
+  hands?: [Offered | undefined, Offered | undefined];
+  /** Put down whatever Pip is holding. */
+  empty?: boolean;
   /** How fast wings beat. 1 is as usual. */
   flap?: number;
 }

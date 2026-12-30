@@ -156,7 +156,7 @@ export function chooseVoice(id: string, pace: Pace = "normal") {
 }
 
 /** Names from Chinese stories, which an English voice would misread. */
-const chineseNames = (text: string) => text.replace(/\bNezha\b/g, "Nuh-jah").replace(/\bWukong\b/g, "Woo-kong");
+const chineseNames = (text: string) => text.replace(/\bNezha\b/g, "Nuh-jah").replace(/\bWukong\b/g, "Woo-kong").replace(/\bGong xi\b/g, "Gong shee");
 
 let respell = chineseNames;
 /** Say the child's name as a grown-up has respelt it ("Shivawn" for Siobhan). The words on screen don't change. */
