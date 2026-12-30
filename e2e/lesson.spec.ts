@@ -1,4 +1,4 @@
-import { expect, expectFits, history, openAs, openGrownUps, play, SAM, skipDressUp, startSession, test } from "./pip";
+import { expect, expectFits, history, in3D, openAs, openGrownUps, play, SAM, skipDressUp, startSession, test } from "./pip";
 
 test("a child learns something new, and still knows it a week later", async ({ page }) => {
   await openAs(page, SAM);
@@ -77,6 +77,7 @@ for (const joins of [true, false]) {
   test(`Pip offers a high five, and moves on ${joins ? "once the child joins in" : "without one"}`, async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem("tutor.cheers.v1", "2"));
     await openAs(page, SAM);
+    if (!(await in3D(page))) return; // a flat Pip has no hands to hold out
     await startSession(page);
     // Inside the page, as it can be over before a slow machine clicks.
     await page.evaluate((tap) => {
