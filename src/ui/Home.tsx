@@ -36,7 +36,7 @@ export function Home({ profile, onStart, onChoose, onDress, onGrownUps }: HomePr
         <>
           <h1>All done for today!</h1>
           <div className="time-up">
-            <BuddySays line={`You learnt for ${inWords(timeToday(timeLog(), services.clock.now()))} today, ${name}. See you tomorrow!`} mood="wave" size={200} />
+            <BuddySays line={`You learnt for ${inWords(timeToday(timeLog(), services.clock.now()))} today, ${name}. See you tomorrow!`} mood="sleepy" size={200} />
           </div>
           <p className="time-why">Grown-ups: the limit is {inWords(limitOf(profile) * MINUTE)} a day. You can change it, or allow more time today.</p>
         </>

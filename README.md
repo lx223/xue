@@ -354,7 +354,7 @@ Grown-ups → Progress shows how long the child has learnt each day, by subject.
 
 - **What counts.** Lessons, practice, checks, times tables rounds, and piano lessons and songs, while they are on screen. Menus and dressing up Pip don't count. Two minutes after the last sign of the child, counting stops until the next one (`IDLE_MS` in `src/core/time/learning-time.ts`). A sign is a tap, a key, a mouse move, the next part of a lesson, or a note played on or by the piano.
 - **A new module** calls `useLearningTime(area)` in the component that teaches or plays, and adds its area to `AREAS`. It calls `stillLearning()` when it can tell the child is there without a touch, for example when it hears a note. Before it starts something and when something ends, it checks `isTimeUp(profile)` and goes to the home screen if so.
-- **When the time is up,** the child finishes what they are on. Then the home screen says so and offers no more lessons until the next day. A grown-up can allow 15 more minutes in Progress.
+- **When the time is up,** the child finishes what they are on. Then the home screen says so and offers no more lessons until the next day. Pip says goodbye, then dozes off beside an alarm clock (the `sleepy` mood, `src/pip3d/sleepy.ts`). A grown-up can allow 15 more minutes in Progress.
 - Times are in `tutor.time.v1` on the device, apart from the event log, which would otherwise grow with every few seconds. They aren't in the list of what Pip shares (see "Analytics").
 
 ## The grown-ups' PIN
@@ -392,7 +392,7 @@ npm run test:e2e -- --project=chrome --headed           # watch it happen
 - Any browser error, or a file that fails to load, fails the test.
 - `play()` in `e2e/pip.ts` works through a session step by step. It reads the expected answer from `window.__step`, then enters it by tapping the widget. That hook and `?seed=` (the same questions every run) exist only in dev and in the tests' own build (`src/ui/checks.ts`), not in the real one.
 - After a session in which a lesson was learnt, call `skipDressUp()`: Pip offers a new decoration before going back.
-- `e2e/pip-pictures.spec.ts` compares Pip in every outfit, dressing up and after a right answer, with the pictures in `e2e/pictures`. It runs in Chrome on Linux only, because each browser draws 3D a little differently. A new outfit gets its tests by itself. After changing how Pip looks, run `npm run test:e2e -- pip-pictures --project=chrome --update-snapshots=changed` on Linux, and look at each new picture before committing it.
+- `e2e/pip-pictures.spec.ts` compares Pip in every outfit, dressing up, after a right answer and when time is up, with the pictures in `e2e/pictures`. It runs in Chrome on Linux only, because each browser draws 3D a little differently. A new outfit gets its tests by itself. After changing how Pip looks, run `npm run test:e2e -- pip-pictures --project=chrome --update-snapshots=changed` on Linux, and look at each new picture before committing it.
 - If a test meets a widget it can't answer yet, it says so: add the widget to `enterAnswer()`.
 
 ## Pip's voice

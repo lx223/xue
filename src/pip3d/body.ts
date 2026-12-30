@@ -6,6 +6,7 @@ import { buildSpecies, type Species } from "./bodies";
 import { buildDecoration } from "./decorations";
 import { FIT } from "./outfits";
 import { ball, BODY, clay, front, group, HAND, mesh, onFront, tube, type Vec } from "./parts";
+import { alarmClock, SNOOZE, zed } from "./sleepy";
 import { type Reach, REST, STILL_AT, type Strike, STRIKES } from "./poses";
 
 export interface Pose {
@@ -48,10 +49,12 @@ export function buildPip(): Pip {
     const pupil = group(ball([0.108, 0.115, 0.05], clay(INK, { roughness: 0.25 })), ball([0.038, 0.038, 0.02], clay("#ffffff", { emissive: "#ffffff" }), [0.035, 0.05, 0.045]));
     pupil.traverse((o) => (o.castShadow = false));
     const eye = group(ball([0.225, 0.235, 0.13], clay("#ffffff", { roughness: 0.3 })), pupil);
+    const lid = group(ball([0.23, 0.24, 0.134], skin), tube([[-0.15, 0.0, 0.106], [-0.08, -0.055, 0.128], [0, -0.075, 0.134], [0.08, -0.055, 0.128], [0.15, 0.0, 0.106]], 0.03, clay(INK)));
+    eye.add(lid);
     eye.position.set(s * 0.34, 0.42, 0.7);
     eye.rotation.set(-0.12, s * 0.16, 0);
     body.add(eye);
-    return { eye, pupil };
+    return { eye, pupil, lid };
   });
 
   for (const s of [-1, 1]) body.add(onFront(ball([0.12, 0.1, 0.02], clay("#ff9aa8")), s * 0.6, 0.12, 0));
@@ -84,6 +87,9 @@ export function buildPip(): Pip {
     return across;
   }));
   root.add(sparkles);
+  const clock = alarmClock();
+  const zeds = [0, 1, 2].map(zed);
+  root.add(clock, ...zeds);
 
   const bodies = new Map<BodyId, Species>();
   let species: Species;
@@ -144,33 +150,39 @@ export function buildPip(): Pip {
     pose({ mood, talking, t, since, turn, hop }) {
       const strike: Strike | undefined = mood === "wow" && as ? STRIKES[as](since === Infinity ? STILL_AT : since) : undefined;
       const into = strike ? min(1, since / 0.35) : 0; // eases into the pose
-      const breath = sin(t * 2.4);
+      const sleepy = mood === "sleepy";
+      const asleep = sleepy && !talking && since > 1; // Pip wakes up to talk
+      const sat = sleepy ? min(1, since / 0.6) : 0;
+      const breath = sin(t * (asleep ? 1.3 : 2.4)) * (asleep ? 2 : 1);
       const cheer = strike ? (strike.up ?? 0) * into : mood === "wow" && since < 1.3 ? abs(sin((since / 1.3) * 2 * PI)) * 0.24 * (1 - since / 2.6) : 0;
       const up = cheer + sin(hop * PI) * 0.2;
       root.rotation.y = turn;
       root.position.set((strike?.side ?? 0) * into, up, 0);
       shadow.position.y = -1.07 - up;
-      body.position.y = breath * 0.018;
+      body.position.y = breath * 0.018 - sat * 0.09;
       body.scale.set(1 - breath * 0.006, 1 + breath * 0.01, 1 - breath * 0.006);
-      body.rotation.set((strike?.bow ?? 0) * into, 0, mood === "thinking" ? 0.07 : (strike?.lean ?? 0) * into);
+      body.rotation.set((strike?.bow ?? 0) * into + sat * 0.07, 0, sleepy ? sat * -0.09 : mood === "thinking" ? 0.07 : (strike?.lean ?? 0) * into);
       for (const pair of [feet, ...shoes.children]) {
         pair.children.forEach((foot, i) => {
           foot.userData.y ??= foot.position.y;
+          foot.userData.z ??= foot.position.z;
+          foot.position.z = foot.userData.z + sat * 0.22; // sitting, with the feet out in front
           foot.position.y = foot.userData.y + (strike?.feet?.[i] ?? 0) * into;
         });
       }
-      species.ears?.forEach((ear, i) => (ear.rotation.z = (i ? -1 : 1) * ((species.tilt ?? 0.35) + sin(t * 2.4 - 0.7) * 0.03 + (mood === "oops" ? 0.4 : 0) - up * 0.5)));
+      species.ears?.forEach((ear, i) => (ear.rotation.z = (i ? -1 : 1) * ((species.tilt ?? 0.35) + sin(t * 2.4 - 0.7) * 0.03 + (mood === "oops" ? 0.4 : sat * 0.25) - up * 0.5)));
 
-      const blink = t % 3.7 > 3.58 ? 0.12 : 1;
-      for (const { eye, pupil } of eyes) {
-        eye.scale.y = blink;
+      const blink = t % 3.7 > 3.58 ? 0.12 : sleepy ? 0.8 : 1;
+      for (const { eye, pupil, lid } of eyes) {
+        eye.scale.y = asleep ? 1 : blink;
+        for (const part of eye.children) part.visible = (part === lid) === asleep;
         if (mood === "thinking") pupil.position.set(0.06, 0.09, 0.095);
         else pupil.position.set(0.01, 0, 0.11);
       }
 
       mouths.open.visible = mood === "wow" || talking;
       mouths.open.scale.y = talking ? 0.35 + 0.65 * abs(sin(t * 8) * sin(t * 3.1 + 1)) : 1;
-      mouths.smile.visible = !mouths.open.visible && (mood === "happy" || mood === "wave");
+      mouths.smile.visible = !mouths.open.visible && (mood === "happy" || mood === "wave" || sleepy);
       mouths.hmm.visible = !mouths.open.visible && mood === "thinking";
       mouths.wobble.visible = !mouths.open.visible && mood === "oops";
 
@@ -180,13 +192,26 @@ export function buildPip(): Pip {
       right.scale.y = left.scale.y = 1;
       right.position.set(-0.88, mood === "wow" && !holding ? -0.12 : -0.36, 0.16);
       right.rotation.set(-0.35, 0, holding ? -1.15 : armsOut ? -1.05 : -0.45 - (mood === "wow" ? 1.7 : 0));
-      const raised = mood === "wave" || mood === "wow";
+      const waving = mood === "wave" || (sleepy && !asleep);
+      const raised = waving || mood === "wow";
       left.position.set(0.88, raised ? -0.12 : -0.36, 0.16);
-      left.rotation.set(-0.35, 0, mood === "wave" ? 2.3 + sin(t * 7) * 0.3 : mood === "wow" ? 2.15 : armsOut ? 1.05 : 0.45);
+      left.rotation.set(-0.35, 0, waving ? 2.3 + sin(t * (sleepy ? 4 : 7)) * 0.3 : mood === "wow" ? 2.15 : armsOut ? 1.05 : 0.45);
       grip.position.set(...HAND);
       grip.rotation.z = (strike?.tip ?? 0) * into;
       if (strike?.held) grip.position.copy(reach(right, REST.held, strike.held, into));
       if (strike?.free) reach(left, REST.free, strike.free, into);
+
+      if (asleep) reach(left, REST.free, SNOOZE, 1);
+
+      clock.visible = sleepy;
+      clock.rotation.z = since < 1.4 ? sin(since * 55) * 0.09 : 0; // it rings
+      zeds.forEach((z, i) => {
+        z.visible = asleep;
+        const k = (t * 0.28 + 0.2 + i / 3) % 1;
+        z.position.set(0.82 + 0.6 * k, 0.86 + 0.82 * k, 0.75);
+        z.rotation.z = -0.12 + sin(t * 1.5 + i * 2) * 0.12;
+        z.scale.setScalar((0.5 + 0.7 * k) * min(1, k * 6, (1 - k) * 6));
+      });
 
       sparkles.visible = mood === "wow";
       sparkles.scale.setScalar(1 + sin(t * 5) * 0.06);

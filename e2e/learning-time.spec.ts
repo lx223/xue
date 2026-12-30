@@ -1,17 +1,7 @@
 import type { Page } from "@playwright/test";
-import { expect, expectFits, openAs, openGrownUps, openTimesTables, play, playRound, SAM, startSession, test } from "./pip";
+import { expect, expectFits, hasLearnt, openAs, openGrownUps, openTimesTables, play, playRound, SAM, startSession, test } from "./pip";
 
 const MINUTE = 60_000;
-
-/** Start with this much maths already done today. */
-async function hasLearnt(page: Page, ms: number) {
-  await page.addInitScript((spent) => {
-    if (localStorage.getItem("tutor.time.v1")) return; // keep what the test has added, e.g. after a reload
-    const d = new Date();
-    const today = [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
-    localStorage.setItem("tutor.time.v1", JSON.stringify({ days: { [today]: { MA: spent } } }));
-  }, ms);
-}
 
 /** What has been counted, by subject, over every day. */
 const counted = (page: Page) =>
