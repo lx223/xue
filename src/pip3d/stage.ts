@@ -3,6 +3,7 @@
 // Other 3D pictures, such as the Moon in src/space3d, are drawn with the same one: see paint().
 import { Box3, DirectionalLight, HemisphereLight, PCFShadowMap, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from "three";
 import { type BodyId, type ColourId, type DecorationId, findDecoration, type Look, type Outfit, PLAIN, wearing } from "../core/pip/decorations";
+import type { MoveId } from "../core/pip/moves";
 import type { Mood } from "../core/stages/types";
 import { buildPip, type Pip, type Pose } from "./body";
 import { buildDecoration } from "./decorations";
@@ -20,12 +21,17 @@ const SLOW_FRAME_MS = 50;
 /** Drawing done by the processor, not a graphics chip. Browsers don't reliably say so when asked not to. */
 const SOFTWARE = /swiftshader|llvmpipe|softpipe|software|basic render/i;
 const PICTURE_PX = 208;
+/** The moment of joining in that is shown where nothing moves. */
+const MET_STILL = 0.18;
 const AT_REST: Pose = { mood: "happy", talking: false, t: 0, since: Infinity, turn: 0, hop: 1 };
 
 interface Shown {
   mood: Mood;
   talking: boolean;
   look: Look;
+  move?: MoveId;
+  /** The child has joined in with the greeting that Pip offers. */
+  met?: boolean;
 }
 
 export interface PipView {
@@ -42,6 +48,7 @@ interface View extends Shown {
   canvas: HTMLCanvasElement;
   started: number;
   moodSince: number;
+  metSince: number;
   hopSince: number;
   turn: number;
   turnTo: number;
@@ -108,7 +115,7 @@ export class Stage {
 
   view(canvas: HTMLCanvasElement, shown: Partial<Shown> = {}): PipView {
     const now = performance.now();
-    const v: View = { mood: "happy", talking: false, look: PLAIN, ...shown, canvas, started: now, moodSince: now, hopSince: -Infinity, turn: 0, turnTo: 0, dirty: true };
+    const v: View = { mood: "happy", talking: false, look: PLAIN, ...shown, canvas, started: now, moodSince: now, metSince: now, hopSince: -Infinity, turn: 0, turnTo: 0, dirty: true };
     this.views.add(v);
     this.drawPip(v, now); // now, not on the next frame, so there's no blink as it takes the flat Pip's place
     const resized = new ResizeObserver(() => {
@@ -126,6 +133,7 @@ export class Stage {
       show: (next) =>
         change(() => {
           if (next.mood && next.mood !== v.mood) v.moodSince = performance.now();
+          if (next.met && !v.met) v.metSince = performance.now();
           Object.assign(v, next);
         }),
       turnBy: (a) => change(() => (v.turn = v.turnTo = v.turn + a)),
@@ -231,8 +239,8 @@ export class Stage {
     const s = (from: number) => (now - from) / 1000;
     this.pip.pose(
       this.still
-        ? { ...AT_REST, mood: v.mood, turn: v.turn }
-        : { mood: v.mood, talking: v.talking, t: s(v.started), since: s(v.moodSince), turn: v.turn, hop: Math.min(1, s(v.hopSince) / HOP_S) },
+        ? { ...AT_REST, mood: v.mood, move: v.move, met: v.met ? MET_STILL : undefined, turn: v.turn }
+        : { mood: v.mood, move: v.move, met: v.met ? s(v.metSince) : undefined, talking: v.talking, t: s(v.started), since: s(v.moodSince), turn: v.turn, hop: Math.min(1, s(v.hopSince) / HOP_S) },
     );
     const { canvas } = v;
     this.draw(this.scene, this.camera, canvas, Math.round(canvas.clientWidth * Math.min(devicePixelRatio || 1, MAX_DPR)));

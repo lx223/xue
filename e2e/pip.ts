@@ -149,6 +149,23 @@ export async function hasLearnt(page: Page, ms: number) {
   }, ms);
 }
 
+export const dressUp = (page: Page) => page.getByRole("button", { name: /^Dress up Pip/ });
+
+export const has3D = (page: Page) =>
+  page.evaluate(async () => {
+    const gl = document.createElement("canvas").getContext("webgl2");
+    await new Promise((r) => setTimeout(r, 500)); // Safari on a machine without a graphics chip gives 3D, then takes it back
+    return !!gl && !gl.isContextLost();
+  });
+
+/** From the home screen. Pip stays flat, with nothing to dress up, in a browser that can't draw 3D. True if this one can. */
+export async function in3D(page: Page) {
+  const can = await has3D(page);
+  if (can) await expect(page.locator(".buddy-3d")).toBeVisible();
+  else await expect(dressUp(page)).toHaveCount(0);
+  return can;
+}
+
 /** After learning something, Pip offers a new decoration (unless this browser can't draw 3D). Leave it for later. */
 export async function skipDressUp(page: Page) {
   const dressUp = page.getByRole("heading", { name: "Dress up Pip" });

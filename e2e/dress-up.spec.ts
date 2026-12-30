@@ -1,26 +1,10 @@
 import type { Page } from "@playwright/test";
 import type { TutorEventBody } from "../src/core/events/types";
-import { chooseYourPip, expect, expectFits, history, openAs, openGrownUps, openPip, openTimesTables, play, playRound, SAM, startSession, test } from "./pip";
+import { chooseYourPip, dressUp, expect, expectFits, has3D, history, in3D, openAs, openGrownUps, openPip, openTimesTables, play, playRound, SAM, startSession, test } from "./pip";
 
 const PLACED: TutorEventBody = { type: "placement_done", year: "Y2", subjects: ["MA"], probed: 0, gaps: [] };
 const home = (page: Page) => page.getByRole("heading", { name: "Hi Sam!" });
-const dressUp = (page: Page) => page.getByRole("button", { name: /^Dress up Pip/ });
 const saved = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem("tutor.pip.v1") ?? "null") as unknown);
-
-const has3D = (page: Page) =>
-  page.evaluate(async () => {
-    const gl = document.createElement("canvas").getContext("webgl2");
-    await new Promise((r) => setTimeout(r, 500)); // Safari on a machine without a graphics chip gives 3D, then takes it back
-    return !!gl && !gl.isContextLost();
-  });
-
-/** Pip stays flat, with nothing to dress up, in a browser that can't draw 3D. True if this one can. */
-async function in3D(page: Page) {
-  const can = await has3D(page);
-  if (can) await expect(page.locator(".buddy-3d")).toBeVisible();
-  else await expect(dressUp(page)).toHaveCount(0);
-  return can;
-}
 
 test("a new child chooses their Pip before a grown-up sets it up", async ({ page }) => {
   await openPip(page);

@@ -186,7 +186,10 @@ Choose lessons that the story needs, not lessons that are only given a story's w
 
 Pip celebrates over the whole screen (`src/ui/cheer/Cheer.tsx`) in lessons, checks and times tables, then moves on by itself after about 2 seconds. **Next** skips the rest.
 
-- Pip celebrates as whoever Pip is dressed up as (`src/pip3d/poses.ts`): a fairy flies, a dinosaur stomps, the Monkey King looks out from one leg. The clothes decide, or the body if it is Nezha or Wukong. Without either, Pip jumps for joy.
+- Pip celebrates as whoever Pip is dressed up as (`src/pip3d/poses.ts`): a fairy flies, a dinosaur stomps, the Monkey King looks out from one leg. The clothes decide, or the body if it is Nezha or Wukong.
+- That pose takes turns with five dances (`src/pip3d/dances.ts`): disco, floss, twist, robot and chicken. Without a costume it's always a dance. `src/core/pip/moves.ts` decides whose turn it is, and `tutor.cheers.v1` keeps count from one day to the next.
+- Every third right answer is a **greeting** (`src/pip3d/greetings.ts`): a high five, a kung fu salute (抱拳), a fist bump, gong xi (恭喜, congratulations) or a handshake. Pip waits about 4 seconds, and moves on a second after the child taps. Nothing is lost by not tapping.
+- Flat Pip only jumps for joy.
 - The lines are `correct` and `correct_after_hint` in `src/core/buddy/lines.ts`. Keep them to a few words, and don't repeat the answer: the child has just given it.
 - It waits while "Stop for today?" is open.
 - Muting silences the fanfare. With reduced motion on the device, nothing flies or bounces.
@@ -393,7 +396,7 @@ npm run test:e2e -- --project=chrome --headed           # watch it happen
 - Any browser error, or a file that fails to load, fails the test.
 - `play()` in `e2e/pip.ts` works through a session step by step. It reads the expected answer from `window.__step`, then enters it by tapping the widget. That hook and `?seed=` (the same questions every run) exist only in dev and in the tests' own build (`src/ui/checks.ts`), not in the real one.
 - After a session in which a lesson was learnt, call `skipDressUp()`: Pip offers a new decoration before going back.
-- `e2e/pip-pictures.spec.ts` compares Pip in every outfit, dressing up, after a right answer and when time is up, with the pictures in `e2e/pictures`. It runs in Chrome on Linux only, because each browser draws 3D a little differently. A new outfit gets its tests by itself. After changing how Pip looks, run `npm run test:e2e -- pip-pictures --project=chrome --update-snapshots=changed` on Linux, and look at each new picture before committing it.
+- `e2e/pip-pictures.spec.ts` compares Pip in every outfit, dressing up, after a right answer (with every dance and greeting) and when time is up, with the pictures in `e2e/pictures`. It runs in Chrome on Linux only, because each browser draws 3D a little differently. A new outfit gets its tests by itself. After changing how Pip looks, run `npm run test:e2e -- pip-pictures --project=chrome --update-snapshots=changed` on Linux, and look at each new picture before committing it.
 - If a test meets a widget it can't answer yet, it says so: add the widget to `enterAnswer()`.
 
 ## Pip's voice

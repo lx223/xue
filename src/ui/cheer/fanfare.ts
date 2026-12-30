@@ -1,4 +1,4 @@
-// A quick "ta-da!" for a right answer, made on the spot, so there is no sound file to download.
+// A quick "ta-da!" for a right answer, and a clap for a high five, made on the spot, so there is no sound file to download.
 import { isMuted, onMuteChange } from "../speech";
 
 /** Seconds from the start, and hertz: up a C major chord, then the whole chord at once. */
@@ -17,8 +17,8 @@ let ctx: AudioContext | undefined;
 let out: GainNode;
 onMuteChange(() => void (ctx && (out.gain.value = isMuted() ? 0 : VOLUME)));
 
-/** Call straight after a tap or a key, or the browser may keep it silent. */
-export function playFanfare() {
+/** The place to play into, or nothing when muted. Ask straight after a tap or a key, or the browser may keep it silent. */
+function speaker(): AudioContext | undefined {
   if (isMuted()) return;
   if (!ctx) {
     ctx = new AudioContext();
@@ -27,6 +27,12 @@ export function playFanfare() {
   }
   out.gain.value = VOLUME;
   if (ctx.state !== "running") void ctx.resume().catch(() => undefined); // the cheer goes on without it
+  return ctx;
+}
+
+export function playFanfare() {
+  const ctx = speaker();
+  if (!ctx) return;
   for (const [after, pitch] of NOTES) {
     const at = ctx.currentTime + after;
     const [osc, gain] = [ctx.createOscillator(), ctx.createGain()];
@@ -39,4 +45,24 @@ export function playFanfare() {
     osc.start(at);
     osc.stop(at + RING_S);
   }
+}
+
+const CLAP_S = 0.12;
+const CLAP_VOLUME = 5; // against the fanfare's: a clap is over before it's loud
+
+/** Hands meeting: a very short burst of noise. */
+export function playClap() {
+  const ctx = speaker();
+  if (!ctx) return;
+  const noise = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * CLAP_S), ctx.sampleRate);
+  const samples = noise.getChannelData(0);
+  for (let i = 0; i < samples.length; i++) samples[i] = (Math.random() * 2 - 1) * (1 - i / samples.length) ** 4;
+  const [source, band, gain] = [ctx.createBufferSource(), ctx.createBiquadFilter(), ctx.createGain()];
+  source.buffer = noise;
+  band.type = "bandpass";
+  band.frequency.value = 1300;
+  band.Q.value = 0.7;
+  gain.gain.value = CLAP_VOLUME;
+  source.connect(band).connect(gain).connect(out);
+  source.start();
 }
