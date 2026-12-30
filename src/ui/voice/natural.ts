@@ -8,13 +8,19 @@ import { DEVICE_VOICE, type Pace, PACES, voiceFolder } from "./voices";
 /** Below this many seconds of speech per second of work, a voice that keeps up in the test would stutter in a lesson. */
 const FAST_ENOUGH = 1.3;
 const SAMPLE_RATE = 24_000;
+/**
+ * Processor cores to use, once the page may use several (src/offline/sw.ts). A phone or tablet often has only two fast
+ * ones, and a third was barely quicker in most browsers. With two, the voice starts one more worker: starting several at
+ * the same moment can fail in Safari, and leave the voice waiting for ever (https://bugs.webkit.org/show_bug.cgi?id=322883).
+ */
+const CORES = 2;
 
 /** Why this device doesn't use the natural voice. Remembered, so it isn't downloaded and tried again on every visit. */
 export type Trouble = "slow" | "crashed";
 const TROUBLE_KEY = "tutor.voice.trouble";
 /** "slow", found while the voice could use several cores. */
 const SLOW_ANYWAY = "slow-anyway";
-/** The first time Pip opens, the page may use only one of the processor's cores. After that, several: see src/offline/sw.ts. */
+/** The first time Pip opens, the page may use only one of the processor's cores. After that, several. */
 const severalCores = () => globalThis.crossOriginIsolated === true;
 const STARTING_KEY = "tutor.voice.starting"; // still set after a reload if the page ran out of memory
 
@@ -127,6 +133,7 @@ async function load(signal: AbortSignal) {
       model: { weights: { q8 }, tokenizer, config },
       conditions: { duration_delta: PACES[wantedPace].stretch },
       cache: false, // download.ts keeps the files
+      threads: CORES,
     });
     speaker = wanted;
     await addVoice(made, wanted, signal);
