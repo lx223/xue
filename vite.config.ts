@@ -34,6 +34,9 @@ export default defineConfig(({ mode }) => ({
       },
     },
   },
+  // The browser tests run with the headers that the service worker gives the page (src/offline/sw.ts), so that they would
+  // notice something being blocked. e2e/offline.spec.ts covers the worker itself.
+  preview: { headers: mode === "e2e" ? { "cross-origin-opener-policy": "same-origin", "cross-origin-embedder-policy": "require-corp" } : {} },
   test: {
     globals: true,
     environment: "node",

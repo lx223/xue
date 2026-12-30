@@ -222,6 +222,7 @@ The live site's key is the GitHub Actions secret `VITE_POSTHOG_KEY` (repository 
 **Offline.** `src/offline/sw.ts` is the service worker. `src/offline/plugin.ts` builds it as `sw.js`, with the list of the release's files in it.
 - Once the lessons have loaded, it keeps the app (about 1 MB compressed), every picture in one file (350 KB) and the lessons the child needs. Later releases download only the files that changed.
 - Online, the page always comes from the network. With no connection, or after 3 seconds without an answer, the kept one opens.
+- It also adds two headers (`Cross-Origin-Opener-Policy` and `Cross-Origin-Embedder-Policy`), which GitHub Pages can't send. Browsers let a page use several of the processor's cores only with them, and Pip's voice is made faster that way. The first time Pip ever opens there is no worker yet, so the voice uses one core. In return, the browser blocks anything from another site that doesn't [allow it](https://web.dev/articles/coop-coep), so serve pictures, scripts and frames from our own site. The Playwright tests run with the same headers.
 - A `.wasm` file is kept once it has been used. Anything outside `assets/` and the pictures isn't touched, so large downloads such as a voice must look after themselves, in a cache of their own.
 
 **New versions.** Opening Pip online always gives the newest. A Pip that is left open looks for a new release every 15 minutes, and when it comes back to the front. When all of it has downloaded, the home screen and Grown-ups offer **Update**. It never shows during a lesson, and progress is kept.
@@ -403,7 +404,7 @@ A grown-up chooses Pip's voice at setup or in Grown-ups → Settings. There are 
 - The files (about 65 MB) are served from our own site. The app downloads them in the background in 2 MB pieces and keeps each piece, so a download that stops partway carries on at the next visit (`src/ui/voice/download.ts`, Cache API store `pip-voice`). They are too big for git: `npm run voice:fetch` puts them in `public/voice/`, and CI does that before each build. A build without them doesn't offer the choice.
 - The button in the top left corner of every child screen turns all of Pip's sound off or on (`setMuted` in `src/ui/speech.ts`), and the device remembers it. Without sound, a line still takes as long as it would to say, so that it can be read. The piano goes quiet too. The Hear buttons in Settings always play.
 - The download starts after the lessons are in, and gives way to them. There is none when the browser reports mobile data or data saving, or with `?mute=1`.
-- Pip uses the device's voice until the natural one is ready, and if it fails. If the device is too slow, or the page ran out of memory while starting the voice, that is remembered and Settings offers to try again (`src/ui/voice/natural.ts`).
+- Pip uses the device's voice until the natural one is ready, and if it fails. If the device is too slow, or the page ran out of memory while starting the voice, that is remembered and Settings offers to try again (`src/ui/voice/natural.ts`). A device that was too slow on one core gets another go once it can use several.
 - Phonon misreads some sums, fractions and money, so `src/ui/voice/spoken.ts` turns those into words first.
 - `public/voice-samples/` has a short recording of each voice for the Hear buttons, made with the same model.
 

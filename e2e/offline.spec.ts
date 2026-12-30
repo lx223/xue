@@ -97,6 +97,24 @@ test("Pip opens and teaches without the internet", async ({ page, site }) => {
   await settled(page);
 });
 
+test("from the second time Pip opens, he may use several of the processor's cores", async ({ page, site }) => {
+  const cores = () => page.evaluate(() => crossOriginIsolated);
+  await openAs(page, SAM);
+  expect(await cores()).toBe(false); // the site doesn't send the headers for it, as GitHub Pages doesn't
+  await savedForOffline(page);
+  await settled(page);
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Hi Sam!" })).toBeVisible();
+  expect(await cores()).toBe(true);
+
+  await settled(page);
+  site.goOffline();
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Hi Sam!" })).toBeVisible();
+  expect(await cores()).toBe(true);
+  await settled(page);
+});
+
 test("a new version is offered on the home screen, and keeps the child's progress", async ({ page, site }) => {
   await openAs(page, SAM);
   await savedForOffline(page);

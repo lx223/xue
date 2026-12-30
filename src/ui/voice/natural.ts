@@ -12,6 +12,10 @@ const SAMPLE_RATE = 24_000;
 /** Why this device doesn't use the natural voice. Remembered, so it isn't downloaded and tried again on every visit. */
 export type Trouble = "slow" | "crashed";
 const TROUBLE_KEY = "tutor.voice.trouble";
+/** "slow", found while the voice could use several cores. */
+const SLOW_ANYWAY = "slow-anyway";
+/** The first time Pip opens, the page may use only one of the processor's cores. After that, several: see src/offline/sw.ts. */
+const severalCores = () => globalThis.crossOriginIsolated === true;
 const STARTING_KEY = "tutor.voice.starting"; // still set after a reload if the page ran out of memory
 
 const store = (key: string, value: string | null) => {
@@ -38,7 +42,10 @@ let attempt: AbortController | undefined; // the download and start-up under way
 let slowLines = 0;
 
 export function voiceTrouble(): Trouble | null {
-  return stored(TROUBLE_KEY) as Trouble | null;
+  const why = stored(TROUBLE_KEY);
+  if (why === SLOW_ANYWAY) return "slow";
+  if (why === "slow" && severalCores()) return null; // too slow on one core: with several, it deserves another go
+  return why as Trouble | null;
 }
 
 /** On a phone connection, or with data saving on, don't fetch 65 MB nobody asked for. Only Chrome says which it is. */
@@ -82,7 +89,7 @@ function unload() {
 }
 
 function giveUp(why: Trouble) {
-  store(TROUBLE_KEY, why);
+  store(TROUBLE_KEY, why === "slow" && severalCores() ? SLOW_ANYWAY : why);
   unload();
 }
 
