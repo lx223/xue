@@ -25,7 +25,7 @@ export interface Mastery {
 // Spaced re-check intervals after each successful re-check (days). First re-check uses the unit's revisitAfterDays.
 const SPACING_DAYS = [7, 21, 60];
 
-export const isSecureOrBetter = (m?: Mastery) => m?.state === "secure" || m?.state === "learnt";
+export const isSecureOrBetter = (m?: Pick<Mastery, "state">) => m?.state === "secure" || m?.state === "learnt";
 
 /**
  * The lessons learnt so far, counted as they were at the time: ids to the lesson each one is part of now.
