@@ -35,7 +35,7 @@ import { setLook } from "./pip-look";
 import { PinCard } from "./pin/PinField";
 import type { ParentTab } from "./route";
 import { type Profile, services, subjectsFor } from "./services";
-import { SharingNotice, SharingSwitch } from "./Sharing";
+import { SharingSwitch } from "./Sharing";
 import { PianoReport } from "./piano/PianoReport";
 import { TablesReport } from "./tables/TablesReport";
 import { clearTimes } from "./time/learning-time";
@@ -105,8 +105,6 @@ export function ParentPage({ profile, onProfile, tab, onTab, onClose }: ParentPa
         )}
 
         {profile.dailyMinutes === undefined && <LimitNotice profile={profile} onProfile={onProfile} />}
-
-        {CAN_SHARE && profile.sharing === undefined && <SharingNotice onDone={() => onProfile({ ...profile, sharing: true })} />}
 
         <TabsPanel value="progress">
           {!profile.year && <AskYear profile={profile} onProfile={onProfile} />}
