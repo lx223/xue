@@ -5,7 +5,7 @@ import type { OutcomeGroup, OutcomeReport } from "./outcomes";
 /** curriculum/for-children/<subject>.json */
 export interface ChildWords {
   subject: string;
-  /** By the code in the outcomes' ids: "NPV". */
+  /** By the code of the strand, sub-strand or topic that holds the outcomes: "GEO", "CAL-MON". */
   groups: Record<string, { title: string; icon: string }>;
   /** Each outcome as the end of "I can …". */
   can: Record<string, string>;
@@ -47,8 +47,7 @@ export function canDo(report: OutcomeGroup[], words: ChildWords, open: (id: Unit
     next: o.toLearn.find(may),
   });
   return report
-    .map(({ outcomes }): CanDoGroup => {
-      const code = outcomes[0].id.split(".")[1];
+    .map(({ code, outcomes }): CanDoGroup => {
       const inState = (...states: OutcomeReport["state"][]) => outcomes.filter((o) => states.includes(o.state));
       return {
         code,

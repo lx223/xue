@@ -4,8 +4,9 @@
 //
 //   npm run curriculum:brief -- MA.NPV.9 EN.TRN.32      # these outcomes
 //   npm run curriculum:brief -- MA.Y2.NPV.4.k3          # the outcomes that a lesson teaches
-//   npm run curriculum:brief -- MA.NPV                  # a whole strand or sub-strand, one line for each outcome
-//   npm run curriculum:brief                            # every strand and sub-strand, with its code
+//   npm run curriculum:brief -- MA.CAL                  # a whole strand or sub-strand, one line for each outcome
+//   npm run curriculum:brief -- MA.CAL-MON              # one topic of it
+//   npm run curriculum:brief                            # every strand, sub-strand and topic, with its code
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -25,7 +26,8 @@ for (const file of ["nc2014", "nc2028", "eyfs"]) {
     }
 }
 
-const groups = new Map(); // "MA.NPV" to its titles, purpose and outcomes
+const groups = new Map(); // "MA.GEO" or "MA.CAL-MON" to its titles, purpose and outcomes
+const topicsOf = new Map(); // "MA.CAL" to the codes of its topics
 const outcomes = new Map();
 const lessonsOf = new Map(); // a lesson to the outcomes it teaches
 const titles = new Map(); // of lessons
@@ -35,19 +37,24 @@ for (const file of FILES) {
   const guide = read(`curriculum/for-agents/${file}.json`);
   const { lessons, partly } = read(`curriculum/lessons/${file}.json`);
   for (const [lesson, ids] of Object.entries(lessons)) lessonsOf.set(lesson, ids);
-  const walk = (node, path) => {
+  // A topic has the purpose of its sub-strand.
+  const walk = (node, path, purpose = guide.groups[node.code]) => {
+    const code = `${subject.subject}.${node.code}`;
+    if (node.topics) topicsOf.set(code, node.topics.map((t) => `${subject.subject}.${t.code}`));
     if (node.outcomes) {
-      const code = `${subject.subject}.${node.code}`;
-      groups.set(code, { path, ...guide.groups[node.code], ids: node.outcomes.map((o) => o.id) });
+      groups.set(code, { path, ...purpose, ids: node.outcomes.map((o) => o.id) });
       for (const o of node.outcomes) outcomes.set(o.id, { ...o, group: code, can: can[o.id], why: guide.why[o.id], partly: partly[o.id] });
     }
     for (const child of [...(node.strands ?? []), ...(node.subSubjects ?? []), ...(node.subStrands ?? [])]) walk(child, [...path, child.title]);
+    for (const topic of node.topics ?? []) walk(topic, [...path, topic.title], purpose);
   };
   walk(subject, [subject.title]);
   const maps = join("src/curriculum/data", file);
   for (const f of readdirSync(join(root, maps)))
     for (const o of read(join(maps, f)).objectives ?? []) for (const k of o.knowledge_points) titles.set(k.id, k.title);
 }
+const again = new Map(); // an outcome to the later ones that go over it again
+for (const { id, revisits = [] } of outcomes.values()) for (const r of revisits) again.set(r, [...(again.get(r) ?? []), id]);
 const teaching = (id) => [...lessonsOf].filter(([, ids]) => ids.includes(id)).map(([lesson]) => lesson);
 
 function printGroup(code) {
@@ -61,6 +68,7 @@ function printOutcome(id) {
   const { ids } = groups.get(o.group);
   const at = ids.indexOf(id);
   const near = (list) => list.map((n) => `  ${n}  ${outcomes.get(n).text}`).join("\n") || "  (none)";
+  const linked = (title, list) => (list?.length ? `\n${title}\n${near(list)}\n` : "");
   const lessons = teaching(id);
   console.log(`\n## ${id}  ${o.text}
 
@@ -71,8 +79,8 @@ Why it matters:
 
 Official words (the outcome is our wording of these):
 ${o.sources.map((s) => `  [${statements.get(s).label}; ${statements.get(s).years}] ${statements.get(s).text}`).join("\n")}
-
-Just before it in this strand:
+${linked("Goes over these again, so build on them and don't teach them as new:", o.revisits)}${linked("Gone over again later in:", again.get(id))}
+Just before it in this group:
 ${near(ids.slice(Math.max(0, at - 2), at))}
 Just after it:
 ${near(ids.slice(at + 1, at + 3))}
@@ -81,9 +89,9 @@ Lessons that teach it: ${lessons.length ? `\n${lessons.map((l) => `  ${l}  ${tit
 }
 
 const asked = process.argv.slice(2);
-if (!asked.length) for (const [code, { path, ids }] of groups) console.log(`${code.padEnd(8)}  ${path.join(" > ")} (${ids.length})`);
+if (!asked.length) for (const [code, { path, ids }] of groups) console.log(`${code.padEnd(12)}  ${path.join(" > ")} (${ids.length})`);
 let shown; // the group printed last, so that its purpose isn't repeated
-for (const id of asked) {
+for (const id of asked.flatMap((a) => topicsOf.get(a) ?? a)) {
   if (groups.has(id)) {
     for (const o of printGroup(id)) console.log(`\n${o}  ${outcomes.get(o).text}${teaching(o).length ? "" : "  [no lesson]"}\n    Why: ${outcomes.get(o).why}`);
   } else if (outcomes.has(id) || lessonsOf.has(id)) {
@@ -94,7 +102,7 @@ for (const id of asked) {
       printOutcome(o);
     }
   } else {
-    console.error(`"${id}" isn't an outcome (MA.NPV.9), a lesson (MA.Y2.NPV.4.k3) or a strand (MA.NPV).`);
+    console.error(`"${id}" isn't an outcome (MA.NPV.9), a lesson (MA.Y2.NPV.4.k3) or a strand or topic (MA.CAL, MA.CAL-MON).`);
     process.exitCode = 1;
   }
 }

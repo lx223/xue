@@ -37,7 +37,7 @@ const label = ({ sources }) => {
 /** Every outcome under a node, with the titles above it. */
 function* outcomes(node, path = []) {
   for (const o of node.outcomes ?? []) yield { ...o, path: path.join(" > ") };
-  for (const child of [...(node.subSubjects ?? []), ...(node.strands ?? []), ...(node.subStrands ?? [])])
+  for (const child of [...(node.subSubjects ?? []), ...(node.strands ?? []), ...(node.subStrands ?? []), ...(node.topics ?? [])])
     yield* outcomes(child, [...path, child.title]);
 }
 

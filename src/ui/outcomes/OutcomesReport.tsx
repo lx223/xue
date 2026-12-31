@@ -73,7 +73,7 @@ export function OutcomesReport({ subject, events, curriculum }: { subject: strin
           <h3>{strand}</h3>
           <Accordion multiple className="oc-groups">
             {inside.map((g) => (
-              <Group key={g.path.join()} group={g} />
+              <Group key={g.code} group={g} />
             ))}
           </Accordion>
         </div>
@@ -93,9 +93,9 @@ function byStrand(groups: OutcomeGroup[]) {
   return out;
 }
 
-function Group({ group: { path, outcomes, tally } }: { group: OutcomeGroup }) {
+function Group({ group: { code, path, outcomes, tally } }: { group: OutcomeGroup }) {
   return (
-    <AccordionItem value={path.join()}>
+    <AccordionItem value={code}>
       <AccordionHeader>
         <AccordionTrigger>
           <span className="oc-title">{path.slice(1).join(": ") || path[0]}</span>
@@ -112,6 +112,7 @@ function Group({ group: { path, outcomes, tally } }: { group: OutcomeGroup }) {
               <div>
                 {o.text}
                 <div className="gu-fine">{about(o)}</div>
+                {o.revisits.length > 0 && <div className="gu-fine">Goes over earlier work again: {o.revisits.map((r) => `“${r}”`).join(" and ")}.</div>}
                 {o.partly && <div className="gu-fine">Pip teaches part of this. {o.partly}.</div>}
               </div>
               <span className="gu-badge" data-tone={STATE[o.state].tone}>

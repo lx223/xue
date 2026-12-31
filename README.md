@@ -272,9 +272,9 @@ There is no service worker in `npm run dev`. To try it, run `npm run build` and 
 
 It has two forms, one for each reader: `for-children/` says each outcome in a child's words, and `for-agents/` says why it matters. `npm run curriculum:brief -- <id>` puts together what to know before designing a lesson.
 
-**What I can do**, on each subject's page, is the children's form (`src/ui/outcomes/CanDo.tsx`, `src/core/outcomes/can-do.ts`). For each strand it shows a star for every outcome learnt, what the child is still learning, and up to three that could come next from their year. Tapping a star makes Pip say it, and tapping the others opens the next lesson. It never counts what is left. An outcome that Pip teaches only part of gets its star once its lessons are learnt, and only grown-ups are told what is missing.
+**What I can do**, on each subject's page, is the children's form (`src/ui/outcomes/CanDo.tsx`, `src/core/outcomes/can-do.ts`). For each strand (or topic, where a strand is long) it shows a star for every outcome learnt, what the child is still learning, and up to three that could come next from their year. Tapping a star makes Pip say it, and tapping the others opens the next lesson. It never counts what is left. An outcome that Pip teaches only part of gets its star once its lessons are learnt, and only grown-ups are told what is missing.
 
-**Grown-ups → Progress** shows it for each of the child's subjects: every strand and outcome, with where the child is on each. `src/core/outcomes` works that out from the lessons that teach an outcome:
+**Grown-ups → Progress** shows it for each of the child's subjects: every strand, topic and outcome, with where the child is on each. `src/core/outcomes` works that out from the lessons that teach an outcome:
 
 | Label | When |
 |---|---|

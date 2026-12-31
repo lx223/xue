@@ -69,7 +69,7 @@ test("the progress page shows the curriculum, with where the child is", async ({
   for (const name of ["English", "Science"]) await expect(page.getByRole("region", { name, exact: true }).getByText(/^0 of \d+ outcomes learnt\.$/)).toBeVisible();
 
   await maths.getByLabel("Outcomes to show").selectOption("Started");
-  await maths.getByRole("button", { name: /^Number and place value/ }).click();
+  await maths.getByRole("button", { name: /^Number and place value: Whole numbers/ }).click();
   const outcomes = maths.getByRole("listitem");
   await expect(outcomes.first()).toContainText("Learning");
   await expect(outcomes.first()).toContainText("Usually Year");

@@ -10,15 +10,18 @@ export interface Outcome {
   text: string;
   /** Ids of the official statements behind it, such as "14:MA.Y2.MD.1". */
   sources: string[];
+  /** Earlier outcomes that this one goes over again. */
+  revisits?: string[];
 }
 
-/** A sub-subject, strand or sub-strand. */
+/** A sub-subject, strand, sub-strand or topic. */
 export interface OutcomeNode {
   code: string;
   title: string;
   subSubjects?: OutcomeNode[];
   strands?: OutcomeNode[];
   subStrands?: OutcomeNode[];
+  topics?: OutcomeNode[];
   outcomes?: Outcome[];
 }
 
@@ -54,6 +57,8 @@ export interface OutcomeReport {
   years: string[];
   /** Set when it is in only one version of the national curriculum. */
   only?: "current" | "draft";
+  /** The words of the earlier outcomes that it goes over again. */
+  revisits: string[];
 }
 
 export interface Tally {
@@ -64,17 +69,22 @@ export interface Tally {
   noLesson: number;
 }
 
-/** Outcomes that sit together, under the titles above them: ["Number and algebra", "Calculation"]. */
+/** Outcomes that sit together, under the titles above them: ["Number and algebra", "Calculation", "Money"]. */
 export interface OutcomeGroup {
+  /** Of the strand, sub-strand or topic. */
+  code: string;
   path: string[];
   outcomes: OutcomeReport[];
   tally: Tally;
 }
 
-/** Every outcome under a node, by the strand or sub-strand it is in, in the order of the file. */
-export function groupsOf(node: Omit<OutcomeNode, "code">, path: string[] = []): { path: string[]; outcomes: Outcome[] }[] {
-  const below = [...(node.subSubjects ?? []), ...(node.strands ?? []), ...(node.subStrands ?? [])];
-  return [...(node.outcomes?.length ? [{ path, outcomes: node.outcomes }] : []), ...below.flatMap((n) => groupsOf(n, [...path, n.title]))];
+/** Every outcome under a node, by the strand, sub-strand or topic it is in, in the order of the file. */
+export function groupsOf(node: Omit<OutcomeNode, "code">, above: string[] = []): { code: string; path: string[]; outcomes: Outcome[] }[] {
+  const below = [...(node.subSubjects ?? []), ...(node.strands ?? []), ...(node.subStrands ?? []), ...(node.topics ?? [])];
+  return below.flatMap((n) => {
+    const path = [...above, n.title];
+    return [...(n.outcomes?.length ? [{ code: n.code, path, outcomes: n.outcomes }] : []), ...groupsOf(n, path)];
+  });
 }
 
 /** The school years in a statement's id: "28:SC.Y3-6.ATT.1" is Y3 to Y6. Early years statements are for Reception. */
@@ -131,8 +141,10 @@ export function outcomeReport(subject: SubjectOutcomes, { lessons, partly }: Out
   for (const [lesson, ids] of Object.entries(lessons)) {
     for (const id of ids) teaching.set(id, [...(teaching.get(id) ?? []), { lesson, state: states.get(lesson) ?? "unknown" }]);
   }
-  return groupsOf(subject).map(({ path, outcomes }) => {
-    const reports = outcomes.map(({ id, text, sources }): OutcomeReport => {
+  const groups = groupsOf(subject);
+  const texts = new Map(groups.flatMap((g) => g.outcomes.map((o) => [o.id, o.text])));
+  return groups.map(({ code, path, outcomes }) => {
+    const reports = outcomes.map(({ id, text, sources, revisits = [] }): OutcomeReport => {
       const own = teaching.get(id) ?? [];
       const years = new Set(sources.flatMap(yearsOf));
       return {
@@ -144,8 +156,9 @@ export function outcomeReport(subject: SubjectOutcomes, { lessons, partly }: Out
         partly: partly[id],
         years: YEARS.filter((y) => years.has(y)),
         only: versionOf(sources),
+        revisits: revisits.map((r) => texts.get(r) ?? r),
       };
     });
-    return { path, outcomes: reports, tally: tallyOf(reports) };
+    return { code, path, outcomes: reports, tally: tallyOf(reports) };
   });
 }
