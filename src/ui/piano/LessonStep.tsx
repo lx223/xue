@@ -292,7 +292,7 @@ const PLAY_ALONG_BPM = 72;
 const KEEP = 32;
 
 function MakeStep({ step: { line, among, count }, lesson, instrument, onNext }: StepProps<"make">) {
-  const [played, setPlayed] = useState<{ midi: Midi; seconds: number }[]>([]);
+  const played = useRef<{ midi: Midi; seconds: number }[]>([]); // not state: keys struck together come before the next render
   const [mark, setMark] = useState<Mark>();
   const [tune, setTune] = useState(() => madeUp([]));
   // Pip's own piano would only confuse the microphone, and spoil a bear and a bird.
@@ -300,7 +300,7 @@ function MakeStep({ step: { line, among, count }, lesson, instrument, onNext }: 
   const band = usePipPlays(PLAY_ALONG.score, { bpm: PLAY_ALONG_BPM, backing: backingFor(PLAY_ALONG) });
   const replay = usePipPlays(tune, { bpm: 60, tune: true });
   const trust = useTrust(instrument);
-  const enough = played.length >= count;
+  const enough = tune.notes.length >= count;
 
   const onPlay = (p: Played) => {
     if (instrument.heard === "mic" && replay.wasPip(p)) return "pip";
@@ -309,9 +309,8 @@ function MakeStep({ step: { line, among, count }, lesson, instrument, onNext }: 
     const good = inGroup(among, p.midi);
     setMark((was) => ({ midi: p.midi, kind: good ? "right" : "heard", n: (was?.n ?? 0) + 1 }));
     if (!good) return false;
-    const next = [...played, { midi: p.midi, seconds: performance.now() / 1000 - p.ago }].slice(-KEEP);
-    setPlayed(next);
-    setTune(madeUp(next));
+    played.current = [...played.current, { midi: p.midi, seconds: performance.now() / 1000 - p.ago }].slice(-KEEP);
+    setTune(madeUp(played.current));
     return true;
   };
   const hear = () => {
@@ -336,7 +335,7 @@ function MakeStep({ step: { line, among, count }, lesson, instrument, onNext }: 
       }
       keys={<Keys instrument={instrument} letters={lettersFor(lesson)} mark={mark} glow={replay.playing && tune.notes[replay.note] ? [tune.notes[replay.note].midi] : []} onPlay={onPlay} />}
     >
-      <MadeUp notes={tune.notes.map((n) => n.midi)} now={replay.playing ? replay.note : undefined} room={Math.max(count, played.length)} />
+      <MadeUp notes={tune.notes.map((n) => n.midi)} now={replay.playing ? replay.note : undefined} room={Math.max(count, tune.notes.length)} />
     </Frame>
   );
 }

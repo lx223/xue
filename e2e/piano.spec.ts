@@ -13,7 +13,7 @@ async function openPiano(page: Page) {
 }
 const nextButton = (page: Page) => page.getByRole("button", { name: "Next" });
 
-/** Stands in for a keyboard on a cable. Give back a way to strike its keys. */
+/** Stands in for a keyboard on a cable. Gives back a way to strike its keys, one or several at once. */
 async function fakeKeyboard(page: Page) {
   await page.addInitScript(() => {
     const w = window as PianoWindow;
@@ -29,7 +29,7 @@ async function fakeKeyboard(page: Page) {
     };
     Object.defineProperty(navigator, "requestMIDIAccess", { value: () => Promise.resolve(access), configurable: true });
   });
-  return (m: Midi) => page.evaluate((n) => (window as PianoWindow).strike!(n), m);
+  return (...keys: Midi[]) => page.evaluate((all) => all.forEach((m) => (window as PianoWindow).strike!(m)), keys);
 }
 
 async function plugIn(page: Page) {
@@ -42,13 +42,13 @@ async function plugIn(page: Page) {
 const IN_GROUP: Record<Group, Midi> = { any: 62, low: 48, high: 72, black: 66, c: 60 };
 
 /** A whole lesson, playing what it asks for. A step that goes well moves on by itself. */
-async function playLesson(page: Page, id: string, strike: (m: Midi) => Promise<void>) {
+async function playLesson(page: Page, id: string, strike: (...keys: Midi[]) => Promise<void>) {
   const lesson = lessonById(id);
   await page.getByRole("button", { name: new RegExp(`${lesson.title} ${lesson.about}`) }).click();
   for (const step of stepsFor(lesson, makeRng(1))) {
     await expect(page.locator(".bubble")).toContainText(step.line);
     await expectFits(page, step.line);
-    if (step.kind === "try" || step.kind === "make") for (let i = 0; i < step.count; i++) await strike(IN_GROUP[step.among]);
+    if (step.kind === "try" || step.kind === "make") await strike(...Array<Midi>(step.count).fill(IN_GROUP[step.among])); // a small child may well play them all at once
     else if (step.kind === "pick") await page.getByRole("group", { name: "answers" }).getByRole("button", { name: step.options[step.answer].text }).click();
     else if (step.kind === "hand") await page.getByRole("button", { name: "I did it!" }).click();
     else if (step.kind !== "look") for (const n of parseScore(step.tune).notes) await strike(n.midi);
