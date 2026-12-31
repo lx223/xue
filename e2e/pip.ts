@@ -88,7 +88,7 @@ export const sent = (page: Page): Sent[] =>
   });
 
 interface Options {
-  /** Also offer what is hidden from children for now, such as computing and the piano (src/ui/offered.ts), to test that it still works. */
+  /** Also offer what is hidden from children for now, such as computing (src/ui/offered.ts), to test that it still works. */
   everything: boolean;
 }
 

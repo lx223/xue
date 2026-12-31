@@ -6,8 +6,6 @@ import { songById } from "../src/core/piano/songs";
 import { makeRng } from "../src/core/util/rng";
 import { expect, expectFits, history, openAs, openGrownUps, SAM, test } from "./pip";
 
-test.use({ everything: true }); // hidden from children for now
-
 type PianoWindow = Window & { plugInKeyboard?: () => void; strike?: (m: Midi) => void };
 
 async function openPiano(page: Page) {

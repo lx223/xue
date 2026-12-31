@@ -64,7 +64,7 @@ test("a grown-up can turn subjects off, but not all of them", async ({ page }) =
   await subject("English").click();
   await page.getByRole("button", { name: "Back to Pip" }).click();
 
-  await expect(page.getByRole("group", { name: "Subjects" }).getByRole("button")).toHaveCount(1);
+  await expect(page.getByRole("group", { name: "Subjects" }).getByRole("button")).toHaveText([/Maths/, /Piano/]);
   await openSubject(page, "Maths");
 });
 

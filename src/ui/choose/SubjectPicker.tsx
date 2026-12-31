@@ -1,5 +1,5 @@
-// The subjects, on the home screen. One is Pip's pick, and the child may choose any. The piano and the story of the year are
-// here too when they are offered (offered.ts).
+// The subjects, on the home screen. One is Pip's pick, and the child may choose any. The piano has a
+// card beside them. The story of the year is here too when it is offered (offered.ts).
 import { lazy, Suspense, useMemo } from "react";
 import { startedJourneys, viewJourney } from "../../core/journeys/journeys";
 import { nextChapter, storylinesFor } from "../../core/journeys/storylines";

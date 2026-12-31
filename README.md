@@ -2,7 +2,7 @@
 
 A web app a 6–7 year old opens on their own. Pip, the buddy, finds something they haven't learnt yet, teaches it in a short animated episode with "your turn" moments, practises it, checks it, and re-checks it days later to prove it stuck.
 
-It has lessons in Maths, English, Science and Computing (see "Subjects"). Computing, the piano and the stories are hidden from children for now (see "What children are offered"). The curriculum is a map of knowledge points, Reception to Year 13. Knowledge points without content are skipped. To see how much of a year is written, run `npm run content:coverage -- --subject EN --year Y1`. CI keeps the finished years complete (`.github/workflows/ci.yml`). Packs are drafts (`meta.reviewed: false`): no teacher has reviewed them yet.
+It has lessons in Maths, English, Science and Computing (see "Subjects"). Computing and the stories are hidden from children for now (see "What children are offered"). The curriculum is a map of knowledge points, Reception to Year 13. Knowledge points without content are skipped. To see how much of a year is written, run `npm run content:coverage -- --subject EN --year Y1`. CI keeps the finished years complete (`.github/workflows/ci.yml`). Packs are drafts (`meta.reviewed: false`): no teacher has reviewed them yet.
 
 The parent picks the child's school year at setup. The first time the child opens Maths that year, a short adaptive quick check of maths (at most 10 items) looks for gaps in earlier years. The quick check can be skipped at any point with **Skip warm-up**, and isn't offered again for that year. After that the child is taught their own year. Earlier years are offered only where a gap was found, and later years only once everything taught up to them is secure. All subjects are on by default. A grown-up can turn some off in Grown-ups → Settings.
 
@@ -362,7 +362,7 @@ A subject is a two-letter code: `MA`, `EN`, `SC` or `CO`. To add one, put its na
 
 ### What children are offered
 
-`src/ui/offered.ts` lists what is offered: maths, English and science since 2026-12-31. Computing, the piano and the stories are hidden from children. Their lessons, a child's progress in them and their tests are all kept, and computing is still in Grown-ups → Content. To bring something back, add it to that file. The stories come back with computing.
+`src/ui/offered.ts` lists what is offered: maths, English, science and the piano. Since 2026-12-31, computing and the stories are hidden from children. Their lessons, a child's progress in them and their tests are all kept, and computing is still in Grown-ups → Content. To bring something back, add it to that file. The stories come back with computing.
 
 - A link to something hidden leads home. A subject a grown-up had switched off stays off when it comes back.
 - Tests of what is hidden use `test.use({ everything: true })`.
@@ -405,7 +405,7 @@ To change the flow, edit `src/core/session/flows.ts`.
 
 ## Piano
 
-**Piano** is hidden from children for now (see "What children are offered"). When offered, it has a card of its own beside the subjects. It teaches a complete beginner of any year. Nine lessons go from finding middle C to tunes for both hands, one new finger or rhythm at a time, with 19 songs. The order follows the usual first piano book.
+**Piano** has a card of its own beside the subjects. It teaches a complete beginner of any year. Nine lessons go from finding middle C to tunes for both hands, one new finger or rhythm at a time, with 19 songs. The order follows the usual first piano book.
 
 - **Two ways to play.** The first time, the child chooses:
   - **Keys on the screen**, for a child with no piano. A phone held upright shows only the keys a song needs, so each is wide enough to tap.
