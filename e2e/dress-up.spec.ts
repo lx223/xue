@@ -207,3 +207,61 @@ test("nothing moves under a child's finger when the browser turns out not to dra
   await expect(dressUp(page)).toHaveCount(0);
   expect(await choose.boundingBox()).toEqual(before);
 });
+
+test("a child plays with Pip on the opening page: a high five, a turn, then a move they have collected", async ({ page }) => {
+  await openAs(page, SAM, [PLACED, { type: "move_chosen", move: "floss" }]);
+  const threeD = await in3D(page);
+  const pip = page.locator(".home-pip");
+  const move = page.locator(".home-pip .buddy-3d");
+  const ask = page.locator(".home-ask");
+  const maths = page.getByRole("button", { name: /^Maths/ });
+  const before = await maths.boundingBox();
+  await expect(pip).toHaveAccessibleName("Play with Pip");
+  await pip.click();
+  if (!threeD) {
+    await expect(ask).toContainText("That tickles!");
+    return;
+  }
+  await expect(move).toHaveAttribute("data-move", "high-five");
+  await expect(ask).toContainText("High five!");
+  expect(await maths.boundingBox(), "nothing moves under a child's finger").toEqual(before);
+  await expect(pip).toHaveAccessibleName("Give Pip a high five");
+  await pip.click();
+  await expect(page.locator(".pip-play[data-met]")).toBeVisible();
+  await expect(move).not.toHaveAttribute("data-move"); // Pip goes back to waving
+
+  // Turning Pip is not a tap.
+  const box = (await pip.boundingBox())!;
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 60, y, { steps: 4 });
+  await page.mouse.up();
+  await expect(pip).toHaveAccessibleName("Play with Pip");
+  await expect(ask).toHaveText("What shall we learn?");
+
+  await pip.click();
+  await expect(ask).toContainText(/tickles/);
+  await pip.press("Enter"); // the only greeting is the high five
+  await expect(move).toHaveAttribute("data-move", "high-five");
+  await pip.click();
+  await expect(page.locator(".pip-play[data-met]")).toBeVisible();
+  await pip.click();
+  await expect(move).toHaveAttribute("data-move", "floss");
+  await expect(ask).toContainText("Floss dance!");
+});
+
+test("a new child can play with Pip before anything is set up", async ({ page }) => {
+  await openPip(page);
+  const threeD = await has3D(page);
+  const pip = page.locator(".dr-spinner");
+  await pip.click();
+  await expect(page.locator(".bubble")).toContainText(threeD ? "High five!" : "That tickles!");
+  if (threeD) {
+    await expect(pip).toHaveAccessibleName("Give Pip a high five");
+    await page.getByRole("button", { name: "Pink" }).click(); // choosing goes first
+    await expect(pip).toHaveAccessibleName("Play with Pip");
+  }
+  await chooseYourPip(page);
+  await expect(page.getByLabel("Child's first name")).toBeVisible();
+});

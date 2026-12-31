@@ -3,7 +3,7 @@ import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Box3, type Object3D } from "three";
 import { BODIES, COLOURS, DECORATIONS, findDecoration, type Look, OUTFITS, PLAIN, playing, SLOTS, wearing } from "../src/core/pip/decorations";
-import { DANCES, FIRST_MOVE, GREETINGS, moveFor, type MoveId, MOVES } from "../src/core/pip/moves";
+import { DANCES, FIRST_MOVE, GREETINGS, moveFor, type MoveId, MOVES, playFor } from "../src/core/pip/moves";
 import { FACTS_PER_CHOICE, onlyOwned, toggle, wardrobe } from "../src/core/pip/wardrobe";
 import type { TutorEvent, TutorEventBody } from "../src/core/events/types";
 import { ALL_FACTS } from "../src/core/tables/facts";
@@ -156,6 +156,14 @@ describe("the catalogue", () => {
       expect(show(look, FIRST_MOVE, "floss").filter((m) => m.dance).length, "often enough to be seen soon").toBeGreaterThanOrEqual(10);
       expect(new Set(show(look, FIRST_MOVE, "floss").flatMap((m) => m.dance ?? []))).toEqual(new Set(["floss"]));
     }
+  });
+
+  it("answers taps with a greeting, then a celebration, from the moves the child has", () => {
+    const taps = (...ids: MoveId[]) => Array.from({ length: 60 }, (_, turn) => playFor(turn, new Set(ids)));
+    for (const [i, m] of taps(FIRST_MOVE).entries()) expect(m.greeting?.id ?? m.dance).toBe(i % 2 ? undefined : FIRST_MOVE);
+    expect(new Set(taps(FIRST_MOVE, "floss").flatMap((m) => m.dance ?? []))).toEqual(new Set(["floss"]));
+    const all = taps(...MOVES.map((m) => m.id));
+    expect(new Set(all.flatMap((m) => m.dance ?? m.greeting?.id ?? []))).toEqual(new Set(MOVES.map((m) => m.id)));
   });
 
   it("has outfits whose pieces can all be worn together, with clothes and shoes", () => {

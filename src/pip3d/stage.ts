@@ -38,6 +38,8 @@ export interface PipView {
   show(next: Partial<Shown>): void;
   /** Turn Pip by hand, in radians. */
   turnBy(angle: number): void;
+  /** Turn the shortest way to face the child. */
+  front(): void;
   /** Turn smoothly by this much more. */
   spin(angle: number): void;
   hop(): void;
@@ -137,6 +139,7 @@ export class Stage {
           Object.assign(v, next);
         }),
       turnBy: (a) => change(() => (v.turn = v.turnTo = v.turn + a)),
+      front: () => change(() => (v.turnTo = Math.round(v.turn / (2 * Math.PI)) * 2 * Math.PI)),
       spin: (a) => change(() => (v.turnTo += a)),
       hop: () => change(() => (v.hopSince = performance.now())),
       dispose: () => {

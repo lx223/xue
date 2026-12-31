@@ -148,6 +148,8 @@ The child chooses what Pip is, such as a unicorn, a robot or the Monkey King, an
 
 Children collect decorations by learning, and dress Pip in them. Pip wears them on every screen, lessons included. They collect dances and greetings the same way, and Pip does those after a right answer.
 
+Where Pip waits for the child, Pip can be played with (`src/ui/PlayPip.tsx`): on the home screen, the child's first pages and Dress up Pip. Dragging sideways turns Pip round. On the first two, a tap brings a greeting that the child can tap again to join in with, and the next tap a dance, the costume's pose or a hop (`playFor` in `src/core/pip/moves.ts`). Only moves the child has collected are used, so a tap never gives one away. In Dress up Pip, a tap is a hop and a spin. When the day's time is up, Pip stays asleep.
+
 - **Earning** (`src/core/pip/wardrobe.ts`): a new child has one choice. Each lesson learnt gives one more, and so does every fifth times tables fact learnt. Two lessons that were later joined into one still count as two.
 - **Outfits** (`OUTFITS` in `src/core/pip/decorations.ts`): some decorations make a set, such as an astronaut's helmet, suit, boots, rocket pack and flag. The pieces are earned one at a time like the rest, and can be mixed. A child can try a whole outfit on at any time, and Pip puts it all on when the last piece is kept. Every child is offered every outfit.
 - **Nezha and Wukong** are both outfits and bodies. They are from the old Chinese stories *Investiture of the Gods* and *Journey to the West*, not from any film or game. `src/ui/speech.ts` spells their names out for an English voice.
