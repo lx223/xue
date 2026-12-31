@@ -1,9 +1,8 @@
 // What Pip hears from the child's own piano, as it happens: how loud it is, which key it was, and whether that was right.
 import { useEffect, useRef, useState } from "react";
-import { keyName, type Midi } from "../../core/piano/notes";
+import { isWhite, keyName, type Midi } from "../../core/piano/notes";
 import type { Instrument } from "./instrument";
-import { Keyboard, type Mark } from "./Keyboard";
-import { keyRange } from "./size";
+import { Keyboard, type Letters, type Mark } from "./Keyboard";
 
 /** "unclear": there is sound, but no note in it. "nothing": it has been quiet for a long time. */
 type Sense = "listening" | "talking" | "unclear" | "nothing";
@@ -25,15 +24,14 @@ const TEXT: Record<Sense, string> = {
 
 interface HearingProps {
   instrument: Instrument;
-  /** Every note the keyboard picture should have room for. */
-  notes: Midi[];
   /** The key to play next, if the child may see it. */
   glow?: Midi[];
   /** The key that Pip heard last, and what it thought of it. */
   mark?: Mark;
+  letters?: Letters;
 }
 
-export function Hearing({ instrument, notes, glow = [], mark }: HearingProps) {
+export function Hearing({ instrument, glow, mark, letters = "letters" }: HearingProps) {
   const { heard, last, hearing } = instrument;
   const meter = useRef<HTMLSpanElement>(null);
   const [sense, setSense] = useState<Sense>("listening");
@@ -60,7 +58,8 @@ export function Hearing({ instrument, notes, glow = [], mark }: HearingProps) {
     return () => clearInterval(timer);
   }, [heard, hearing]);
 
-  const said = fresh && last ? `I heard ${keyName(last.midi)}${mark?.kind === "right" ? " ✓" : ""}` : heard === "mic" ? TEXT[sense] : "Play your keyboard!";
+  const name = (m: Midi) => (letters === "fingers" && !isWhite(m) ? "a black key" : keyName(m)); // sharps come later
+  const said = fresh && last ? `I heard ${name(last.midi)}${mark?.kind === "right" ? " ✓" : ""}` : heard === "mic" ? TEXT[sense] : "Play your keyboard!";
   return (
     <div className="pn-hearing" data-mark={(fresh && mark?.kind) || undefined}>
       <p className="pn-heard">
@@ -81,7 +80,7 @@ export function Hearing({ instrument, notes, glow = [], mark }: HearingProps) {
           {heard === "mic" && sense === "nothing" && !fresh && hearing.current.microphone && <small>Microphone: {hearing.current.microphone}</small>}
         </span>
       </p>
-      <Keyboard {...keyRange(true, notes)} letters="all" glow={glow} mark={fresh ? mark : undefined} />
+      <Keyboard letters={letters} glow={glow} mark={fresh ? mark : undefined} />
     </div>
   );
 }

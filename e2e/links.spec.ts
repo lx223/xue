@@ -80,7 +80,7 @@ test("a refresh keeps every other screen too", async ({ page }) => {
 });
 
 test("the piano keeps its screens at a refresh", async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem("tutor.piano.v1", JSON.stringify({ heard: "screen" })));
+  await page.addInitScript(() => localStorage.setItem("tutor.piano.v1", JSON.stringify({ heard: "child" })));
   await openAs(page, SAM);
   await press(page, /^Piano/);
   await press(page, /^Hot Cross Buns/);

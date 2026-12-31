@@ -28,7 +28,7 @@ export function PianoReport({ events }: { events: TutorEvent[] }) {
               ))}
             </ul>
           )}
-          <p className="gu-fine">Each song has three stars: played with help, read from the notes alone, and played in time.</p>
+          <p className="gu-fine">Each song has three stars: played with help, played without it, and played in time.</p>
           <p className="gu-fine">
             Piano sounds: <a href="https://archive.org/details/SalamanderGrandPianoV3">Salamander Grand Piano</a> by Alexander Holm,{" "}
             <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.

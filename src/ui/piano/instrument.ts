@@ -1,4 +1,4 @@
-// What the child plays on: the keys on the screen, or their own piano or keyboard, and how Pip hears that one.
+// How Pip hears the child's own piano or keyboard.
 import { useEffect, useRef, useState } from "react";
 import type { Midi } from "../../core/piano/notes";
 import { stillLearning } from "../time/learning-time";
@@ -7,7 +7,8 @@ import { micProblem, type MicProblem } from "./mic-help";
 import { pressKey } from "./sound";
 
 /** "child": Pip can't hear, so the child says when they have played. */
-export type Heard = "screen" | "midi" | "mic" | "child";
+export type Heard = (typeof HEARD)[number];
+const HEARD = ["midi", "mic", "child"] as const;
 
 export interface Choice {
   heard: Heard;
@@ -20,7 +21,8 @@ const KEY = "tutor.piano.v1";
 export function loadChoice(): Choice | null {
   try {
     const raw = localStorage.getItem(KEY);
-    return raw ? (JSON.parse(raw) as Choice) : null;
+    const choice = raw ? (JSON.parse(raw) as Choice) : null;
+    return choice && HEARD.includes(choice.heard) ? choice : null; // there used to be keys on the screen: ask again
   } catch {
     return null;
   }
@@ -34,15 +36,13 @@ function saveChoice(c: Choice) {
   }
 }
 
-/** Gets each note from the child's own piano, and says whether it was the one to play. */
-type Audience = (p: Played) => boolean;
+/** Gets each note from the child's own piano, and says whether it was the one to play. "pip": the microphone heard Pip's own playing. */
+type Audience = (p: Played) => boolean | "pip";
 
 /** "off": the microphone isn't needed yet. "waiting": asking for permission, or no keyboard is plugged in yet. */
 export type EarState = "off" | "waiting" | "ready" | "refused";
 
 export interface Instrument extends Choice {
-  /** The child's own piano or keyboard, so no keys on the screen. */
-  own: boolean;
   state: EarState;
   /** Why the microphone was refused. */
   problem?: MicProblem;
@@ -83,6 +83,7 @@ export function useInstrument(): Instrument | (Pick<Instrument, "choose" | "rest
     const onNote = (played: Played) => {
       if (!live) return false;
       const took = audience.current?.(played) ?? false;
+      if (took === "pip") return false;
       if (!took && !played.sure) return false;
       const m = played.midi;
       stillLearning(); // nobody touches the screen to play their own piano
@@ -131,7 +132,7 @@ export function useInstrument(): Instrument | (Pick<Instrument, "choose" | "rest
   if (!choice) return { choose, rest, heard: null };
   // A refused cable leaves the child telling Pip, so the course still works. For the microphone, WhenListening offers that.
   const now = choice.heard === "midi" && state === "refused" ? "child" : choice.heard;
-  return { ...choice, heard: now, own: choice.heard !== "screen", state, problem, last, hearing, choose, ask, rest, audience };
+  return { ...choice, heard: now, state, problem, last, hearing, choose, ask, rest, audience };
 }
 
 /** Get the notes from the child's own piano while this component is showing. */

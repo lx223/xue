@@ -1,7 +1,7 @@
 // The piano: choose what to play on, then the lessons and their songs. Lessons run in LessonRunner, songs in SongScreen.
 import { Button } from "@ui-sdk/react/button";
 import { useEffect, useState } from "react";
-import { LESSONS } from "../../core/piano/course";
+import { type Lesson, LESSONS, PARTS } from "../../core/piano/course";
 import { keyName } from "../../core/piano/notes";
 import { computePiano, nextUp, type PianoProgress, starsFor, WAYS } from "../../core/piano/progress";
 import { type SongId, songById, SONGS } from "../../core/piano/songs";
@@ -78,35 +78,50 @@ function PianoHome({ instrument, onPlace, onExit }: { instrument: Instrument; on
         ✕
       </Button>
       <h1>Piano</h1>
-      <BuddySays line={next.kind === "lesson" ? next.lesson.title + "! Shall we?" : `Let's play ${songById(next.song).title}!`} size={110} />
+      <BuddySays line={next.kind === "lesson" ? `${next.lesson.title}! Shall we play?` : `Let's play ${songById(next.song).title}!`} size={110} />
       <Button className="btn btn-go btn-big" onClick={goNext}>
         {next.kind === "lesson" ? `Lesson ${LESSONS.indexOf(next.lesson) + 1} ▶` : "Play ▶"}
       </Button>
       <PlayingOn instrument={instrument} onChange={() => onPlace({ kind: "choose" })} />
-      <ol className="pn-lessons">
-        {LESSONS.map((lesson, i) => (
-          <li key={lesson.id} className="pn-lesson" data-done={progress.lessons.has(lesson.id) || undefined}>
-            <Button className="pn-lesson-start" onClick={() => onPlace({ kind: "lesson", lesson: lesson.id })}>
-              <span className="pn-number">{i + 1}</span>
-              <span className="pn-lesson-text">
-                <b>{lesson.title}</b>
-                <span>{lesson.about}</span>
-              </span>
-              {progress.lessons.has(lesson.id) && (
-                <span className="pn-done" role="img" aria-label="done">
-                  ✅
-                </span>
-              )}
-            </Button>
-            <div className="pn-songs">
-              {lesson.songs.map((id) => (
-                <SongButton key={id} id={id} progress={progress} onPick={() => onPlace({ kind: "song", song: id })} />
-              ))}
-            </div>
-          </li>
-        ))}
-      </ol>
+      {PARTS.map((part) => (
+        <section key={part.title} className="pn-part">
+          <h2>{part.title}</h2>
+          <p>{part.about}</p>
+          <ol className="pn-lessons">
+            {part.lessons.map((lesson) => (
+              <LessonCard key={lesson.id} lesson={lesson} progress={progress} onPlace={onPlace} />
+            ))}
+          </ol>
+        </section>
+      ))}
     </div>
+  );
+}
+
+function LessonCard({ lesson: { id, title, about, songs }, progress, onPlace }: { lesson: Lesson; progress: PianoProgress; onPlace: (p: PianoPlace) => void }) {
+  const done = progress.lessons.has(id);
+  return (
+    <li className="pn-lesson" data-done={done || undefined}>
+      <Button className="pn-lesson-start" onClick={() => onPlace({ kind: "lesson", lesson: id })}>
+        <span className="pn-number">{LESSONS.findIndex((l) => l.id === id) + 1}</span>
+        <span className="pn-lesson-text">
+          <b>{title}</b>
+          <span>{about}</span>
+        </span>
+        {done && (
+          <span className="pn-done" role="img" aria-label="done">
+            ✅
+          </span>
+        )}
+      </Button>
+      {songs.length > 0 && (
+        <div className="pn-songs">
+          {songs.map((song) => (
+            <SongButton key={song} id={song} progress={progress} onPick={() => onPlace({ kind: "song", song })} />
+          ))}
+        </div>
+      )}
+    </li>
   );
 }
 
@@ -124,10 +139,9 @@ function SongButton({ id, progress, onPick }: { id: SongId; progress: PianoProgr
 
 /** What the child plays on, and whether Pip can hear it. */
 function PlayingOn({ instrument, onChange }: { instrument: Instrument; onChange: () => void }) {
-  const { own, heard, state, last, soundHere, choose } = instrument;
-  const status = !own
-    ? "📱 Keys on the screen"
-    : state === "refused"
+  const { heard, state, last, soundHere, choose } = instrument;
+  const status =
+    state === "refused"
       ? "🎹 My own piano. Pip isn't allowed to hear it, so tap when you've played. A grown-up can allow it in the browser's settings."
       : heard === "midi"
         ? state === "ready"
@@ -147,9 +161,9 @@ function PlayingOn({ instrument, onChange }: { instrument: Instrument; onChange:
           {soundHere ? "🔊 Sound from this device" : "🔈 Sound from my keyboard"}
         </Button>
       )}
-      {(heard === "screen" || heard === "child") && canListen() && (
+      {heard === "child" && canListen() && (
         <Button className="btn btn-soft" onClick={() => choose({ heard: "mic" })}>
-          🎤 {own ? "Let Pip listen" : "Play a real piano, and let Pip listen"}
+          🎤 Let Pip listen
         </Button>
       )}
       <Button className="btn btn-soft" onClick={onChange}>

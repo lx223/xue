@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test";
-import { stepsFor, LESSONS } from "../src/core/piano/course";
-import { keyName, type Midi } from "../src/core/piano/notes";
+import { type Group, lessonById, stepsFor } from "../src/core/piano/course";
+import type { Midi } from "../src/core/piano/notes";
 import { parseScore } from "../src/core/piano/score";
 import { songById } from "../src/core/piano/songs";
 import { makeRng } from "../src/core/util/rng";
@@ -11,51 +11,10 @@ type PianoWindow = Window & { plugInKeyboard?: () => void; strike?: (m: Midi) =>
 async function openPiano(page: Page) {
   await page.getByRole("button", { name: /^Piano/ }).click();
 }
+const nextButton = (page: Page) => page.getByRole("button", { name: "Next" });
 
-const key = (page: Page, m: Midi) => page.getByRole("group", { name: "piano keys" }).getByRole("button", { name: keyName(m), exact: true });
-const next = (page: Page) => page.getByRole("button", { name: "Next" }).click();
-
-/** Lesson 1, playing each note it asks for. `play` presses a key, on the screen or on the child's own piano. */
-async function firstLesson(page: Page, play: (m: Midi) => Promise<void>) {
-  await page.getByRole("button", { name: "Lesson 1" }).click();
-  for (const step of stepsFor(LESSONS[0], makeRng(1))) {
-    await expect(page.locator(".bubble")).toContainText(step.line);
-    await expectFits(page, step.line);
-    if (step.kind === "press" || step.kind === "find") await play(parseScore(step.tune).notes[0].midi);
-    if (step.kind === "beats") await page.getByRole("group", { name: "beats" }).getByRole("button", { name: String(step.answer) }).click();
-    await next(page);
-  }
-  await expect(page.locator(".bubble")).toContainText("Well done, Sam!");
-}
-
-test("a child learns middle C on the screen's keys, plays the first song, and it is remembered", async ({ page }) => {
-  await openAs(page, SAM);
-  await openPiano(page);
-  await page.getByRole("button", { name: /^📱 Keys on the screen/ }).click();
-  await expect(page.getByRole("heading", { name: "Piano" })).toBeVisible();
-  await expectFits(page, "piano lessons");
-  await firstLesson(page, (m) => key(page, m).click());
-
-  await page.getByRole("button", { name: "Hello, Middle C" }).click();
-  await expectFits(page, "a song");
-  await page.getByRole("button", { name: /Play with help/ }).click();
-  await expect(page.getByText("middle C: right thumb")).toBeVisible();
-  await key(page, 62).click();
-  await expect(page.getByText("That was D. This note is middle C.")).toBeVisible();
-  await expectFits(page, "playing a song");
-  for (const n of songById("hello-c").score.notes) await key(page, n.midi).click();
-  await expect(page.locator(".bubble")).toContainText("Here's your star.");
-  expect((await history(page)).at(-1)).toMatchObject({ type: "piano_song_played", song: "hello-c", way: "help", notes: 11, right: 10, heard: "screen" });
-
-  await page.getByRole("button", { name: "All done" }).click();
-  await expect(page.getByRole("button", { name: "Hello, Middle C, 1 of 3 stars" })).toBeVisible();
-  await page.getByRole("button", { name: "back" }).click();
-  await expect(page.getByRole("button", { name: "Piano, 1 of 9 learnt" })).toBeVisible();
-  await openGrownUps(page);
-  await expect(page.getByText("1 of 9 lessons done.")).toBeVisible();
-});
-
-test("with their own keyboard plugged in, there are no keys on the screen", async ({ page }) => {
+/** Stands in for a keyboard on a cable. Give back a way to strike its keys. */
+async function fakeKeyboard(page: Page) {
   await page.addInitScript(() => {
     const w = window as PianoWindow;
     const input = { state: "connected", onmidimessage: null as ((e: { data: Uint8Array }) => void) | null };
@@ -70,31 +29,102 @@ test("with their own keyboard plugged in, there are no keys on the screen", asyn
     };
     Object.defineProperty(navigator, "requestMIDIAccess", { value: () => Promise.resolve(access), configurable: true });
   });
-  const strike = (m: Midi) => page.evaluate((n) => (window as PianoWindow).strike!(n), m);
-  const keys = page.getByRole("group", { name: "piano keys" });
+  return (m: Midi) => page.evaluate((n) => (window as PianoWindow).strike!(n), m);
+}
 
-  await openAs(page, SAM);
-  await openPiano(page);
-  await page.getByRole("button", { name: /My own piano or keyboard/ }).click();
-  await expectFits(page, "how Pip hears");
+async function plugIn(page: Page) {
   await page.getByRole("button", { name: /Plug it in/ }).click();
   await expect(page.getByText("Plug your keyboard in and switch it on.")).toBeVisible();
   await page.evaluate(() => (window as PianoWindow).plugInKeyboard!());
   await expect(page.getByText("Play a note to try it.")).toBeVisible();
+}
+
+const IN_GROUP: Record<Group, Midi> = { any: 62, low: 48, high: 72, black: 66, c: 60 };
+
+/** A whole lesson, playing what it asks for. A step that goes well moves on by itself. */
+async function playLesson(page: Page, id: string, strike: (m: Midi) => Promise<void>) {
+  const lesson = lessonById(id);
+  await page.getByRole("button", { name: new RegExp(`${lesson.title} ${lesson.about}`) }).click();
+  for (const step of stepsFor(lesson, makeRng(1))) {
+    await expect(page.locator(".bubble")).toContainText(step.line);
+    await expectFits(page, step.line);
+    if (step.kind === "try" || step.kind === "make") for (let i = 0; i < step.count; i++) await strike(IN_GROUP[step.among]);
+    else if (step.kind === "pick") await page.getByRole("group", { name: "answers" }).getByRole("button", { name: step.options[step.answer].text }).click();
+    else if (step.kind === "hand") await page.getByRole("button", { name: "I did it!" }).click();
+    else if (step.kind !== "look") for (const n of parseScore(step.tune).notes) await strike(n.midi);
+    if (step.kind === "make") await expect(page.getByRole("button", { name: "Hear my tune" })).toBeVisible();
+    if (step.kind === "look" || step.kind === "make") await nextButton(page).click();
+  }
+  await expect(page.locator(".bubble")).toContainText("Well done, Sam!");
+}
+
+test("a child learns on their own keyboard, plays a first song, and it is remembered", async ({ page }) => {
+  const strike = await fakeKeyboard(page);
+  await openAs(page, SAM);
+  await openPiano(page);
+  await expect(page.getByText("Keys on the screen")).toHaveCount(0);
+  await expectFits(page, "how Pip hears");
+  await plugIn(page);
   await strike(64);
   await expect(page.getByText("I heard E!")).toBeVisible();
+  await expectFits(page, "piano lessons");
 
-  await firstLesson(page, async (m) => {
-    await expect(keys).toHaveCount(0);
-    await strike(m);
-  });
-  await page.getByRole("button", { name: "Hello, Middle C" }).click();
+  await playLesson(page, "high-low", strike); // ends with the child's own tune, not a song
+  await page.getByRole("button", { name: "All done" }).click();
+  await playLesson(page, "two-black-keys", strike);
+  await page.getByRole("button", { name: "Two Little Frogs" }).click();
+  await expectFits(page, "a song");
+  await page.getByRole("button", { name: /Play with help/ }).click();
+  await expect(page.getByText("right hand, finger 2")).toBeVisible();
+  await strike(66);
+  await expect(page.getByText("Nearly! Try the key that's lit up.")).toBeVisible();
+  await expectFits(page, "playing a song");
+  for (const n of songById("two-frogs").score.notes) await strike(n.midi);
+  await expect(page.locator(".bubble")).toContainText("Here's your star.");
+  expect((await history(page)).at(-1)).toMatchObject({ type: "piano_song_played", song: "two-frogs", way: "help", notes: 11, right: 10, heard: "midi" });
+
+  await page.getByRole("button", { name: "All done" }).click();
+  await expect(page.getByRole("button", { name: "Two Little Frogs, 1 of 3 stars" })).toBeVisible();
+  await page.getByRole("button", { name: "back" }).click();
+  await expect(page.getByRole("button", { name: "Piano, 2 of 19 learnt" })).toBeVisible();
+  await openGrownUps(page);
+  await expect(page.getByText("2 of 19 lessons done.")).toBeVisible();
+});
+
+test("reading lessons show how a tune is written after the child has played it, and a slip gets help", async ({ page }) => {
+  const strike = await fakeKeyboard(page);
+  await openAs(page, SAM);
+  await openPiano(page);
+  await plugIn(page);
+  await page.getByRole("button", { name: /Write it down/ }).click();
+  await expect(page.locator(".pn-trail")).toBeVisible();
+  await expect(page.getByText("Your turn!")).toBeVisible(); // once Pip has played
+  await strike(62);
+  await expect(page.locator(".bubble")).toContainText("Nearly! Try the key that's lit up.");
+  await expect(page.locator(".pn-hearing [data-glow]")).toHaveText("C");
+  for (const m of [60, 60, 60]) await strike(m);
+  await expect(page.getByRole("img", { name: "music: middle C, middle C, middle C" })).toBeVisible();
+  await page.getByRole("button", { name: "stop" }).click();
+
+  await playLesson(page, "steps", strike);
+  await page.getByRole("button", { name: "Up a Step, Down a Step" }).click();
   await page.getByRole("button", { name: /Read it myself/ }).click();
-  await expect(keys).toHaveCount(0);
   await strike(72);
   await expect(page.getByText("Right letter, but that one is too high.")).toBeVisible();
-  for (const n of songById("hello-c").score.notes) await strike(n.midi);
-  await expect(page.locator(".bubble")).toContainText("You read 10 of 11 notes first time!");
+  const { notes } = songById("up-a-step").score;
+  for (const n of notes) await strike(n.midi);
+  await expect(page.locator(".bubble")).toContainText(`You read ${notes.length - 1} of ${notes.length} notes right first time!`);
+});
+
+test("someone who used to play on the screen's keys is asked how Pip can hear their piano", async ({ page }) => {
+  await page.addInitScript(() => localStorage.getItem("tutor.piano.v1") ?? localStorage.setItem("tutor.piano.v1", JSON.stringify({ heard: "screen" })));
+  await openAs(page, SAM);
+  await openPiano(page);
+  await expect(page.getByRole("heading", { name: "Let's play the piano!" })).toBeVisible();
+  await page.getByRole("button", { name: /I'll tell Pip/ }).click();
+  await page.getByRole("button", { name: /Bears and birds/ }).click();
+  await page.getByRole("button", { name: "I played it" }).click();
+  await expect(page.locator(".bubble")).toContainText("like a big bear");
 });
 
 type MicWindow = Window & { asked: number; answer: "yes" | "no"; play?: (m: Midi) => void; struck?: boolean };
@@ -157,9 +187,9 @@ test("Pip asks for the microphone only when the child is about to play, and agai
   await fakeMicrophone(page, "no");
   await openAs(page, SAM);
   await openPiano(page);
-  // someone who began with the keys on the screen can still find it
-  await page.getByRole("button", { name: /^📱 Keys on the screen/ }).click();
-  await page.getByRole("button", { name: /let Pip listen/i }).click();
+  // someone who began by telling Pip can still find it
+  await page.getByRole("button", { name: /I'll tell Pip/ }).click();
+  await page.getByRole("button", { name: /Let Pip listen/ }).click();
   await expect(page.getByText("Pip listens when I play.")).toBeVisible();
   await page.getByRole("button", { name: /^Hello, Middle C/ }).click();
   await expect(page.getByRole("button", { name: /Play with help/ })).toBeVisible();
@@ -185,28 +215,39 @@ test("Pip hears a quiet piano through the microphone, and shows which key it was
   const lit = (kind: "right" | "wrong" | "heard") => page.locator(`.pn-hearing [data-mark="${kind}"]`);
   await openAs(page, SAM);
   await openPiano(page);
-  await page.getByRole("button", { name: /My own piano or keyboard/ }).click();
   await page.getByRole("button", { name: /Let Pip listen/ }).click();
   expect(await timesAsked(page)).toBe(0);
 
-  // From the first page of the first lesson, where a child is shown some keys and will want to try them.
-  await page.getByRole("button", { name: "Lesson 1" }).click();
+  await page.getByRole("button", { name: /Bears and birds/ }).click();
   await expect(page.getByText("I'm listening. Play your piano!")).toBeVisible();
   expect(await timesAsked(page)).toBe(1);
   await play(64);
   await expect(page.getByText("I heard E")).toBeVisible();
-  await expect(lit("heard")).toHaveText("E");
-  await next(page);
-  await next(page);
+  await expect(lit("right")).toHaveCount(1);
+  await expect(page.getByRole("img", { name: "1 of 5 played" })).toBeVisible();
+  await page.getByRole("button", { name: "stop" }).click();
+
+  await page.getByRole("button", { name: /C, D and E/ }).click();
   await expect(page.getByText("I'm listening. Play your piano!")).toBeVisible();
   await play(62);
-  await expect(page.locator(".bubble")).toContainText("That was D. We want middle C.");
+  await expect(page.locator(".bubble")).toContainText("Nearly! Try the key that's lit up.");
   await expect(lit("wrong")).toHaveText("D");
   await expectFits(page, "what Pip hears");
   await page.waitForTimeout(700); // the last note fades
   await play(60);
-  await expect(page.locator(".bubble")).toContainText("Yes! That's middle C.");
   await expect(lit("right")).toHaveText("C");
+  await page.getByRole("button", { name: "stop" }).click();
+
+  // Pip's own playing comes out of the speaker and into the microphone. It isn't the child's turn yet.
+  const done = page.locator('.pn-bubble[data-state="good"]');
+  await page.getByRole("button", { name: /Write it down/ }).click();
+  await expect(page.locator('.pn-bubble[data-state="now"]')).toBeVisible();
+  await play(60);
+  await expect(page.getByText("Your turn!")).toBeVisible();
+  await expect(done).toHaveCount(0);
+  await page.waitForTimeout(400); // no child is quicker, and Pip's last note has to fade
+  await play(60);
+  await expect(done).toHaveCount(1);
   await page.getByRole("button", { name: "stop" }).click();
 
   await page.getByRole("button", { name: /^Hello, Middle C/ }).click();
@@ -235,13 +276,11 @@ test("without a cable or a microphone, the child says when they have played", as
   await fakeMicrophone(page, "no");
   await openAs(page, SAM);
   await openPiano(page);
-  await page.getByRole("button", { name: /My own piano or keyboard/ }).click();
   await page.getByRole("button", { name: /Let Pip listen/ }).click();
   await page.getByRole("button", { name: /^Hot Cross Buns/ }).click();
   await page.getByRole("button", { name: /Play with help/ }).click();
   await page.getByRole("button", { name: "Play without it" }).click();
 
-  await expect(page.getByRole("group", { name: "piano keys" })).toHaveCount(0);
   const line = page.getByRole("button", { name: "Next line" });
   const done = page.getByRole("button", { name: "I played it all" });
   await expect(line.or(done)).toBeVisible();
@@ -252,9 +291,10 @@ test("without a cable or a microphone, the child says when they have played", as
 });
 
 test("a song played in time runs to the end, even if the child plays nothing", async ({ page }) => {
+  await fakeKeyboard(page);
   await openAs(page, SAM);
   await openPiano(page);
-  await page.getByRole("button", { name: /^📱 Keys on the screen/ }).click();
+  await plugIn(page);
   await page.getByRole("button", { name: /^Hello, Middle C/ }).click();
   await page.getByRole("button", { name: "Slow" }).click();
   await page.getByRole("button", { name: /Play in time/ }).click();

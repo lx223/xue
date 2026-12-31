@@ -1,4 +1,4 @@
-/* The piano. The music and the keys share the screen, so the sizes follow its height as well as its width. */
+/* The piano. The music and the picture of the keys share the screen, so the sizes follow its height as well as its width. */
 .pn-root { font-variant-numeric: tabular-nums; }
 .pn-page {
   min-height: 100dvh; max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 18px;
@@ -41,7 +41,11 @@
 .gu-list .pn-stars { margin-left: 6px; }
 .pn-stars-big .pn-stars { font-size: 56px; line-height: 1; letter-spacing: 6px; }
 .pn-option:active, .pn-song:active, .pn-way:active { transform: translateY(2px); box-shadow: none; }
-.pn-option:focus-visible, .pn-lesson-start:focus-visible, .pn-song:focus-visible, .pn-way:focus-visible, .pn-keys button:focus-visible { outline: 4px solid var(--gold); outline-offset: 2px; }
+.pn-option:focus-visible, .pn-lesson-start:focus-visible, .pn-song:focus-visible, .pn-way:focus-visible { outline: 4px solid var(--gold); outline-offset: 2px; }
+
+.pn-part { width: 100%; }
+.pn-part h2 { margin: 6px 0 0; font-size: clamp(22px, 3.4vw, 30px); text-align: center; }
+.pn-part > p { margin: 2px 0 12px; font-size: 17px; font-weight: 600; color: var(--soft); text-align: center; }
 
 /* a lesson or a song: the music in the middle, the keys along the bottom */
 .pn-play { gap: 10px; }
@@ -61,8 +65,7 @@
 .pn-stave + .pn-stave { opacity: 0.45; }
 .pn-ready .pn-stave + .pn-stave { opacity: 1; }
 .pn-music[data-lines="2"] .pn-stave { max-height: 40dvh; }
-.pn-music[data-lines="2"][data-keys] .pn-stave { max-height: 27dvh; }
-.pn-music[data-lines="2"][data-hearing] .pn-stave { max-height: calc((100dvh - 372px) / 2); }
+.pn-music[data-lines="2"][data-keys] .pn-stave { max-height: calc((100dvh - 372px) / 2); }
 .pn-lesson-step .pn-stave { width: auto; max-width: 100%; height: min(230px, 28dvh); }
 .pn-lines line { stroke: #6b7280; stroke-width: 1; }
 .pn-lines .pn-barline { stroke: var(--ink); stroke-width: 1.2; }
@@ -76,6 +79,37 @@
 .pn-note[data-state="now"] .pn-word { fill: #1d4ed8; }
 .pn-note[data-state="good"] { color: var(--go-dark); }
 .pn-note[data-state="missed"] { color: #a8a29e; }
+
+/* bubbles, before the notes are written on a stave */
+.pn-lesson-step .pn-trail, .pn-lesson-step .pn-made { width: min(100%, 720px); height: auto; max-height: 28dvh; }
+.pn-bubble rect { fill: #99f6e4; stroke: #0f766e; stroke-width: 2; }
+.pn-bubble[data-hand="left"] rect { fill: #ddd6fe; stroke: #6d28d9; }
+.pn-in-bubble { font-size: 17px; font-weight: 900; text-anchor: middle; fill: var(--ink); }
+.pn-bubble[data-state="now"] rect { fill: #fde68a; stroke: #b45309; stroke-width: 3.5; }
+.pn-bubble[data-state="good"] rect { fill: #22c55e; stroke: #15803d; }
+.pn-bubble[data-state="missed"] rect { fill: #e7e5e4; stroke: #a8a29e; }
+.pn-still { fill: var(--line); }
+
+/* a lesson's steps */
+.pn-turn { color: var(--soft); }
+.pn-turn[data-mine] { color: var(--go-dark); }
+.pn-count-up { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; font-size: clamp(34px, 9vw, 60px); line-height: 1; color: var(--line); }
+.pn-count-up [data-done] { color: var(--go); animation: pn-count 0.25s ease-out; }
+.pn-picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.pn-pick { min-width: 72px; min-height: 72px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 12px 20px; background: #fff; border: 4px solid var(--line); border-radius: var(--radius); box-shadow: 0 5px 0 var(--line); font-size: 22px; font-weight: 800; cursor: pointer; }
+.pn-pick:active { transform: translateY(2px); box-shadow: none; }
+.pn-pick:focus-visible { outline: 4px solid var(--gold); outline-offset: 2px; }
+.pn-pick[data-wrong] { opacity: 0.45; }
+.pn-pick-icon { font-size: clamp(34px, 8vw, 64px); font-weight: 900; line-height: 1; }
+.pn-ear { font-size: 56px; line-height: 1; }
+.pn-ear[data-playing] { animation: pn-listen 0.6s ease-in-out infinite alternate; }
+@keyframes pn-listen { to { transform: scale(1.2); } }
+.pn-hand { height: min(300px, 44dvh); max-width: 100%; }
+.pn-palm, .pn-hand rect { fill: #ccfbf1; stroke: #0f766e; stroke-width: 3; }
+.pn-palm { stroke: none; }
+.pn-hand text { font-size: 17px; font-weight: 900; text-anchor: middle; fill: var(--ink); }
+.pn-hand [data-on] rect { fill: #fde68a; stroke: #b45309; transform-origin: 0 0; animation: pn-wiggle 0.5s ease-in-out infinite alternate; }
+@keyframes pn-wiggle { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
 
 /* before playing a song */
 .pn-ready { flex: 1; width: 100%; max-width: 1000px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
@@ -101,23 +135,19 @@
 .pn-meter i:nth-of-type(4) { --from: 0.6; }
 .pn-meter i:nth-of-type(5) { --from: 0.8; }
 
-/* piano keys */
-.pn-keys { position: relative; flex: none; width: 100%; height: clamp(150px, 27dvh, 250px); border-radius: 10px 10px 14px 14px; background: var(--ink); padding: 6px 0 0; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-.pn-keys > * { position: absolute; bottom: 0; display: flex; align-items: flex-end; justify-content: center; margin: 0; padding: 0 0 12px; font: inherit; font-size: 22px; font-weight: 900; touch-action: none; cursor: pointer; }
+/* a picture of the piano keys */
+.pn-keys { position: relative; flex: none; width: min(100%, 640px); height: 96px; border-radius: 10px 10px 14px 14px; background: var(--ink); padding: 6px 0 0; }
+.pn-keys > * { position: absolute; bottom: 0; display: flex; align-items: flex-end; justify-content: center; padding: 0 0 6px; font-size: 15px; font-weight: 900; }
+@media (min-height: 900px) { .pn-keys { height: 120px; } .pn-keys > * { font-size: 18px; } }
 .pn-white { top: 6px; border: 1.5px solid #57534e; border-radius: 0 0 10px 10px; background: linear-gradient(#f5f5f4, #fff 30%); color: var(--soft); box-shadow: inset 0 -6px 0 #e7e5e4; }
 .pn-white[data-c] { color: #0f766e; }
 .pn-black { z-index: 1; top: 6px; bottom: 40% !important; border: 0; border-radius: 0 0 7px 7px; background: linear-gradient(#44403c, #1c1917); color: #fff; box-shadow: inset 0 -5px 0 #57534e; }
-.pn-white:active { background: #ccfbf1; box-shadow: none; }
-.pn-black:active { background: #0f766e; box-shadow: none; }
 .pn-white[data-glow] { background: #fde68a; color: #1d4ed8; box-shadow: inset 0 -6px 0 var(--gold); }
 .pn-black[data-glow] { background: var(--gold); box-shadow: inset 0 -5px 0 #b45309; }
-.pn-white[data-glow]:active { background: #86efac; }
 .pn-white[data-mark="right"], .pn-black[data-mark="right"] { background: #22c55e; color: #fff; box-shadow: inset 0 -6px 0 #15803d; animation: pn-struck 0.35s ease-out; }
 .pn-white[data-mark="wrong"], .pn-black[data-mark="wrong"] { background: #fb923c; color: #431407; box-shadow: inset 0 -6px 0 #c2410c; animation: pn-struck 0.35s ease-out; }
 .pn-white[data-mark="heard"], .pn-black[data-mark="heard"] { background: #93c5fd; color: #1e3a8a; box-shadow: inset 0 -6px 0 #3b82f6; animation: pn-struck 0.35s ease-out; }
 @keyframes pn-struck { from { transform: translateY(8px); filter: brightness(1.4); } }
-.pn-picture { width: min(100%, 520px); height: 96px; }
-.pn-picture > * { padding-bottom: 6px; font-size: 14px; cursor: default; }
 
 /* phones held upright: Pip beside the bubble, so the music has room */
 @media (max-width: 600px) {
@@ -126,7 +156,7 @@
   .pn-page { padding-left: calc(12px + var(--pad-l)); padding-right: calc(12px + var(--pad-r)); }
   .pn-page > .buddy-says .buddy { width: 76px; height: 76px; }
   .pn-stave { padding: 2px; border-width: 3px; border-radius: 14px; }
-  .pn-play .pn-keys { width: calc(100% + 16px); }
+  .pn-keys > * { font-size: 13px; }
   .pn-ways { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .pn-way { padding: 8px 10px; border-width: 3px; font-size: 14px; }
   .pn-way b { font-size: 17px; line-height: 1.2; }
@@ -145,10 +175,12 @@
   /* a lesson: the music on the left, the picture and Next on the right */
   .pn-lesson-step > .buddy-says { padding: 0 44px; } /* between the sound button and the way out */
   .pn-lesson-step { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr auto auto; justify-items: center; align-items: center; }
-  .pn-lesson-step > .buddy-says, .pn-lesson-step > .pn-keys:not(.pn-picture) { grid-column: 1 / -1; }
+  .pn-lesson-step > .buddy-says { grid-column: 1 / -1; }
   .pn-lesson-step > .pn-music { grid-area: 2 / 1 / span 2; flex-wrap: wrap; }
-  .pn-lesson-step > .pn-picture { grid-area: 2 / 2; }
+  .pn-lesson-step > .pn-keys { grid-area: 2 / 2; }
   .pn-lesson-step > .pn-actions { grid-area: 3 / 2; }
+  .pn-lesson-step:not(:has(.pn-keys)) > .pn-music { grid-area: 2 / 1 / auto / -1; }
+  .pn-lesson-step:not(:has(.pn-keys)) > .pn-actions { grid-area: 3 / 1 / auto / -1; }
   .pn-lesson-step .pn-stave { height: 38dvh; }
   .pn-ready { gap: 8px; }
   .pn-ready .pn-ways { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
@@ -159,15 +191,13 @@
   .pn-caption { font-size: 17px; }
   .pn-actions { min-height: 44px; }
   .pn-step .btn { min-height: 44px; padding: 6px 20px; }
-  .pn-keys { height: 32dvh; }
-  .pn-keys > * { padding-bottom: 6px; font-size: 18px; }
-  .pn-picture { height: 72px; }
+  .pn-keys { height: 72px; }
   .pn-hearing { flex-direction: row; justify-content: center; }
   .pn-heard { flex: 1; max-width: 300px; min-height: 44px; padding: 4px 14px; font-size: 16px; }
-  .pn-hearing .pn-picture { flex: 1; }
+  .pn-hearing .pn-keys { flex: 1; }
   .pn-lesson-step > .pn-hearing { grid-area: 2 / 2; flex-direction: column; }
   .pn-lesson-step .pn-hearing > * { flex: none; max-width: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pn-count, .pn-keys [data-mark] { animation: none; }
+  .pn-count, .pn-keys [data-mark], .pn-count-up [data-done], .pn-ear, .pn-hand [data-on] rect { animation: none; }
 }
