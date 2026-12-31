@@ -1,9 +1,9 @@
 // One song: listen to it, then play it with help, from the notes alone, and in time with Pip. Each way of playing earns a star.
 import { Button } from "@ui-sdk/react/button";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { fingerFor, keyName, letterOf, type Midi, whereIs } from "../../core/piano/notes";
-import { countIn, InTime, noteAt, playNote, START } from "../../core/piano/play";
-import { computePiano, earnsStar, nextWay, starsFor, type Way, WAYS } from "../../core/piano/progress";
+import { fingerFor, isWhite, keyName, letterOf, type Midi, whereIs } from "../../core/piano/notes";
+import { countIn, InTime, noteAt } from "../../core/piano/play";
+import { computePiano, earnsStar, isWritten, nextWay, starsFor, type Way, WAYS } from "../../core/piano/progress";
 import { backingFor, type Song } from "../../core/piano/songs";
 import { BuddySays } from "../SpeechBubble";
 import { type Profile, services } from "../services";
@@ -14,10 +14,12 @@ import { type Instrument, usePlayed } from "./instrument";
 import { Hearing } from "./Hearing";
 import { Keyboard, type Mark } from "./Keyboard";
 import { linesOf } from "./layout";
+import { follow, useWaiting } from "./playing";
 import { Stars } from "./Stars";
-import { keyRange, useRoom } from "./size";
-import { perform, type Performance, pressKey } from "./sound";
+import { useRoom } from "./size";
+import { perform, type Performance } from "./sound";
 import { type NoteState, Stave } from "./Stave";
+import { Trail } from "./Trail";
 import { WhenListening } from "./WhenListening";
 
 const WAY_TEXT: Record<Way, { icon: string; title: string; text: string }> = {
@@ -25,6 +27,10 @@ const WAY_TEXT: Record<Way, { icon: string; title: string; text: string }> = {
   alone: { icon: "👀", title: "Read it myself", text: "No letters. Pip still waits." },
   time: { icon: "🥁", title: "Play in time", text: "Pip counts and plays along." },
 };
+
+/** For a song that is still shown as bubbles. */
+const BY_HEART = { icon: "🌟", title: "Play by myself", text: "No lights. Pip still waits." };
+const textFor = (way: Way, written: boolean) => (way === "alone" && !written ? BY_HEART : WAY_TEXT[way]);
 
 /** Slower than the song's own speed, for a first go at playing in time. */
 const SLOW = 0.7;
@@ -48,6 +54,7 @@ export function SongScreen({ song, instrument, profile, onTimeUp, onExit }: Song
   const [phase, setPhase] = useState<Phase>({ kind: "ready" });
   const [slow, setSlow] = useState(true);
   const progress = computePiano(services.log.all());
+  const written = isWritten(progress, song.id);
   const total = song.score.notes.length;
   const bpm = Math.round(song.bpm * (slow ? SLOW : 1));
   useEffect(() => stopSpeaking, []);
@@ -76,7 +83,7 @@ export function SongScreen({ song, instrument, profile, onTimeUp, onExit }: Song
 
       {phase.kind === "ready" && (
         <div className="pn-ready">
-          <Music song={song} at={0} letters keys />
+          <Music song={song} written={written} at={0} letters />
           <div className="pn-ways">
             <Button className="pn-way" onClick={() => start({ kind: "listen" })}>
               <b>👂 Listen</b>
@@ -85,14 +92,14 @@ export function SongScreen({ song, instrument, profile, onTimeUp, onExit }: Song
             {WAYS.map((way) => (
               <Button key={way} className="pn-way" data-next={way === suggested || undefined} onClick={() => play(way)}>
                 <b>
-                  {WAY_TEXT[way].icon} {WAY_TEXT[way].title}{" "}
+                  {textFor(way, written).icon} {textFor(way, written).title}{" "}
                   {progress.stars.get(song.id)?.has(way) && (
                     <span role="img" aria-label="star won">
                       ⭐
                     </span>
                   )}
                 </b>
-                <span>{WAY_TEXT[way].text}</span>
+                <span>{textFor(way, written).text}</span>
               </Button>
             ))}
           </div>
@@ -104,22 +111,22 @@ export function SongScreen({ song, instrument, profile, onTimeUp, onExit }: Song
         </div>
       )}
 
-      {phase.kind === "listen" && <Listen song={song} bpm={bpm} instrument={instrument} onEnd={ready} />}
+      {phase.kind === "listen" && <Listen song={song} written={written} bpm={bpm} onEnd={ready} />}
 
       {phase.kind === "play" && (
         <WhenListening key={phase.go} instrument={instrument}>
           {phase.way === "time" ? (
-            <PlayInTime song={song} bpm={bpm} instrument={instrument} onEnd={(right) => finish("time", right)} />
+            <PlayInTime song={song} written={written} bpm={bpm} instrument={instrument} onEnd={(right) => finish("time", right)} />
           ) : instrument.heard === "child" ? (
-            <PlayUnheard song={song} way={phase.way} onEnd={() => finish(phase.way, total)} />
+            <PlayUnheard song={song} written={written} way={phase.way} onEnd={() => finish(phase.way, total)} />
           ) : (
-            <PlayAndWait song={song} way={phase.way} instrument={instrument} onEnd={(right) => finish(phase.way, right)} />
+            <PlayAndWait song={song} written={written} way={phase.way} instrument={instrument} onEnd={(right) => finish(phase.way, right)} />
           )}
         </WhenListening>
       )}
 
       {phase.kind === "done" && (
-        <Done song={song} result={phase.result} heard={instrument.heard !== "child"} stars={starsFor(progress, song.id)} next={suggested} onPlay={play} onExit={onExit} />
+        <Done song={song} written={written} result={phase.result} heard={instrument.heard !== "child"} stars={starsFor(progress, song.id)} next={suggested} onPlay={play} onExit={onExit} />
       )}
     </div>
   );
@@ -127,47 +134,38 @@ export function SongScreen({ song, instrument, profile, onTimeUp, onExit }: Song
 
 interface MusicProps {
   song: Song;
+  /** On a stave, or as bubbles for a child who can't read all its notes yet. */
+  written: boolean;
   /** The note being played: its line is shown, and the one after it if there is room. */
   at: number;
   letters?: boolean;
-  /** The keys, or what Pip hears, are on the screen too, so there is less room. */
-  keys?: boolean | "hearing";
+  /** The picture of the keys is on the screen too, so there is less room. */
+  keys?: boolean;
   stateOf?: (index: number) => NoteState | undefined;
 }
 
-function Music({ song: { score, title }, at, letters, keys = false, stateOf }: MusicProps) {
-  const { barsPerLine, lineWidth, linesShown } = useRoom(!!keys);
+function Music({ song: { score, title }, written, at, letters, keys = false, stateOf }: MusicProps) {
+  const { barsPerLine, lineWidth, linesShown } = useRoom(keys);
   const lines = useMemo(() => linesOf(score, barsPerLine), [score, barsPerLine]);
   const { start } = score.notes[Math.max(0, Math.min(at, score.notes.length - 1))];
   const line = lines.findIndex((l) => start < l[l.length - 1].start + l[l.length - 1].beats);
   const words = score.notes[0].word !== undefined;
   return (
-    <div className="pn-music" data-lines={Math.min(linesShown, lines.length - line)} data-keys={keys === true || undefined} data-hearing={keys === "hearing" || undefined}>
-      {lines.slice(line, line + linesShown).map((bars, i) => (
-        <Stave key={line + i} bars={bars} time={score.time} width={lineWidth} showTime={line + i === 0} letters={letters} words={words} stateOf={stateOf} label={`${title}, line ${line + i + 1} of ${lines.length}`} />
-      ))}
+    <div className="pn-music" data-lines={Math.min(linesShown, lines.length - line)} data-keys={keys || undefined}>
+      {lines.slice(line, line + linesShown).map((bars, i) => {
+        const shared = { bars, words, stateOf, width: lineWidth, label: `${title}, line ${line + i + 1} of ${lines.length}` };
+        return written ? (
+          <Stave key={line + i} {...shared} time={score.time} showTime={line + i === 0} letters={letters} />
+        ) : (
+          <Trail key={line + i} {...shared} tune={score.notes} room={barsPerLine * score.time + score.pickup} />
+        );
+      })}
     </div>
   );
 }
 
-function SongKeys({ song, letters, glow, onPress }: { song: Song; letters: boolean; glow: Midi[]; onPress: (m: Midi) => void }) {
-  const { wide } = useRoom();
-  const range = keyRange(
-    wide,
-    song.score.notes.map((n) => n.midi),
-  );
-  return (
-    <Keyboard
-      {...range}
-      letters={letters ? "all" : "middle-c"}
-      glow={glow}
-      onPress={(m) => {
-        onPress(m);
-        return pressKey(m)?.release;
-      }}
-    />
-  );
-}
+const onBlack = ({ score }: Song) => !isWhite(score.notes[0].midi);
+const lettersFor = (song: Song) => (onBlack(song) ? "fingers" : "letters");
 
 /** Runs a performance, and says which note it has reached (-1 before the first) and how many beats of counting in are left. */
 function usePerformance(song: Song, begin: () => Promise<Performance>, onEnd: () => void) {
@@ -177,23 +175,20 @@ function usePerformance(song: Song, begin: () => Promise<Performance>, onEnd: ()
   latest.current.onEnd = onEnd;
   useEffect(() => {
     let live = true;
-    let frame = 0;
+    let unfollow: (() => void) | undefined;
     const { score } = song;
-    const look = () => {
-      const beat = running.current!.beat();
-      if (beat > score.beats + 0.6) return latest.current.onEnd();
+    const look = (beat: number) => {
       const next = { note: beat < 0 ? -1 : noteAt(score, beat), count: beat < 0 ? Math.ceil(-beat) : 0 };
       setNow((was) => (was.note === next.note && was.count === next.count ? was : next));
-      frame = requestAnimationFrame(look);
     };
     void latest.current.begin().then((p) => {
       if (!live) return p.stop();
       running.current = p;
-      look();
+      unfollow = follow(p, score, look, () => latest.current.onEnd());
     });
     return () => {
       live = false;
-      cancelAnimationFrame(frame);
+      unfollow?.();
       running.current?.stop();
     };
   }, [song]);
@@ -203,76 +198,53 @@ function usePerformance(song: Song, begin: () => Promise<Performance>, onEnd: ()
   return { ...now, running };
 }
 
-function Listen({ song, bpm, instrument, onEnd }: { song: Song; bpm: number; instrument: Instrument; onEnd: () => void }) {
+function Listen({ song, written, bpm, onEnd }: { song: Song; written: boolean; bpm: number; onEnd: () => void }) {
   useLearningTime("piano");
   const { note } = usePerformance(song, () => perform(song.score, { bpm, tune: true, backing: backingFor(song) }), onEnd);
   return (
     <div className="pn-step">
-      <Music song={song} at={note} letters keys={!instrument.own} stateOf={(i) => (i === note ? "now" : undefined)} />
+      <Music song={song} written={written} at={note} letters keys stateOf={(i) => (i === note ? "now" : undefined)} />
       <p className="pn-caption">👂 Listen and watch the notes.</p>
-      {!instrument.own && <SongKeys song={song} letters glow={note < 0 ? [] : [song.score.notes[note].midi]} onPress={() => undefined} />}
+      <Keyboard letters={lettersFor(song)} glow={note < 0 ? [] : [song.score.notes[note].midi]} />
     </div>
   );
 }
 
 /** With help, or reading alone: Pip waits for the right note. */
-function PlayAndWait({ song, way, instrument, onEnd }: { song: Song; way: Way; instrument: Instrument; onEnd: (right: number) => void }) {
+function PlayAndWait({ song, written, way, instrument, onEnd }: { song: Song; written: boolean; way: Way; instrument: Instrument; onEnd: (right: number) => void }) {
   useLearningTime("piano");
   const { score } = song;
-  const [turn, setTurn] = useState(START);
-  const latest = useRef(turn);
-  const [mark, setMark] = useState<Mark>();
   const help = way === "help";
+  const { turn, mark, play } = useWaiting(score, instrument, (right) => setTimeout(() => onEnd(right), 700)); // let the last note sound
   const wanted = score.notes[Math.min(turn.at, score.notes.length - 1)];
-  const { own, heard } = instrument;
-
-  /** Says whether it was the right note. */
-  const play = ({ midi: m, sure, ringing }: Omit<Played, "ago">): boolean => {
-    const now = latest.current;
-    if (now.at >= score.notes.length) return false;
-    const { midi } = score.notes[now.at];
-    const before = now.at > 0 ? letterOf(score.notes[now.at - 1].midi) : undefined;
-    // A first guess is no good for the same note twice: it may be the first one, still ringing.
-    if (!sure && (letterOf(m) !== letterOf(midi) || letterOf(m) === before)) return false;
-    let played = m;
-    if (heard === "mic") {
-      // A microphone can hear the right note an octave out, or the last note still ringing.
-      if (letterOf(m) === letterOf(midi)) played = midi;
-      else if (ringing && letterOf(m) === before) return false;
-    }
-    const next = playNote(score, now, played);
-    latest.current = next;
-    setTurn(next);
-    setMark((was) => ({ midi: played, kind: next.at > now.at ? "right" : "wrong", n: (was?.n ?? 0) + 1 }));
-    if (next.at === score.notes.length) setTimeout(() => onEnd(next.right), 700); // let the last note sound
-    return next.at > now.at;
-  };
   usePlayed(instrument, play);
 
-  let caption = help ? `${keyName(wanted.midi)}: ${fingerFor(wanted.midi, wanted.hand)}` : "Read the note, then play it.";
+  const finger = fingerFor(wanted.midi, wanted.hand);
+  let caption = help ? (onBlack(song) ? finger : `${keyName(wanted.midi)}: ${finger}`) : written ? "Read the note, then play it." : "You know this one. Play it!";
   if (turn.at === score.notes.length) caption = "🎉";
-  else if (turn.slip !== undefined) caption = slipText(turn.slip, wanted.midi, own);
+  else if (turn.slip !== undefined) caption = slipText(turn.slip, wanted.midi);
   const point = help || turn.slip !== undefined;
   const glow = point && turn.at < score.notes.length ? [wanted.midi] : [];
   return (
     <div className="pn-step">
-      <Music song={song} at={turn.at} letters={help} keys={own ? "hearing" : true} stateOf={(i) => (i < turn.at ? "good" : i === turn.at ? "now" : undefined)} />
+      <Music song={song} written={written} at={turn.at} letters={help} keys stateOf={(i) => (i < turn.at ? "good" : i === turn.at ? "now" : undefined)} />
       <p className="pn-caption" data-slip={turn.slip !== undefined || undefined} role="status">
         {caption}
       </p>
-      {own ? <Hearing instrument={instrument} notes={score.notes.map((n) => n.midi)} glow={glow} mark={mark} /> : <SongKeys song={song} letters={help} glow={glow} onPress={(midi) => play({ midi, sure: true })} />}
+      <Hearing instrument={instrument} glow={glow} mark={mark} letters={lettersFor(song)} />
     </div>
   );
 }
 
-function slipText(slip: Midi, wanted: Midi, own: boolean) {
-  const where = own ? ` ${whereIs(wanted)}` : "";
-  if (letterOf(slip) === letterOf(wanted)) return `Right letter, but that one is too ${slip > wanted ? "high" : "low"}.${where}`;
-  return `That was ${keyName(slip)}. This note is ${keyName(wanted)}.${where}`;
+function slipText(slip: Midi, wanted: Midi) {
+  if (!isWhite(slip) || !isWhite(wanted)) return "Nearly! Try the key that's lit up.";
+  const where = whereIs(wanted);
+  if (letterOf(slip) === letterOf(wanted)) return `Right letter, but that one is too ${slip > wanted ? "high" : "low"}. ${where}`;
+  return `That was ${keyName(slip)}. This note is ${keyName(wanted)}. ${where}`;
 }
 
 /** Pip can't hear this piano: the child plays a line, then asks for the next. */
-function PlayUnheard({ song, way, onEnd }: { song: Song; way: Way; onEnd: () => void }) {
+function PlayUnheard({ song, written, way, onEnd }: { song: Song; written: boolean; way: Way; onEnd: () => void }) {
   useLearningTime("piano");
   const { barsPerLine } = useRoom();
   const lines = linesOf(song.score, barsPerLine);
@@ -281,7 +253,7 @@ function PlayUnheard({ song, way, onEnd }: { song: Song; way: Way; onEnd: () => 
   const last = line >= lines.length - 1;
   return (
     <div className="pn-step">
-      <Music song={song} at={at} letters={way === "help"} />
+      <Music song={song} written={written} at={at} letters={way === "help"} />
       <p className="pn-caption">Play the top line, then tap the button.</p>
       <Button className="btn btn-go" onClick={() => (last ? onEnd() : setLine(line + 1))}>
         {last ? "I played it all 👍" : "Next line ▶"}
@@ -290,10 +262,10 @@ function PlayUnheard({ song, way, onEnd }: { song: Song; way: Way; onEnd: () => 
   );
 }
 
-function PlayInTime({ song, bpm, instrument, onEnd }: { song: Song; bpm: number; instrument: Instrument; onEnd: (right: number) => void }) {
+function PlayInTime({ song, written, bpm, instrument, onEnd }: { song: Song; written: boolean; bpm: number; instrument: Instrument; onEnd: (right: number) => void }) {
   useLearningTime("piano");
   const { score } = song;
-  const { own, heard } = instrument;
+  const { heard } = instrument;
   const [marker] = useState(() => new InTime(score, bpm));
   const [mark, setMark] = useState<Mark>();
   const unheard = heard === "child";
@@ -332,7 +304,7 @@ function PlayInTime({ song, bpm, instrument, onEnd }: { song: Song; bpm: number;
   const stateOf = (i: number): NoteState | undefined => (marker.hit.has(i) ? "good" : i === note ? "now" : i < note && !unheard ? "missed" : undefined);
   return (
     <div className="pn-step">
-      <Music song={song} at={note} letters keys={!own || (!unheard && "hearing")} stateOf={stateOf} />
+      <Music song={song} written={written} at={note} letters keys={!unheard} stateOf={stateOf} />
       <p className="pn-caption" role="status">
         {count > 0 ? (
           <span className="pn-count" key={count}>
@@ -342,13 +314,14 @@ function PlayInTime({ song, bpm, instrument, onEnd }: { song: Song; bpm: number;
           "🎵 Missed one? Keep going!"
         )}
       </p>
-      {!own ? <SongKeys song={song} letters glow={[]} onPress={(midi) => play({ midi, ago: 0, sure: true })} /> : !unheard && <Hearing instrument={instrument} notes={score.notes.map((n) => n.midi)} mark={mark} />}
+      {!unheard && <Hearing instrument={instrument} mark={mark} letters={lettersFor(song)} />}
     </div>
   );
 }
 
 interface DoneProps {
   song: Song;
+  written: boolean;
   result: Result;
   /** Whether Pip heard the notes, rather than being told. */
   heard: boolean;
@@ -358,7 +331,7 @@ interface DoneProps {
   onExit: () => void;
 }
 
-function Done({ song, result: { way, right }, heard, stars, next, onPlay, onExit }: DoneProps) {
+function Done({ song, written, result: { way, right }, heard, stars, next, onPlay, onExit }: DoneProps) {
   const total = song.score.notes.length;
   const won = earnsStar(way, right, total);
   const line = !won
@@ -370,7 +343,7 @@ function Done({ song, result: { way, right }, heard, stars, next, onPlay, onExit
       : !heard
         ? "Well played! Here's your star."
         : way === "alone"
-          ? `You read ${right} of ${total} notes first time! Here's your star.`
+          ? `You ${written ? "read" : "played"} ${right} of ${total} notes right first time! Here's your star.`
           : `${right} of ${total} notes were in time with me! Here's your star.`;
   const again = won ? next : way;
   return (
@@ -381,7 +354,7 @@ function Done({ song, result: { way, right }, heard, stars, next, onPlay, onExit
       </div>
       <div className="pn-actions">
         <Button className="btn btn-go" onClick={() => onPlay(again)}>
-          {again === way ? "Play it again ▶" : `${WAY_TEXT[again].title} ▶`}
+          {again === way ? "Play it again ▶" : `${textFor(again, written).title} ▶`}
         </Button>
         <Button className="btn btn-soft" onClick={onExit}>
           All done ✓

@@ -11,6 +11,9 @@ export const isWhite = (m: Midi) => WHITE.includes(m % 12);
 /** "C" … "B". Black keys take the letter of the white key below them. */
 export const letterOf = (m: Midi) => LETTERS[m % 12];
 
+/** The same key, or one whole octaves away: a microphone can take one for the other. */
+export const sameNote = (a: Midi, b: Midi) => (a - b) % 12 === 0;
+
 /** Counts lines and spaces on the stave: next-door white keys are one step apart. */
 export const stepOf = (m: Midi) => Math.floor(m / 12) * 7 + "CDEFGAB".indexOf(letterOf(m));
 
@@ -28,13 +31,14 @@ export function keyName(m: Midi): string {
 
 export type Hand = "right" | "left";
 
-const FINGERS = [" thumb", " hand, finger 2", " hand, finger 3", " hand, finger 4", " little finger"];
+/** Black keys, for the right hand: fingers 2 and 3 on a two, and 2, 3 and 4 on a three. */
+const ON_BLACK: Record<number, number> = { 1: 2, 3: 3, 6: 2, 8: 3, 10: 4 };
 
-/** Both thumbs share middle C, and every other finger has its own key. A4 is a stretch for the little finger. */
-export function fingerFor(m: Midi, hand: Hand): string {
-  const away = Math.abs(stepOf(m) - stepOf(MIDDLE_C));
-  return hand + FINGERS[Math.min(away, 4)];
-}
+/** From 1, the thumb. Both thumbs share middle C, and every other finger has its own key. A4 is a stretch for the little finger. */
+export const fingerNumber = (m: Midi) => ON_BLACK[m % 12] ?? Math.min(Math.abs(stepOf(m) - stepOf(MIDDLE_C)), 4) + 1;
+
+const FINGERS = [" thumb", " hand, finger 2", " hand, finger 3", " hand, finger 4", " little finger"];
+export const fingerFor = (m: Midi, hand: Hand) => hand + FINGERS[fingerNumber(m) - 1];
 
 /** Where a key is, for a child whose piano isn't on the screen. */
 export function whereIs(m: Midi): string {

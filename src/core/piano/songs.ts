@@ -29,7 +29,37 @@ interface Written extends Omit<Song, "score" | "chords"> {
 
 const PIP = "Written for Pip";
 
+const BUNS = "Hot cross buns, hot cross buns, one a pen- ny, two a pen- ny, hot cross buns!";
+const LAMB = "Ma- ry had a lit- tle lamb, lit- tle lamb, lit- tle lamb. Ma- ry had a lit- tle lamb, its fleece was white as snow.";
+
 const WRITTEN: Written[] = [
+  {
+    id: "two-frogs",
+    title: "Two Little Frogs",
+    source: PIP,
+    bpm: 84,
+    tune: "C# D# C#2 | C# D# C#2 | D# D# C# C# | C#4",
+    words: "Hop, hop, hop! Hop, hop, stop! One frog, two frogs, plop!",
+    chords: "F# F# B-F# F#",
+  },
+  {
+    id: "black-key-buns",
+    title: "Buns on the Black Keys",
+    source: "“Hot Cross Buns”: English street cry, 1700s",
+    bpm: 88,
+    tune: "A#2 G#2 | F#4 | A#2 G#2 | F#4 | F# F# F# F# | G# G# G# G# | A#2 G#2 | F#4",
+    words: BUNS,
+    chords: "F#-C# F# F#-C# F# F# C# F#-C# F#",
+  },
+  {
+    id: "black-key-lamb",
+    title: "A Lamb on the Black Keys",
+    source: "“Mary Had a Little Lamb”: words by Sarah Josepha Hale, 1830. Traditional tune",
+    bpm: 92,
+    tune: "A# G# F# G# | A# A# A#2 | G# G# G#2 | A# A# A#2 | A# G# F# G# | A# A# A# A# | G# G# A# G# | F#4",
+    words: LAMB,
+    chords: "F# F# C# F# F# F# C# F#",
+  },
   {
     id: "hello-c",
     title: "Hello, Middle C",
@@ -38,6 +68,24 @@ const WRITTEN: Written[] = [
     tune: "C C C2 | c c c2 | C C c c | C4",
     words: "Hel- lo, C! Hel- lo, C! Right, right, left, left, C!",
     chords: "C F F C",
+  },
+  {
+    id: "stairs",
+    title: "Down the Stairs",
+    source: PIP,
+    bpm: 84,
+    tune: "c b a2 | a b c2 | c c b b | a2 c2",
+    words: "Walk- ing down, walk- ing up. Down the stairs and back up!",
+    chords: "F F C-G F-C",
+  },
+  {
+    id: "marching",
+    title: "Marching on C",
+    source: PIP,
+    bpm: 92,
+    tune: "C C C2 | c c c2 | C2 c2 | C4",
+    words: "March, march, march! Stamp, stamp, stamp! Right, left, stop!",
+    chords: "C F C-F C",
   },
   {
     id: "up-a-step",
@@ -54,7 +102,7 @@ const WRITTEN: Written[] = [
     source: "English street cry, 1700s",
     bpm: 88,
     tune: "E2 D2 | C4 | E2 D2 | C4 | C C C C | D D D D | E2 D2 | C4",
-    words: "Hot cross buns, hot cross buns, one a pen- ny, two a pen- ny, hot cross buns!",
+    words: BUNS,
     chords: "C-G C C-G C C G C-G C",
   },
   {
@@ -63,7 +111,7 @@ const WRITTEN: Written[] = [
     source: "Words by Sarah Josepha Hale, 1830. Traditional tune",
     bpm: 92,
     tune: "E D C D | E E E2 | D D D2 | E E E2 | E D C D | E E E E | D D E D | C4",
-    words: "Ma- ry had a lit- tle lamb, lit- tle lamb, lit- tle lamb. Ma- ry had a lit- tle lamb, its fleece was white as snow.",
+    words: LAMB,
     chords: "C C G C C C G C",
   },
   {
@@ -229,6 +277,9 @@ export interface BackingNote {
 
 /** Low note, then its chord just under the tune. */
 const CHORDS: Record<string, { bass: Midi; chord: Midi[] }> = {
+  B: { bass: 47, chord: [54, 59, 63] },
+  "C#": { bass: 49, chord: [53, 56, 61] },
+  "F#": { bass: 42, chord: [54, 58, 61] },
   C: { bass: 48, chord: [52, 55, 60] },
   D: { bass: 50, chord: [54, 57, 60] },
   Em: { bass: 52, chord: [55, 59, 64] },
@@ -238,7 +289,7 @@ const CHORDS: Record<string, { bass: Midi; chord: Midi[] }> = {
 export const isChord = (name: string) => name in CHORDS;
 
 /** Low note on the first beat of each chord, the rest of the chord on the beats after it. */
-export function backingFor({ score, chords }: Song): BackingNote[] {
+export function backingFor({ score, chords }: Pick<Song, "score" | "chords">): BackingNote[] {
   const bars = score.pickup ? score.bars.slice(1) : score.bars;
   return bars.flatMap((bar, b) => {
     const names = chords[b].split("-");

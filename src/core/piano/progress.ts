@@ -1,7 +1,8 @@
 // How far a child has got with the piano, folded from the event log like times tables.
 import type { TutorEvent } from "../events/types";
-import { type Lesson, LESSONS } from "./course";
-import type { SongId } from "./songs";
+import { type Lesson, LESSONS, PARTS } from "./course";
+import { isWhite } from "./notes";
+import { type SongId, songById } from "./songs";
 
 /** Three ways to play a song, easiest first. Each earns its own star. */
 export const WAYS = ["help", "alone", "time"] as const;
@@ -28,6 +29,12 @@ export function computePiano(events: TutorEvent[]): PianoProgress {
 }
 
 export const starsFor = (p: PianoProgress, song: SongId) => p.stars.get(song)?.size ?? 0;
+
+/** Songs from before the reading lessons are shown as bubbles, until the child can read every note in them. Black keys always are. */
+export const isWritten = (p: PianoProgress, id: SongId) =>
+  songById(id).score.notes.every((n) => isWhite(n.midi)) && (p.lessons.has(ALL_READ) || PARTS.some((part) => part.written && part.lessons.some((l) => l.songs.includes(id))));
+/** The lesson after which a child has read every note from low G to G. */
+const ALL_READ = "right-hand";
 
 /** The easiest way still without a star; the hardest once all are won. */
 export const nextWay = (p: PianoProgress, song: SongId): Way => WAYS.find((w) => !p.stars.get(song)?.has(w)) ?? "time";
