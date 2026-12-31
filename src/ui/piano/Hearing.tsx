@@ -18,7 +18,7 @@ const REMEMBER_MS = 2500;
 const TEXT: Record<Sense, string> = {
   listening: "I'm listening. Play your piano!",
   talking: "I'll listen when I've finished talking.",
-  unclear: "I hear something, but not a clear note. Play one key at a time.",
+  unclear: "I hear something, but not your piano. Play one key at a time.",
   nothing: "I can't hear your piano yet. Play louder, or move me closer to it.",
 };
 

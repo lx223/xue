@@ -127,11 +127,12 @@ test("someone who used to play on the screen's keys is asked how Pip can hear th
   await expect(page.locator(".bubble")).toContainText("like a big bear");
 });
 
-type MicWindow = Window & { asked: number; answer: "yes" | "no"; play?: (m: Midi) => void; struck?: boolean };
+type MicWindow = Window & { asked: number; answer: "yes" | "no"; play?: (m: Midi) => void; sing?: (seconds: number) => void; struck?: boolean };
 
 /**
  * Stands in for the browser's question about the microphone, answered with `answer`. The microphone hears a quiet room, and
  * a piano across it: `play` strikes a key, about 50 dB below full volume, as a laptop might pick it up.
+ * `sing` is someone further away, whose pitch slides about like a voice.
  */
 async function fakeMicrophone(page: Page, answer: "yes" | "no") {
   await page.addInitScript((first) => {
@@ -160,6 +161,29 @@ async function fakeMicrophone(page: Page, answer: "yes" | "no") {
           string.connect(volume).connect(mic);
           string.start();
           string.stop(now + 0.9);
+        }
+      };
+      w.sing = (seconds) => {
+        // The pitch slides up and down, as people talk, and wavers, as they sing.
+        const pitch = ctx.createGain();
+        for (const [hz, wide] of [[0.7, 75], [5, 30]]) {
+          const [slide, by] = [ctx.createOscillator(), ctx.createGain()];
+          slide.type = "triangle"; // never still, not even for a moment
+          slide.frequency.value = hz;
+          by.gain.value = wide;
+          slide.connect(by).connect(pitch);
+          slide.start();
+        }
+        for (const harmonic of [1, 2, 3, 4]) {
+          const [cord, volume] = [ctx.createOscillator(), ctx.createGain()];
+          cord.frequency.value = 330 * harmonic;
+          volume.gain.value = 0.0015 / harmonic;
+          const by = ctx.createGain();
+          by.gain.value = harmonic;
+          pitch.connect(by).connect(cord.frequency);
+          cord.connect(volume).connect(mic);
+          cord.start();
+          cord.stop(ctx.currentTime + seconds);
         }
       };
       // Firefox runs no sound at all on a machine with nothing to play it on, such as GitHub's. There, make the samples here.
@@ -270,6 +294,32 @@ test("Pip hears a quiet piano through the microphone, and shows which key it was
     await page.waitForTimeout(900); // the string rings for a while, and only a new strike counts
   }
   expect(broken).toEqual([]);
+});
+
+test("Pip takes no notice of a voice, and still hears the piano over it", async ({ page }) => {
+  await fakeMicrophone(page, "yes");
+  await openAs(page, SAM);
+  await openPiano(page);
+  await page.getByRole("button", { name: /Let Pip listen/ }).click();
+  await page.getByRole("button", { name: /C, D and E/ }).click();
+  await expect(page.getByText("I'm listening. Play your piano!")).toBeVisible();
+  // From here on, keep everything Pip says it heard, however briefly.
+  await page.evaluate(() => {
+    const w = window as unknown as MicWindow & { said: string[] };
+    w.said = [];
+    const status = document.querySelector(".pn-said [role=status]")!;
+    new MutationObserver(() => w.said.push(status.textContent!)).observe(status, { childList: true, characterData: true, subtree: true });
+    w.sing?.(12); // not in Firefox on GitHub, which runs no sound
+  });
+  const heard = () => page.evaluate(() => (window as unknown as { said: string[] }).said.filter((t) => t.startsWith("I heard")));
+  await page.waitForTimeout(4000);
+  expect(await heard()).toEqual([]);
+  // Over a voice, a note can take a second try.
+  await expect(async () => {
+    await page.evaluate(() => (window as unknown as MicWindow).play!(60));
+    await page.waitForTimeout(900);
+    expect(await heard()).toContainEqual(expect.stringMatching(/^I heard .*C ✓$/));
+  }).toPass();
 });
 
 test("without a cable or a microphone, the child says when they have played", async ({ page }) => {

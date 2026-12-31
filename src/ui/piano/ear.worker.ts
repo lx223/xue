@@ -5,6 +5,7 @@ import threaded from "@tensorflow/tfjs-backend-wasm/dist/tfjs-backend-wasm-threa
 import plain from "@tensorflow/tfjs-backend-wasm/dist/tfjs-backend-wasm.wasm?url";
 import type { Midi } from "../../core/piano/notes";
 import { MODEL_RATE, MODEL_SAMPLES } from "../../core/piano/onsets";
+import { StringsOnly } from "../../core/piano/string";
 import modelUrl from "./basic-pitch/model.json?url";
 import weightsUrl from "./basic-pitch/weights.bin?url";
 import { openModel } from "./model";
@@ -50,6 +51,10 @@ async function listen({ rate, sound }: Start) {
   let from = 0; // where the next sample lies in the block, which has a different rate
   let before = 0; // the last sample of the block before
   const looks: number[] = [];
+  const strings = new StringsOnly();
+  const tell = (end: number) => {
+    for (const n of strings.tell(recent, MODEL_RATE, end)) page.postMessage({ type: "note", ...n });
+  };
 
   sound.onmessage = ({ data: { sound: block, end, newest } }: MessageEvent<Block>) => {
     const step = rate / MODEL_RATE;
@@ -66,12 +71,14 @@ async function listen({ rate, sound }: Start) {
     heard += fresh.length;
     // Blocks that came in during a look are queued. Take them all before the next look, or it would fall behind.
     if (!newest) return;
+    tell(end);
     if (heard - looked >= EVERY) {
       looked = heard;
       const start = performance.now();
       const notes = look(recent, end);
       const took = performance.now() - start;
-      for (const { midi, at } of notes) page.postMessage({ type: "note", midi, at });
+      strings.add(...notes);
+      tell(end);
       if (looks.length < TRIAL_LOOKS && looks.push(took) === TRIAL_LOOKS)
         page.postMessage({ type: looks.reduce((a, b) => a + b) / TRIAL_LOOKS > TOO_SLOW_MS ? "slow" : "ready" });
     }

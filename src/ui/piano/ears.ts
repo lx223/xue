@@ -1,6 +1,7 @@
 // Hears a real piano or keyboard: through a cable (Web MIDI) or the microphone. Nothing is recorded, and nothing leaves the device.
 import { PianoEar } from "../../core/piano/listen";
 import type { Midi } from "../../core/piano/notes";
+import { CERTAIN, StringsOnly, TELL_EARLY_S } from "../../core/piano/string";
 import { isMuted, whenQuiet } from "../speech";
 import type { FromEar, Start } from "./ear.worker";
 import { setAudioUse } from "./sound";
@@ -42,6 +43,8 @@ const EVERY_MS = 20;
 const STRETCH = 2048; // samples, about 45 ms: enough for the lowest note in the course
 /** From striking a key to hearing it with PianoEar, roughly: the stretch has to fill with the new sound, twice. */
 const PIANO_EAR_DELAY_S = 0.06;
+/** Enough sound to look back at a whole note, from before it began until it can be told from a voice. */
+const LOOK_BACK_S = 0.42;
 /** Basic Pitch turns up a silent room until it hears notes in it. Don't believe it unless there was a real sound by then, give or take this. */
 const SOUND_MS = 150;
 /** The two ways of listening agree this closely on when a note was struck. */
@@ -102,9 +105,10 @@ export async function listen(onNote: (p: Played) => boolean, onLost: (why: "busy
   for (const t of mic.getTracks()) t.onended = () => onLost("busy"); // not called by our own stop()
   const ctx = new AudioContext();
   const analyser = ctx.createAnalyser();
-  analyser.fftSize = STRETCH;
+  analyser.fftSize = 2 ** Math.ceil(Math.log2(LOOK_BACK_S * ctx.sampleRate));
   ctx.createMediaStreamSource(mic).connect(analyser); // not connected to the speakers
-  const sound = new Float32Array(STRETCH);
+  const past = new Float32Array(analyser.fftSize);
+  const sound = past.subarray(-STRETCH);
   const ear = new PianoEar();
   const microphone = mic.getAudioTracks()[0]?.label ?? "";
   let noteAt = performance.now();
@@ -126,6 +130,7 @@ export async function listen(onNote: (p: Played) => boolean, onLost: (why: "busy
     if (took || p.sure) noteAt = now;
   };
   const best = betterEar(ctx, mic, (midi, ago) => heard({ midi, ago, sure: true }));
+  const guesses = new StringsOnly();
   const timer = setInterval(() => {
     talking = checking && !isMuted(); // still not quiet since the last time round
     if (!checking) {
@@ -137,7 +142,7 @@ export async function listen(onNote: (p: Played) => boolean, onLost: (why: "busy
       alive = now; // paused by the browser or a phone call, which says nothing about the microphone
       void ctx.resume().catch(() => undefined);
     }
-    analyser.getFloatTimeDomainData(sound);
+    analyser.getFloatTimeDomainData(past);
     if (sound.some((x) => x !== 0)) {
       alive = now;
       room++;
@@ -145,7 +150,9 @@ export async function listen(onNote: (p: Played) => boolean, onLost: (why: "busy
     const midi = ear.hear(sound, ctx.sampleRate);
     if (ear.level > 0) soundAt = now;
     if (talking) noteAt = now;
-    if (midi !== undefined) heard({ midi, ago: PIANO_EAR_DELAY_S, sure: !best.ready, ringing: true });
+    if (midi !== undefined && !talking) guesses.add({ midi, at: now / 1000 - PIANO_EAR_DELAY_S });
+    for (const n of guesses.tell(past, ctx.sampleRate, now / 1000, ...(best.ready ? ([TELL_EARLY_S, CERTAIN] as const) : [])))
+      heard({ midi: n.midi, ago: now / 1000 - n.at, sure: !best.ready, ringing: true });
     hearing.current = { level: ear.level, talking, noteAt, microphone };
     if (room >= ROOM_STRETCHES) heardRoom();
   }, EVERY_MS);
@@ -164,7 +171,7 @@ export async function listen(onNote: (p: Played) => boolean, onLost: (why: "busy
 /**
  * Spotify's Basic Pitch, which hears a note even while others ring on. It needs a moment and 1.5 MB to start, and a fairly
  * quick device. Until it is `ready`, or if it can't run here, PianoEar hears the notes. After that, PianoEar only makes the
- * first guess, a quarter of a second sooner, so that a right note lights up at once.
+ * first guess, a little sooner, so that a right note lights up at once.
  */
 function betterEar(ctx: AudioContext, mic: MediaStream, onNote: (m: Midi, ago: number) => void): Ear & { ready: boolean } {
   const worker = new Worker(new URL("./ear.worker.ts", import.meta.url), { type: "module" });
