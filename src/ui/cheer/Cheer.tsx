@@ -8,6 +8,7 @@ import type { PipView } from "../../pip3d/stage";
 import { useKeys } from "../../widgets/keys";
 import { Buddy } from "../Buddy";
 import { useLook, useStage } from "../pip-look";
+import { JoinIn } from "../PlayPip";
 import { services } from "../services";
 import { useSpoken } from "../SpeechBubble";
 import { Confetti } from "./Confetti";
@@ -83,9 +84,7 @@ export function Cheer({ line: praise, hold = false, onDone }: CheerProps) {
         {greeting ? (
           <button type="button" className={`cheer-offer cheer-${greeting.id}`} data-met={met || undefined} aria-label={greeting.tap} onClick={joinIn}>
             {buddy}
-            <span className="cheer-tap" aria-hidden>
-              {!met ? "👆" : greeting.bump ? "💥" : "✨"}
-            </span>
+            <JoinIn greeting={greeting} met={met} />
           </button>
         ) : (
           buddy

@@ -2,10 +2,11 @@
 import { Button } from "@ui-sdk/react/button";
 import { useEffect, useRef, useState } from "react";
 import { wardrobe } from "../core/pip/wardrobe";
-import { Buddy } from "./Buddy";
+import type { PipView } from "../pip3d/stage";
 import { HomeInstall } from "./install/Install";
 import { useUpdate } from "../offline";
 import { useStage } from "./pip-look";
+import { PlayPip, TouchPip, usePlay } from "./PlayPip";
 import { type Profile, services } from "./services";
 import { SubjectPicker } from "./choose/SubjectPicker";
 import { BuddySays, useSpoken } from "./SpeechBubble";
@@ -34,7 +35,10 @@ export function Home({ profile, ready, hello, onPlace, onPiano, onDress, onGrown
   const { name } = profile;
   const left = useTimeLeft(profile);
   const timeUp = left === 0;
-  const { talking } = useSpoken(hello && !timeUp ? `Hi ${name}! ${ASK}` : "");
+  const [said, setSaid] = useState(hello && !timeUp ? `Hi ${name}! ${ASK}` : "");
+  const { talking } = useSpoken(said);
+  const pip = useRef<PipView | null>(null);
+  const play = usePlay(pip, setSaid);
   return (
     <div className="home">
       {update && (
@@ -53,10 +57,15 @@ export function Home({ profile, ready, hello, onPlace, onPiano, onDress, onGrown
       ) : (
         <>
           <header className="home-hello">
-            <Buddy mood="wave" talking={talking} size={190} />
+            <TouchPip pip={pip} label={play.label} onTap={play.tap} className="home-pip">
+              <PlayPip now={play.now} mood="wave" talking={talking} size={190} pip={pip} />
+            </TouchPip>
             <div>
               <h1>Hi {name}!</h1>
-              <p className="home-ask">{ASK}</p>
+              <p className="home-ask">
+                <span data-hidden={!!play.now || undefined}>{ASK}</span>
+                {play.now && <span>{play.now.line}</span>}
+              </p>
               {left !== null && <p className="home-time">{inWords(Math.ceil(left / MINUTE) * MINUTE)} left today</p>}
             </div>
           </header>
