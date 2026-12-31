@@ -42,6 +42,11 @@ export type Pace = keyof typeof PACES;
 /** The voice built into the device, spoken by the browser. */
 export const DEVICE_VOICE = "device";
 export const DEFAULT_VOICE = VOICES[0].id;
+const DEVICE: Voice = { id: DEVICE_VOICE, name: "This device's voice", about: "No download", icon: "📱" };
+
+/** Everything a grown-up can choose from. */
+export const ALL_VOICES: Voice[] = [...VOICES, ...CHARACTERS, DEVICE];
+export const voiceNamed = (id: string): Voice => ALL_VOICES.find((v) => v.id === id) ?? VOICES[0];
 
 /** Where the site keeps the model and voices, resolved against the page rather than this script. */
 export const voiceFolder = () => new URL("voice/phonon-31m-v1/", document.baseURI).href;

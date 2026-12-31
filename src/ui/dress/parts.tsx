@@ -1,35 +1,17 @@
 // Shared by the welcome page and the dressing-up screen: a Pip to turn round, and buttons for what Pip can be.
 import { Button } from "@ui-sdk/react/button";
-import { type CSSProperties, type PointerEvent, type ReactNode, type RefObject, useLayoutEffect, useRef } from "react";
+import { type CSSProperties, type ReactNode, type RefObject, useLayoutEffect, useRef } from "react";
 import { BODIES, COLOURS, type ColourId, colourOf, iAm, type Look } from "../../core/pip/decorations";
 import type { PipView, Stage } from "../../pip3d/stage";
+import { TouchPip } from "../PlayPip";
 
-const TURN_PER_PX = 0.012;
-
-/** Pip in the spotlight. Drag sideways to turn Pip; up and down still scrolls the page. */
-export function Spinner({ pip, colour, children }: { pip: RefObject<PipView | null>; colour: ColourId; children: ReactNode }) {
-  const from = useRef<number | null>(null);
-  const move = (e: PointerEvent) => {
-    if (from.current === null) return;
-    pip.current?.turnBy((e.clientX - from.current) * TURN_PER_PX);
-    from.current = e.clientX;
-  };
-  const stop = () => (from.current = null);
+/** Pip in the spotlight, to turn round and tap. */
+export function Spinner({ pip, colour, label, onTap, children }: { pip: RefObject<PipView | null>; colour: ColourId; label?: string; onTap?: () => void; children: ReactNode }) {
   return (
     <>
-      <div
-        className="dr-spinner"
-        style={{ "--light": colourOf(colour).light } as CSSProperties}
-        onPointerDown={(e) => {
-          from.current = e.clientX;
-          e.currentTarget.setPointerCapture(e.pointerId);
-        }}
-        onPointerMove={move}
-        onPointerUp={stop}
-        onPointerCancel={stop}
-      >
+      <TouchPip pip={pip} label={label} onTap={onTap} className="dr-spinner" style={{ "--light": colourOf(colour).light } as CSSProperties}>
         {children}
-      </div>
+      </TouchPip>
       <Button className="dr-turn" aria-label="Turn Pip round" onClick={() => pip.current?.spin(Math.PI)}>
         ↻
       </Button>

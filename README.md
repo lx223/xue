@@ -102,6 +102,8 @@ src/ui                screens: welcome (the first time), home and choose (subjec
 
 **Phones and tablets.** `src/ui/touch.css` is loaded last and holds every small-screen rule: phone upright (≤ 600px wide), phone on its side (≤ 500px high), tablet upright, and landscape. The aim is that the question and its Check button are on screen together, nothing scrolls sideways, and touch targets are at least 44px. Check new widgets in `?gallery` at 360×640 and 740×360. On grids, a child can hold and slide to aim, and lifting places the point.
 
+**Settings.** Grown-ups → Settings (`src/ui/settings`) has one short row for each setting, with what it is set to now. A row with a lot to choose from, such as the voices, opens underneath. Every change saves itself and the row says "Saved" for a moment, so there is no Save button. Only a PIN has one, because half a PIN is no use. A new setting is a `Row` in the section it belongs to; text that a grown-up types uses `useDraft`, which saves when typing pauses and when they leave. The switch for sharing is called "Usage analytics" there, and is always in view under "Privacy and safety", because it is how families opt out. Pip's section has a Pip to try the name, voice, pace and stories on.
+
 **First load.** The home and setup screens don't import the engine, widgets or packs. Those download behind them (`src/ui/App.tsx`), with packs in one file per subject and year (`vite.config.ts`). Keep `src/ui/services.ts` and `Home.tsx` free of static imports from `src/catalog.ts`, `src/widgets` and `src/scenes`.
 
 **Links.** Every screen has a link, so a refresh, a bookmark or the browser's back button leads to the same place. `src/ui/route.ts` turns links into screens and back; `src/ui/navigation.ts` keeps the browser's history.
@@ -117,6 +119,7 @@ src/ui                screens: welcome (the first time), home and choose (subjec
 | `#/topic-check/<topic>`, `#/finale/<journey>` | a topic check, or the end of a journey or storyline |
 | `#/times-tables`, `#/times-tables/7`, `#/times-tables/mix` | times tables, and a round |
 | `#/piano`, `#/piano/lesson/<id>`, `#/piano/song/<id>`, `#/piano/instrument` | the piano |
+| `#/can-do/MA` | what the child can do in a subject |
 | `#/dress-up`, `#/grown-ups`, `#/grown-ups/settings` | dressing up Pip, and Grown-ups and its tabs |
 
 - A lesson, check or round that is refreshed starts again from its beginning. What was already answered is kept in the event log.
@@ -147,6 +150,8 @@ Then Pip says hello by name on the home screen, where the child chooses a subjec
 The child chooses what Pip is, such as a unicorn, a robot or the Monkey King, and a colour, the first time Pip opens. Bodies and colours are always free, and can be changed later in Dress up Pip.
 
 Children collect decorations by learning, and dress Pip in them. Pip wears them on every screen, lessons included. They collect dances and greetings the same way, and Pip does those after a right answer.
+
+Where Pip waits for the child, Pip can be played with (`src/ui/PlayPip.tsx`): on the home screen, the child's first pages and Dress up Pip. Dragging sideways turns Pip round. On the first two, a tap brings a greeting that the child can tap again to join in with, and the next tap a dance, the costume's pose or a hop (`playFor` in `src/core/pip/moves.ts`). Only moves the child has collected are used, so a tap never gives one away. In Dress up Pip, a tap is a hop and a spin. When the day's time is up, Pip stays asleep.
 
 - **Earning** (`src/core/pip/wardrobe.ts`): a new child has one choice. Each lesson learnt gives one more, and so does every fifth times tables fact learnt. Two lessons that were later joined into one still count as two.
 - **Outfits** (`OUTFITS` in `src/core/pip/decorations.ts`): some decorations make a set, such as an astronaut's helmet, suit, boots, rocket pack and flag. The pieces are earned one at a time like the rest, and can be mixed. A child can try a whole outfit on at any time, and Pip puts it all on when the last piece is kept. Every child is offered every outfit.
@@ -232,7 +237,7 @@ The event log is in `localStorage` (`tutor.events.v2`), which saves each answer 
 
 ## Analytics
 
-When a build has a PostHog key, Pip sends a few summaries of how lessons go, so we can find the ones that don't work. It is on by default, for every family. A grown-up is told at setup, and can switch it off there or in Grown-ups → Settings. Families who set Pip up before this existed are told in the grown-ups area.
+When a build has a PostHog key, Pip sends a few summaries of how lessons go, so we can find the ones that don't work. It is on by default, for every family. A grown-up is told at setup, and can switch it off there or in Grown-ups → Settings.
 
 - `src/analytics/events.ts` lists every event, detail and allowed value. Anything else is dropped just before the network (`onlyListed` in `posthog.ts`). If you change the list, change `public/privacy.html` too.
 - `src/analytics/tracker.ts` works the events out from the child's event log, so the engine doesn't know about PostHog.
@@ -264,6 +269,10 @@ There is no service worker in `npm run dev`. To try it, run `npm run build` and 
 ## The subject curriculum
 
 `curriculum/` holds what children should learn in maths, English and science, from Reception to Year 6: the current national curriculum, the 2028 draft and the early years framework, combined into one list of outcomes. It also names the outcomes that each lesson teaches. `npm run curriculum:gaps` lists the outcomes that no lesson teaches yet. See `curriculum/README.md`.
+
+It has two forms, one for each reader: `for-children/` says each outcome in a child's words, and `for-agents/` says why it matters. `npm run curriculum:brief -- <id>` puts together what to know before designing a lesson.
+
+**What I can do**, on each subject's page, is the children's form (`src/ui/outcomes/CanDo.tsx`, `src/core/outcomes/can-do.ts`). For each strand it shows a star for every outcome learnt, what the child is still learning, and up to three that could come next from their year. Tapping a star makes Pip say it, and tapping the others opens the next lesson. It never counts what is left. An outcome that Pip teaches only part of gets its star once its lessons are learnt, and only grown-ups are told what is missing.
 
 **Grown-ups → Progress** shows it for each of the child's subjects: every strand and outcome, with where the child is on each. `src/core/outcomes` works that out from the lessons that teach an outcome:
 
@@ -461,7 +470,7 @@ The child chooses Pip's voice the first time Pip opens, and a grown-up can chang
 
 - The natural voices are [Phonon](https://huggingface.co/gradium/phonon-31m-en) 31M through `phonon-tts` (Apache 2.0, `public/licenses/phonon-Apache-2.0.txt`), run by the browser's processor in a worker. One model serves every voice.
 - The files (about 65 MB) are served from our own site. The app downloads them in the background in 2 MB pieces and keeps each piece, so a download that stops partway carries on at the next visit (`src/ui/voice/download.ts`, Cache API store `pip-voice`). They are too big for git: `npm run voice:fetch` puts them in `public/voice/`, and CI does that before each build. A build without them doesn't offer the choice.
-- The button in the top left corner of every child screen turns all of Pip's sound off or on (`setMuted` in `src/ui/speech.ts`), and the device remembers it. Without sound, a line still takes as long as it would to say, so that it can be read. The piano goes quiet too. The Hear buttons in Settings always play.
+- The button in the top left corner of every child screen turns all of Pip's sound off or on (`setMuted` in `src/ui/speech.ts`), and the device remembers it. Without sound, a line still takes as long as it would to say, so that it can be read. The piano goes quiet too. **Hear Pip** and the Hear buttons in Settings always play.
 - The download starts while the grown-up fills in the form, or on later visits after the lessons are in, and gives way to them. There is none when the browser reports mobile data or data saving, or with `?mute=1`.
 - Pip uses the device's voice until the natural one is ready, and if it fails. If the device is too slow, or the page ran out of memory while starting the voice, that is remembered and Settings offers to try again (`src/ui/voice/natural.ts`). A device that was too slow on one core gets another go once it can use several.
 - Phonon misreads some sums, fractions and money, so `src/ui/voice/spoken.ts` turns those into words first.

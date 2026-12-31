@@ -44,6 +44,15 @@ export const FIRST_MOVE: MoveId = "high-five";
 export const MOVES: Move[] = [...GREETINGS.slice(0, 1), ...DANCES, ...GREETINGS.slice(1)];
 export const findMove = (id: string) => MOVES.find((m) => m.id === id);
 
+/** For the `turn`th tap on Pip outside a lesson, from 0: a greeting, then a celebration, from the moves the child has. Empty is the costume's own pose, or a jump. */
+export function playFor(turn: number, owned: ReadonlySet<MoveId>): { dance?: DanceId; greeting?: Greeting } {
+  const round = Math.floor(turn / 2);
+  const greetings = GREETINGS.filter((g) => owned.has(g.id));
+  if (turn % 2 === 0 && greetings.length) return { greeting: greetings[round % greetings.length] };
+  const all = [undefined, ...DANCES.filter((d) => owned.has(d.id)).map((d) => d.id)];
+  return { dance: all[round % all.length] };
+}
+
 /**
  * For the `turn`th right answer on this device, from 0: two celebrations, then a greeting, from the moves the child has.
  * Empty means the costume's own pose, or a jump for joy without one.

@@ -1,45 +1,29 @@
 // Grown-ups area: progress with retention proof, content review, settings and testing tools. Built from UI SDK parts.
 import { Accordion, AccordionHeader, AccordionItem, AccordionPanel, AccordionTrigger } from "@ui-sdk/react/accordion";
-import {
-  AlertDialog,
-  AlertDialogBackdrop,
-  AlertDialogClose,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@ui-sdk/react/alert-dialog";
 import { Button } from "@ui-sdk/react/button";
 import { Meter, MeterIndicator, MeterLabel, MeterTrack } from "@ui-sdk/react/meter";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
 import { toast } from "@ui-sdk/react/toast";
 import { useEffect, useMemo, useState } from "react";
-import { CAN_SHARE } from "../analytics";
 import type { MasteryState } from "../core/learner/mastery";
 import type { Curriculum } from "../core/curriculum/types";
 import { SUBJECTS } from "../core/curriculum/ids";
 import { parentReport, type TopicCheckReport, type UnitReport } from "../core/parent/summary";
-import { PLAIN } from "../core/pip/decorations";
 import { type Catalog, loadCatalog, type LoadReport } from "../catalog";
-import { DAY } from "../core/util/clock";
 import { THEMES } from "../content/themes";
 import { Gallery } from "../widgets/Gallery";
 import { EpisodePlayer } from "./EpisodePlayer";
-import { ProfileForm, YearSelect, yearLabel } from "./Setup";
+import { YearSelect, yearLabel } from "./Setup";
 import { DEFAULT_YEAR } from "../core/planner/scope";
 import { hasOutcomes } from "../curriculum/outcomes";
-import { InstallCard } from "./install/Install";
 import { OutcomesReport, OutcomesSource } from "./outcomes/OutcomesReport";
 import { useUpdate } from "../offline";
-import { setLook } from "./pip-look";
-import { PinCard } from "./pin/PinField";
 import type { ParentTab } from "./route";
 import { type Profile, services, subjectsFor } from "./services";
-import { SharingNotice, SharingSwitch } from "./Sharing";
+import { Settings } from "./settings/Settings";
 import { PianoReport } from "./piano/PianoReport";
 import { TablesReport } from "./tables/TablesReport";
-import { clearTimes } from "./time/learning-time";
-import { LearningTimeCard, LimitCard, LimitNotice } from "./time/LearningTimeCard";
+import { LearningTimeCard, LimitNotice } from "./time/LearningTimeCard";
 
 const STATE: Record<MasteryState, { label: string; tone: string }> = {
   unknown: { label: "Not started", tone: "muted" },
@@ -62,19 +46,10 @@ interface ParentPageProps {
 export function ParentPage({ profile, onProfile, tab, onTab, onClose }: ParentPageProps) {
   const update = useUpdate();
   const [version, setVersion] = useState(0);
-  const bump = () => setVersion((v) => v + 1);
   const now = services.clock.now();
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const events = useMemo(() => services.log.all(), [version]);
   const report = useMemo(() => parentReport(events, services.curriculum, services.packs, now, profile.name), [events, now, profile.name]);
-
-  const shiftClock = (days: number | null) => {
-    services.clock.offset = days === null ? 0 : services.clock.offset + days * DAY;
-    bump();
-    toast(days === null ? "Clock reset to today" : `Jumped ${days} day${days > 1 ? "s" : ""} ahead`, {
-      description: `App date is now ${fmt(services.clock.now())}.`,
-    });
-  };
 
   return (
     <div className="gu-page">
@@ -106,8 +81,6 @@ export function ParentPage({ profile, onProfile, tab, onTab, onClose }: ParentPa
 
         {profile.dailyMinutes === undefined && <LimitNotice profile={profile} onProfile={onProfile} />}
 
-        {CAN_SHARE && profile.sharing === undefined && <SharingNotice onDone={() => onProfile({ ...profile, sharing: true })} />}
-
         <TabsPanel value="progress">
           {!profile.year && <AskYear profile={profile} onProfile={onProfile} />}
           <LearningTimeCard profile={profile} onSetLimit={() => onTab("settings")} />
@@ -138,7 +111,7 @@ export function ParentPage({ profile, onProfile, tab, onTab, onClose }: ParentPa
           {subjectsFor(profile).map((s) => (
             <section key={s} className="gu-card" aria-label={SUBJECTS[s]}>
               <h2>{SUBJECTS[s]}</h2>
-              {hasOutcomes(s) && <OutcomesReport subject={s} events={events} />}
+              {hasOutcomes(s) && <OutcomesReport subject={s} events={events} curriculum={services.curriculum} />}
               <LessonsSoFar units={report.units.filter((u) => u.subject === s && u.state !== "unknown")} />
             </section>
           ))}
@@ -171,74 +144,7 @@ export function ParentPage({ profile, onProfile, tab, onTab, onClose }: ParentPa
         </TabsPanel>
 
         <TabsPanel value="settings">
-          <InstallCard childName={profile.name} />
-          <section className="gu-card">
-            <h2>Child</h2>
-            <ProfileForm
-              initial={profile}
-              saveLabel="Save"
-              onSave={(p) => {
-                onProfile(p);
-                toast("Saved", { description: `Pip will call them ${p.name}.` });
-              }}
-            />
-          </section>
-
-          <LimitCard profile={profile} onProfile={onProfile} />
-
-          <PinCard />
-
-          {CAN_SHARE && (
-            <section className="gu-card">
-              <h2>Sharing</h2>
-              <SharingSwitch checked={profile.sharing ?? true} onChange={(sharing) => onProfile({ ...profile, sharing })} />
-            </section>
-          )}
-
-          <section className="gu-card">
-            <h2>Testing</h2>
-            <p className="gu-fine">
-              Jump the clock forward to see re-checks come due. App date: <strong>{fmt(now)}</strong>
-              {services.clock.offset ? ` (shifted ${Math.round(services.clock.offset / DAY)} days)` : ""}
-            </p>
-            <div className="gu-row">
-              {[1, 2, 7].map((d) => (
-                <Button key={d} className="gu-button" onClick={() => shiftClock(d)}>
-                  +{d} day{d > 1 ? "s" : ""}
-                </Button>
-              ))}
-              <Button className="gu-button" onClick={() => shiftClock(null)}>
-                Reset clock
-              </Button>
-              <AlertDialog>
-                <AlertDialogTrigger className="gu-button gu-danger">Reset progress</AlertDialogTrigger>
-                <AlertDialogBackdrop className="gu-backdrop" />
-                <AlertDialogContent className="gu-dialog">
-                  <AlertDialogTitle>Delete all of {profile.name}'s progress?</AlertDialogTitle>
-                  <AlertDialogDescription>
-                    Everything Pip knows about what {profile.name} has learnt on this device, and for how long, will be deleted. This can't be undone.
-                  </AlertDialogDescription>
-                  <div className="gu-row gu-dialog-actions">
-                    <AlertDialogClose className="gu-button">Cancel</AlertDialogClose>
-                    <AlertDialogClose
-                      value="confirm"
-                      className="gu-button gu-danger-solid"
-                      onClick={() => {
-                        services.log.clear();
-                        clearTimes();
-                        services.clock.offset = 0;
-                        setLook(PLAIN);
-                        bump();
-                        toast("Progress deleted");
-                      }}
-                    >
-                      Delete progress
-                    </AlertDialogClose>
-                  </div>
-                </AlertDialogContent>
-              </AlertDialog>
-            </div>
-          </section>
+          <Settings profile={profile} onProfile={onProfile} onProgress={() => setVersion((v) => v + 1)} onSeeProgress={() => onTab("progress")} />
         </TabsPanel>
       </Tabs>
     </div>

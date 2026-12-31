@@ -21,6 +21,7 @@ const SCREENS: [string, Route][] = [
   ["#/piano/lesson/middle-c", { at: "piano", place: { kind: "lesson", lesson: "middle-c" } }],
   ["#/piano/song/ode-to-joy", { at: "piano", place: { kind: "song", song: "ode-to-joy" } }],
   ["#/dress-up", { at: "dress" }],
+  ["#/can-do/MA", { at: "can-do", subject: "MA" }],
   ["#/grown-ups", { at: "parent", tab: "progress" }],
   ["#/grown-ups/settings", { at: "parent", tab: "settings" }],
 ];
@@ -36,6 +37,7 @@ test.each([
   ["#top", ""],
   ["#/choose", ""], // the subjects, before they were on the home screen
   ["#/practice", ""],
+  ["#/can-do", ""],
   ["#/times-tables/77", "#/times-tables"],
   ["#/piano/lesson", "#/piano"],
   ["#/grown-ups/secrets", "#/grown-ups"],

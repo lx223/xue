@@ -33,6 +33,8 @@ export type Route =
   | { at: "tables"; round?: RoundPlan }
   | { at: "piano"; place: PianoPlace }
   | { at: "dress" }
+  /** What the child can do in a subject. */
+  | { at: "can-do"; subject: string }
   | { at: "parent"; tab: ParentTab };
 
 export const HOME: Route = { at: "home" };
@@ -58,6 +60,8 @@ function pathOf(route: Route): string[] {
       return ["piano", ...pianoPath(route.place)];
     case "dress":
       return ["dress-up"];
+    case "can-do":
+      return ["can-do", route.subject];
     case "parent":
       return route.tab === "progress" ? ["grown-ups"] : ["grown-ups", route.tab];
   }
@@ -128,6 +132,8 @@ export function routeOf(link: string): Route {
       return { at: "piano", place: { kind: "home" } };
     case "dress-up":
       return { at: "dress" };
+    case "can-do":
+      return id ? { at: "can-do", subject: id } : HOME;
     case "grown-ups":
       return { at: "parent", tab: PARENT_TABS.find((t) => t === id) ?? "progress" };
     default:
@@ -138,6 +144,8 @@ export function routeOf(link: string): Route {
 /** Where ✕ leads when the child came straight here by a link, so there is no screen to go back to. */
 export function parentOf(route: Route): Route {
   switch (route.at) {
+    case "can-do":
+      return { at: "choose", place: route.subject };
     case "choose": {
       const [subject, strand] = route.place.split(".");
       return strand && !isStoryId(route.place) ? { at: "choose", place: subject } : HOME;

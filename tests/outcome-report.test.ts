@@ -43,7 +43,7 @@ describe("outcome report", () => {
     const [bio, tws] = outcomeReport(subject, lessons, [quiz(A, 1), quiz(B, 2)], none);
     expect(bio.tally).toEqual({ total: 2, learnt: 1, started: 0, noLesson: 1 });
     expect(tws.tally).toEqual({ total: 1, learnt: 0, started: 1, noLesson: 0 });
-    expect(bio.outcomes[0]).toMatchObject({ lessons: 2, lessonsLearnt: 2, years: ["R", "Y1"], only: undefined });
+    expect(bio.outcomes[0]).toMatchObject({ lessons: 2, toLearn: [], years: ["R", "Y1"], only: undefined });
     expect(bio.outcomes[1]).toMatchObject({ years: ["Y3", "Y4", "Y5", "Y6"], only: "draft" });
   });
 

@@ -38,6 +38,7 @@ Ids for English packs. The rules and format are in `misconceptions.md`. An id is
 | `end_mark_missing` | Leaves a sentence with no mark at the end |
 | `end_mark_swap` | Ends an asking sentence with a full stop, or a telling one with a question mark |
 | `ending_mixup` | Uses the wrong ending for the job, such as -ed for something happening now |
+| `ending_spelling` | Picks an ending that sounds the same but is spelt another way (-tion for -sion, -ent for -ant) |
 | `es_missed` | Adds -s where -es is needed, or -es where -s is enough |
 | `fact_story_mixup` | Treats an information book as a story, or the other way round |
 | `feeling_mixup` | Mixes up feelings that look or sound alike, such as cross and sad |

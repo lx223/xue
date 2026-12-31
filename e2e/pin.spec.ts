@@ -20,8 +20,14 @@ test("a PIN set in Settings is needed to open the grown-ups area", async ({ page
   await openAs(page, SAM);
   await openGrownUps(page);
   await page.getByRole("tab", { name: "Settings" }).click();
-  await page.getByLabel("PIN for grown-ups").fill("4826");
-  await page.getByRole("button", { name: "Set PIN" }).click();
+  await page.getByRole("button", { name: "Set a PIN" }).click();
+  await page.getByLabel("Your PIN").fill("4826");
+  await page.getByRole("button", { name: "Save PIN" }).click();
+  // A change that loads other lessons doesn't ask for the PIN in the middle of Settings.
+  await page.getByLabel("School year").selectOption({ label: "Year 3" });
+  await page.getByRole("switch", { name: "Science" }).click();
+  await expect(page.getByRole("switch", { name: "Science" })).not.toBeChecked();
+  await expect(page.getByLabel("School year")).toHaveValue("Y3");
   await page.getByRole("button", { name: "Back to Pip" }).click();
 
   await openGrownUps(page);

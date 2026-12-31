@@ -7,13 +7,13 @@ test("a grown-up hears a voice and chooses it in Settings", async ({ page }) => 
   await openAs(page, SAM);
   await openGrownUps(page);
   await page.getByRole("tab", { name: "Settings" }).click();
+  await page.getByRole("button", { name: "Change Pip's voice" }).click();
   await expect(page.getByRole("radio", { name: /^Pippa/ })).toBeChecked();
   const sample = page.waitForRequest("**/voice-samples/hugh.mp3");
   await page.getByRole("button", { name: "Hear Hugh" }).click();
   await sample;
   await page.getByRole("radio", { name: /^Hugh/ }).click();
-  await page.getByRole("button", { name: "Save" }).click();
-  await expect(page.getByText("Saved", { exact: true })).toBeVisible();
+  await expect(page.getByText("✓ Saved")).toBeVisible();
   expect(await page.evaluate(savedVoice)).toBe("hugh");
 });
 
@@ -21,9 +21,9 @@ test("a grown-up can go back to the device's own voice", async ({ page }) => {
   await openAs(page, SAM);
   await openGrownUps(page);
   await page.getByRole("tab", { name: "Settings" }).click();
+  await page.getByRole("button", { name: "Change Pip's voice" }).click();
   await page.getByRole("radio", { name: /^This device's voice/ }).click();
-  await page.getByRole("button", { name: "Save" }).click();
-  await expect(page.getByText("Saved", { exact: true })).toBeVisible();
+  await expect(page.getByText("✓ Saved")).toBeVisible();
   expect(await page.evaluate(savedVoice)).toBe("device");
 });
 
@@ -31,12 +31,13 @@ test("a grown-up chooses a character, a slower pace and how to say the name", as
   await openAs(page, SAM);
   await openGrownUps(page);
   await page.getByRole("tab", { name: "Settings" }).click();
+  await page.getByRole("button", { name: "Change Pip's voice" }).click();
   await page.getByRole("radio", { name: /^Fennick/ }).click();
   await page.getByRole("radio", { name: "Slower" }).click();
   await page.getByLabel("Say the name like this").fill("Samm");
-  await page.getByRole("button", { name: "Hear the name" }).click();
+  await page.getByRole("button", { name: "Hear Pip", exact: true }).click();
   await expectFits(page, "settings with voices");
-  await page.getByRole("button", { name: "Save" }).click();
-  await expect(page.getByText("Saved", { exact: true })).toBeVisible();
-  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("tutor.profile.v1")!) as unknown)).toMatchObject({ voice: "fennick", pace: "slower", nameSound: "Samm" });
+  await expect
+    .poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("tutor.profile.v1")!) as unknown))
+    .toMatchObject({ voice: "fennick", pace: "slower", nameSound: "Samm" });
 });

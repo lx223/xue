@@ -6,10 +6,10 @@ import { DEFAULT_THEME, THEMES } from "../content/themes";
 import type { ThemeId } from "../core/content/types";
 import type { Look } from "../core/pip/decorations";
 import type { PipView } from "../pip3d/stage";
-import { Buddy } from "./Buddy";
 import { BodyButtons, ColourButtons, Spinner } from "./dress/parts";
 import { PasteCard } from "./install/Install";
 import { setLook, useLook, useStage } from "./pip-look";
+import { PlayPip, usePlay } from "./PlayPip";
 import type { Profile } from "./services";
 import { type ChildsChoices, Setup } from "./Setup";
 import { Bubble, useSpoken } from "./SpeechBubble";
@@ -101,27 +101,33 @@ function ChildsPage({ page, draft, onChange, onBack, onNext }: ChildsPageProps) 
   const [said, setSaid] = useState({ line, quietly: true });
   const { talking, say } = useSpoken(said.line, undefined, said.quietly);
   const sample = useVoiceSample();
+  // Only shown while choosing a voice, or it could be taken for the voice they just tapped.
+  const play = usePlay(pip, (line) => setSaid({ line, quietly: page === "voice" }));
 
   const shownPage = useRef(page);
   useEffect(() => {
     if (shownPage.current === page) return;
     shownPage.current = page;
     sample.stop();
+    play.stop();
     setSaid({ line, quietly: false });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once for each page
   }, [page]);
 
   const pickLook = (next: Look, about: string) => {
+    play.stop();
     setLook(next);
     setSaid({ line: about, quietly: false });
   };
   const pickVoice = (id: string) => {
+    play.stop();
     onChange({ voice: id });
     pip.current?.hop();
     sample.play(id);
     setSaid({ line: SAMPLE_LINE, quietly: true }); // the recording says it
   };
   const pickTheme = (id: ThemeId) => {
+    play.stop();
     onChange({ theme: id });
     pip.current?.hop();
     setSaid({ line: `${THEMES[id].label}! I love ${THEMES[id].label.toLowerCase()} too!`, quietly: false });
@@ -134,8 +140,8 @@ function ChildsPage({ page, draft, onChange, onBack, onNext }: ChildsPageProps) 
       <h1>{title}</h1>
       <div className="dr-columns">
         <div className="dr-pip">
-          <Spinner pip={pip} colour={look.colour}>
-            <Buddy mood={page === "pip" && said.quietly ? "wave" : "happy"} talking={talking || !!sample.playing} size={260} viewRef={pip} />
+          <Spinner pip={pip} colour={look.colour} label={play.label} onTap={play.tap}>
+            <PlayPip now={play.now} mood={page === "pip" && said.quietly ? "wave" : "happy"} talking={talking || !!sample.playing} size={260} pip={pip} />
           </Spinner>
           <div className="dr-says">
             <Bubble line={said.line} onSay={again} />
