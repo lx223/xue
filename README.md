@@ -26,7 +26,7 @@ npm run content:coverage -- --year Y3   # which knowledge points of a year have 
 
 - On first run, the child chooses their Pip, then a grown-up fills in a short form (see "The first time Pip opens").
 - **Grown-ups** button (press and hold for 2 s, then the PIN if there is one) has these tabs:
-  - progress, with "still knew it" proof
+  - progress: the curriculum with where the child is on each outcome, and their lessons with "still knew it" proof
   - content review: watch every episode, and see what loaded, what was rejected and how many knowledge points have no content yet
   - settings
   - testing tools that jump the clock forward so re-checks come due
@@ -263,7 +263,19 @@ There is no service worker in `npm run dev`. To try it, run `npm run build` and 
 
 ## The subject curriculum
 
-`curriculum/` holds what children should learn in maths, English and science, from Reception to Year 6: the current national curriculum, the 2028 draft and the early years framework, combined into one list of outcomes. It also names the outcomes that each lesson teaches. `npm run curriculum:gaps` lists the outcomes that no lesson teaches yet. See `curriculum/README.md`. The app doesn't read these files yet.
+`curriculum/` holds what children should learn in maths, English and science, from Reception to Year 6: the current national curriculum, the 2028 draft and the early years framework, combined into one list of outcomes. It also names the outcomes that each lesson teaches. `npm run curriculum:gaps` lists the outcomes that no lesson teaches yet. See `curriculum/README.md`.
+
+**Grown-ups → Progress** shows it for each of the child's subjects: every strand and outcome, with where the child is on each. `src/core/outcomes` works that out from the lessons that teach an outcome:
+
+| Label | When |
+|---|---|
+| Not started, Learning | none of its lessons are started, or some are |
+| Learnt | all of its lessons are learnt |
+| Learnt in part | the same, but the outcome is in `partly`: its lessons don't cover all of it |
+| Got wobbly | a lesson was forgotten at its re-check |
+| No lesson yet | no lesson names it |
+
+The page reads the files as they are, so a new outcome or lesson shows up by itself. The school year is only written next to an outcome, and is read from its sources' ids (`28:SC.Y3-6.ATT.1` is Years 3 to 6). The files in `sources/` aren't in the app.
 
 ## Importing the knowledge-point map
 
