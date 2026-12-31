@@ -46,7 +46,8 @@ export interface OutcomeReport {
   text: string;
   state: OutcomeState;
   lessons: number;
-  lessonsLearnt: number;
+  /** The lessons that teach it and aren't learnt yet, in the order of the file. */
+  toLearn: UnitId[];
   /** What Pip leaves out. */
   partly?: string;
   /** The school years it is usually taught in. A label only. */
@@ -126,9 +127,9 @@ export function tallyOf(outcomes: OutcomeReport[]): Tally {
 /** Where the child is on every outcome of a subject. */
 export function outcomeReport(subject: SubjectOutcomes, { lessons, partly }: OutcomeLessons, events: TutorEvent[], curriculum: Curriculum): OutcomeGroup[] {
   const states = lessonStates(Object.keys(lessons), events, curriculum);
-  const teaching = new Map<string, MasteryState[]>();
+  const teaching = new Map<string, { lesson: UnitId; state: MasteryState }[]>();
   for (const [lesson, ids] of Object.entries(lessons)) {
-    for (const id of ids) teaching.set(id, [...(teaching.get(id) ?? []), states.get(lesson) ?? "unknown"]);
+    for (const id of ids) teaching.set(id, [...(teaching.get(id) ?? []), { lesson, state: states.get(lesson) ?? "unknown" }]);
   }
   return groupsOf(subject).map(({ path, outcomes }) => {
     const reports = outcomes.map(({ id, text, sources }): OutcomeReport => {
@@ -137,9 +138,9 @@ export function outcomeReport(subject: SubjectOutcomes, { lessons, partly }: Out
       return {
         id,
         text,
-        state: stateOf(own, id in partly),
+        state: stateOf(own.map((l) => l.state), id in partly),
         lessons: own.length,
-        lessonsLearnt: own.filter((state) => isSecureOrBetter({ state })).length,
+        toLearn: own.filter((l) => !isSecureOrBetter(l)).map((l) => l.lesson),
         partly: partly[id],
         years: YEARS.filter((y) => years.has(y)),
         only: versionOf(sources),

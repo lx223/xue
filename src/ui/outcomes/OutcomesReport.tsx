@@ -134,7 +134,8 @@ function Bar({ tally: { total, learnt, started } }: { tally: Tally }) {
   );
 }
 
-function about({ years, lessons, lessonsLearnt, only }: OutcomeReport): string {
+function about({ years, lessons, toLearn, only }: OutcomeReport): string {
+  const lessonsLearnt = lessons - toLearn.length;
   const parts = [`Usually ${yearsInWords(years)}`];
   if (lessons) parts.push(lessonsLearnt ? `${lessonsLearnt} of ${lessons} lessons learnt` : `${lessons} lesson${lessons === 1 ? "" : "s"}`);
   if (only === "draft") parts.push("new in the 2028 draft curriculum");

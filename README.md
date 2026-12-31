@@ -117,6 +117,7 @@ src/ui                screens: welcome (the first time), home and choose (subjec
 | `#/topic-check/<topic>`, `#/finale/<journey>` | a topic check, or the end of a journey or storyline |
 | `#/times-tables`, `#/times-tables/7`, `#/times-tables/mix` | times tables, and a round |
 | `#/piano`, `#/piano/lesson/<id>`, `#/piano/song/<id>`, `#/piano/instrument` | the piano |
+| `#/can-do/MA` | what the child can do in a subject |
 | `#/dress-up`, `#/grown-ups`, `#/grown-ups/settings` | dressing up Pip, and Grown-ups and its tabs |
 
 - A lesson, check or round that is refreshed starts again from its beginning. What was already answered is kept in the event log.
@@ -264,6 +265,10 @@ There is no service worker in `npm run dev`. To try it, run `npm run build` and 
 ## The subject curriculum
 
 `curriculum/` holds what children should learn in maths, English and science, from Reception to Year 6: the current national curriculum, the 2028 draft and the early years framework, combined into one list of outcomes. It also names the outcomes that each lesson teaches. `npm run curriculum:gaps` lists the outcomes that no lesson teaches yet. See `curriculum/README.md`.
+
+It has two forms, one for each reader: `for-children/` says each outcome in a child's words, and `for-agents/` says why it matters. `npm run curriculum:brief -- <id>` puts together what to know before designing a lesson.
+
+**What I can do**, on each subject's page, is the children's form (`src/ui/outcomes/CanDo.tsx`, `src/core/outcomes/can-do.ts`). For each strand it shows a star for every outcome learnt, what the child is still learning, and up to three that could come next from their year. Tapping a star makes Pip say it, and tapping the others opens the next lesson. It never counts what is left. An outcome that Pip teaches only part of gets its star once its lessons are learnt, and only grown-ups are told what is missing.
 
 **Grown-ups → Progress** shows it for each of the child's subjects: every strand and outcome, with where the child is on each. `src/core/outcomes` works that out from the lessons that teach an outcome:
 

@@ -6,6 +6,7 @@ import { findUnit } from "../../core/curriculum/graph";
 import { SUBJECTS } from "../../core/curriculum/ids";
 import type { UnitId } from "../../core/curriculum/types";
 import type { Mastery } from "../../core/learner/mastery";
+import { hasOutcomes } from "../../curriculum/outcomes";
 import { nextUp } from "../../core/planner/planner";
 import type { Topic } from "../../core/planner/topics";
 import { placementDone, placementScope } from "../../core/session/placement";
@@ -40,10 +41,12 @@ interface SubjectProps {
   onPlace: (topic: string) => void;
   onStart: (activity: Activity) => void;
   onTables: () => void;
+  /** Open what the child can do in this subject. */
+  onCanDo: (subject: string) => void;
   onExit: () => void;
 }
 
-export function SubjectPage({ subject, line, topics, onPlace, onStart, onTables, onExit }: SubjectProps) {
+export function SubjectPage({ subject, line, topics, onPlace, onStart, onTables, onCanDo, onExit }: SubjectProps) {
   const [tables] = useState(() => (subject === "MA" ? factReport(computeFacts(services.log.all())) : undefined));
   return (
     <div className="ch-page">
@@ -55,6 +58,11 @@ export function SubjectPage({ subject, line, topics, onPlace, onStart, onTables,
       <Button className="btn btn-go btn-big" onClick={() => onStart({ kind: "subject", subject })}>
         Let's learn! ▶
       </Button>
+      {hasOutcomes(subject) && (
+        <Button className="btn btn-soft" onClick={() => onCanDo(subject)}>
+          ⭐ What I can do
+        </Button>
+      )}
       <h2 className="ch-or">Or choose a topic</h2>
       <div className="ch-grid">
         {tables && <Card title="Times tables" icon="3 × 4" progress={tables} onPick={onTables} />}

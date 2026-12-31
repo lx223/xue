@@ -22,12 +22,14 @@ import { lessonsKey, loadProfile, loadServices, type Profile, saveProfile, scope
 const importSession = () => import("./SessionScreen");
 const importParent = () => import("./pin/GrownUps");
 const importChoose = () => import("./choose/ChooseScreen");
+const importCanDo = () => import("./outcomes/CanDo");
 const importDress = () => import("./dress/DressScreen");
 const importTables = () => import("./tables/TablesScreen");
 const importPiano = () => import("./piano/PianoScreen");
 const SessionScreen = lazy(() => importSession().then((m) => ({ default: m.SessionScreen })));
 const GrownUps = lazy(() => importParent().then((m) => ({ default: m.GrownUps })));
 const ChooseScreen = lazy(() => importChoose().then((m) => ({ default: m.ChooseScreen })));
+const CanDo = lazy(() => importCanDo().then((m) => ({ default: m.CanDo })));
 const DressScreen = lazy(() => importDress().then((m) => ({ default: m.DressScreen })));
 const TablesScreen = lazy(() => importTables().then((m) => ({ default: m.TablesScreen })));
 const PianoScreen = lazy(() => importPiano().then((m) => ({ default: m.PianoScreen })));
@@ -42,6 +44,7 @@ const importScreen: Record<Screen, () => Promise<unknown>> = {
   tables: importTables,
   piano: importPiano,
   dress: importDress,
+  "can-do": importCanDo,
   parent: importParent,
 };
 
@@ -54,6 +57,7 @@ function allowed(profile: Profile | null, to: Route): Route {
   if (LEARNING.includes(to.at) && isTimeUp(profile)) return HOME;
   if (to.at === "piano" && !pianoOffered()) return HOME;
   if (to.at === "choose" && !isStoryId(to.place) && !subjectsFor(profile).includes(to.place.split(".")[0])) return HOME;
+  if (to.at === "can-do" && !subjectsFor(profile).includes(to.subject)) return HOME;
   return to;
 }
 
@@ -209,6 +213,7 @@ function Screens() {
         onPlace={(place) => nav.go({ at: "choose", place })}
         onStart={(activity) => nav.go({ at: "session", activity })}
         onTables={() => open({ at: "tables" })}
+        onCanDo={(subject) => open({ at: "can-do", subject })}
         onExit={nav.leave}
       />
     );
@@ -238,6 +243,9 @@ function Screens() {
     );
   if (screen === "dress") return <DressScreen earned={!!nav.earned} onExit={nav.leave} />;
   if (loaded !== lessons) return <Loading />;
+
+  if (screen === "can-do")
+    return <CanDo key={route.subject} profile={profile} subject={route.subject} onLesson={(unit) => nav.go({ at: "session", activity: { kind: "lesson", unit } })} onExit={nav.leave} />;
 
   if (screen === "session")
     return (
