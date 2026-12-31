@@ -57,7 +57,7 @@ const isLesson = (s: Step) => s.kind === "episode" || (s.kind === "item" && ["ch
 
 interface SessionProps {
   profile: Profile;
-  /** What the child chose to do. Without it, Pip picks. */
+  /** What the child chose to do. Without it, or with only a subject, Pip picks the lesson. */
   activity?: Activity;
   /** The lesson Pip picked has begun, or the next chapter of a storyline. */
   onPicked: (activity: Activity) => void;
@@ -74,7 +74,7 @@ export function SessionScreen({ profile, activity, onPicked, onExit }: SessionPr
   const over = useRef(false);
 
   // Pip's words between questions count towards the subject before them.
-  const subject = useRef(subjectsFor(profile)[0]);
+  const subject = useRef(activity?.kind === "subject" ? activity.subject : subjectsFor(profile)[0]);
   const unit = step?.kind === "item" ? step.item.unit : step?.kind === "episode" ? step.unit.id : undefined;
   if (unit) subject.current = unit.split(".")[0];
   useLearningTime(subject.current);
@@ -109,7 +109,8 @@ export function SessionScreen({ profile, activity, onPicked, onExit }: SessionPr
   // In a storyline, it brings back the story.
   const story = useRef<JourneyId | undefined>(undefined);
   if (step?.kind === "journey" && isStoryId(step.view.journey.id)) story.current = step.view.journey.id;
-  const picked = activity || !step ? undefined : (story.current ?? (isLesson(step) ? unit : undefined));
+  const pipPicks = !activity || activity.kind === "subject";
+  const picked = !pipPicks || !step ? undefined : (story.current ?? (isLesson(step) ? unit : undefined));
   useEffect(() => {
     if (picked) onPicked(isStoryId(picked) ? { kind: "story", storyline: picked } : { kind: "lesson", unit: picked });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once for each lesson

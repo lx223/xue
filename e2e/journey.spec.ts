@@ -1,6 +1,6 @@
 import type { TutorEventBody } from "../src/core/events/types";
 import type { Step } from "../src/core/stages/types";
-import { expect, expectFits, history, openAs, play, SAM, startSession, test } from "./pip";
+import { expect, expectFits, history, openAs, openSubject, play, SAM, startSession, test } from "./pip";
 
 const LESSONS = ["2.k1", "3.k1", "2.k2", "3.k2", "2.k6", "2.k3", "2.k4", "2.k5"].map((k) => `MA.Y2.NPV.${k}`);
 const learnt = (unit: string): TutorEventBody[] => [
@@ -48,7 +48,6 @@ test("a child finishes a journey, then sees it finished in the chooser", async (
   expect(won).toEqual([0, 0, 1, 2, 3, 4]);
   expect((await history(page)).find((e) => e.type === "journey_finished")).toMatchObject({ correct: 4, total: 5 });
 
-  await page.getByRole("button", { name: "Choose what to learn" }).click();
   await page.getByRole("button", { name: /^Numbers, 8 of/ }).click();
   const card = page.getByRole("button", { name: /^Pip's pencil factory/ });
   await expect(card).toContainText("🏆");
@@ -59,9 +58,10 @@ test("a child finishes a journey, then sees it finished in the chooser", async (
 
 test("the subject offers to carry on with the journey", async ({ page }) => {
   await openAs(page, onlyMaths, before(2));
-  await page.getByRole("button", { name: "Choose what to learn" }).click();
-  await page.getByRole("button", { name: /^Carry on: Pip's pencil factory/ }).click();
-  await expect(page.locator(".session")).toBeVisible();
+  await openSubject(page, "Maths");
+  await expect(page.locator(".bubble")).toContainText("Let's carry on with “Pip's pencil factory”!");
+  await page.getByRole("button", { name: "Let's learn!" }).click();
+  await expect(page.locator(".session")).toBeVisible({ timeout: 30_000 });
   const step = await play(page, {}, (s) => s.kind === "journey");
   expect(step?.kind === "journey" && step.view.lessons.find((l) => l.state === "now")?.unit).toBe(LESSONS[2]);
 });

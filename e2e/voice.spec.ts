@@ -1,20 +1,19 @@
 // Choosing Pip's voice. Tests run muted, and a muted app never downloads the 65 MB voice: tests/voice.test.ts covers using it.
-import { chooseYourPip, expect, expectFits, openAs, openGrownUps, openPip, SAM, test } from "./pip";
+import { expect, expectFits, openAs, openGrownUps, SAM, test } from "./pip";
 
 const savedVoice = "JSON.parse(localStorage.getItem('tutor.profile.v1')).voice";
 
-test("a grown-up hears a voice and chooses it at setup", async ({ page }) => {
-  await openPip(page);
-  await chooseYourPip(page);
+test("a grown-up hears a voice and chooses it in Settings", async ({ page }) => {
+  await openAs(page, SAM);
+  await openGrownUps(page);
+  await page.getByRole("tab", { name: "Settings" }).click();
   await expect(page.getByRole("radio", { name: /^Pippa/ })).toBeChecked();
   const sample = page.waitForRequest("**/voice-samples/hugh.mp3");
   await page.getByRole("button", { name: "Hear Hugh" }).click();
   await sample;
   await page.getByRole("radio", { name: /^Hugh/ }).click();
-  await expectFits(page, "setup with voices");
-  await page.getByLabel("Child's first name").fill("Amina");
-  await page.getByRole("button", { name: "Start" }).click();
-  await expect(page.getByRole("heading", { name: "Hi Amina!" })).toBeVisible();
+  await page.getByRole("button", { name: "Save" }).click();
+  await expect(page.getByText("Saved", { exact: true })).toBeVisible();
   expect(await page.evaluate(savedVoice)).toBe("hugh");
 });
 

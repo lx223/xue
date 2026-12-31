@@ -5,7 +5,7 @@ import { readFile } from "node:fs/promises";
 import type { AddressInfo } from "node:net";
 import { extname, join } from "node:path";
 import type { Page } from "@playwright/test";
-import { expect, history, openAs, openGrownUps, play, SAM, startSession, test as base } from "./pip";
+import { expect, goHome, history, openAs, openGrownUps, play, SAM, startSession, test as base } from "./pip";
 
 const TYPES: Record<string, string> = {
   ".html": "text/html",
@@ -54,7 +54,7 @@ const test = base.extend<{ site: Site }>({
 
 const release = (page: Page) => page.locator('meta[name="release"]').getAttribute("content");
 
-/** The app and Sam's lessons (Reception to Year 3, four subjects) are on the device. */
+/** The app and Sam's lessons (Reception to Year 3, three subjects) are on the device. */
 async function savedForOffline(page: Page) {
   await expect
     .poll(
@@ -65,7 +65,7 @@ async function savedForOffline(page: Page) {
         }),
       { timeout: 60_000 },
     )
-    .toBeGreaterThanOrEqual(16);
+    .toBeGreaterThanOrEqual(12);
 }
 
 /** Everything has loaded. Firefox reports a file still on its way from the service worker when the page closes or reloads. */
@@ -92,6 +92,7 @@ test("Pip opens and teaches without the internet", async ({ page, site }) => {
   await expect(page.locator(".session")).toBeVisible({ timeout: 30_000 });
   await page.getByRole("button", { name: "stop" }).click();
   await page.getByRole("button", { name: "Stop", exact: true }).click();
+  await goHome(page);
   expect(await page.evaluate(async () => (await (await fetch("icons/hedgehog.svg")).text()).slice(0, 4))).toBe("<svg");
   await openGrownUps(page);
   await settled(page);
@@ -130,6 +131,7 @@ test("a new version is offered on the home screen, and keeps the child's progres
   await expect(update(page)).toHaveCount(0);
   await page.getByRole("button", { name: "stop" }).click();
   await page.getByRole("button", { name: "Stop", exact: true }).click();
+  await goHome(page);
 
   await settled(page);
   await update(page).click();

@@ -4,7 +4,6 @@ import { enterAnswer, expect, expectFits, history, openAs, play, SAM, test } fro
 
 async function openLesson(page: Page, year: string, topic: RegExp, journey: RegExp, lesson: string) {
   await openAs(page, { ...SAM, year }, [{ type: "placement_done", year, subjects: ["MA"], probed: 0, gaps: [] }]);
-  await page.getByRole("button", { name: "Choose what to learn" }).click();
   await page.getByRole("button", { name: /^Maths/ }).click();
   await page.getByRole("button", { name: topic }).click({ timeout: 30_000 });
   await page.getByRole("button", { name: journey }).click();

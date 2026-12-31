@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { expect, history, openAs, openGrownUps, openTimesTables, play, SAM, startSession, test } from "./pip";
+import { expect, goHome, history, openAs, openGrownUps, openTimesTables, play, SAM, startSession, test } from "./pip";
 
 const heading = (page: Page, name: string) => page.getByRole("heading", { name, exact: true });
 const press = (page: Page, name: string | RegExp) => page.getByRole("button", { name, exact: true }).click();
@@ -14,7 +14,6 @@ async function stop(page: Page) {
 }
 
 async function openNumbers(page: Page) {
-  await press(page, "Choose what to learn");
   await press(page, /^Maths/);
   await page.getByRole("button", { name: /^Numbers, \d+ of/ }).click({ timeout: 30_000 }); // the lessons may still be downloading
   await expect(heading(page, "Numbers")).toBeVisible();
@@ -39,13 +38,11 @@ test("a refresh keeps the child's place, and ✕ still leads back the way they c
   await press(page, "back");
   await expect(heading(page, "Maths")).toBeVisible();
   await press(page, "back");
-  await expect(heading(page, "What shall we learn?")).toBeVisible();
-  await press(page, "back");
   await expect(heading(page, "Hi Sam!")).toBeVisible();
   expect(link(page)).toBe("");
 });
 
-test("a refresh brings back the lesson Pip picked, and ✕ leads home", async ({ page }) => {
+test("a refresh brings back the lesson Pip picked, and ✕ leads to its subject", async ({ page }) => {
   await openAs(page, SAM);
   await startSession(page);
   const isItem = (s: { kind: string }) => s.kind === "item";
@@ -56,11 +53,10 @@ test("a refresh brings back the lesson Pip picked, and ✕ leads home", async ({
   await expect(page.locator(".session")).toBeVisible({ timeout: 30_000 });
   expect(await play(page, {}, isItem)).toMatchObject({ item: { unit } });
   await stop(page);
-  await expect(heading(page, "Hi Sam!")).toBeVisible();
+  await expect(heading(page, "Maths")).toBeVisible();
 });
 
 test("a refresh keeps every other screen too", async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem("tutor.piano.v1", JSON.stringify({ heard: "screen" })));
   await openAs(page, SAM);
   await openTimesTables(page);
   await page.reload();
@@ -71,19 +67,9 @@ test("a refresh keeps every other screen too", async ({ page }) => {
   await expect(page.locator(".tt-round")).toBeVisible();
   await press(page, "stop");
   await expect(heading(page, "Times tables")).toBeVisible();
-  for (const back of ["Maths", "What shall we learn?"]) {
-    await press(page, "back");
-    await expect(heading(page, back)).toBeVisible();
-  }
-
-  await press(page, /^Piano/);
-  await press(page, /^Hot Cross Buns/);
-  await page.reload();
-  await expect(heading(page, "Hot Cross Buns")).toBeVisible();
   await press(page, "back");
-  await expect(heading(page, "Piano")).toBeVisible();
-  await press(page, "back");
-  await press(page, "back");
+  await expect(heading(page, "Maths")).toBeVisible();
+  await goHome(page);
 
   await openGrownUps(page);
   await page.getByRole("tab", { name: "Settings" }).click();
@@ -91,6 +77,22 @@ test("a refresh keeps every other screen too", async ({ page }) => {
   await expect(page.getByRole("tab", { name: "Settings" })).toHaveAttribute("aria-selected", "true");
   await press(page, "Back to Pip");
   await expect(heading(page, "Hi Sam!")).toBeVisible();
+});
+
+test.describe("the piano, which is hidden for now", () => {
+  test.use({ everything: true });
+
+  test("keeps its screens at a refresh", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("tutor.piano.v1", JSON.stringify({ heard: "screen" })));
+    await openAs(page, SAM);
+    await press(page, /^Piano/);
+    await press(page, /^Hot Cross Buns/);
+    await page.reload();
+    await expect(heading(page, "Hot Cross Buns")).toBeVisible();
+    await press(page, "back");
+    await expect(heading(page, "Piano")).toBeVisible();
+    await goHome(page);
+  });
 });
 
 test("the back button goes back a screen, and never into a lesson that was closed", async ({ page }) => {
@@ -112,8 +114,6 @@ test("the back button goes back a screen, and never into a lesson that was close
   expect((await history(page)).filter((e) => e.type === "session_ended" && e.stopped)).toHaveLength(3);
   await page.goBack();
   await expect(heading(page, "Maths")).toBeVisible();
-  await page.goBack();
-  await expect(heading(page, "What shall we learn?")).toBeVisible();
   await page.goBack();
   await expect(heading(page, "Hi Sam!")).toBeVisible();
 });
@@ -141,6 +141,11 @@ test("a link opens a lesson, and one that isn't there opens the nearest thing", 
   await expect(heading(page, "Numbers")).toBeVisible();
   await page.evaluate(() => void (location.hash = "#/times-tables/mix")); // nothing to mix yet
   await expect(heading(page, "Times tables")).toBeVisible();
+  for (const hidden of ["#/piano", "#/choose/CO", "#/learn/CO", "#/choose/ST.Y2.penguin-in-the-post", "#/story/ST.Y2.penguin-in-the-post"]) {
+    await page.evaluate((to) => void (location.hash = to), hidden);
+    await expect(heading(page, "Hi Sam!")).toBeVisible();
+    await openTimesTables(page);
+  }
   await page.evaluate(() => void (location.hash = "#/nowhere"));
   await expect(heading(page, "Hi Sam!")).toBeVisible();
 });

@@ -170,7 +170,6 @@ export function ParentPage({ profile, onProfile, tab, onTab, onClose }: ParentPa
             <h2>Child</h2>
             <ProfileForm
               initial={profile}
-              showSubjects
               saveLabel="Save"
               onSave={(p) => {
                 onProfile(p);

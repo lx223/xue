@@ -6,10 +6,11 @@ import { songById } from "../src/core/piano/songs";
 import { makeRng } from "../src/core/util/rng";
 import { expect, expectFits, history, openAs, openGrownUps, SAM, test } from "./pip";
 
+test.use({ everything: true }); // hidden from children for now
+
 type PianoWindow = Window & { plugInKeyboard?: () => void; strike?: (m: Midi) => void };
 
 async function openPiano(page: Page) {
-  await page.getByRole("button", { name: "Choose what to learn" }).click();
   await page.getByRole("button", { name: /^Piano/ }).click();
 }
 
@@ -52,7 +53,6 @@ test("a child learns middle C on the screen's keys, plays the first song, and it
   await expect(page.getByRole("button", { name: "Hello, Middle C, 1 of 3 stars" })).toBeVisible();
   await page.getByRole("button", { name: "back" }).click();
   await expect(page.getByRole("button", { name: "Piano, 1 of 9 learnt" })).toBeVisible();
-  await page.getByRole("button", { name: "back" }).click();
   await openGrownUps(page);
   await expect(page.getByText("1 of 9 lessons done.")).toBeVisible();
 });

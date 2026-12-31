@@ -1,4 +1,4 @@
-import { chooseYourPip, expect, expectFits, openAs, openGrownUps, openPip, openTimesTables, play, SAM, startSession, test } from "./pip";
+import { chooseYourPip, expect, expectFits, goHome, openAs, openGrownUps, openPip, openSubject, openTimesTables, play, SAM, startSession, test } from "./pip";
 
 test("the first two pages fit the width", async ({ page }) => {
   await openPip(page);
@@ -12,6 +12,9 @@ test("the first two pages fit the width", async ({ page }) => {
 test("the child's screens fit the width", async ({ page }) => {
   await openAs(page, SAM, []);
   await expectFits(page, "home");
+  await openSubject(page, "English");
+  await expectFits(page, "a subject");
+  await goHome(page);
   await startSession(page);
   await play(page, { sees: (s) => expectFits(page, s.kind === "item" ? s.item.widget.type : s.kind) }, (s) => s.kind === "item" && s.stage === "check");
 });

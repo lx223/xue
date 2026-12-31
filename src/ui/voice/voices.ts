@@ -4,25 +4,27 @@ export interface Voice {
   id: string;
   name: string;
   about: string;
+  /** Its picture, for a child who can't read the name. */
+  icon: string;
 }
 
 /** Phonon's British voices that Pip offers. Their files come from scripts/fetch-voice.mjs. */
 export const VOICES: Voice[] = [
-  { id: "pippa", name: "Pippa", about: "Upbeat" },
-  { id: "freya", name: "Freya", about: "Young and bubbly" },
-  { id: "imogen", name: "Imogen", about: "Warm and friendly" },
-  { id: "hugh", name: "Hugh", about: "Soft and gentle" },
-  { id: "toby", name: "Toby", about: "Bright and quick" },
-  { id: "alfie", name: "Alfie", about: "Young and lively" },
+  { id: "pippa", name: "Pippa", about: "Upbeat", icon: "🎈" },
+  { id: "freya", name: "Freya", about: "Young and bubbly", icon: "🎶" },
+  { id: "imogen", name: "Imogen", about: "Warm and friendly", icon: "🌻" },
+  { id: "hugh", name: "Hugh", about: "Soft and gentle", icon: "☁️" },
+  { id: "toby", name: "Toby", about: "Bright and quick", icon: "⚡" },
+  { id: "alfie", name: "Alfie", about: "Young and lively", icon: "🛹" },
 ];
 
 /** Phonon's story characters that suit young children. */
 export const CHARACTERS: Voice[] = [
-  { id: "fennick", name: "Fennick", about: "A curious young elf" },
-  { id: "fairy-godmother", name: "Fairy Godmother", about: "Kind and cosy" },
-  { id: "aldric", name: "Master Aldric", about: "A wise old wizard" },
-  { id: "bramwell", name: "Sir Bramwell", about: "A pompous knight" },
-  { id: "silas", name: "Captain Silas", about: "A hearty pirate" },
+  { id: "fennick", name: "Fennick", about: "A curious young elf", icon: "🧝" },
+  { id: "fairy-godmother", name: "Fairy Godmother", about: "Kind and cosy", icon: "🧚" },
+  { id: "aldric", name: "Master Aldric", about: "A wise old wizard", icon: "🧙" },
+  { id: "bramwell", name: "Sir Bramwell", about: "A pompous knight", icon: "🏰" },
+  { id: "silas", name: "Captain Silas", about: "A hearty pirate", icon: "🏴‍☠️" },
 ];
 
 /**
@@ -44,5 +46,7 @@ export const DEFAULT_VOICE = VOICES[0].id;
 /** Where the site keeps the model and voices, resolved against the page rather than this script. */
 export const voiceFolder = () => new URL("voice/phonon-31m-v1/", document.baseURI).href;
 
-/** A short recording of each voice, so a grown-up can hear it before the big download. */
+/** What each recording says. */
+export const SAMPLE_LINE = "Hi! I'm Pip. Shall we learn something new together?";
+/** A short recording of each voice, to hear it before the big download. */
 export const sampleUrl = (id: string) => new URL(`voice-samples/${id}.mp3`, document.baseURI).href;

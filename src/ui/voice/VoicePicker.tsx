@@ -2,10 +2,11 @@ import { Button } from "@ui-sdk/react/button";
 import { Field, FieldDescription, FieldLabel } from "@ui-sdk/react/field";
 import { Input } from "@ui-sdk/react/input";
 import { Radio, RadioGroup, RadioIndicator } from "@ui-sdk/react/radio";
-import { useEffect, useRef, useState } from "react";
-import { chooseVoice, speak, speakInDeviceVoice, stopSpeaking } from "../speech";
+import { useState } from "react";
+import { chooseVoice, speak } from "../speech";
 import { forgetTrouble, voiceTrouble } from "./natural";
-import { CHARACTERS, DEVICE_VOICE, type Pace, PACES, sampleUrl, VOICES } from "./voices";
+import { useVoiceSample } from "./sample";
+import { CHARACTERS, DEVICE_VOICE, type Pace, PACES, VOICES } from "./voices";
 
 const TROUBLE = {
   slow: "This device was too slow for these voices, so Pip uses the device's own voice.",
@@ -14,30 +15,9 @@ const TROUBLE = {
 
 /** Which voice Pip speaks in, with a button to hear each one. Hearing one doesn't need the big download. */
 export function VoicePicker({ value, pace, onChange }: { value: string; pace: Pace; onChange: (id: string) => void }) {
-  const [playing, setPlaying] = useState<string | null>(null);
+  const { playing, play, stop } = useVoiceSample();
   const [trouble, setTrouble] = useState(voiceTrouble);
-  const audio = useRef<HTMLAudioElement | null>(null);
-
-  const stop = () => {
-    audio.current?.pause();
-    audio.current = null;
-    setPlaying(null);
-  };
-  useEffect(() => () => audio.current?.pause(), []);
-
-  const hear = (id: string) => {
-    stop();
-    stopSpeaking();
-    if (playing === id) return;
-    setPlaying(id);
-    const ended = () => setPlaying((now) => (now === id ? null : now));
-    if (id === DEVICE_VOICE) return void speakInDeviceVoice("Hi! I'm Pip. Shall we learn something new together?").then(ended);
-    const sample = new Audio(sampleUrl(id));
-    audio.current = sample;
-    sample.onended = ended;
-    sample.onerror = ended;
-    sample.play().catch(ended); // stopped before it started, or the sample didn't download
-  };
+  const hear = (id: string) => (playing === id ? stop() : play(id));
 
   return (
     <Field>

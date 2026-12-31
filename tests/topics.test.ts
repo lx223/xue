@@ -62,6 +62,19 @@ describe("topics", () => {
   });
 });
 
+describe("a subject the child opened", () => {
+  it("has the quick check first in maths, and then a lesson Pip picks there", () => {
+    const child = { name: "Sam", theme: THEMES.space };
+    const log = new MemoryEventLog();
+    const all = { ...scope("Y2"), subjects: ["MA", "EN", "SC"] };
+    const deps = { curriculum: C, packs, log, clock: new FixedClock(1000), rng: makeRng(1), picker: rulesPicker, lines: LINES, child, scope: all, subject: "MA" };
+    const { steps, result } = drive(runSession(deps), alwaysRight);
+    expect(steps.some((s) => s.kind === "item" && s.stage === "placement")).toBe(true);
+    expect(log.all().find((e) => e.type === "placement_done")).toMatchObject({ subjects: ["MA"] });
+    expect(result.learnt).toMatch(/^MA\.Y2\./);
+  });
+});
+
 describe("a chosen lesson", () => {
   it("starts without placement, and leaves placement for when Pip picks", () => {
     const { steps, result, log } = choose(LATER);

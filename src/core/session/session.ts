@@ -2,6 +2,7 @@
 // celebrate → goodbye. A lesson starts and ends with the child's place on its journey. A storyline the child has started
 // comes before what the planner picks: its next chapter, or its finale.
 // When the child chose the lesson or storyline themselves, there's no placement and no small talk around it.
+// A session belongs to one subject once the child has opened that subject, or chosen a lesson in it: nothing in it comes from another.
 import type { Curriculum, UnitId } from "../curriculum/types";
 import { effectivePrereqs, getUnit } from "../curriculum/graph";
 import type { ContentPack } from "../content/types";
@@ -11,7 +12,7 @@ import { finalesDue, placeOf, startedJourneys, viewJourney } from "../journeys/j
 import { isStoryline, nextChapter, storylineOn } from "../journeys/storylines";
 import type { Storyline, Tale } from "../journeys/types";
 import { computeMastery, isSecureOrBetter, knownNow } from "../learner/mastery";
-import { chosenCandidate, eligible, type FlowName, takeTurns } from "../planner/planner";
+import { chosenCandidate, type FlowName, nextUp } from "../planner/planner";
 import type { Picker } from "../planner/picker";
 import { validatePlan } from "../planner/picker";
 import type { LineBank } from "../buddy/lines";
@@ -44,6 +45,8 @@ export interface SessionDeps {
   canRender?: (widgetType: string) => boolean;
   /** Child's school year and enabled subjects. With it: placement quick check once, year-qualified planning. */
   scope?: LearnerScope;
+  /** The subject the child opened: Pip picks a lesson in it. */
+  subject?: string;
   /** The lesson the child chose. Without it or a storyline, Pip picks. */
   chosen?: UnitId;
   /** The storyline the child chose: this session is its next chapter, or its finale. */
@@ -66,6 +69,8 @@ export interface SessionSummary extends SessionEnd {
 
 export function* runSession(d: SessionDeps): Generator<Step, SessionSummary, StepResponse> {
   const log = (e: TutorEventBody) => d.log.append(e, d.clock.now());
+  const subject = d.chosen ? getUnit(d.curriculum, d.chosen).subject : d.subject;
+  const scope = d.scope && subject ? { ...d.scope, subjects: [subject] } : d.scope;
   const priorEvents = d.log.all();
   const firstTime = !priorEvents.some((e) => e.type === "session_started");
   const chose = d.chosen !== undefined || d.storyline !== undefined;
@@ -92,7 +97,7 @@ export function* runSession(d: SessionDeps): Generator<Step, SessionSummary, Ste
 
   // First session for this school year: a short quick check to find gaps in earlier years.
   let planFrom = before;
-  const placement = d.scope && placementScope(d.scope);
+  const placement = scope && placementScope(scope);
   if (placement?.subjects.length && !chose && !placementDone(d.log.all(), placement)) {
     yield* runPlacement({
       curriculum: d.curriculum,
@@ -103,9 +108,7 @@ export function* runSession(d: SessionDeps): Generator<Step, SessionSummary, Ste
     planFrom = computeMastery(d.log.all(), d.curriculum);
   }
 
-  const inPlay = { teachable, scope: d.scope };
-  const elig = eligible(d.curriculum, planFrom, d.clock.now(), inPlay);
-  elig.learn = takeTurns(elig.learn, d.curriculum, d.log.all(), inPlay);
+  const elig = nextUp(d.curriculum, planFrom, d.log.all(), d.clock.now(), { teachable, scope: d.scope }, subject);
   let plan = d.picker.plan(elig);
   if (!validatePlan(plan, elig)) plan = { reviews: [], main: elig.learn[0], options: [] }; // picker went off-piste
   if (d.chosen) {
@@ -127,17 +130,17 @@ export function* runSession(d: SessionDeps): Generator<Step, SessionSummary, Ste
   // A story or a finale goes before new lessons, but after one that has to be learnt again. Other finales wait for their own session.
   const now = computeMastery(d.log.all(), d.curriculum);
   const free = !chose && plan.main?.flow !== "relearn";
-  const story = d.storyline ?? (free && d.scope ? storylineOn(d.curriculum, now, d.log.all(), d.scope) : undefined);
+  const story = d.storyline ?? (free && !subject && d.scope ? storylineOn(d.curriculum, now, d.log.all(), d.scope) : undefined);
   const chapter = story && nextChapter(story, now);
   if (chapter) plan = { ...plan, main: chosenCandidate(chapter, now.get(chapter)) };
-  const due = free ? finalesDue(d.curriculum, now, d.log.all(), d.scope?.subjects ?? [])[0] : undefined;
+  const due = free ? finalesDue(d.curriculum, now, d.log.all(), scope?.subjects ?? [])[0] : undefined;
   const finale = chapter ? undefined : (story ?? due);
   // A chosen lesson or a chapter is taught whatever happens. So is one that only builds on lessons learnt in Pip: getting the
   // opening questions of something new wrong is no sign that those are forgotten, and re-checks look after that. Nor can a
   // child go back to a subject they aren't learning here.
   const unproven = (unit: UnitId) =>
     effectivePrereqs(d.curriculum, getUnit(d.curriculum, unit), teachable).filter(
-      (p) => !isSecureOrBetter(now.get(p)) && (!d.scope || d.scope.subjects.includes(getUnit(d.curriculum, p).subject)),
+      (p) => !isSecureOrBetter(now.get(p)) && (!scope || scope.subjects.includes(getUnit(d.curriculum, p).subject)),
     );
   const mainCtx = plan.main ? ctxFor(plan.main.unit, d.chosen || chapter ? [] : unproven(plan.main.unit)) : undefined;
   if (finale) {

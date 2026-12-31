@@ -2,7 +2,6 @@ import { expect, expectFits, openAs, play, SAM, skipDressUp, test } from "./pip"
 
 test("a Reception child learns to spell short words", async ({ page }) => {
   await openAs(page, { ...SAM, year: "R" }, []);
-  await page.getByRole("button", { name: "Choose what to learn" }).click();
   await page.getByRole("button", { name: /^English/ }).click();
   await page.getByRole("button", { name: /^Spelling/ }).click({ timeout: 30_000 }); // the lessons may still be downloading
   await page.getByRole("button", { name: "Stretch the word" }).click();

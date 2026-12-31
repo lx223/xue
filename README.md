@@ -2,9 +2,9 @@
 
 A web app a 6–7 year old opens on their own. Pip, the buddy, finds something they haven't learnt yet, teaches it in a short animated episode with "your turn" moments, practises it, checks it, and re-checks it days later to prove it stuck.
 
-It teaches Maths, English, Science and Computing (see "Subjects"). The curriculum is a map of knowledge points, Reception to Year 13. Knowledge points without content are skipped. To see how much of a year is written, run `npm run content:coverage -- --subject EN --year Y1`. CI keeps the finished years complete (`.github/workflows/ci.yml`). Packs are drafts (`meta.reviewed: false`): no teacher has reviewed them yet.
+It has lessons in Maths, English, Science and Computing (see "Subjects"). Computing, the piano and the stories are hidden from children for now (see "What children are offered"). The curriculum is a map of knowledge points, Reception to Year 13. Knowledge points without content are skipped. To see how much of a year is written, run `npm run content:coverage -- --subject EN --year Y1`. CI keeps the finished years complete (`.github/workflows/ci.yml`). Packs are drafts (`meta.reviewed: false`): no teacher has reviewed them yet.
 
-The parent picks the child's school year at setup. On the first session for that year, a short adaptive quick check of maths (at most 10 items) looks for gaps in earlier years. The quick check can be skipped at any point with **Skip warm-up**, and isn't offered again for that year. After that the child is taught their own year. Earlier years are offered only where a gap was found, and later years only once everything taught up to them is secure. All subjects are on by default. A grown-up can turn some off in Grown-ups → Settings.
+The parent picks the child's school year at setup. The first time the child opens Maths that year, a short adaptive quick check of maths (at most 10 items) looks for gaps in earlier years. The quick check can be skipped at any point with **Skip warm-up**, and isn't offered again for that year. After that the child is taught their own year. Earlier years are offered only where a gap was found, and later years only once everything taught up to them is secure. All subjects are on by default. A grown-up can turn some off in Grown-ups → Settings.
 
 Platform changes and open decisions: `research/platform/CHANGES.md`. Curriculum statements quoted in the map come from the National Curriculum, the EYFS framework and DfE subject content: contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
 
@@ -24,7 +24,7 @@ npm run content:check       # validate every pack strictly, lints included (for 
 npm run content:coverage -- --year Y3   # which knowledge points of a year have packs, missing, extras
 ```
 
-- On first run, a grown-up enters the child's name, one interest (it sets the story theme) and an optional reward.
+- On first run, the child chooses their Pip, then a grown-up fills in a short form (see "The first time Pip opens").
 - **Grown-ups** button (press and hold for 2 s, then the PIN if there is one) has these tabs:
   - progress, with "still knew it" proof
   - content review: watch every episode, and see what loaded, what was rejected and how many knowledge points have no content yet
@@ -89,7 +89,7 @@ src/analytics         what may be shared with us, and the switch for it (see "An
 src/core/time         learning time by day and subject, and the daily limit; counted in the browser by src/ui/time
 src/offline           keeps Pip on the device and offers new versions (see "Installing, offline and updates")
 src/ui/cheer          the well done after a right answer: confetti, a fanfare, and on to the next question
-src/ui                screens: home, choose (topics and lessons), dress (dressing Pip up), session, episode player, grown-ups, setup
+src/ui                screens: welcome (the first time), home and choose (subjects, topics and lessons), dress (dressing Pip up), session, episode player, grown-ups, setup
 ```
 
 **IDs.** A teachable unit is a knowledge point, so its id is the knowledge point's id, for example `MA.Y2.NPV.2.k1`. Old ids (`NPV.2-u1`…) are listed in `src/curriculum/aliases.json`. On load, the browser log (`tutor.events.v1`) is copied to `tutor.events.v2` with the ids rewritten. v1 is kept as a backup. Aliases are applied again on every load, so later renames in the map carry a child's progress forward.
@@ -108,9 +108,11 @@ src/ui                screens: home, choose (topics and lessons), dress (dressin
 
 | Link | Screen |
 |---|---|
-| `#/choose`, `#/choose/EN`, `#/choose/EN.WR` | subjects, a subject's topics, a topic's lessons |
+| (none) | home, where the child chooses a subject |
+| `#/choose/EN`, `#/choose/EN.WR` | a subject's page, a topic's lessons |
+| `#/learn/EN` | a lesson Pip picks in a subject. Once it starts, the link changes to that lesson's |
 | `#/choose/<storyline>`, `#/story/<storyline>` | a storyline's page, and its next chapter (or its finale) |
-| `#/lesson` | a lesson Pip picks. Once it starts, the link changes to that lesson's, or its storyline's |
+| `#/lesson` | the same from every subject, or the storyline the child is on. Nothing in the app leads here |
 | `#/lesson/<unit>`, `#/practice/<unit>` | one lesson, or just its practice |
 | `#/topic-check/<topic>`, `#/finale/<journey>` | a topic check, or the end of a journey or storyline |
 | `#/times-tables`, `#/times-tables/7`, `#/times-tables/mix` | times tables, and a round |
@@ -129,9 +131,20 @@ src/ui                screens: home, choose (topics and lessons), dress (dressin
 - One WebGL context serves every Pip on the page, and every other 3D picture (`Stage.paint`), because phones allow only a few. Give a 3D activity a flat version too, for browsers without WebGL 2: see `src/space3d/FlatMoon.tsx`, or `FlatSpace.tsx`, which draws any of the space lab's pictures flat.
 - With no graphics chip, on a device too slow to keep up, or when the device asks for reduced motion, Pip is a still picture that changes only when something does.
 
+## The first time Pip opens
+
+`src/ui/Welcome.tsx` shows these pages, one after another. A refresh keeps the child's place and choices (`tutor.welcome.v1` in session storage).
+
+1. **Choose your Pip**: what Pip is, and a colour.
+2. **Choose Pip's voice**: a tap plays that voice's recording. A build without the natural voices leaves this page out.
+3. **What do you love?** The answer sets the theme of the stories.
+4. **Set up Pip** (`src/ui/Setup.tsx`), for a grown-up: the child's name, school year, daily limit, PIN and sharing. The voice starts to download here. A real-world reward, how fast Pip speaks and the subjects are only in Settings, and so are the child's choices if they need changing.
+
+Then Pip says hello by name on the home screen, where the child chooses a subject. That is where Pip opens every time after this.
+
 ## Choosing and dressing up Pip
 
-The first page a new family sees is **Choose your Pip** (`src/ui/Welcome.tsx`): the child picks what Pip is, such as a unicorn, a robot or the Monkey King, and a colour. Then a grown-up fills in the set-up form. Bodies and colours are always free, and can be changed later in Dress up Pip.
+The child chooses what Pip is, such as a unicorn, a robot or the Monkey King, and a colour, the first time Pip opens. Bodies and colours are always free, and can be changed later in Dress up Pip.
 
 Children collect decorations by learning, and dress Pip in them. Pip wears them on every screen, lessons included. They collect dances and greetings the same way, and Pip does those after a right answer.
 
@@ -169,8 +182,9 @@ Lines may use `{name}`. Don't write "last time" or "yesterday" in a `link`: the 
 
 A **storyline** is a story that crosses subjects: a lost penguin is a science lesson about habitats, a maths lesson on a thermometer, an English lesson on commands and a computing lesson on giving directions. Each year from Reception to Year 6 has one, and it mixes maths, English, science and computing. It borrows lessons from the ordinary journeys, and doesn't change what is taught, the order Pip teaches it in, or whose turn it is. A lesson learnt in a story is learnt everywhere.
 
-- **The child starts it**, from the card above the subjects in **Choose what to learn**. It is offered only when every subject in the story is switched on. Pip never begins one.
-- **Then Pip carries on with it.** Each **Let's learn!** is the next chapter, after re-checks and anything that has to be learnt again, until the finale is done (`storylineOn` in `src/core/journeys/storylines.ts`). After a chapter that didn't go well, Pip teaches something else before trying it again.
+- **Hidden for now.** A story is offered only when every subject in it is, and each one has computing lessons (see "What children are offered").
+- **The child starts it**, from its card on the home screen. Pip never begins one.
+- **The child carries on with it** from the same card. A subject's **Let's learn!** stays in its subject, so it never opens a chapter. Only a session with no subject does (`#/lesson`): there the story comes after re-checks and anything that has to be learnt again (`storylineOn` in `src/core/journeys/storylines.ts`).
 - **A chapter is always taught**, ready or not, as a chosen lesson is. One the child has already learnt is skipped.
 - **The picture.** Each chapter wins something that drops into the story's picture (`src/ui/journey/StoryScene.tsx`); before that it is only a shape. The finale changes the whole scene: a lighthouse lights up, a radio show goes on air.
 
@@ -319,19 +333,32 @@ In the app (and in `npm test`) a pack with problems is dropped and reported in G
 
 A subject is a two-letter code: `MA`, `EN`, `SC` or `CO`. To add one, put its name in `SUBJECTS` (`src/core/curriculum/ids.ts`), its data folder in `SUBJECT_DIRS` (`src/curriculum/index.ts`) and `SUBJECT_DIR` (`scripts/content-coverage.mjs`), its picture in `SUBJECT_ICONS` and its topics in `TOPIC_LABELS` (`src/core/planner/topics.ts`), and a line in the Content job of `ci.yml`.
 
-- **Taking turns.** When Pip picks, a subject keeps its turn for three new lessons, and for a fourth if that finishes a journey. Then it is the turn of the subject with the smallest share of its year learnt (`takeTurns` in `src/core/planner/planner.ts`), so the subjects finish the school year together, and one with more lessons gets more turns. No subject has two turns in a row, or starts the next school year, while another still has lessons for this one. Within a subject, Pip carries on with the journey the child is on. A lesson that was forgotten at a re-check goes first, whatever its subject.
+- **Taking turns.** Pip suggests a subject on the home screen (`suggestedSubject` in `src/core/planner/planner.ts`), and the child may choose another. A subject keeps its turn for three new lessons, and for a fourth if that finishes a journey. Then it is the turn of the subject with the smallest share of its year learnt (`takeTurns` in `src/core/planner/planner.ts`), so the subjects finish the school year together, and one with more lessons gets more turns. No subject has two turns in a row, or starts the next school year, while another still has lessons for this one. Within a subject, Pip carries on with the journey the child is on. A lesson that was forgotten at a re-check goes first, whatever its subject.
 - **Downloads.** The app loads only the child's subjects, up to the school year after theirs. Grown-ups → Content loads one subject at a time, every year.
 - **A year with nothing written yet** in a subject: a primary child isn't offered that subject. After Year 6 they get the nearest earlier year.
 
+### What children are offered
+
+`src/ui/offered.ts` lists what is offered: maths, English and science since 2026-12-31. Computing, the piano and the stories are hidden from children. Their lessons, a child's progress in them and their tests are all kept, and computing is still in Grown-ups → Content. To bring something back, add it to that file. The stories come back with computing.
+
+- A link to something hidden leads home. A subject a grown-up had switched off stays off when it comes back.
+- Tests of what is hidden use `test.use({ everything: true })`.
+
 ## Choosing what to learn
 
-**Let's learn!** lets Pip pick the lesson. **Choose what to learn** opens the subjects, then a subject's topics. Maths also has times tables, and the piano has a card of its own. The story of the child's year has a card above them (see "Storylines"). A topic is offered if it has lessons in the child's year (`src/core/planner/topics.ts`, `src/ui/choose`). Its page lists its journeys, and a subject's page offers to carry on with the journey the child is on. A topic is a curriculum strand. Give a new strand its child-facing name in `TOPIC_LABELS`.
+The home screen is the choice of subject, every time Pip opens (`src/ui/choose/SubjectPicker.tsx`). The subject whose turn it is says **Pip's pick**, unless the child has only one.
+
+A subject's page (`SubjectPage.tsx`) has two ways on:
+- **Let's learn!** lets Pip pick the lesson (`nextUp` in `src/core/planner/planner.ts`), and Pip says what it is. Everything in that session is from the subject: the quick check (only maths has one), the re-checks, the lesson and any finale. If all that is left waits for a lesson in another subject, it is taught anyway, so a child who only likes science is never stuck.
+- **A topic** opens its journeys and lessons (`ChooseScreen.tsx`). A topic is offered if it has lessons in the child's year (`src/core/planner/topics.ts`). It is a curriculum strand. Give a new strand its child-facing name in `TOPIC_LABELS`. Maths also has times tables.
+
+The subject page only shows what it is given, so it can change when the learning paths are designed.
 
 A chosen lesson (`SessionDeps.chosen`) differs from one Pip picks:
 - There is no quick check first. It is still offered the next time Pip picks.
 - Any lesson can be chosen, ready or not, and it is always taught. A poor warm-up doesn't send the child back to an earlier lesson.
 - A lesson already learnt opens a choice. **Watch the lesson again** teaches and practises it without a quiz (the `again` flow). **Just practise** asks eight questions, easy to hard, with hints and no teaching (the `practise` flow, `src/core/session/practice.ts`). Neither changes its mastery or re-check date.
-- Re-checks that are due still come first, except before Just practise.
+- Re-checks that are due in the same subject still come first, except before Just practise.
 
 ### Topic checks
 
@@ -345,7 +372,7 @@ A topic's **Topic check** (`src/core/session/topic-check.ts`) opens once four of
 
 ## Times tables
 
-**Times tables**, under **Choose what to learn** → **Maths**, opens practice that any child can use, whatever their year. A round shows up to three new facts as rows of things, asks each one, then asks again mixed in with facts already known. A wrong answer gets a hint and the picture, then the worked answer, and the fact comes back later in the round. Nothing is timed.
+**Times tables**, in **Maths**, opens practice that any child can use, whatever their year. A round shows up to three new facts as rows of things, asks each one, then asks again mixed in with facts already known. A wrong answer gets a hint and the picture, then the worked answer, and the fact comes back later in the round. Nothing is timed.
 
 - **Facts, not questions.** 3 × 4 and 4 × 3 share one memory, so the 81 questions are 45 facts.
 - **Memory** is folded from `fact_answered` events (`src/core/tables/memory.ts`). Two right answers make a fact learnt. It then comes back after 2, 7, 21 and 60 days, and only an answer on or after that day moves it up a step. These events have no `unit`, so they don't affect lesson mastery or the reward.
@@ -355,7 +382,7 @@ To change the flow, edit `src/core/session/flows.ts`.
 
 ## Piano
 
-**Piano**, a card of its own under **Choose what to learn**, teaches a complete beginner of any year. Nine lessons go from finding middle C to tunes for both hands, one new finger or rhythm at a time, with 19 songs. The order follows the usual first piano book.
+**Piano** is hidden from children for now (see "What children are offered"). When offered, it has a card of its own beside the subjects. It teaches a complete beginner of any year. Nine lessons go from finding middle C to tunes for both hands, one new finger or rhythm at a time, with 19 songs. The order follows the usual first piano book.
 
 - **Two ways to play.** The first time, the child chooses:
   - **Keys on the screen**, for a child with no piano. A phone held upright shows only the keys a song needs, so each is wide enough to tap.
@@ -416,15 +443,15 @@ npm run test:e2e -- --project=chrome --headed           # watch it happen
 
 ## Pip's voice
 
-A grown-up chooses Pip's voice at setup or in Grown-ups → Settings. There are six natural British voices (Pippa is the default), five story characters and the device's own. The same place sets how fast Pip speaks, and Settings has a box to respell the child's name when Pip says it wrong. All of them work on the device, so what Pip says is not sent anywhere.
+The child chooses Pip's voice the first time Pip opens, and a grown-up can change it in Grown-ups → Settings. There are six natural British voices (Pippa is the default), five story characters and the device's own. Settings also sets how fast Pip speaks, and has a box to respell the child's name when Pip says it wrong. All of them work on the device, so what Pip says is not sent anywhere.
 
 - The natural voices are [Phonon](https://huggingface.co/gradium/phonon-31m-en) 31M through `phonon-tts` (Apache 2.0, `public/licenses/phonon-Apache-2.0.txt`), run by the browser's processor in a worker. One model serves every voice.
 - The files (about 65 MB) are served from our own site. The app downloads them in the background in 2 MB pieces and keeps each piece, so a download that stops partway carries on at the next visit (`src/ui/voice/download.ts`, Cache API store `pip-voice`). They are too big for git: `npm run voice:fetch` puts them in `public/voice/`, and CI does that before each build. A build without them doesn't offer the choice.
 - The button in the top left corner of every child screen turns all of Pip's sound off or on (`setMuted` in `src/ui/speech.ts`), and the device remembers it. Without sound, a line still takes as long as it would to say, so that it can be read. The piano goes quiet too. The Hear buttons in Settings always play.
-- The download starts after the lessons are in, and gives way to them. There is none when the browser reports mobile data or data saving, or with `?mute=1`.
+- The download starts while the grown-up fills in the form, or on later visits after the lessons are in, and gives way to them. There is none when the browser reports mobile data or data saving, or with `?mute=1`.
 - Pip uses the device's voice until the natural one is ready, and if it fails. If the device is too slow, or the page ran out of memory while starting the voice, that is remembered and Settings offers to try again (`src/ui/voice/natural.ts`). A device that was too slow on one core gets another go once it can use several.
 - Phonon misreads some sums, fractions and money, so `src/ui/voice/spoken.ts` turns those into words first.
-- `public/voice-samples/` has a short recording of each voice for the Hear buttons, made with the same model.
+- `public/voice-samples/` has a short recording of each voice for choosing one, made with the same model.
 
 ## Known gaps
 

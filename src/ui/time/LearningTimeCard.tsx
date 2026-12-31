@@ -45,7 +45,7 @@ export function LearningTimeCard({ profile, onSetLimit }: { profile: Profile; on
         </Button>
       </div>
       <TimeChart days={days} />
-      <p className="gu-fine">Counts lessons, practice, times tables and piano. Pip stops counting after 2 minutes with nothing happening.</p>
+      <p className="gu-fine">Counts lessons, practice and times tables. Pip stops counting after 2 minutes with nothing happening.</p>
     </section>
   );
 }
