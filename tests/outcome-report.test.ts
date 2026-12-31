@@ -15,9 +15,9 @@ const subject: SubjectOutcomes = {
     { id: "SC.ECO.1", text: "a", sources: ["EY:SC.NW.1", "14:SC.Y1.PL.1"] },
     { id: "SC.ECO.2", text: "b", sources: ["28:SC.Y3-6.ECO.1"] },
   ] }] }],
-  strands: [{ code: "TWS", title: "Working scientifically", subStrands: [{ code: "ATT", title: "Attitudes", outcomes: [
-    { id: "SC.ATT.1", text: "c", sources: ["14:SC.Y1-2.WS.1"] },
-  ] }] }],
+  strands: [{ code: "TWS", title: "Working scientifically", subStrands: [{ code: "ATT", title: "Attitudes", topics: [{ code: "ATT-ASK", title: "Asking", outcomes: [
+    { id: "SC.ATT.1", text: "c", sources: ["14:SC.Y1-2.WS.1"], revisits: ["SC.ECO.1"] },
+  ] }] }] }],
 };
 const [A, B] = ["SC.Y1.PL.1.k1", "SC.Y6.PL.1.k1"];
 const lessons: OutcomeLessons = { subject: "SC", lessons: { [A]: ["SC.ECO.1"], [B]: ["SC.ECO.1", "SC.ATT.1"] }, partly: { "SC.ATT.1": "why" } };
@@ -28,8 +28,15 @@ const states = (events: TutorEvent[]) =>
   Object.fromEntries(outcomeReport(subject, lessons, events, none).flatMap((g) => g.outcomes.map((o) => [o.id, o.state])));
 
 describe("outcome report", () => {
-  it("keeps the titles above each group of outcomes", () => {
-    expect(outcomeReport(subject, lessons, [], none).map((g) => g.path)).toEqual([["Biology", "Ecosystems"], ["Working scientifically", "Attitudes"]]);
+  it("keeps the code of each group of outcomes and the titles above it, down to the topic", () => {
+    expect(outcomeReport(subject, lessons, [], none).map((g) => [g.code, ...g.path])).toEqual([
+      ["ECO", "Biology", "Ecosystems"],
+      ["ATT-ASK", "Working scientifically", "Attitudes", "Asking"],
+    ]);
+  });
+
+  it("names the outcomes that one goes over again in words", () => {
+    expect(outcomeReport(subject, lessons, [], none).flatMap((g) => g.outcomes.map((o) => o.revisits))).toEqual([[], [], ["a"]]);
   });
 
   it("follows the lessons that teach an outcome, loaded or not", () => {

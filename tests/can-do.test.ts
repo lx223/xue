@@ -3,14 +3,14 @@ import { expect, it } from "vitest";
 import { canDo, type ChildWords } from "../src/core/outcomes/can-do";
 import type { OutcomeReport, OutcomeState } from "../src/core/outcomes/outcomes";
 
-const outcome = (n: number, state: OutcomeState, toLearn: string[] = [], lessons = 2): OutcomeReport => ({ id: `MA.NPV.${n}`, text: "", state, lessons, toLearn, years: [] });
+const outcome = (n: number, state: OutcomeState, toLearn: string[] = [], lessons = 2): OutcomeReport => ({ id: `MA.NPV.${n}`, text: "", state, lessons, toLearn, years: [], revisits: [] });
 const words: ChildWords = {
   subject: "MA",
-  groups: { NPV: { title: "Numbers", icon: "123" } },
+  groups: { "NPV-WHOLE": { title: "Numbers", icon: "123" } },
   can: Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => [`MA.NPV.${n}`, `do ${n}`])),
 };
 const show = (outcomes: OutcomeReport[]) => {
-  const [group] = canDo([{ path: ["Number"], outcomes, tally: { total: 0, learnt: 0, started: 0, noLesson: 0 } }], words, (id) => id !== "locked", (id) => id.startsWith("this-year"));
+  const [group] = canDo([{ code: "NPV-WHOLE", path: ["Number"], outcomes, tally: { total: 0, learnt: 0, started: 0, noLesson: 0 } }], words, (id) => id !== "locked", (id) => id.startsWith("this-year"));
   return group && { can: group.can.map((i) => i.words), learning: group.learning.map((i) => [i.words, i.learnt, i.next]), next: group.comingNext.map((i) => i.next) };
 };
 
