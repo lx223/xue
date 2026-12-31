@@ -41,6 +41,7 @@ test("a child learns something new, and still knows it a week later", async ({ p
   await openGrownUps(page);
   await expect(page.getByText("Learnt — re-check to come")).toHaveCount(1);
   await page.getByRole("tab", { name: "Settings" }).click();
+  await page.getByRole("button", { name: "Open testing tools" }).click();
   await page.getByRole("button", { name: "+7 days" }).click();
   await expect(page.getByText("Jumped 7 days ahead", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Back to Pip" }).click();
