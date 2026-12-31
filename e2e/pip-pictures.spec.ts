@@ -2,7 +2,7 @@
 // kept in e2e/pictures. Look at every new picture before committing it: the tests only know when something has changed.
 import type { Page } from "@playwright/test";
 import { BODIES, DECORATIONS, type Look, OUTFITS, PLAIN, wearing } from "../src/core/pip/decorations";
-import { DANCES, GREETINGS, moveFor } from "../src/core/pip/moves";
+import { DANCES, GREETINGS, moveFor, MOVES } from "../src/core/pip/moves";
 import type { TutorEventBody } from "../src/core/events/types";
 import { expect, hasLearnt, openAs, play, SAM, startSession, test } from "./pip";
 
@@ -14,7 +14,10 @@ const COSTUMES = [
   ...BODIES.filter((b) => OUTFITS.some((o) => o.id === b.id)).map(({ id, name }) => ({ id: `${id}-body`, name: `${name}'s body`, tab: "Body", button: new RegExp(`^${name}$`) })),
 ];
 
-const EVERYTHING = DECORATIONS.map((d): TutorEventBody => ({ type: "decoration_chosen", decoration: d.id }));
+const EVERYTHING = [
+  ...DECORATIONS.map((d): TutorEventBody => ({ type: "decoration_chosen", decoration: d.id })),
+  ...MOVES.map((m): TutorEventBody => ({ type: "move_chosen", move: m.id })),
+];
 
 /** Without a graphics chip Pip holds still, so each picture comes out the same every time. */
 const png = (data: string) => Buffer.from(data.split(",")[1], "base64");
@@ -59,14 +62,14 @@ for (const { id, name, tab, button } of COSTUMES) {
 }
 
 const outfit = (id: string): Look => ({ ...PLAIN, worn: wearing(OUTFITS.find((o) => o.id === id)!) });
-const turnFor = (look: Look, id: string) => Array.from({ length: 30 }, (_, i) => moveFor(i, look)).findIndex((m) => (m.dance ?? m.greeting?.id) === id);
-const MOVES: { id: string; look?: Look; as?: string; join?: boolean }[] = [
-  ...DANCES.map((id) => ({ id })),
+const turnFor = (look: Look, id: string) => Array.from({ length: 30 }, (_, i) => moveFor(i, look, new Set(MOVES.map((m) => m.id)))).findIndex((m) => (m.dance ?? m.greeting?.id) === id);
+const SHOWS: { id: string; look?: Look; as?: string; join?: boolean }[] = [
+  ...DANCES.map(({ id }) => ({ id })),
   ...GREETINGS.flatMap(({ id }) => [{ id }, { id, join: true }]),
   { id: "floss", look: outfit("wukong"), as: "wukong" }, // puts the staff down
   { id: "high-five", look: outfit("prince"), as: "prince" }, // in gloves
 ];
-for (const { id, look = PLAIN, as = "pip", join = false } of MOVES) {
+for (const { id, look = PLAIN, as = "pip", join = false } of SHOWS) {
   test(`${as} celebrates with a ${id}${join ? ", and the child joins in" : ""}`, async ({ page }) => {
     await page.addInitScript(([l, turn]) => {
       localStorage.setItem("tutor.pip.v1", l);

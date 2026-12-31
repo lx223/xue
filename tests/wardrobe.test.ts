@@ -3,7 +3,7 @@ import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Box3, type Object3D } from "three";
 import { BODIES, COLOURS, DECORATIONS, findDecoration, type Look, OUTFITS, PLAIN, playing, SLOTS, wearing } from "../src/core/pip/decorations";
-import { DANCES, GREETINGS, moveFor } from "../src/core/pip/moves";
+import { DANCES, FIRST_MOVE, GREETINGS, moveFor, type MoveId, MOVES } from "../src/core/pip/moves";
 import { FACTS_PER_CHOICE, onlyOwned, toggle, wardrobe } from "../src/core/pip/wardrobe";
 import type { TutorEvent, TutorEventBody } from "../src/core/events/types";
 import { ALL_FACTS } from "../src/core/tables/facts";
@@ -20,6 +20,7 @@ import { parseLook } from "../src/ui/pip-look";
 const history = (...bodies: TutorEventBody[]) => bodies.map((b, i) => ({ ...b, id: String(i), at: i }) as TutorEvent);
 const quiz = (unit: string, outcome: string): TutorEventBody => ({ type: "stage_result", unit, stage: "quiz", outcome });
 const chose = (decoration: string): TutorEventBody => ({ type: "decoration_chosen", decoration });
+const learnMove = (move: string): TutorEventBody => ({ type: "move_chosen", move });
 const fact = (i: number, correct = true, attempt: 1 | 2 = 1): TutorEventBody => ({ type: "fact_answered", ...ALL_FACTS[i], form: "product", attempt, correct, ms: 1, response: 0 });
 const learnFacts = (n: number) => Array.from({ length: n }, (_, i) => [fact(i), fact(i)]).flat();
 const choices = (...b: TutorEventBody[]) => wardrobe(history(...b)).choices;
@@ -57,8 +58,18 @@ describe("earning a decoration", () => {
 
   it("stops offering choices once everything is collected", () => {
     const lessons = Array.from({ length: 100 }, (_, i) => quiz(`u${i}`, "pass"));
-    expect(choices(...lessons, ...DECORATIONS.map((d) => chose(d.id)))).toBe(0);
-    expect(choices(...lessons)).toBe(DECORATIONS.length);
+    const everyMove = MOVES.map((m) => learnMove(m.id));
+    expect(choices(...lessons, ...DECORATIONS.map((d) => chose(d.id)), ...everyMove)).toBe(0);
+    expect(choices(...lessons), "one move is free").toBe(DECORATIONS.length + MOVES.length - 1);
+  });
+
+  it("lets a choice go on a dance or greeting instead", () => {
+    expect(choices(quiz("a", "pass"), learnMove("floss"))).toBe(1);
+    expect(choices(quiz("a", "pass"), learnMove("floss"), chose("crown"))).toBe(0);
+    expect(choices(learnMove(FIRST_MOVE)), "everyone has it already").toBe(1);
+    expect(choices(learnMove("gone"))).toBe(1);
+    expect(wardrobe(history(learnMove("floss"))).moves).toEqual(new Set([FIRST_MOVE, "floss"]));
+    expect(wardrobe([]).moves).toEqual(new Set([FIRST_MOVE]));
   });
 });
 
@@ -109,32 +120,42 @@ describe("the catalogue", () => {
     expect(playing({ ...PLAIN, body: "unicorn", worn: { hat: "crown" } })).toBeUndefined();
   });
 
-  const MOVES: Record<string, (t: number, met?: number) => Strike> = { ...STRIKES, ...STEPS, ...OFFERS };
+  const SHAPES: Record<string, (t: number, met?: number) => Strike> = { ...STRIKES, ...STEPS, ...OFFERS };
   const joined = Object.keys(OFFERS).map((id): [string, boolean] => [id, true]);
-  it.each([...Object.keys(MOVES).map((id): [string, boolean] => [id, false]), ...joined])("the %s celebration stays in the picture (joined in: %s)", (id, met) => {
+  it.each([...Object.keys(SHAPES).map((id): [string, boolean] => [id, false]), ...joined])("the %s celebration stays in the picture (joined in: %s)", (id, met) => {
     for (let t = 0; t < 8; t += 0.05) {
-      const { up = 0, side = 0, held, free, feet = [0, 0] } = MOVES[id](t, met ? t : undefined);
+      const { up = 0, side = 0, held, free, feet = [0, 0] } = SHAPES[id](t, met ? t : undefined);
       expect(up).toBeGreaterThanOrEqual(0);
       expect(up).toBeLessThanOrEqual(0.22);
       expect(Math.abs(side)).toBeLessThanOrEqual(0.1);
       for (const lift of feet) expect(lift).toBeGreaterThanOrEqual(0);
       for (const arm of [held, free]) if (arm) expect(Math.abs(arm.to[0])).toBeLessThanOrEqual(1.3);
     }
-    expect(MOVES[id](STILL_AT), "seen even where nothing moves").not.toEqual({});
+    expect(SHAPES[id](STILL_AT), "seen even where nothing moves").not.toEqual({});
   });
 
+  const pirate: Look = { ...PLAIN, worn: wearing(OUTFITS.find((o) => o.id === "pirate")!) };
+  const show = (look: Look, ...ids: MoveId[]) => Array.from({ length: 30 }, (_, turn) => moveFor(turn, look, new Set(ids)));
+
   it("takes turns between the ways to celebrate, and gets round to all of them", () => {
-    const all = (look: Look) => Array.from({ length: 30 }, (_, turn) => moveFor(turn, look));
-    const pirate: Look = { ...PLAIN, worn: wearing(OUTFITS.find((o) => o.id === "pirate")!) };
     for (const look of [PLAIN, pirate]) {
-      const moves = all(look);
-      expect(new Set(moves.flatMap((m) => m.dance ?? []))).toEqual(new Set(DANCES));
+      const moves = show(look, ...MOVES.map((m) => m.id));
+      expect(new Set(moves.flatMap((m) => m.dance ?? []))).toEqual(new Set(DANCES.map((d) => d.id)));
       expect(new Set(moves.flatMap((m) => m.greeting ?? []))).toEqual(new Set(GREETINGS));
       expect(moves.filter((m) => m.greeting), "they last longer, so not too often").toHaveLength(10);
       for (const [i, m] of moves.slice(1).entries()) expect(m).not.toEqual(moves[i]);
     }
-    expect(all(PLAIN).every((m) => m.dance ?? m.greeting), "only a costume has a pose of its own").toBe(true);
-    expect(all(pirate).filter((m) => !m.dance && !m.greeting)).toHaveLength(10);
+    expect(show(pirate, ...MOVES.map((m) => m.id)).filter((m) => !m.dance && !m.greeting), "the pirate's own pose").toHaveLength(10);
+  });
+
+  it("celebrates only with the moves the child has", () => {
+    for (const look of [PLAIN, pirate]) {
+      const first = show(look, FIRST_MOVE);
+      expect(first.every((m) => !m.dance)).toBe(true);
+      expect(first.filter((m) => m.greeting).map((m) => m.greeting!.id)).toEqual(Array(10).fill(FIRST_MOVE));
+      expect(show(look, FIRST_MOVE, "floss").filter((m) => m.dance).length, "often enough to be seen soon").toBeGreaterThanOrEqual(10);
+      expect(new Set(show(look, FIRST_MOVE, "floss").flatMap((m) => m.dance ?? []))).toEqual(new Set(["floss"]));
+    }
   });
 
   it("has outfits whose pieces can all be worn together, with clothes and shoes", () => {

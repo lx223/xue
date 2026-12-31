@@ -1,10 +1,11 @@
-// Collecting decorations. Learning something earns a choice, and the child picks what they like.
+// Collecting decorations, and dances and greetings for Pip to do after a right answer. Learning something earns a choice, and the child picks what they like.
 // Worked out from the event log, and only ever goes up: forgetting a lesson later never takes anything away.
 // Nothing here is random, timed or lost by staying away. Keep it so: the children are as young as four.
 import type { TutorEvent } from "../events/types";
 import { lessonsEarned } from "../learner/mastery";
 import { computeFacts } from "../tables/memory";
 import { type Decoration, type DecorationId, DECORATIONS, findDecoration, type Look, SLOTS } from "./decorations";
+import { findMove, FIRST_MOVE, type MoveId, MOVES } from "./moves";
 
 /** One choice before learning anything, so a new child can see how it works. */
 const WELCOME_CHOICES = 1;
@@ -13,8 +14,20 @@ export const FACTS_PER_CHOICE = 5;
 
 export interface Wardrobe {
   owned: ReadonlySet<DecorationId>;
-  /** How many decorations the child can choose now. */
+  /** The dances and greetings Pip knows. */
+  moves: ReadonlySet<MoveId>;
+  /** How many things the child can choose now: decorations or moves, whichever they like. */
   choices: number;
+}
+
+/** The moves the child has. Quicker than the whole wardrobe. */
+export function movesOwned(events: TutorEvent[]): ReadonlySet<MoveId> {
+  const moves = new Set<MoveId>([FIRST_MOVE]);
+  for (const e of events) {
+    const m = e.type === "move_chosen" && findMove(e.move);
+    if (m) moves.add(m.id);
+  }
+  return moves;
 }
 
 /** Pure: same events in, same wardrobe out. */
@@ -28,8 +41,10 @@ export function wardrobe(events: TutorEvent[]): Wardrobe {
   }
   const facts = [...computeFacts(events).values()].filter((m) => m.learntAt !== undefined).length;
   const earned = WELCOME_CHOICES + lessonsEarned(events).size + Math.floor(facts / FACTS_PER_CHOICE);
-  const left = DECORATIONS.length - owned.size;
-  return { owned, choices: Math.max(0, Math.min(earned - owned.size, left)) };
+  const moves = movesOwned(events);
+  const chosen = owned.size + moves.size - 1; // the first move was free
+  const left = DECORATIONS.length + MOVES.length - 1 - chosen;
+  return { owned, moves, choices: Math.max(0, Math.min(earned - chosen, left)) };
 }
 
 /** Put a decoration on, or take it off if Pip already has it on. */

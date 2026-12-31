@@ -45,7 +45,7 @@ function Pip3D({ stage, mood, talking, size, look, move, met, viewRef }: Require
   }, [stage, viewRef]);
   useLayoutEffect(() => view.current?.show({ mood, talking, look, move, met }), [mood, talking, look, move, met]);
   return (
-    <span className="buddy buddy-3d" role="img" aria-label="Pip" style={{ "--size": `${size}px` } as CSSProperties}>
+    <span className="buddy buddy-3d" data-move={move} role="img" aria-label="Pip" style={{ "--size": `${size}px` } as CSSProperties}>
       <canvas ref={canvas} />
     </span>
   );

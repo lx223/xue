@@ -91,6 +91,39 @@ test("a child tries on an outfit, collects its last piece and wears it all", asy
   expect(await saved(page)).toEqual({ body: "pip", colour: "teal", worn });
 });
 
+test("a child chooses a dance, and Pip does it after a right answer", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("tutor.cheers.v1", "1")); // the turn of the first dance
+  await openAs(page, SAM);
+  if (!(await in3D(page))) return;
+  await dressUp(page).click();
+  await page.getByRole("tab", { name: "Moves" }).click();
+  await expectFits(page, "moves");
+  await page.getByRole("button", { name: "High five", exact: true }).click(); // everyone has this one
+  await expect(page.locator(".bubble")).toContainText("High five!");
+  await expect(page.getByRole("button", { name: "Keep it" })).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Floss dance, not collected yet" }).click();
+  await expect(page.locator(".bubble")).toContainText("Floss dance! Shall I keep it?");
+  await page.getByRole("button", { name: "Keep it" }).click();
+  await expect(page.locator(".bubble")).toContainText("Get one right to see it!");
+  await page.getByRole("button", { name: "Twist, not collected yet" }).click();
+  await expect(page.locator(".bubble")).toContainText("Learn something new");
+  await page.getByRole("button", { name: "Floss dance", exact: true }).click();
+  await page.getByRole("button", { name: "back", exact: true }).click();
+
+  await startSession(page);
+  // Inside the page, as it can be over before a slow machine looks.
+  await page.evaluate(() => {
+    const watch = new MutationObserver(() => {
+      const move = document.querySelector<HTMLElement>(".cheer .buddy-3d")?.dataset.move;
+      if (move) Object.assign(window, { __move: move });
+    });
+    watch.observe(document.body, { childList: true, subtree: true });
+  });
+  await play(page, {}, (s) => s.kind === "feedback" && s.correct);
+  await page.waitForFunction(() => (window as unknown as { __move?: string }).__move === "floss");
+});
+
 test("learning a lesson earns a choice straight away", async ({ page }) => {
   await openAs(page, SAM, [PLACED, { type: "decoration_chosen", decoration: "crown" }]);
   if (!(await in3D(page))) return;
