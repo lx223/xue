@@ -98,7 +98,10 @@ export const test = base.extend<{ page: Page }>({
         // drawing Pip flat, and dress-up.spec.ts tests that.
         m.text() === "WebGL: context lost." ||
         // Offline, Safari asks for the manifest again. Only installing needs it. (Missing online, it would be a 404, below.)
-        url.endsWith("/manifest.webmanifest");
+        url.endsWith("/manifest.webmanifest") ||
+        // Offline, PostHog can't be reached either. The app carries on, and PostHog tries again later. An answer with an
+        // error status would still count.
+        (url.includes("/posthog/") && !m.text().includes("status of"));
       if (m.type() === "error" && !expected) problems.push(`console error: ${m.text()} ${url}`);
     });
     page.on("response", (r) => r.status() >= 400 && problems.push(`${r.status()} ${r.url()}`));
