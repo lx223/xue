@@ -206,6 +206,15 @@ A lesson the child has learnt is re-checked after 2 days, then 7, 21 and 60 days
 
 Times tables keep their own review schedule for each fact (`src/core/tables/memory.ts`).
 
+## Where progress is kept
+
+The event log is in `localStorage` (`tutor.events.v2`), which saves each answer at once but holds only about 5 million characters: about 320 days of learning at three lessons a day.
+
+- When the log passes a million characters, or the browser says it is full, everything so far moves to IndexedDB (`tutor.history`, `src/core/events/archive.ts`), which has far more room. New answers carry on in `localStorage`.
+- Events leave `localStorage` only once IndexedDB has them safely. The entry left behind says where they are, and both parts are joined when Pip opens (`open` in `store.ts`).
+- If the older part can't be read, Pip says so and offers to try again. Without it, Pip would treat the child as new.
+- To see all of a child's history, use `services.log`, not `localStorage`.
+
 ## Analytics
 
 When a build has a PostHog key, Pip sends a few summaries of how lessons go, so we can find the ones that don't work. It is on by default, for every family. A grown-up is told at setup, and can switch it off there or in Grown-ups → Settings. Families who set Pip up before this existed are told in the grown-ups area.
@@ -221,7 +230,7 @@ The live site's key is the GitHub Actions secret `VITE_POSTHOG_KEY` (repository 
 
 **Get the app** (home screen, setup, and Grown-ups → Settings) puts Pip on the home screen, dock or desktop. The code is in `src/ui/install`.
 - Chrome, Edge and most Android browsers show their own question. Elsewhere, Pip shows the steps for that device.
-- On iPhone, iPad and in Safari on a Mac, an installed app [can't see what the browser saved](https://bugs.webkit.org/show_bug.cgi?id=181849). So a new family is told to install Pip before setting it up, and others get **Copy progress** in the browser and **Paste progress** in the app. That moves everything in `localStorage` whose name starts with `tutor.`, so give new keys that start.
+- On iPhone, iPad and in Safari on a Mac, an installed app [can't see what the browser saved](https://bugs.webkit.org/show_bug.cgi?id=181849). So a new family is told to install Pip before setting it up, and others get **Copy progress** in the browser and **Paste progress** in the app. That moves everything in `localStorage` whose name starts with `tutor.`, so give new keys that start. Progress that has moved to IndexedDB comes along too.
 
 **Offline.** `src/offline/sw.ts` is the service worker. `src/offline/plugin.ts` builds it as `sw.js`, with the list of the release's files in it.
 - Once the lessons have loaded, it keeps the app (about 1 MB compressed), every picture in one file (350 KB) and the lessons the child needs. Later releases download only the files that changed.

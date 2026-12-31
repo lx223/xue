@@ -3,6 +3,8 @@ import { Button } from "@ui-sdk/react/button";
 import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@ui-sdk/react/dialog";
 import { type ReactNode, useState } from "react";
 import { ask, type Device, deviceOf, openedAsApp, startsEmpty, useCanAsk, useInstalledNow } from "./device";
+import { archiveIfLong, EVENTS_KEY } from "../../core/events/store";
+import { archive, services } from "../services";
 import { pack, putBack, unpack } from "./move";
 import "./install.css";
 
@@ -97,7 +99,7 @@ function CopyProgress({ name }: { name: string }) {
       <span className="in-action">
         <Button
           className="gu-button"
-          onClick={() => void navigator.clipboard.writeText(pack({ ...localStorage })).then(() => setState("copied"), () => setState("failed"))}
+          onClick={() => void navigator.clipboard.writeText(pack({ ...(localStorage as Record<string, string>), [EVENTS_KEY]: JSON.stringify(services.log.all()) })).then(() => setState("copied"), () => setState("failed"))}
         >
           {state === "copied" ? "Copied ✓" : "Copy progress"}
         </Button>
@@ -142,6 +144,7 @@ export function PasteCard({ small = false }: { small?: boolean }) {
     const text = await navigator.clipboard.readText().catch(() => "");
     const saved = unpack(text);
     if (!saved) return setProblem("There's no copied progress. In the browser, open Pip, press Get the app and then Copy progress.");
+    if (saved[EVENTS_KEY]) saved[EVENTS_KEY] = await archiveIfLong(saved[EVENTS_KEY], archive);
     if (!putBack(saved, localStorage)) return setProblem("There isn't enough room to save it on this device.");
     location.reload(); // everything reads what is saved when it starts
   };
