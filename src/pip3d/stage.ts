@@ -158,7 +158,7 @@ export class Stage {
 
   /** A picture of Pip doing a dance or a greeting, for its button. */
   movePicture(move: MoveId, body: BodyId, colour: ColourId): HTMLCanvasElement {
-    return this.once(`${move} ${body} ${colour}`, (canvas) => this.drawOnce({ ...PLAIN, body, colour }, 0, 0.32, canvas, { mood: "wow", move }));
+    return this.once(`${move} ${body} ${colour}`, (canvas) => this.drawOnce({ ...PLAIN, body, colour }, 0, 0.32, canvas, { mood: "wow", move }, 3.5));
   }
 
   /** A picture of one decoration for its button. Clothes and things for Pip's back are shown on Pip: alone, they are hard to make out. */
@@ -187,11 +187,11 @@ export class Stage {
     return canvas;
   }
 
-  private drawOnce(look: Look, turn: number, centreY: number, canvas: HTMLCanvasElement, doing: Partial<Pose> = {}) {
+  private drawOnce(look: Look, turn: number, centreY: number, canvas: HTMLCanvasElement, doing: Partial<Pose> = {}, size = 3.1) {
     this.pip.dress(look);
     this.dressed = look;
     this.pip.pose({ ...AT_REST, turn, ...doing });
-    this.draw(this.scene, camera(3.1, new Vector3(0, centreY, 0)), canvas, PICTURE_PX);
+    this.draw(this.scene, camera(size, new Vector3(0, centreY, 0)), canvas, PICTURE_PX);
   }
 
   private redraw() {
