@@ -207,7 +207,7 @@ Times tables keep their own review schedule for each fact (`src/core/tables/memo
 
 ## Analytics
 
-When a build has a PostHog key, Pip sends a few summaries of how lessons go, so we can find the ones that don't work. It is on by default. A grown-up is told at setup and can switch it off there or in Grown-ups → Settings. Families who set Pip up before this existed are told in the grown-ups area, and nothing is sent until they press OK.
+When a build has a PostHog key, Pip sends a few summaries of how lessons go, so we can find the ones that don't work. It is on by default, for every family. A grown-up is told at setup, and can switch it off there or in Grown-ups → Settings. Families who set Pip up before this existed are told in the grown-ups area.
 
 - `src/analytics/events.ts` lists every event, detail and allowed value. Anything else is dropped just before the network (`onlyListed` in `posthog.ts`). If you change the list, change `public/privacy.html` too.
 - `src/analytics/tracker.ts` works the events out from the child's event log, so the engine doesn't know about PostHog.

@@ -31,7 +31,7 @@ export interface Profile {
   pace?: Pace;
   /** The name respelt the way Pip should say it, when Pip gets it wrong. */
   nameSound?: string;
-  /** Whether a grown-up lets Pip share how lessons go. Missing until they have been told about it: nothing is sent. */
+  /** Whether Pip shares how lessons go. Missing = yes, for a family from before sharing that hasn't seen the notice about it. */
   sharing?: boolean;
 }
 

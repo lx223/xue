@@ -1,5 +1,5 @@
 // The switch between the app and PostHog. Nothing is sent, and PostHog isn't even downloaded, unless this build has a
-// key and a grown-up has been told about sharing and left it on.
+// key and sharing is on, which it is unless a grown-up switches it off.
 import type { TutorEvent } from "../core/events/types";
 import { OffsetClock } from "../core/util/clock";
 import type { Details, Send } from "./events";
@@ -14,9 +14,9 @@ export const CAN_SHARE = !!KEY && !!HOST && !import.meta.env.DEV;
 let sharing = false;
 let year = "";
 
-/** Call when the profile loads or changes. `sharing` is undefined until a grown-up has been told. */
-export function configureSharing(p: { sharing?: boolean; year: string } | null) {
-  sharing = p?.sharing === true;
+/** Call when the profile loads or changes. */
+export function configureSharing(p: { sharing: boolean; year: string } | null) {
+  sharing = !!p?.sharing;
   year = p?.year ?? "";
 }
 
