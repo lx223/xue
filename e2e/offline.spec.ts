@@ -33,6 +33,8 @@ const test = base.extend<{ site: Site }>({
     let current = built;
     const server = createServer((req, res) => {
       const path = decodeURIComponent(new URL(req.url!, "http://site").pathname).slice(1) || "index.html";
+      // e2e/pip.ts answers these for PostHog, but Safari doesn't let it once the service worker runs.
+      if (path.startsWith("posthog/")) return void res.writeHead(200, { "content-type": "application/json" }).end('{"status":1}');
       read(path).then(
         (body) => {
           const named = path === "index.html" || path === "sw.js" ? String(body).replaceAll(built, current) : body;
