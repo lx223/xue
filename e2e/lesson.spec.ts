@@ -1,4 +1,4 @@
-import { expect, expectFits, history, in3D, openAs, openGrownUps, play, SAM, skipDressUp, startSession, test } from "./pip";
+import { expect, expectFits, goHome, history, in3D, openAs, openGrownUps, play, SAM, skipDressUp, startSession, test } from "./pip";
 
 test("a child learns something new, and still knows it a week later", async ({ page }) => {
   await openAs(page, SAM);
@@ -34,7 +34,8 @@ test("a child learns something new, and still knows it a week later", async ({ p
   expect(stages).toEqual(["journey", "check", "episode", "practise", "quiz", "reflect", "celebrate", "journey"]);
   expect(hinted, "a wrong practice answer gets a second go").toBe(true);
   await skipDressUp(page);
-  await expect(page.getByRole("heading", { name: "Hi Sam!" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Maths" })).toBeVisible();
+  await goHome(page);
 
   // The grown-up sees it, and jumps a week ahead.
   await openGrownUps(page);
@@ -58,6 +59,7 @@ test("a child learns something new, and still knows it a week later", async ({ p
   ]);
   await page.getByRole("button", { name: "stop" }).click();
   await page.getByRole("button", { name: "Stop", exact: true }).click();
+  await goHome(page);
   await openGrownUps(page);
   await expect(page.getByText("Learnt ✓ remembered")).toHaveCount(1);
 });
@@ -70,7 +72,7 @@ test("a child who already knows it skips the lesson", async ({ page }) => {
   expect(kinds).toContain("celebrate");
   expect(kinds).not.toContain("episode");
   await skipDressUp(page);
-  await expect(page.getByRole("heading", { name: "Hi Sam!" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Maths" })).toBeVisible();
 });
 
 for (const joins of [true, false]) {

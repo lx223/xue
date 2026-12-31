@@ -5,9 +5,10 @@ import type { Circuit } from "../src/core/circuit/circuit";
 import type { WidgetSpec } from "../src/core/content/types";
 import { buildCircuit, enterAnswer, expect, expectFits, history, make, openAs, type PipWindow, play, SAM, skipDressUp, test } from "./pip";
 
+test.use({ everything: true }); // computing is hidden from children for now
+
 async function openPosterLesson(page: Page) {
   await openAs(page, SAM, []);
-  await page.getByRole("button", { name: "Choose what to learn" }).click();
   await page.getByRole("button", { name: /^Computing/ }).click();
   await page.getByRole("button", { name: /^Making things on a computer/ }).click({ timeout: 30_000 });
   await page.getByRole("button", { name: "Change how your writing looks" }).click();
@@ -101,7 +102,6 @@ test("the questions after it are done in the editor too", async ({ page }) => {
 
 async function openCircuitLesson(page: Page, title: string, year = "Y4") {
   await openAs(page, { ...SAM, year }, []);
-  await page.getByRole("button", { name: "Choose what to learn" }).click();
   await page.getByRole("button", { name: /^Science/ }).click();
   await page.getByRole("button", { name: /^(Electricity|Circuits)/ }).click({ timeout: 30_000 });
   await page.getByRole("button", { name: title }).click();
@@ -180,7 +180,6 @@ test("circuit diagrams are built from symbols, in the lesson and in the question
 
 test("a magnet pulls steel across the table, and two magnets push apart", async ({ page }) => {
   await openAs(page, { ...SAM, year: "Y3" }, []);
-  await page.getByRole("button", { name: "Choose what to learn" }).click();
   await page.getByRole("button", { name: /^Science/ }).click();
   await page.getByRole("button", { name: /^Forces and magnets/ }).click({ timeout: 30_000 });
   await page.getByRole("button", { name: /^Mission magnet/ }).click();
@@ -217,7 +216,6 @@ test("a magnet pulls steel across the table, and two magnets push apart", async 
 
 async function openLightLesson(page: Page, year: string, title: string) {
   await openAs(page, { ...SAM, year }, []);
-  await page.getByRole("button", { name: "Choose what to learn" }).click();
   await page.getByRole("button", { name: /^Science/ }).click();
   await page.getByRole("button", { name: /^Light/ }).click({ timeout: 30_000 });
   await page.getByRole("button", { name: title }).click();
@@ -281,7 +279,6 @@ test("mirrors and cards send a beam of light to its target", async ({ page }) =>
 
 async function openComputingLesson(page: Page, year: string, topic: RegExp, title: string) {
   await openAs(page, { ...SAM, year }, []);
-  await page.getByRole("button", { name: "Choose what to learn" }).click();
   await page.getByRole("button", { name: /^Computing/ }).click();
   await page.getByRole("button", { name: topic }).click({ timeout: 30_000 });
   await page.getByRole("button", { name: title }).click();
@@ -489,7 +486,6 @@ test("a website gets a way in and a way out of every page", async ({ page }) => 
 /** From home to an English lesson's first step. */
 async function openChosenLesson(page: Page, year: string, title: string, topic = /^Sentences and punctuation/, subject = /^English/) {
   await openAs(page, { ...SAM, year }, []);
-  await page.getByRole("button", { name: "Choose what to learn" }).click();
   await page.getByRole("button", { name: subject }).click();
   await page.getByRole("button", { name: topic }).click({ timeout: 30_000 });
   await page.getByRole("button", { name: title }).click();
@@ -564,7 +560,6 @@ test("words are cut, and the count goes down", async ({ page }) => {
 
 async function openMathsLesson(page: Page, year: string, title: string, topic = /^Shapes/, story?: string) {
   await openAs(page, { ...SAM, year }, []);
-  await page.getByRole("button", { name: "Choose what to learn" }).click();
   await page.getByRole("button", { name: /^Maths/ }).click();
   await page.getByRole("button", { name: topic }).click({ timeout: 30_000 });
   if (story) await page.getByRole("button", { name: story }).click();
@@ -826,7 +821,6 @@ test("cropping a photo changes what people think", async ({ page }) => {
 /** Open a science lesson that is inside one of its topic's stories, and go to its first step. */
 async function openStory(page: Page, topic: RegExp, title: string, year: (typeof SAM)["year"], subject = /^Science/) {
   await openAs(page, { ...SAM, year }, []);
-  await page.getByRole("button", { name: "Choose what to learn" }).click();
   await page.getByRole("button", { name: subject }).click();
   await page.getByRole("button", { name: topic }).click({ timeout: 30_000 });
   const lesson = button(page, title);

@@ -5,9 +5,10 @@ import type { Page } from "@playwright/test";
 import type { CodeBlock } from "../src/core/code/program";
 import { expect, expectFits, openAs, play, SAM, skipDressUp, test } from "./pip";
 
+test.use({ everything: true }); // computing is hidden from children for now
+
 test("a Year 1 child chooses a computing lesson and drives the robot", async ({ page }) => {
   await openAs(page, { ...SAM, year: "Y1" }, []);
-  await page.getByRole("button", { name: "Choose what to learn" }).click();
   await page.getByRole("button", { name: /^Computing/ }).click();
   await page.getByRole("button", { name: /^Making programs, 0 of/ }).click({ timeout: 30_000 });
   await page.getByRole("button", { name: "Move the robot forwards and backwards" }).click();

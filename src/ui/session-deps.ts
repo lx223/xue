@@ -28,6 +28,8 @@ export function startSession(p: Profile, activity?: Activity): Generator<Step, S
   const storylines = storylinesFor(curriculum, scopeFor(p));
   const teachable = (u: UnitId) => packs[u] !== undefined;
   switch (activity.kind) {
+    case "subject":
+      return scopeFor(p).subjects.includes(activity.subject) ? runSession({ ...sessionDeps(p), subject: activity.subject }) : undefined;
     case "lesson":
     case "practice": {
       const { kind, unit } = activity;

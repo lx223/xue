@@ -3,8 +3,9 @@ import { expect, expectFits, history, openAs, openGrownUps, play, SAM, skipDress
 
 test("a child picks a topic and a lesson, with no quick check first", async ({ page }) => {
   await openAs(page, SAM, []);
-  await page.getByRole("button", { name: "Choose what to learn" }).click();
-  await expect(page.getByRole("heading", { name: "What shall we learn?" })).toBeVisible();
+  const subjects = page.getByRole("group", { name: "Subjects" }).getByRole("button");
+  await expect(subjects).toHaveCount(3);
+  await expect(subjects.filter({ hasText: "Pip's pick" })).toHaveCount(1, { timeout: 30_000 }); // once the lessons have downloaded
   await expectFits(page, "subjects");
   await page.getByRole("button", { name: /^Maths/ }).click();
   await expect(page.getByRole("heading", { name: "Maths" })).toBeVisible();
@@ -41,14 +42,11 @@ test("a child picks a topic and a lesson, with no quick check first", async ({ p
 
 test("times tables is under maths, and leads back there", async ({ page }) => {
   await openAs(page, SAM);
-  await page.getByRole("button", { name: "Choose what to learn" }).click();
   await page.getByRole("button", { name: /^Maths/ }).click();
   await page.getByRole("button", { name: /^Times tables/ }).click();
   await expect(page.getByRole("heading", { name: "Times tables", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "back", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Maths" })).toBeVisible();
-  await page.getByRole("button", { name: "back", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "What shall we learn?" })).toBeVisible();
   await page.getByRole("button", { name: "back", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Hi Sam!" })).toBeVisible();
 });
@@ -58,7 +56,6 @@ const learnt = (...lessons: string[]): TutorEventBody[] => lessons.map((k) => ({
 
 test("a lesson already learnt can be practised without the teaching", async ({ page }) => {
   await openAs(page, SAM, learnt("2.k4"));
-  await page.getByRole("button", { name: "Choose what to learn" }).click();
   await page.getByRole("button", { name: /^Maths/ }).click();
   await page.getByRole("button", { name: /^Numbers, 1 of/ }).click({ timeout: 30_000 });
   await expect(page.getByText("Learn 3 more lessons to open the topic check.")).toBeVisible();
@@ -76,7 +73,6 @@ test("a lesson already learnt can be practised without the teaching", async ({ p
 
 test("a topic check gives a score and leads on to practice", async ({ page }) => {
   await openAs(page, SAM, learnt("3.k1", "3.k2", "4.k1", "4.k2"));
-  await page.getByRole("button", { name: "Choose what to learn" }).click();
   await page.getByRole("button", { name: /^Maths/ }).click();
   await page.getByRole("button", { name: /^Numbers, 4 of/ }).click({ timeout: 30_000 });
   await page.getByRole("button", { name: "Topic check" }).click();
@@ -94,7 +90,6 @@ test("a topic check gives a score and leads on to practice", async ({ page }) =>
   await page.getByRole("button", { name: "stop", exact: true }).click();
   await page.getByRole("button", { name: "Stop", exact: true }).click();
   await expect(page.getByText("Last topic check: 9 out of 10")).toBeVisible();
-  await page.getByRole("button", { name: "back", exact: true }).click();
   await page.getByRole("button", { name: "back", exact: true }).click();
   await page.getByRole("button", { name: "back", exact: true }).click();
   await openGrownUps(page);

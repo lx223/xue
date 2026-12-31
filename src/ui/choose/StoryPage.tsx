@@ -1,4 +1,4 @@
-// The story of the child's year, in the chooser: its card, and the page with its picture and chapters. The chapters are
+// The story of the child's year, on the home screen: its card, and the page with its picture and chapters. The chapters are
 // lessons of several subjects, taken in order, so there is one button: the next thing to do.
 import { Button } from "@ui-sdk/react/button";
 import type { JourneyView } from "../../core/journeys/journeys";
@@ -26,13 +26,6 @@ export function StoryCard({ view, started, onOpen }: { view: Story; started: boo
     </Button>
   );
 }
-
-/** Keeps the card's place while the lessons download, so that the other cards don't move just as a child taps one. */
-export const StoryCardSoon = () => (
-  <div className="st-card st-soon" aria-hidden>
-    <div className="st-scene" />
-  </div>
-);
 
 interface StoryPageProps {
   view: Story;

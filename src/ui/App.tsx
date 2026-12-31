@@ -3,12 +3,13 @@ import { Toast, ToastClose, ToastDescription, ToastRegion, ToastTitle } from "@u
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { configureSharing, reportProblem, reportSetup, watchForCrashes } from "../analytics";
 import type { SessionEnd } from "../core/session/session";
+import { isStoryId } from "../core/journeys/types";
 import { wardrobe } from "../core/pip/wardrobe";
-import { Buddy } from "./Buddy";
 import { Home } from "./Home";
+import { Loading } from "./Loading";
 import { MuteButton } from "./MuteButton";
-import { Setup } from "./Setup";
 import { useNavigation } from "./navigation";
+import { pianoOffered } from "./offered";
 import { HOME, type Route } from "./route";
 import { chooseVoice, sayNameLike } from "./speech";
 import { DEFAULT_VOICE } from "./voice/voices";
@@ -51,7 +52,8 @@ const LEARNING: Screen[] = ["choose", "session", "tables", "piano"];
 function allowed(profile: Profile | null, to: Route): Route {
   if (!profile) return to; // not set up yet: it opens after that
   if (LEARNING.includes(to.at) && isTimeUp(profile)) return HOME;
-  if (to.at === "choose" && to.place && !to.place.includes(".") && subjectsFor(profile).length === 1) return { at: "choose" }; // their only subject is already open there
+  if (to.at === "piano" && !pianoOffered()) return HOME;
+  if (to.at === "choose" && !isStoryId(to.place) && !subjectsFor(profile).includes(to.place.split(".")[0])) return HOME;
   return to;
 }
 
@@ -87,7 +89,7 @@ function Screens() {
   const nav = useNavigation((to) => allowed(profile, to));
   const { route, visit } = nav;
   const screen = route.at;
-  const [welcomed, setWelcomed] = useState(false); // a new child has chosen their Pip
+  const [isNew, setIsNew] = useState(false); // they have just been set up, so Pip says hello
 
   const choicesBefore = useRef(0); // decorations the child could already choose when the session started
 
@@ -95,6 +97,10 @@ function Screens() {
   const [loadFailed, setLoadFailed] = useState(false);
   const [downloaded, setDownloaded] = useState<ReadonlySet<Screen>>(new Set<Screen>(["home"]));
   const lessons = lessonsKey(profile);
+
+  // A new screen starts at its top, however far down the last one was.
+  const isSetUp = !!profile;
+  useLayoutEffect(() => void window.scrollTo(0, 0), [visit, isSetUp]);
 
   useEffect(() => void loadStage(), []); // Pip is flat until this is ready
 
@@ -167,12 +173,12 @@ function Screens() {
     setProfile(p);
   };
 
-  if (!profile && !welcomed) return <Welcome onDone={() => setWelcomed(true)} />;
   if (!profile)
     return (
-      <Setup
+      <Welcome
         onDone={(p) => {
           updateProfile(p);
+          setIsNew(true);
           reportSetup({ year: scopeFor(p).year, reward: p.reward });
         }}
       />
@@ -182,9 +188,14 @@ function Screens() {
     return (
       <Home
         profile={profile}
-        onStart={() => nav.go({ at: "session" })}
+        ready={loaded === lessons}
+        hello={isNew}
+        onPlace={(place) => {
+          setIsNew(false);
+          open({ at: "choose", place });
+        }}
+        onPiano={() => open({ at: "piano", place: { kind: "home" } })}
         onDress={() => open({ at: "dress" })}
-        onChoose={() => open({ at: "choose" })}
         onGrownUps={() => open({ at: "parent", tab: "progress" })}
       />
     );
@@ -198,7 +209,6 @@ function Screens() {
         onPlace={(place) => nav.go({ at: "choose", place })}
         onStart={(activity) => nav.go({ at: "session", activity })}
         onTables={() => open({ at: "tables" })}
-        onPiano={() => open({ at: "piano", place: { kind: "home" } })}
         onExit={nav.leave}
       />
     );
@@ -241,16 +251,6 @@ function Screens() {
     );
 
   return <GrownUps profile={profile} onProfile={updateProfile} tab={route.tab} onTab={(tab) => nav.rename({ at: "parent", tab })} onClose={nav.leave} />;
-}
-
-/** Shown when a child taps Start before the lessons have finished downloading. */
-function Loading() {
-  return (
-    <div className="home loading" role="status">
-      <Buddy mood="thinking" size={180} />
-      <p className="prompt">Getting your lessons ready…</p>
-    </div>
-  );
 }
 
 /** Lessons didn't download (offline, or the site was updated while open). Browsers remember a failed import, so reload the page. `what`: what Pip couldn't do. */

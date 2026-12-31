@@ -144,3 +144,24 @@ export function eligible(c: Curriculum, mastery: Map<UnitId, Mastery>, now: numb
   reviews.sort((a, b) => a.dueAt - b.dueAt);
   return { reviews, learn: [...relearn, ...learn], noContent };
 }
+
+/**
+ * What is due and what to learn next, best first: in every subject, or in the one the child has opened. A lesson there that
+ * waits for one in another subject comes after the rest, but the child is never told to go and learn something else first.
+ */
+export function nextUp(c: Curriculum, mastery: Map<UnitId, Mastery>, events: TutorEvent[], now: number, opts: EligibleOptions, subject?: string): Eligible {
+  const inTurn = (e: Eligible, o: EligibleOptions): Eligible => ({ ...e, learn: takeTurns(e.learn, c, events, o) });
+  const all = eligible(c, mastery, now, opts);
+  if (!subject) return inTurn(all, opts);
+  const here = ({ unit }: { unit: UnitId }) => findUnit(c, unit)!.subject === subject;
+  const inSubject = { reviews: all.reviews.filter(here), learn: all.learn.filter(here), noContent: all.noContent.filter((unit) => here({ unit })) };
+  if (inSubject.learn.length || !opts.scope) return inTurn(inSubject, opts);
+  const alone = { ...opts, scope: { ...opts.scope, subjects: [subject] } }; // other subjects count as learnt elsewhere
+  return inTurn(eligible(c, mastery, now, alone), alone);
+}
+
+/** The subject Pip would go on with: the one whose turn it is, or with something to learn again. */
+export function suggestedSubject(c: Curriculum, mastery: Map<UnitId, Mastery>, events: TutorEvent[], now: number, opts: EligibleOptions): string | undefined {
+  const [next] = nextUp(c, mastery, events, now, opts).learn;
+  return next && findUnit(c, next.unit)!.subject;
+}

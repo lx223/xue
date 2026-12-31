@@ -4,7 +4,6 @@ import { expect, expectFits, history, openAs, play, SAM, test } from "./pip";
 
 async function openMoonLesson(page: Page) {
   await openAs(page, { ...SAM, year: "Y5" }, [{ type: "placement_done", year: "Y5", subjects: ["MA"], probed: 0, gaps: [] }]);
-  await page.getByRole("button", { name: "Choose what to learn" }).click();
   await page.getByRole("button", { name: /^Science/ }).click();
   await page.getByRole("button", { name: /^Earth and space/ }).click({ timeout: 30_000 });
   await page.getByRole("button", { name: /^The stargazers' club/ }).click();

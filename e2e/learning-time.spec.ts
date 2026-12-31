@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { expect, expectFits, hasLearnt, openAs, openGrownUps, openTimesTables, play, playRound, SAM, startSession, test } from "./pip";
+import { expect, expectFits, goHome, hasLearnt, openAs, openGrownUps, openTimesTables, play, playRound, SAM, startSession, test } from "./pip";
 
 const MINUTE = 60_000;
 
@@ -22,7 +22,7 @@ test("a child finishes what they are on when the time is up, and a grown-up can 
 
   await expect(page.getByRole("heading", { name: "All done for today!" })).toBeVisible();
   await expect(page.locator(".bubble")).toContainText("You learnt for 10 minutes today, Sam.");
-  await expect(page.getByRole("button", { name: /Let's learn|Choose what to learn/ })).toHaveCount(0);
+  await expect(page.getByRole("group", { name: "Subjects" })).toHaveCount(0);
   await expectFits(page, "time up");
   await page.reload();
   await expect(page.getByRole("heading", { name: "All done for today!" })).toBeVisible();
@@ -58,12 +58,12 @@ test("lessons count towards their subject, and menus don't count", async ({ page
   await openAs(page, { ...SAM, subjects: ["EN"] });
   await page.waitForTimeout(1500);
   expect(await counted(page)).toEqual({});
-  await startSession(page);
+  await startSession(page, "English");
   await play(page, {}, (s) => s.kind === "item");
   await page.waitForTimeout(1500);
   await page.getByRole("button", { name: "stop" }).click();
   await page.getByRole("button", { name: "Stop", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Hi Sam!" })).toBeVisible();
+  await goHome(page);
   const { EN, ...others } = await counted(page);
   expect(EN).toBeGreaterThan(1500);
   expect(others).toEqual({});
@@ -76,22 +76,25 @@ test("lessons count towards their subject, and menus don't count", async ({ page
   await expect(page.locator(".time-about")).toHaveText(/^[A-Z][a-z]+day: .*\(English /);
 });
 
-test("the piano counts too, and a child finishes the song they are on", async ({ page }) => {
-  await hasLearnt(page, 10 * MINUTE - 1000);
-  await page.addInitScript(() => localStorage.setItem("tutor.piano.v1", JSON.stringify({ heard: "child" }))); // their own piano, which Pip can't hear
-  await openAs(page, { ...SAM, dailyMinutes: 10 });
-  await page.getByRole("button", { name: "Choose what to learn" }).click();
-  await page.getByRole("button", { name: /^Piano/ }).click();
-  await page.getByRole("button", { name: /^Hot Cross Buns/ }).click();
-  await page.getByRole("button", { name: /Play with help/ }).click();
-  await page.waitForTimeout(1500); // now past the limit
-  const done = page.getByRole("button", { name: "I played it all" });
-  while (!(await done.isVisible())) await page.getByRole("button", { name: "Next line" }).click();
-  await done.click();
-  await expect(page.locator(".bubble")).toContainText("Here's your star.");
-  await page.getByRole("button", { name: "All done" }).click();
-  await expect(page.getByRole("heading", { name: "All done for today!" })).toBeVisible();
-  expect((await counted(page)).piano).toBeGreaterThan(1500);
+test.describe("the piano, which is hidden for now", () => {
+  test.use({ everything: true });
+
+  test("counts too, and a child finishes the song they are on", async ({ page }) => {
+    await hasLearnt(page, 10 * MINUTE - 1000);
+    await page.addInitScript(() => localStorage.setItem("tutor.piano.v1", JSON.stringify({ heard: "child" }))); // their own piano, which Pip can't hear
+    await openAs(page, { ...SAM, dailyMinutes: 10 });
+    await page.getByRole("button", { name: /^Piano/ }).click();
+    await page.getByRole("button", { name: /^Hot Cross Buns/ }).click();
+    await page.getByRole("button", { name: /Play with help/ }).click();
+    await page.waitForTimeout(1500); // now past the limit
+    const done = page.getByRole("button", { name: "I played it all" });
+    while (!(await done.isVisible())) await page.getByRole("button", { name: "Next line" }).click();
+    await done.click();
+    await expect(page.locator(".bubble")).toContainText("Here's your star.");
+    await page.getByRole("button", { name: "All done" }).click();
+    await expect(page.getByRole("heading", { name: "All done for today!" })).toBeVisible();
+    expect((await counted(page)).piano).toBeGreaterThan(1500);
+  });
 });
 
 test("a family from before the limit gets 30 minutes a day, and is told about it", async ({ page }) => {

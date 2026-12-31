@@ -87,8 +87,15 @@ export const sent = (page: Page): Sent[] =>
     return (JSON.parse((body[0] === 0x1f ? gunzipSync(body) : body).toString()) as { batch: Sent[] }).batch;
   });
 
-export const test = base.extend<{ page: Page }>({
-  page: async ({ page }, runTest) => {
+interface Options {
+  /** Also offer what is hidden from children for now, such as computing and the piano (src/ui/offered.ts), to test that it still works. */
+  everything: boolean;
+}
+
+export const test = base.extend<{ page: Page } & Options>({
+  everything: [false, { option: true }],
+  page: async ({ page, everything }, runTest) => {
+    if (everything) await page.addInitScript(() => Object.assign(globalThis, { __offerEverything: true }));
     const problems: string[] = [];
     page.on("pageerror", (e) => problems.push(`page error: ${e.message}`));
     page.on("console", (m) => {
@@ -120,10 +127,12 @@ export async function openPip(page: Page, seed = 1, until: "load" | "domcontentl
   await page.goto(`./?mute=1&seed=${seed}`, { waitUntil: until });
 }
 
-/** The first page: keep Pip as Pip, and go on to the grown-up's form. */
+/** The child's first pages: keep Pip as Pip, with the first voice and stories about dinosaurs, and go on to the grown-up's form. */
 export async function chooseYourPip(page: Page) {
   await expect(page.getByRole("heading", { name: "Choose your Pip" })).toBeVisible();
   await page.getByRole("button", { name: "That's my Pip!" }).click();
+  await page.getByRole("button", { name: "That's the one!" }).click();
+  await page.getByRole("button", { name: "Let's go!" }).click();
 }
 
 /** Open Pip as a child who is already set up, with this history. The quick check counts as done unless `events` is given. */
@@ -189,14 +198,26 @@ export async function expectFits(page: Page, screen: string) {
 export const history = (page: Page) =>
   page.evaluate(() => JSON.parse(localStorage.getItem("tutor.events.v2") ?? "[]") as TutorEvent[]);
 
-export async function startSession(page: Page) {
+/** From the home screen: open a subject, and let Pip pick the lesson. */
+export async function startSession(page: Page, subject = "Maths") {
+  await openSubject(page, subject);
   await page.getByRole("button", { name: "Let's learn!" }).click();
   await expect(page.locator(".session")).toBeVisible({ timeout: 30_000 }); // the lessons may still be downloading
 }
 
+export async function openSubject(page: Page, subject: string) {
+  await page.getByRole("button", { name: new RegExp(`^${subject}`) }).click();
+  await expect(page.getByRole("heading", { name: subject, exact: true })).toBeVisible();
+}
+
+/** Back from a subject's page, where its lessons end too. */
+export async function goHome(page: Page) {
+  await page.getByRole("button", { name: "back", exact: true }).click();
+  await expect(page.getByRole("heading", { name: /^Hi / })).toBeVisible();
+}
+
 export async function openTimesTables(page: Page) {
-  await page.getByRole("button", { name: "Choose what to learn" }).click();
-  await page.getByRole("button", { name: /^Maths/ }).click();
+  await openSubject(page, "Maths");
   await page.getByRole("button", { name: /^Times tables/ }).click();
   await expect(page.getByRole("heading", { name: "Times tables", exact: true })).toBeVisible();
 }

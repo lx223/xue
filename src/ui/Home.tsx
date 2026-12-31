@@ -1,3 +1,4 @@
+// Where Pip opens once it is set up: the child chooses a subject.
 import { Button } from "@ui-sdk/react/button";
 import { useEffect, useRef, useState } from "react";
 import { wardrobe } from "../core/pip/wardrobe";
@@ -6,25 +7,34 @@ import { HomeInstall } from "./install/Install";
 import { useUpdate } from "../offline";
 import { useStage } from "./pip-look";
 import { type Profile, services } from "./services";
-import { BuddySays } from "./SpeechBubble";
+import { SubjectPicker } from "./choose/SubjectPicker";
+import { BuddySays, useSpoken } from "./SpeechBubble";
 import { limitOf, timeLog, useTimeLeft } from "./time/learning-time";
 import { inWords, MINUTE, timeToday } from "../core/time/learning-time";
 
+const ASK = "What shall we learn?";
+
 interface HomeProps {
   profile: Profile;
-  onStart: () => void;
-  onChoose: () => void;
+  /** Whether the lessons have downloaded. */
+  ready: boolean;
+  /** The child has just been set up: Pip says hello out loud. */
+  hello: boolean;
+  /** Open a subject, or the story of the year. */
+  onPlace: (place: string) => void;
+  onPiano: () => void;
   onDress: () => void;
   onGrownUps: () => void;
 }
 
-export function Home({ profile, onStart, onChoose, onDress, onGrownUps }: HomeProps) {
+export function Home({ profile, ready, hello, onPlace, onPiano, onDress, onGrownUps }: HomeProps) {
   const update = useUpdate();
   const [gifts] = useState(() => wardrobe(services.log.all()).choices);
   const flat = useStage() === null; // this browser can't show decorations, so don't offer them
   const { name } = profile;
   const left = useTimeLeft(profile);
   const timeUp = left === 0;
+  const { talking } = useSpoken(hello && !timeUp ? `Hi ${name}! ${ASK}` : "");
   return (
     <div className="home">
       {update && (
@@ -42,22 +52,18 @@ export function Home({ profile, onStart, onChoose, onDress, onGrownUps }: HomePr
         </>
       ) : (
         <>
-          <div className="home-buddy">
-            <Buddy mood="wave" size={260} />
-          </div>
-          <h1>Hi {name}!</h1>
-          {left !== null && <p className="home-time">{inWords(Math.ceil(left / MINUTE) * MINUTE)} left today</p>}
-          <Button className="btn btn-go btn-huge" onClick={onStart}>
-            Let's learn! ▶
-          </Button>
+          <header className="home-hello">
+            <Buddy mood="wave" talking={talking} size={190} />
+            <div>
+              <h1>Hi {name}!</h1>
+              <p className="home-ask">{ASK}</p>
+              {left !== null && <p className="home-time">{inWords(Math.ceil(left / MINUTE) * MINUTE)} left today</p>}
+            </div>
+          </header>
+          <SubjectPicker profile={profile} ready={ready} onPlace={onPlace} onPiano={onPiano} />
         </>
       )}
       <div className="home-more">
-        {!timeUp && (
-          <Button className="btn btn-choice" onClick={onChoose}>
-            Choose what to learn
-          </Button>
-        )}
         {/* Hidden, not removed: the other buttons would move just as a child taps one, and the tap would miss. */}
         <Button className="btn btn-choice btn-dress" style={flat ? { visibility: "hidden" } : undefined} aria-label={gifts ? `Dress up Pip, ${gifts} to choose` : undefined} onClick={onDress}>
           Dress up Pip

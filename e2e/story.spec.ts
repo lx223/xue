@@ -2,7 +2,9 @@ import { readFileSync } from "node:fs";
 import type { TutorEventBody } from "../src/core/events/types";
 import type { Storyline } from "../src/core/journeys/types";
 import type { Step } from "../src/core/stages/types";
-import { expect, expectFits, history, openAs, play, SAM, skipDressUp, startSession, test } from "./pip";
+import { expect, expectFits, goHome, history, openAs, play, SAM, skipDressUp, test } from "./pip";
+
+test.use({ everything: true }); // hidden from children for now, with computing
 
 const storyOf = (year: string) => (JSON.parse(readFileSync(new URL(`../src/content/storylines/${year}.json`, import.meta.url), "utf8")) as Storyline[])[0];
 const PERCY = storyOf("Y2");
@@ -19,7 +21,6 @@ const before = (story: Storyline, year: string, chapters: number): TutorEventBod
 
 test("a child starts a story, wins its first piece, and Pip carries on with it", async ({ page }) => {
   await openAs(page, SAM, [placed("Y2")]);
-  await page.getByRole("button", { name: "Choose what to learn" }).click();
   await expectFits(page, "chooser");
   await page.getByRole("button", { name: /^The penguin in the post, New story/ }).click();
   await expect(page).toHaveURL(/#\/choose\/ST\.Y2\.penguin-in-the-post$/);
@@ -47,7 +48,9 @@ test("a child starts a story, wins its first piece, and Pip carries on with it",
   await skipDressUp(page);
   await expect(page.getByRole("button", { name: "Carry on" })).toBeVisible(); // back on the story's page
   await page.goto("./?mute=1&seed=1");
-  await startSession(page);
+  await page.getByRole("button", { name: /^The penguin in the post, Story: 1 of/ }).click({ timeout: 30_000 });
+  await page.getByRole("button", { name: "Carry on" }).click();
+  await expect(page.locator(".session")).toBeVisible();
   const step = await play(page, {}, (s) => s.kind === "journey");
   expect(step?.kind === "journey" && step.line).toBe(PERCY.lessons[1].link);
 });
@@ -56,7 +59,9 @@ for (const year of ["R", "Y1", "Y2", "Y3", "Y4", "Y5", "Y6"])
   test(`the ${year} story's finale can be played, and lights up its picture`, async ({ page }) => {
     const story = storyOf(year);
     await openAs(page, { ...SAM, year }, before(story, year, story.lessons.length));
-    await startSession(page);
+    await page.getByRole("button", { name: new RegExp(`^${story.title}, Story: 6 of 6`) }).click({ timeout: 30_000 });
+    await page.getByRole("button", { name: story.finale.title }).click();
+    await expect(page.locator(".session")).toBeVisible();
     let slips = 1;
     await play(page, {
       knows: () => slips-- <= 0, // one slip: a second try, and the story goes on
@@ -69,7 +74,7 @@ for (const year of ["R", "Y1", "Y2", "Y3", "Y4", "Y5", "Y6"])
     const steps = story.finale.steps.length;
     expect((await history(page)).find((e) => e.type === "journey_finished")).toMatchObject({ journey: story.id, correct: steps - 1, total: steps });
 
-    await page.getByRole("button", { name: "Choose what to learn" }).click();
+      await goHome(page);
     await page.getByRole("button", { name: `${story.title}, Story 🏆` }).click();
     await expect(page.getByRole("button", { name: story.finale.title })).toBeVisible();
   });

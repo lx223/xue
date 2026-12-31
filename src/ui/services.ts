@@ -6,7 +6,6 @@ import { onLogEvent } from "../analytics";
 import { BrowserArchive } from "../core/events/archive";
 import { EVENTS_KEY, LEGACY_EVENTS_KEYS, LocalStorageEventLog, observe } from "../core/events/store";
 import { rulesPicker } from "../core/planner/picker";
-import { SUBJECTS } from "../core/curriculum/ids";
 import { DEFAULT_YEAR, nextYear, type LearnerScope } from "../core/planner/scope";
 import type { Reward } from "../core/session/session";
 import { OffsetClock } from "../core/util/clock";
@@ -14,6 +13,7 @@ import type { LoadReport } from "../catalog";
 import { ALIASES } from "../curriculum";
 import { keepOffline } from "../offline";
 import { openedAsApp } from "./install/device";
+import { offeredSubjects } from "./offered";
 import type { Pace } from "./voice/voices";
 
 export interface Profile {
@@ -38,8 +38,12 @@ export interface Profile {
 
 const PROFILE_KEY = "tutor.profile.v1";
 
-/** Subjects in the child flow, in teaching order. */
-export const subjectsFor = (p: Profile | null) => Object.keys(SUBJECTS).filter((s) => !p?.subjects?.length || p.subjects.includes(s));
+/** Subjects in the child flow, in teaching order: all that are offered, unless a grown-up has chosen some of those. */
+export function subjectsFor(p: Profile | null): string[] {
+  const offered = offeredSubjects();
+  const chosen = offered.filter((s) => p?.subjects?.includes(s));
+  return chosen.length ? chosen : offered;
+}
 export const scopeFor = (p: Profile): LearnerScope => ({ year: p.year ?? DEFAULT_YEAR, subjects: subjectsFor(p) });
 
 /** Older progress, when there is too much for localStorage. */

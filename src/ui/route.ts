@@ -9,6 +9,8 @@ import type { RoundPlan } from "../core/tables/memory";
 /** What the child chose to do. A topic is "<subject>.<strand>". */
 export type Activity =
   | { kind: "lesson" | "practice"; unit: UnitId }
+  /** Whatever Pip picks in this subject. */
+  | { kind: "subject"; subject: string }
   | { kind: "topic_check"; topic: string }
   /** The finale of a journey or a storyline. */
   | { kind: "finale"; journey: JourneyId }
@@ -23,9 +25,9 @@ export type ParentTab = (typeof PARENT_TABS)[number];
 
 export type Route =
   | { at: "home" }
-  /** `place` is the subject ("EN"), topic ("EN.WR") or storyline ("ST.Y2.penguin-in-the-post") that is open. */
-  | { at: "choose"; place?: string }
-  /** Without an activity, Pip picks. */
+  /** The subject ("EN"), topic ("EN.WR") or storyline ("ST.Y2.penguin-in-the-post") that is open. The subjects to choose from are at home. */
+  | { at: "choose"; place: string }
+  /** Without an activity, Pip picks from every subject. No button leads there. */
   | { at: "session"; activity?: Activity }
   /** Without a round, the choice of tables. */
   | { at: "tables"; round?: RoundPlan }
@@ -46,7 +48,7 @@ function pathOf(route: Route): string[] {
     case "home":
       return [];
     case "choose":
-      return route.place ? ["choose", route.place] : ["choose"];
+      return ["choose", route.place];
     case "session":
       return activityPath(route.activity);
     case "tables":
@@ -64,6 +66,8 @@ function pathOf(route: Route): string[] {
 function activityPath(activity?: Activity): string[] {
   if (!activity) return ["lesson"];
   switch (activity.kind) {
+    case "subject":
+      return ["learn", activity.subject];
     case "topic_check":
       return ["topic-check", activity.topic];
     case "finale":
@@ -99,7 +103,9 @@ export function routeOf(link: string): Route {
   const [screen, id, more] = path;
   switch (screen) {
     case "choose":
-      return id ? { at: "choose", place: id } : { at: "choose" };
+      return id ? { at: "choose", place: id } : HOME;
+    case "learn":
+      return id ? { at: "session", activity: { kind: "subject", subject: id } } : HOME;
     case "lesson":
       return id ? { at: "session", activity: { kind: "lesson", unit: id } } : { at: "session" };
     case "practice":
@@ -133,14 +139,13 @@ export function routeOf(link: string): Route {
 export function parentOf(route: Route): Route {
   switch (route.at) {
     case "choose": {
-      if (!route.place) return HOME;
-      if (isStoryId(route.place)) return { at: "choose" };
       const [subject, strand] = route.place.split(".");
-      return strand ? { at: "choose", place: subject } : { at: "choose" };
+      return strand && !isStoryId(route.place) ? { at: "choose", place: subject } : HOME;
     }
     case "session": {
       const { activity } = route;
       if (!activity) return HOME;
+      if (activity.kind === "subject") return { at: "choose", place: activity.subject };
       if (activity.kind === "topic_check") return { at: "choose", place: activity.topic };
       if (activity.kind === "story") return { at: "choose", place: activity.storyline };
       const id = activity.kind === "finale" ? activity.journey : activity.unit;
@@ -149,7 +154,7 @@ export function parentOf(route: Route): Route {
     case "tables":
       return route.round ? { at: "tables" } : { at: "choose", place: "MA" };
     case "piano":
-      return route.place.kind === "home" ? { at: "choose" } : { at: "piano", place: { kind: "home" } };
+      return route.place.kind === "home" ? HOME : { at: "piano", place: { kind: "home" } };
     default:
       return HOME;
   }

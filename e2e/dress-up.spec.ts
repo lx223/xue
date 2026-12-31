@@ -134,7 +134,7 @@ test("learning a lesson earns a choice straight away", async ({ page }) => {
   await page.getByRole("button", { name: /^Party hat/ }).click();
   await page.getByRole("button", { name: "Keep it" }).click();
   await page.getByRole("button", { name: "All done" }).click();
-  await expect(home(page)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Maths" })).toBeVisible();
   expect((await history(page)).filter((e) => e.type === "decoration_chosen").map((e) => e.decoration)).toEqual(["crown", "party-hat"]);
 });
 
@@ -200,7 +200,7 @@ test("nothing moves under a child's finger when the browser turns out not to dra
   const held = new Promise<void>((r) => (arrive = r));
   await page.route(/\/stage-[^/]+\.js$/, (route) => held.then(() => route.continue()));
   await openAs(page, SAM, undefined, 1, "domcontentloaded");
-  const choose = page.getByRole("button", { name: "Choose what to learn" });
+  const choose = page.getByRole("button", { name: /^Maths/ });
   await expect(dressUp(page)).toBeVisible();
   const before = await choose.boundingBox();
   arrive();
