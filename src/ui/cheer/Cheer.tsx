@@ -3,10 +3,12 @@
 import { Button } from "@ui-sdk/react/button";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { moveFor } from "../../core/pip/moves";
+import { movesOwned } from "../../core/pip/wardrobe";
 import type { PipView } from "../../pip3d/stage";
 import { useKeys } from "../../widgets/keys";
 import { Buddy } from "../Buddy";
 import { useLook, useStage } from "../pip-look";
+import { services } from "../services";
 import { useSpoken } from "../SpeechBubble";
 import { Confetti } from "./Confetti";
 import { CONFETTI_MS } from "./confetti-pieces";
@@ -33,7 +35,7 @@ export function Cheer({ line: praise, hold = false, onDone }: CheerProps) {
   const [turn] = useState(readTurn);
   const look = useLook();
   const has3D = !!useStage();
-  const [{ dance, greeting }] = useState(() => (has3D ? moveFor(turn, look) : {})); // flat Pip can only jump for joy
+  const [{ dance, greeting }] = useState(() => (has3D ? moveFor(turn, look, movesOwned(services.log.all())) : {})); // flat Pip can only jump for joy
   const [met, setMet] = useState(false);
   const line = greeting?.line ?? praise;
   const { talking } = useSpoken(line, () => setSaid(true));
