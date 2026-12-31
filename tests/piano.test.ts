@@ -9,6 +9,7 @@ import { countIn, InTime, noteAt, playNote, START } from "../src/core/piano/play
 import { computePiano, isWritten, nextUp, nextWay, starsFor, type Way, WAYS } from "../src/core/piano/progress";
 import { madeUp, parseScore } from "../src/core/piano/score";
 import { backingFor, isChord, songById, SONGS } from "../src/core/piano/songs";
+import { CERTAIN, stringScore, StringsOnly, TELL_EARLY_S, TELL_S } from "../src/core/piano/string";
 import { makeRng } from "../src/core/util/rng";
 import { beamed, linesOf } from "../src/ui/piano/layout";
 
@@ -285,6 +286,48 @@ describe("hearing a piano", () => {
   it("gets used to a steady hum instead of hearing it as a note over and over", () => {
     const hum = Float32Array.from({ length: 5 * RATE }, (_, i) => 0.004 * Math.sin((2 * Math.PI * 200 * i) / RATE));
     expect(hear(hum)).toEqual([]);
+  });
+
+  /** Something like a voice: overtones too, but the pitch slides up or down by `slide` semitones a second, and wavers. */
+  function voice(midi: number, slide: number, seconds: number, loud = 0.2) {
+    let turn = 0;
+    return Float32Array.from({ length: seconds * RATE }, (_, i) => {
+      const t = i / RATE;
+      turn += (440 * 2 ** ((midi + slide * (t - 0.3) + 0.3 * Math.sin(2 * Math.PI * 5.5 * t) - 69) / 12)) / RATE;
+      return [1, 2, 3, 4, 5, 6].reduce((sum, h) => sum + (loud / h) * Math.min(1, t / 0.04) * Math.sin(2 * Math.PI * h * turn), 0);
+    });
+  }
+
+  it("tells a piano from a voice", () => {
+    for (let midi = 53; midi <= 72; midi++) {
+      for (const off of [-0.3, 0, 0.3]) {
+        const note = piano([{ midi: midi + off, at: 0.15 }], 0.5);
+        expect(stringScore(note, RATE, midi, 0.15 * RATE), `${midi} ${off}`).toBeGreaterThan(0);
+        expect(stringScore(note, RATE, midi, 0.15 * RATE, TELL_EARLY_S), `${midi} ${off}, early`).toBeGreaterThan(CERTAIN);
+      }
+      for (const slide of [-6, -2, 0, 2, 6]) {
+        expect(stringScore(voice(midi, slide, 0.6), RATE, midi, 0.15 * RATE), `voice ${midi} ${slide}`).toBeLessThan(0);
+      }
+    }
+    expect(stringScore(new Float32Array(RATE), RATE, 60, 0.15 * RATE)).toBeLessThan(0);
+  });
+
+  it("still knows a piano note that rings on from the one before, or that is played while someone talks", () => {
+    const twice = piano([{ midi: 60, at: 0.05 }, { midi: 60, at: 0.45 }], 0.8);
+    expect(stringScore(twice, RATE, 60, 0.45 * RATE)).toBeGreaterThan(0);
+    const said = voice(57, 4, 0.5);
+    const both = piano([{ midi: 64, at: 0.15 }], 0.5).map((x, i) => x + said[i]);
+    expect(stringScore(both, RATE, 64, 0.15 * RATE)).toBeGreaterThan(0);
+  });
+
+  it("lets a string through once it is sure, and not what the strike did to a voice just before", () => {
+    const note = piano([{ midi: 64, at: 0.2 }], 1);
+    const strings = new StringsOnly();
+    const told: [number, number][] = [];
+    strings.add({ midi: 60, at: 0.1 }, { midi: 64, at: 0.2 });
+    for (let end = 0.22; end < 0.9; end += 0.02) for (const n of strings.tell(note.subarray(0, Math.round(end * RATE)), RATE, end)) told.push([n.midi, end]);
+    expect(told.map(([midi]) => midi)).toEqual([64]);
+    expect(told[0][1]).toBeLessThan(0.2 + TELL_S + 0.03);
   });
 
   it("has songs on black keys or on white keys, not both", () => {
