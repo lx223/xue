@@ -68,7 +68,7 @@ describe("a long history", () => {
     const again = await open();
     expect(again.all()).toEqual([...LONG, added]);
     // Enough for a second move.
-    for (let i = 0; i < 4000; i++) again.append({ type: "flagged_for_parent", unit: "u", reason: "x".repeat(200) }, 6000 + i);
+    for (let i = 0; i < 300; i++) again.append({ type: "flagged_for_parent", unit: "u", reason: "x".repeat(4000) }, 6000 + i);
     await settle();
     expect(saved().length).toBeLessThan(RECENT_LIMIT);
     expect([...archive.data.values()]).toHaveLength(1);
