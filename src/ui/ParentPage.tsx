@@ -106,7 +106,7 @@ export function ParentPage({ profile, onProfile, tab, onTab, onClose }: ParentPa
 
         {profile.dailyMinutes === undefined && <LimitNotice profile={profile} onProfile={onProfile} />}
 
-        {CAN_SHARE && profile.sharing === undefined && <SharingNotice onDone={(sharing) => onProfile({ ...profile, sharing })} />}
+        {CAN_SHARE && profile.sharing === undefined && <SharingNotice onDone={() => onProfile({ ...profile, sharing: true })} />}
 
         <TabsPanel value="progress">
           {!profile.year && <AskYear profile={profile} onProfile={onProfile} />}
@@ -186,7 +186,7 @@ export function ParentPage({ profile, onProfile, tab, onTab, onClose }: ParentPa
           {CAN_SHARE && (
             <section className="gu-card">
               <h2>Sharing</h2>
-              <SharingSwitch checked={profile.sharing ?? false} onChange={(sharing) => onProfile({ ...profile, sharing })} />
+              <SharingSwitch checked={profile.sharing ?? true} onChange={(sharing) => onProfile({ ...profile, sharing })} />
             </section>
           )}
 

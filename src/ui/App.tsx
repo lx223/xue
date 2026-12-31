@@ -31,7 +31,7 @@ const DressScreen = lazy(() => importDress().then((m) => ({ default: m.DressScre
 const TablesScreen = lazy(() => importTables().then((m) => ({ default: m.TablesScreen })));
 const PianoScreen = lazy(() => importPiano().then((m) => ({ default: m.PianoScreen })));
 
-const shareAs = (p: Profile | null) => configureSharing(p && { sharing: p.sharing, year: scopeFor(p).year });
+const shareAs = (p: Profile | null) => configureSharing(p && { sharing: p.sharing ?? true, year: scopeFor(p).year });
 
 type Screen = Route["at"];
 const importScreen: Record<Screen, () => Promise<unknown>> = {
