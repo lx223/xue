@@ -33,6 +33,8 @@ const test = base.extend<{ site: Site }>({
     let current = built;
     const server = createServer((req, res) => {
       const path = decodeURIComponent(new URL(req.url!, "http://site").pathname).slice(1) || "index.html";
+      // e2e/pip.ts answers these for PostHog, but Safari doesn't let it once the service worker runs.
+      if (path.startsWith("posthog/")) return void res.writeHead(200, { "content-type": "application/json" }).end('{"status":1}');
       read(path).then(
         (body) => {
           const named = path === "index.html" || path === "sw.js" ? String(body).replaceAll(built, current) : body;
@@ -71,8 +73,15 @@ async function savedForOffline(page: Page) {
 /** Everything has loaded. Firefox reports a file still on its way from the service worker when the page closes or reloads. */
 const settled = (page: Page) => page.waitForLoadState("networkidle");
 
-const update = (page: Page) => page.getByRole("button", { name: /new Pip/ });
 const lookForUpdate = (page: Page) => page.evaluate(async () => void (await (await navigator.serviceWorker.ready).update()));
+/** All of the new version is on the device, ready to change to. */
+const newVersionWaiting = (page: Page) => page.waitForFunction(async () => !!(await navigator.serviceWorker.ready).waiting);
+/** Put Pip out of sight, as when the child goes to another app, or bring him back. */
+const putAway = (page: Page, away: boolean) =>
+  page.evaluate((hidden) => {
+    Object.defineProperty(document, "visibilityState", { value: hidden ? "hidden" : "visible", configurable: true });
+    document.dispatchEvent(new Event("visibilitychange"));
+  }, away);
 
 test("Pip opens and teaches without the internet", async ({ page, site }) => {
   await openAs(page, SAM);
@@ -116,36 +125,103 @@ test("from the second time Pip opens, he may use several of the processor's core
   await settled(page);
 });
 
-test("a new version is offered on the home screen, and keeps the child's progress", async ({ page, site }) => {
+test("on the home screen, Pip changes to a new version when nobody is using him, and keeps the child's progress", async ({ page, site }) => {
+  await page.clock.install();
   await openAs(page, SAM);
   await savedForOffline(page);
   const before = await history(page);
-  await expect(update(page)).toHaveCount(0);
 
-  // It comes out while a lesson is open: nothing shows until the child is back home.
+  // It comes out while a lesson is open: nothing happens until the child is back home.
   await startSession(page);
   site.release("newer");
   await lookForUpdate(page);
-  await page.waitForFunction(async () => !!(await navigator.serviceWorker.ready).waiting);
+  await newVersionWaiting(page);
+  await page.clock.fastForward(60_000);
+  await putAway(page, true);
+  await putAway(page, false);
   await expect(page.locator(".session")).toBeVisible();
-  await expect(update(page)).toHaveCount(0);
+  expect(await release(page)).not.toBe("newer");
   await page.getByRole("button", { name: "stop" }).click();
   await page.getByRole("button", { name: "Stop", exact: true }).click();
   await goHome(page);
-
   await settled(page);
-  await update(page).click();
+
+  // Someone is still there.
+  await page.clock.fastForward(20_000);
+  await page.mouse.move(5, 200);
+  await page.clock.fastForward(20_000);
+  expect(await release(page)).not.toBe("newer");
+
+  await page.clock.fastForward(15_000);
   await expect.poll(() => release(page).catch(() => null)).toBe("newer");
   await expect(page.getByRole("heading", { name: "Hi Sam!" })).toBeVisible();
   expect((await history(page)).slice(0, before.length)).toEqual(before);
   await savedForOffline(page);
-  await expect(update(page)).toHaveCount(0);
 
   await settled(page);
   site.goOffline();
   await page.reload();
   await expect(page.getByRole("heading", { name: "Hi Sam!" })).toBeVisible();
   expect(await release(page)).toBe("newer");
+  await settled(page);
+});
+
+test("Pip changes to a new version when he is put away, but at most once in a while", async ({ page, site }) => {
+  await openAs(page, SAM);
+  await savedForOffline(page);
+  await settled(page);
+  site.release("newer");
+  await lookForUpdate(page);
+  await newVersionWaiting(page);
+  await putAway(page, true);
+  await expect.poll(() => release(page).catch(() => null)).toBe("newer");
+  await expect(page.getByRole("heading", { name: "Hi Sam!" })).toBeVisible();
+  await savedForOffline(page);
+  await settled(page);
+
+  site.release("newest");
+  await lookForUpdate(page);
+  await newVersionWaiting(page);
+  await putAway(page, true);
+  await page.waitForTimeout(1000);
+  expect(await release(page)).toBe("newer");
+  await putAway(page, false);
+
+  // A grown-up needn't wait.
+  await openGrownUps(page);
+  await settled(page);
+  await page.getByRole("button", { name: "Update" }).click();
+  await expect.poll(() => release(page).catch(() => null)).toBe("newest");
+  await settled(page);
+});
+
+test("a lesson in another window keeps its files when Pip changes version", async ({ page, context, site }) => {
+  await openAs(page, SAM);
+  await savedForOffline(page);
+  await settled(page);
+  // The releases in this test have the same files, so give the first one a file that the next doesn't have.
+  const old = () => page.evaluate(async () => !!(await (await caches.open("pip-offline")).match("assets/old.js")));
+  await page.evaluate(async () => (await caches.open("pip-offline")).put("assets/old.js", new Response("")));
+  const lesson = await context.newPage();
+  await lesson.goto("./?mute=1");
+  await startSession(lesson);
+  await settled(lesson);
+
+  site.release("newer");
+  await lookForUpdate(page);
+  await newVersionWaiting(page);
+  await putAway(page, true);
+  await expect.poll(() => release(page).catch(() => null)).toBe("newer");
+  await expect(page.getByRole("heading", { name: "Hi Sam!" })).toBeVisible();
+  await settled(page);
+  await expect(lesson.locator(".session")).toBeVisible();
+  expect(await release(lesson)).not.toBe("newer");
+  expect(await old()).toBe(true);
+
+  await settled(lesson);
+  await lesson.close();
+  await page.reload();
+  await expect.poll(old, { timeout: 60_000 }).toBe(false);
   await settled(page);
 });
 
@@ -160,6 +236,5 @@ test("opening Pip again gets the new version without asking", async ({ page, sit
     const { active, waiting } = await navigator.serviceWorker.ready;
     return active?.state === "activated" && !waiting;
   });
-  await expect(update(page)).toHaveCount(0);
   await settled(page);
 });

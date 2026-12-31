@@ -1,6 +1,6 @@
-// Keeping Pip on the device, for when there is no internet, and offering new versions. The service worker, sw.ts, does the
+// Keeping Pip on the device, for when there is no internet, and changing to new versions. The service worker, sw.ts, does the
 // downloading.
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { YEARS, yearRank } from "../core/curriculum/ids";
 
 const CHECK_EVERY = 15 * 60_000;
@@ -21,7 +21,8 @@ export async function keepOffline(subjects: string[], upToYear: string): Promise
 
 // ---------- new versions ----------
 // A page opened online is always the newest. An app left open, as they are on phones and tablets, isn't: so look for a new
-// release now and then, and once all of it has been downloaded, offer it.
+// release now and then. Once all of it has been downloaded, the home screen changes to it when nobody is using it, and
+// Grown-ups offers a button.
 
 let update: (() => void) | null = null;
 const listeners = new Set<() => void>();
@@ -32,6 +33,53 @@ const subscribe = (l: () => void) => {
 
 /** Changes to the new version (the page reloads), or null when there isn't one. */
 export const useUpdate = () => useSyncExternalStore(subscribe, () => update);
+
+const QUIET = 30_000;
+const IN_USE = ["pointerdown", "pointermove", "keydown", "wheel", "scroll"] as const;
+
+/**
+ * For the home screen, where there is nothing to lose: changes to a new version without asking, as soon as Pip is out of
+ * sight, or once nobody has touched him for a while. Not while a window, such as the steps for installing, is open.
+ */
+export function useSelfUpdate() {
+  const change = useUpdate();
+  useEffect(() => {
+    if (!change) return;
+    let timer = 0;
+    const tryNow = () => {
+      if (document.querySelector('[role="dialog"], [role="alertdialog"]') || !firstInAWhile()) wait();
+      else change();
+    };
+    const wait = () => {
+      clearTimeout(timer);
+      timer = window.setTimeout(tryNow, QUIET);
+    };
+    const look = () => (document.visibilityState === "hidden" ? tryNow() : wait());
+    look();
+    document.addEventListener("visibilitychange", look);
+    IN_USE.forEach((e) => window.addEventListener(e, wait, { capture: true, passive: true }));
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", look);
+      IN_USE.forEach((e) => window.removeEventListener(e, wait, { capture: true }));
+    };
+  }, [change]);
+}
+
+/**
+ * Whether this window hasn't changed version by itself lately. For some minutes after a release, the website's servers can
+ * disagree on which one is newest, and Pip would go back and forth.
+ */
+function firstInAWhile(): boolean {
+  const KEY = "pip-changed-version";
+  try {
+    if (Date.now() - Number(sessionStorage.getItem(KEY)) < CHECK_EVERY) return false;
+    sessionStorage.setItem(KEY, String(Date.now()));
+    return true;
+  } catch {
+    return false; // storage is blocked
+  }
+}
 
 let watching = false;
 function watch(registration: ServiceWorkerRegistration) {

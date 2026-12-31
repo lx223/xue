@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { wardrobe } from "../core/pip/wardrobe";
 import type { PipView } from "../pip3d/stage";
 import { HomeInstall } from "./install/Install";
-import { useUpdate } from "../offline";
+import { useSelfUpdate } from "../offline";
 import { useStage } from "./pip-look";
 import { PlayPip, TouchPip, usePlay } from "./PlayPip";
 import { type Profile, services } from "./services";
@@ -29,7 +29,7 @@ interface HomeProps {
 }
 
 export function Home({ profile, ready, hello, onPlace, onPiano, onDress, onGrownUps }: HomeProps) {
-  const update = useUpdate();
+  useSelfUpdate();
   const [gifts] = useState(() => wardrobe(services.log.all()).choices);
   const flat = useStage() === null; // this browser can't show decorations, so don't offer them
   const { name } = profile;
@@ -41,11 +41,6 @@ export function Home({ profile, ready, hello, onPlace, onPiano, onDress, onGrown
   const play = usePlay(pip, setSaid);
   return (
     <div className="home">
-      {update && (
-        <Button className="btn-update" onClick={update}>
-          ✨ There's a new Pip! <strong>Update</strong>
-        </Button>
-      )}
       {timeUp ? (
         <>
           <h1>All done for today!</h1>
