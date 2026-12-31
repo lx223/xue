@@ -27,7 +27,9 @@ import { Gallery } from "../widgets/Gallery";
 import { EpisodePlayer } from "./EpisodePlayer";
 import { ProfileForm, YearSelect, yearLabel } from "./Setup";
 import { DEFAULT_YEAR } from "../core/planner/scope";
+import { hasOutcomes } from "../curriculum/outcomes";
 import { InstallCard } from "./install/Install";
+import { OutcomesReport, OutcomesSource } from "./outcomes/OutcomesReport";
 import { useUpdate } from "../offline";
 import { setLook } from "./pip-look";
 import { PinCard } from "./pin/PinField";
@@ -62,11 +64,9 @@ export function ParentPage({ profile, onProfile, tab, onTab, onClose }: ParentPa
   const [version, setVersion] = useState(0);
   const bump = () => setVersion((v) => v + 1);
   const now = services.clock.now();
-  const report = useMemo(
-    () => parentReport(services.log.all(), services.curriculum, services.packs, now, profile.name),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [version, now, profile.name],
-  );
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const events = useMemo(() => services.log.all(), [version]);
+  const report = useMemo(() => parentReport(events, services.curriculum, services.packs, now, profile.name), [events, now, profile.name]);
 
   const shiftClock = (days: number | null) => {
     services.clock.offset = days === null ? 0 : services.clock.offset + days * DAY;
@@ -131,12 +131,16 @@ export function ParentPage({ profile, onProfile, tab, onTab, onClose }: ParentPa
 
           {report.topicChecks.length > 0 && <TopicChecks checks={report.topicChecks} />}
 
-          <TablesReport events={services.log.all()} />
+          <TablesReport events={events} />
 
-          <PianoReport events={services.log.all()} />
+          <PianoReport events={events} />
 
           {subjectsFor(profile).map((s) => (
-            <SubjectProgress key={s} title={SUBJECTS[s]} units={report.units.filter((u) => u.subject === s && u.state !== "unknown")} />
+            <section key={s} className="gu-card" aria-label={SUBJECTS[s]}>
+              <h2>{SUBJECTS[s]}</h2>
+              {hasOutcomes(s) && <OutcomesReport subject={s} events={events} />}
+              <LessonsSoFar units={report.units.filter((u) => u.subject === s && u.state !== "unknown")} />
+            </section>
           ))}
 
           <section className="gu-card">
@@ -153,6 +157,8 @@ export function ParentPage({ profile, onProfile, tab, onTab, onClose }: ParentPa
               </ul>
             )}
           </section>
+
+          <OutcomesSource childName={profile.name} />
         </TabsPanel>
 
         <TabsPanel value="content">
@@ -262,11 +268,11 @@ function TopicChecks({ checks }: { checks: TopicCheckReport[] }) {
   );
 }
 
-/** What the child has started in one subject. */
-function SubjectProgress({ title, units }: { title: string; units: UnitReport[] }) {
+/** The lessons the child has started in one subject. */
+function LessonsSoFar({ units }: { units: UnitReport[] }) {
   return (
-    <section className="gu-card">
-      <h2>{title}</h2>
+    <>
+      <h3>Lessons so far</h3>
       {units.length === 0 ? (
         <p className="gu-fine">Nothing started yet.</p>
       ) : (
@@ -303,7 +309,7 @@ function SubjectProgress({ title, units }: { title: string; units: UnitReport[] 
           </table>
         </div>
       )}
-    </section>
+    </>
   );
 }
 
