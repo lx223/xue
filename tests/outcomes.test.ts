@@ -69,3 +69,26 @@ describe("subject curriculum", () => {
     }
   });
 });
+
+describe("the two forms of the curriculum", () => {
+  interface Form { subject: string; groups: Record<string, unknown>; can?: Record<string, string>; why?: Record<string, string> }
+  const CHILDREN = all<Form>(import.meta.glob("../curriculum/for-children/*.json", { eager: true, import: "default" }));
+  const AGENTS = all<Form>(import.meta.glob("../curriculum/for-agents/*.json", { eager: true, import: "default" }));
+  const ids = OUTCOMES.map((o) => o.id).sort();
+  const lines = (forms: Form[], key: "can" | "why") => Object.assign({}, ...forms.map((f) => f[key])) as Record<string, string>;
+
+  it("says every outcome in a child's words, and why it matters", () => {
+    expect(Object.keys(lines(CHILDREN, "can")).sort()).toEqual(ids);
+    expect(Object.keys(lines(AGENTS, "why")).sort()).toEqual(ids);
+    const codes = [...new Set(ids.map((id) => id.split(".").slice(0, 2).join(".")))].sort();
+    for (const forms of [CHILDREN, AGENTS]) expect(forms.flatMap((f) => Object.keys(f.groups).map((code) => `${f.subject}.${code}`)).sort()).toEqual(codes);
+  });
+
+  it("has children's words that fit after both “I can” and “You can”", () => {
+    const examples = ["EN.WRD.10", "EN.GRM.6", "EN.GRM.47"]; // "words like I'm", "a capital for I", "if I were"
+    const wrong = Object.entries(lines(CHILDREN, "can")).filter(
+      ([id, words]) => words.split(" ").length > 14 || /[.!?…]$/.test(words) || /^(I|know how|understand|be able)\b/.test(words) || (/\b(I|my|me|you|your)\b/i.test(words) && !examples.includes(id)),
+    );
+    expect(wrong).toEqual([]);
+  });
+});

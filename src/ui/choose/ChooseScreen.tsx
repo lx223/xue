@@ -28,6 +28,8 @@ interface ChooseProps {
   onPlace: (id: string) => void;
   onStart: (activity: Activity) => void;
   onTables: () => void;
+  /** What the child can do in a subject. */
+  onCanDo: (subject: string) => void;
   /** Back to where this place was opened from. */
   onExit: () => void;
 }

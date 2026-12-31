@@ -1,5 +1,5 @@
 import type { TutorEventBody } from "../src/core/events/types";
-import { expect, expectFits, history, openAs, openGrownUps, play, SAM, skipDressUp, test } from "./pip";
+import { expect, expectFits, history, openAs, openGrownUps, openSubject, play, SAM, skipDressUp, test } from "./pip";
 
 test("a child picks a topic and a lesson, with no quick check first", async ({ page }) => {
   await openAs(page, SAM, []);
@@ -94,4 +94,19 @@ test("a topic check gives a score and leads on to practice", async ({ page }) =>
   await page.getByRole("button", { name: "back", exact: true }).click();
   await openGrownUps(page);
   await expect(page.getByText("Numbers: 9 out of 10")).toBeVisible();
+});
+
+test("a child sees what they can do in a subject, and what could come next", async ({ page }) => {
+  // The first is all that Pip teaches about one outcome, and the second is one of the lessons about another.
+  await openAs(page, SAM, learnt("2.k1", "2.k2", "2.k3", "2.k4", "2.k5", "2.k6", "4.k1"));
+  await openSubject(page, "Maths");
+  await page.getByRole("button", { name: "What I can do" }).click();
+  await expect(page.getByText("You can do 1 thing in maths")).toBeVisible({ timeout: 30_000 }); // the lessons may still be downloading
+  await expectFits(page, "what I can do");
+
+  await page.getByRole("region", { name: "I can…" }).getByRole("button", { name: "say what each digit in a two-digit number is worth" }).click();
+  await expect(page.getByText("You can say what each digit in a two-digit number is worth!")).toBeVisible();
+
+  await page.getByRole("region", { name: "Next, I could learn to…" }).getByRole("button").first().click();
+  await expect(page.locator(".session")).toBeVisible();
 });
