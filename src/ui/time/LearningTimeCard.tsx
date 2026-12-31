@@ -105,25 +105,6 @@ export function LimitSelect({ value, onChange }: { value: number; onChange: (min
   );
 }
 
-export function LimitCard({ profile, onProfile }: { profile: Profile; onProfile: (p: Profile) => void }) {
-  return (
-    <section className="gu-card">
-      <h2>Daily limit</h2>
-      <LimitSelect
-        value={limitOf(profile)}
-        onChange={(dailyMinutes) => {
-          onProfile({ ...profile, dailyMinutes });
-          toast("Saved", { description: dailyMinutes ? `Up to ${inWords(dailyMinutes * MINUTE)} a day.` : "No daily limit." });
-        }}
-      />
-      <p className="gu-fine">
-        When the time is up, {profile.name} can finish the lesson or song they are on. Then Pip says goodbye until tomorrow. You can allow more time for a
-        day in Progress.
-      </p>
-    </section>
-  );
-}
-
 /** For families who set Pip up before there was a limit: why it is there, how to change it, and the chance to set a PIN. */
 export function LimitNotice({ profile, onProfile }: { profile: Profile; onProfile: (p: Profile) => void }) {
   const [minutes, setMinutes] = useState(DEFAULT_LIMIT);

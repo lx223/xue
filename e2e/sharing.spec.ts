@@ -1,6 +1,7 @@
 import { chooseYourPip, expect, openAs, openGrownUps, openPip, play, SAM, sent, startSession, test } from "./pip";
 
-const SWITCH = { name: "Help make Pip better" };
+const SWITCH = { name: "Help make Pip better" }; // at setup
+const ANALYTICS = { name: "Usage analytics" }; // the same one in Settings
 
 test("a new family is told about sharing, and a session sends only the listed notes", async ({ page }) => {
   await openPip(page);
@@ -41,9 +42,9 @@ test("a family from before sharing shares too, is told about it, and can switch 
   await expect(notice).toBeVisible();
 
   await page.getByRole("tab", { name: "Settings" }).click();
-  await expect(page.getByRole("switch", SWITCH)).toBeChecked();
-  await page.getByRole("switch", SWITCH).click();
-  await expect(page.getByRole("switch", SWITCH)).not.toBeChecked();
+  await expect(page.getByRole("switch", ANALYTICS)).toBeChecked();
+  await page.getByRole("switch", ANALYTICS).click();
+  await expect(page.getByRole("switch", ANALYTICS)).not.toBeChecked();
   await expect(notice).toBeHidden();
   await page.getByRole("button", { name: "Back to Pip" }).click();
   await openGrownUps(page);
@@ -57,5 +58,5 @@ test("pressing OK hides the notice about sharing and leaves it on", async ({ pag
   await page.getByRole("button", { name: "OK", exact: true }).click();
   await expect(page.getByRole("heading", { name: "New in Pip: sharing" })).toBeHidden();
   await page.getByRole("tab", { name: "Settings" }).click();
-  await expect(page.getByRole("switch", SWITCH)).toBeChecked();
+  await expect(page.getByRole("switch", ANALYTICS)).toBeChecked();
 });
