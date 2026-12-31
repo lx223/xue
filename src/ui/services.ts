@@ -32,7 +32,7 @@ export interface Profile {
   pace?: Pace;
   /** The name respelt the way Pip should say it, when Pip gets it wrong. */
   nameSound?: string;
-  /** Whether Pip shares how lessons go. Missing = yes, for a family from before sharing that hasn't seen the notice about it. */
+  /** Whether Pip shares how lessons go. Missing = yes, for a family that set Pip up before sharing. */
   sharing?: boolean;
 }
 

@@ -5,7 +5,6 @@ import { Meter, MeterIndicator, MeterLabel, MeterTrack } from "@ui-sdk/react/met
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
 import { toast } from "@ui-sdk/react/toast";
 import { useEffect, useMemo, useState } from "react";
-import { CAN_SHARE } from "../analytics";
 import type { MasteryState } from "../core/learner/mastery";
 import type { Curriculum } from "../core/curriculum/types";
 import { SUBJECTS } from "../core/curriculum/ids";
@@ -22,7 +21,6 @@ import { useUpdate } from "../offline";
 import type { ParentTab } from "./route";
 import { type Profile, services, subjectsFor } from "./services";
 import { Settings } from "./settings/Settings";
-import { SharingNotice } from "./Sharing";
 import { PianoReport } from "./piano/PianoReport";
 import { TablesReport } from "./tables/TablesReport";
 import { LearningTimeCard, LimitNotice } from "./time/LearningTimeCard";
@@ -82,8 +80,6 @@ export function ParentPage({ profile, onProfile, tab, onTab, onClose }: ParentPa
         )}
 
         {profile.dailyMinutes === undefined && <LimitNotice profile={profile} onProfile={onProfile} />}
-
-        {CAN_SHARE && profile.sharing === undefined && <SharingNotice onDone={() => onProfile({ ...profile, sharing: true })} />}
 
         <TabsPanel value="progress">
           {!profile.year && <AskYear profile={profile} onProfile={onProfile} />}
