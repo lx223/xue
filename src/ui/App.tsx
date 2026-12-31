@@ -253,11 +253,11 @@ function Loading() {
   );
 }
 
-/** Lessons didn't download (offline, or the site was updated while open). Browsers remember a failed import, so reload the page. */
-function LoadFailed() {
+/** Lessons didn't download (offline, or the site was updated while open). Browsers remember a failed import, so reload the page. `what`: what Pip couldn't do. */
+export function LoadFailed({ what = "get your lessons" }: { what?: string }) {
   return (
     <div className="home" role="alert">
-      <p className="prompt">Oops! Pip couldn't get your lessons.</p>
+      <p className="prompt">Oops! Pip couldn't {what}.</p>
       <Button className="btn btn-go" onClick={() => location.reload()}>
         Try again
       </Button>

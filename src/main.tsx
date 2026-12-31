@@ -1,8 +1,9 @@
-import { lazy, Suspense } from "react";
+import { lazy, type ReactNode, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import "@fontsource/andika/latin-400.css"; // downloaded only by a page that uses it (.clear-letters)
 import "@fontsource/andika/latin-700.css";
-import { App } from "./ui/App";
+import { App, LoadFailed } from "./ui/App";
+import { services } from "./ui/services";
 import "./widgets/widgets.css"; // imported here, not only by the lazy widgets, so the cascade order below stays fixed
 import "./ui/styles.css";
 import "./ui/grownups.css";
@@ -24,6 +25,16 @@ const StoryboardPage = lazy(() => import("./ui/Storyboard").then((m) => ({ defau
 const params = new URLSearchParams(location.search);
 const gallery = params.has("gallery");
 const storyboard = params.get("storyboard");
-createRoot(document.getElementById("root")!).render(
-  <Suspense fallback={<p>Loading…</p>}>{storyboard ? <StoryboardPage units={storyboard.split(",")} /> : gallery ? <Gallery /> : <App />}</Suspense>,
-);
+const root = createRoot(document.getElementById("root")!);
+const show = (app: ReactNode) => root.render(<Suspense fallback={<p>Loading…</p>}>{app}</Suspense>);
+if (storyboard) show(<StoryboardPage units={storyboard.split(",")} />);
+else if (gallery) show(<Gallery />);
+else
+  services.openLog().then(
+    () => show(<App />),
+    (e: unknown) => {
+      // Without the older progress, Pip would treat the child as new.
+      console.error("Could not open the saved progress", e);
+      show(<LoadFailed what="open your progress" />);
+    },
+  );

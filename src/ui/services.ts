@@ -3,7 +3,8 @@ import { LINES } from "../core/buddy/lines";
 import type { ContentPack, ThemeId } from "../core/content/types";
 import type { Curriculum, UnitId } from "../core/curriculum/types";
 import { onLogEvent } from "../analytics";
-import { LocalStorageEventLog, observe } from "../core/events/store";
+import { BrowserArchive } from "../core/events/archive";
+import { EVENTS_KEY, LEGACY_EVENTS_KEYS, LocalStorageEventLog, observe } from "../core/events/store";
 import { rulesPicker } from "../core/planner/picker";
 import { SUBJECTS } from "../core/curriculum/ids";
 import { DEFAULT_YEAR, nextYear, type LearnerScope } from "../core/planner/scope";
@@ -41,12 +42,18 @@ const PROFILE_KEY = "tutor.profile.v1";
 export const subjectsFor = (p: Profile | null) => Object.keys(SUBJECTS).filter((s) => !p?.subjects?.length || p.subjects.includes(s));
 export const scopeFor = (p: Profile): LearnerScope => ({ year: p.year ?? DEFAULT_YEAR, subjects: subjectsFor(p) });
 
-const fresh = () => ({
+/** Older progress, when there is too much for localStorage. */
+export const archive = new BrowserArchive();
+const newLog = () => new LocalStorageEventLog(ALIASES, EVENTS_KEY, LEGACY_EVENTS_KEYS, typeof localStorage === "undefined" ? undefined : localStorage, archive);
+
+const fresh = (saved = newLog()) => ({
   curriculum: { objectives: [], units: [] } as Curriculum,
   packs: {} as Record<UnitId, ContentPack>,
   report: undefined as unknown as LoadReport,
   // Migrates stored progress (old unit ids such as "NPV.2-u1") through the curriculum's aliases on load.
-  log: observe(new LocalStorageEventLog(ALIASES), onLogEvent),
+  log: observe(saved, onLogEvent),
+  /** Call before showing any screen: it reads the older progress. */
+  openLog: () => saved.open(),
   clock: new OffsetClock(),
   picker: rulesPicker,
   lines: LINES,
