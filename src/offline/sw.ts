@@ -49,7 +49,8 @@ worker.addEventListener("message", (e) => {
         open()
           .then((cache) => cache.put(CHOICE, Response.json(message.lessons)))
           .then(chosenLessons)
-          .then(keep),
+          .then(keep)
+          .then(forgetOldFiles),
       );
     case "which-release":
       return e.ports[0].postMessage(RELEASE.id);
@@ -133,7 +134,13 @@ async function keep(files: string[]): Promise<void> {
   await Promise.all(Array.from({ length: 6 }, next));
 }
 
+/**
+ * Not while a second window is open: it may be in the middle of a lesson, on the release these files belong to. Nor while
+ * a newer release is on its way: these files may be that one's.
+ */
 async function forgetOldFiles(): Promise<void> {
+  if (worker.registration.installing || worker.registration.waiting) return;
+  if ((await worker.clients.matchAll({ type: "window", includeUncontrolled: true })).length > 1) return;
   const cache = await open();
   const current = new Set([CHOICE, ...RELEASE.files].map((f) => new URL(f, home).href));
   await Promise.all((await cache.keys()).filter((r) => !current.has(r.url)).map((r) => cache.delete(r)));

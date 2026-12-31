@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { wardrobe } from "../core/pip/wardrobe";
 import { Buddy } from "./Buddy";
 import { HomeInstall } from "./install/Install";
-import { useUpdate } from "../offline";
+import { useSelfUpdate } from "../offline";
 import { useStage } from "./pip-look";
 import { type Profile, services } from "./services";
 import { SubjectPicker } from "./choose/SubjectPicker";
@@ -28,7 +28,7 @@ interface HomeProps {
 }
 
 export function Home({ profile, ready, hello, onPlace, onPiano, onDress, onGrownUps }: HomeProps) {
-  const update = useUpdate();
+  useSelfUpdate();
   const [gifts] = useState(() => wardrobe(services.log.all()).choices);
   const flat = useStage() === null; // this browser can't show decorations, so don't offer them
   const { name } = profile;
@@ -37,11 +37,6 @@ export function Home({ profile, ready, hello, onPlace, onPiano, onDress, onGrown
   const { talking } = useSpoken(hello && !timeUp ? `Hi ${name}! ${ASK}` : "");
   return (
     <div className="home">
-      {update && (
-        <Button className="btn-update" onClick={update}>
-          ✨ There's a new Pip! <strong>Update</strong>
-        </Button>
-      )}
       {timeUp ? (
         <>
           <h1>All done for today!</h1>
