@@ -3,7 +3,7 @@
 import { SUBJECTS } from "../core/curriculum/ids";
 import { UI_CHECKS } from "./checks";
 
-const OFFERED = { subjects: ["MA", "EN", "SC"], piano: false };
+const OFFERED = { subjects: ["MA", "EN", "SC"], piano: true };
 
 /** Browser tests of what is hidden set this, so that it goes on working. Compiled out of the real build. */
 const everything = () => UI_CHECKS && !!(globalThis as { __offerEverything?: boolean }).__offerEverything;

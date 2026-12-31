@@ -79,20 +79,16 @@ test("a refresh keeps every other screen too", async ({ page }) => {
   await expect(heading(page, "Hi Sam!")).toBeVisible();
 });
 
-test.describe("the piano, which is hidden for now", () => {
-  test.use({ everything: true });
-
-  test("keeps its screens at a refresh", async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem("tutor.piano.v1", JSON.stringify({ heard: "screen" })));
-    await openAs(page, SAM);
-    await press(page, /^Piano/);
-    await press(page, /^Hot Cross Buns/);
-    await page.reload();
-    await expect(heading(page, "Hot Cross Buns")).toBeVisible();
-    await press(page, "back");
-    await expect(heading(page, "Piano")).toBeVisible();
-    await goHome(page);
-  });
+test("the piano keeps its screens at a refresh", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("tutor.piano.v1", JSON.stringify({ heard: "screen" })));
+  await openAs(page, SAM);
+  await press(page, /^Piano/);
+  await press(page, /^Hot Cross Buns/);
+  await page.reload();
+  await expect(heading(page, "Hot Cross Buns")).toBeVisible();
+  await press(page, "back");
+  await expect(heading(page, "Piano")).toBeVisible();
+  await goHome(page);
 });
 
 test("the back button goes back a screen, and never into a lesson that was closed", async ({ page }) => {
@@ -141,7 +137,7 @@ test("a link opens a lesson, and one that isn't there opens the nearest thing", 
   await expect(heading(page, "Numbers")).toBeVisible();
   await page.evaluate(() => void (location.hash = "#/times-tables/mix")); // nothing to mix yet
   await expect(heading(page, "Times tables")).toBeVisible();
-  for (const hidden of ["#/piano", "#/choose/CO", "#/learn/CO", "#/choose/ST.Y2.penguin-in-the-post", "#/story/ST.Y2.penguin-in-the-post"]) {
+  for (const hidden of ["#/choose/CO", "#/learn/CO", "#/choose/ST.Y2.penguin-in-the-post", "#/story/ST.Y2.penguin-in-the-post"]) {
     await page.evaluate((to) => void (location.hash = to), hidden);
     await expect(heading(page, "Hi Sam!")).toBeVisible();
     await openTimesTables(page);

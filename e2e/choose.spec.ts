@@ -4,7 +4,7 @@ import { expect, expectFits, history, openAs, openGrownUps, openSubject, play, S
 test("a child picks a topic and a lesson, with no quick check first", async ({ page }) => {
   await openAs(page, SAM, []);
   const subjects = page.getByRole("group", { name: "Subjects" }).getByRole("button");
-  await expect(subjects).toHaveCount(3);
+  await expect(subjects).toHaveText([/Maths/, /English/, /Science/, /Piano/]);
   await expect(subjects.filter({ hasText: "Pip's pick" })).toHaveCount(1, { timeout: 30_000 }); // once the lessons have downloaded
   await expectFits(page, "subjects");
   await page.getByRole("button", { name: /^Maths/ }).click();
