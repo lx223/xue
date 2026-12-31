@@ -2,12 +2,16 @@
 import { Field, FieldDescription, FieldLabel } from "@ui-sdk/react/field";
 import { Switch, SwitchThumb } from "@ui-sdk/react/switch";
 
-export function SharingSwitch({ checked, onChange }: { checked: boolean; onChange: (on: boolean) => void }) {
+/** What the switch is called in Settings, where someone who wants to turn it off looks for it. */
+export const ANALYTICS = "Usage analytics";
+
+export function SharingSwitch({ checked, onChange, inSettings }: { checked: boolean; onChange: (on: boolean) => void; inSettings?: boolean }) {
   return (
     <Field className="gu-switch-row">
       <div>
-        <FieldLabel>Help make Pip better</FieldLabel>
+        <FieldLabel>{inSettings ? ANALYTICS : "Help make Pip better"}</FieldLabel>
         <FieldDescription>
+          {inSettings && "Helps us make Pip better. "}
           Shares which lessons get finished and where children get stuck. Never your child's name, their answers or your location. Turn it off
           whenever you like.
         </FieldDescription>

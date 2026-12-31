@@ -1,0 +1,75 @@
+/* Grown-ups → Settings. A section's name sits beside its rows, or above them when there is less room. */
+.set { margin-top: 18px; }
+.set-lead { margin: 0 0 4px; color: #57534e; font-size: 15px; }
+.set-status { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.set-section { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 0 32px; padding: 14px 0; }
+.set-heading { padding-top: 16px; }
+.set-heading h2 { overflow-wrap: anywhere; }
+.set-heading .gu-fine { margin: 0; color: #57534e; font-size: 14px; line-height: 1.45; }
+.set-section .set-rows { margin: 0; padding: 0 20px; }
+
+/* a row: name and control on one line, what it does under the name */
+.set-row { position: relative; padding: 16px 0; }
+.set .set-row:not(.set-under, .set-sharing) { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label control" "about control" "more more"; align-items: center; gap: 2px 20px; }
+.set-row + .set-row, .set-try + .set-row { border-top: 1px solid var(--gu-line); }
+.set-row:not(:has(> .set-about)) > .set-label { grid-row: label / about; }
+.set-label { grid-area: label; display: flex; flex-wrap: wrap; gap: 0 10px; font-weight: 600; font-size: 16px; line-height: 1.4; }
+.set .set-label [data-slot="field-label"] { font-size: 16px; }
+.set-control { grid-area: control; justify-self: end; }
+.set-about { grid-area: about; margin: 0; color: #57534e; font-size: 14px; line-height: 1.45; max-width: 52ch; }
+.set-about.gu-warn { color: #b45309; }
+.set-more { grid-area: more; }
+.set-more:not(:empty) { padding-top: 14px; }
+.set-more .gu-fine { margin: 10px 0 0; }
+.set-saved { position: absolute; top: 1px; right: 0; color: var(--gu-accent); font-size: 13px; line-height: 15px; } /* in the space above the control, so nothing moves */
+.set [data-slot="input"].set-control { width: 220px; }
+.set .gu-select { min-height: 44px; width: 220px; border-color: #d6d3d1; border-radius: 10px; }
+.set .gu-button, .set [data-slot="input"], .set [data-slot^="number-input-"]:not([data-slot="number-input-group"]) { min-height: 44px; }
+.set-link { appearance: none; border: 0; background: none; margin: -8px 0; padding: 12px 0; font: inherit; font-weight: 600; color: var(--gu-accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.set-link:focus-visible { outline: 2px solid var(--gu-ring); outline-offset: 2px; border-radius: 4px; }
+
+.set-subjects { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 20px; }
+.set .set-subject { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.set .set-subject [data-slot="field-label"] { font-size: 15px; }
+.set [data-slot="switch"]::after { content: ""; position: absolute; inset: -8px 0; } /* easier to tap */
+.set [data-slot="switch"][data-disabled] { opacity: 0.5; cursor: default; }
+.set .set-row.set-under { border-top: 0; padding-top: 0; }
+.set-sharing [data-slot="field-label"] { display: block; margin-bottom: 2px; }
+.set-sharing .gu-switch-row { gap: 6px 20px; }
+.set .set-sharing [data-slot="field-label"] { font-size: 16px; }
+.set .set-sharing [data-slot="field-description"] { color: #57534e; font-size: 14px; line-height: 1.45; max-width: 52ch; }
+.set-sharing a { display: inline-block; justify-self: start; margin: -6px 0 -12px; padding: 12px 0; color: var(--gu-accent); font-size: 14px; font-weight: 600; }
+.set-pin { gap: 14px; }
+
+/* Pip, to try the voice, pace, name and stories on */
+.set-try { display: flex; align-items: center; gap: 22px; padding: 18px 0; }
+.set-try > :first-child { flex: none; }
+.set-says { position: relative; display: grid; justify-items: start; gap: 12px; padding: 14px 18px; background: var(--gu-accent-soft); border-radius: 18px; }
+.set-says::before { content: ""; position: absolute; left: -12px; top: 50%; margin-top: -10px; border: 10px solid transparent; border-right: 13px solid var(--gu-accent-soft); border-left: 0; }
+.set-says p { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.set-says .gu-fine { color: #44403c; font-size: 14px; font-weight: 400; }
+
+/* how fast: one choice of three */
+.gu-pace { display: inline-flex; gap: 2px; padding: 3px; background: #f5f5f4; border: 1px solid var(--gu-line); border-radius: 12px; }
+.gu-pace label { position: relative; display: grid; place-items: center; min-height: 44px; padding: 0 14px; border-radius: 9px; font-size: 15px; font-weight: 600; color: #57534e; cursor: pointer; }
+.gu-pace label:has([data-checked]) { background: #fff; color: var(--gu-ink); box-shadow: 0 0 0 2px var(--gu-accent); }
+.gu-pace label:has(:focus-visible) { outline: 2px solid var(--gu-ring); outline-offset: 3px; }
+.set .gu-pace [data-slot="radio"] { position: absolute; inset: 0; width: auto; height: auto; border: 0; background: none; outline: 0; }
+
+@media (max-width: 800px) {
+  .set-section { grid-template-columns: minmax(0, 1fr); padding: 10px 0; }
+  .set-heading { padding: 0 2px 8px; }
+  .set-heading h2 { margin: 0 0 2px; font-size: 20px; }
+}
+@media (max-width: 600px) {
+  .set-section .set-rows { padding: 0 14px; }
+  .set .set-row:not(.set-under, .set-sharing) { grid-template-areas: "label control" "about about" "more more"; gap: 6px 12px; }
+  .set [data-slot="input"].set-control { width: 150px; }
+  .set .gu-select { width: 150px; min-width: 0; }
+  /* wide controls go under their name */
+  .set .set-row:has(> .set-control > :is(.gu-pace, .set-subjects)) { grid-template-areas: "label label" "about about" "control control" "more more"; }
+  .set-row:has(> .set-control > :is(.gu-pace, .set-subjects)) > .set-control { justify-self: stretch; padding-top: 4px; }
+  .gu-pace { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .set-subjects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .set .set-subject { flex-direction: column; align-items: flex-start; gap: 6px; }
+}

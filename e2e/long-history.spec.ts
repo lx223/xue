@@ -23,7 +23,7 @@ test("a long history is kept, and can be deleted", async ({ page }) => {
 
   await openGrownUps(page);
   await page.getByRole("tab", { name: "Settings" }).click();
-  await page.getByRole("button", { name: "Reset progress" }).click();
+  await page.getByRole("button", { name: "Delete all progress" }).click();
   await page.getByRole("button", { name: "Delete progress" }).click();
   await expect(page.getByRole("alertdialog")).toBeHidden();
   expect(await history(page)).toEqual([]);

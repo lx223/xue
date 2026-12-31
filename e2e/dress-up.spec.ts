@@ -184,7 +184,7 @@ test("deleting progress also undresses Pip", async ({ page }) => {
   expect(await saved(page)).toEqual({ body: "pip", colour: "teal", worn: { hat: "crown" } });
   await openGrownUps(page);
   await page.getByRole("tab", { name: "Settings" }).click();
-  await page.getByRole("button", { name: "Reset progress" }).click();
+  await page.getByRole("button", { name: "Delete all progress" }).click();
   await page.getByRole("button", { name: "Delete progress" }).click();
   expect(await saved(page)).toEqual({ body: "pip", colour: "teal", worn: {} });
 });

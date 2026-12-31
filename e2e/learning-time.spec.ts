@@ -48,6 +48,7 @@ test("the limit starts afresh the next day", async ({ page }) => {
 
   await openGrownUps(page);
   await page.getByRole("tab", { name: "Settings" }).click();
+  await page.getByRole("button", { name: "Open testing tools" }).click();
   await page.getByRole("button", { name: "+1 day", exact: true }).click();
   await page.getByRole("button", { name: "Back to Pip" }).click();
   await expect(page.getByRole("heading", { name: "Hi Sam!" })).toBeVisible();

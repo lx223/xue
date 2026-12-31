@@ -242,7 +242,8 @@ function Screens() {
       />
     );
   if (screen === "dress") return <DressScreen earned={!!nav.earned} onExit={nav.leave} />;
-  if (loaded !== lessons) return <Loading />;
+  // Grown-ups stays as it is while a change to the year or subjects loads other lessons. Going back to the start of it would ask for the PIN again.
+  if (!loaded || (loaded !== lessons && screen !== "parent")) return <Loading />;
 
   if (screen === "can-do")
     return <CanDo key={route.subject} profile={profile} subject={route.subject} onLesson={(unit) => nav.go({ at: "session", activity: { kind: "lesson", unit } })} onExit={nav.leave} />;

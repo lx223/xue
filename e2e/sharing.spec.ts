@@ -1,6 +1,7 @@
 import { chooseYourPip, expect, openAs, openGrownUps, openPip, play, SAM, sent, startSession, test } from "./pip";
 
-const SWITCH = { name: "Help make Pip better" };
+const SWITCH = { name: "Help make Pip better" }; // at setup
+const ANALYTICS = { name: "Usage analytics" }; // the same one in Settings
 
 test("a new family is told about sharing, and a session sends only the listed notes", async ({ page }) => {
   await openPip(page);
@@ -39,9 +40,9 @@ test("a family from before sharing shares too, and can switch it off", async ({ 
   await expect.poll(() => sent(page).map((e) => e.event), { timeout: 15_000 }).toEqual(["grown_ups_opened"]);
 
   await page.getByRole("tab", { name: "Settings" }).click();
-  await expect(page.getByRole("switch", SWITCH)).toBeChecked();
-  await page.getByRole("switch", SWITCH).click();
-  await expect(page.getByRole("switch", SWITCH)).not.toBeChecked();
+  await expect(page.getByRole("switch", ANALYTICS)).toBeChecked();
+  await page.getByRole("switch", ANALYTICS).click();
+  await expect(page.getByRole("switch", ANALYTICS)).not.toBeChecked();
   await page.getByRole("button", { name: "Back to Pip" }).click();
   await openGrownUps(page);
   await page.waitForTimeout(4000); // PostHog sends in batches, up to 3 seconds apart

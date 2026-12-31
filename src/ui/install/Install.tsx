@@ -5,6 +5,7 @@ import { type ReactNode, useState } from "react";
 import { ask, type Device, deviceOf, openedAsApp, startsEmpty, useCanAsk, useInstalledNow } from "./device";
 import { archiveIfLong, EVENTS_KEY } from "../../core/events/store";
 import { archive, services } from "../services";
+import { Row } from "../settings/rows";
 import { pack, putBack, unpack } from "./move";
 import "./install.css";
 
@@ -109,8 +110,22 @@ function CopyProgress({ name }: { name: string }) {
   );
 }
 
-/** For grown-ups' pages: what the app is, and the button. Nothing once Pip is open as an app. */
-export function InstallCard({ childName }: { childName?: string }) {
+const WHY = "Pip gets its own icon, fills the screen, and works without the internet.";
+const DONE = "Done. Look for Pip's green face among your apps.";
+
+/** For Settings. Nothing once Pip is open as an app. */
+export function InstallRow({ childName }: { childName: string }) {
+  const installed = useInstalledNow();
+  if (openedAsApp()) return null;
+  return (
+    <Row label="Keep Pip on this device" about={installed ? DONE : WHY}>
+      {!installed && <InstallButton className="gu-button" childName={childName} />}
+    </Row>
+  );
+}
+
+/** For setting Pip up: what the app is, and the button. Nothing once Pip is open as an app. */
+export function InstallCard() {
   const installed = useInstalledNow();
   if (openedAsApp()) return null;
   return (
@@ -118,13 +133,11 @@ export function InstallCard({ childName }: { childName?: string }) {
       <div>
         <h2>Keep Pip on this device</h2>
         <p className="gu-fine">
-          {installed
-            ? "Done. Look for Pip's green face among your apps."
-            : "Pip gets its own icon, fills the screen, and works without the internet."}
-          {!installed && !childName && startsEmpty(deviceOf(navigator)) && " Do this first, then set Pip up in the app."}
+          {installed ? DONE : WHY}
+          {!installed && startsEmpty(deviceOf(navigator)) && " Do this first, then set Pip up in the app."}
         </p>
       </div>
-      {!installed && <InstallButton className="gu-button" childName={childName} />}
+      {!installed && <InstallButton className="gu-button" />}
     </section>
   );
 }

@@ -1,12 +1,12 @@
 // Grown-ups → Progress: the curriculum of one subject, strand by strand, with where the child is on each outcome.
 import { Accordion, AccordionHeader, AccordionItem, AccordionPanel, AccordionTrigger } from "@ui-sdk/react/accordion";
 import { useEffect, useMemo, useState } from "react";
+import type { Curriculum } from "../../core/curriculum/types";
 import type { TutorEvent } from "../../core/events/types";
 import { type OutcomeGroup, outcomeReport, type OutcomeReport, type OutcomeState, STARTED, type Tally, tallyOf } from "../../core/outcomes/outcomes";
 import { YEARS } from "../../core/curriculum/ids";
 import { loadOutcomes } from "../../curriculum/outcomes";
 import { yearLabel } from "../Setup";
-import { services } from "../services";
 import "./outcomes.css";
 
 const STATE: Record<OutcomeState, { label: string; tone: string }> = {
@@ -29,7 +29,8 @@ const SHOW: Record<string, { label: string; states: OutcomeState[] }> = {
 
 type Loaded = Awaited<ReturnType<typeof loadOutcomes>>;
 
-export function OutcomesReport({ subject, events }: { subject: string; events: TutorEvent[] }) {
+/** `curriculum`: what is loaded now. It changes when a grown-up changes the year or subjects. */
+export function OutcomesReport({ subject, events, curriculum }: { subject: string; events: TutorEvent[]; curriculum: Curriculum }) {
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [failed, setFailed] = useState(false);
   const [show, setShow] = useState("all");
@@ -43,7 +44,7 @@ export function OutcomesReport({ subject, events }: { subject: string; events: T
       live = false;
     };
   }, [subject]);
-  const groups = useMemo(() => loaded && outcomeReport(loaded.outcomes, loaded.lessons, events, services.curriculum), [loaded, events]);
+  const groups = useMemo(() => loaded && outcomeReport(loaded.outcomes, loaded.lessons, events, curriculum), [loaded, events, curriculum]);
 
   if (failed) return <p role="alert">Could not load the curriculum. Check the connection and try again.</p>;
   if (!groups) return <p className="gu-fine">Loading…</p>;
