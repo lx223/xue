@@ -39,6 +39,7 @@ npm run content:coverage -- --year Y3   # which knowledge points of a year have 
 Modules pass data to each other and don't reach into each other's internals. The engine (`src/core`) has no React and is fully tested. Registries are found automatically (`import.meta.glob`), so adding a file is enough: there are no lists to keep in sync by hand.
 
 ```
+curriculum/                                 what children should learn (outcomes), and which lessons teach it
 src/curriculum/data/<subject>/<year>.json   knowledge-point map (SPEC format), imported from research/knowledge-points
 src/curriculum/aliases.json                 old unit ids → knowledge-point ids (migrates stored progress)
 src/curriculum/index.ts                     finds the data files; loadCurriculum(subjects, upToYear) loads them lazily (one chunk per file)
@@ -243,6 +244,10 @@ The live site's key is the GitHub Actions secret `VITE_POSTHOG_KEY` (repository 
 **Icons.** `public/icon-3d-*.png` are pictures of the 3D Pip. The maskable one keeps Pip inside the middle 80%, because Android cuts it to a circle. To change them, give the files new names: Chrome [only looks at the names](https://developer.chrome.com/blog/improvements-to-web-app-updates). An app already on an iPhone or iPad [keeps its old icon](https://bugs.webkit.org/show_bug.cgi?id=216197) until it is removed and added again.
 
 There is no service worker in `npm run dev`. To try it, run `npm run build` and `npm run preview`.
+
+## The subject curriculum
+
+`curriculum/` holds what children should learn in maths, English and science, from Reception to Year 6: the current national curriculum, the 2028 draft and the early years framework, combined into one list of outcomes. It also names the outcomes that each lesson teaches. `npm run curriculum:gaps` lists the outcomes that no lesson teaches yet. See `curriculum/README.md`. The app doesn't read these files yet.
 
 ## Importing the knowledge-point map
 
